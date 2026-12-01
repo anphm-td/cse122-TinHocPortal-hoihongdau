@@ -1,0 +1,103 @@
+/* ==========================================================================
+   D18 • teacher_dashboard — Specific Layout Styles
+   ========================================================================== */
+
+.dashboard-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(280px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.quick-actions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.quick-action-tile {
+  display: block;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: rgba(7, 20, 38, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.quick-action-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--teal-light);
+  background: rgba(20, 184, 166, 0.12);
+}
+
+.qa-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.qa-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.open-practices-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.open-practice-row {
+  display: grid;
+  grid-template-columns: 92px minmax(180px, 1fr) minmax(200px, 280px);
+  align-items: center;
+  gap: 16px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  background: rgba(7, 20, 38, 0.65);
+  border: 1px solid rgba(56, 189, 248, 0.16);
+  transition: border-color 0.18s ease;
+}
+
+.open-practice-row:hover {
+  border-color: rgba(56, 189, 248, 0.4);
+}
+
+.op-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.op-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.op-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.op-progress-head strong {
+  color: var(--cyan);
+}
+
+@media (max-width: 1040px) {
+  .dashboard-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .open-practice-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chấm bài thực hành – Giảng viên TinHocPortal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/teacher-common.css" />
+  <link rel="stylesheet" href="../css/teacher-grading.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Teacher Sidebar (THP 05) -->
+    <aside class="sidebar" id="sidebar">
+      <a href="../index.html" class="brand">
+        <div class="brand-mark">TH</div>
+        <span class="brand-name">TinHocPortal</span>
+      </a>
+
+      <div class="role-badge">GIẢNG VIÊN</div>
+
+      <nav class="nav-list" aria-label="Điều hướng Giảng viên">
+        <a class="nav-link" href="teacher-dashboard.html"><span class="nav-dot"></span>Tổng quan</a>
+        <a class="nav-link" href="teacher-practice-manage.html"><span class="nav-dot"></span>Bài thực hành</a>
+        <a class="nav-link" href="teacher-lesson-manage.html"><span class="nav-dot"></span>Bài giảng</a>
+        <a class="nav-link active" href="teacher-grading.html">
+          <span class="nav-dot"></span>Chấm bài
+          <span class="nav-pill" id="navGradingCount">6</span>
+        </a>
+        <a class="nav-link" href="teacher-analysis.html"><span class="nav-dot"></span>Phân tích</a>
+      </nav>
+
+      <div class="sidebar-utilities">
+        <button class="util-btn" type="button" data-open-notif>Thông báo <span class="badge b-info">3</span></button>
+        <a class="util-link" href="student-lesson-view.html">Xem như Sinh viên →</a>
+        <a class="util-link" href="../index.html">Đăng xuất</a>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" type="button">☰ Menu</button>
+          <span class="topbar-course"><strong>CSE122</strong> • Tin học đại cương</span>
+        </div>
+
+        <div class="topbar-account">
+          <button class="notif-badge-btn" type="button" data-open-notif>🔔 3 thông báo</button>
+          <div class="avatar-circle" aria-hidden="true">H</div>
+          <span class="account-name">Trần Thu Hà</span>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="content-inner">
+          <!-- Page Title -->
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">HÀNG ĐỢI CHẤM BÀI</div>
+              <h1>Chấm bài thực hành</h1>
+              <p id="gradingSubtitle">6 bài chờ chấm • CSE122.01 • Phản hồi và trả điểm trực tiếp cho sinh viên.</p>
+            </div>
+          </div>
+
+          <!-- Filter Bar -->
+          <div class="grading-filter-bar">
+            <select class="filter-select" id="filterClass" aria-label="Lọc lớp">
+              <option value="all">Tất cả lớp</option>
+              <option value="CSE122.01" selected>CSE122.01</option>
+              <option value="CSE122.02">CSE122.02</option>
+            </select>
+
+            <div class="filter-chips" id="statusFilterChips" style="margin-bottom:0;">
+              <button class="chip active" type="button" data-status="queue">Chờ chấm</button>
+              <button class="chip" type="button" data-status="all">Tất cả</button>
+              <button class="chip" type="button" data-status="completed">Hoàn thành</button>
+              <button class="chip" type="button" data-status="rejected">Từ chối</button>
+            </div>
+
+            <select class="filter-select" id="filterSoftware" aria-label="Lọc phần mềm">
+              <option value="all">Tất cả phần mềm</option>
+              <option value="Word">Word</option>
+              <option value="Excel">Excel</option>
+              <option value="PowerPoint">PowerPoint</option>
+            </select>
+          </div>
+
+          <!-- 2-Column Grading Layout -->
+          <section class="grading-layout">
+            <!-- Left: Submission Queue -->
+            <div class="submission-queue-col" id="submissionQueueCol"></div>
+
+            <!-- Right: Grading Detail -->
+            <div class="card grading-detail-card" id="gradingDetailCard" style="margin-bottom:0;">
+              <div class="status-banner" id="gradingBanner" aria-live="polite"></div>
+
+              <div id="gradingDetailContent"></div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Notifications Modal -->
+  <div class="modal-backdrop" id="notifModal" role="dialog" aria-modal="true" aria-labelledby="notifTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="notifTitle">Thông báo Giảng viên (3)</h3>
+        <button class="modal-close" id="closeNotifModal" type="button" aria-label="Đóng">&times;</button>
+      </div>
+      <div class="notif-item">
+        <strong>Nguyễn Minh An</strong> vừa nộp bài <code>TH-W02</code> (5/5 bước hoàn thành).
+        <small>Hôm nay • 09:42 • CSE122.01</small>
+      </div>
+      <div class="notif-item">
+        <strong>Trần Đức Nam</strong> đã nộp lại bài <code>TH-P01</code> chờ duyệt lại.
+        <small>Hôm qua • 18:15 • CSE122.01</small>
+      </div>
+      <div class="notif-item">
+        Lớp <strong>CSE122.01</strong> có 5 sinh viên đạt điểm trung bình Excel dưới 6.0 cần hỗ trợ.
+        <small>Báo cáo tự động • Tuần 11</small>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/modules/teacher-store.js" defer></script>
+  <script src="../js/modules/teacher-grading.js" defer></script>
+</body>
+</html>

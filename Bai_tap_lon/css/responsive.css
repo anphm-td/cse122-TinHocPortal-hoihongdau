@@ -1,0 +1,67 @@
+/* ==================== TABLET (<= 1024px) ==================== */
+@media (max-width: 1024px) {
+  .chapters-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .ocean-column-visual {
+    position: static;
+  }
+
+  .ocean-column-visual img {
+    height: 280px;
+  }
+
+  .methods-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ==================== MOBILE (<= 780px) ==================== */
+@media (max-width: 780px) {
+  .nav-links,
+  .nav-auth {
+    display: none;
+  }
+
+  .mobile-toggle {
+    display: inline-flex;
+  }
+
+  .navbar.mobile-open {
+    height: auto;
+    padding: 14px 0 20px;
+  }
+
+  .navbar.mobile-open .nav-inner {
+    flex-wrap: wrap;
+  }
+
+  .navbar.mobile-open .nav-links {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 0;
+    border-top: 1px solid rgba(56, 189, 248, 0.16);
+  }
+
+  .navbar.mobile-open .nav-auth {
+    display: flex;
+    width: 100%;
+  }
+
+  .navbar.mobile-open .nav-auth .btn {
+    flex: 1;
+  }
+
+  .methods-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-stats {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+}

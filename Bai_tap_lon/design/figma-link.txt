@@ -1,0 +1,17 @@
+TinHocPortal • Ocean Depth Edition (CSE122) – Figma Design Link
+================================================================
+Link chính thức (Đầy đủ 8 trang THP • 00 Start → THP • 07 Mobile, theme 5 Tầng Đại Dương):
+https://www.figma.com/design/bE93oOqqljnVJDKraiF8Tc/tinhoc--Copy---Copy-
+
+Danh sách các trang đã đồng bộ Ocean Depth Edition:
+- THP • 00 Start (Bìa dự án & Tổng quan)
+- THP • 01 Foundations (Màu sắc, Typography & Component kit)
+- THP • 02 Desktop • Shared (9 màn hình: index, login, register, forgot-password, profile, settings, notifications, 403, 404 – có ảnh đại dương & Glassmorphism)
+- THP • 03 Desktop • Guest (3 màn hình: course-overview, practice-preview, topic-feedback)
+- THP • 04 Desktop • Student (5 màn hình: dashboard, lesson-view, practice-do, quiz, submission-result)
+- THP • 05 Desktop • Teacher (5 màn hình: dashboard, practice-manage, lesson-manage, grading, analysis)
+- THP • 06 Desktop • Admin (3 màn hình: dashboard, user-management, curriculum-config)
+- THP • 07 Mobile (Bản Responsive Mobile đầy đủ)
+
+Lưu ý trước khi nộp lên LMS:
+- Mở link Figma trên trình duyệt → Bấm nút Share → Đổi quyền thành "Anyone with the link can view".

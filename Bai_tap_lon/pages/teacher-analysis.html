@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phân tích năng lực lớp – Giảng viên TinHocPortal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/teacher-common.css" />
+  <link rel="stylesheet" href="../css/teacher-analysis.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Teacher Sidebar (THP 05) -->
+    <aside class="sidebar" id="sidebar">
+      <a href="../index.html" class="brand">
+        <div class="brand-mark">TH</div>
+        <span class="brand-name">TinHocPortal</span>
+      </a>
+
+      <div class="role-badge">GIẢNG VIÊN</div>
+
+      <nav class="nav-list" aria-label="Điều hướng Giảng viên">
+        <a class="nav-link" href="teacher-dashboard.html"><span class="nav-dot"></span>Tổng quan</a>
+        <a class="nav-link" href="teacher-practice-manage.html"><span class="nav-dot"></span>Bài thực hành</a>
+        <a class="nav-link" href="teacher-lesson-manage.html"><span class="nav-dot"></span>Bài giảng</a>
+        <a class="nav-link" href="teacher-grading.html">
+          <span class="nav-dot"></span>Chấm bài
+          <span class="nav-pill" id="navGradingCount">6</span>
+        </a>
+        <a class="nav-link active" href="teacher-analysis.html"><span class="nav-dot"></span>Phân tích</a>
+      </nav>
+
+      <div class="sidebar-utilities">
+        <button class="util-btn" type="button" data-open-notif>Thông báo <span class="badge b-info">3</span></button>
+        <a class="util-link" href="student-lesson-view.html">Xem như Sinh viên →</a>
+        <a class="util-link" href="../index.html">Đăng xuất</a>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" type="button">☰ Menu</button>
+          <span class="topbar-course"><strong>CSE122</strong> • Tin học đại cương</span>
+        </div>
+
+        <div class="topbar-account">
+          <button class="notif-badge-btn" type="button" data-open-notif>🔔 3 thông báo</button>
+          <div class="avatar-circle" aria-hidden="true">H</div>
+          <span class="account-name">Trần Thu Hà</span>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="content-inner">
+          <!-- Page Title & Export -->
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">BÁO CÁO LỚP CSE122.01</div>
+              <h1>Phân tích năng lực theo chủ đề</h1>
+              <p>Tổng hợp từ bài trắc nghiệm và bài nộp thực hành giúp phát hiện sớm chủ đề và nhóm sinh viên cần hỗ trợ.</p>
+            </div>
+            <div class="head-actions">
+              <button class="btn btn-primary" id="exportCsvBtn" type="button">📥 Xuất báo cáo CSV</button>
+            </div>
+          </div>
+
+          <div class="status-banner" id="analysisBanner" aria-live="polite"></div>
+
+          <!-- Filter Strip -->
+          <div class="filter-chips" id="analysisFilters">
+            <select class="analysis-select" id="periodFilter" aria-label="Khoảng thời gian">
+              <option value="semester" selected>Học kỳ này</option>
+              <option value="month">Tháng này</option>
+              <option value="week">Tuần này</option>
+            </select>
+            <button class="chip active" type="button" data-topic="all">Tất cả chủ đề</button>
+            <button class="chip" type="button" data-topic="Word">Word</button>
+            <button class="chip" type="button" data-topic="Excel">Excel</button>
+            <button class="chip" type="button" data-topic="PowerPoint">PowerPoint</button>
+            <button class="chip" type="button" data-topic="Nền tảng">Nền tảng</button>
+            <span class="badge b-code" style="margin-left:auto;">36 sinh viên</span>
+          </div>
+
+          <!-- 3 Analysis KPI Cards -->
+          <section class="kpi-grid-3" aria-label="Chỉ số phân tích lớp">
+            <article class="kpi-card">
+              <div class="kpi-label">
+                <span>Điểm trung bình</span>
+                <span class="kpi-dot" style="background:#38bdf8;"></span>
+              </div>
+              <div class="kpi-value mono" id="statAvg">7.8</div>
+              <div class="kpi-foot" id="statAvgTrend">+0.3 so với tuần trước</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-label">
+                <span>Tỷ lệ hoàn thành</span>
+                <span class="kpi-dot" style="background:#34d399;"></span>
+              </div>
+              <div class="kpi-value mono" id="statComp">76%</div>
+              <div class="kpi-foot" id="statCompSub">27/36 sinh viên</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-label">
+                <span>Cần hỗ trợ</span>
+                <span class="kpi-dot" style="background:#fb7185;"></span>
+              </div>
+              <div class="kpi-value mono" id="statSupport">05</div>
+              <div class="kpi-foot">Điểm trung bình dưới 6.0</div>
+            </article>
+          </section>
+
+          <!-- 2-Column Chart & Insights -->
+          <section class="analysis-split">
+            <!-- Left: Bar Chart -->
+            <div class="card" style="margin-bottom:0;">
+              <div class="section-head">
+                <div>
+                  <h2 class="section-title">Điểm trung bình theo chủ đề</h2>
+                  <p class="section-sub">Thang điểm 10 • Kết hợp bài thực hành và trắc nghiệm (bấm vào cột để lọc sinh viên bên dưới).</p>
+                </div>
+              </div>
+
+              <div class="bar-chart-stage" id="barChartStage" role="img" aria-label="Biểu đồ điểm trung bình theo chủ đề"></div>
+            </div>
+
+            <!-- Right: Topic Insights -->
+            <div class="card" style="margin-bottom:0;">
+              <div class="section-head">
+                <div>
+                  <h2 class="section-title">Nhận định nhanh</h2>
+                </div>
+              </div>
+
+              <div class="insights-stack">
+                <div class="insight-alert warn">
+                  <div class="insight-title">⚠️ Excel cần ưu tiên</div>
+                  <p>Hàm IF và biểu đồ có tỷ lệ trả lời đúng thấp nhất lớp (6.8/10). Nên mở thêm 1 bài mẫu VLOOKUP/IF và nhắc cố định vùng bằng F4.</p>
+                </div>
+
+                <div class="insight-alert ok">
+                  <div class="insight-title">✓ Word tiến bộ rõ</div>
+                  <p>82% sinh viên hoàn thành Mail Merge và Styles đúng chuẩn ngay trong lần nộp đầu tiên (TB 8.4/10).</p>
+                </div>
+
+                <div class="insight-alert info">
+                  <div class="insight-title">🌊 Nền tảng &amp; Hệ điều hành vững</div>
+                  <p>Chủ đề Nền tảng đạt điểm cao nhất (8.8/10), sinh viên nắm tốt phím tắt và an toàn thông tin cơ bản.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Bottom Card: Students Needing Support -->
+          <section class="card" style="margin-top:22px;">
+            <div class="section-head">
+              <div>
+                <h2 class="section-title">Sinh viên cần hỗ trợ</h2>
+                <p class="section-sub">Sắp xếp theo điểm trung bình và số bài chưa nộp.</p>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <input class="support-search" id="supportSearch" type="search" placeholder="Tìm tên sinh viên hoặc chủ đề..." />
+                <select class="analysis-select" id="supportSort" aria-label="Sắp xếp">
+                  <option value="score_asc">Điểm TB tăng dần</option>
+                  <option value="missing_desc">Bài thiếu nhiều nhất</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Sinh viên</th>
+                    <th>Chủ đề yếu</th>
+                    <th>Điểm TB</th>
+                    <th>Bài thiếu</th>
+                    <th>Đề xuất</th>
+                    <th>Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="supportTableBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Notifications Modal -->
+  <div class="modal-backdrop" id="notifModal" role="dialog" aria-modal="true" aria-labelledby="notifTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="notifTitle">Thông báo Giảng viên (3)</h3>
+        <button class="modal-close" id="closeNotifModal" type="button" aria-label="Đóng">&times;</button>
+      </div>
+      <div class="notif-item">
+        <strong>Nguyễn Minh An</strong> vừa nộp bài <code>TH-W02</code> (5/5 bước hoàn thành).
+        <small>Hôm nay • 09:42 • CSE122.01</small>
+      </div>
+      <div class="notif-item">
+        <strong>Trần Đức Nam</strong> đã nộp lại bài <code>TH-P01</code> chờ duyệt lại.
+        <small>Hôm qua • 18:15 • CSE122.01</small>
+      </div>
+      <div class="notif-item">
+        Lớp <strong>CSE122.01</strong> có 5 sinh viên đạt điểm trung bình Excel dưới 6.0 cần hỗ trợ.
+        <small>Báo cáo tự động • Tuần 11</small>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/modules/teacher-store.js" defer></script>
+  <script src="../js/modules/teacher-analysis.js" defer></script>
+</body>
+</html>

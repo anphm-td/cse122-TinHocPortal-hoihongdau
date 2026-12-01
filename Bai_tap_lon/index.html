@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TinHocPortal – Khám Phá Tin Học Đại Cương Qua 5 Tầng Đại Dương</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <!-- ==================== NAVIGATION ==================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <div class="brand-mark">TH</div>
+        <div class="brand-text">
+          <span class="brand-name">TinHocPortal</span>
+          <span class="brand-sub mono">CSE122 • OCEAN EDITION</span>
+        </div>
+      </a>
+
+      <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Mở menu">☰</button>
+
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="#chuong-trinh">Chương trình học</a>
+        <a href="#cach-hoc">Cách học trực quan</a>
+        <a href="#dau-trum">Đấu Trùm cuối</a>
+      </nav>
+
+      <div class="nav-auth">
+        <button class="btn btn-ghost" type="button" onclick="openAuth('login')">Đăng nhập</button>
+        <button class="btn btn-primary" type="button" onclick="openAuth('register')">Đăng ký</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="hero" id="top">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-pill mono">🌊 CSE122 • TIN HỌC ĐẠI CƯƠNG • 0m → 11.000m</div>
+        <h1>Chinh phục Tin học đại cương qua <span>5 Tầng Đại Dương</span></h1>
+        <p>
+          <strong>TinHocPortal</strong> biến bài học Word, Excel, PowerPoint, Mạng máy tính, An toàn thông tin và Thuật toán thành hành trình lặn sâu trực quan — thực hành thao tác từng bước và đánh bại <strong>Trùm cuối đại dương</strong> sau mỗi chương.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" type="button" onclick="openAuth('register')">🤿 Đăng ký bắt đầu lặn</button>
+          <a href="#chuong-trinh" class="btn btn-ghost btn-lg">Khám phá 5 chương học ↓</a>
+        </div>
+
+        <div class="hero-stats">
+          <div>
+            <div class="stat-num mono">05</div>
+            <div class="stat-label">Chương / Tầng đại dương</div>
+          </div>
+          <div>
+            <div class="stat-num mono">18+</div>
+            <div class="stat-label">Bài thực hành mô phỏng</div>
+          </div>
+          <div>
+            <div class="stat-num mono">05</div>
+            <div class="stat-label">Trùm cuối sinh vật biển</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5 CHAPTERS PREVIEW ==================== -->
+  <section class="block" id="chuong-trinh">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">LỘ TRÌNH 5 CHƯƠNG HỌC GIỚI THIỆU TRƯỚC</div>
+          <h2>Mỗi chương học là một tầng đại dương</h2>
+          <p>
+            Càng lặn sâu, kiến thức càng nâng cao. Hoàn thành bài giảng, mô phỏng thao tác phần mềm và vượt qua <strong>Trùm cuối sống đúng tầng đó</strong> để mở khóa độ sâu tiếp theo.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Lọc chương học">
+          <button class="filter-btn active" type="button" data-filter="all">Tất cả (5)</button>
+          <button class="filter-btn" type="button" data-filter="basic">Nền tảng &amp; Văn phòng</button>
+          <button class="filter-btn" type="button" data-filter="network">Mạng &amp; Bảo mật</button>
+          <button class="filter-btn" type="button" data-filter="algo">Thuật toán</button>
+        </div>
+      </div>
+
+      <div class="chapters-layout">
+        <aside class="ocean-column-visual">
+          <img src="assets/image-2.png" alt="Mặt cắt dọc 5 tầng đại dương từ ánh nắng mặt biển xuống rãnh sâu" />
+          <div class="ocean-column-caption">
+            <div>
+              <div class="mono ocean-map-kicker">BẢN ĐỒ ĐỘ SÂU</div>
+              <h3 class="ocean-map-title">Từ 0m đến 11.000m</h3>
+            </div>
+            <div class="depth-ruler mono">
+              <div class="depth-mark" style="--m-col:var(--z1)"><span>T1 • Mặt Trời</span><span>0–200m</span></div>
+              <div class="depth-mark" style="--m-col:var(--z2)"><span>T2 • Chạng Vạng</span><span>200–1.000m</span></div>
+              <div class="depth-mark" style="--m-col:var(--z3)"><span>T3 • Nửa Đêm</span><span>1.000–4.000m</span></div>
+              <div class="depth-mark" style="--m-col:var(--z4)"><span>T4 • Vực Thẳm</span><span>4.000–6.000m</span></div>
+              <div class="depth-mark" style="--m-col:var(--z5)"><span>T5 • Rãnh Mariana</span><span>&gt;6.000m</span></div>
+            </div>
+          </div>
+        </aside>
+
+        <div class="chapters-list" id="chaptersList">
+          <article class="chapter-card" style="--ch-col:var(--z1)" data-cat="basic">
+            <div class="ch-top">
+              <span class="ch-depth-badge mono">CHƯƠNG 1 • TẦNG MẶT TRỜI (0m – 200m)</span>
+              <span class="ch-boss-tag">🦈 Trùm cuối: Cá Mập Trắng Lớn</span>
+            </div>
+            <h3>Tin học văn phòng (Word, Excel, PowerPoint) &amp; Ứng dụng phổ thông</h3>
+            <p>Làm chủ báo cáo Word, Mail Merge, hàm Excel (SUM, IF, VLOOKUP), biểu đồ, PowerPoint 6x6 cùng các ứng dụng phổ thông (PDF, ZIP, Unicode, Google Drive).</p>
+            <div class="ch-topics">
+              <span class="topic-chip">Word &amp; Mail Merge</span>
+              <span class="topic-chip">Excel IF / VLOOKUP / Biểu đồ</span>
+              <span class="topic-chip">PowerPoint &amp; Ứng dụng phổ thông</span>
+            </div>
+            <div class="ch-footer">
+              <span class="mono">8 bài giảng • 6 bài thực hành • 1 trận Đấu Trùm</span>
+              <a class="btn btn-ghost btn-sm" href="pages/student-lesson-view.html">Vào học chương này →</a>
+            </div>
+          </article>
+
+          <article class="chapter-card" style="--ch-col:var(--z2)" data-cat="basic">
+            <div class="ch-top">
+              <span class="ch-depth-badge mono">CHƯƠNG 2 • TẦNG CHẠNG VẠNG (200m – 1.000m)</span>
+              <span class="ch-boss-tag">🦑 Trùm cuối: Mực Khổng Lồ</span>
+            </div>
+            <h3>Hệ điều hành &amp; Cấu trúc máy tính cơ bản</h3>
+            <p>Phân biệt Phần cứng/Phần mềm (CPU, RAM, SSD), Windows/macOS/Linux mã nguồn mở, quản lý thư mục C:\, 9 ký tự cấm và Task Manager.</p>
+            <div class="ch-topics">
+              <span class="topic-chip">CPU / RAM / Đơn vị dữ liệu</span>
+              <span class="topic-chip">Windows &amp; Linux</span>
+              <span class="topic-chip">Tệp tin &amp; Bộ phím tắt vàng</span>
+            </div>
+            <div class="ch-footer">
+              <span class="mono">5 bài giảng • 3 bài thực hành • 1 trận Đấu Trùm</span>
+              <a class="btn btn-ghost btn-sm" href="pages/student-lesson-view.html">Vào học chương này →</a>
+            </div>
+          </article>
+
+          <article class="chapter-card" style="--ch-col:var(--z3)" data-cat="network">
+            <div class="ch-top">
+              <span class="ch-depth-badge mono">CHƯƠNG 3 • TẦNG NỬA ĐÊM (1.000m – 4.000m)</span>
+              <span class="ch-boss-tag">🐡 Trùm cuối: Cá Cần Câu Vực Sâu</span>
+            </div>
+            <h3>Mạng máy tính &amp; Internet</h3>
+            <p>Khám phá dòng hải lưu dữ liệu: mô hình mạng LAN/MAN/WAN, Router/Switch, địa chỉ IP, DNS, giao thức HTTP/HTTPS và tìm kiếm học thuật.</p>
+            <div class="ch-topics">
+              <span class="topic-chip">LAN / MAN / WAN</span>
+              <span class="topic-chip">IP, DNS &amp; HTTPS</span>
+              <span class="topic-chip">Tìm kiếm &amp; Cloud</span>
+            </div>
+            <div class="ch-footer">
+              <span class="mono">5 bài giảng • 2 bài thực hành • 1 trận Đấu Trùm</span>
+              <a class="btn btn-ghost btn-sm" href="pages/student-lesson-view.html">Vào học chương này →</a>
+            </div>
+          </article>
+
+          <article class="chapter-card" style="--ch-col:var(--z4)" data-cat="network">
+            <div class="ch-top">
+              <span class="ch-depth-badge mono">CHƯƠNG 4 • TẦNG VỰC THẲM (4.000m – 6.000m)</span>
+              <span class="ch-boss-tag">🐟 Trùm cuối: Cá Răng Nanh Vực Thẳm</span>
+            </div>
+            <h3>An toàn &amp; Bảo mật thông tin</h3>
+            <p>Trang bị lớp giáp áp suất cao: nguyên lý CIA, mật khẩu mạnh &amp; 2FA, nhận diện lừa đảo Phishing, phòng chống mã độc (Ransomware/Trojan) và Firewall.</p>
+            <div class="ch-topics">
+              <span class="topic-chip">Bộ ba CIA &amp; 2FA</span>
+              <span class="topic-chip">Chống Phishing</span>
+              <span class="topic-chip">Mã độc, Firewall &amp; Backup</span>
+            </div>
+            <div class="ch-footer">
+              <span class="mono">5 bài giảng • 2 bài thực hành • 1 trận Đấu Trùm</span>
+              <a class="btn btn-ghost btn-sm" href="pages/student-lesson-view.html">Vào học chương này →</a>
+            </div>
+          </article>
+
+          <article class="chapter-card" style="--ch-col:var(--z5)" data-cat="algo">
+            <div class="ch-top">
+              <span class="ch-depth-badge mono">CHƯƠNG 5 • RÃNH ĐẠI DƯƠNG (&gt;6.000m)</span>
+              <span class="ch-boss-tag">🐉 Trùm cuối: Cá Ốc Rãnh Mariana</span>
+            </div>
+            <h3>Tư duy thuật toán &amp; Giải quyết vấn đề</h3>
+            <p>Đỉnh cao thám hiểm rãnh sâu: xác định Input/Output, 5 tính chất thuật toán, lưu đồ Flowchart (5 hình khối), rẽ nhánh, vòng lặp và tìm kiếm cơ bản.</p>
+            <div class="ch-topics">
+              <span class="topic-chip">Input / Output &amp; 5 tính chất</span>
+              <span class="topic-chip">Lưu đồ Flowchart</span>
+              <span class="topic-chip">Rẽ nhánh, Vòng lặp &amp; Tìm kiếm</span>
+            </div>
+            <div class="ch-footer">
+              <span class="mono">5 bài giảng • 2 bài thực hành • 1 trận Đấu Trùm</span>
+              <a class="btn btn-ghost btn-sm" href="pages/student-lesson-view.html">Vào học chương này →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4 VISUAL TEACHING METHODS ==================== -->
+  <section class="block block-tinted" id="cach-hoc">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">4 CÁCH TRUYỀN ĐẠT KIẾN THỨC TRỰC QUAN</div>
+          <h2>Học Tin học không còn là đọc slide khô khan</h2>
+        </div>
+      </div>
+
+      <div class="methods-grid">
+        <div class="method-card">
+          <div class="method-icon">🖱️</div>
+          <h3>1. Mô phỏng thao tác phần mềm</h3>
+          <p>Dựng giao diện Word, Excel, PowerPoint bằng HTML/CSS giúp sinh viên bấm từng bước và kiểm tra kết quả ngay.</p>
+        </div>
+        <div class="method-card">
+          <div class="method-icon">📡</div>
+          <h3>2. Sóng Sonar chỉ nút &amp; phím tắt</h3>
+          <p>Hoạt ảnh vòng sóng sonar phóng sáng đúng vị trí menu cần bấm kèm tổ hợp phím tắt giúp nhớ nhanh gấp đôi.</p>
+        </div>
+        <div class="method-card" id="dau-trum">
+          <div class="method-icon">⚔️</div>
+          <h3>3. Đấu Trùm cuối &amp; Giải thích</h3>
+          <p>Bài kiểm tra cuối chương hóa thành trận đấu Trùm đại dương: đúng trừ HP Trùm, sai giảm Oxy và hiện giải thích ngay.</p>
+        </div>
+        <div class="method-card">
+          <div class="method-icon">🗺️</div>
+          <h3>4. Sơ đồ lặn 5 tầng đại dương</h3>
+          <p>Trực quan hóa toàn bộ chương trình học theo độ sâu từ 0m đến 11.000m để biết rõ đã chinh phục tới đâu.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CTA ==================== -->
+  <section class="block">
+    <div class="container">
+      <div class="cta-box">
+        <h2>Sẵn sàng bắt đầu chuyến lặn Tin học đại cương?</h2>
+        <p>Tạo tài khoản Sinh viên miễn phí để mở khóa Tầng Mặt Trời, thực hành mô phỏng Word/Excel và sưu tầm trọn bộ 5 huy hiệu Trùm cuối.</p>
+        <div class="cta-actions">
+          <button class="btn btn-primary btn-lg" type="button" onclick="openAuth('register')">Đăng ký tài khoản</button>
+          <button class="btn btn-ghost btn-lg" type="button" onclick="openAuth('login')">Đã có tài khoản? Đăng nhập</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>TinHocPortal</strong> • Học phần Phát triển ứng dụng Web cơ bản (CSE122)</div>
+      <div>Chủ đề: Khám phá 5 Tầng Đại Dương • Nguyên mẫu Web Frontend</div>
+    </div>
+  </footer>
+
+  <!-- ==================== AUTH MODAL ==================== -->
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="authTitle">Đăng nhập TinHocPortal</h3>
+        <button class="close-btn" type="button" onclick="closeAuth()" aria-label="Đóng">&times;</button>
+      </div>
+      <div id="authMsg" class="form-msg"></div>
+      <form id="authForm" novalidate>
+        <div class="field" id="nameField" style="display:none;">
+          <label for="fullName">Họ và tên</label>
+          <input id="fullName" type="text" placeholder="VD: Nguyễn Minh An" />
+        </div>
+        <div class="field">
+          <label for="emailInput">Email sinh viên / giảng viên</label>
+          <input id="emailInput" type="email" placeholder="an.nm@university.edu.vn" required />
+        </div>
+        <div class="field">
+          <label for="passInput">Mật khẩu</label>
+          <input id="passInput" type="password" placeholder="Tối thiểu 6 ký tự" required />
+        </div>
+        <div class="field" id="roleField" style="display:none;">
+          <label for="roleSelect">Vai trò tham gia</label>
+          <select id="roleSelect">
+            <option value="student">Sinh viên (Nhà thám hiểm)</option>
+            <option value="teacher">Giảng viên (Thuyền trưởng)</option>
+          </select>
+        </div>
+        <button class="btn btn-primary btn-full" type="submit" id="authSubmitBtn">Đăng nhập ngay</button>
+      </form>
+      <p class="auth-switch" id="authSwitchText"></p>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

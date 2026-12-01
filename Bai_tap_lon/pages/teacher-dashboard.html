@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tổng quan Giảng viên – TinHocPortal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/teacher-common.css" />
+  <link rel="stylesheet" href="../css/teacher-dashboard.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Teacher Sidebar (THP 05) -->
+    <aside class="sidebar" id="sidebar">
+      <a href="../index.html" class="brand">
+        <div class="brand-mark">TH</div>
+        <span class="brand-name">TinHocPortal</span>
+      </a>
+
+      <div class="role-badge">GIẢNG VIÊN</div>
+
+      <nav class="nav-list" aria-label="Điều hướng Giảng viên">
+        <a class="nav-link active" href="teacher-dashboard.html"><span class="nav-dot"></span>Tổng quan</a>
+        <a class="nav-link" href="teacher-practice-manage.html"><span class="nav-dot"></span>Bài thực hành</a>
+        <a class="nav-link" href="teacher-lesson-manage.html"><span class="nav-dot"></span>Bài giảng</a>
+        <a class="nav-link" href="teacher-grading.html">
+          <span class="nav-dot"></span>Chấm bài
+          <span class="nav-pill" id="navGradingCount">6</span>
+        </a>
+        <a class="nav-link" href="teacher-analysis.html"><span class="nav-dot"></span>Phân tích</a>
+      </nav>
+
+      <div class="sidebar-utilities">
+        <button class="util-btn" type="button" data-open-notif>Thông báo <span class="badge b-info">3</span></button>
+        <a class="util-link" href="student-lesson-view.html">Xem như Sinh viên →</a>
+        <a class="util-link" href="../index.html">Đăng xuất</a>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" type="button">☰ Menu</button>
+          <span class="topbar-course"><strong>CSE122</strong> • Tin học đại cương</span>
+        </div>
+
+        <div class="topbar-account">
+          <button class="notif-badge-btn" type="button" data-open-notif>🔔 3 thông báo</button>
+          <div class="avatar-circle" aria-hidden="true">H</div>
+          <span class="account-name">Trần Thu Hà</span>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="content-inner">
+          <!-- Page Title & Actions -->
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">KHÔNG GIAN GIẢNG VIÊN</div>
+              <h1>Chào cô Trần Thu Hà</h1>
+              <p>Tổng quan lớp CSE122.01 và các hoạt động giảng dạy, chấm bài trong tuần.</p>
+            </div>
+            <div class="head-actions">
+              <a class="btn btn-primary" href="teacher-practice-manage.html?new=1">+ Tạo bài thực hành</a>
+            </div>
+          </div>
+
+          <!-- 4 Teacher Stats -->
+          <section class="kpi-grid-4" aria-label="Thống kê lớp học">
+            <article class="kpi-card">
+              <div class="kpi-label">
+                <span>Sinh viên</span>
+                <span class="kpi-dot" style="background:#38bdf8;"></span>
+              </div>
+              <div class="kpi-value mono" id="kpiStudents">36</div>
+              <div class="kpi-foot">2 lớp đang giảng dạy</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-label">
+                <span>Bài chờ chấm</span>
+                <span class="kpi-dot" style="background:#fbbf24;"></span>
+              </div>
+              <div class="kpi-value mono" id="kpiPending">12</div>
+              <div class="kpi-foot" id="kpiPendingSub">4 bài đến hạn hôm nay</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-label">
+                <span>Bài đang mở</span>
+                <span class="kpi-dot" style="background:#14b8a6;"></span>
+              </div>
+              <div class="kpi-value mono" id="kpiOpenPractices">08</div>
+              <div class="kpi-foot">Word • Excel • PowerPoint</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-label">
+                <span>Điểm TB lớp</span>
+                <span class="kpi-dot" style="background:#34d399;"></span>
+              </div>
+              <div class="kpi-value mono" id="kpiAvgScore">7.8</div>
+              <div class="kpi-foot">Tăng 0.3 tuần này</div>
+            </article>
+          </section>
+
+          <!-- 2-Column Work Queue & Quick Actions -->
+          <section class="dashboard-split">
+            <!-- Left: Grading Queue -->
+            <div class="card" style="margin-bottom:0;">
+              <div class="section-head">
+                <div>
+                  <h2 class="section-title">Bài nộp cần chấm</h2>
+                  <p class="section-sub">Ưu tiên bài nộp sớm và bài sắp quá hạn — bấm vào từng dòng để mở nhanh trang chấm bài.</p>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Sinh viên</th>
+                      <th>Bài</th>
+                      <th>Thời gian</th>
+                      <th>Trạng thái</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dashboardQueueBody"></tbody>
+                </table>
+              </div>
+
+              <div style="margin-top:16px;">
+                <a class="btn btn-primary" href="teacher-grading.html">Mở hàng đợi chấm bài →</a>
+              </div>
+            </div>
+
+            <!-- Right: Quick Actions -->
+            <div class="card" style="margin-bottom:0;">
+              <div class="section-head">
+                <div>
+                  <h2 class="section-title">Thao tác nhanh</h2>
+                </div>
+              </div>
+
+              <div class="quick-actions-list">
+                <a class="quick-action-tile" href="teacher-practice-manage.html">
+                  <div class="qa-title">Soạn bài thực hành</div>
+                  <div class="qa-desc">Tạo các bước thao tác chuẩn trên Word, Excel, PowerPoint</div>
+                </a>
+
+                <a class="quick-action-tile" href="teacher-lesson-manage.html">
+                  <div class="qa-title">Soạn bài giảng</div>
+                  <div class="qa-desc">Thiết kế nội dung dạng Block, bảng biểu và lưu nháp</div>
+                </a>
+
+                <a class="quick-action-tile" href="teacher-analysis.html">
+                  <div class="qa-title">Xem phân tích</div>
+                  <div class="qa-desc">Theo dõi năng lực lớp theo từng chủ đề và nhóm cần hỗ trợ</div>
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <!-- Open Practices Progress -->
+          <section class="card" style="margin-top:22px;">
+            <div class="section-head">
+              <div>
+                <h2 class="section-title">Bài thực hành đang mở</h2>
+                <p class="section-sub">Tỷ lệ hoàn thành của lớp CSE122.01 theo từng bài thực hành.</p>
+              </div>
+              <a class="btn btn-outline btn-sm" href="teacher-practice-manage.html">Quản lý tất cả →</a>
+            </div>
+
+            <div class="open-practices-list" id="openPracticesList"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Notifications Modal -->
+  <div class="modal-backdrop" id="notifModal" role="dialog" aria-modal="true" aria-labelledby="notifTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="notifTitle">Thông báo Giảng viên (3)</h3>
+        <button class="modal-close" id="closeNotifModal" type="button" aria-label="Đóng">&times;</button>
+      </div>
+      <div class="notif-item">
+        <strong>Nguyễn Minh An</strong> vừa nộp bài <code>TH-W02</code> (5/5 bước hoàn thành).
+        <small>Hôm nay • 09:42 • CSE122.01</small>
+      </div>
+      <div class="notif-item">
+        <strong>Trần Đức Nam</strong> đã nộp lại bài <code>TH-P01</code> chờ duyệt lại.
+        <small>Hôm qua • 18:15 • CSE122.01</small>
+      </div>
+      <div class="notif-item">
+        Lớp <strong>CSE122.01</strong> có 5 sinh viên đạt điểm trung bình Excel dưới 6.0 cần hỗ trợ.
+        <small>Báo cáo tự động • Tuần 11</small>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/modules/teacher-store.js" defer></script>
+  <script src="../js/modules/teacher-dashboard.js" defer></script>
+</body>
+</html>

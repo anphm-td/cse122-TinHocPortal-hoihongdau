@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiết kế Bài giảng dạng Block – Giảng viên TinHocPortal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/teacher-common.css" />
+  <link rel="stylesheet" href="../css/teacher-lesson-manage.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Teacher Sidebar (THP 05) -->
+    <aside class="sidebar" id="sidebar">
+      <a href="../index.html" class="brand">
+        <div class="brand-mark">TH</div>
+        <span class="brand-name">TinHocPortal</span>
+      </a>
+
+      <div class="role-badge">GIẢNG VIÊN</div>
+
+      <nav class="nav-list" aria-label="Điều hướng Giảng viên">
+        <a class="nav-link" href="teacher-dashboard.html"><span class="nav-dot"></span>Tổng quan</a>
+        <a class="nav-link" href="teacher-practice-manage.html"><span class="nav-dot"></span>Bài thực hành</a>
+        <a class="nav-link active" href="teacher-lesson-manage.html"><span class="nav-dot"></span>Bài giảng</a>
+        <a class="nav-link" href="teacher-grading.html">
+          <span class="nav-dot"></span>Chấm bài
+          <span class="nav-pill" id="navGradingCount">6</span>
+        </a>
+        <a class="nav-link" href="teacher-analysis.html"><span class="nav-dot"></span>Phân tích</a>
+      </nav>
+
+      <div class="sidebar-utilities">
+        <button class="util-btn" type="button" data-open-notif>Thông báo <span class="badge b-info">3</span></button>
+        <a class="util-link" href="student-lesson-view.html">Xem như Sinh viên →</a>
+        <a class="util-link" href="../index.html">Đăng xuất</a>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" type="button">☰ Menu</button>
+          <span class="topbar-course"><strong>CSE122</strong> • Tin học đại cương</span>
+        </div>
+
+        <div class="topbar-account">
+          <button class="notif-badge-btn" type="button" data-open-notif>🔔 3 thông báo</button>
+          <div class="avatar-circle" aria-hidden="true">H</div>
+          <span class="account-name">Trần Thu Hà</span>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="content-inner">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">HỌC LIỆU BÀI GIẢNG • OCEAN BLOCK BUILDER</div>
+              <h1>Soạn bài giảng theo chương (dạng Block)</h1>
+              <p>Xây dựng bài giảng trực quan bằng các <strong>Block Tiêu đề</strong> và <strong>Block Nội dung</strong> với đầy đủ định dạng chữ, cỡ chữ, bảng biểu và đính kèm <strong>Ảnh hoặc Video minh họa</strong>.</p>
+            </div>
+            <div class="head-actions">
+              <a class="btn btn-outline" href="student-lesson-view.html">👁️ Xem trước bên Sinh viên →</a>
+            </div>
+          </div>
+
+        <!-- 0. CHAPTER MANAGER (RENAME / ADD / DELETE CHAPTERS) -->
+        <section class="card">
+          <div class="filter-bar" style="margin-bottom:12px;">
+            <div>
+              <h2 class="card-title" style="margin-bottom:2px;">Quản lý Chương học (Đặt tên / Thêm / Xóa chương)</h2>
+              <p style="font-size:12px; color:var(--text-secondary);">Mọi thay đổi tên chương hoặc xóa chương sẽ tự động đồng bộ sang trang Bài giảng của Sinh viên.</p>
+            </div>
+            <button class="btn btn-outline btn-sm" id="resetChaptersBtn" type="button">↺ Khôi phục 5 chương mặc định</button>
+          </div>
+
+          <div class="chapter-mgr-grid" id="chapterMgrList"></div>
+
+          <div class="chapter-add-bar">
+            <input id="newChapterTitle" type="text" placeholder="Tên chương mới (VD: Chương 6 • AI phổ thông)..." />
+            <input id="newChapterDepth" type="text" placeholder="Độ sâu (VD: 11.000m+)" />
+            <input id="newChapterBoss" type="text" placeholder="Trùm cuối (VD: Cá Voi Sát Thủ)" />
+            <select id="newChapterColor" aria-label="Màu tầng">
+              <option value="#0ea5e9">Xanh Sky</option>
+              <option value="#3b82f6">Xanh Blue</option>
+              <option value="#06b6d4">Xanh Cyan</option>
+              <option value="#14b8a6">Xanh Teal</option>
+              <option value="#8b5cf6">Tím Violet</option>
+              <option value="#f59e0b">Vàng Cam</option>
+            </select>
+            <button class="btn btn-primary btn-sm" id="addChapterBtn" type="button">+ Thêm chương</button>
+          </div>
+          <div class="status-banner" id="chapterBanner" aria-live="polite"></div>
+        </section>
+
+        <!-- 1. BLOCK EDITOR -->
+        <section class="card">
+          <div class="status-banner" id="importBanner" aria-live="polite" style="margin-top:0; margin-bottom:14px;"></div>
+          <form id="lessonForm" novalidate>
+            <div class="editor-grid">
+              <!-- Left: Metadata + Block List -->
+              <div>
+                <div class="form-row">
+                  <div class="field">
+                    <label for="chapterInput">Thuộc Chương / Tầng đại dương</label>
+                    <select id="chapterInput">
+                      <option value="1">Chương 1 • Tầng Mặt Trời (Tin văn phòng &amp; Ứng dụng)</option>
+                      <option value="2">Chương 2 • Tầng Chạng Vạng (Hệ điều hành)</option>
+                      <option value="3">Chương 3 • Tầng Nửa Đêm (Mạng &amp; Internet)</option>
+                      <option value="4">Chương 4 • Tầng Vực Thẳm (An toàn thông tin)</option>
+                      <option value="5">Chương 5 • Rãnh Mariana (Tư duy thuật toán)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="statusInput">Trạng thái</label>
+                    <select id="statusInput">
+                      <option value="published">Đã xuất bản (Hiện ngay ở trang Sinh viên)</option>
+                      <option value="hidden">Đang ẩn (Tạm ẩn khỏi Sinh viên)</option>
+                      <option value="pending">Đang chờ duyệt</option>
+                      <option value="archived">Lưu trữ</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="field">
+                    <label for="lessonTitleInput">Tên bài giảng *</label>
+                    <input id="lessonTitleInput" type="text" placeholder="VD: Trộn thư Mail Merge trong Word" required />
+                  </div>
+                  <div class="field">
+                    <label for="durationInput">Thời lượng</label>
+                    <input id="durationInput" type="text" value="15 phút" />
+                  </div>
+                </div>
+
+                <!-- Block Adder Toolbar -->
+                <div class="blocks-toolbar">
+                  <span style="font-size:13px; font-weight:700; color:#7dd3fc;">Cấu trúc các Block bài giảng (<span id="blockCountLabel" class="mono">0</span> block)</span>
+                  <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button class="btn btn-outline btn-sm" id="loadSampleBtn" type="button">✨ Nạp bài mẫu</button>
+                    <button class="btn btn-outline btn-sm" id="addHeadingBlockBtn" type="button">+ Block Tiêu đề</button>
+                    <button class="btn btn-primary btn-sm" id="addContentBlockBtn" type="button">+ Block Nội dung (Ảnh/Video)</button>
+                  </div>
+                </div>
+
+                <div class="blocks-list" id="blocksList"></div>
+              </div>
+
+              <!-- Right: Sonar Steps + Remember + Publish -->
+              <div>
+                <div class="field">
+                  <label>Hướng dẫn thao tác Menu — Sonar Ping &amp; Phím tắt</label>
+                  <div class="sonar-builder-list" id="sonarBuilderList"></div>
+                  <button class="btn btn-outline btn-sm" id="addSonarStepBtn" type="button">+ Thêm bước Sonar Ping</button>
+                </div>
+
+                <div class="field" style="margin-top:14px;">
+                  <label for="rememberInput">Hộp Ghi nhớ / Lỗi thường gặp</label>
+                  <textarea id="rememberInput" rows="3" placeholder="VD: Luôn dùng Preview Results trước khi Finish &amp; Merge..."></textarea>
+                </div>
+
+                <div style="display:flex; gap:10px; margin-top:16px; flex-wrap:wrap;">
+                  <button class="btn btn-primary" id="submitLessonBtn" type="submit" style="flex:1;">💾 Lưu &amp; Xuất bản bài giảng</button>
+                  <button class="btn btn-outline" id="resetEditorBtn" type="button">Làm mới</button>
+                </div>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <!-- 3. SAVED LESSONS TABLE -->
+        <section class="card">
+          <div class="filter-bar">
+            <div>
+              <h2 class="card-title" style="margin-bottom:2px;">Danh sách bài giảng Giảng viên đã thiết kế</h2>
+              <p style="font-size:12px; color:var(--text-secondary);">Chỉnh sửa, tạm ẩn khỏi Sinh viên hoặc xóa vĩnh viễn bài giảng đã thiết kế.</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <input id="searchSaved" type="search" placeholder="Tìm tên bài..." style="padding:7px 11px; border-radius:8px; border:1px solid var(--border); background:#071426; color:#fff; font-size:13px;" />
+              <select id="filterStatus" style="padding:7px 11px; border-radius:8px; border:1px solid var(--border); background:#071426; color:#fff; font-size:13px;">
+                <option value="all">Tất cả trạng thái</option>
+                <option value="published">Đã xuất bản</option>
+                <option value="hidden">Đang ẩn</option>
+                <option value="pending">Đang chờ</option>
+                <option value="archived">Lưu trữ</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="status-banner" id="savedLessonsBanner" aria-live="polite" style="margin-bottom:12px;"></div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tiêu đề bài giảng / Nguồn</th>
+                  <th>Chương</th>
+                  <th>Số Block</th>
+                  <th>Trạng thái</th>
+                  <th>Cập nhật</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="lessonsTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 4. EXISTING BUILT-IN LESSONS VISIBILITY MANAGER -->
+        <section class="card">
+          <div class="filter-bar">
+            <div>
+              <h2 class="card-title" style="margin-bottom:2px;">Quản lý ẩn / hiện các bài giảng đang có (<span id="builtinHiddenCount" class="mono">0</span> đang ẩn)</h2>
+              <p style="font-size:12px; color:var(--text-secondary);">Tạm ẩn hoặc mở lại các bài giảng mặc định theo từng chương — tự động đồng bộ sang trang Sinh viên.</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <input id="searchBuiltin" type="search" placeholder="Tìm bài giảng đang có..." style="padding:7px 11px; border-radius:8px; border:1px solid var(--border); background:#071426; color:#fff; font-size:13px;" />
+              <select id="filterBuiltinChapter" style="padding:7px 11px; border-radius:8px; border:1px solid var(--border); background:#071426; color:#fff; font-size:13px;">
+                <option value="all">Tất cả các chương</option>
+              </select>
+              <select id="filterBuiltinVis" style="padding:7px 11px; border-radius:8px; border:1px solid var(--border); background:#071426; color:#fff; font-size:13px;">
+                <option value="all">Tất cả</option>
+                <option value="visible">Đang hiện</option>
+                <option value="hidden">Đang ẩn</option>
+              </select>
+              <button class="btn btn-outline btn-sm" id="unhideAllBtn" type="button">👁️ Hiện lại tất cả</button>
+            </div>
+          </div>
+
+          <div class="status-banner" id="builtinBanner" aria-live="polite" style="margin-bottom:12px;"></div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Mã bài</th>
+                  <th>Tên bài giảng</th>
+                  <th>Chương</th>
+                  <th>Thời lượng</th>
+                  <th>Hiển thị</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="builtinTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Notifications Modal -->
+  <div class="modal-backdrop" id="notifModal" role="dialog" aria-modal="true" aria-labelledby="notifTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="notifTitle">Thông báo Giảng viên (3)</h3>
+        <button class="modal-close" id="closeNotifModal" type="button" aria-label="Đóng">&times;</button>
+      </div>
+      <div class="notif-item">
+        <strong>Nguyễn Minh An</strong> vừa nộp bài <code>TH-W02</code> (5/5 bước hoàn thành).
+        <small>Hôm nay • 09:42 • CSE122.01</small>
+      </div>
+      <div class="notif-item">
+        <strong>Trần Đức Nam</strong> đã nộp lại bài <code>TH-P01</code> chờ duyệt lại.
+        <small>Hôm qua • 18:15 • CSE122.01</small>
+      </div>
+      <div class="notif-item">
+        Lớp <strong>CSE122.01</strong> có 5 sinh viên đạt điểm trung bình Excel dưới 6.0 cần hỗ trợ.
+        <small>Báo cáo tự động • Tuần 11</small>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/modules/teacher-store.js" defer></script>
+  <script src="../js/modules/teacher-lesson-manage.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bảng điều khiển Sinh viên – TinHocPortal (CSE122)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/student-dashboard.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Sinh viên -->
+    <aside class="sidebar" id="sidebar">
+      <div>
+        <a href="../index.html" class="brand">
+          <div class="brand-mark">TH</div>
+          <div class="brand-name">TinHocPortal</div>
+        </a>
+        <div class="role-badge">🤿 SINH VIÊN • THÁM HIỂM</div>
+
+        <nav class="nav-list" aria-label="Điều hướng Sinh viên">
+          <a class="nav-item active" href="student-dashboard.html"><span class="nav-dot"></span>Tổng quan</a>
+          <a class="nav-item" href="#bang-tien-do"><span class="nav-dot"></span>Tiến độ 5 tầng</a>
+          <a class="nav-item" href="#bang-dang-lam"><span class="nav-dot"></span>Việc đang làm dở</a>
+          <a class="nav-item" href="#bang-can-lam"><span class="nav-dot"></span>Việc cần làm</a>
+          <a class="nav-item" href="../index.html"><span class="nav-dot"></span>Trang giới thiệu</a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="util-btn" id="themeToggleBtn" type="button">🌓 Đổi Sáng / Tối</button>
+        <a class="util-btn" href="../index.html">← Đăng xuất</a>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" type="button">☰ Menu</button>
+          <span class="course-crumb">CSE122 • Tin học đại cương • <strong id="topZoneLabel" style="color:var(--accent);">Tầng 2: Chạng Vạng</strong></span>
+        </div>
+
+        <div class="topbar-right">
+          <div class="zone-switcher" role="group" aria-label="Đổi màu theo 5 tầng đại dương">
+            <button class="zone-pill" data-zone="1" type="button">T1</button>
+            <button class="zone-pill active" data-zone="2" type="button">T2</button>
+            <button class="zone-pill" data-zone="3" type="button">T3</button>
+            <button class="zone-pill" data-zone="4" type="button">T4</button>
+            <button class="zone-pill" data-zone="5" type="button">T5</button>
+          </div>
+          <div class="user-chip">
+            <div class="avatar">A</div>
+            <span>Nguyễn Minh An</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">CHÀO MINH AN • TRANG CHỦ SINH VIÊN</div>
+            <h1>Nhật ký học tập &amp; Hành trình lặn biển</h1>
+            <p>Theo dõi tiến độ 5 tầng đại dương, quay lại ngay những bài đang làm dở và quản lý danh sách việc cần làm.</p>
+          </div>
+          <a class="btn btn-primary" href="#bang-dang-lam">Tiếp tục bài đang học dở ↓</a>
+        </div>
+
+        <!-- 4 KPI Cards -->
+        <section class="kpi-grid" aria-label="Chỉ số học tập nhanh">
+          <div class="kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Độ sâu khám phá</span><span class="kpi-dot" style="background:var(--z1)"></span></div>
+            <div class="kpi-val mono">1.450m</div>
+            <div class="kpi-sub">14 / 31 bài học đã hoàn thành</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Việc đang làm dở</span><span class="kpi-dot" style="background:var(--warning)"></span></div>
+            <div class="kpi-val mono" id="kpiInProgress">03</div>
+            <div class="kpi-sub">Bài giảng, thực hành &amp; đấu Trùm</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Việc cần làm</span><span class="kpi-dot" style="background:var(--danger)"></span></div>
+            <div class="kpi-val mono" id="kpiTodoCount">03</div>
+            <div class="kpi-sub">Nhiệm vụ chưa hoàn thành</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Trùm cuối đã hạ</span><span class="kpi-dot" style="background:var(--success)"></span></div>
+            <div class="kpi-val mono">1 / 5</div>
+            <div class="kpi-sub">Đã thắng Cá Mập Trắng Lớn</div>
+          </div>
+        </section>
+
+        <!-- BẢNG 1: TIẾN ĐỘ ĐANG HỌC -->
+        <section class="card" id="bang-tien-do">
+          <div class="card-head">
+            <div>
+              <h2>1. Bảng tiến độ đang học (5 Tầng Đại Dương)</h2>
+              <p class="card-sub">Theo dõi phần trăm hoàn thành từng chương và trạng thái Trùm cuối mỗi tầng.</p>
+            </div>
+            <div class="filter-chips" role="group" aria-label="Lọc tiến độ">
+              <button class="chip-btn active" type="button" data-progress-filter="all">Tất cả</button>
+              <button class="chip-btn" type="button" data-progress-filter="doing">Đang học</button>
+              <button class="chip-btn" type="button" data-progress-filter="done">Hoàn thành</button>
+              <button class="chip-btn" type="button" data-progress-filter="locked">Chưa mở</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Chương / Tầng đại dương</th>
+                  <th>Số bài</th>
+                  <th>Tiến độ</th>
+                  <th>Trùm cuối tầng</th>
+                  <th>Trạng thái</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="progressTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- BẢNG 2 & BẢNG 3 -->
+        <div class="two-col-grid">
+          <!-- BẢNG 2: VIỆC ĐANG LÀM DỞ -->
+          <section class="card" id="bang-dang-lam">
+            <div class="card-head">
+              <div>
+                <h2>2. Việc đang làm dở</h2>
+                <p class="card-sub">Các bài giảng, bài thực hành và trận đấu Trùm bạn chưa hoàn tất.</p>
+              </div>
+            </div>
+            <div class="inprogress-list" id="inProgressList"></div>
+          </section>
+
+          <!-- BẢNG 3: VIỆC CẦN LÀM -->
+          <section class="card" id="bang-can-lam">
+            <div class="card-head">
+              <div>
+                <h2>3. Việc cần làm</h2>
+                <p class="card-sub">Lịch nộp bài, bài cần sửa lại và mục tiêu tự học (lưu LocalStorage).</p>
+              </div>
+              <div class="filter-chips" role="group" aria-label="Lọc việc cần làm">
+                <button class="chip-btn active" type="button" data-todo-filter="all">Tất cả</button>
+                <button class="chip-btn" type="button" data-todo-filter="pending">Chưa xong</button>
+                <button class="chip-btn" type="button" data-todo-filter="done">Đã xong</button>
+              </div>
+            </div>
+
+            <form class="todo-form" id="todoForm" novalidate>
+              <input id="todoInput" type="text" placeholder="Thêm việc cần làm (VD: Ôn hàm VLOOKUP)..." />
+              <button class="btn btn-primary btn-sm" type="submit">+ Thêm</button>
+            </form>
+            <div class="form-error" id="todoError">Vui lòng nhập nội dung việc cần làm (ít nhất 3 ký tự).</div>
+
+            <div class="todo-list" id="todoList"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/modules/student-dashboard.js"></script>
+</body>
+</html>

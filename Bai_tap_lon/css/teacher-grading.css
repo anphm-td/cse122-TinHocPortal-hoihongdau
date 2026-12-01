@@ -1,0 +1,184 @@
+/* ==========================================================================
+   D21 • teacher_grading — Specific Layout Styles
+   ========================================================================== */
+
+.grading-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.filter-select {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(7, 20, 38, 0.85);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.filter-select:focus {
+  outline: none;
+  border-color: var(--teal-light);
+}
+
+.grading-layout {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.submission-queue-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sub-queue-card {
+  width: 100%;
+  text-align: left;
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.sub-queue-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--border-strong);
+}
+
+.sub-queue-card.active {
+  border-color: #38bdf8;
+  background: rgba(14, 165, 233, 0.16);
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.22);
+}
+
+.sub-card-badges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.sub-card-student {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.sub-card-meta {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* Detail Panel */
+.sub-detail-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.sub-detail-name {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 8px 0 3px;
+}
+
+.sub-detail-meta {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.submission-preview-box {
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: rgba(5, 16, 31, 0.78);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  margin-bottom: 20px;
+}
+
+.preview-box-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #7dd3fc;
+  margin-bottom: 12px;
+}
+
+.step-check-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.step-check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 13px;
+  color: #e2e8f0;
+}
+
+.step-check-icon {
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.step-check-icon.ok {
+  color: #34d399;
+}
+
+.step-check-icon.miss {
+  color: #fb7185;
+}
+
+.quick-feedback-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.qf-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  background: rgba(14, 165, 233, 0.08);
+  color: #bae6fd;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.qf-chip:hover {
+  border-color: #2dd4bf;
+  background: rgba(20, 184, 166, 0.18);
+}
+
+.grading-actions-bar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 1020px) {
+  .grading-layout {
+    grid-template-columns: 1fr;
+  }
+}

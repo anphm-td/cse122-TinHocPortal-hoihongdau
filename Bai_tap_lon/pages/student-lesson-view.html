@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài giảng (5 Tầng Đại Dương) – TinHocPortal CSE122</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/student-lesson-view.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar matching Figma D14 (240px) -->
+    <aside class="sidebar" id="sidebar">
+      <a href="../index.html" class="sidebar-brand">
+        <div class="brand-monogram">TH</div>
+        <span class="brand-wordmark">TinHocPortal</span>
+      </a>
+
+      <div class="role-badge">SINH VIÊN</div>
+
+      <nav class="role-nav" aria-label="Điều hướng Sinh viên">
+        <a class="nav-link" href="student-dashboard.html"><span class="nav-dot"></span>Tổng quan</a>
+        <a class="nav-link active" href="student-lesson-view.html"><span class="nav-dot"></span>Bài giảng</a>
+        <a class="nav-link" href="../demo-01.html"><span class="nav-dot"></span>Thực hành</a>
+        <a class="nav-link" href="student-quiz.html"><span class="nav-dot"></span>Trắc nghiệm</a>
+        <a class="nav-link" href="student-dashboard.html#bang-tien-do"><span class="nav-dot"></span>Kết quả</a>
+      </nav>
+
+      <div class="sidebar-utilities">
+        <a class="util-link" href="#thong-bao" onclick="alert('Bạn có 3 thông báo mới từ giảng viên CSE122!'); return false;">Thông báo</a>
+        <a class="util-link" href="student-dashboard.html">Cài đặt</a>
+        <a class="util-link" href="../index.html">Đăng xuất</a>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <!-- Topbar matching Figma D14 (72px + 5-Zone Depth Rail) -->
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" type="button">☰ Menu</button>
+          <span class="course-label">CSE122 • Tin học đại cương</span>
+
+          <div class="depth-rail" aria-label="Thanh đo độ sâu 5 tầng đại dương">
+            <div class="depth-zone-block">
+              <span class="depth-zone-title mono" id="railZoneLabel">TẦNG 1/5 · MẶT TRỜI</span>
+              <div class="depth-segments" id="depthSegments"></div>
+            </div>
+            <div class="rail-divider"></div>
+            <div class="depth-readout mono">
+              <span class="depth-num" id="railDepthNum">200m</span>
+              <span class="depth-max">/ 11.000m</span>
+            </div>
+            <div class="rail-divider"></div>
+            <div class="progress-readout">
+              <span class="progress-pct" id="railProgressPct">18%</span>
+              <span class="progress-count" id="railProgressCount">5/28 bài</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="topbar-account">
+          <span class="notif-badge">3 thông báo</span>
+          <div class="avatar-circle">A</div>
+          <span class="account-name">Nguyễn Minh An</span>
+        </div>
+      </header>
+
+      <!-- Ocean Background Page Content -->
+      <main class="page-content">
+        <div class="lesson-workspace">
+          <!-- Column 1: Lesson Outline (320px) -->
+          <aside class="lesson-outline" aria-label="Mục lục chương học">
+            <span class="outline-kicker">NỘI DUNG CHƯƠNG</span>
+            <select id="chapterSelect" class="chapter-select" aria-label="Chọn chương học"></select>
+
+            <div>
+              <div class="outline-progress-head">
+                <span>Tiến độ chương</span>
+                <strong id="outlineProgressPct" style="color:var(--accent);">83%</strong>
+              </div>
+              <div class="outline-progress-track">
+                <div class="outline-progress-fill" id="outlineProgressFill" style="width:83%;"></div>
+              </div>
+            </div>
+
+            <div class="outline-depth-box">
+              <span>Độ sâu tầng</span>
+              <strong class="mono" id="outlineDepthText">167m / 200m</strong>
+            </div>
+
+            <input id="outlineSearch" class="outline-search" type="search" placeholder="Tìm bài học trong chương..." />
+
+            <div class="outline-divider"></div>
+            <div class="outline-list" id="outlineList"></div>
+          </aside>
+
+          <!-- Column 2: Lesson Stage -->
+          <div style="min-width:0;">
+            <!-- Loading Skeleton -->
+            <div class="skeleton-card" id="loadingSkeleton" style="display:none;">
+              <div class="skeleton-bar" style="width:30%;"></div>
+              <div class="skeleton-bar" style="width:70%; height:26px;"></div>
+              <div class="skeleton-bar" style="width:100%; height:180px;"></div>
+              <div class="skeleton-bar" style="width:90%;"></div>
+            </div>
+
+            <section class="lesson-stage" id="stageContent">
+              <div class="breadcrumb" id="breadcrumbText">Chương 1  /  Bài 1  /  0m – 200m</div>
+
+              <div class="title-row">
+                <div>
+                  <h1 id="lessonTitle">Tổng quan máy tính &amp; Đơn vị dữ liệu</h1>
+                  <p class="title-meta" id="lessonMeta"></p>
+                </div>
+                <button class="boss-ready-badge" id="markDoneBadge" type="button">ĐÁNH DẤU HOÀN THÀNH</button>
+              </div>
+
+              <!-- Ocean Dark Blocks (Title Blocks & Content Blocks with optional Image/Video) -->
+              <div class="lesson-blocks-stack" id="lessonBlocksStack"></div>
+
+              <!-- Dark Ocean Sonar Ping Card -->
+              <section class="sonar-card-dark">
+                <div class="sonar-kicker">HOẠT ẢNH HƯỚNG DẪN MENU — SONAR PING</div>
+                <div class="sonar-steps" id="sonarStepsList"></div>
+                <p class="sonar-caption">Khi bấm vào từng bước, vòng sóng sonar sẽ phóng sáng tương ứng phím tắt cần nhớ.</p>
+              </section>
+
+              <!-- Alert • Ghi nhớ -->
+              <div class="alert-remember">
+                <strong>Ghi nhớ</strong>
+                <p id="rememberText"></p>
+              </div>
+
+              <!-- Lesson Footer matching Figma D14 -->
+              <div class="lesson-footer">
+                <button class="btn btn-dark" id="prevBtn" type="button">← Bài trước</button>
+                <button class="btn btn-ghost-link" id="feedbackBtn" type="button">Góp ý bài học</button>
+                <button class="btn btn-primary" id="nextBtn" type="button">Bài tiếp theo →</button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Feedback Modal -->
+  <div class="modal-backdrop" id="feedbackModal" role="dialog" aria-modal="true" aria-labelledby="fbTitle">
+    <div class="modal-box">
+      <h3 id="fbTitle">Góp ý bài học</h3>
+      <p style="font-size:13px; color:var(--text-secondary); margin-top:4px;">Gửi nhận xét hoặc câu hỏi chưa rõ để giảng viên bổ sung học liệu.</p>
+      <form id="feedbackForm" novalidate>
+        <textarea id="feedbackInput" placeholder="Nhập góp ý của bạn..."></textarea>
+        <div id="feedbackMsg" style="font-size:13px; margin-bottom:10px;"></div>
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button class="btn btn-dark" id="closeFeedbackBtn" type="button" style="height:40px;">Đóng</button>
+          <button class="btn btn-primary" type="submit" style="height:40px;">Gửi góp ý</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/modules/student-lesson-view.js"></script>
+</body>
+</html>
