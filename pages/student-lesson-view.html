@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 8 • Ôn tập Mail Merge • TinHocPortal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script src="../js/theme.js"></script>
+</head>
+<body data-role="student">
+<!-- SHELL:student — sửa qua design/snippet-shells.html -->
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar__brand">
+      <a class="logo logo--sm" href="index.html">
+        <span class="logo__mark">TH</span>
+        <span class="logo__name">TinHocPortal</span>
+      </a>
+      <span class="badge badge--info">SINH VIÊN</span>
+    </div>
+    <nav class="sidebar__nav" aria-label="Điều hướng sinh viên">
+      <a class="nav-item" href="student-dashboard.html"><span class="nav-item__dot"></span><span class="nav-item__label">Tổng quan</span></a>
+      <a class="nav-item nav-item--active" href="student-lesson-view.html" aria-current="page"><span class="nav-item__dot"></span><span class="nav-item__label">Bài giảng</span></a>
+      <a class="nav-item" href="student-practice-do.html"><span class="nav-item__dot"></span><span class="nav-item__label">Thực hành</span></a>
+      <a class="nav-item" href="student-quiz.html"><span class="nav-item__dot"></span><span class="nav-item__label">Kiểm tra</span></a>
+      <a class="nav-item" href="student-learning-results.html"><span class="nav-item__dot"></span><span class="nav-item__label">Kết quả</span></a>
+    </nav>
+    <div class="sidebar__utilities">
+      <a class="sidebar__utility" href="notifications.html">Thông báo</a>
+      <a class="sidebar__utility" href="settings.html">Cài đặt</a>
+      <a class="sidebar__utility" href="#logout-confirm">Đăng xuất</a>
+    </div>
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar">
+      <div class="topbar__context">
+        <span class="topbar__course">CSE122 • Tin học đại cương</span>
+        <div class="topbar__rail">
+          <div class="rail-zones">
+            <span class="rail-zones__label">CHƯƠNG 1 • BÀI 8/8</span>
+            <span class="rail-zones__bars" aria-hidden="true"><i class="is-active"></i><i></i><i></i><i></i><i></i></span>
+          </div>
+          <span class="topbar__rail-sep" aria-hidden="true"></span>
+          <span class="mono"><span class="mono-sky">200m</span> / 11.000m</span>
+          <span class="topbar__rail-sep" aria-hidden="true"></span>
+          <span><b class="mono-sky">100%</b> 8/8 bài</span>
+        </div>
+      </div>
+      <div class="topbar__account">
+        <a class="badge badge--info" href="notifications.html">3 thông báo</a>
+        <a class="topbar__user" href="#account-menu" aria-haspopup="true">
+          <span class="avatar">A</span>
+          <span class="topbar__name">Nguyễn Minh An</span>
+          <span class="topbar__chevron" aria-hidden="true">▼</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="main" class="page-content">
+
+      <!-- D26 • Bài học theo chương -->
+      <div id="state-chapter-list" class="state">
+        <div class="stack" style="gap: var(--sp-4);">
+          <p class="page-head__eyebrow">Lộ trình học tập</p>
+          <h1 class="page-title">Bạn muốn học bài nào?</h1>
+          <p class="page-sub">5 chương • 31 bài giảng • Chọn một bài để học tiếp hoặc ôn lại.</p>
+          <div class="field">
+            <label class="field__label" for="lesson-search">Tìm bài học</label>
+            <input class="field__input" id="lesson-search" type="search" placeholder="Nhập tên bài hoặc kỹ năng, ví dụ: Mail Merge">
+          </div>
+          <div class="filter-row" role="group" aria-label="Lọc nội dung">
+            <a class="btn btn--secondary is-on" href="#" aria-pressed="true">Tất cả chương</a>
+            <a class="btn btn--secondary" href="#">Chưa hoàn thành</a>
+            <a class="btn btn--secondary" href="#">Đã hoàn thành</a>
+          </div>
+
+          <section class="chapter-card" aria-labelledby="ch1-title">
+            <h2 id="ch1-title" class="chapter-card__title">Chương 1 • Tin học văn phòng</h2>
+            <p class="chapter-card__desc">8/8 bài giảng hoàn thành • Cần đạt kiểm tra cuối chương để mở chương 2.</p>
+            <div class="stack" style="gap: var(--sp-1);">
+              <div class="lesson-row">
+                <span class="lesson-row__num">01</span>
+                <span class="lesson-row__title">Giới thiệu bộ Office</span>
+                <span class="badge badge--info">Đã học</span>
+                <a class="btn btn--secondary" href="#">Ôn lại</a>
+              </div>
+              <div class="lesson-row">
+                <span class="lesson-row__num">02</span>
+                <span class="lesson-row__title">Word: Styles và định dạng</span>
+                <span class="badge badge--info">Đã học</span>
+                <a class="btn btn--secondary" href="#">Ôn lại</a>
+              </div>
+              <div class="lesson-row">
+                <span class="lesson-row__num">03</span>
+                <span class="lesson-row__title">Word: Bảng biểu và mục lục</span>
+                <span class="badge badge--info">Đã học</span>
+                <a class="btn btn--secondary" href="#">Ôn lại</a>
+              </div>
+              <div class="lesson-row">
+                <span class="lesson-row__num">04</span>
+                <span class="lesson-row__title">Word: Mail Merge thư mời</span>
+                <span class="badge badge--info">Đã học</span>
+                <a class="btn btn--secondary" href="#">Ôn lại</a>
+              </div>
+              <div class="lesson-row">
+                <span class="lesson-row__num">05</span>
+                <span class="lesson-row__title">Excel: Hàm và biểu đồ</span>
+                <span class="badge badge--info">Đã học</span>
+                <a class="btn btn--secondary" href="#">Ôn lại</a>
+              </div>
+              <div class="lesson-row">
+                <span class="lesson-row__num">06</span>
+                <span class="lesson-row__title">PowerPoint: Thuyết trình hiệu quả</span>
+                <span class="badge badge--info">Đã học</span>
+                <a class="btn btn--secondary" href="#">Ôn lại</a>
+              </div>
+              <div class="lesson-row">
+                <span class="lesson-row__num">07</span>
+                <span class="lesson-row__title">Email, Cloud và trình duyệt</span>
+                <span class="badge badge--info">Đã học</span>
+                <a class="btn btn--secondary" href="#">Ôn lại</a>
+              </div>
+              <div class="lesson-row">
+                <span class="lesson-row__num">08</span>
+                <span class="lesson-row__title">Ôn tập: Mail Merge trước kiểm tra</span>
+                <span class="badge badge--info">Ôn tập</span>
+                <a class="btn btn--primary" href="#">Học tiếp</a>
+              </div>
+            </div>
+            <a class="btn btn--primary chapter-card__cta" href="student-quiz.html">Làm kiểm tra chương 1</a>
+          </section>
+
+          <section class="chapter-card chapter-card--locked">
+            <h2 class="chapter-card__title">Chương 2 • Hệ điều hành &amp; Máy tính</h2>
+            <p class="chapter-card__desc">Chưa mở • Hoàn thành và đạt kiểm tra chương trước để tiếp tục.</p>
+          </section>
+          <section class="chapter-card chapter-card--locked">
+            <h2 class="chapter-card__title">Chương 3 • Mạng máy tính &amp; Internet</h2>
+            <p class="chapter-card__desc">Chưa mở • Hoàn thành và đạt kiểm tra chương trước để tiếp tục.</p>
+          </section>
+          <section class="chapter-card chapter-card--locked">
+            <h2 class="chapter-card__title">Chương 4 • An toàn &amp; Bảo mật</h2>
+            <p class="chapter-card__desc">Chưa mở • Hoàn thành và đạt kiểm tra chương trước để tiếp tục.</p>
+          </section>
+          <section class="chapter-card chapter-card--locked">
+            <h2 class="chapter-card__title">Chương 5 • Tư duy thuật toán</h2>
+            <p class="chapter-card__desc">Chưa mở • Hoàn thành và đạt kiểm tra chương trước để tiếp tục.</p>
+          </section>
+          <p><a class="text-secondary" href="#">← Về bài học hiện tại</a></p>
+        </div>
+      </div>
+
+      <!-- D14 • student_lesson_view -->
+      <div class="page-default stack">
+        <div class="lesson-layout">
+          <aside class="lesson-outline" aria-label="Nội dung chương">
+            <p class="lesson-outline__eyebrow">NỘI DUNG CHƯƠNG</p>
+            <p class="lesson-outline__title">Chương 1 • Tin học văn phòng</p>
+            <div class="prog-row">
+              <div class="prog-row__head"><span>Tiến độ chương</span><span class="prog-row__value value--sky">8/8</span></div>
+              <div class="prog-row__track"><span class="prog-row__fill prog-row__fill--sky" style="width: 100%;"></span></div>
+            </div>
+            <span class="badge badge--info">TẦNG 0–200m • CÁ MẬP TRẮNG LỚN</span>
+            <div class="lesson-outline__rule" role="separator"></div>
+            <nav class="outline-list" aria-label="Danh sách bài trong chương">
+              <a class="outline-lesson" href="#"><span class="outline-lesson__num">01</span>Giới thiệu bộ Office</a>
+              <a class="outline-lesson" href="#"><span class="outline-lesson__num">02</span>Word: Styles và định dạng</a>
+              <a class="outline-lesson" href="#"><span class="outline-lesson__num">03</span>Word: Bảng biểu và mục lục</a>
+              <a class="outline-lesson" href="#"><span class="outline-lesson__num">04</span>Word: Mail Merge thư mời</a>
+              <a class="outline-lesson" href="#"><span class="outline-lesson__num">05</span>Excel: Hàm và biểu đồ</a>
+              <a class="outline-lesson" href="#"><span class="outline-lesson__num">06</span>PowerPoint: Thuyết trình hiệu quả</a>
+              <a class="outline-lesson" href="#"><span class="outline-lesson__num">07</span>Email, Cloud và trình duyệt</a>
+              <a class="outline-lesson outline-lesson--current" href="#" aria-current="location"><span class="outline-lesson__num">08</span>Ôn tập: Mail Merge trước kiểm tra</a>
+            </nav>
+            <div class="outline-group">
+              <a class="kmap-link" href="#state-chapter-list">
+                <span>Xem bài học theo chương</span>
+                <span class="kmap-link__arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </aside>
+
+          <article class="lesson-stage">
+            <p class="lesson-breadcrumb">Chương 1 / Bài 8 / Ôn tập</p>
+            <div class="lesson-title-row">
+              <h1 class="page-title">Ôn tập: Mail Merge trước kiểm tra</h1>
+              <span class="badge badge--warning">Cần đạt kiểm tra cuối chương</span>
+            </div>
+            <div class="video-player">
+              <span class="video-player__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+              <p class="video-player__caption">Video • Ôn tập Mail Merge trước kiểm tra</p>
+              <p class="video-player__time">12:04</p>
+            </div>
+            <section class="reading-card" aria-label="Tóm tắt bài học">
+              <h3>Mail Merge — tóm tắt 5 bước</h3>
+              <p>Mail Merge tạo nhiều thư mời từ một mẫu văn bản và một danh sách dữ liệu trong Excel. Quy trình chuẩn gồm:</p>
+              <ul>
+                <li><b>Mailings → Start Mail Merge → Letters.</b> Chọn kiểu tài liệu cần trộn.</li>
+                <li><b>Select Recipients → Use an Existing List…</b> Kết nối tệp Excel chứa danh sách sinh viên.</li>
+                <li><b>Insert Merge Field.</b> Chèn trường Họ tên và Lớp vào mẫu thư.</li>
+                <li><b>Preview Results.</b> Xem trước dữ liệu trên từng thư để phát hiện lỗi định dạng.</li>
+                <li><b>Finish &amp; Merge.</b> Hoàn tất trộn và in hoặc lưu tệp mới.</li>
+              </ul>
+            </section>
+            <div class="alert alert--info">
+              <p class="alert__title">Ghi nhớ</p>
+              <p class="alert__text">Luôn chạy Preview Results trước khi Finish &amp; Merge — đây là thao tác thường ra trong kiểm tra cuối chương.</p>
+            </div>
+            <div class="lesson-footer">
+              <a class="btn btn--secondary" href="#">← Bài trước: Mail Merge thư mời</a>
+              <a class="btn btn--primary" href="student-practice-do.html">Mở thực hành TH-W02 →</a>
+            </div>
+          </article>
+        </div>
+
+        <a class="kmap-link" href="student-dashboard.html#state-kmap">
+          <span>Xem sơ đồ kiến thức chương 1</span>
+          <span class="kmap-link__arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- Menu tài khoản -->
+<div id="account-menu" class="overlay overlay--menu">
+  <a class="overlay__backdrop" href="#" aria-label="Đóng menu tài khoản"></a>
+  <div class="account-menu" role="dialog" aria-label="Menu tài khoản Nguyễn Minh An">
+    <div class="account-menu__head">
+      <div>
+        <p class="account-menu__name">Nguyễn Minh An</p>
+        <p class="account-menu__meta">Sinh viên • CSE122.01</p>
+        <p class="account-menu__meta">minhan@example.com</p>
+      </div>
+      <a class="account-menu__close" href="#" aria-label="Đóng menu tài khoản">×</a>
+    </div>
+    <div class="account-menu__sep" role="separator"></div>
+    <a class="account-menu__item" href="profile.html">Hồ sơ cá nhân</a>
+    <a class="account-menu__item" href="settings.html">Cài đặt trải nghiệm</a>
+    <a class="account-menu__item" href="notifications.html">Thông báo (2 chưa đọc)</a>
+    <a class="account-menu__item" href="student-account.html">Trợ giúp</a>
+    <div class="account-menu__sep" role="separator"></div>
+    <a class="account-menu__item account-menu__item--danger" href="#logout-confirm">Đăng xuất</a>
+  </div>
+</div>
+
+<!-- Xác nhận đăng xuất -->
+<div id="logout-confirm" class="overlay">
+  <a class="overlay__backdrop" href="#" aria-label="Đóng hộp thoại"></a>
+  <div class="modal modal--logout" role="dialog" aria-modal="true" aria-labelledby="logout-title">
+    <div class="modal__head">
+      <h2 id="logout-title" class="modal__title">Đăng xuất khỏi tài khoản?</h2>
+      <p class="modal__name">Nguyễn Minh An • Sinh viên</p>
+      <p class="modal__text">Hãy lưu bài đang làm trước khi đăng xuất.</p>
+    </div>
+    <div class="modal__actions modal__actions--column">
+      <a class="btn btn--primary w-full" href="login.html">Đăng xuất</a>
+      <a class="btn btn--secondary w-full" href="#">Ở lại</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

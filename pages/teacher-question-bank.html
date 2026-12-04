@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ngân hàng câu hỏi • TinHocPortal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script src="../js/theme.js"></script>
+</head>
+<body data-role="teacher">
+<!-- SHELL:teacher — sửa qua design/snippet-shells.html -->
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar__brand">
+      <a class="logo logo--sm" href="index.html">
+        <span class="logo__mark">TH</span>
+        <span class="logo__name">TinHocPortal</span>
+      </a>
+      <span class="badge badge--info">GIẢNG VIÊN</span>
+    </div>
+    <nav class="sidebar__nav" aria-label="Điều hướng giảng viên">
+      <a class="nav-item nav-item--active" href="teacher-dashboard.html" aria-current="page"><span class="nav-item__dot"></span><span class="nav-item__label">Tổng quan</span></a>
+      <a class="nav-item" href="teacher-practice-manage.html"><span class="nav-item__dot"></span><span class="nav-item__label">Bài thực hành</span></a>
+      <a class="nav-item" href="teacher-lesson-manage.html"><span class="nav-item__dot"></span><span class="nav-item__label">Bài giảng</span></a>
+      <a class="nav-item" href="teacher-grading.html"><span class="nav-item__dot"></span><span class="nav-item__label">Chấm bài</span></a>
+      <a class="nav-item" href="teacher-analysis.html"><span class="nav-item__dot"></span><span class="nav-item__label">Phân tích</span></a>
+    </nav>
+    <div class="sidebar__utilities">
+      <a class="sidebar__utility" href="notifications.html">Thông báo</a>
+      <a class="sidebar__utility" href="settings.html">Cài đặt</a>
+      <a class="sidebar__utility" href="#logout-confirm">Đăng xuất</a>
+    </div>
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar">
+      <div class="topbar__context">
+        <span class="topbar__course">CSE122 • Tin học đại cương</span>
+        <span class="topbar__rail-sep" aria-hidden="true"></span>
+        <span class="mono">LỚP CSE122.01</span>
+        <span class="topbar__rail-sep" aria-hidden="true"></span>
+        <span><b class="mono-sky">12 bài</b> chờ chấm</span>
+      </div>
+      <div class="topbar__account">
+        <a class="badge badge--info" href="notifications.html">3 thông báo</a>
+        <span class="row" style="gap: var(--sp-2);">
+          <span class="stat-dot stat-dot--warning" aria-hidden="true"></span>
+          <span class="topbar__course">Cần xử lý hôm nay</span>
+        </span>
+        <a class="topbar__user" href="#account-menu" aria-haspopup="true">
+          <span class="avatar">H</span>
+          <span class="topbar__name">Trần Thu Hà</span>
+          <span class="topbar__chevron" aria-hidden="true">▼</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="main" class="page-content">
+      <!-- D39 • teacher_question_bank -->
+      <div class="stack">
+        <div class="quick-nav qbank-quick-nav" role="navigation" aria-label="Đi tới nhanh">
+          <a class="btn btn--secondary" href="teacher-my-classes.html">Lớp của tôi</a>
+          <a class="btn btn--secondary" href="teacher-assign-practice.html">Giao bài cho lớp</a>
+          <a class="btn btn--secondary" href="teacher-question-bank.html" aria-current="page">Ngân hàng câu hỏi</a>
+        </div>
+
+        <div class="page-head">
+          <p class="page-head__eyebrow">Học liệu kiểm tra</p>
+          <h1 class="page-head__title">Ngân hàng câu hỏi</h1>
+          <p class="page-head__desc">Soạn câu hỏi, xác định đáp án đúng và giải thích để sinh viên hiểu lỗi sai.</p>
+        </div>
+
+        <section class="qbank-card" aria-labelledby="qbank-filter-title">
+          <h2 id="qbank-filter-title" class="sr-only">Lọc câu hỏi theo chương và chủ đề</h2>
+          <div class="qbank-grid2">
+            <div class="field">
+              <label class="field__label" for="qbank-chapter">Chương học</label>
+              <select class="field__input" id="qbank-chapter" name="chapter">
+                <option value="ch1" selected>Chương 1 • Tin học văn phòng</option>
+                <option value="ch2">Chương 2 • Bảng tính Excel</option>
+                <option value="ch3">Chương 3 • Trình chiếu PowerPoint</option>
+                <option value="ch4">Chương 4 • Internet và An toàn số</option>
+                <option value="ch5">Chương 5 • Tư duy dữ liệu</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="qbank-topic">Chủ đề</label>
+              <select class="field__input" id="qbank-topic" name="topic">
+                <option value="mail-merge" selected>Word • Mail Merge</option>
+                <option value="styles">Word • Styles và định dạng</option>
+                <option value="toc">Word • Mục lục tự động</option>
+              </select>
+            </div>
+          </div>
+          <div class="qbank-summary">
+            <p class="qbank-summary__title">Đang chọn: Kiểm tra dữ liệu trước khi hoàn tất Mail Merge</p>
+            <p class="qbank-summary__meta">Một đáp án đúng • Dùng trong kiểm tra cuối chương 1 • Đã có giải thích</p>
+          </div>
+        </section>
+
+        <section class="qbank-card" aria-labelledby="qbank-editor-title">
+          <h2 id="qbank-editor-title" class="qbank-card__title">Nội dung câu hỏi</h2>
+
+          <div class="field">
+            <label class="field__label" for="qbank-question">Câu hỏi bắt buộc</label>
+            <input class="field__input" id="qbank-question" name="question" type="text" value="Trước khi hoàn tất Mail Merge, thao tác nào giúp kiểm tra dữ liệu trên từng thư?" required>
+          </div>
+
+          <div class="qbank-options">
+            <div class="field">
+              <label class="field__label" for="qbank-opt-a">Đáp án A</label>
+              <input class="field__input" id="qbank-opt-a" name="option-a" type="text" value="Chọn Finish &amp; Merge ngay" required>
+            </div>
+            <div class="field">
+              <label class="field__label" for="qbank-opt-b">Đáp án B • ĐÚNG</label>
+              <input class="field__input" id="qbank-opt-b" name="option-b" type="text" value="Chọn Preview Results" required>
+            </div>
+            <div class="field">
+              <label class="field__label" for="qbank-opt-c">Đáp án C</label>
+              <input class="field__input" id="qbank-opt-c" name="option-c" type="text" value="Đóng tệp dữ liệu Excel" required>
+            </div>
+            <div class="field">
+              <label class="field__label" for="qbank-opt-d">Đáp án D</label>
+              <input class="field__input" id="qbank-opt-d" name="option-d" type="text" value="Xóa các Merge Field" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="qbank-correct">Đáp án đúng</label>
+            <select class="field__input" id="qbank-correct" name="correct">
+              <option value="A">A • Chọn Finish &amp; Merge ngay</option>
+              <option value="B" selected>B • Chọn Preview Results</option>
+              <option value="C">C • Đóng tệp dữ liệu Excel</option>
+              <option value="D">D • Xóa các Merge Field</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="qbank-explain">Giải thích bắt buộc</label>
+            <input class="field__input" id="qbank-explain" name="explain" type="text" value="Preview Results giúp xem trước dữ liệu trên từng thư trước khi hoàn tất." required>
+          </div>
+
+          <p class="qbank-hint">Điều kiện lưu: nội dung câu hỏi, đủ 4 phương án, đúng 1 đáp án và có giải thích.</p>
+
+          <div class="qbank-actions">
+            <a class="btn btn--secondary" href="teacher-my-classes.html">Về lớp của tôi</a>
+            <a class="btn btn--primary" href="#modal-saved">Lưu câu hỏi</a>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- D40 • Đã lưu câu hỏi -->
+<div id="modal-saved" class="overlay">
+  <a class="overlay__backdrop" href="#" aria-label="Đóng hộp thoại"></a>
+  <div class="modal modal--saved" role="dialog" aria-modal="true" aria-labelledby="modal-saved-title">
+    <a class="modal__close" href="#" aria-label="Đóng hộp thoại">×</a>
+    <div class="modal__head">
+      <h2 id="modal-saved-title" class="modal__title">Đã lưu câu hỏi</h2>
+      <p class="modal__text">Câu hỏi Mail Merge đã được lưu cùng đáp án B và phần giải thích. Bạn có thể quay lại để chỉnh sửa.</p>
+    </div>
+    <div class="modal__actions">
+      <a class="btn btn--primary" href="#">Về ngân hàng câu hỏi</a>
+    </div>
+  </div>
+</div>
+
+<!-- Menu tài khoản (giảng viên) -->
+<div id="account-menu" class="overlay overlay--menu">
+  <a class="overlay__backdrop" href="#" aria-label="Đóng menu tài khoản"></a>
+  <div class="account-menu" role="dialog" aria-label="Menu tài khoản Trần Thu Hà">
+    <div class="account-menu__head">
+      <div>
+        <p class="account-menu__name">Trần Thu Hà</p>
+        <p class="account-menu__meta">Giảng viên • Bộ môn Tin</p>
+        <p class="account-menu__meta">ha.tran@example.com</p>
+      </div>
+      <a class="account-menu__close" href="#" aria-label="Đóng menu tài khoản">×</a>
+    </div>
+    <div class="account-menu__sep" role="separator"></div>
+    <a class="account-menu__item" href="profile.html">Hồ sơ cá nhân</a>
+    <a class="account-menu__item" href="settings.html">Cài đặt trải nghiệm</a>
+    <a class="account-menu__item" href="notifications.html">Thông báo (3)</a>
+    <a class="account-menu__item" href="teacher-account.html">Trợ giúp</a>
+    <div class="account-menu__sep" role="separator"></div>
+    <a class="account-menu__item account-menu__item--danger" href="#logout-confirm">Đăng xuất</a>
+  </div>
+</div>
+
+<!-- Xác nhận đăng xuất (giảng viên) -->
+<div id="logout-confirm" class="overlay">
+  <a class="overlay__backdrop" href="#" aria-label="Đóng hộp thoại"></a>
+  <div class="modal modal--logout" role="dialog" aria-modal="true" aria-labelledby="logout-title">
+    <div class="modal__head">
+      <h2 id="logout-title" class="modal__title">Đăng xuất khỏi tài khoản?</h2>
+      <p class="modal__name">Trần Thu Hà • Giảng viên</p>
+      <p class="modal__text">Hãy kiểm tra hàng chờ chấm bài trước khi đăng xuất.</p>
+    </div>
+    <div class="modal__actions modal__actions--column">
+      <a class="btn btn--primary w-full" href="login.html">Đăng xuất</a>
+      <a class="btn btn--secondary w-full" href="#">Ở lại</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

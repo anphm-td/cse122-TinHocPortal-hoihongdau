@@ -1,0 +1,15 @@
+Figma: TinHocPortal (final)
+URL: https://www.figma.com/design/WfhwBY0ihyqa9XG7y4GZEz/TinHocPortal--final-
+File key: WfhwBY0ihyqa9XG7y4GZEz
+Cập nhật: 2026-12-02
+
+Canvas chính:
+- 12:31 THP • 01 Foundations — màu, typography, component (12:82, 12:128)
+- 12:32 THP • 02 Desktop • Shared — D01–D09 + D41–D43 + modal tài khoản
+- 12:33 THP • 03 Desktop • Guest — D10–D12
+- 12:34 THP • 04 Desktop • Student — D13–D17, D26–D35, D46
+- 12:35 THP • 05 Desktop • Teacher — D18–D22, D36–D40
+- 12:36 THP • 06 Desktop • Admin — D23–D25, D44–D45
+- 12:37 THP • 07 Mobile — M01–M07 (chuẩn responsive.css)
+
+Bảng frame ↔ tệp pages/ xem docs/screen-list.md.

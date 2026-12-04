@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snippet shells — TinHocPortal (file tham chiếu)</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script src="../js/theme.js"></script>
+</head>
+<body>
+<!--
+  design/snippet-shells.html — 6 khối shell chuẩn của TinHocPortal (phase 1, không JS).
+  Cách dùng: copy nguyên khối vào trang tương ứng, rồi:
+    - đổi href logo cho đúng cấp thư mục (trang trong pages/ giữ nguyên "index.html")
+    - sửa mục nav đang active: thêm class "nav-item--active" + aria-current="page"
+    - sửa nhãn rail trên topbar (CHƯƠNG X • ...) theo từng trang student
+  LƯU Ý: các id trùng nhau (#account-menu, #logout-confirm) chỉ hợp lệ khi khối đã được
+  dán vào từng trang riêng — trong file tham chiếu này chúng được lặp lại có chủ đích.
+-->
+
+<!-- ============================================================
+     1. SHELL:site-header — dùng cho: index.html, visitor-* , 403, 404
+     ============================================================ -->
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href="index.html">
+      <span class="logo__mark" aria-hidden="true">TH</span>
+      <span class="logo__name">TinHocPortal</span>
+    </a>
+    <nav class="site-nav" aria-label="Điều hướng công khai">
+      <a href="visitor-course-overview.html">Chương trình</a>
+      <a href="index.html#cach-hoc">Cách học</a>
+      <a href="visitor-topic-feedback.html">Góp ý</a>
+    </nav>
+    <div class="site-header__actions">
+      <a class="btn btn--outline" href="login.html">Đăng nhập</a>
+      <a class="btn btn--primary" href="register.html">Đăng ký</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================
+     1b. SHELL:site-footer — đi kèm site-header ở các trang public
+     ============================================================ -->
+<footer class="site-footer">
+  <div class="container">
+    <a class="logo logo--sm" href="index.html">
+      <span class="logo__mark" aria-hidden="true">TH</span>
+      <span class="logo__name">TinHocPortal</span>
+    </a>
+    <p class="site-footer__note">Học Tin học qua trải nghiệm thực hành • CSE122</p>
+  </div>
+</footer>
+
+<!-- ============================================================
+     2. SHELL:auth-header — dùng cho: login, register, forgot-password,
+        reset-password, reset-password-success, reset-password-expired
+     ============================================================ -->
+<header class="auth-header">
+  <div class="container">
+    <a class="logo" href="index.html">
+      <span class="logo__mark" aria-hidden="true">TH</span>
+      <span class="logo__name">TinHocPortal</span>
+    </a>
+    <a class="btn btn--ghost" href="index.html">Về trang chủ</a>
+  </div>
+</header>
+
+<!-- ============================================================
+     3. SHELL:student — dùng cho 7 trang student-*
+        body: <body data-role="student">
+        Đổi per page:
+          - nav-item--active + aria-current trên đúng mục
+            (Tổng quan / Bài giảng / Thực hành / Kiểm tra / Kết quả)
+          - rail-zones__label: "CHƯƠNG 1 • <TÊN TRANG>"
+        Khối .page-content giữ nguyên vị trí; nội dung trang thay phần bên trong.
+        Overlay account-menu + logout-confirm đặt CUỐI <body>, sau .app-shell.
+     ============================================================ -->
+<body data-role="student">
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar__brand">
+      <a class="logo logo--sm" href="index.html">
+        <span class="logo__mark">TH</span>
+        <span class="logo__name">TinHocPortal</span>
+      </a>
+      <span class="badge badge--info">SINH VIÊN</span>
+    </div>
+    <nav class="sidebar__nav" aria-label="Điều hướng sinh viên">
+      <a class="nav-item" href="student-dashboard.html"><span class="nav-item__dot"></span><span class="nav-item__label">Tổng quan</span></a>
+      <a class="nav-item" href="student-lesson-view.html"><span class="nav-item__dot"></span><span class="nav-item__label">Bài giảng</span></a>
+      <a class="nav-item" href="student-practice-do.html"><span class="nav-item__dot"></span><span class="nav-item__label">Thực hành</span></a>
+      <a class="nav-item" href="student-quiz.html"><span class="nav-item__dot"></span><span class="nav-item__label">Kiểm tra</span></a>
+      <a class="nav-item" href="student-learning-results.html"><span class="nav-item__dot"></span><span class="nav-item__label">Kết quả</span></a>
+    </nav>
+    <div class="sidebar__utilities">
+      <a class="sidebar__utility" href="notifications.html">Thông báo</a>
+      <a class="sidebar__utility" href="settings.html">Cài đặt</a>
+      <a class="sidebar__utility" href="#logout-confirm">Đăng xuất</a>
+    </div>
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar">
+      <div class="topbar__context">
+        <span class="topbar__course">CSE122 • Tin học đại cương</span>
+        <div class="topbar__rail">
+          <div class="rail-zones">
+            <span class="rail-zones__label">CHƯƠNG 1 • TỔNG QUAN</span>
+            <span class="rail-zones__bars" aria-hidden="true"><i class="is-active"></i><i></i><i></i><i></i><i></i></span>
+          </div>
+          <span class="topbar__rail-sep" aria-hidden="true"></span>
+          <span class="mono"><span class="mono-sky">200m</span> / 11.000m</span>
+          <span class="topbar__rail-sep" aria-hidden="true"></span>
+          <span><b class="mono-sky">26%</b> 8/31 bài</span>
+        </div>
+      </div>
+      <div class="topbar__account">
+        <a class="badge badge--info" href="notifications.html">3 thông báo</a>
+        <a class="topbar__user" href="#account-menu" aria-haspopup="true">
+          <span class="avatar">A</span>
+          <span class="topbar__name">Nguyễn Minh An</span>
+          <span class="topbar__chevron" aria-hidden="true">▼</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="main" class="page-content">
+      <!-- Trạng thái :target (nếu có) đặt TRƯỚC .page-default trong main -->
+    </main>
+  </div>
+</div>
+
+<!-- Menu tài khoản -->
+<div id="account-menu" class="overlay overlay--menu">
+  <a class="overlay__backdrop" href="#" aria-label="Đóng menu tài khoản"></a>
+  <div class="account-menu" role="dialog" aria-label="Menu tài khoản Nguyễn Minh An">
+    <div class="account-menu__head">
+      <div>
+        <p class="account-menu__name">Nguyễn Minh An</p>
+        <p class="account-menu__meta">Sinh viên • CSE122.01</p>
+        <p class="account-menu__meta">minhan@example.com</p>
+      </div>
+      <a class="account-menu__close" href="#" aria-label="Đóng menu tài khoản">×</a>
+    </div>
+    <div class="account-menu__sep" role="separator"></div>
+    <a class="account-menu__item" href="profile.html">Hồ sơ cá nhân</a>
+    <a class="account-menu__item" href="settings.html">Cài đặt trải nghiệm</a>
+    <a class="account-menu__item" href="notifications.html">Thông báo (2 chưa đọc)</a>
+    <a class="account-menu__item" href="student-account.html">Trợ giúp</a>
+    <div class="account-menu__sep" role="separator"></div>
+    <a class="account-menu__item account-menu__item--danger" href="#logout-confirm">Đăng xuất</a>
+  </div>
+</div>
+
+<!-- Xác nhận đăng xuất -->
+<div id="logout-confirm" class="overlay">
+  <a class="overlay__backdrop" href="#" aria-label="Đóng hộp thoại"></a>
+  <div class="modal modal--logout" role="dialog" aria-modal="true" aria-labelledby="logout-title">
+    <div class="modal__head">
+      <h2 id="logout-title" class="modal__title">Đăng xuất khỏi tài khoản?</h2>
+      <p class="modal__name">Nguyễn Minh An • Sinh viên</p>
+      <p class="modal__text">Hãy lưu bài đang làm trước khi đăng xuất.</p>
+    </div>
+    <div class="modal__actions modal__actions--column">
+      <a class="btn btn--primary w-full" href="login.html">Đăng xuất</a>
+      <a class="btn btn--secondary w-full" href="#">Ở lại</a>
+    </div>
+  </div>
+</div>
+</body>
+
+<!-- ============================================================
+     4. SHELL:teacher — dùng cho 9 trang teacher-*
+        body: <body data-role="teacher">  (shell giữ màu nền chung #0a1d32)
+        Nav active: Tổng quan / Bài thực hành / Bài giảng / Chấm bài / Phân tích
+        Topbar không có depth rail — hiển thị lớp + số bài chờ chấm.
+        Các trang phụ (my-classes, assign-practice, assigned-list, question-bank)
+        đánh dấu active trên mục liên quan gần nhất.
+     ============================================================ -->
+<body data-role="teacher">
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar__brand">
+      <a class="logo logo--sm" href="index.html">
+        <span class="logo__mark">TH</span>
+        <span class="logo__name">TinHocPortal</span>
+      </a>
+      <span class="badge badge--info">GIẢNG VIÊN</span>
+    </div>
+    <nav class="sidebar__nav" aria-label="Điều hướng giảng viên">
+      <a class="nav-item" href="teacher-dashboard.html"><span class="nav-item__dot"></span><span class="nav-item__label">Tổng quan</span></a>
+      <a class="nav-item" href="teacher-practice-manage.html"><span class="nav-item__dot"></span><span class="nav-item__label">Bài thực hành</span></a>
+      <a class="nav-item" href="teacher-lesson-manage.html"><span class="nav-item__dot"></span><span class="nav-item__label">Bài giảng</span></a>
+      <a class="nav-item" href="teacher-grading.html"><span class="nav-item__dot"></span><span class="nav-item__label">Chấm bài</span></a>
+      <a class="nav-item" href="teacher-analysis.html"><span class="nav-item__dot"></span><span class="nav-item__label">Phân tích</span></a>
+    </nav>
+    <div class="sidebar__utilities">
+      <a class="sidebar__utility" href="notifications.html">Thông báo</a>
+      <a class="sidebar__utility" href="settings.html">Cài đặt</a>
+      <a class="sidebar__utility" href="#logout-confirm">Đăng xuất</a>
+    </div>
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar">
+      <div class="topbar__context">
+        <span class="topbar__course">CSE122 • Tin học đại cương</span>
+        <span class="topbar__rail-sep" aria-hidden="true"></span>
+        <span class="mono">LỚP CSE122.01</span>
+        <span class="topbar__rail-sep" aria-hidden="true"></span>
+        <span><b class="mono-sky">12 bài</b> chờ chấm</span>
+      </div>
+      <div class="topbar__account">
+        <a class="badge badge--info" href="notifications.html">3 thông báo</a>
+        <span class="row" style="gap: var(--sp-2);">
+          <span class="stat-dot stat-dot--warning" aria-hidden="true"></span>
+          <span class="topbar__course">Cần xử lý hôm nay</span>
+        </span>
+        <a class="topbar__user" href="#account-menu" aria-haspopup="true">
+          <span class="avatar">H</span>
+          <span class="topbar__name">Trần Thu Hà</span>
+          <span class="topbar__chevron" aria-hidden="true">▼</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="main" class="page-content">
+      <!-- nội dung trang giảng viên -->
+    </main>
+  </div>
+</div>
+
+<!-- Menu tài khoản (giảng viên) -->
+<div id="account-menu" class="overlay overlay--menu">
+  <a class="overlay__backdrop" href="#" aria-label="Đóng menu tài khoản"></a>
+  <div class="account-menu" role="dialog" aria-label="Menu tài khoản Trần Thu Hà">
+    <div class="account-menu__head">
+      <div>
+        <p class="account-menu__name">Trần Thu Hà</p>
+        <p class="account-menu__meta">Giảng viên • Bộ môn Tin</p>
+        <p class="account-menu__meta">ha.tran@example.com</p>
+      </div>
+      <a class="account-menu__close" href="#" aria-label="Đóng menu tài khoản">×</a>
+    </div>
+    <div class="account-menu__sep" role="separator"></div>
+    <a class="account-menu__item" href="profile.html">Hồ sơ cá nhân</a>
+    <a class="account-menu__item" href="settings.html">Cài đặt trải nghiệm</a>
+    <a class="account-menu__item" href="notifications.html">Thông báo (3)</a>
+    <a class="account-menu__item" href="teacher-account.html">Trợ giúp</a>
+    <div class="account-menu__sep" role="separator"></div>
+    <a class="account-menu__item account-menu__item--danger" href="#logout-confirm">Đăng xuất</a>
+  </div>
+</div>
+
+<!-- Xác nhận đăng xuất (giảng viên) -->
+<div id="logout-confirm" class="overlay">
+  <a class="overlay__backdrop" href="#" aria-label="Đóng hộp thoại"></a>
+  <div class="modal modal--logout" role="dialog" aria-modal="true" aria-labelledby="logout-title-t">
+    <div class="modal__head">
+      <h2 id="logout-title-t" class="modal__title">Đăng xuất khỏi tài khoản?</h2>
+      <p class="modal__name">Trần Thu Hà • Giảng viên</p>
+      <p class="modal__text">Hãy kiểm tra hàng chờ chấm bài trước khi đăng xuất.</p>
+    </div>
+    <div class="modal__actions modal__actions--column">
+      <a class="btn btn--primary w-full" href="login.html">Đăng xuất</a>
+      <a class="btn btn--secondary w-full" href="#">Ở lại</a>
+    </div>
+  </div>
+</div>
+</body>
+
+<!-- ============================================================
+     5. SHELL:admin — dùng cho 3 trang admin-*
+        body: <body data-role="admin">
+        Nav active: Tổng quan / Tài khoản / Chương trình
+     ============================================================ -->
+<body data-role="admin">
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar__brand">
+      <a class="logo logo--sm" href="index.html">
+        <span class="logo__mark">TH</span>
+        <span class="logo__name">TinHocPortal</span>
+      </a>
+      <span class="badge badge--info">QUẢN TRỊ</span>
+    </div>
+    <nav class="sidebar__nav" aria-label="Điều hướng quản trị">
+      <a class="nav-item" href="admin-dashboard.html"><span class="nav-item__dot"></span><span class="nav-item__label">Tổng quan</span></a>
+      <a class="nav-item" href="admin-user-management.html"><span class="nav-item__dot"></span><span class="nav-item__label">Tài khoản</span></a>
+      <a class="nav-item" href="admin-curriculum-config.html"><span class="nav-item__dot"></span><span class="nav-item__label">Chương trình</span></a>
+    </nav>
+    <div class="sidebar__utilities">
+      <a class="sidebar__utility" href="notifications.html">Thông báo</a>
+      <a class="sidebar__utility" href="settings.html">Cài đặt</a>
+      <a class="sidebar__utility" href="#logout-confirm">Đăng xuất</a>
+    </div>
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar">
+      <div class="topbar__context">
+        <span class="topbar__course">CSE122 • Tin học đại cương</span>
+        <span class="topbar__rail-sep" aria-hidden="true"></span>
+        <span class="mono">CHƯƠNG TRÌNH CSE122</span>
+        <span><b class="mono-sky">5 chương</b> • 31 bài học</span>
+        <span class="topbar__rail-sep" aria-hidden="true"></span>
+        <span class="row" style="gap: var(--sp-2);">
+          <span class="stat-dot stat-dot--teal" aria-hidden="true"></span>
+          <span class="topbar__course">Đang vận hành</span>
+        </span>
+      </div>
+      <div class="topbar__account">
+        <a class="topbar__user" href="#account-menu" aria-haspopup="true">
+          <span class="avatar">A</span>
+          <span class="topbar__name">Phạm Hoàng An</span>
+          <span class="topbar__chevron" aria-hidden="true">▼</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="main" class="page-content">
+      <!-- nội dung trang quản trị -->
+    </main>
+  </div>
+</div>
+
+<!-- Menu tài khoản (quản trị) -->
+<div id="account-menu" class="overlay overlay--menu">
+  <a class="overlay__backdrop" href="#" aria-label="Đóng menu tài khoản"></a>
+  <div class="account-menu" role="dialog" aria-label="Menu tài khoản Phạm Hoàng An">
+    <div class="account-menu__head">
+      <div>
+        <p class="account-menu__name">Phạm Hoàng An</p>
+        <p class="account-menu__meta">Quản trị viên • Toàn hệ thống</p>
+        <p class="account-menu__meta">hoangan@example.com</p>
+      </div>
+      <a class="account-menu__close" href="#" aria-label="Đóng menu tài khoản">×</a>
+    </div>
+    <div class="account-menu__sep" role="separator"></div>
+    <a class="account-menu__item" href="profile.html">Hồ sơ cá nhân</a>
+    <a class="account-menu__item" href="settings.html">Cài đặt trải nghiệm</a>
+    <a class="account-menu__item" href="notifications.html">Thông báo (3)</a>
+    <a class="account-menu__item" href="admin-account.html">Trợ giúp</a>
+    <div class="account-menu__sep" role="separator"></div>
+    <a class="account-menu__item account-menu__item--danger" href="#logout-confirm">Đăng xuất</a>
+  </div>
+</div>
+
+<!-- Xác nhận đăng xuất (quản trị) -->
+<div id="logout-confirm" class="overlay">
+  <a class="overlay__backdrop" href="#" aria-label="Đóng hộp thoại"></a>
+  <div class="modal modal--logout" role="dialog" aria-modal="true" aria-labelledby="logout-title-a">
+    <div class="modal__head">
+      <h2 id="logout-title-a" class="modal__title">Đăng xuất khỏi tài khoản?</h2>
+      <p class="modal__name">Phạm Hoàng An • Quản trị viên</p>
+      <p class="modal__text">Các thay đổi chưa lưu sẽ bị hủy.</p>
+    </div>
+    <div class="modal__actions modal__actions--column">
+      <a class="btn btn--primary w-full" href="login.html">Đăng xuất</a>
+      <a class="btn btn--secondary w-full" href="#">Ở lại</a>
+    </div>
+  </div>
+</div>
+</body>
+
+<!-- ============================================================
+     6. SHELL:error — dùng cho 403.html, 404.html
+        = site-header (khối 1) + error-page trong container + site-footer (khối 1b)
+     ============================================================ -->
+<body data-role="guest">
+<main class="container">
+  <section class="error-page">
+    <p class="error-page__code" aria-hidden="true">404</p>
+    <h1 class="error-page__title">Không tìm thấy trang</h1>
+    <p class="error-page__desc">Đường dẫn không tồn tại hoặc đã bị di chuyển. Hãy quay về trang chủ hoặc khu vực học tập của bạn.</p>
+    <div class="error-page__actions">
+      <a class="btn btn--primary" href="index.html">Về trang chủ</a>
+      <a class="btn btn--secondary" href="login.html">Đăng nhập lại</a>
+    </div>
+  </section>
+</main>
+</body>
+
+</html>

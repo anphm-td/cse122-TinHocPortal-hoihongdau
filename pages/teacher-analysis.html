@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phân tích năng lực lớp • TinHocPortal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script src="../js/theme.js"></script>
+</head>
+<body data-role="teacher">
+<!-- SHELL:teacher — sửa qua design/snippet-shells.html -->
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar__brand">
+      <a class="logo logo--sm" href="index.html">
+        <span class="logo__mark">TH</span>
+        <span class="logo__name">TinHocPortal</span>
+      </a>
+      <span class="badge badge--info">GIẢNG VIÊN</span>
+    </div>
+    <nav class="sidebar__nav" aria-label="Điều hướng giảng viên">
+      <a class="nav-item" href="teacher-dashboard.html"><span class="nav-item__dot"></span><span class="nav-item__label">Tổng quan</span></a>
+      <a class="nav-item" href="teacher-practice-manage.html"><span class="nav-item__dot"></span><span class="nav-item__label">Bài thực hành</span></a>
+      <a class="nav-item" href="teacher-lesson-manage.html"><span class="nav-item__dot"></span><span class="nav-item__label">Bài giảng</span></a>
+      <a class="nav-item" href="teacher-grading.html"><span class="nav-item__dot"></span><span class="nav-item__label">Chấm bài</span></a>
+      <a class="nav-item nav-item--active" href="teacher-analysis.html" aria-current="page"><span class="nav-item__dot"></span><span class="nav-item__label">Phân tích</span></a>
+    </nav>
+    <div class="sidebar__utilities">
+      <a class="sidebar__utility" href="notifications.html">Thông báo</a>
+      <a class="sidebar__utility" href="settings.html">Cài đặt</a>
+      <a class="sidebar__utility" href="#logout-confirm">Đăng xuất</a>
+    </div>
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar">
+      <div class="topbar__context">
+        <span class="topbar__course">CSE122 • Tin học đại cương</span>
+        <span class="topbar__rail-sep" aria-hidden="true"></span>
+        <span class="mono">LỚP CSE122.01</span>
+        <span class="topbar__rail-sep" aria-hidden="true"></span>
+        <span><b class="mono-sky">12 bài</b> chờ chấm</span>
+      </div>
+      <div class="topbar__account">
+        <a class="badge badge--info" href="notifications.html">3 thông báo</a>
+        <span class="row" style="gap: var(--sp-2);">
+          <span class="stat-dot stat-dot--warning" aria-hidden="true"></span>
+          <span class="topbar__course">Cần xử lý hôm nay</span>
+        </span>
+        <a class="topbar__user" href="#account-menu" aria-haspopup="true">
+          <span class="avatar">H</span>
+          <span class="topbar__name">Trần Thu Hà</span>
+          <span class="topbar__chevron" aria-hidden="true">▼</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="main" class="page-content">
+      <!-- D22 • teacher_analysis -->
+      <div class="stack">
+        <div class="quick-nav" role="navigation" aria-label="Đi tới nhanh">
+          <a class="btn btn--secondary" href="teacher-my-classes.html">Lớp của tôi</a>
+          <a class="btn btn--secondary" href="teacher-assign-practice.html">Giao bài cho lớp</a>
+          <a class="btn btn--secondary" href="teacher-question-bank.html">Ngân hàng câu hỏi</a>
+        </div>
+
+        <div class="page-head">
+          <p class="page-head__eyebrow">Báo cáo lớp CSE122.01</p>
+          <div class="page-head__row">
+            <div class="stack" style="gap: var(--sp-2);">
+              <h1 class="page-head__title">Phân tích năng lực theo chủ đề</h1>
+              <p class="page-head__desc">Tổng hợp từ bài trắc nghiệm và bài nộp • 36 sinh viên.</p>
+            </div>
+            <div class="page-head__actions">
+              <a class="btn btn--secondary" href="#">Xuất báo cáo</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-badges" role="group" aria-label="Bộ lọc báo cáo">
+          <span class="badge badge--info">Học kỳ này</span>
+          <span class="badge badge--neutral">Tất cả chủ đề</span>
+          <span class="badge badge--neutral">36 sinh viên</span>
+        </div>
+
+        <div class="grid grid--3">
+          <div class="stat-card stat-card--panel">
+            <span class="stat-card__label-row">Điểm trung bình <span class="stat-dot stat-dot--sky" aria-hidden="true"></span></span>
+            <p class="stat-card__value stat-card__value--plain">7.8</p>
+            <p class="stat-card__meta">+0.3 so với tuần trước</p>
+          </div>
+          <div class="stat-card stat-card--panel">
+            <span class="stat-card__label-row">Tỷ lệ hoàn thành <span class="stat-dot stat-dot--teal" aria-hidden="true"></span></span>
+            <p class="stat-card__value stat-card__value--plain">76%</p>
+            <p class="stat-card__meta">27/36 sinh viên</p>
+          </div>
+          <div class="stat-card stat-card--panel">
+            <span class="stat-card__label-row">Cần hỗ trợ <span class="stat-dot stat-dot--warning" aria-hidden="true"></span></span>
+            <p class="stat-card__value stat-card__value--plain">05</p>
+            <p class="stat-card__meta">Điểm trung bình dưới 6</p>
+          </div>
+        </div>
+
+        <div class="analysis-layout">
+          <section class="card" aria-labelledby="chart-title">
+            <h2 id="chart-title" class="card__title">Điểm trung bình theo chủ đề</h2>
+            <p class="card__desc">Thang điểm 10 • Kết hợp bài thực hành và trắc nghiệm.</p>
+            <div class="bars" role="img" aria-label="Điểm trung bình theo chủ đề: Word 8.4, Excel 6.8, PowerPoint 7.6, Nền tảng 8.8">
+              <div class="bars__col">
+                <span class="bars__value">8.4</span>
+                <div class="bars__fill bars__fill--sky" style="height: 84%;"></div>
+                <span class="bars__label">Word</span>
+              </div>
+              <div class="bars__col">
+                <span class="bars__value">6.8</span>
+                <div class="bars__fill bars__fill--teal" style="height: 68%;"></div>
+                <span class="bars__label">Excel</span>
+              </div>
+              <div class="bars__col">
+                <span class="bars__value">7.6</span>
+                <div class="bars__fill bars__fill--orange" style="height: 76%;"></div>
+                <span class="bars__label">PowerPoint</span>
+              </div>
+              <div class="bars__col">
+                <span class="bars__value">8.8</span>
+                <div class="bars__fill bars__fill--pale" style="height: 88%;"></div>
+                <span class="bars__label">Nền tảng</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="insights-title">
+            <h2 id="insights-title" class="card__title">Nhận định nhanh</h2>
+            <div class="stack">
+              <div class="insight insight--warning">
+                <p class="insight__title">Excel cần ưu tiên</p>
+                <p class="insight__text">Hàm IF và biểu đồ có tỷ lệ trả lời đúng thấp nhất.</p>
+              </div>
+              <div class="insight insight--success">
+                <p class="insight__title">Word tiến bộ rõ</p>
+                <p class="insight__text">82% sinh viên hoàn thành Mail Merge ở lần đầu.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <section class="card" aria-labelledby="support-title">
+          <h2 id="support-title" class="card__title">Sinh viên cần hỗ trợ</h2>
+          <p class="card__desc">Sắp xếp theo điểm trung bình và số bài còn thiếu.</p>
+          <div class="table-wrap table-wrap--light">
+            <table class="table table--light">
+              <thead>
+                <tr>
+                  <th scope="col">Sinh viên</th>
+                  <th scope="col">Chủ đề yếu</th>
+                  <th scope="col">Điểm TB</th>
+                  <th scope="col">Bài thiếu</th>
+                  <th scope="col">Đề xuất</th>
+                  <th scope="col"><span class="visually-hidden">Hành động</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Sinh viên">Trần Đức Nam</td>
+                  <td data-label="Chủ đề yếu">Excel • Hàm IF</td>
+                  <td data-label="Điểm TB">5.2</td>
+                  <td data-label="Bài thiếu">2</td>
+                  <td data-label="Đề xuất">Học lại bài 3</td>
+                  <td data-label="Hành động"><a href="teacher-assign-practice.html">Giao bài</a></td>
+                </tr>
+                <tr>
+                  <td data-label="Sinh viên">Vũ Ngọc Mai</td>
+                  <td data-label="Chủ đề yếu">Excel • Biểu đồ</td>
+                  <td data-label="Điểm TB">5.5</td>
+                  <td data-label="Bài thiếu">1</td>
+                  <td data-label="Đề xuất">Giao bài bổ trợ</td>
+                  <td data-label="Hành động"><a href="teacher-assign-practice.html">Giao bài</a></td>
+                </tr>
+                <tr>
+                  <td data-label="Sinh viên">Đỗ Minh Quân</td>
+                  <td data-label="Chủ đề yếu">Word • Styles</td>
+                  <td data-label="Điểm TB">5.8</td>
+                  <td data-label="Bài thiếu">2</td>
+                  <td data-label="Đề xuất">Nhắc tiến độ</td>
+                  <td data-label="Hành động"><a href="notifications.html">Gửi nhắc</a></td>
+                </tr>
+                <tr>
+                  <td data-label="Sinh viên">Lê Thu Trang</td>
+                  <td data-label="Chủ đề yếu">PowerPoint • Bố cục</td>
+                  <td data-label="Điểm TB">5.9</td>
+                  <td data-label="Bài thiếu">1</td>
+                  <td data-label="Đề xuất">Xem ví dụ mẫu</td>
+                  <td data-label="Hành động"><a href="student-lesson-view.html">Gợi ý bài</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Menu tài khoản (giảng viên) -->
+<div id="account-menu" class="overlay overlay--menu">
+  <a class="overlay__backdrop" href="#" aria-label="Đóng menu tài khoản"></a>
+  <div class="account-menu" role="dialog" aria-label="Menu tài khoản Trần Thu Hà">
+    <div class="account-menu__head">
+      <div>
+        <p class="account-menu__name">Trần Thu Hà</p>
+        <p class="account-menu__meta">Giảng viên • Bộ môn Tin</p>
+        <p class="account-menu__meta">ha.tran@example.com</p>
+      </div>
+      <a class="account-menu__close" href="#" aria-label="Đóng menu tài khoản">×</a>
+    </div>
+    <div class="account-menu__sep" role="separator"></div>
+    <a class="account-menu__item" href="profile.html">Hồ sơ cá nhân</a>
+    <a class="account-menu__item" href="settings.html">Cài đặt trải nghiệm</a>
+    <a class="account-menu__item" href="notifications.html">Thông báo (3)</a>
+    <a class="account-menu__item" href="teacher-account.html">Trợ giúp</a>
+    <div class="account-menu__sep" role="separator"></div>
+    <a class="account-menu__item account-menu__item--danger" href="#logout-confirm">Đăng xuất</a>
+  </div>
+</div>
+
+<!-- Xác nhận đăng xuất (giảng viên) -->
+<div id="logout-confirm" class="overlay">
+  <a class="overlay__backdrop" href="#" aria-label="Đóng hộp thoại"></a>
+  <div class="modal modal--logout" role="dialog" aria-modal="true" aria-labelledby="logout-title">
+    <div class="modal__head">
+      <h2 id="logout-title" class="modal__title">Đăng xuất khỏi tài khoản?</h2>
+      <p class="modal__name">Trần Thu Hà • Giảng viên</p>
+      <p class="modal__text">Hãy kiểm tra hàng chờ chấm bài trước khi đăng xuất.</p>
+    </div>
+    <div class="modal__actions modal__actions--column">
+      <a class="btn btn--primary w-full" href="login.html">Đăng xuất</a>
+      <a class="btn btn--secondary w-full" href="#">Ở lại</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

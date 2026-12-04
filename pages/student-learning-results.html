@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kết quả học tập • TinHocPortal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script src="../js/theme.js"></script>
+</head>
+<body data-role="student">
+<!-- SHELL:student — sửa qua design/snippet-shells.html -->
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar__brand">
+      <a class="logo logo--sm" href="index.html">
+        <span class="logo__mark">TH</span>
+        <span class="logo__name">TinHocPortal</span>
+      </a>
+      <span class="badge badge--info">SINH VIÊN</span>
+    </div>
+    <nav class="sidebar__nav" aria-label="Điều hướng sinh viên">
+      <a class="nav-item" href="student-dashboard.html"><span class="nav-item__dot"></span><span class="nav-item__label">Tổng quan</span></a>
+      <a class="nav-item" href="student-lesson-view.html"><span class="nav-item__dot"></span><span class="nav-item__label">Bài giảng</span></a>
+      <a class="nav-item" href="student-practice-do.html"><span class="nav-item__dot"></span><span class="nav-item__label">Thực hành</span></a>
+      <a class="nav-item" href="student-quiz.html"><span class="nav-item__dot"></span><span class="nav-item__label">Kiểm tra</span></a>
+      <a class="nav-item nav-item--active" href="student-learning-results.html" aria-current="page"><span class="nav-item__dot"></span><span class="nav-item__label">Kết quả</span></a>
+    </nav>
+    <div class="sidebar__utilities">
+      <a class="sidebar__utility" href="notifications.html">Thông báo</a>
+      <a class="sidebar__utility" href="settings.html">Cài đặt</a>
+      <a class="sidebar__utility" href="#logout-confirm">Đăng xuất</a>
+    </div>
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar">
+      <div class="topbar__context">
+        <span class="topbar__course">CSE122 • Tin học đại cương</span>
+        <div class="topbar__rail">
+          <div class="rail-zones">
+            <span class="rail-zones__label">CHƯƠNG 1 • KẾT QUẢ HỌC TẬP</span>
+            <span class="rail-zones__bars" aria-hidden="true"><i class="is-active"></i><i></i><i></i><i></i><i></i></span>
+          </div>
+          <span class="topbar__rail-sep" aria-hidden="true"></span>
+          <span class="mono"><span class="mono-sky">200m</span> / 11.000m</span>
+          <span class="topbar__rail-sep" aria-hidden="true"></span>
+          <span><b class="mono-sky">26%</b> 8/31 bài</span>
+        </div>
+      </div>
+      <div class="topbar__account">
+        <a class="badge badge--info" href="notifications.html">3 thông báo</a>
+        <a class="topbar__user" href="#account-menu" aria-haspopup="true">
+          <span class="avatar">A</span>
+          <span class="topbar__name">Nguyễn Minh An</span>
+          <span class="topbar__chevron" aria-hidden="true">▼</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="main" class="page-content">
+      <!-- D28 • student_learning_results -->
+      <div class="page-default stack">
+        <div class="stack" style="gap: var(--sp-2);">
+          <p class="page-head__eyebrow">Điểm và phản hồi</p>
+          <h1 class="page-title">Kết quả học tập</h1>
+          <p class="page-sub">Xem điểm từng bài, nhận xét của giảng viên và việc cần cải thiện.</p>
+        </div>
+
+        <div class="grid grid--3" aria-label="Tóm tắt kết quả">
+          <div class="stat-card--panel">
+            <h2 class="stat-card__heading">Điểm trung bình: 8.6</h2>
+            <p class="stat-card__label">Tăng 0.4 so với tuần trước</p>
+          </div>
+          <div class="stat-card--panel">
+            <h2 class="stat-card__heading">Tiến độ: 8/31 bài</h2>
+            <p class="stat-card__label">26% bài giảng đã hoàn thành</p>
+          </div>
+          <div class="stat-card--panel">
+            <h2 class="stat-card__heading">Bước tiếp theo</h2>
+            <p class="stat-card__label">Ôn Mail Merge và làm kiểm tra chương 1</p>
+          </div>
+        </div>
+
+        <section class="card stack" style="gap: var(--sp-4);" aria-labelledby="graded-title">
+          <h2 id="graded-title" class="section-heading__title">Bài đã có điểm</h2>
+          <div class="result-row">
+            <div>
+              <p class="result-row__title">TH-W02 • Tạo thư mời hàng loạt</p>
+              <p class="result-row__meta">9/10 • Đạt yêu cầu • Chấm 23/11/2026</p>
+            </div>
+            <a class="btn btn--primary" href="student-submission-result.html">Xem nhận xét</a>
+          </div>
+        </section>
+
+        <section class="card stack" style="gap: var(--sp-4);" aria-labelledby="missing-title">
+          <h2 id="missing-title" class="section-heading__title">Bài còn thiếu và bài cần sửa</h2>
+          <p class="assign-card__desc pre-line">TH-E03 • Tạo biểu đồ doanh số • Hạn 28/11/2026
+Kiểm tra cuối chương 1 • Chưa đạt điều kiện mở chương tiếp theo.</p>
+          <div class="row">
+            <a class="btn btn--secondary" href="student-my-assignments.html">Xem bài tập của tôi</a>
+            <a class="btn btn--primary" href="student-quiz.html">Làm kiểm tra chương 1</a>
+          </div>
+        </section>
+
+        <section class="card stack" style="gap: var(--sp-4);" aria-labelledby="history-title">
+          <h2 id="history-title" class="section-heading__title">Lịch sử nộp bài gần nhất</h2>
+          <p class="assign-card__desc pre-line">23/11/2026 • 09:42 — TH-W02 đã nộp
+23/11/2026 • 13:55 — Giảng viên bắt đầu chấm
+23/11/2026 • 14:18 — Hoàn thành, 9/10</p>
+          <a class="btn btn--secondary" href="student-submission-result.html">Xem chi tiết bài nộp</a>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Menu tài khoản -->
+<div id="account-menu" class="overlay overlay--menu">
+  <a class="overlay__backdrop" href="#" aria-label="Đóng menu tài khoản"></a>
+  <div class="account-menu" role="dialog" aria-label="Menu tài khoản Nguyễn Minh An">
+    <div class="account-menu__head">
+      <div>
+        <p class="account-menu__name">Nguyễn Minh An</p>
+        <p class="account-menu__meta">Sinh viên • CSE122.01</p>
+        <p class="account-menu__meta">minhan@example.com</p>
+      </div>
+      <a class="account-menu__close" href="#" aria-label="Đóng menu tài khoản">×</a>
+    </div>
+    <div class="account-menu__sep" role="separator"></div>
+    <a class="account-menu__item" href="profile.html">Hồ sơ cá nhân</a>
+    <a class="account-menu__item" href="settings.html">Cài đặt trải nghiệm</a>
+    <a class="account-menu__item" href="notifications.html">Thông báo (2 chưa đọc)</a>
+    <a class="account-menu__item" href="student-account.html">Trợ giúp</a>
+    <div class="account-menu__sep" role="separator"></div>
+    <a class="account-menu__item account-menu__item--danger" href="#logout-confirm">Đăng xuất</a>
+  </div>
+</div>
+
+<!-- Xác nhận đăng xuất -->
+<div id="logout-confirm" class="overlay">
+  <a class="overlay__backdrop" href="#" aria-label="Đóng hộp thoại"></a>
+  <div class="modal modal--logout" role="dialog" aria-modal="true" aria-labelledby="logout-title">
+    <div class="modal__head">
+      <h2 id="logout-title" class="modal__title">Đăng xuất khỏi tài khoản?</h2>
+      <p class="modal__name">Nguyễn Minh An • Sinh viên</p>
+      <p class="modal__text">Hãy lưu bài đang làm trước khi đăng xuất.</p>
+    </div>
+    <div class="modal__actions modal__actions--column">
+      <a class="btn btn--primary w-full" href="login.html">Đăng xuất</a>
+      <a class="btn btn--secondary w-full" href="#">Ở lại</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

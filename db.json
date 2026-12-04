@@ -1,0 +1,179 @@
+{
+  "course": {
+    "code": "CSE122",
+    "name": "Tin học đại cương",
+    "description": "Tin học đại cương qua thực hành — 5 chương theo hành trình lặn đại dương."
+  },
+  "chapters": [
+    {
+      "id": "ch1",
+      "order": 1,
+      "title": "Chương 1 • Tin học văn phòng",
+      "shortTitle": "Tin học văn phòng",
+      "tierLabel": "TẦNG 1 • MẶT TRỜI",
+      "depthRange": "0–200m",
+      "oceanZone": "TẦNG 0–200m • CÁ MẬP TRẮNG LỚN",
+      "accent": "sky",
+      "practiceCount": 7,
+      "unlockedByDefault": true,
+      "lessonCount": 1,
+      "publishedCount": 1,
+      "oceanZoneName": "Tầng Mặt Trời (Sunlight)",
+      "depthMin": 0,
+      "depthMax": 200,
+      "creature": "Cá Mập Trắng Lớn",
+      "csLayer": "Tầng Ứng dụng (Application Layer)",
+      "pedagogicalBridge": "Nơi ánh sáng và người dùng gặp nhau trực tiếp: soạn thảo, bảng tính và thuyết trình ở tầng ứng dụng bề mặt.",
+      "keyConcepts": [
+        "Word Styles & Mail Merge",
+        "Excel Hàm & Biểu đồ",
+        "PowerPoint Trình chiếu"
+      ]
+    },
+    {
+      "id": "ch2",
+      "order": 2,
+      "title": "Chương 2 • Hệ điều hành & Máy tính",
+      "shortTitle": "Hệ điều hành & Máy tính",
+      "tierLabel": "TẦNG 2 • ÁNH SÁNG YẾU",
+      "depthRange": "200–1.000m",
+      "oceanZone": "TẦNG 200–1.000m • ÁNH SÁNG YẾU",
+      "accent": "blue",
+      "practiceCount": 3,
+      "unlockedByDefault": false,
+      "lessonCount": 0,
+      "publishedCount": 0,
+      "oceanZoneName": "Tầng Ánh Sáng Yếu (Twilight)",
+      "depthMin": 200,
+      "depthMax": 1000,
+      "creature": "Mực Ma Cà Rồng",
+      "csLayer": "Tầng Hệ thống & Phần cứng (OS & Hardware)",
+      "pedagogicalBridge": "Lặn qua bề mặt ứng dụng để thấy CPU, RAM, hệ thống tệp và hệ điều hành điều phối tài nguyên bên dưới.",
+      "keyConcepts": [
+        "Kiến trúc CPU & RAM",
+        "Quản lý tệp & thư mục",
+        "Tiến trình hệ điều hành"
+      ]
+    },
+    {
+      "id": "ch3",
+      "order": 3,
+      "title": "Chương 3 • Mạng máy tính & Internet",
+      "shortTitle": "Mạng máy tính & Internet",
+      "tierLabel": "TẦNG 3 • VỰC TỐI",
+      "depthRange": "1.000–4.000m",
+      "oceanZone": "TẦNG 1.000–4.000m • VỰC TỐI",
+      "accent": "cyan",
+      "practiceCount": 3,
+      "unlockedByDefault": false,
+      "lessonCount": 0,
+      "publishedCount": 0,
+      "oceanZoneName": "Tầng Vực Tối (Midnight)",
+      "depthMin": 1000,
+      "depthMax": 4000,
+      "creature": "Cá Cần Câu Vực Sâu",
+      "csLayer": "Tầng Mạng & Internet (Network Layer)",
+      "pedagogicalBridge": "Như hệ thống cáp quang ngầm xuyên đại dương: giải thích gói tin, địa chỉ IP, DNS và giao thức web toàn cầu.",
+      "keyConcepts": [
+        "Mô hình TCP/IP & IPv4",
+        "Hệ thống tên miền DNS",
+        "HTTP/HTTPS & Cloud"
+      ]
+    },
+    {
+      "id": "ch4",
+      "order": 4,
+      "title": "Chương 4 • An toàn & Bảo mật",
+      "shortTitle": "An toàn & Bảo mật",
+      "tierLabel": "TẦNG 4 • VỰC SÂU",
+      "depthRange": "4.000–6.000m",
+      "oceanZone": "TẦNG 4.000–6.000m • VỰC SÂU",
+      "accent": "teal",
+      "practiceCount": 2,
+      "unlockedByDefault": false,
+      "lessonCount": 0,
+      "publishedCount": 0,
+      "oceanZoneName": "Tầng Vực Sâu (Abyssal)",
+      "depthMin": 4000,
+      "depthMax": 6000,
+      "creature": "Bạch Tuộc Dumbo",
+      "csLayer": "Tầng An toàn & Bảo mật (Security Layer)",
+      "pedagogicalBridge": "Dưới áp suất lớn của rủi ro mạng, dữ liệu cần lớp giáp bảo vệ: xác thực, mã hóa và phòng chống mã độc.",
+      "keyConcepts": [
+        "Xác thực & Mật khẩu mạnh",
+        "Mã hóa dữ liệu cơ bản",
+        "Phòng tránh lừa đảo & mã độc"
+      ]
+    },
+    {
+      "id": "ch5",
+      "order": 5,
+      "title": "Chương 5 • Tư duy thuật toán",
+      "shortTitle": "Tư duy thuật toán",
+      "tierLabel": "TẦNG 5 • RÃNH ĐẠI DƯƠNG",
+      "depthRange": "6.000–11.000m",
+      "oceanZone": "TẦNG 6.000–11.000m • RÃNH ĐẠI DƯƠNG",
+      "accent": "purple",
+      "practiceCount": 3,
+      "unlockedByDefault": false,
+      "lessonCount": 0,
+      "publishedCount": 0,
+      "oceanZoneName": "Tầng Rãnh Đại Dương (Hadal Trench)",
+      "depthMin": 6000,
+      "depthMax": 11000,
+      "creature": "Cá Ốc Rãnh Mariana",
+      "csLayer": "Tầng Lõi Thuật toán (Algorithm Core)",
+      "pedagogicalBridge": "Đáy lõi sâu nhất của khoa học máy tính: phân rã bài toán, lưu đồ, cấu trúc điều khiển làm nền cho mọi phần mềm.",
+      "keyConcepts": [
+        "Phân rã bài toán & Lưu đồ",
+        "Rẽ nhánh & Vòng lặp",
+        "Đánh giá thuật toán cơ bản"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "ch1-08",
+      "chapterId": "ch1",
+      "order": 8,
+      "slug": "on-tap-mail-merge-truoc-kiem-tra",
+      "title": "Ôn tập: Mail Merge trước kiểm tra",
+      "shortTitle": "Ôn tập: Mail Merge trước kiểm tra",
+      "summary": "Mail Merge tạo nhiều thư mời từ một mẫu văn bản và một danh sách dữ liệu trong Excel.",
+      "status": "published",
+      "badge": "Ôn tập",
+      "badgeVariant": "warning",
+      "tags": [
+        "Word",
+        "Mail Merge"
+      ],
+      "video": {
+        "url": "",
+        "caption": "Video • Ôn tập Mail Merge trước kiểm tra",
+        "duration": "12:04"
+      },
+      "practiceId": "TH-W02",
+      "rememberNote": {
+        "title": "Ghi nhớ",
+        "text": "Luôn chạy Preview Results trước khi Finish & Merge — đây là thao tác thường ra trong kiểm tra cuối chương."
+      },
+      "contentMd": "## Mail Merge — tóm tắt 5 bước\n\nMail Merge tạo nhiều thư mời từ một mẫu văn bản và một danh sách dữ liệu trong Excel. Quy trình chuẩn gồm:\n\n- **Mailings → Start Mail Merge → Letters.** Chọn kiểu tài liệu cần trộn.\n- **Select Recipients → Use an Existing List…** Kết nối tệp Excel chứa danh sách sinh viên.\n- **Insert Merge Field.** Chèn trường Họ tên và Lớp vào mẫu thư.\n- **Preview Results.** Xem trước dữ liệu trên từng thư để phát hiện lỗi định dạng.\n- **Finish & Merge.** Hoàn tất trộn và in hoặc lưu tệp mới.",
+      "contentHtml": "<h3>Mail Merge — tóm tắt 5 bước</h3>\n<p>Mail Merge tạo nhiều thư mời từ một mẫu văn bản và một danh sách dữ liệu trong Excel. Quy trình chuẩn gồm:</p>\n<ul><li><b>Mailings → Start Mail Merge → Letters.</b> Chọn kiểu tài liệu cần trộn.</li><li><b>Select Recipients → Use an Existing List…</b> Kết nối tệp Excel chứa danh sách sinh viên.</li><li><b>Insert Merge Field.</b> Chèn trường Họ tên và Lớp vào mẫu thư.</li><li><b>Preview Results.</b> Xem trước dữ liệu trên từng thư để phát hiện lỗi định dạng.</li><li><b>Finish &amp; Merge.</b> Hoàn tất trộn và in hoặc lưu tệp mới.</li></ul>",
+      "sections": [
+        {
+          "heading": "Mail Merge — tóm tắt 5 bước",
+          "bodyMd": "Mail Merge tạo nhiều thư mời từ một mẫu văn bản và một danh sách dữ liệu trong Excel. Quy trình chuẩn gồm:\n\n- **Mailings → Start Mail Merge → Letters.** Chọn kiểu tài liệu cần trộn.\n- **Select Recipients → Use an Existing List…** Kết nối tệp Excel chứa danh sách sinh viên.\n- **Insert Merge Field.** Chèn trường Họ tên và Lớp vào mẫu thư.\n- **Preview Results.** Xem trước dữ liệu trên từng thư để phát hiện lỗi định dạng.\n- **Finish & Merge.** Hoàn tất trộn và in hoặc lưu tệp mới.",
+          "items": [
+            "**Mailings → Start Mail Merge → Letters.** Chọn kiểu tài liệu cần trộn.",
+            "**Select Recipients → Use an Existing List…** Kết nối tệp Excel chứa danh sách sinh viên.",
+            "**Insert Merge Field.** Chèn trường Họ tên và Lớp vào mẫu thư.",
+            "**Preview Results.** Xem trước dữ liệu trên từng thư để phát hiện lỗi định dạng.",
+            "**Finish & Merge.** Hoàn tất trộn và in hoặc lưu tệp mới."
+          ]
+        }
+      ],
+      "sourceFile": "content/lessons/ch1-08-on-tap-mail-merge.md",
+      "updatedAt": "2026-12-04T06:48:37Z"
+    }
+  ]
+}

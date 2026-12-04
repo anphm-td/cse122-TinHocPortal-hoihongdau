@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cấu hình chương trình • TinHocPortal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script src="../js/theme.js"></script>
+</head>
+<body data-role="admin">
+<!-- SHELL:admin — sửa qua design/snippet-shells.html -->
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar__brand">
+      <a class="logo logo--sm" href="index.html">
+        <span class="logo__mark">TH</span>
+        <span class="logo__name">TinHocPortal</span>
+      </a>
+      <span class="badge badge--info">QUẢN TRỊ</span>
+    </div>
+    <nav class="sidebar__nav" aria-label="Điều hướng quản trị">
+      <a class="nav-item" href="admin-dashboard.html"><span class="nav-item__dot"></span><span class="nav-item__label">Tổng quan</span></a>
+      <a class="nav-item" href="admin-user-management.html"><span class="nav-item__dot"></span><span class="nav-item__label">Tài khoản</span></a>
+      <a class="nav-item nav-item--active" href="admin-curriculum-config.html" aria-current="page"><span class="nav-item__dot"></span><span class="nav-item__label">Chương trình</span></a>
+    </nav>
+    <div class="sidebar__utilities">
+      <a class="sidebar__utility" href="notifications.html">Thông báo</a>
+      <a class="sidebar__utility" href="settings.html">Cài đặt</a>
+      <a class="sidebar__utility" href="#logout-confirm">Đăng xuất</a>
+    </div>
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar">
+      <div class="topbar__context">
+        <span class="topbar__course">CSE122 • Tin học đại cương</span>
+        <span class="topbar__rail-sep" aria-hidden="true"></span>
+        <span class="mono">CHƯƠNG TRÌNH CSE122</span>
+        <span><b class="mono-sky">5 chương</b> • 31 bài học</span>
+        <span class="topbar__rail-sep" aria-hidden="true"></span>
+        <span class="row" style="gap: var(--sp-2);">
+          <span class="stat-dot stat-dot--teal" aria-hidden="true"></span>
+          <span class="topbar__course">Đang vận hành</span>
+        </span>
+      </div>
+      <div class="topbar__account">
+        <a class="topbar__user" href="#account-menu" aria-haspopup="true">
+          <span class="avatar">A</span>
+          <span class="topbar__name">Phạm Hoàng An</span>
+          <span class="topbar__chevron" aria-hidden="true">▼</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="main" class="page-content">
+      <!-- D25 • admin_curriculum_config -->
+      <div class="stack" style="gap: var(--sp-5);">
+        <div class="page-head" style="margin-bottom: 0;">
+          <p class="page-head__eyebrow">DỮ LIỆU DÙNG CHUNG</p>
+          <div class="page-head__row">
+            <div class="stack" style="gap: var(--sp-2);">
+              <h1 class="page-title">Cấu hình chương trình</h1>
+              <p class="page-head__desc">Quản lý chương, danh mục phần mềm và thứ tự hiển thị.</p>
+            </div>
+            <div class="page-head__actions">
+              <button class="btn btn--secondary btn--bordered" type="button">Xem lịch sử</button>
+              <button class="btn btn--primary" type="button">Thêm chương</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="alert alert--info alert--bordered" role="note">
+          <p class="alert__title">Thay đổi áp dụng cho toàn hệ thống</p>
+          <p class="alert__desc">Sửa danh mục phần mềm sẽ cập nhật ngay bộ lọc ở màn hình Khách, Sinh viên và Giảng viên.</p>
+        </div>
+
+        <div class="curriculum-grid">
+          <section class="card chapter-list" aria-labelledby="chapters-heading">
+            <div class="section-heading">
+              <h2 id="chapters-heading" class="section-heading__title">Thứ tự chương học</h2>
+              <p class="section-heading__desc">Dùng ↑ ↓ để sắp xếp. Chương lưu trữ không hiển thị cho sinh viên.</p>
+            </div>
+
+            <div class="chapter-item">
+              <span class="chapter-item__num">01</span>
+              <span class="chapter-item__title">Chương 1 • Tin học văn phòng</span>
+              <span class="badge badge--success">Đang dùng</span>
+              <span class="chapter-item__order">
+                <button class="order-btn" type="button" aria-label="Đưa chương 1 lên">↑</button>
+                <button class="order-btn" type="button" aria-label="Đưa chương 1 xuống">↓</button>
+              </span>
+            </div>
+
+            <div class="chapter-item">
+              <span class="chapter-item__num">02</span>
+              <span class="chapter-item__title">Chương 2 • Hệ điều hành &amp; Máy tính</span>
+              <span class="badge badge--success">Đang dùng</span>
+              <span class="chapter-item__order">
+                <button class="order-btn" type="button" aria-label="Đưa chương 2 lên">↑</button>
+                <button class="order-btn" type="button" aria-label="Đưa chương 2 xuống">↓</button>
+              </span>
+            </div>
+
+            <div class="chapter-item">
+              <span class="chapter-item__num">03</span>
+              <span class="chapter-item__title">Chương 3 • Mạng máy tính &amp; Internet</span>
+              <span class="badge badge--success">Đang dùng</span>
+              <span class="chapter-item__order">
+                <button class="order-btn" type="button" aria-label="Đưa chương 3 lên">↑</button>
+                <button class="order-btn" type="button" aria-label="Đưa chương 3 xuống">↓</button>
+              </span>
+            </div>
+
+            <div class="chapter-item">
+              <span class="chapter-item__num">04</span>
+              <span class="chapter-item__title">Chương 4 • An toàn &amp; Bảo mật</span>
+              <span class="badge badge--warning">Bản nháp</span>
+              <span class="chapter-item__order">
+                <button class="order-btn" type="button" aria-label="Đưa chương 4 lên">↑</button>
+                <button class="order-btn" type="button" aria-label="Đưa chương 4 xuống">↓</button>
+              </span>
+            </div>
+
+            <div class="chapter-item">
+              <span class="chapter-item__num">05</span>
+              <span class="chapter-item__title">Chương 5 • Tư duy thuật toán</span>
+              <span class="badge badge--success">Đang dùng</span>
+              <span class="chapter-item__order">
+                <button class="order-btn" type="button" aria-label="Đưa chương 5 lên">↑</button>
+                <button class="order-btn" type="button" aria-label="Đưa chương 5 xuống">↓</button>
+              </span>
+            </div>
+          </section>
+
+          <section class="card software-list" aria-labelledby="software-heading">
+            <div class="section-heading">
+              <h2 id="software-heading" class="section-heading__title">Danh mục phần mềm</h2>
+              <p class="section-heading__desc">Tên hiển thị, đường dẫn và trạng thái của từng phần mềm.</p>
+            </div>
+
+            <div class="software-item">
+              <div class="software-item__head">
+                <span class="software-item__name">Word</span>
+                <span class="badge badge--success">Đang dùng</span>
+              </div>
+              <p class="software-item__slug">Slug: soan-thao</p>
+            </div>
+
+            <div class="software-item">
+              <div class="software-item__head">
+                <span class="software-item__name">Excel</span>
+                <span class="badge badge--success">Đang dùng</span>
+              </div>
+              <p class="software-item__slug">Slug: bang-tinh</p>
+            </div>
+
+            <div class="software-item">
+              <div class="software-item__head">
+                <span class="software-item__name">PowerPoint</span>
+                <span class="badge badge--success">Đang dùng</span>
+              </div>
+              <p class="software-item__slug">Slug: thuyet-trinh</p>
+            </div>
+
+            <div class="software-item">
+              <div class="software-item__head">
+                <span class="software-item__name">Google Workspace</span>
+                <span class="badge badge--neutral">Lưu trữ</span>
+              </div>
+              <p class="software-item__slug">Slug: google-workspace</p>
+            </div>
+
+            <button class="btn btn--secondary btn--bordered w-full" type="button">+ Thêm phần mềm</button>
+          </section>
+        </div>
+
+        <section class="assign-card" aria-labelledby="assign-heading">
+          <div class="section-heading">
+            <h2 id="assign-heading" class="section-heading__title">Lớp học và phân công giảng viên</h2>
+            <p class="assign-card__desc">Chọn đúng lớp và giảng viên trước khi cấp quyền quản lý học liệu, giao bài và chấm bài.</p>
+          </div>
+
+          <div class="assign-grid">
+            <div class="field">
+              <label class="field__label" for="assign-class">Lớp học</label>
+              <select class="field__input" id="assign-class" name="assign-class">
+                <option value="cse122-01" selected>CSE122.01 • Tin học đại cương</option>
+                <option value="cse122-02">CSE122.02 • Tin học đại cương</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="assign-teacher">Giảng viên phụ trách</label>
+              <select class="field__input" id="assign-teacher" name="assign-teacher">
+                <option value="ha-tran" selected>Trần Thu Hà • ha.tran@example.com</option>
+                <option value="minh-duc">Lê Minh Đức • duc.le@example.com</option>
+              </select>
+            </div>
+          </div>
+
+          <p class="assign-card__scope">Phạm vi: chỉ lớp CSE122.01. Điểm và bài nộp hiện có được giữ nguyên.</p>
+          <a class="btn btn--primary w-full" href="#modal-assign-confirm">Xem lại phân công</a>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- D44 • Xác nhận phân công -->
+<div id="modal-assign-confirm" class="overlay">
+  <a class="overlay__backdrop" href="#" aria-label="Đóng hộp thoại"></a>
+  <div class="modal modal--wide" role="dialog" aria-modal="true" aria-labelledby="assign-confirm-title">
+    <div class="modal__head">
+      <h2 id="assign-confirm-title" class="modal__title modal__title--lg">Xác nhận phân công?</h2>
+      <p class="modal__text modal__text--lg">Trần Thu Hà sẽ quản lý lớp CSE122.01, bao gồm giao bài và chấm bài. Thay đổi không áp dụng cho các lớp khác.</p>
+    </div>
+    <div class="modal__actions modal__actions--column">
+      <a class="btn btn--primary w-full" href="#modal-assign-saved">Xác nhận phân công</a>
+      <a class="btn btn--secondary btn--bordered w-full" href="#">Hủy, giữ nguyên</a>
+    </div>
+  </div>
+</div>
+
+<!-- D45 • Đã lưu phân công -->
+<div id="modal-assign-saved" class="overlay">
+  <a class="overlay__backdrop" href="#" aria-label="Đóng hộp thoại"></a>
+  <div class="modal modal--wide" role="dialog" aria-modal="true" aria-labelledby="assign-saved-title">
+    <div class="modal__head">
+      <h2 id="assign-saved-title" class="modal__title modal__title--lg">Đã lưu phân công</h2>
+      <p class="modal__text modal__text--lg">Trần Thu Hà đã được phân công phụ trách lớp CSE122.01. Bài nộp và kết quả hiện có được giữ nguyên.</p>
+    </div>
+    <div class="modal__actions modal__actions--column">
+      <a class="btn btn--primary w-full" href="#">Về cấu hình chương trình</a>
+    </div>
+  </div>
+</div>
+
+<!-- Menu tài khoản (quản trị) -->
+<div id="account-menu" class="overlay overlay--menu">
+  <a class="overlay__backdrop" href="#" aria-label="Đóng menu tài khoản"></a>
+  <div class="account-menu" role="dialog" aria-label="Menu tài khoản Phạm Hoàng An">
+    <div class="account-menu__head">
+      <div>
+        <p class="account-menu__name">Phạm Hoàng An</p>
+        <p class="account-menu__meta">Quản trị viên • Toàn hệ thống</p>
+        <p class="account-menu__meta">hoangan@example.com</p>
+      </div>
+      <a class="account-menu__close" href="#" aria-label="Đóng menu tài khoản">×</a>
+    </div>
+    <div class="account-menu__sep" role="separator"></div>
+    <a class="account-menu__item" href="profile.html">Hồ sơ cá nhân</a>
+    <a class="account-menu__item" href="settings.html">Cài đặt trải nghiệm</a>
+    <a class="account-menu__item" href="notifications.html">Thông báo (3)</a>
+    <a class="account-menu__item" href="admin-account.html">Trợ giúp</a>
+    <div class="account-menu__sep" role="separator"></div>
+    <a class="account-menu__item account-menu__item--danger" href="#logout-confirm">Đăng xuất</a>
+  </div>
+</div>
+
+<!-- Xác nhận đăng xuất (quản trị) -->
+<div id="logout-confirm" class="overlay">
+  <a class="overlay__backdrop" href="#" aria-label="Đóng hộp thoại"></a>
+  <div class="modal modal--logout" role="dialog" aria-modal="true" aria-labelledby="logout-title-a">
+    <div class="modal__head">
+      <h2 id="logout-title-a" class="modal__title">Đăng xuất khỏi tài khoản?</h2>
+      <p class="modal__name">Phạm Hoàng An • Quản trị viên</p>
+      <p class="modal__text">Các thay đổi chưa lưu sẽ bị hủy.</p>
+    </div>
+    <div class="modal__actions modal__actions--column">
+      <a class="btn btn--primary w-full" href="login.html">Đăng xuất</a>
+      <a class="btn btn--secondary w-full" href="#">Ở lại</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

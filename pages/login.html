@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Đăng nhập TinHocPortal để tiếp tục tiến độ học tập môn Tin học đại cương.">
+  <title>Đăng nhập — TinHocPortal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script src="../js/theme.js"></script>
+</head>
+<body data-role="guest" data-page="login">
+
+  <!-- SHELL:auth-header — sửa qua design/snippet-shells.html -->
+  <header class="auth-header">
+    <div class="container">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">TH</span>
+        <span class="logo__name">TinHocPortal</span>
+      </a>
+      <a class="btn btn--ghost" href="index.html">Về trang chủ</a>
+    </div>
+  </header>
+
+  <main class="auth-main container">
+    <div class="auth-heading">
+      <h1 class="auth-heading__title">Chào mừng trở lại</h1>
+      <p class="auth-heading__desc">Đăng nhập để tiếp tục tiến độ học tập của bạn.</p>
+    </div>
+
+    <form class="auth-card" action="#" method="post">
+      <div id="account-disabled" class="alert alert--error" role="alert" data-state="account-disabled" hidden>
+        <p class="alert__title">Tài khoản tạm bị vô hiệu hóa</p>
+        <p class="alert__desc">Vui lòng liên hệ quản trị viên để được hỗ trợ kích hoạt lại.</p>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="login-email">Email</label>
+        <input class="field__input" type="email" id="login-email" name="email" value="minhan@example.com" autocomplete="email" required>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="login-password">Mật khẩu</label>
+        <div class="field__wrap">
+          <input class="field__input" type="password" id="login-password" name="password" value="12345678" autocomplete="current-password" required>
+          <button class="field__toggle" type="button">Hiện</button>
+        </div>
+      </div>
+
+      <div class="form-options">
+        <label class="form-options__remember checkbox">
+          <input type="checkbox" name="remember">
+          Ghi nhớ đăng nhập
+        </label>
+        <a href="forgot-password.html">Quên mật khẩu?</a>
+      </div>
+
+      <button class="btn btn--primary w-full" type="submit">Đăng nhập</button>
+
+      <p class="auth-card__footer">Chưa có tài khoản? <a href="register.html">Đăng ký</a></p>
+    </form>
+  </main>
+
+</body>
+</html>
