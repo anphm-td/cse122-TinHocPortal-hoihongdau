@@ -1,0 +1,394 @@
+[
+  {
+    "id": "TH-W01",
+    "chapterId": "ch1",
+    "lessonId": "ch1-02",
+    "title": "Định dạng đơn xin việc & Styles",
+    "software": "Word",
+    "status": "published",
+    "estimatedMinutes": 25,
+    "description": "Thiết lập khổ giấy A4, căn lề chuẩn văn bản hành chính, tạo điểm dừng Tab và tùy chỉnh bộ Styles (Normal, Heading 1, Heading 2) để trình bày một đơn xin việc chuyên nghiệp trong Microsoft Word.",
+    "steps": [
+      {
+        "order": 1,
+        "actionType": "Thiết lập trang",
+        "instruction": "Mở thẻ Layout → Page Setup, chọn khổ giấy A4 (21 x 29.7 cm), hướng dọc Portrait và đặt lề Trên/Dưới 2 cm, Trái 3 cm, Phải 2 cm."
+      },
+      {
+        "order": 2,
+        "actionType": "Chỉnh Style",
+        "instruction": "Chuột phải vào Style Normal → Modify, đặt phông Times New Roman cỡ 13 pt, căn đều Justify, giãn dòng 1.3 lines và Spacing After 6 pt."
+      },
+      {
+        "order": 3,
+        "actionType": "Áp dụng Style",
+        "instruction": "Tùy chỉnh và áp dụng Style Heading 1 cho tiêu đề chính và Heading 2 cho các mục Thông tin cá nhân, Học vấn, Kinh nghiệm và Kỹ năng."
+      },
+      {
+        "order": 4,
+        "actionType": "Định dạng Tab",
+        "instruction": "Mở hộp thoại Paragraph → Tabs để thiết lập Right Tab kèm đường dẫn chấm (Leader ....) cho dòng điền thông tin và khu vực ký tên."
+      },
+      {
+        "order": 5,
+        "actionType": "Kiểm tra & lưu tệp",
+        "instruction": "Bật Show/Hide ¶ để xóa các dấu cách và dòng trống thừa, sau đó lưu tệp chuẩn theo mẫu MSSV_HoTen_TH-W01.docx và xuất thêm bản kiểm tra PDF."
+      }
+    ],
+    "deliverable": "Tệp Word định dạng chuẩn MSSV_HoTen_TH-W01.docx (1–2 trang A4) sử dụng đúng bộ Styles và Tab stops, không còn ký tự khoảng trắng thừa.",
+    "rubric": [
+      {
+        "criterion": "Thiết lập đúng khổ giấy A4 và lề chuẩn hành chính",
+        "points": 2
+      },
+      {
+        "criterion": "Tùy chỉnh và áp dụng đồng bộ Styles Normal, Heading 1, Heading 2",
+        "points": 3
+      },
+      {
+        "criterion": "Sử dụng đúng Tab stops và Spacing Before/After (không gõ Space/Enter thừa)",
+        "points": 3
+      },
+      {
+        "criterion": "Bố cục sạch sẽ, không lỗi chính tả/bảng mã Unicode và đặt tên tệp đúng quy định",
+        "points": 2
+      }
+    ]
+  },
+  {
+    "id": "TH-W02",
+    "chapterId": "ch1",
+    "lessonId": "ch1-04",
+    "title": "Tạo thư mời hàng loạt trong Word",
+    "software": "Word",
+    "status": "published",
+    "estimatedMinutes": 25,
+    "description": "Sử dụng Mail Merge để tạo thư mời cá nhân hóa từ danh sách lớp trong Excel.",
+    "steps": [
+      {
+        "order": 1,
+        "actionType": "Mở menu",
+        "instruction": "Mở Mailings và chọn Start Mail Merge."
+      },
+      {
+        "order": 2,
+        "actionType": "Chọn mục",
+        "instruction": "Chọn Letters, sau đó mở Select Recipients."
+      },
+      {
+        "order": 3,
+        "actionType": "Mở tệp",
+        "instruction": "Kết nối danh sách sinh viên từ tệp Excel."
+      },
+      {
+        "order": 4,
+        "actionType": "Chèn trường",
+        "instruction": "Chèn Merge Field cho Họ tên và Lớp."
+      },
+      {
+        "order": 5,
+        "actionType": "Hoàn tất trộn thư",
+        "instruction": "Xem Preview Results rồi chọn Finish & Merge."
+      }
+    ],
+    "deliverable": "Bộ tệp gồm mẫu thư mời gốc (Main Document), danh sách nguồn Excel chuẩn hóa và tệp thư mời đã trộn hoàn chỉnh MSSV_HoTen_TH-W02.docx.",
+    "rubric": [
+      {
+        "criterion": "Khởi tạo đúng kiểu Letters và kết nối thành công tệp nguồn Excel hợp lệ",
+        "points": 2
+      },
+      {
+        "criterion": "Chèn chính xác các Merge Field (Họ tên, Lớp) đúng vị trí và khoảng trắng",
+        "points": 3
+      },
+      {
+        "criterion": "Kiểm tra bằng Preview Results, không có lỗi dữ liệu trống hoặc dính chữ",
+        "points": 2
+      },
+      {
+        "criterion": "Xuất hoàn chỉnh tệp thư mời cá nhân hóa bằng Finish & Merge → Edit Individual Documents",
+        "points": 3
+      }
+    ]
+  },
+  {
+    "id": "TH-W03",
+    "chapterId": "ch1",
+    "lessonId": "ch1-03",
+    "title": "Tạo báo cáo có bảng biểu và mục lục tự động",
+    "software": "Word",
+    "status": "published",
+    "estimatedMinutes": 35,
+    "description": "Xây dựng báo cáo học thuật gồm trang bìa, trang mục lục tự động, nội dung có bảng biểu nhiều dòng lặp tiêu đề và hệ thống đánh số trang độc lập giữa các phần nhờ Section Break.",
+    "steps": [
+      {
+        "order": 1,
+        "actionType": "Ngắt phần",
+        "instruction": "Tạo trang bìa ở Section 1, chèn Layout → Breaks → Next Page để tách trang Mục lục (Section 2) và nội dung chính (Section 3)."
+      },
+      {
+        "order": 2,
+        "actionType": "Đánh số trang",
+        "instruction": "Mở Footer từng phần, tắt Link to Previous để trang bìa không đánh số, trang mục lục đánh số La Mã (i) và nội dung chính bắt đầu từ số 1."
+      },
+      {
+        "order": 3,
+        "actionType": "Tạo bảng biểu",
+        "instruction": "Chèn bảng thống kê kết quả học tập, định dạng Table Design, bật Layout → Repeat Header Rows và dùng =SUM(ABOVE) cho dòng tổng."
+      },
+      {
+        "order": 4,
+        "actionType": "Chèn mục lục",
+        "instruction": "Đảm bảo các đề mục đã gán Heading 1–3, đặt con trỏ tại Section 2 rồi chọn References → Table of Contents → Automatic Table."
+      },
+      {
+        "order": 5,
+        "actionType": "Cập nhật & kiểm tra",
+        "instruction": "Bổ sung một mục con mới rồi bấm Update Table → Update entire table để xác nhận số trang và tên mục tự động cập nhật chính xác."
+      }
+    ],
+    "deliverable": "Tệp báo cáo hoàn chỉnh MSSV_HoTen_TH-W03.docx có trang bìa không số, mục lục tự động cập nhật được và bảng biểu định dạng chuẩn.",
+    "rubric": [
+      {
+        "criterion": "Tách Section Break (Next Page) và tắt Link to Previous đánh số trang đúng quy chuẩn",
+        "points": 3
+      },
+      {
+        "criterion": "Thiết kế bảng biểu rõ ràng, căn chỉnh đẹp, bật Repeat Header Rows và có công thức tổng",
+        "points": 3
+      },
+      {
+        "criterion": "Tạo và cập nhật đúng Mục lục tự động từ Heading Styles (không gõ tay)",
+        "points": 3
+      },
+      {
+        "criterion": "Hình thức trình bày nhất quán, tên tệp và định dạng .docx đạt chuẩn",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "TH-E01",
+    "chapterId": "ch1",
+    "lessonId": "ch1-05",
+    "title": "Bảng điểm sinh viên với hàm SUM/AVERAGE/IF/VLOOKUP",
+    "software": "Excel",
+    "status": "published",
+    "estimatedMinutes": 35,
+    "description": "Xây dựng bảng quản lý điểm môn CSE122 cho 20 sinh viên, vận dụng địa chỉ tuyệt đối và các hàm SUM, AVERAGE, IF, COUNTIF, VLOOKUP để tự động tính điểm tổng kết, xếp loại và thống kê lớp.",
+    "steps": [
+      {
+        "order": 1,
+        "actionType": "Nhập & định dạng bảng",
+        "instruction": "Nhập bảng điểm gồm các cột MSSV, Họ tên, Chuyên cần (20%), Giữa kỳ (30%), Cuối kỳ (50%); định dạng số thập phân 1 chữ số và kẻ khung bảng."
+      },
+      {
+        "order": 2,
+        "actionType": "Viết công thức trọng số",
+        "instruction": "Tính cột Điểm tổng kết bằng địa chỉ tuyệt đối ($C$2, $D$2, $E$2) cho các ô trọng số và sao chép công thức xuống toàn bộ danh sách."
+      },
+      {
+        "order": 3,
+        "actionType": "Dùng hàm IF & VLOOKUP",
+        "instruction": "Dùng hàm IF để xét cột Kết quả (Đạt / Học lại với ngưỡng 5.0) và dùng VLOOKUP kèm địa chỉ tuyệt đối để tra cứu cột Xếp loại (Giỏi, Khá, Trung bình, Yếu) từ bảng phụ."
+      },
+      {
+        "order": 4,
+        "actionType": "Thống kê tổng hợp",
+        "instruction": "Tạo bảng thống kê cuối trang dùng SUM, AVERAGE, MAX, MIN và COUNTIF để tính điểm trung bình lớp và đếm số lượng từng mức xếp loại."
+      },
+      {
+        "order": 5,
+        "actionType": "Kiểm lỗi công thức",
+        "instruction": "Kiểm tra toàn bộ trang tính đảm bảo không có lỗi #N/A, #VALUE!, #NAME? hoặc #### và lưu tệp MSSV_HoTen_TH-E01.xlsx."
+      }
+    ],
+    "deliverable": "Tệp bảng tính MSSV_HoTen_TH-E01.xlsx chứa đầy đủ công thức động (không điền cứng kết quả) và bảng thống kê cuối trang.",
+    "rubric": [
+      {
+        "criterion": "Trình bày bảng điểm khoa học, đúng kiểu dữ liệu số và định dạng hiển thị",
+        "points": 2
+      },
+      {
+        "criterion": "Sử dụng đúng địa chỉ tuyệt đối ($) khi tính điểm tổng kết theo trọng số",
+        "points": 2
+      },
+      {
+        "criterion": "Áp dụng chính xác hàm IF và VLOOKUP (không báo lỗi #N/A khi sao chép)",
+        "points": 3
+      },
+      {
+        "criterion": "Hoàn thành chính xác bảng thống kê bằng SUM, AVERAGE, MAX, MIN, COUNTIF",
+        "points": 3
+      }
+    ]
+  },
+  {
+    "id": "TH-E02",
+    "chapterId": "ch1",
+    "lessonId": "ch1-07",
+    "title": "Lọc, sắp xếp dữ liệu và đồng bộ lên Cloud",
+    "software": "Excel",
+    "status": "published",
+    "estimatedMinutes": 25,
+    "description": "Chuẩn hóa, sắp xếp đa tiêu chí và lọc danh sách sinh viên/đơn hàng trong Excel, sau đó tải lên lưu trữ đám mây (OneDrive hoặc Google Drive), thiết lập quyền chia sẻ phù hợp và gửi email báo cáo chuẩn mực.",
+    "steps": [
+      {
+        "order": 1,
+        "actionType": "Bật bộ lọc",
+        "instruction": "Chọn bảng dữ liệu gốc, vào thẻ Data → Filter (Ctrl+Shift+L) và bật Freeze Top Row để cố định dòng tiêu đề khi cuộn."
+      },
+      {
+        "order": 2,
+        "actionType": "Sắp xếp đa cấp",
+        "instruction": "Mở Data → Sort, sắp xếp dữ liệu tăng dần theo cột Lớp (A→Z), sau đó thêm mức sắp xếp giảm dần theo cột Điểm tổng kết."
+      },
+      {
+        "order": 3,
+        "actionType": "Lọc theo điều kiện",
+        "instruction": "Áp dụng bộ lọc tìm các sinh viên thuộc lớp CSE122.01 có điểm tổng kết ≥ 8.0 và sao chép kết quả sang Sheet mới đặt tên DS_KhenThuong."
+      },
+      {
+        "order": 4,
+        "actionType": "Đồng bộ & chia sẻ Cloud",
+        "instruction": "Tải tệp MSSV_HoTen_TH-E02.xlsx lên thư mục CSE122 trên OneDrive/Google Drive và cấu hình quyền chia sẻ Viewer (Chỉ xem) cho đường dẫn nộp bài."
+      },
+      {
+        "order": 5,
+        "actionType": "Kiểm tra & gửi báo cáo",
+        "instruction": "Mở thử đường link chia sẻ bằng cửa sổ trình duyệt ẩn danh để xác nhận truy cập hợp lệ và soạn mẫu email học thuật kèm tiêu đề chuẩn [CSE122.01]."
+      }
+    ],
+    "deliverable": "Tệp MSSV_HoTen_TH-E02.xlsx đã sắp xếp, lọc ra Sheet DS_KhenThuong, đồng bộ lên Cloud với link quyền Viewer mở được ở chế độ ẩn danh.",
+    "rubric": [
+      {
+        "criterion": "Cố định dòng tiêu đề và thực hiện đúng sắp xếp đa tiêu chí (Sort nhiều cấp)",
+        "points": 2
+      },
+      {
+        "criterion": "Lọc đúng tập dữ liệu theo nhiều điều kiện và tách sang Sheet DS_KhenThuong rõ ràng",
+        "points": 3
+      },
+      {
+        "criterion": "Tải tệp lên Cloud đúng cấu trúc thư mục và cấp chính xác quyền Viewer (không bị Restricted)",
+        "points": 3
+      },
+      {
+        "criterion": "Soạn email báo cáo đầy đủ cấu trúc Subject, lời chào, nội dung, chữ ký và kiểm tra link ẩn danh",
+        "points": 2
+      }
+    ]
+  },
+  {
+    "id": "TH-E03",
+    "chapterId": "ch1",
+    "lessonId": "ch1-05",
+    "title": "Tạo biểu đồ doanh số",
+    "software": "Excel",
+    "status": "published",
+    "estimatedMinutes": 30,
+    "description": "Phân tích bảng dữ liệu doanh số theo quý và nhóm sản phẩm, tính tổng/tỷ trọng bằng công thức Excel và xây dựng bộ biểu đồ cột, đường, tròn trực quan chuẩn báo cáo.",
+    "steps": [
+      {
+        "order": 1,
+        "actionType": "Tính toán dữ liệu",
+        "instruction": "Tính cột Tổng doanh số năm bằng SUM, tính dòng Trung bình quý bằng AVERAGE và cột Tỷ trọng (%) bằng địa chỉ tuyệt đối."
+      },
+      {
+        "order": 2,
+        "actionType": "Chèn biểu đồ cột",
+        "instruction": "Chọn vùng dữ liệu doanh số 4 quý của các nhóm sản phẩm (không chọn dòng Tổng cộng) rồi vào Insert → Clustered Column Chart."
+      },
+      {
+        "order": 3,
+        "actionType": "Chèn biểu đồ tròn",
+        "instruction": "Chọn cột Tên nhóm sản phẩm và cột Tổng doanh số năm (giữ Ctrl) rồi chèn Pie Chart để thể hiện tỷ trọng đóng góp."
+      },
+      {
+        "order": 4,
+        "actionType": "Định dạng thành phần",
+        "instruction": "Dùng nút Chart Elements (+) để đặt Chart Title rõ ràng, thêm Axis Titles có đơn vị (triệu đồng), bật Data Labels và sắp xếp Legend gọn gàng."
+      },
+      {
+        "order": 5,
+        "actionType": "Hoàn thiện trang in",
+        "instruction": "Bố trí bảng số liệu và hai biểu đồ cân đối trên cùng trang tính, kiểm tra Print Preview theo hướng Landscape và lưu MSSV_HoTen_TH-E03.xlsx."
+      }
+    ],
+    "deliverable": "Tệp Excel MSSV_HoTen_TH-E03.xlsx gồm bảng doanh số có công thức tự động cùng 2 biểu đồ (Column và Pie) đầy đủ tiêu đề, đơn vị và nhãn số liệu.",
+    "rubric": [
+      {
+        "criterion": "Công thức SUM, AVERAGE và tính tỷ trọng phần trăm chính xác, không điền cứng số",
+        "points": 2
+      },
+      {
+        "criterion": "Chọn đúng vùng dữ liệu và đúng loại biểu đồ (Clustered Column & Pie Chart)",
+        "points": 3
+      },
+      {
+        "criterion": "Đầy đủ Chart Title, Axis Titles (có đơn vị), Data Labels và Legend dễ đọc",
+        "points": 3
+      },
+      {
+        "criterion": "Bố cục biểu đồ cân đối, thẩm mỹ, không chồng chữ và sẵn sàng in Landscape",
+        "points": 2
+      }
+    ]
+  },
+  {
+    "id": "TH-P01",
+    "chapterId": "ch1",
+    "lessonId": "ch1-06",
+    "title": "Thiết kế slide giới thiệu nhóm",
+    "software": "PowerPoint",
+    "status": "published",
+    "estimatedMinutes": 30,
+    "description": "Thiết kế bộ trình chiếu 6–8 slide giới thiệu nhóm học tập môn CSE122 áp dụng chuẩn màn hình 16:9, Slide Master đồng bộ, sơ đồ SmartArt, biểu đồ liên kết và hiệu ứng tinh gọn.",
+    "steps": [
+      {
+        "order": 1,
+        "actionType": "Cấu hình Slide Master",
+        "instruction": "Mở View → Slide Master, thiết lập khổ Widescreen 16:9, chọn bộ phông Sans-serif (cỡ nội dung ≥ 24 pt), chèn logo nhóm ở góc cố định và bật số trang."
+      },
+      {
+        "order": 2,
+        "actionType": "Tạo slide bìa & mục lục",
+        "instruction": "Thiết kế Slide 1 (Tên nhóm, khẩu hiệu, lớp CSE122) và Slide 2 giới thiệu cấu trúc bài trình bày rõ ràng, độ tương phản màu cao."
+      },
+      {
+        "order": 3,
+        "actionType": "Chèn SmartArt",
+        "instruction": "Tạo slide phân công vai trò thành viên và lộ trình học tập bằng Insert → SmartArt thay cho đoạn văn dài, tuân thủ quy tắc tối giản 6×6."
+      },
+      {
+        "order": 4,
+        "actionType": "Thêm ảnh & biểu đồ",
+        "instruction": "Chèn hình ảnh sắc nét (giữ nguyên tỷ lệ) và một biểu đồ nhỏ thể hiện mục tiêu điểm số/tiến độ của nhóm, canh thẳng hàng bằng Arrange → Align."
+      },
+      {
+        "order": 5,
+        "actionType": "Cài hiệu ứng & nhúng phông",
+        "instruction": "Áp dụng thống nhất 1 kiểu Transition nhẹ (Fade/Push), thêm Animation tiết chế cho điểm nhấn, bật Embed fonts và lưu tệp MSSV_HoTen_TH-P01.pptx."
+      }
+    ],
+    "deliverable": "Tệp trình chiếu MSSV_HoTen_TH-P01.pptx (6–8 slide tỷ lệ 16:9) đã nhúng phông chữ, sử dụng Slide Master, SmartArt và kèm ghi chú diễn giả (Speaker Notes).",
+    "rubric": [
+      {
+        "criterion": "Thiết lập và kế thừa đồng bộ từ Slide Master (phông chữ, bảng màu, logo, số trang)",
+        "points": 3
+      },
+      {
+        "criterion": "Tuân thủ nguyên tắc thiết kế tối giản (≤ 6 ý/slide, cỡ chữ ≥ 24 pt, tương phản tốt)",
+        "points": 2
+      },
+      {
+        "criterion": "Ứng dụng hiệu quả SmartArt, hình ảnh đúng tỷ lệ và căn chỉnh thẳng hàng",
+        "points": 3
+      },
+      {
+        "criterion": "Hiệu ứng Transitions/Animations tiết chế, hợp lý và đã nhúng phông chữ trước khi nộp",
+        "points": 2
+      }
+    ]
+  }
+]

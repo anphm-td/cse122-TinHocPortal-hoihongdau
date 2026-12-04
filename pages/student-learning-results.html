@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="../css/responsive.css">
   <script src="../js/theme.js"></script>
   <script src="../js/store.js" defer></script>
+  <script src="../js/deep-cs.js" defer></script>
   <script src="../js/auth.js" defer></script>
   <script src="../js/app-student.js" defer></script>
   <script src="../js/app-portal.js" defer></script>
@@ -28,14 +29,11 @@
     </div>
     <nav class="sidebar__nav" aria-label="Điều hướng sinh viên">
       <a class="nav-item" href="student-dashboard.html"><span class="nav-item__dot"></span><span class="nav-item__label">Tổng quan</span></a>
-      <a class="nav-item" href="student-lesson-view.html"><span class="nav-item__dot"></span><span class="nav-item__label">Bài giảng</span></a>
-      <a class="nav-item" href="student-practice-do.html"><span class="nav-item__dot"></span><span class="nav-item__label">Thực hành</span></a>
+      <a class="nav-item" href="student-lesson-view.html#state-chapter-list"><span class="nav-item__dot"></span><span class="nav-item__label">Bài giảng</span></a>
+      <a class="nav-item" href="student-my-assignments.html"><span class="nav-item__dot"></span><span class="nav-item__label">Bài tập</span></a>
       <a class="nav-item" href="student-quiz.html"><span class="nav-item__dot"></span><span class="nav-item__label">Kiểm tra</span></a>
       <a class="nav-item nav-item--active" href="student-learning-results.html" aria-current="page"><span class="nav-item__dot"></span><span class="nav-item__label">Kết quả</span></a>
     </nav>
-    <div class="sidebar__utilities">
-      <a class="sidebar__utility" href="#logout-confirm">Đăng xuất</a>
-    </div>
   </aside>
 
   <div class="main-area">
@@ -43,7 +41,8 @@
       <div class="topbar__context">
         <span class="topbar__course">CSE122 • Tin học đại cương</span>
         <div class="topbar__rail">
-          <span class="mono">CHƯƠNG 1/5 • KẾT QUẢ HỌC TẬP</span>
+          <span class="mono" data-only-mode="standard">CHƯƠNG 1/5 • KẾT QUẢ HỌC TẬP</span>
+          <span class="mono" data-only-mode="ocean">TẦNG 1 • NHẬT KÝ LẶN 200M</span>
           <span class="topbar__rail-sep" aria-hidden="true"></span>
           <span><b class="mono-sky">26%</b> • 8/31 bài</span>
         </div>
@@ -119,6 +118,9 @@
             <p class="stat-card__meta">8/31 bài đã hoàn thành</p>
           </article>
         </section>
+
+        <!-- Nhật ký ôn tập và các chủ đề cần củng cố -->
+        <section id="deepcs-divelog-panel" class="divelog-panel" aria-label="Nhật ký ôn tập và các chủ đề cần củng cố"></section>
 
         <!-- Bảng điểm & Bộ lọc tương tác -->
         <section class="card stack" style="gap: var(--sp-4);" aria-labelledby="results-table-title">

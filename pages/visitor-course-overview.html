@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="../css/responsive.css">
   <script src="../js/theme.js"></script>
   <script src="../js/store.js" defer></script>
+  <script src="../js/deep-cs.js" defer></script>
   <script src="../js/auth.js" defer></script>
   <script src="../js/app-portal.js" defer></script>
 </head>
@@ -41,79 +42,94 @@
       <!-- D10 • visitor_course_overview -->
       <div class="overview-head">
         <div class="stack" style="gap: var(--sp-2);">
-          <p class="page-head__eyebrow">Chương trình CSE122</p>
-          <h1 class="title-xl">Tin học đại cương qua thực hành</h1>
-          <p class="page-sub">31 bài học • 18 bài thực hành • 5 chương học thuật chuẩn theo đề cương môn học.</p>
+          <p class="page-head__eyebrow" data-only-mode="standard">Chương trình CSE122 • Học thông thường</p>
+          <p class="page-head__eyebrow" data-only-mode="ocean">Hải trình CSE122 • 5 tầng đại dương (0–11.000m)</p>
+          <h1 class="title-xl" data-only-mode="standard">Tin học đại cương qua thực hành</h1>
+          <h1 class="title-xl" data-only-mode="ocean">Hành trình khám phá Tin học đại cương</h1>
+          <p class="page-sub" data-only-mode="standard">31 bài học • 18 bài thực hành • 5 chương học thuật chuẩn gắn liền với mô phỏng tương tác.</p>
+          <p class="page-sub" data-only-mode="ocean">31 bài học • 18 bài thực hành • 5 tầng biển sâu từ 0 đến 11.000m cùng 5 thử thách tổng kết cuối tầng.</p>
         </div>
         <a class="btn btn--primary" href="register.html">Đăng ký để bắt đầu</a>
       </div>
 
-      <div class="tier-list">
-        <article class="tier-card tier-card--1">
-          <div class="tier-card__head">
-            <span class="tier-card__num" aria-hidden="true">01</span>
-            <div class="tier-card__copy">
-              <p class="tier-card__eyebrow tier-card__eyebrow--sky">CHƯƠNG 01 • NỀN TẢNG ỨNG DỤNG</p>
-              <h2 class="tier-card__title">Chương 1 • Tin học văn phòng</h2>
-              <p class="tier-card__meta">8 bài học • 7 bài thực hành • Word, Excel, PowerPoint</p>
-            </div>
-            <a class="tier-card__side tier-card__side--sky" href="visitor-practice-preview.html" aria-current="true">Học thử</a>
+      <div id="visitor-chapter-grid" class="udacity-grid" aria-label="Danh sách 5 chương học CSE122">
+        <article class="udacity-card udacity-card--ch1">
+          <div class="udacity-card__cover udacity-card__cover--ch1">
+            <span class="udacity-card__badge" data-only-mode="standard">CHƯƠNG 01</span>
+            <span class="udacity-card__badge" data-only-mode="ocean">TẦNG 1 • 0–200M</span>
           </div>
-          <div class="tier-lessons">
-            <ol>
-              <li><span class="num">01</span> Định dạng đoạn văn bản &amp; Styles</li>
-              <li><span class="num">02</span> Làm việc với bảng biểu &amp; mục lục tự động</li>
-              <li><span class="num">03</span> Mail Merge thư mời hàng loạt</li>
-              <li><span class="num">04</span> Hàm điều kiện, biểu đồ Excel &amp; trình chiếu PowerPoint</li>
-            </ol>
+          <div class="udacity-card__body">
+            <h2 class="udacity-card__title">Tin học văn phòng</h2>
+            <p class="udacity-card__desc">Soạn thảo Word chuẩn Styles, Mail Merge tự động, công thức Excel và trình bày PowerPoint.</p>
+            <p class="udacity-card__status udacity-card__status--ready">Mở học thử</p>
+          </div>
+          <div class="udacity-card__foot">
+            <span>8 bài • 7 thực hành</span>
+            <a class="udacity-card__cta" href="visitor-practice-preview.html">Học thử</a>
           </div>
         </article>
 
-        <article class="tier-card tier-card--2">
-          <div class="tier-card__head">
-            <span class="tier-card__num" aria-hidden="true">02</span>
-            <div class="tier-card__copy">
-              <p class="tier-card__eyebrow tier-card__eyebrow--blue">CHƯƠNG 02 • HỆ THỐNG &amp; PHẦN CỨNG</p>
-              <h2 class="tier-card__title">Chương 2 • Hệ điều hành &amp; Máy tính</h2>
-              <p class="tier-card__meta">6 bài học • 3 bài thực hành • CPU, RAM, Hệ thống tệp</p>
-            </div>
-            <a class="tier-card__side tier-card__side--blue" href="register.html">Đăng ký học</a>
+        <article class="udacity-card udacity-card--ch2">
+          <div class="udacity-card__cover udacity-card__cover--ch2">
+            <span class="udacity-card__badge" data-only-mode="standard">CHƯƠNG 02</span>
+            <span class="udacity-card__badge" data-only-mode="ocean">TẦNG 2 • 200–1.000M</span>
+          </div>
+          <div class="udacity-card__body">
+            <h2 class="udacity-card__title">Hệ điều hành &amp; Máy tính</h2>
+            <p class="udacity-card__desc">Kiến trúc CPU, RAM, biểu diễn nhị phân 8-bit, quy đổi dung lượng và quản lý tiến trình.</p>
+            <p class="udacity-card__status">Cần đăng ký</p>
+          </div>
+          <div class="udacity-card__foot">
+            <span>6 bài • 3 thực hành</span>
+            <a class="udacity-card__cta" href="register.html">Đăng ký học</a>
           </div>
         </article>
 
-        <article class="tier-card tier-card--3">
-          <div class="tier-card__head">
-            <span class="tier-card__num" aria-hidden="true">03</span>
-            <div class="tier-card__copy">
-              <p class="tier-card__eyebrow tier-card__eyebrow--cyan">CHƯƠNG 03 • MẠNG &amp; INTERNET</p>
-              <h2 class="tier-card__title">Chương 3 • Mạng máy tính &amp; Internet</h2>
-              <p class="tier-card__meta">6 bài học • 3 bài thực hành • TCP/IP, DNS, Cloud</p>
-            </div>
-            <a class="tier-card__side tier-card__side--cyan" href="register.html">Đăng ký học</a>
+        <article class="udacity-card udacity-card--ch3">
+          <div class="udacity-card__cover udacity-card__cover--ch3">
+            <span class="udacity-card__badge" data-only-mode="standard">CHƯƠNG 03</span>
+            <span class="udacity-card__badge" data-only-mode="ocean">TẦNG 3 • 1.000–4.000M</span>
+          </div>
+          <div class="udacity-card__body">
+            <h2 class="udacity-card__title">Mạng máy tính &amp; Internet</h2>
+            <p class="udacity-card__desc">Mô hình mạng LAN/WAN, kiểm lỗi gói tin Parity 2D, địa chỉ IP, DNS và giải phẫu URL.</p>
+            <p class="udacity-card__status">Cần đăng ký</p>
+          </div>
+          <div class="udacity-card__foot">
+            <span>6 bài • 3 thực hành</span>
+            <a class="udacity-card__cta" href="register.html">Đăng ký học</a>
           </div>
         </article>
 
-        <article class="tier-card tier-card--4">
-          <div class="tier-card__head">
-            <span class="tier-card__num" aria-hidden="true">04</span>
-            <div class="tier-card__copy">
-              <p class="tier-card__eyebrow tier-card__eyebrow--teal">CHƯƠNG 04 • AN TOÀN THÔNG TIN</p>
-              <h2 class="tier-card__title">Chương 4 • An toàn &amp; Bảo mật</h2>
-              <p class="tier-card__meta">5 bài học • 2 bài thực hành • Xác thực, Mã hóa, Phòng chống mã độc</p>
-            </div>
-            <a class="tier-card__side tier-card__side--teal" href="register.html">Đăng ký học</a>
+        <article class="udacity-card udacity-card--ch4">
+          <div class="udacity-card__cover udacity-card__cover--ch4">
+            <span class="udacity-card__badge" data-only-mode="standard">CHƯƠNG 04</span>
+            <span class="udacity-card__badge" data-only-mode="ocean">TẦNG 4 • 4.000–6.000M</span>
+          </div>
+          <div class="udacity-card__body">
+            <h2 class="udacity-card__title">An toàn &amp; Bảo mật</h2>
+            <p class="udacity-card__desc">Nhận diện Phishing, xác thực đa yếu tố MFA, hàm băm SHA-256 và quy tắc sao lưu 3-2-1.</p>
+            <p class="udacity-card__status">Cần đăng ký</p>
+          </div>
+          <div class="udacity-card__foot">
+            <span>5 bài • 2 thực hành</span>
+            <a class="udacity-card__cta" href="register.html">Đăng ký học</a>
           </div>
         </article>
 
-        <article class="tier-card tier-card--5">
-          <div class="tier-card__head">
-            <span class="tier-card__num" aria-hidden="true">05</span>
-            <div class="tier-card__copy">
-              <p class="tier-card__eyebrow tier-card__eyebrow--purple">CHƯƠNG 05 • TƯ DUY THUẬT TOÁN</p>
-              <h2 class="tier-card__title">Chương 5 • Tư duy thuật toán</h2>
-              <p class="tier-card__meta">6 bài học • 3 bài thực hành • Lưu đồ, Rẽ nhánh, Vòng lặp</p>
-            </div>
-            <a class="tier-card__side tier-card__side--purple" href="register.html">Đăng ký học</a>
+        <article class="udacity-card udacity-card--ch5">
+          <div class="udacity-card__cover udacity-card__cover--ch5">
+            <span class="udacity-card__badge" data-only-mode="standard">CHƯƠNG 05</span>
+            <span class="udacity-card__badge" data-only-mode="ocean">TẦNG 5 • 6.000–11.000M</span>
+          </div>
+          <div class="udacity-card__body">
+            <h2 class="udacity-card__title">Tư duy thuật toán</h2>
+            <p class="udacity-card__desc">Lưu đồ, rẽ nhánh, vòng lặp, tìm kiếm nhị phân từng bước và lắp ghép thuật toán chuẩn.</p>
+            <p class="udacity-card__status">Cần đăng ký</p>
+          </div>
+          <div class="udacity-card__foot">
+            <span>6 bài • 3 thực hành</span>
+            <a class="udacity-card__cta" href="register.html">Đăng ký học</a>
           </div>
         </article>
       </div>

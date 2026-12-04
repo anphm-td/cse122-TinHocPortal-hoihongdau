@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="../css/responsive.css">
   <script src="../js/theme.js"></script>
   <script src="../js/store.js" defer></script>
+  <script src="../js/deep-cs.js" defer></script>
   <script src="../js/auth.js" defer></script>
   <script src="../js/app-student.js" defer></script>
   <script src="../js/app-portal.js" defer></script>
@@ -27,14 +28,11 @@
     </div>
     <nav class="sidebar__nav" aria-label="Điều hướng sinh viên">
       <a class="nav-item nav-item--active" href="student-dashboard.html" aria-current="page"><span class="nav-item__dot"></span><span class="nav-item__label">Tổng quan</span></a>
-      <a class="nav-item" href="student-lesson-view.html"><span class="nav-item__dot"></span><span class="nav-item__label">Bài giảng</span></a>
-      <a class="nav-item" href="student-practice-do.html"><span class="nav-item__dot"></span><span class="nav-item__label">Thực hành</span></a>
+      <a class="nav-item" href="student-lesson-view.html#state-chapter-list"><span class="nav-item__dot"></span><span class="nav-item__label">Bài giảng</span></a>
+      <a class="nav-item" href="student-my-assignments.html"><span class="nav-item__dot"></span><span class="nav-item__label">Bài tập</span></a>
       <a class="nav-item" href="student-quiz.html"><span class="nav-item__dot"></span><span class="nav-item__label">Kiểm tra</span></a>
       <a class="nav-item" href="student-learning-results.html"><span class="nav-item__dot"></span><span class="nav-item__label">Kết quả</span></a>
     </nav>
-    <div class="sidebar__utilities">
-      <a class="sidebar__utility" href="#logout-confirm">Đăng xuất</a>
-    </div>
   </aside>
 
   <div class="main-area">
@@ -42,7 +40,8 @@
       <div class="topbar__context">
         <span class="topbar__course">CSE122 • Tin học đại cương</span>
         <div class="topbar__rail">
-          <span class="mono">CHƯƠNG 1/5 • TỔNG QUAN</span>
+          <span class="mono" data-only-mode="standard">CHƯƠNG 1/5 • TỔNG QUAN</span>
+          <span class="mono" data-only-mode="ocean">TẦNG 1/5 • 200M / 11.000M</span>
           <span class="topbar__rail-sep" aria-hidden="true"></span>
           <span><b class="mono-sky">26%</b> • 8/31 bài</span>
         </div>
@@ -141,115 +140,18 @@ Thuyết trình
                     </div>
                     <span id="sdash-continue-pct" class="mono sdash-continue__pct">26%</span>
                   </div>
-                  <a class="btn btn--primary btn--sm sdash-resume-btn" href="student-lesson-view.html">▶ Tiếp tục học</a>
+                  <a class="btn btn--primary btn--sm sdash-resume-btn" href="student-lesson-view.html">Tiếp tục học</a>
                 </div>
               </article>
             </section>
 
-            <!-- Dành cho bạn / Lộ trình học -->
-            <section class="stack" style="gap: var(--sp-3);" aria-labelledby="courses-heading">
+            <!-- Lộ trình 5 chương học (Thẻ 3 cột Udacity) -->
+            <section class="stack" style="gap: var(--sp-4);" aria-labelledby="chapters-grid-title">
               <div class="sdash-sec-head">
-                <h2 id="courses-heading" class="sdash-sec-title">Nội dung học tập của bạn</h2>
-                <a class="sdash-sec-link" href="#state-kmap">Sơ đồ kiến thức →</a>
+                <h2 id="chapters-grid-title" class="sdash-sec-title">Lộ trình 5 chương học</h2>
+                <button type="button" class="btn btn--secondary btn--sm" id="open-route-builder-btn">Tạo lộ trình cá nhân</button>
               </div>
-
-              <div class="sdash-cards">
-                <a class="sdash-card" href="student-lesson-view.html">
-                  <div class="sdash-card__cover sdash-card__cover--sky">
-                    <span class="sdash-card__code mono">CHƯƠNG 01</span>
-                    <span id="sdash-ch1-badge" class="badge badge--warning">SẴN SÀNG</span>
-                  </div>
-                  <div class="sdash-card__body">
-                    <h3 class="sdash-card__title">Tin học văn phòng</h3>
-                    <p class="sdash-card__desc">Soạn thảo Word, Mail Merge, hàm &amp; biểu đồ Excel, thuyết trình PowerPoint.</p>
-                    <p class="sdash-card__tag">BÀI GIẢNG</p>
-                  </div>
-                  <div class="sdash-card__foot">
-                    <span>8 bài học</span>
-                    <span>7 thực hành</span>
-                  </div>
-                </a>
-
-                <a class="sdash-card" href="student-practice-do.html">
-                  <div class="sdash-card__cover sdash-card__cover--teal">
-                    <span class="sdash-card__code mono">TH-W02</span>
-                    <span class="badge badge--info">ĐANG MỞ</span>
-                  </div>
-                  <div class="sdash-card__body">
-                    <h3 class="sdash-card__title">Tạo thư mời hàng loạt</h3>
-                    <p class="sdash-card__desc">Thực hành 5 bước trộn thư Mail Merge trực tiếp trên mô phỏng Word.</p>
-                    <p class="sdash-card__tag">THỰC HÀNH</p>
-                  </div>
-                  <div class="sdash-card__foot">
-                    <span>5 bước</span>
-                    <span>Hạn 25/11</span>
-                  </div>
-                </a>
-
-                <a class="sdash-card" href="student-quiz.html">
-                  <div class="sdash-card__cover sdash-card__cover--indigo">
-                    <span class="sdash-card__code mono">KIỂM TRA</span>
-                    <span class="badge badge--neutral">7/10 ĐẠT</span>
-                  </div>
-                  <div class="sdash-card__body">
-                    <h3 class="sdash-card__title">Kiểm tra cuối chương 1</h3>
-                    <p class="sdash-card__desc">Hoàn thành bài trắc nghiệm 10 câu để mở khóa Chương 2.</p>
-                    <p class="sdash-card__tag">ĐÁNH GIÁ</p>
-                  </div>
-                  <div class="sdash-card__foot">
-                    <span>10 câu</span>
-                    <span>15 phút</span>
-                  </div>
-                </a>
-
-                <a id="sdash-ch2-card" class="sdash-card sdash-card--muted" href="student-lesson-view.html#state-chapter-list">
-                  <div class="sdash-card__cover sdash-card__cover--slate">
-                    <span class="sdash-card__code mono">CHƯƠNG 02</span>
-                    <span id="sdash-ch2-badge" class="badge badge--neutral">CHƯA MỞ</span>
-                  </div>
-                  <div class="sdash-card__body">
-                    <h3 class="sdash-card__title">Hệ điều hành &amp; Máy tính</h3>
-                    <p class="sdash-card__desc">Kiến trúc CPU, RAM, quản lý tệp tin và tiến trình hệ thống.</p>
-                    <p class="sdash-card__tag">BÀI GIẢNG</p>
-                  </div>
-                  <div class="sdash-card__foot">
-                    <span>6 bài học</span>
-                    <span>3 thực hành</span>
-                  </div>
-                </a>
-
-                <a class="sdash-card sdash-card--muted" href="student-lesson-view.html#state-chapter-list">
-                  <div class="sdash-card__cover sdash-card__cover--slate">
-                    <span class="sdash-card__code mono">CHƯƠNG 03</span>
-                    <span class="badge badge--neutral">KHÓA</span>
-                  </div>
-                  <div class="sdash-card__body">
-                    <h3 class="sdash-card__title">Mạng máy tính &amp; Internet</h3>
-                    <p class="sdash-card__desc">Mô hình mạng LAN/WAN, địa chỉ IPv4, DNS và giao thức web.</p>
-                    <p class="sdash-card__tag">BÀI GIẢNG</p>
-                  </div>
-                  <div class="sdash-card__foot">
-                    <span>6 bài học</span>
-                    <span>3 thực hành</span>
-                  </div>
-                </a>
-
-                <a class="sdash-card sdash-card--muted" href="student-lesson-view.html#state-chapter-list">
-                  <div class="sdash-card__cover sdash-card__cover--slate">
-                    <span class="sdash-card__code mono">CHƯƠNG 04–05</span>
-                    <span class="badge badge--neutral">KHÓA</span>
-                  </div>
-                  <div class="sdash-card__body">
-                    <h3 class="sdash-card__title">Bảo mật &amp; Thuật toán</h3>
-                    <p class="sdash-card__desc">An toàn thông tin, lưu đồ thuật toán, rẽ nhánh và vòng lặp.</p>
-                    <p class="sdash-card__tag">BÀI GIẢNG</p>
-                  </div>
-                  <div class="sdash-card__foot">
-                    <span>11 bài học</span>
-                    <span>5 thực hành</span>
-                  </div>
-                </a>
-              </div>
+              <div id="chapter-cards-grid" class="udacity-grid" aria-label="Danh sách 5 chương học"></div>
             </section>
           </div>
 
@@ -347,5 +249,6 @@ Thuyết trình
     </div>
   </div>
 </div>
+<div id="deepcs-modal-host"></div>
 </body>
 </html>

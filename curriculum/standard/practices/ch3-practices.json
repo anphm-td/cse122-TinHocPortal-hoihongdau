@@ -1,0 +1,74 @@
+[
+  {
+    "id": "TH-NET01",
+    "chapterId": "ch3",
+    "lessonId": "ch3-05",
+    "title": "Khám phá cấu hình IP và chẩn đoán đường truyền mạng",
+    "software": "Command Prompt / PowerShell / Terminal (ipconfig, ping, nslookup, tracert)",
+    "status": "published",
+    "estimatedMinutes": 40,
+    "description": "Sinh viên sử dụng bộ lệnh ipconfig /all, ping, nslookup và tracert để thu thập hồ sơ card mạng nội bộ phòng máy, đo độ trễ 4 cự ly, đối chiếu phân giải DNS và dò lộ trình qua các Router trung gian để lập Biên bản Chẩn đoán Kết nối Mạng.",
+    "steps": [
+      { "order": 1, "actionType": "command", "instruction": "Mở Command Prompt hoặc PowerShell, chạy `ipconfig /all` (hoặc `ifconfig` / `ip a`), xác định card mạng đang hoạt động và trích xuất 7 thông số: Adapter Name, MAC, DHCP Enabled, IPv4 Address, Subnet Mask, Default Gateway và DNS Servers." },
+      { "order": 2, "actionType": "command", "instruction": "Thực hiện 4 phép đo độ trễ bằng `ping -n 10` (macOS/Linux: `ping -c 10`) tới `127.0.0.1`, `<Default_Gateway>`, `8.8.8.8` và `example.com`; ghi Minimum, Maximum, Average (ms) và % loss." },
+      { "order": 3, "actionType": "command", "instruction": "Chạy `nslookup wikipedia.org` (DNS mặc định) và `nslookup wikipedia.org 1.1.1.1` (Cloudflare DNS) để phân biệt IP máy chủ DNS trả lời và IP Public máy chủ đích." },
+      { "order": 4, "actionType": "command", "instruction": "Chạy `tracert -d 8.8.8.8` (macOS/Linux: `traceroute -n 8.8.8.8`) để quan sát các chặng Hop từ Router nội bộ qua ISP tới máy chủ đích và lập Biên bản Chẩn đoán hoàn chỉnh." }
+    ],
+    "deliverable": "01 tệp báo cáo PDF hoặc Markdown đặt tên `CSE122_TH-NET01_<MSSV>_<HoTenKhongDau>.pdf` gồm Biên bản Chẩn đoán Mạng (Phần A–D) kèm 4 ảnh chụp màn hình.",
+    "rubric": [
+      { "criterion": "Xác định đúng card mạng hoạt động; trích xuất đủ 7 thông số từ ipconfig /all kèm ảnh chụp rõ nét", "points": 2.5 },
+      { "criterion": "Thực hiện đủ 4 phép đo ping -n 10, ghi đúng Min/Max/Avg/Loss và giải thích xu hướng độ trễ", "points": 3.0 },
+      { "criterion": "Chạy thành công nslookup wikipedia.org (mặc định và qua 1.1.1.1), phân biệt đúng IP DNS và IP đích", "points": 2.0 },
+      { "criterion": "Chạy đủ hành trình tracert -d 8.8.8.8, phân tích đúng Hop nội bộ, chặng quốc tế và kết luận hợp lý", "points": 2.5 }
+    ],
+    "sourceFile": "practices/TH-NET01.md"
+  },
+  {
+    "id": "TH-NET02",
+    "chapterId": "ch3",
+    "lessonId": "ch3-04",
+    "title": "Quan sát HTTP Request & Response với trình duyệt DevTools",
+    "software": "Google Chrome hoặc Microsoft Edge DevTools (F12 – Thẻ Network & Certificate Viewer)",
+    "status": "published",
+    "estimatedMinutes": 40,
+    "description": "Sinh viên sử dụng Chrome/Edge DevTools (thẻ Network) để phân tích gói tin HTTP/HTTPS chuẩn tại example.com, quan sát chuyển hướng 301/307 và mã lỗi 404, đọc biểu đồ Waterfall và kiểm định chứng chỉ số TLS trên Wikipedia.",
+    "steps": [
+      { "order": 1, "actionType": "inspect", "instruction": "Mở cửa sổ ẩn danh Chrome/Edge, nhấn F12 chọn thẻ Network, bật `Disable cache` và `Preserve log`; truy cập `https://example.com` và ghi Request URL, Method, Status 200, Remote Address (:443), `content-type`, `user-agent`." },
+      { "order": 2, "actionType": "experiment", "instruction": "Xóa log, truy cập `http://wikipedia.org` để bắt chuyển hướng `301/307` sang `https://`; sau đó truy cập `https://vi.wikipedia.org/wiki/Trang_Khong_Ton_Tai_CSE122_Lab` để quan sát mã lỗi `404 Not Found`." },
+      { "order": 3, "actionType": "analysis", "instruction": "Truy cập `https://vi.wikipedia.org/wiki/Internet`, ghi tổng requests, dung lượng transferred, lọc mục `Img` tìm ảnh lớn nhất và phân tích biểu đồ Waterfall / Timing." },
+      { "order": 4, "actionType": "inspect", "instruction": "Mở biểu tượng ổ khóa / tùy chọn trang → `Connection is secure` → `Certificate is valid` để ghi tổ chức cấp chứng chỉ CA (`Issued By`) và ngày hết hạn (`Expires On`)." }
+    ],
+    "deliverable": "01 tệp báo cáo PDF hoặc Markdown đặt tên `CSE122_TH-NET02_<MSSV>_<HoTenKhongDau>.pdf` gồm Báo cáo Phân tích HTTP/HTTPS kèm 4 ảnh chụp màn hình.",
+    "rubric": [
+      { "criterion": "Trích xuất đúng Request URL, Method, Status 200, Remote Address (:443), Content-Type, User-Agent tại example.com", "points": 2.5 },
+      { "criterion": "Bật Preserve log bắt được chuyển hướng 301/307 và lỗi 404 Not Found kèm giải thích bản chất từng mã", "points": 3.0 },
+      { "criterion": "Thống kê đúng số requests, dung lượng, lọc ảnh lớn nhất và chụp rõ biểu đồ Waterfall / Timing", "points": 2.5 },
+      { "criterion": "Mở Certificate Viewer và ghi chính xác tổ chức cấp phát CA (Issued By) cùng ngày hết hạn TLS", "points": 2.0 }
+    ],
+    "sourceFile": "practices/TH-NET02.md"
+  },
+  {
+    "id": "TH-NET03",
+    "chapterId": "ch3",
+    "lessonId": "ch3-06",
+    "title": "Tìm kiếm học thuật nâng cao và tổ chức không gian đám mây",
+    "software": "Google Search, Google Scholar & Google Drive (hoặc Microsoft OneDrive)",
+    "status": "published",
+    "estimatedMinutes": 35,
+    "description": "Sinh viên rèn kỹ năng kết hợp toán tử tìm kiếm nâng cao (Search Operators) và Google Scholar để lọc học liệu chính thống có trích dẫn chuẩn APA, đồng thời tổ chức cây thư mục nhóm học phần trên Cloud với phân quyền an toàn Viewer/Commenter/Editor và kiểm soát Version History.",
+    "steps": [
+      { "order": 1, "actionType": "search", "instruction": "Thực thi 3 truy vấn trên Google Search kết hợp đúng cú pháp không thừa dấu cách (`\"...\"`, `site:edu.vn`, `site:gov.vn`, `filetype:pdf`, `OR`, `-từ_loại_trừ`) để lọc học liệu về mạng máy tính, an toàn thông tin và TCP/IP." },
+      { "order": 2, "actionType": "research", "instruction": "Truy cập `scholar.google.com`, tìm bài báo khoa học từ năm 2022 trở lại đây, nhấn nút Cite và sao chép chính xác trích dẫn chuẩn APA." },
+      { "order": 3, "actionType": "cloud-setup", "instruction": "Tạo cây thư mục `CSE122_NhomHocPhan_<MSSV>_<HoTenKhongDau>` trên Google Drive/OneDrive gồm `01_TaiLieu_ThamKhao`, `02_BanThao_Nhom`, `03_BaoCao_XuatBan`; tải lên 01 PDF tham khảo và tạo tệp tài liệu nhóm có nhận xét (Comment)." },
+      { "order": 4, "actionType": "security", "instruction": "Chia sẻ thư mục `03_BaoCao_XuatBan` chế độ `Anyone with the link → Viewer`, kiểm tra lại bằng cửa sổ ẩn danh (`Ctrl + Shift + N`), và chụp ảnh giao diện Version History." }
+    ],
+    "deliverable": "Liên kết chia sẻ thư mục `03_BaoCao_XuatBan` (quyền Viewer) và 01 tệp báo cáo PDF đặt tên `CSE122_TH-NET03_<MSSV>_<HoTenKhongDau>.pdf`.",
+    "rubric": [
+      { "criterion": "Đúng cú pháp không sai khoảng trắng cho cả 3 truy vấn Search Operators kèm kết quả và ảnh chụp", "points": 3.0 },
+      { "criterion": "Tra cứu được bài báo khoa học từ 2022 trên Google Scholar và trích xuất đúng chuẩn APA", "points": 1.5 },
+      { "criterion": "Tổ chức đúng cây 3 thư mục con trên Cloud, lưu PDF tham khảo và tạo được Comment cộng tác", "points": 3.0 },
+      { "criterion": "Liên kết chia sẻ quyền Viewer mở được trong ẩn danh và chụp minh chứng Version History", "points": 2.5 }
+    ],
+    "sourceFile": "practices/TH-NET03.md"
+  }
+]

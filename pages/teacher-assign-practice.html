@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="../css/responsive.css">
   <script src="../js/theme.js"></script>
   <script src="../js/store.js" defer></script>
+  <script src="../js/deep-cs.js" defer></script>
   <script src="../js/auth.js" defer></script>
   <script src="../js/app-teacher.js" defer></script>
   <script src="../js/app-portal.js" defer></script>
@@ -33,9 +34,7 @@
       <a class="nav-item" href="teacher-grading.html"><span class="nav-item__dot"></span><span class="nav-item__label">Chấm bài</span></a>
       <a class="nav-item" href="teacher-analysis.html"><span class="nav-item__dot"></span><span class="nav-item__label">Phân tích</span></a>
     </nav>
-    <div class="sidebar__utilities">
-      <a class="sidebar__utility" href="#logout-confirm">Đăng xuất</a>
-    </div>
+
   </aside>
 
   <div class="main-area">
@@ -91,9 +90,13 @@
           <div class="field">
             <label class="field__label" for="assign-material">Học liệu được giao</label>
             <select class="field__input" id="assign-material" name="assign-material">
-              <option selected>TH-W02 • 5 bước thực hành • Chương 1</option>
-              <option>TH-E03 • 5 bước thực hành • Chương 2</option>
-              <option>TH-P01 • 5 bước thực hành • Chương 3</option>
+              <option value="TH-W02" selected>TH-W02 • Tạo thư mời hàng loạt (Word) • Chương 1 • Tin học văn phòng</option>
+              <option value="TH-E03">TH-E03 • Biểu đồ doanh số (Excel) • Chương 1 • Tin học văn phòng</option>
+              <option value="TH-P01">TH-P01 • Thiết kế slide thuyết trình (PowerPoint) • Chương 1 • Tin học văn phòng</option>
+              <option value="TH-OS01">TH-OS01 • Quản lý tệp tin &amp; hệ thống • Chương 2 • Hệ điều hành &amp; Máy tính</option>
+              <option value="TH-NET01">TH-NET01 • Chẩn đoán mạng &amp; IP • Chương 3 • Mạng máy tính &amp; Internet</option>
+              <option value="TH-SEC01">TH-SEC01 • An toàn mật khẩu &amp; Phishing • Chương 4 • An toàn &amp; Bảo mật</option>
+              <option value="TH-ALG01">TH-ALG01 • Thiết kế lưu đồ thuật toán • Chương 5 • Tư duy thuật toán</option>
             </select>
           </div>
 

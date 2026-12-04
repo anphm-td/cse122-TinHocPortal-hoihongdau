@@ -1,0 +1,109 @@
+[
+  {
+    "id": "TH-SEC01",
+    "chapterId": "ch4",
+    "lessonId": "ch4-02",
+    "title": "Kiểm toán độ mạnh mật khẩu, thiết lập quy trình 2FA/Passkey & Kiểm tra chứng chỉ HTTPS/Hash SHA-256 tệp tải về",
+    "software": "Trình duyệt web (Chrome/Edge), Trình quản lý mật khẩu (Bitwarden/KeePassXC), Ứng dụng xác thực TOTP, Windows PowerShell",
+    "status": "published",
+    "estimatedMinutes": 45,
+    "description": "Sinh viên thực hành xây dựng lớp giáp xác thực và kiểm chứng toàn vẹn dữ liệu: đánh giá độ mạnh cụm mật khẩu (passphrase), thiết kế quy trình bật 2FA/Passkey kèm mã khôi phục an toàn, đọc chi tiết chứng chỉ SSL/TLS trên trình duyệt và xác minh mã băm SHA-256 của tệp tải về bằng PowerShell.",
+    "steps": [
+      {
+        "order": 1,
+        "actionType": "audit",
+        "instruction": "Kiểm toán mật khẩu mẫu (không dùng mật khẩu thật của cá nhân): phân tích 5 mẫu mật khẩu có độ dài và cấu trúc khác nhau (ví dụ: ngày sinh, chuỗi 8 ký tự có ký tự đặc biệt, cụm mật khẩu 4 từ ngẫu nhiên ≥ 20 ký tự), phân loại mức rủi ro (Brute Force / Dictionary / Credential Stuffing) và đề xuất phiên bản cụm mật khẩu đạt chuẩn kèm nguyên tắc lưu trong trình quản lý mật khẩu."
+      },
+      {
+        "order": 2,
+        "actionType": "configure",
+        "instruction": "Thiết lập quy trình xác thực 2 lớp (2FA/Passkey) cho một tài khoản học tập hoặc tài khoản thử nghiệm (GitHub/Google/Microsoft): ưu tiên ứng dụng TOTP hoặc Passkey thay vì SMS OTP, chụp màn hình trạng thái đã kích hoạt (che mã QR và mã bí mật) và ghi nhận phương án lưu trữ an toàn cho bộ mã khôi phục dự phòng (Backup Codes)."
+      },
+      {
+        "order": 3,
+        "actionType": "inspect",
+        "instruction": "Mở trình duyệt truy cập 2 website chính thức sử dụng HTTPS (ví dụ: cổng thông tin trường và trang tài liệu chuẩn như developer.mozilla.org). Mở hộp thoại Chi tiết chứng chỉ số (Certificate Details) để ghi lại: Tên miền cấp phát (Issued To / CN), Tổ chức cấp chứng chỉ (Issued By / CA), thời hạn hiệu lực (Valid From – Valid To) và thuật toán khóa công khai."
+      },
+      {
+        "order": 4,
+        "actionType": "verify",
+        "instruction": "Tải một tệp cài đặt hoặc tệp nén mã nguồn mở có công bố mã kiểm tra SHA-256 chính thức (ví dụ: Notepad++ hoặc 7-Zip từ trang chủ). Mở Windows PowerShell chạy lệnh Get-FileHash <duong-dan-tep> -Algorithm SHA256, đối chiếu kết quả với mã gốc nhà phát hành; sau đó sao chép tệp ra bản thử nghiệm, sửa đổi 1 ký tự trong tệp văn bản mẫu rồi tính lại SHA-256 để quan sát hiệu ứng tuyết lở."
+      },
+      {
+        "order": 5,
+        "actionType": "document",
+        "instruction": "Tổng hợp bảng kiểm toán mật khẩu, quy trình 2FA/Backup Codes, bảng thông tin chứng chỉ SSL/TLS và ảnh chụp kết quả lệnh Get-FileHash (kèm nhận xét hiệu ứng tuyết lở) vào một báo cáo hoàn chỉnh."
+      }
+    ],
+    "deliverable": "Tệp báo cáo PDF (hoặc DOCX) đặt tên theo mẫu MSSV_HoTen_TH-SEC01.pdf gồm 4 phần: (1) Bảng kiểm toán mật khẩu & thiết kế Passphrase; (2) Quy trình kích hoạt 2FA/Passkey và kế hoạch bảo quản Backup Codes (đã che thông tin nhạy cảm); (3) Bảng phân tích chứng chỉ SSL/TLS của 2 website; (4) Ảnh chụp màn hình và phân tích kiểm tra mã băm SHA-256 trên PowerShell.",
+    "rubric": [
+      {
+        "criterion": "Phân tích đúng điểm yếu của 5 mẫu mật khẩu và đề xuất được Passphrase ≥ 16 ký tự kèm giải thích vai trò Password Manager",
+        "points": 2.5
+      },
+      {
+        "criterion": "Trình bày đúng quy trình bật 2FA (TOTP/Passkey), che thông tin nhạy cảm và có phương án lưu Backup Codes an toàn",
+        "points": 2.5
+      },
+      {
+        "criterion": "Trích xuất chính xác đầy đủ 4 thông số chứng chỉ số SSL/TLS (CN, CA, thời hạn, khóa công khai) và giải thích đúng giới hạn của HTTPS",
+        "points": 2.5
+      },
+      {
+        "criterion": "Thực thi đúng lệnh Get-FileHash SHA-256 trên PowerShell, đối chiếu khớp mã gốc và chứng minh được hiệu ứng tuyết lở khi tệp thay đổi 1 ký tự",
+        "points": 2.5
+      }
+    ]
+  },
+  {
+    "id": "TH-SEC02",
+    "chapterId": "ch4",
+    "lessonId": "ch4-04",
+    "title": "Phân tích email/URL lừa đảo (Phishing Triage) & Lập kế hoạch sao lưu dữ liệu học tập theo quy tắc 3-2-1",
+    "software": "Trình duyệt web, Microsoft Word / Excel (hoặc LibreOffice), Công cụ kiểm tra URL an toàn (không truy cập trực tiếp liên kết nghi ngờ), OneDrive / Google Drive & Ổ cứng gắn ngoài/USB",
+    "status": "published",
+    "estimatedMinutes": 45,
+    "description": "Sinh viên rèn luyện kỹ năng phân loại mối đe dọa thực chiến (Phishing Triage) trên bộ mẫu email/URL giả lập, đề xuất quy trình ứng phó khi nghi ngờ nhiễm Ransomware và xây dựng kế hoạch sao lưu dữ liệu học tập (bài tập, đồ án, khóa luận) đạt chuẩn 3-2-1 kèm kiểm thử phục hồi.",
+    "steps": [
+      {
+        "order": 1,
+        "actionType": "analyze",
+        "instruction": "Thực hiện Phishing Triage với 5 mẫu email/tin nhắn và URL giả lập (bao gồm mẫu giả mạo phòng đào tạo, thông báo khóa tài khoản ngân hàng, tệp đính kèm đuôi kép .pdf.exe, URL chứa subdomain đánh lừa như https://portal.edu.vn.verify-account.xyz/login và 1 mẫu thông báo hợp lệ). Ghi rõ phán quyết (Phishing / Hợp lệ) và liệt kê ít nhất 3 dấu hiệu kỹ thuật cho từng mẫu lừa đảo."
+      },
+      {
+        "order": 2,
+        "actionType": "respond",
+        "instruction": "Xây dựng sổ tay phản ứng nhanh 4 bước cho 2 tình huống sự cố: (a) Đã lỡ bấm vào đường link Phishing và nhập mật khẩu email sinh viên; (b) Máy tính xuất hiện thông báo Ransomware mã hóa hàng loạt tệp tài liệu."
+      },
+      {
+        "order": 3,
+        "actionType": "design",
+        "instruction": "Lập bảng kế hoạch sao lưu dữ liệu học tập cá nhân (tài liệu môn học, bài thực hành CSE122, đồ án) theo đúng Quy tắc 3-2-1: chỉ rõ 3 bản sao lưu ở đâu, 2 loại phương tiện lưu trữ vật lý nào, bản nào đặt ngoài vị trí/ngoại tuyến (Offsite/Offline), tần suất sao lưu và cách phân biệt với đồng bộ đám mây (Cloud Sync)."
+      },
+      {
+        "order": 4,
+        "actionType": "test",
+        "instruction": "Thực hiện một lần sao lưu thử nghiệm thư mục học tập CSE122 (nén có đặt tên theo ngày YYYYMMDD_CSE122_Backup.zip) sang phương tiện thứ hai (USB/ổ rời hoặc đám mây bật lịch sử phiên bản), sau đó chạy Kiểm thử khôi phục (Restore Test) vào một thư mục tạm và kiểm tra lại SHA-256 hoặc mở thử tệp để xác nhận dữ liệu nguyên vẹn."
+      }
+    ],
+    "deliverable": "Tệp báo cáo PDF (hoặc DOCX) đặt tên theo mẫu MSSV_HoTen_TH-SEC02.pdf gồm: (1) Bảng phân tích Phishing Triage cho 5 mẫu email/URL; (2) Quy trình ứng phó sự cố lộ mật khẩu & Ransomware; (3) Bảng kế hoạch sao lưu chuẩn 3-2-1 cho dữ liệu học tập; (4) Minh chứng ảnh chụp thực hiện sao lưu và kiểm thử khôi phục (Restore Test) thành công.",
+    "rubric": [
+      {
+        "criterion": "Phân loại chính xác 5/5 mẫu Phishing/Hợp lệ và bóc tách đúng tên miền gốc, địa chỉ người gửi, đuôi tệp nguy hiểm",
+        "points": 3.0
+      },
+      {
+        "criterion": "Quy trình ứng phó lộ mật khẩu (đổi mật khẩu, thu hồi phiên, bật 2FA) và Ransomware (ngắt mạng, không trả tiền chuộc, khôi phục từ bản offline) đúng thứ tự và an toàn",
+        "points": 2.0
+      },
+      {
+        "criterion": "Kế hoạch sao lưu đáp ứng đúng và đủ tiêu chí 3-2-1 (không nhầm 2 phân vùng cùng 1 ổ cứng, giải thích rõ Sync khác Backup)",
+        "points": 3.0
+      },
+      {
+        "criterion": "Có minh chứng thực hiện sao lưu thử nghiệm đúng quy ước đặt tên theo ngày và kiểm thử khôi phục (Restore Test) nguyên vẹn",
+        "points": 2.0
+      }
+    ]
+  }
+]

@@ -1,0 +1,521 @@
+{
+  "id": "quiz-final",
+  "type": "final-exam",
+  "title": "Bài thi tổng kết cuối kỳ • CSE122 Tin học đại cương",
+  "requiresChapters": [
+    "ch1",
+    "ch2",
+    "ch3",
+    "ch4",
+    "ch5"
+  ],
+  "rules": {
+    "questionCount": 25,
+    "timeLimitMinutes": 40,
+    "passScore": 18,
+    "maxScore": 25,
+    "passPercent": 72,
+    "practicalWeightPercent": 40,
+    "theoryWeightPercent": 60
+  },
+  "theoryQuestions": [
+    {
+      "id": "Q-FINAL-01",
+      "chapterId": "ch1",
+      "lessonId": "ch1-02",
+      "topic": "Word Styles & Mục lục tự động",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "question": "Một báo cáo dài 35 trang trong Word đã định dạng tiêu đề chương bằng cách bôi đậm thủ công và tăng cỡ chữ lên 16pt, nhưng khi chèn Automatic Table of Contents thì Word báo không tìm thấy mục nào. Nguyên nhân gốc rễ và cách sửa nhanh nhất là gì?",
+      "options": {
+        "A": "Word chỉ lập mục lục khi tệp được lưu dưới định dạng .doc thay vì .docx.",
+        "B": "Các tiêu đề chưa được gán Heading Styles (Heading 1, Heading 2...); cần áp dụng Heading Styles rồi nhấn Update Table.",
+        "C": "Chưa bật chế độ Track Changes trước khi chèn mục lục tự động.",
+        "D": "Cần chèn Page Break trước mỗi tiêu đề chương thì mục lục mới tự nhận diện."
+      },
+      "correct": "B",
+      "explanation": "Tính năng Automatic Table of Contents trong Word quét các đoạn văn bản mang cấp độ Heading (Heading 1, Heading 2, Heading 3) hoặc Outline Level. Định dạng thủ công bằng Bold/Font Size không tạo cấu trúc phân cấp để Word nhận diện."
+    },
+    {
+      "id": "Q-FINAL-02",
+      "chapterId": "ch1",
+      "lessonId": "ch1-04",
+      "topic": "Mail Merge xử lý nguồn dữ liệu Excel",
+      "difficulty": "hard",
+      "bloomLevel": "Phân tích",
+      "question": "Khi trộn 120 giấy chứng nhận bằng Mail Merge từ tệp Excel danh sách sinh viên, cột Điểm trung bình trong Word hiển thị 8.450000000000001 thay vì 8.45, và 5 sinh viên bị thiếu tên do có dòng trống xen giữa bảng Excel. Cách xử lý chuẩn nhất là gì?",
+      "options": {
+        "A": "Sửa thủ công từng trang trên 120 giấy chứng nhận sau khi đã nhấn Finish & Merge.",
+        "B": "Chuyển đổi tệp Excel sang PDF rồi dùng PDF làm nguồn dữ liệu cho Mail Merge.",
+        "C": "Làm sạch bảng Excel (xóa dòng trống, đặt tiêu đề cột ở dòng 1), dùng định dạng số/switch \\# \"0.00\" trong Merge Field (hoặc hàm TEXT trong Excel) rồi kiểm tra bằng Preview Results.",
+        "D": "Tắt tính năng Preview Results và in thẳng ra máy in để Word tự làm tròn."
+      },
+      "correct": "C",
+      "explanation": "Mail Merge đọc giá trị số thô từ Excel nên cần làm sạch bảng nguồn (không có dòng trống xen giữa) và dùng numeric switch (\\# \"0.00\") hoặc cột chuỗi định dạng sẵn bằng TEXT(), sau đó kiểm chứng bằng Preview Results trước khi Finish & Merge."
+    },
+    {
+      "id": "Q-FINAL-03",
+      "chapterId": "ch1",
+      "lessonId": "ch1-05",
+      "topic": "Excel Tham chiếu tuyệt đối & VLOOKUP",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "question": "Trong Excel, bảng quy đổi điểm chữ nằm tại vùng G2:H6. Sinh viên viết công thức =VLOOKUP(E2, G2:H6, 2, TRUE) ở ô F2 rồi kéo xuống đến F50, kết quả từ dòng 7 trở đi bị lỗi #N/A. Cần sửa công thức tại ô F2 thành biểu thức nào?",
+      "options": {
+        "A": "=VLOOKUP($E$2, G2:H6, 2, TRUE)",
+        "B": "=VLOOKUP(E2, $G$2:$H$6, 2, TRUE)",
+        "C": "=VLOOKUP(E2, G2:H6, 1, FALSE)",
+        "D": "=VLOOKUP($E2, G2:H6, 2, FALSE)"
+      },
+      "correct": "B",
+      "explanation": "Khi kéo công thức xuống, tham chiếu tương đối G2:H6 sẽ dịch chuyển thành G3:H7, G4:H8... làm lệch bảng tra cứu. Cần cố định vùng bảng tra cứu bằng tham chiếu tuyệt đối $G$2:$H$6 trong khi giữ E2 tương đối theo từng sinh viên."
+    },
+    {
+      "id": "Q-FINAL-04",
+      "chapterId": "ch1",
+      "lessonId": "ch1-06",
+      "topic": "PowerPoint Thiết kế & Slide Master",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "question": "Nhóm của bạn chuẩn bị bài thuyết trình 25 slide và giảng viên yêu cầu thêm logo khoa ở góc trên bên phải cùng số trang và phông chữ đồng nhất cho toàn bộ bài. Cách làm chuyên nghiệp và tiết kiệm thời gian nhất trong PowerPoint là gì?",
+      "options": {
+        "A": "Chỉnh sửa trên Slide Master (View → Slide Master), đặt logo và phông chữ ở slide chủ để tự động áp dụng cho mọi layout.",
+        "B": "Sao chép và dán logo thủ công lên từng slide rồi căn chỉnh bằng mắt thường.",
+        "C": "Chuyển tất cả 25 slide thành hình ảnh rồi ghép logo bằng Paint.",
+        "D": "Áp dụng hiệu ứng Transition giống nhau cho cả 25 slide."
+      },
+      "correct": "A",
+      "explanation": "Slide Master kiểm soát bố cục, phông chữ, màu sắc và các phần tử lặp lại (như logo, footer) trên toàn bộ bản trình chiếu, đảm bảo tính đồng bộ và dễ cập nhật chỉ tại một chỗ."
+    },
+    {
+      "id": "Q-FINAL-05",
+      "chapterId": "ch1",
+      "lessonId": "ch1-07",
+      "topic": "Email học thuật & Cộng tác Cloud",
+      "difficulty": "easy",
+      "bloomLevel": "Hiểu",
+      "question": "Khi gửi email thông báo lịch thi cho 80 sinh viên thuộc nhiều lớp khác nhau và muốn bảo mật địa chỉ email cá nhân của từng bạn để tránh bị người khác nhìn thấy toàn bộ danh sách, giảng viên nên đặt danh sách người nhận vào trường nào?",
+      "options": {
+        "A": "Trường To để mọi sinh viên biết mình có trong danh sách.",
+        "B": "Trường CC để mọi sinh viên nhận được bản sao công khai.",
+        "C": "Trường BCC (Blind Carbon Copy) và đặt địa chỉ của chính mình vào trường To.",
+        "D": "Trường Subject để hệ thống tự lọc địa chỉ."
+      },
+      "correct": "C",
+      "explanation": "BCC (Blind Carbon Copy) ẩn địa chỉ email của các người nhận với nhau, giúp bảo vệ quyền riêng tư và tránh tình trạng bấm 'Reply All' gây làm phiền toàn bộ 80 sinh viên."
+    },
+    {
+      "id": "Q-FINAL-06",
+      "chapterId": "ch2",
+      "lessonId": "ch2-01",
+      "topic": "Kiến trúc Von Neumann & Chu kỳ lệnh",
+      "difficulty": "medium",
+      "bloomLevel": "Hiểu",
+      "question": "Trong kiến trúc Von Neumann, trình tự đúng của một chu kỳ thực thi lệnh (Instruction Cycle) trong CPU và bộ phận chịu trách nhiệm giải mã lệnh là gì?",
+      "options": {
+        "A": "Execute → Fetch → Decode; bộ phận giải mã là ALU.",
+        "B": "Fetch → Decode → Execute; bộ phận giải mã và điều phối tín hiệu là Control Unit (CU).",
+        "C": "Decode → Store → Fetch; bộ phận giải mã là ổ cứng SSD.",
+        "D": "Fetch → Execute → Compile; bộ phận giải mã là bộ nhớ ROM."
+      },
+      "correct": "B",
+      "explanation": "Mỗi chu kỳ lệnh gồm: Fetch (nạp lệnh từ RAM theo Program Counter), Decode (Control Unit giải mã lệnh), Execute (ALU hoặc thành phần liên quan thực thi và ghi kết quả)."
+    },
+    {
+      "id": "Q-FINAL-07",
+      "chapterId": "ch2",
+      "lessonId": "ch2-02",
+      "topic": "Biểu diễn nhị phân & Đơn vị lưu trữ",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "question": "Giá trị thập phân của số nhị phân 8-bit không dấu 01011010₂ là bao nhiêu, và một tệp dữ liệu có kích thước 4 MiB tương đương đúng bao nhiêu KiB?",
+      "options": {
+        "A": "88 và 4.000 KiB",
+        "B": "90 và 4.096 KiB",
+        "C": "92 và 4.096 KiB",
+        "D": "90 và 4.000 KiB"
+      },
+      "correct": "B",
+      "explanation": "01011010₂ = 64 + 16 + 8 + 2 = 90. Theo chuẩn nhị phân IEC, 1 MiB = 1.024 KiB nên 4 MiB = 4 × 1.024 = 4.096 KiB."
+    },
+    {
+      "id": "Q-FINAL-08",
+      "chapterId": "ch2",
+      "lessonId": "ch2-03",
+      "topic": "Quản lý tiến trình & Bộ nhớ ảo",
+      "difficulty": "hard",
+      "bloomLevel": "Phân tích",
+      "question": "Sinh viên mở đồng thời 30 tab trình duyệt, phần mềm chỉnh sửa ảnh và bộ Office trên máy tính có 8 GB RAM; máy trở nên rất chậm và đèn ổ cứng/chỉ số Disk trong Task Manager liên tục đạt 95–100%. Hiện tượng nào đang xảy ra ở mức hệ điều hành?",
+      "options": {
+        "A": "CPU bị mất nguồn điện nên tự chuyển dữ liệu sang BIOS.",
+        "B": "Hệ điều hành đang phải hoán đổi trang nhớ (paging/swapping) liên tục giữa RAM đầy và bộ nhớ ảo trên ổ đĩa (thrashing).",
+        "C": "Ổ cứng tự động đổi định dạng hệ thống tệp từ NTFS sang FAT32.",
+        "D": "Driver bàn phím đang chiếm toàn bộ băng thông mạng."
+      },
+      "correct": "B",
+      "explanation": "Khi RAM vật lý cạn kiệt, hệ điều hành phải liên tục chuyển dữ liệu qua lại với tệp trang (pagefile/swap) trên ổ đĩa. Vì ổ đĩa chậm hơn RAM hàng trăm đến hàng nghìn lần, hiện tượng thrashing làm Disk chạm đỉnh và máy giật chậm rõ rệt."
+    },
+    {
+      "id": "Q-FINAL-09",
+      "chapterId": "ch2",
+      "lessonId": "ch2-04",
+      "topic": "Hệ thống tệp & Đường dẫn tương đối",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "question": "Thư mục làm việc hiện tại (working directory) là D:\\HocTap\\CSE122\\ThucHanh. Để truy cập tệp D:\\HocTap\\CSE122\\TaiLieu\\de-cuong.pdf bằng đường dẫn tương đối, biểu thức nào đúng?",
+      "options": {
+        "A": ".\\TaiLieu\\de-cuong.pdf",
+        "B": "..\\TaiLieu\\de-cuong.pdf",
+        "C": "..\\..\\TaiLieu\\de-cuong.pdf",
+        "D": "\\TaiLieu\\de-cuong.pdf"
+      },
+      "correct": "B",
+      "explanation": "Ký hiệu '..' đi lên một cấp thư mục cha từ ThucHanh về CSE122, sau đó đi vào thư mục con TaiLieu và mở tệp de-cuong.pdf."
+    },
+    {
+      "id": "Q-FINAL-10",
+      "chapterId": "ch2",
+      "lessonId": "ch2-05",
+      "topic": "Driver thiết bị & Tối ưu khởi động",
+      "difficulty": "easy",
+      "bloomLevel": "Hiểu",
+      "question": "Sau khi cài lại Windows, máy tính không kết nối được Wi-Fi và độ phân giải màn hình bị mờ thấp. Nguyên nhân phổ biến nhất và hướng xử lý đúng là gì?",
+      "options": {
+        "A": "Màn hình và card Wi-Fi đã hỏng vật lý, bắt buộc thay mới.",
+        "B": "Thiếu trình điều khiển (Driver) tương thích cho card mạng và card đồ họa; cần cài đặt driver chính hãng từ nhà sản xuất hoặc Windows Update.",
+        "C": "Cần đổi tên thư mục C:\\Windows để hệ điều hành nhận lại phần cứng.",
+        "D": "Phải cài đặt lại bộ Microsoft Office để kích hoạt card màn hình."
+      },
+      "correct": "B",
+      "explanation": "Driver là phần mềm trung gian giúp hệ điều hành giao tiếp đúng với phần cứng cụ thể (card đồ họa, card Wi-Fi, máy in...). Thiếu driver khiến thiết bị chỉ chạy chế độ cơ bản hoặc không hoạt động."
+    },
+    {
+      "id": "Q-FINAL-11",
+      "chapterId": "ch3",
+      "lessonId": "ch3-01",
+      "topic": "Thiết bị mạng Switch vs Router",
+      "difficulty": "easy",
+      "bloomLevel": "Hiểu",
+      "question": "Trong phòng thực hành có 40 máy tính kết nối thành mạng LAN nội bộ và cần đi ra Internet qua nhà cung cấp dịch vụ (ISP). Cặp thiết bị nào đảm nhiệm đúng vai trò chuyển tiếp khung dữ liệu trong LAN và định tuyến gói tin ra mạng ngoài?",
+      "options": {
+        "A": "Switch chuyển tiếp trong mạng LAN dựa trên địa chỉ MAC; Router định tuyến gói tin giữa các mạng khác nhau dựa trên địa chỉ IP.",
+        "B": "Router chỉ hoạt động trong cùng một mạng LAN theo địa chỉ MAC; Switch định tuyến ra Internet theo tên miền.",
+        "C": "Hub mã hóa gói tin HTTPS; Repeater cấp phát địa chỉ IPv6.",
+        "D": "Cả Switch và Router đều chỉ khuếch đại tín hiệu điện vật lý mà không đọc địa chỉ."
+      },
+      "correct": "A",
+      "explanation": "Switch hoạt động ở tầng liên kết dữ liệu (Layer 2) chuyển tiếp frame theo địa chỉ MAC trong mạng LAN; Router hoạt động ở tầng mạng (Layer 3) định tuyến packet theo địa chỉ IP giữa các mạng khác nhau."
+    },
+    {
+      "id": "Q-FINAL-12",
+      "chapterId": "ch3",
+      "lessonId": "ch3-02",
+      "topic": "Chuyển mạch gói & So sánh TCP vs UDP",
+      "difficulty": "medium",
+      "bloomLevel": "Phân tích",
+      "question": "Khi giảng viên tổ chức buổi học trực tuyến (video call thời gian thực) đồng thời yêu cầu sinh viên tải xuống tệp bài tập 20 MB không được lỗi bit, hai dịch vụ này thường ưu tiên giao thức tầng Giao vận (Transport) nào tương ứng?",
+      "options": {
+        "A": "Video call dùng TCP; tải tệp bài tập dùng UDP.",
+        "B": "Video call ưu tiên UDP để giảm độ trễ thời gian thực; tải tệp bài tập dùng TCP để đảm bảo đủ gói tin, đúng thứ tự và truyền lại khi mất gói.",
+        "C": "Cả hai đều bắt buộc chỉ dùng ICMP để đo trễ.",
+        "D": "Cả hai đều chạy trực tiếp trên địa chỉ MAC không cần tầng Giao vận."
+      },
+      "correct": "B",
+      "explanation": "UDP không thiết lập kết nối và không chờ truyền lại gói mất nên có độ trễ thấp, phù hợp âm thanh/video trực tiếp. TCP có bắt tay 3 bước, đánh số thứ tự và xác nhận ACK nên đảm bảo toàn vẹn tuyệt đối cho việc tải tệp."
+    },
+    {
+      "id": "Q-FINAL-13",
+      "chapterId": "ch3",
+      "lessonId": "ch3-03",
+      "topic": "IPv4 Private, Subnet Mask & Default Gateway",
+      "difficulty": "hard",
+      "bloomLevel": "Phân tích",
+      "question": "Máy tính của sinh viên chạy lệnh ipconfig thấy IPv4 là 192.168.10.25, Subnet Mask là 255.255.255.0 và Default Gateway là 192.168.10.1. Sinh viên ping được 192.168.10.1 và 8.8.8.8 bình thường, nhưng không truy cập được mọi trang web bằng tên miền (vd: google.com). Nguyên nhân khả dĩ nhất là gì?",
+      "options": {
+        "A": "Cáp mạng LAN bị đứt vật lý.",
+        "B": "Địa chỉ 192.168.10.25 thuộc dải IP công cộng nên bị chặn.",
+        "C": "Lỗi cấu hình hoặc sự cố máy chủ phân giải tên miền DNS (DNS Server), trong khi kết nối tầng IP ra Internet vẫn thông.",
+        "D": "Subnet Mask 255.255.255.0 không cho phép kết nối ra ngoài mạng LAN."
+      },
+      "correct": "C",
+      "explanation": "Ping thành công tới Default Gateway và tới IP công cộng 8.8.8.8 chứng tỏ kết nối mạng và định tuyến hoạt động tốt. Không mở được trang web theo tên miền là dấu hiệu kinh điển của lỗi DNS."
+    },
+    {
+      "id": "Q-FINAL-14",
+      "chapterId": "ch3",
+      "lessonId": "ch3-04",
+      "topic": "DNS & Mã trạng thái HTTP/HTTPS",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "question": "Khi kiểm tra tab Network trong DevTools của trình duyệt lúc mở một liên kết bài giảng, sinh viên thấy phản hồi trả về mã trạng thái HTTP 404 và một liên kết khác trả về 403. Ý nghĩa đúng của hai mã này là gì?",
+      "options": {
+        "A": "404: Thành công; 403: Máy chủ đang bảo trì.",
+        "B": "404: Không tìm thấy tài nguyên tại URL yêu cầu (Not Found); 403: Yêu cầu hợp lệ nhưng bị từ chối quyền truy cập (Forbidden).",
+        "C": "404: Lỗi mất kết nối Wi-Fi; 403: Lỗi hết dung lượng RAM trên máy khách.",
+        "D": "404: Chuyển hướng vĩnh viễn sang HTTPS; 403: Đã tải dữ liệu từ bộ nhớ đệm."
+      },
+      "correct": "B",
+      "explanation": "Nhóm mã 4xx biểu thị lỗi phía client/yêu cầu: 404 Not Found nghĩa là đường dẫn không tồn tại tài nguyên trên máy chủ; 403 Forbidden nghĩa là người dùng không có quyền xem tài nguyên đó."
+    },
+    {
+      "id": "Q-FINAL-15",
+      "chapterId": "ch3",
+      "lessonId": "ch3-05",
+      "topic": "Tìm kiếm học thuật nâng cao & Phân quyền Cloud",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "question": "Để tìm các tài liệu định dạng PDF nói chính xác về cụm từ \"mô hình Von Neumann\" chỉ trên các trang web giáo dục (.edu.vn), cú pháp truy vấn tìm kiếm nào chính xác nhất?",
+      "options": {
+        "A": "mô hình Von Neumann +pdf +edu.vn",
+        "B": "\"mô hình Von Neumann\" filetype:pdf site:edu.vn",
+        "C": "exact:(mô hình Von Neumann) format=pdf domain=edu.vn",
+        "D": "inurl:pdf \"mô hình\" OR \"Von Neumann\" -site:edu.vn"
+      },
+      "correct": "B",
+      "explanation": "Dấu ngoặc kép \"...\" tìm chính xác cụm từ, toán tử filetype:pdf lọc đúng định dạng tệp PDF và site:edu.vn giới hạn kết quả trong các tên miền giáo dục Việt Nam."
+    },
+    {
+      "id": "Q-FINAL-16",
+      "chapterId": "ch4",
+      "lessonId": "ch4-01",
+      "topic": "Tam giác CIA trong tình huống thực tế",
+      "difficulty": "medium",
+      "bloomLevel": "Phân tích",
+      "question": "Kẻ tấn công thực hiện DDoS làm sập cổng đăng ký tín chỉ trong đúng ngày mở đăng ký khiến hàng nghìn sinh viên không thể truy cập, dù dữ liệu điểm số không bị đánh cắp hay chỉnh sửa. Trụ cột nào của Tam giác CIA bị vi phạm trực tiếp nhất?",
+      "options": {
+        "A": "Confidentiality (Tính bí mật).",
+        "B": "Integrity (Tính toàn vẹn).",
+        "C": "Availability (Tính sẵn sàng).",
+        "D": "Non-repudiation (Tính chống chối bỏ)."
+      },
+      "correct": "C",
+      "explanation": "Tấn công từ chối dịch vụ (DDoS) làm ngập tài nguyên khiến người dùng hợp pháp không thể truy cập hệ thống đúng lúc cần thiết, vi phạm trực tiếp trụ cột Availability (Tính sẵn sàng)."
+    },
+    {
+      "id": "Q-FINAL-17",
+      "chapterId": "ch4",
+      "lessonId": "ch4-02",
+      "topic": "Xác thực đa yếu tố (2FA/MFA)",
+      "difficulty": "easy",
+      "bloomLevel": "Hiểu",
+      "question": "Cặp phương thức nào sau đây mới thực sự là xác thực hai yếu tố (2FA) chuẩn theo ba nhóm nhân tố (Thứ bạn biết – Thứ bạn có – Đặc điểm sinh học của bạn)?",
+      "options": {
+        "A": "Mật khẩu đăng nhập + Câu hỏi bảo mật về tên trường cấp 3.",
+        "B": "Mật khẩu đăng nhập (Thứ bạn biết) + Mã OTP sinh bởi ứng dụng Authenticator trên điện thoại cá nhân hoặc khóa bảo mật FIDO2 (Thứ bạn có).",
+        "C": "Hai mật khẩu khác nhau nhập ở hai màn hình liên tiếp.",
+        "D": "Tên đăng nhập email + Mã sinh viên."
+      },
+      "correct": "B",
+      "explanation": "2FA đích thực phải kết hợp hai nhóm nhân tố khác nhau. Mật khẩu và câu hỏi bảo mật đều thuộc nhóm 'thứ bạn biết' nên không phải 2FA; mật khẩu + ứng dụng Authenticator/khóa phần cứng kết hợp 'thứ bạn biết' và 'thứ bạn có'."
+    },
+    {
+      "id": "Q-FINAL-18",
+      "chapterId": "ch4",
+      "lessonId": "ch4-03",
+      "topic": "Hàm băm SHA-256 & Mã hóa",
+      "difficulty": "hard",
+      "bloomLevel": "Phân tích",
+      "question": "Trước khi cài một công cụ học tập tải từ Internet, sinh viên chạy lệnh Get-FileHash để tính mã SHA-256 của tệp cài đặt và so sánh với mã SHA-256 công bố trên trang chủ. Mục đích chính của thao tác này là gì, và vì sao không thể giải mã ngược chuỗi SHA-256 để lấy lại tệp gốc?",
+      "options": {
+        "A": "Để nén nhỏ dung lượng tệp; không giải mã được vì tệp bị khóa bằng mật khẩu Windows.",
+        "B": "Để kiểm tra tính toàn vẹn (Integrity) xem tệp có bị hỏng hay chèn mã độc trên đường tải không; SHA-256 là hàm băm một chiều (one-way hash), không phải mã hóa hai chiều.",
+        "C": "Để tăng tốc độ chạy chương trình; SHA-256 có thể giải mã ngược bằng Public Key của trình duyệt.",
+        "D": "Để ẩn địa chỉ IP máy tải về; SHA-256 chỉ áp dụng cho văn bản Word."
+      },
+      "correct": "B",
+      "explanation": "Hàm băm mật mã như SHA-256 tạo dấu vân tay cố định 256-bit theo cơ chế một chiều: chỉ cần 1 bit của tệp bị thay đổi thì mã băm sẽ đổi hoàn toàn (hiệu ứng tuyết lở), giúp xác minh toàn vẹn tệp nhưng không thể đảo ngược thành dữ liệu gốc."
+    },
+    {
+      "id": "Q-FINAL-19",
+      "chapterId": "ch4",
+      "lessonId": "ch4-03",
+      "topic": "Chứng chỉ số SSL/TLS & Giới hạn của HTTPS",
+      "difficulty": "medium",
+      "bloomLevel": "Phân tích",
+      "question": "Sinh viên nhận được liên kết https://tinhocportal-verify-login.xyz/reset có biểu tượng ổ khóa HTTPS hợp lệ trên trình duyệt. Nhận định nào sau đây chính xác về mặt bảo mật?",
+      "options": {
+        "A": "Có ổ khóa HTTPS nghĩa là trang web chắc chắn thuộc trường đại học và an toàn tuyệt đối để nhập mật khẩu.",
+        "B": "HTTPS chỉ mã hóa kênh truyền giữa trình duyệt và máy chủ đích, KHÔNG bảo chứng chủ sở hữu tên miền đó là đáng tin cậy; tên miền trên có dấu hiệu giả mạo (phishing).",
+        "C": "HTTPS tự động chặn mọi tệp mã độc tải xuống từ trang web đó.",
+        "D": "HTTPS có nghĩa là mật khẩu gửi đi sẽ không bao giờ được lưu trên máy chủ đích."
+      },
+      "correct": "B",
+      "explanation": "Kẻ tấn công hoàn toàn có thể đăng ký chứng chỉ TLS miễn phí cho tên miền giả mạo. Biểu tượng HTTPS chỉ chứng tỏ dữ liệu trên đường truyền được mã hóa tới đúng tên miền hiển thị trên thanh địa chỉ, nên người dùng vẫn phải kiểm tra kỹ tên miền gốc."
+    },
+    {
+      "id": "Q-FINAL-20",
+      "chapterId": "ch4",
+      "lessonId": "ch4-04",
+      "topic": "Phòng chống Ransomware & Quy tắc sao lưu 3-2-1",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "question": "Sinh viên áp dụng quy tắc sao lưu 3-2-1 cho khóa luận tốt nghiệp. Phương án nào sau đây đáp ứng ĐÚNG và ĐỦ quy tắc 3-2-1 (đặc biệt giúp sống sót trước mã độc tống tiền Ransomware)?",
+      "options": {
+        "A": "Lưu 3 bản sao trong 3 thư mục khác nhau trên cùng ổ đĩa D: của laptop.",
+        "B": "Lưu bản gốc trên laptop, 1 bản sao trên ổ cứng ngoài cắm thường trực 24/7 và 1 bản trên phân vùng E: của chính laptop đó.",
+        "C": "Giữ 3 bản dữ liệu (bản gốc trên laptop + 1 bản trên ổ cứng ngoài rút kết nối sau khi sao lưu + 1 bản trên Cloud có lịch sử phiên bản) trên ít nhất 2 loại phương tiện và 1 bản ở vị trí ngoài site.",
+        "D": "Chỉ lưu 1 bản duy nhất trên USB và đặt mật khẩu mở tệp Word."
+      },
+      "correct": "C",
+      "explanation": "Quy tắc 3-2-1 yêu cầu: 3 bản dữ liệu, trên ít nhất 2 loại phương tiện lưu trữ khác nhau, và ít nhất 1 bản lưu ở vị trí tách biệt (offsite như Cloud). Việc ngắt kết nối ổ cứng ngoài (offline/air-gapped) và bật lịch sử phiên bản Cloud giúp phục hồi an toàn kể cả khi máy tính nhiễm Ransomware."
+    },
+    {
+      "id": "Q-FINAL-21",
+      "chapterId": "ch5",
+      "lessonId": "ch5-02",
+      "topic": "Ký hiệu lưu đồ thuật toán (Flowchart)",
+      "difficulty": "easy",
+      "bloomLevel": "Nhớ",
+      "question": "Trong lưu đồ thuật toán chuẩn (Flowchart), cặp hình khối nào dùng đúng cho bước 'Nhập điểm trung bình' và bước 'Kiểm tra điều kiện Điểm >= 5.0'?",
+      "options": {
+        "A": "Hình chữ nhật cho Nhập/Xuất; hình bầu dục cho Kiểm tra điều kiện.",
+        "B": "Hình bình hành cho Nhập/Xuất (Input/Output); hình thoi (Diamond) cho Quyết định/Rẽ nhánh (Decision).",
+        "C": "Hình thoi cho Nhập/Xuất; hình chữ nhật cho Kiểm tra điều kiện.",
+        "D": "Hình tròn cho cả Nhập/Xuất và Kiểm tra điều kiện."
+      },
+      "correct": "B",
+      "explanation": "Theo quy ước lưu đồ chuẩn: Hình bầu dục (Oval) là Bắt đầu/Kết thúc, Hình bình hành là Nhập/Xuất (Input/Output), Hình chữ nhật là Xử lý/Tính toán (Process), và Hình thoi là Rẽ nhánh kiểm tra điều kiện (Decision)."
+    },
+    {
+      "id": "Q-FINAL-22",
+      "chapterId": "ch5",
+      "lessonId": "ch5-03",
+      "topic": "Thứ tự nhánh điều kiện if–else if",
+      "difficulty": "medium",
+      "bloomLevel": "Phân tích",
+      "question": "Xét đoạn mã giả xếp loại học lực:\nNếu diem >= 5.0 thì in \"Trung bình\"\nNgược lại nếu diem >= 8.0 thì in \"Giỏi\"\nNgược lại in \"Yếu\"\nKhi nhập diem = 9.2, kết quả in ra là gì và lỗi logic ở đây là gì?",
+      "options": {
+        "A": "In \"Giỏi\" vì 9.2 >= 8.0, đoạn mã giả hoàn toàn đúng.",
+        "B": "In \"Trung bình\" vì điều kiện diem >= 5.0 đúng ngay từ nhánh đầu tiên nên nhánh >= 8.0 không bao giờ được chạy; cần kiểm tra ngưỡng cao hơn (>= 8.0) trước.",
+        "C": "In cả \"Trung bình\" và \"Giỏi\" cùng lúc.",
+        "D": "Gây vòng lặp vô hạn vì thiếu câu lệnh kết thúc."
+      },
+      "correct": "B",
+      "explanation": "Cấu trúc if–else if dừng lại ngay ở nhánh đầu tiên thỏa mãn điều kiện. Vì 9.2 >= 5.0 đúng ngay nhánh đầu, thuật toán in 'Trung bình' và bỏ qua nhánh >= 8.0. Cần sắp xếp điều kiện từ chặt đến lỏng (>= 8.0 rồi mới >= 5.0)."
+    },
+    {
+      "id": "Q-FINAL-23",
+      "chapterId": "ch5",
+      "lessonId": "ch5-04",
+      "topic": "Dò vết vòng lặp (Trace Table)",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "question": "Cho danh sách điểm A = [6, 9, 4, 8, 7] và đoạn mã giả:\n  count = 0; tong = 0\n  Với mỗi x trong A:\n    Nếu x >= 7 thì:\n      count = count + 1\n      tong = tong + x\nSau khi vòng lặp kết thúc, giá trị của cặp (count, tong) là bao nhiêu?",
+      "options": {
+        "A": "(3, 24)",
+        "B": "(4, 30)",
+        "C": "(2, 17)",
+        "D": "(3, 23)"
+      },
+      "correct": "A",
+      "explanation": "Dò vết từng phần tử: x=6 (<7, bỏ qua); x=9 (>=7 → count=1, tong=9); x=4 (<7, bỏ qua); x=8 (>=7 → count=2, tong=17); x=7 (>=7 → count=3, tong=24). Kết quả cuối cùng: count = 3, tong = 24."
+    },
+    {
+      "id": "Q-FINAL-24",
+      "chapterId": "ch5",
+      "lessonId": "ch5-05",
+      "topic": "Tìm kiếm nhị phân & Điều kiện tiên quyết",
+      "difficulty": "hard",
+      "bloomLevel": "Phân tích",
+      "question": "Một hệ thống tra cứu danh bạ gồm 1.024 sinh viên đã sắp xếp tăng dần theo mã số sinh viên. Số bước so sánh TỐI ĐA trong trường hợp xấu nhất khi dùng Tìm kiếm tuần tự (Linear Search) so với Tìm kiếm nhị phân (Binary Search) xấp xỉ là bao nhiêu?",
+      "options": {
+        "A": "Tuần tự: 512 bước; Nhị phân: 512 bước.",
+        "B": "Tuần tự: 1.024 bước; Nhị phân: khoảng 10–11 bước (⌈log₂(1024)⌉ + 1).",
+        "C": "Tuần tự: 10 bước; Nhị phân: 1.024 bước.",
+        "D": "Tuần tự: 1.024 bước; Nhị phân: đúng 1 bước trong mọi trường hợp."
+      },
+      "correct": "B",
+      "explanation": "Tìm kiếm tuần tự có độ phức tạp O(n) nên tốn tối đa n = 1.024 lần so sánh. Tìm kiếm nhị phân chia đôi không gian tìm kiếm mỗi bước (O(log₂ n)): vì 2¹⁰ = 1.024 nên chỉ cần tối đa 10–11 lần so sánh."
+    },
+    {
+      "id": "Q-FINAL-25",
+      "chapterId": "ch5",
+      "lessonId": "ch5-05",
+      "topic": "Sắp xếp nổi bọt (Bubble Sort) & Độ phức tạp Big-O",
+      "difficulty": "medium",
+      "bloomLevel": "Hiểu",
+      "question": "Cho mảng [5, 2, 8, 1] cần sắp xếp tăng dần bằng thuật toán Sắp xếp nổi bọt (Bubble Sort). Sau đúng 1 lượt duyệt đầu tiên (đẩy phần tử lớn nhất về cuối mảng), trạng thái mảng là gì và độ phức tạp trung bình của Bubble Sort là bao nhiêu?",
+      "options": {
+        "A": "[1, 2, 5, 8] và độ phức tạp O(log n).",
+        "B": "[2, 5, 1, 8] và độ phức tạp O(n²).",
+        "C": "[2, 1, 5, 8] và độ phức tạp O(n).",
+        "D": "[5, 2, 1, 8] và độ phức tạp O(1)."
+      },
+      "correct": "B",
+      "explanation": "Lượt 1 Bubble Sort: so sánh (5,2)→đổi thành [2,5,8,1]; so sánh (5,8)→giữ nguyên; so sánh (8,1)→đổi thành [2,5,1,8]. Vì sử dụng hai vòng lặp lồng nhau duyệt qua n phần tử, Bubble Sort có độ phức tạp trung bình và xấu nhất là O(n²)."
+    }
+  ],
+  "practicalCapstone": {
+    "id": "TH-FINAL-01",
+    "title": "Đề thực hành tổng kết liên chương • Hồ sơ số & Phân tích kết quả học tập CSE122",
+    "description": "Bài thực hành Capstone tích hợp toàn bộ 5 chương của hành trình 11.000m: xử lý dữ liệu văn phòng (Chương 1), tổ chức hệ thống tệp, chẩn đoán mạng và bảo mật toàn vẹn dữ liệu (Chương 2–3–4), kết hợp thiết kế lưu đồ và mã giả thuật toán xử lý bảng điểm (Chương 5).",
+    "estimatedMinutes": 90,
+    "tasks": [
+      {
+        "order": 1,
+        "chapterIds": [
+          "ch1"
+        ],
+        "title": "Nhiệm vụ 1 • Báo cáo Excel/Word & Mail Merge phiếu điểm",
+        "instruction": "Tạo tệp Excel bang-diem-cse122.xlsx cho ít nhất 10 sinh viên gồm các cột: MSSV, Họ tên, Lớp, Điểm QT (30%), Điểm TH (30%), Điểm CK (40%), Tổng kết (công thức có tham chiếu tuyệt đối trọng số), Xếp loại (hàm IF lồng nhau) và 1 biểu đồ cột so sánh điểm theo lớp. Soạn báo cáo Word bao-cao-tong-ket.docx áp dụng Heading 1/2, Mục lục tự động, chèn bảng và biểu đồ từ Excel; sau đó dùng Mail Merge trộn tệp Excel trên để tạo phiếu báo kết quả cá nhân hóa (phieu-bao-ket-qua.docx) đã kiểm tra bằng Preview Results."
+      },
+      {
+        "order": 2,
+        "chapterIds": [
+          "ch2",
+          "ch3",
+          "ch4"
+        ],
+        "title": "Nhiệm vụ 2 • Cây thư mục chuẩn, Chẩn đoán mạng & Bảo mật 3-2-1 / SHA-256",
+        "instruction": "Tổ chức toàn bộ sản phẩm trong cây thư mục CSE122_Final_<MSSV> gồm 3 thư mục con: 01_Office, 02_Network_Security, 03_Algorithm (ghi chú ví dụ 1 đường dẫn tuyệt đối và 1 đường dẫn tương đối). Mở PowerShell/Command Prompt chạy các lệnh ipconfig, ping 8.8.8.8 -n 4 và nslookup google.com rồi lưu kết quả vào tệp 02_Network_Security/network-check.txt. Nén toàn bộ thư mục bài làm thành tệp .zip, tạo mã băm SHA-256 (Get-FileHash) lưu vào checksum-sha256.txt và viết bảng kế hoạch sao lưu bài làm theo quy tắc 3-2-1 trong backup-plan-321.md."
+      },
+      {
+        "order": 3,
+        "chapterIds": [
+          "ch5"
+        ],
+        "title": "Nhiệm vụ 3 • Lưu đồ, Mã giả & Dò vết thuật toán xử lý bảng điểm",
+        "instruction": "Thiết kế lưu đồ (Flowchart) và viết mã giả (Pseudocode) hoàn chỉnh cho thuật toán nhận vào danh sách điểm tổng kết N sinh viên, sau đó: (a) tính điểm trung bình cả lớp, (b) đếm số sinh viên đạt (điểm >= 5.0) và loại Giỏi (điểm >= 8.0), (c) tìm điểm cao nhất. Lập bảng dò vết (Trace Table) kiểm chứng thuật toán với bộ dữ liệu mẫu 5 sinh viên [6.5, 8.8, 4.2, 9.1, 7.0] và nêu độ phức tạp thời gian Big-O của thuật toán."
+      }
+    ],
+    "deliverables": [
+      "CSE122_Final_<MSSV>/01_Office/bang-diem-cse122.xlsx",
+      "CSE122_Final_<MSSV>/01_Office/bao-cao-tong-ket.docx",
+      "CSE122_Final_<MSSV>/01_Office/phieu-bao-ket-qua.docx",
+      "CSE122_Final_<MSSV>/02_Network_Security/network-check.txt",
+      "CSE122_Final_<MSSV>/02_Network_Security/backup-plan-321.md",
+      "CSE122_Final_<MSSV>/03_Algorithm/thuat-toan-bang-diem.pdf (hoặc .md kèm ảnh lưu đồ & Trace Table)",
+      "CSE122_Final_<MSSV>.zip và tệp checksum-sha256.txt"
+    ],
+    "rubric": [
+      {
+        "criterion": "Bảng điểm Excel đúng công thức tham chiếu tuyệt đối, hàm IF xếp loại và biểu đồ trực quan rõ ràng",
+        "points": 2.0
+      },
+      {
+        "criterion": "Báo cáo Word chuẩn Heading Styles, có Mục lục tự động cập nhật đúng và Mail Merge phiếu báo không lỗi định dạng",
+        "points": 2.0
+      },
+      {
+        "criterion": "Tổ chức đúng cây thư mục, phân biệt đúng đường dẫn tuyệt đối/tương đối và nén gói nộp chuẩn quy ước tên",
+        "points": 1.0
+      },
+      {
+        "criterion": "Kết quả kiểm tra mạng (ipconfig, ping, nslookup) đầy đủ, có giải thích IP/Gateway/DNS rõ ràng",
+        "points": 1.0
+      },
+      {
+        "criterion": "Tạo và đối chiếu đúng mã băm SHA-256 cho gói .zip; kế hoạch sao lưu 3-2-1 khả thi và phòng được Ransomware",
+        "points": 1.5
+      },
+      {
+        "criterion": "Lưu đồ đúng ký hiệu chuẩn và mã giả rõ ràng, xử lý đủ 3 yêu cầu (trung bình, đếm điều kiện, tìm max)",
+        "points": 1.5
+      },
+      {
+        "criterion": "Bảng dò vết (Trace Table) chính xác từng bước với bộ dữ liệu mẫu và kết luận đúng độ phức tạp O(n)",
+        "points": 1.0
+      }
+    ]
+  }
+}

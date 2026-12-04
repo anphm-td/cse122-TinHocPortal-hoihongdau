@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="../css/responsive.css">
   <script src="../js/theme.js"></script>
   <script src="../js/store.js" defer></script>
+  <script src="../js/deep-cs.js" defer></script>
   <script src="../js/auth.js" defer></script>
   <script src="../js/app-portal.js" defer></script>
 </head>
@@ -40,27 +41,39 @@
     <!-- Hero -->
     <section class="hero container">
       <div class="hero__copy">
-        <span class="badge badge--teal hero__badge">CỔNG HỌC TẬP CSE122</span>
+        <span class="badge badge--teal hero__badge" data-only-mode="standard">CỔNG HỌC TẬP CSE122</span>
+        <span class="badge badge--teal hero__badge" data-only-mode="ocean">HÀNH TRÌNH BIỂN SÂU 0–11.000M • CSE122</span>
         <h1 class="hero__title">Hiểu rõ Tin học.<br>Làm được từ bước đầu.</h1>
-        <p class="hero__sub">Học qua bài giảng trực quan, thực hành từng thao tác trên mô phỏng Office và nhận phản hồi rõ ràng từ giảng viên.</p>
+        <p class="hero__sub" data-only-mode="standard">Học theo lộ trình 5 chương mạch lạc, thực hành trực tiếp trên mô phỏng tương tác và nhận phản hồi rõ ràng từ giảng viên.</p>
+        <p class="hero__sub" data-only-mode="ocean">Khám phá 5 tầng đại dương từ 0 đến 11.000m qua 31 bài giảng, thực hành mô phỏng tương tác và vượt qua 5 thử thách cuối tầng.</p>
         <div class="hero__actions">
           <a class="btn btn--primary" href="visitor-course-overview.html">Xem chương trình</a>
           <a class="btn btn--secondary" href="visitor-practice-preview.html">Học thử ngay</a>
         </div>
-        <p class="hero__note text-muted">Không yêu cầu kinh nghiệm • Lộ trình 5 chương chuẩn • Học mọi lúc</p>
+        <p class="hero__note text-muted" data-only-mode="standard">Không yêu cầu kinh nghiệm • Lộ trình 5 chương chuẩn • Thực hành mô phỏng &amp; ôn tập định kỳ</p>
+        <p class="hero__note text-muted" data-only-mode="ocean">5 tầng đại dương 0–11.000m • 5 thử thách cuối tầng • Nhật ký ôn tập đồng bộ</p>
       </div>
 
       <aside class="learning-preview card" aria-label="Xem trước tiến độ học tập">
         <div class="row" style="justify-content: space-between;">
           <h2 class="learning-preview__title">Tiến độ của bạn</h2>
-          <span class="badge badge--info">Tuần 4</span>
+          <span class="badge badge--info" data-only-mode="standard">Tuần 4 • CSE122</span>
+          <span class="badge badge--info" data-only-mode="ocean">200m / 11.000m</span>
         </div>
         <div class="progress">
-          <p class="progress__label"><span>Chương 1 • Tin học văn phòng</span><strong>100%</strong></p>
+          <p class="progress__label">
+            <span data-only-mode="standard">Chương 1 • Tin học văn phòng</span>
+            <span data-only-mode="ocean">Tầng 1 • Mặt Trời (0–200m)</span>
+            <strong>100%</strong>
+          </p>
           <div class="progress__track"><span class="progress__bar" style="width: 100%;"></span></div>
         </div>
         <div class="progress">
-          <p class="progress__label"><span>Chương 2 • Hệ điều hành</span><strong>0%</strong></p>
+          <p class="progress__label">
+            <span data-only-mode="standard">Chương 2 • Hệ điều hành &amp; Máy tính</span>
+            <span data-only-mode="ocean">Tầng 2 • Chạng Vạng (200–1.000m)</span>
+            <strong>0%</strong>
+          </p>
           <div class="progress__track"><span class="progress__bar" style="width: 0%;"></span></div>
         </div>
         <a class="next-lesson" href="visitor-practice-preview.html">
@@ -129,6 +142,32 @@
               <a href="visitor-course-overview.html">Xem chương →</a>
             </p>
           </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Hai chế độ học tập -->
+    <section class="container section" id="che-do-hoc" aria-labelledby="dual-mode-title">
+      <div class="section-heading mb-6">
+        <h2 id="dual-mode-title" class="section-heading__title">Hai chế độ học tập, một chuẩn đầu ra CSE122</h2>
+        <p class="section-heading__desc">Bạn có thể tùy chọn phong cách học phù hợp bất cứ lúc nào trong <a href="settings.html">Cài đặt trải nghiệm</a> — tiến độ 31 bài học và 18 bài thực hành luôn được giữ nguyên.</p>
+      </div>
+      <div class="grid grid--2">
+        <article class="card stack" style="gap: var(--sp-3);">
+          <div class="row" style="justify-content: space-between;">
+            <span class="badge badge--neutral">CHẾ ĐỘ MẶC ĐỊNH</span>
+            <span class="mono text-muted">STANDARD</span>
+          </div>
+          <h3 class="course-card__title">Học thông thường</h3>
+          <p class="course-card__desc">Giao diện học thuật tinh gọn theo lộ trình 5 chương, tập trung vào bài giảng, mô phỏng thực hành tương tác, câu hỏi dự đoán và kiểm tra cuối chương.</p>
+        </article>
+        <article class="card stack" style="gap: var(--sp-3);">
+          <div class="row" style="justify-content: space-between;">
+            <span class="badge badge--teal">CHỦ ĐỀ TRỰC QUAN</span>
+            <span class="mono text-muted">0–11.000M</span>
+          </div>
+          <h3 class="course-card__title">Chủ đề Biển sâu</h3>
+          <p class="course-card__desc">Hành trình khám phá qua 5 tầng đại dương từ 0 đến 11.000m, thước đo độ sâu theo tiến độ bài học, nhật ký ôn tập và thử thách tổng kết cuối mỗi tầng.</p>
         </article>
       </div>
     </section>

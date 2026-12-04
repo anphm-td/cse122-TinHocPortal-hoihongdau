@@ -1,0 +1,288 @@
+{
+  "id": "quiz-ch5",
+  "chapterId": "ch5",
+  "type": "chapter-gate",
+  "title": "Kiểm tra cuối chương 5 • Tư duy thuật toán",
+  "boss": null,
+  "rules": {
+    "questionCount": 10,
+    "bankSize": 15,
+    "timeLimitMinutes": 15,
+    "passScore": 7,
+    "maxScore": 10,
+    "unlocksChapterId": "final-exam",
+    "unlimitedRetries": true
+  },
+  "questions": [
+    {
+      "id": "Q-CH5-01",
+      "chapterId": "ch5",
+      "lessonId": "ch5-01",
+      "topic": "4 trụ cột Tư duy máy tính",
+      "difficulty": "easy",
+      "bloomLevel": "Nhớ",
+      "inDefaultExam": true,
+      "question": "Bốn trụ cột cốt lõi của Tư duy máy tính (Computational Thinking) bao gồm những thành phần nào?",
+      "options": {
+        "A": "Phân rã (Decomposition), Nhận diện mẫu (Pattern Recognition), Trừu tượng hóa (Abstraction) và Thiết kế thuật toán (Algorithm Design)",
+        "B": "Cài đặt Windows, Gõ 10 ngón, Vẽ Paint và In tài liệu",
+        "C": "HTML, CSS, SQL và Photoshop",
+        "D": "CPU, RAM, SSD và Router"
+      },
+      "correct": "A",
+      "explanation": "Tư duy máy tính giúp giải quyết bài toán phức tạp có hệ thống thông qua chia nhỏ vấn đề, tìm quy luật lặp lại, lọc bỏ chi tiết thừa và xây dựng quy trình các bước tường minh."
+    },
+    {
+      "id": "Q-CH5-02",
+      "chapterId": "ch5",
+      "lessonId": "ch5-01",
+      "topic": "Mô hình IPO",
+      "difficulty": "easy",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": false,
+      "question": "Trong mô hình phân tích bài toán IPO (Input – Process – Output), việc xác định ràng buộc đầu vào như `so_tin_chi > 0` hoặc `0 <= diem <= 10` nhằm mục đích gì?",
+      "options": {
+        "A": "Làm đề bài dài hơn",
+        "B": "Chặn sớm dữ liệu bất hợp lệ (Garbage In, Garbage Out) để thuật toán không tính ra kết quả sai lệch hoặc phát sinh lỗi chạy",
+        "C": "Tăng số lượng biến cần khai báo",
+        "D": "Bắt buộc chương trình phải dùng vòng lặp vô hạn"
+      },
+      "correct": "B",
+      "explanation": "Đặc tả rõ điều kiện hợp lệ của Input giúp thiết kế bước kiểm tra đầu vào chặt chẽ, bảo đảm đầu ra đáng tin cậy."
+    },
+    {
+      "id": "Q-CH5-03",
+      "chapterId": "ch5",
+      "lessonId": "ch5-02",
+      "topic": "Đặc trưng của thuật toán & Lưu đồ khối",
+      "difficulty": "easy",
+      "bloomLevel": "Nhớ",
+      "inDefaultExam": true,
+      "question": "Thuật toán BẮT BUỘC phải có tính dừng (Finiteness). Điều này có nghĩa là gì?",
+      "options": {
+        "A": "Thuật toán phải kết thúc và đưa ra kết quả sau một số hữu hạn các bước thực hiện",
+        "B": "Thuật toán chỉ được phép có tối đa 5 dòng lệnh",
+        "C": "Thuật toán không được phép chứa bất kỳ vòng lặp nào",
+        "D": "Thuật toán phải chạy xong trong đúng 1 mili-giây"
+      },
+      "correct": "A",
+      "explanation": "Một quy trình lặp vô hạn không bao giờ dừng không được xem là thuật toán hợp lệ."
+    },
+    {
+      "id": "Q-CH5-04",
+      "chapterId": "ch5",
+      "lessonId": "ch5-02",
+      "topic": "Ký hiệu Lưu đồ khối ISO 5807",
+      "difficulty": "easy",
+      "bloomLevel": "Nhớ",
+      "inDefaultExam": true,
+      "question": "Trong lưu đồ khối (Flowchart) chuẩn quốc tế, hình chữ nhật và hình bầu dục (Oval) lần lượt dùng để biểu diễn bước nào?",
+      "options": {
+        "A": "Hình chữ nhật: Nhập/Xuất dữ liệu • Hình bầu dục: Kiểm tra điều kiện",
+        "B": "Hình chữ nhật: Xử lý / Tính toán / Gán biến • Hình bầu dục: Bắt đầu / Kết thúc",
+        "C": "Hình chữ nhật: Bắt đầu / Kết thúc • Hình bầu dục: Xử lý tính toán",
+        "D": "Cả hai hình có thể dùng thay thế cho nhau tùy ý"
+      },
+      "correct": "B",
+      "explanation": "Chuẩn ISO 5807 quy định: Oval = Bắt đầu/Kết thúc, Hình bình hành = Nhập/Xuất (Input/Output), Hình chữ nhật = Xử lý/Gán, Hình thoi = Rẽ nhánh điều kiện."
+    },
+    {
+      "id": "Q-CH5-05",
+      "chapterId": "ch5",
+      "lessonId": "ch5-03",
+      "topic": "Kiểu dữ liệu & Biểu thức logic",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": true,
+      "question": "Cho `a = 10`, `b = 4`, `c = 7`. Biểu thức logic `(a > b) AND (c < b OR a == 10)` cho giá trị Boolean nào?",
+      "options": {
+        "A": "True (Đúng)",
+        "B": "False (Sai)",
+        "C": "10",
+        "D": "Lỗi chia cho 0"
+      },
+      "correct": "A",
+      "explanation": "`a > b` (10 > 4) là True; `c < b` là False nhưng `a == 10` là True nên `(False OR True)` = True. Cuối cùng `True AND True` = True."
+    },
+    {
+      "id": "Q-CH5-06",
+      "chapterId": "ch5",
+      "lessonId": "ch5-03",
+      "topic": "Phép gán & Hoán đổi biến",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": true,
+      "question": "Cho `x = 5` và `y = 12`. Để hoán đổi giá trị của hai biến `x` và `y` bằng giả mã (sử dụng biến tạm `temp`), chuỗi lệnh nào đúng?",
+      "options": {
+        "A": "`x = y; y = x`",
+        "B": "`temp = x; x = y; y = temp`",
+        "C": "`temp = x; y = temp; x = y`",
+        "D": "`x = temp; y = x; temp = y`"
+      },
+      "correct": "B",
+      "explanation": "Lưu giá trị gốc của `x` vào `temp` trước (`temp = 5`), gán `x = y` (`x = 12`), cuối cùng gán `y = temp` (`y = 5`). Nếu viết `x = y; y = x` thì cả hai cùng thành 12."
+    },
+    {
+      "id": "Q-CH5-07",
+      "chapterId": "ch5",
+      "lessonId": "ch5-04",
+      "topic": "Vòng lặp FOR vs WHILE",
+      "difficulty": "easy",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": true,
+      "question": "Khi viết thuật toán yêu cầu người dùng nhập lại mật khẩu cho đến khi nhập đúng (không biết trước người dùng sẽ nhập sai bao nhiêu lần), loại vòng lặp nào phù hợp nhất?",
+      "options": {
+        "A": "Vòng lặp `WHILE` (lặp theo điều kiện chưa biết trước số lần lặp)",
+        "B": "Cấu trúc tuần tự không có vòng lặp",
+        "C": "Vòng lặp `FOR` chạy đúng 1 lần duy nhất",
+        "D": "Lệnh `IF` đơn không có `ELSE`"
+      },
+      "correct": "A",
+      "explanation": "`FOR` thích hợp khi biết trước số lượt lặp (như duyệt từ 0 đến n-1), còn `WHILE` lý tưởng khi lặp theo điều kiện dừng động chưa biết trước số lần."
+    },
+    {
+      "id": "Q-CH5-08",
+      "chapterId": "ch5",
+      "lessonId": "ch5-04",
+      "topic": "Bảng vết (Trace Table) & Vòng lặp vô hạn",
+      "difficulty": "medium",
+      "bloomLevel": "Phân tích",
+      "inDefaultExam": true,
+      "question": "Xét đoạn giả mã:\n`i = 1; S = 0`\n`WHILE i <= 5 DO`\n`  S = S + i`\n`  i = i + 2`\n`ENDWHILE`\nSau khi vòng lặp kết thúc, giá trị của cặp `(i, S)` là bao nhiêu?",
+      "options": {
+        "A": "`i = 5, S = 9`",
+        "B": "`i = 7, S = 9`",
+        "C": "`i = 6, S = 15`",
+        "D": "Vòng lặp chạy vô hạn"
+      },
+      "correct": "B",
+      "explanation": "Vòng 1: `i=1 -> S=1, i=3`; Vòng 2: `i=3 -> S=4, i=5`; Vòng 3: `i=5 -> S=9, i=7`. Khi kiểm tra `7 <= 5` là Sai nên thoát vòng lặp với `i = 7` và `S = 9`."
+    },
+    {
+      "id": "Q-CH5-09",
+      "chapterId": "ch5",
+      "lessonId": "ch5-04",
+      "topic": "Biến tích lũy & Chỉ số đầu tiên",
+      "difficulty": "medium",
+      "bloomLevel": "Phân tích",
+      "inDefaultExam": false,
+      "question": "Trong mảng `A = [15, 42, 30, 42, 18]`, để tìm chỉ số xuất hiện ĐẦU TIÊN của giá trị lớn nhất (`max_val = 42` tại chỉ số `1`), điều kiện cập nhật trong vòng lặp nên viết thế nào?",
+      "options": {
+        "A": "`IF A[i] > max_val THEN` (dùng dấu lớn hơn chặt `>`)",
+        "B": "`IF A[i] >= max_val THEN` (dùng dấu `>=`)",
+        "C": "`IF A[i] < max_val THEN`",
+        "D": "`IF A[i] == max_val THEN`"
+      },
+      "correct": "A",
+      "explanation": "Dùng `>` chặt giúp chỉ cập nhật khi gặp phần tử thực sự lớn hơn, giữ nguyên vị trí đầu tiên (`1`); nếu dùng `>=` sẽ bị ghi đè thành vị trí sau cùng (`3`)."
+    },
+    {
+      "id": "Q-CH5-10",
+      "chapterId": "ch5",
+      "lessonId": "ch5-05",
+      "topic": "Điều kiện Tìm kiếm nhị phân",
+      "difficulty": "easy",
+      "bloomLevel": "Nhớ",
+      "inDefaultExam": true,
+      "question": "Điều kiện tiên quyết BẮT BUỘC để thuật toán Tìm kiếm nhị phân (Binary Search) luôn cho kết quả chính xác là gì?",
+      "options": {
+        "A": "Danh sách phải có số lượng phần tử là số chẵn",
+        "B": "Danh sách phải được sắp xếp sẵn theo thứ tự (tăng dần hoặc giảm dần)",
+        "C": "Mọi phần tử trong danh sách đều phải là số âm",
+        "D": "Danh sách không được quá 100 phần tử"
+      },
+      "correct": "B",
+      "explanation": "Binary Search loại bỏ một nửa không gian tìm kiếm ở mỗi bước dựa vào tính chất có thứ tự của mảng; nếu mảng lộn xộn, thuật toán có thể loại nhầm nửa chứa giá trị cần tìm."
+    },
+    {
+      "id": "Q-CH5-11",
+      "chapterId": "ch5",
+      "lessonId": "ch5-05",
+      "topic": "Mô phỏng Bubble Sort & Selection Sort",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": true,
+      "question": "Áp dụng Sắp xếp chọn (Selection Sort) tăng dần cho mảng `[70, 30, 90, 20]`. Sau lượt đầu tiên (`i = 0`), trạng thái mảng trở thành gì?",
+      "options": {
+        "A": "`[30, 70, 20, 90]`",
+        "B": "`[20, 30, 90, 70]`",
+        "C": "`[20, 30, 70, 90]`",
+        "D": "`[70, 20, 30, 90]`"
+      },
+      "correct": "B",
+      "explanation": "Ở lượt `i = 0`, Selection Sort tìm phần tử nhỏ nhất toàn mảng là `20` (tại chỉ số `3`) rồi hoán đổi với `A[0] = 70`, thu được `[20, 30, 90, 70]`."
+    },
+    {
+      "id": "Q-CH5-12",
+      "chapterId": "ch5",
+      "lessonId": "ch5-05",
+      "topic": "Đánh giá độ phức tạp Big-O",
+      "difficulty": "medium",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": false,
+      "question": "Thứ tự tăng dần về chi phí thời gian (từ NHANH nhất đến CHẬM nhất khi kích thước dữ liệu `n` rất lớn) nào sau đây là ĐÚNG?",
+      "options": {
+        "A": "`O(n²) < O(n) < O(log n) < O(1)`",
+        "B": "`O(1) < O(log n) < O(n) < O(n²)`",
+        "C": "`O(log n) < O(1) < O(n²) < O(n)`",
+        "D": "`O(1) < O(n) < O(log n) < O(n²)`"
+      },
+      "correct": "B",
+      "explanation": "Hằng số `O(1)` nhanh nhất, đến Logarit `O(log n)` (Binary Search), Tuyến tính `O(n)` (Linear Search), và Bậc hai `O(n²)` (Bubble/Selection Sort)."
+    },
+    {
+      "id": "Q-CH5-13",
+      "chapterId": "ch5",
+      "lessonId": "ch5-06",
+      "topic": "Phân loại lỗi Syntax, Runtime, Logic",
+      "difficulty": "easy",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": true,
+      "question": "Một chương trình tính điểm trung bình chạy trơn tru không báo bất kỳ lỗi đỏ nào nhưng thay vì viết `(a + b) / 2` lại viết thành `a + b / 2` nên cho ra kết quả sai. Đây là loại lỗi gì?",
+      "options": {
+        "A": "Lỗi cú pháp (Syntax Error)",
+        "B": "Lỗi thực thi (Runtime Error)",
+        "C": "Lỗi logic (Logic Error)",
+        "D": "Lỗi phần cứng ổ đĩa"
+      },
+      "correct": "C",
+      "explanation": "Lỗi logic không làm chương trình dừng đột ngột và cũng không vi phạm cú pháp ngôn ngữ, nhưng sai về ý đồ tính toán nên là loại lỗi khó phát hiện nhất nếu không kiểm thử kỹ."
+    },
+    {
+      "id": "Q-CH5-14",
+      "chapterId": "ch5",
+      "lessonId": "ch5-06",
+      "topic": "Kiểm thử hồi quy & Tối ưu Bubble Sort",
+      "difficulty": "hard",
+      "bloomLevel": "Phân tích",
+      "inDefaultExam": false,
+      "question": "Việc thêm biến cờ `da_doi_cho = False` vào thuật toán Sắp xếp nổi bọt (Bubble Sort) và dừng sớm (`break`) khi cả một lượt quét không có cặp nào đổi chỗ mang lại lợi ích gì?",
+      "options": {
+        "A": "Giúp thuật toán dừng ngay ở lượt đầu tiên với độ phức tạp `O(n)` nếu mảng đầu vào đã được sắp xếp sẵn",
+        "B": "Biến Bubble Sort thành Tìm kiếm nhị phân",
+        "C": "Loại bỏ hoàn toàn nhu cầu so sánh phần tử",
+        "D": "Giúp sắp xếp được mảng mà không cần chỉ số"
+      },
+      "correct": "A",
+      "explanation": "Cờ dừng sớm giúp nhận biết dãy đã có thứ tự và tránh thực hiện các lượt quét dư thừa trên dữ liệu đã hoặc gần như đã sắp xếp."
+    },
+    {
+      "id": "Q-CH5-15",
+      "chapterId": "ch5",
+      "lessonId": "ch5-06",
+      "topic": "Ca kiểm thử Edge Case",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": false,
+      "question": "Khi kiểm thử một hàm tính trung bình cộng của danh sách điểm `ds`, ca kiểm thử nào thuộc nhóm Edge Case (trường hợp biên đặc biệt) quan trọng nhất cần chạy để phòng tránh lỗi `ZeroDivisionError`?",
+      "options": {
+        "A": "`ds = [7.0, 8.0, 9.0]`",
+        "B": "`ds = []` (danh sách rỗng không có phần tử nào)",
+        "C": "`ds = [5.5, 6.5]`",
+        "D": "`ds = [8.0, 8.0, 8.0, 8.0]`"
+      },
+      "correct": "B",
+      "explanation": "Với danh sách rỗng `ds = []`, `len(ds) == 0`; nếu hàm không kiểm tra trước khi chia cho `len(ds)` sẽ văng lỗi thực thi `ZeroDivisionError`."
+    }
+  ]
+}

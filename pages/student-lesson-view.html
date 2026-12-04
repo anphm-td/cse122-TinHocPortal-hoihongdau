@@ -11,56 +11,59 @@
   <link rel="stylesheet" href="../css/responsive.css">
   <script src="../js/theme.js"></script>
   <script src="../js/store.js" defer></script>
+  <script src="../js/deep-cs.js" defer></script>
   <script src="../js/auth.js" defer></script>
+  <script src="../js/labs.js" defer></script>
   <script src="../js/app-student.js" defer></script>
   <script src="../js/app-portal.js" defer></script>
 </head>
-<body data-role="student">
-<!-- SHELL:student — sửa qua design/snippet-shells.html -->
-<div class="app-shell">
-  <aside class="sidebar">
-    <div class="sidebar__brand">
+<body data-role="student" class="classroom-mode">
+<!-- SHELL:classroom — bố cục phòng học tập trung Udacity Classroom -->
+<div class="cr-shell">
+  <header class="cr-topbar">
+    <div class="cr-topbar__left">
+      <button type="button" class="cr-toggle-btn" id="cr-drawer-toggle" aria-expanded="true" aria-controls="cr-drawer">Mục lục</button>
       <a class="logo logo--sm" href="../index.html">
-        <span class="logo__mark">TH</span>
+        <span class="logo__mark" aria-hidden="true">TH</span>
         <span class="logo__name">TinHocPortal</span>
       </a>
     </div>
-    <nav class="sidebar__nav" aria-label="Điều hướng sinh viên">
-      <a class="nav-item" href="student-dashboard.html"><span class="nav-item__dot"></span><span class="nav-item__label">Tổng quan</span></a>
-      <a class="nav-item nav-item--active" href="student-lesson-view.html" aria-current="page"><span class="nav-item__dot"></span><span class="nav-item__label">Bài giảng</span></a>
-      <a class="nav-item" href="student-practice-do.html"><span class="nav-item__dot"></span><span class="nav-item__label">Thực hành</span></a>
-      <a class="nav-item" href="student-quiz.html"><span class="nav-item__dot"></span><span class="nav-item__label">Kiểm tra</span></a>
-      <a class="nav-item" href="student-learning-results.html"><span class="nav-item__dot"></span><span class="nav-item__label">Kết quả</span></a>
+    <nav class="cr-nav" aria-label="Điều hướng học tập">
+      <a class="cr-nav__link" href="student-dashboard.html">Tổng quan</a>
+      <a class="cr-nav__link" href="student-my-assignments.html">Bài tập</a>
+      <a class="cr-nav__link" href="student-quiz.html">Kiểm tra</a>
+      <a class="cr-nav__link" href="student-learning-results.html">Kết quả</a>
     </nav>
-    <div class="sidebar__utilities">
-      <a class="sidebar__utility" href="#logout-confirm">Đăng xuất</a>
+    <div class="cr-topbar__account">
+      <a class="topbar__user" href="#account-menu" aria-haspopup="true">
+        <span class="avatar">A</span>
+        <span class="topbar__name">Nguyễn Minh An</span>
+      </a>
     </div>
-  </aside>
+  </header>
 
-  <div class="main-area">
-    <header class="topbar">
-      <div class="topbar__context">
-        <span class="topbar__course">CSE122 • Tin học đại cương</span>
-        <div class="topbar__rail">
-          <span class="mono">CHƯƠNG 1/5 • BÀI 8/8</span>
-          <span class="topbar__rail-sep" aria-hidden="true"></span>
-          <span><b class="mono-sky">100%</b> • 8/8 bài</span>
+  <div class="cr-body">
+    <aside class="cr-drawer" id="cr-drawer" aria-label="Mục lục khóa học">
+      <div class="cr-drawer__head" id="cr-drawer-head">
+        <p class="cr-drawer__course">CSE122 • Tin học đại cương</p>
+        <div class="cr-drawer__prog">
+          <div class="cr-drawer__prog-track">
+            <span class="cr-drawer__prog-fill" id="cr-drawer-prog-fill" style="width: 26%;"></span>
+          </div>
+          <span class="cr-drawer__prog-label mono" id="cr-drawer-prog-label">26% • 8/31 bài</span>
         </div>
       </div>
-      <div class="topbar__account">
-        <a class="topbar__user" href="#account-menu" aria-haspopup="true">
-          <span class="avatar">A</span>
-          <span class="topbar__name">Nguyễn Minh An</span>
-          <span class="topbar__chevron" aria-hidden="true">▼</span>
-        </a>
+      <nav id="cr-curriculum-accordion" class="cr-accordion" aria-label="Danh sách 5 chương học"></nav>
+      <div class="cr-drawer__foot">
+        <a class="cr-drawer__back" href="student-dashboard.html">Tổng quan chương trình</a>
       </div>
-    </header>
+    </aside>
 
-    <main id="main" class="page-content">
+    <main id="main" class="cr-main">
 
       <!-- D26 • Bài học theo chương -->
       <div id="state-chapter-list" class="state">
-        <div class="stack" style="gap: var(--sp-4);">
+        <div class="cr-stage stack" style="gap: var(--sp-4);">
           <p class="page-head__eyebrow">Lộ trình học tập</p>
           <h1 class="page-title">Bạn muốn học bài nào?</h1>
           <p class="page-sub">5 chương • 31 bài giảng • Chọn một bài để học tiếp hoặc ôn lại.</p>
@@ -146,52 +149,26 @@
             <h2 class="chapter-card__title">Chương 5 • Tư duy thuật toán</h2>
             <p class="chapter-card__desc">Chưa mở • Hoàn thành và đạt kiểm tra chương trước để tiếp tục.</p>
           </section>
-          <p><a class="text-secondary" href="#">← Về bài học hiện tại</a></p>
+          <p><a class="text-secondary" href="#">Về bài học hiện tại</a></p>
         </div>
       </div>
 
-      <!-- D14 • student_lesson_view -->
-      <div class="page-default stack">
-        <div class="lesson-layout">
-          <aside class="lesson-outline" aria-label="Nội dung chương">
-            <p class="lesson-outline__eyebrow">NỘI DUNG CHƯƠNG</p>
-            <p class="lesson-outline__title">Chương 1 • Tin học văn phòng</p>
-            <div class="prog-row">
-              <div class="prog-row__head"><span>Tiến độ chương</span><span class="prog-row__value value--sky">8/8</span></div>
-              <div class="prog-row__track"><span class="prog-row__fill prog-row__fill--sky" style="width: 100%;"></span></div>
-            </div>
-            <span class="badge badge--info">CHƯƠNG 1 • 8 BÀI HỌC</span>
-            <div class="lesson-outline__rule" role="separator"></div>
-            <nav class="outline-list" aria-label="Danh sách bài trong chương">
-              <a class="outline-lesson" href="#"><span class="outline-lesson__num">01</span>Giới thiệu bộ Office</a>
-              <a class="outline-lesson" href="#"><span class="outline-lesson__num">02</span>Word: Styles và định dạng</a>
-              <a class="outline-lesson" href="#"><span class="outline-lesson__num">03</span>Word: Bảng biểu và mục lục</a>
-              <a class="outline-lesson" href="#"><span class="outline-lesson__num">04</span>Word: Mail Merge thư mời</a>
-              <a class="outline-lesson" href="#"><span class="outline-lesson__num">05</span>Excel: Hàm và biểu đồ</a>
-              <a class="outline-lesson" href="#"><span class="outline-lesson__num">06</span>PowerPoint: Thuyết trình hiệu quả</a>
-              <a class="outline-lesson" href="#"><span class="outline-lesson__num">07</span>Email, Cloud và trình duyệt</a>
-              <a class="outline-lesson outline-lesson--current" href="#" aria-current="location"><span class="outline-lesson__num">08</span>Ôn tập: Mail Merge trước kiểm tra</a>
-            </nav>
-            <div class="outline-group">
-              <a class="kmap-link" href="#state-chapter-list">
-                <span>Xem bài học theo chương</span>
-                <span class="kmap-link__arrow" aria-hidden="true">→</span>
-              </a>
-            </div>
-          </aside>
-
+      <!-- D14 • student_lesson_view (Udacity Classroom Stage) -->
+      <div class="page-default cr-stage-wrap">
+        <div class="cr-stage">
           <article class="lesson-stage">
             <p class="lesson-breadcrumb">Chương 1 / Bài 8 / Ôn tập</p>
             <div class="lesson-title-row">
               <h1 class="page-title">Ôn tập: Mail Merge trước kiểm tra</h1>
               <span class="badge badge--warning">Cần đạt kiểm tra cuối chương</span>
             </div>
+            <div id="deepcs-depth-ticker" class="depth-ticker" data-only-mode="ocean" aria-label="Thước đo độ sâu hiện tại"></div>
             <div class="video-player">
               <span class="video-player__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
               <p class="video-player__caption">Video • Ôn tập Mail Merge trước kiểm tra</p>
               <p class="video-player__time">12:04</p>
             </div>
-            <section class="reading-card" aria-label="Tóm tắt bài học">
+            <section class="reading-card" aria-label="Nội dung bài học">
               <h3>Mail Merge — tóm tắt 5 bước</h3>
               <p>Mail Merge tạo nhiều thư mời từ một mẫu văn bản và một danh sách dữ liệu trong Excel. Quy trình chuẩn gồm:</p>
               <ul>
@@ -202,21 +179,20 @@
                 <li><b>Finish &amp; Merge.</b> Hoàn tất trộn và in hoặc lưu tệp mới.</li>
               </ul>
             </section>
+            <section id="lesson-interactive-lab" class="cr-lab-slot" aria-label="Thực hành tương tác"></section>
+            <section id="lesson-inline-check" class="cr-check-slot" aria-label="Kiểm tra nhanh và điểm dễ hiểu nhầm"></section>
             <div class="alert alert--info">
               <p class="alert__title">Ghi nhớ</p>
               <p class="alert__text">Luôn chạy Preview Results trước khi Finish &amp; Merge — đây là thao tác thường ra trong kiểm tra cuối chương.</p>
             </div>
-            <div class="lesson-footer">
-              <a class="btn btn--secondary" href="#">← Bài trước: Mail Merge thư mời</a>
-              <a class="btn btn--primary" href="student-practice-do.html">Mở thực hành TH-W02 →</a>
-            </div>
           </article>
         </div>
 
-        <a class="kmap-link" href="student-dashboard.html#state-kmap">
-          <span>Xem sơ đồ kiến thức chương 1</span>
-          <span class="kmap-link__arrow" aria-hidden="true">→</span>
-        </a>
+        <footer class="cr-footer">
+          <button type="button" class="btn btn--secondary" id="cr-prev-btn">Bài trước</button>
+          <span class="cr-footer__meta" id="cr-footer-meta">Chương 1 • Bài 8 / 8</span>
+          <button type="button" class="btn btn--primary" id="cr-next-btn">Bài tiếp theo</button>
+        </footer>
       </div>
 
     </main>
@@ -259,5 +235,7 @@
     </div>
   </div>
 </div>
+
+<div id="deepcs-modal-host"></div>
 </body>
 </html>

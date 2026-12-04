@@ -11,65 +11,68 @@
   <link rel="stylesheet" href="../css/responsive.css">
   <script src="../js/theme.js"></script>
   <script src="../js/store.js" defer></script>
+  <script src="../js/deep-cs.js" defer></script>
   <script src="../js/auth.js" defer></script>
+  <script src="../js/labs.js" defer></script>
   <script src="../js/app-student.js" defer></script>
   <script src="../js/app-portal.js" defer></script>
 </head>
-<body data-role="student">
-<!-- SHELL:student — sửa qua design/snippet-shells.html -->
-<div class="app-shell">
-  <aside class="sidebar">
-    <div class="sidebar__brand">
+<body data-role="student" class="classroom-mode">
+<!-- SHELL:classroom — bố cục phòng học tập trung Udacity Classroom -->
+<div class="cr-shell">
+  <header class="cr-topbar">
+    <div class="cr-topbar__left">
+      <button type="button" class="cr-toggle-btn" id="cr-drawer-toggle" aria-expanded="true" aria-controls="cr-drawer">Mục lục</button>
       <a class="logo logo--sm" href="../index.html">
-        <span class="logo__mark">TH</span>
+        <span class="logo__mark" aria-hidden="true">TH</span>
         <span class="logo__name">TinHocPortal</span>
       </a>
     </div>
-    <nav class="sidebar__nav" aria-label="Điều hướng sinh viên">
-      <a class="nav-item" href="student-dashboard.html"><span class="nav-item__dot"></span><span class="nav-item__label">Tổng quan</span></a>
-      <a class="nav-item" href="student-lesson-view.html"><span class="nav-item__dot"></span><span class="nav-item__label">Bài giảng</span></a>
-      <a class="nav-item nav-item--active" href="student-practice-do.html" aria-current="page"><span class="nav-item__dot"></span><span class="nav-item__label">Thực hành</span></a>
-      <a class="nav-item" href="student-quiz.html"><span class="nav-item__dot"></span><span class="nav-item__label">Kiểm tra</span></a>
-      <a class="nav-item" href="student-learning-results.html"><span class="nav-item__dot"></span><span class="nav-item__label">Kết quả</span></a>
+    <nav class="cr-nav" aria-label="Điều hướng học tập">
+      <a class="cr-nav__link" href="student-dashboard.html">Tổng quan</a>
+      <a class="cr-nav__link cr-nav__link--active" href="student-my-assignments.html" aria-current="page">Bài tập</a>
+      <a class="cr-nav__link" href="student-quiz.html">Kiểm tra</a>
+      <a class="cr-nav__link" href="student-learning-results.html">Kết quả</a>
     </nav>
-    <div class="sidebar__utilities">
-      <a class="sidebar__utility" href="#logout-confirm">Đăng xuất</a>
+    <div class="cr-topbar__account">
+      <a class="topbar__user" href="#account-menu" aria-haspopup="true">
+        <span class="avatar">A</span>
+        <span class="topbar__name">Nguyễn Minh An</span>
+      </a>
     </div>
-  </aside>
+  </header>
 
-  <div class="main-area">
-    <header class="topbar">
-      <div class="topbar__context">
-        <span class="topbar__course">CSE122 • Tin học đại cương</span>
-        <div class="topbar__rail">
-          <span class="mono">CHƯƠNG 1/5 • THỰC HÀNH TH-W02</span>
-          <span class="topbar__rail-sep" aria-hidden="true"></span>
-          <span><b class="mono-sky">26%</b> • 8/31 bài</span>
+  <div class="cr-body">
+    <aside class="cr-drawer" id="cr-drawer" aria-label="Mục lục khóa học">
+      <div class="cr-drawer__head" id="cr-drawer-head">
+        <p class="cr-drawer__course">CSE122 • Tin học đại cương</p>
+        <div class="cr-drawer__prog">
+          <div class="cr-drawer__prog-track">
+            <span class="cr-drawer__prog-fill" id="cr-drawer-prog-fill" style="width: 26%;"></span>
+          </div>
+          <span class="cr-drawer__prog-label mono" id="cr-drawer-prog-label">26% • 8/31 bài</span>
         </div>
       </div>
-      <div class="topbar__account">
-        <a class="topbar__user" href="#account-menu" aria-haspopup="true">
-          <span class="avatar">A</span>
-          <span class="topbar__name">Nguyễn Minh An</span>
-          <span class="topbar__chevron" aria-hidden="true">▼</span>
-        </a>
+      <nav id="cr-curriculum-accordion" class="cr-accordion" aria-label="Danh sách 5 chương học"></nav>
+      <div class="cr-drawer__foot">
+        <a class="cr-drawer__back" href="student-dashboard.html">Tổng quan chương trình</a>
       </div>
-    </header>
+    </aside>
 
-    <main id="main" class="page-content">
+    <main id="main" class="cr-main">
 
       <!-- D29 • Xác nhận nộp bài -->
       <div id="state-confirm" class="state">
-        <div class="stack" style="gap: var(--sp-4);">
+        <div class="cr-stage stack" style="gap: var(--sp-4);">
           <p class="page-head__eyebrow">TH-W02 • Kiểm tra trước khi gửi</p>
           <h1 class="page-title">Bạn đã sẵn sàng nộp bài?</h1>
           <p class="page-sub">Tạo thư mời hàng loạt trong Word • Giảng viên: Trần Thu Hà</p>
 
           <section class="confirm-summary" aria-labelledby="confirm-title">
             <h2 id="confirm-title" class="confirm-summary__title">5/5 bước đã hoàn thành</h2>
-            <p class="confirm-summary__list">✓ Đã kết nối danh sách sinh viên từ Excel
-✓ Đã chèn các trường Họ tên và Lớp
-✓ Đã xem trước từng thư và hoàn tất trộn thư</p>
+            <p class="confirm-summary__list">1. Đã kết nối danh sách sinh viên từ Excel
+2. Đã chèn các trường Họ tên và Lớp
+3. Đã xem trước từng thư và hoàn tất trộn thư</p>
             <p class="confirm-summary__note">Bài làm và tiến độ hiện tại sẽ được gửi cho giảng viên. Bạn chỉ nộp lại khi được yêu cầu hoặc khi giảng viên cho phép.</p>
             <div class="state-panel__actions">
               <a class="btn btn--secondary" href="#">Quay lại xem bài</a>
@@ -83,7 +86,7 @@
 
       <!-- D35 • Gửi bài chưa thành công -->
       <div id="state-fail" class="state">
-        <div class="state-hero">
+        <div class="cr-stage state-hero">
           <p class="page-head__eyebrow">Chưa gửi được bài</p>
           <h1 class="page-title">Bài làm vẫn an toàn</h1>
           <p class="page-sub">TH-W02 • Tạo thư mời hàng loạt trong Word</p>
@@ -102,73 +105,84 @@
         </div>
       </div>
 
-      <!-- D15 • student_practice_do -->
-      <div class="page-default stack">
-        <div class="stack" style="gap: var(--sp-2);">
-          <p class="page-head__eyebrow">TH-W02 • Word</p>
-          <h1 class="page-title">Tạo thư mời hàng loạt trong Word</h1>
-          <p class="page-sub">Chương 1 • Mô phỏng Word • 5/5 bước • Chưa nộp bài</p>
-        </div>
-
-        <div class="prog-row">
-          <div class="prog-row__head"><span>Đã hoàn thành 5/5 bước</span><span class="prog-row__value value--sky">100%</span></div>
-          <div class="prog-row__track"><span class="prog-row__fill prog-row__fill--sky" style="width: 100%;"></span></div>
-        </div>
-
-        <div class="practice-layout">
-          <div class="practice-work">
-            <section class="step-current" aria-label="Bước hiện tại">
-              <span class="badge badge--info">BƯỚC 5 • ĐÃ HOÀN THÀNH</span>
-              <h2 class="step-current__title">Đã xem trước và hoàn tất trộn thư.</h2>
-              <p class="step-current__desc">Kiểm tra lại tên người nhận và định dạng trước khi gửi cho giảng viên.</p>
-            </section>
-
-            <div class="office office--word" role="img" aria-label="Mô phỏng Microsoft Word với thư mời đã trộn xong">
-              <div class="office__titlebar">
-                <span>TH-W02 • Word</span>
-                <span class="office__tabs"><span>Tập</span><span>Trang chủ</span><span>Chèn</span><span>Bố trí</span><span class="is-active">Thư (Mailings)</span></span>
-              </div>
-              <div class="office__ribbon">
-                <span class="office__chip is-active">Dán</span>
-                <span class="office__chip">Cắt</span>
-                <span class="office__chip">Sao chép</span>
-                <span class="office__chip">Định dạng</span>
-                <span class="office__chip">Kiểm tra</span>
-              </div>
-              <div class="office__canvas">
-                <div class="office__doc">
-                  <h4>Thư mời hợp lớp</h4>
-                  <p>Kính gửi: Nguyễn Minh An<br>Lớp: CSE122.01</p>
-                  <p>Trân trọng mời bạn tham dự buổi họp lớp CSE122 vào lúc 19:00, thứ Sáu tuần này.</p>
-                  <p>Trân trọng,<br>Ban cán sự lớp</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="alert alert--success">
-              <p class="alert__title">Các bước đã hoàn thành</p>
-              <p class="alert__text">Chọn Kiểm tra &amp; nộp bài để xem lại trước khi gửi.</p>
-            </div>
+      <!-- D15 • student_practice_do (Udacity Classroom Stage) -->
+      <div class="page-default cr-stage-wrap">
+        <div class="cr-stage stack" style="gap: var(--sp-5);">
+          <div class="stack" style="gap: var(--sp-2);">
+            <p class="page-head__eyebrow">TH-W02 • Word</p>
+            <h1 class="page-title">Tạo thư mời hàng loạt trong Word</h1>
+            <p class="page-sub">Chương 1 • Mô phỏng Word • 5/5 bước • Chưa nộp bài</p>
           </div>
 
-          <aside class="practice-panel" aria-label="Các bước thực hành">
-            <h2 class="practice-panel__title">Các bước thực hành</h2>
-            <p class="practice-panel__desc">Thao tác trong khung Word; hệ thống tự kiểm tra từng bước.</p>
-            <div class="pstep"><span class="pstep__marker" aria-hidden="true">1</span><span>Mở Mailings và chọn Start Mail Merge.</span></div>
-            <div class="pstep"><span class="pstep__marker" aria-hidden="true">2</span><span>Chọn Letters, sau đó mở Select Recipients.</span></div>
-            <div class="pstep pstep--done"><span class="pstep__marker" aria-hidden="true">✓</span><span>Kết nối danh sách sinh viên từ tệp Excel.</span></div>
-            <div class="pstep pstep--done"><span class="pstep__marker" aria-hidden="true">✓</span><span>Chèn Merge Field cho Họ tên và Lớp.</span></div>
-            <div class="pstep pstep--done"><span class="pstep__marker" aria-hidden="true">✓</span><span>Xem Preview Results rồi chọn Finish &amp; Merge.</span></div>
-            <div class="alert alert--success">
-              <p class="alert__title">Đã lưu tiến độ</p>
-              <p class="alert__text">Bạn có thể rời trang và quay lại sau.</p>
+          <div class="prog-row">
+            <div class="prog-row__head"><span>Đã hoàn thành 5/5 bước</span><span class="prog-row__value value--sky">100%</span></div>
+            <div class="prog-row__track"><span class="prog-row__fill prog-row__fill--sky" style="width: 100%;"></span></div>
+          </div>
+
+          <div class="practice-layout">
+            <div class="practice-work">
+              <section class="step-current" aria-label="Bước hiện tại">
+                <span class="badge badge--info">BƯỚC 5 • ĐÃ HOÀN THÀNH</span>
+                <h2 class="step-current__title">Đã xem trước và hoàn tất trộn thư.</h2>
+                <p class="step-current__desc">Kiểm tra lại tên người nhận và định dạng trước khi gửi cho giảng viên.</p>
+              </section>
+
+              <div class="office office--word" role="img" aria-label="Mô phỏng Microsoft Word với thư mời đã trộn xong">
+                <div class="office__titlebar">
+                  <span>TH-W02 • Word</span>
+                  <span class="office__tabs"><span>Tập</span><span>Trang chủ</span><span>Chèn</span><span>Bố trí</span><span class="is-active">Thư (Mailings)</span></span>
+                </div>
+                <div class="office__ribbon">
+                  <span class="office__chip is-active">Dán</span>
+                  <span class="office__chip">Cắt</span>
+                  <span class="office__chip">Sao chép</span>
+                  <span class="office__chip">Định dạng</span>
+                  <span class="office__chip">Kiểm tra</span>
+                </div>
+                <div class="office__canvas">
+                  <div class="office__doc">
+                    <h4>Thư mời hợp lớp</h4>
+                    <p>Kính gửi: Nguyễn Minh An<br>Lớp: CSE122.01</p>
+                    <p>Trân trọng mời bạn tham dự buổi họp lớp CSE122 vào lúc 19:00, thứ Sáu tuần này.</p>
+                    <p>Trân trọng,<br>Ban cán sự lớp</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="alert alert--success">
+                <p class="alert__title">Các bước đã hoàn thành</p>
+                <p class="alert__text">Chọn Kiểm tra &amp; nộp bài để xem lại trước khi gửi.</p>
+              </div>
             </div>
-            <div class="practice-actions">
-              <a class="btn btn--secondary" href="#">Lưu &amp; làm tiếp sau</a>
-              <a class="btn btn--primary" href="#state-confirm">Kiểm tra &amp; nộp bài</a>
-            </div>
-          </aside>
+
+            <aside class="practice-panel" aria-label="Các bước thực hành">
+              <h2 class="practice-panel__title">Các bước thực hành</h2>
+              <p class="practice-panel__desc">Thao tác trong khung Word; hệ thống tự kiểm tra từng bước.</p>
+              <div class="pstep"><span class="pstep__marker" aria-hidden="true">1</span><span>Mở Mailings và chọn Start Mail Merge.</span></div>
+              <div class="pstep"><span class="pstep__marker" aria-hidden="true">2</span><span>Chọn Letters, sau đó mở Select Recipients.</span></div>
+              <div class="pstep pstep--done"><span class="pstep__marker" aria-hidden="true">3</span><span>Kết nối danh sách sinh viên từ tệp Excel.</span></div>
+              <div class="pstep pstep--done"><span class="pstep__marker" aria-hidden="true">4</span><span>Chèn Merge Field cho Họ tên và Lớp.</span></div>
+              <div class="pstep pstep--done"><span class="pstep__marker" aria-hidden="true">5</span><span>Xem Preview Results rồi chọn Finish &amp; Merge.</span></div>
+              <div class="alert alert--success">
+                <p class="alert__title">Đã lưu tiến độ</p>
+                <p class="alert__text">Bạn có thể rời trang và quay lại sau.</p>
+              </div>
+              <div class="practice-actions">
+                <a class="btn btn--secondary" href="#">Lưu &amp; làm tiếp sau</a>
+                <a class="btn btn--primary" href="#state-confirm">Kiểm tra &amp; nộp bài</a>
+              </div>
+            </aside>
+          </div>
+
+          <section id="lesson-interactive-lab" class="cr-lab-slot" aria-label="Thực hành tương tác bổ trợ"></section>
+          <section id="deepcs-practice-guide" class="stack" style="gap: var(--sp-3);" aria-label="Hướng dẫn thực hành chi tiết và tiêu chí chấm điểm"></section>
         </div>
+
+        <footer class="cr-footer">
+          <a class="btn btn--secondary" id="cr-prev-btn" href="student-lesson-view.html">Bài trước</a>
+          <span class="cr-footer__meta" id="cr-footer-meta">Thực hành • TH-W02</span>
+          <a class="btn btn--primary" id="cr-next-btn" href="student-quiz.html">Bài tiếp theo</a>
+        </footer>
       </div>
 
     </main>
@@ -211,5 +225,7 @@
     </div>
   </div>
 </div>
+
+<div id="deepcs-modal-host"></div>
 </body>
 </html>

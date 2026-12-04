@@ -511,3 +511,191 @@
   }
   .sdash-resume-btn { width: 100%; }
 }
+
+/* ---------- Responsive cho Hệ thống 2 Chế độ & DEEP-CS v2.0 ---------- */
+@media (max-width: 1024px) {
+  .dag-chapter-grid,
+  .standard-chapter-map,
+  .ocean-tier-map {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .depth-ticker__zones {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .breakpoint-card__grid {
+    grid-template-columns: 1fr;
+  }
+  .cal-matrix {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .deepcs-beats__nav {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  /* Giữ nút chuyển chế độ luôn hiện gọn trên topbar mobile */
+  .topbar__account .mode-switcher {
+    display: inline-flex;
+  }
+  .mode-switcher__btn,
+  .mode-switcher [data-mode] {
+    height: 28px;
+    padding: 0 9px;
+    font-size: 11px;
+  }
+  .mode-choice-grid,
+  .dag-chapter-grid,
+  .standard-chapter-map,
+  .ocean-tier-map,
+  .depth-ticker__zones,
+  .deepcs-beats__nav,
+  .deepcs-predict-options,
+  .cal-matrix,
+  .mismatch-diff {
+    grid-template-columns: 1fr;
+  }
+  .cal-scale {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .cal-pill {
+    padding: 6px 4px;
+    font-size: 10px;
+  }
+  .deepcs-beats,
+  .deepcs-beat-panel,
+  .route-builder,
+  .breakpoint-card,
+  .divelog-panel,
+  .exemption-modal,
+  .depth-ticker {
+    padding: var(--sp-4);
+  }
+  .route-node {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .route-node__actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  .recall-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .recall-retention {
+    min-width: 0;
+    width: 100%;
+  }
+  .reading-card table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 430px) {
+  .mode-switcher__btn,
+  .mode-switcher [data-mode] {
+    padding: 0 7px;
+    font-size: 10px;
+  }
+  button.mode-switcher,
+  .mode-switcher--toggle {
+    height: 30px;
+    padding: 0 9px;
+    font-size: 11px;
+  }
+}
+
+/* ---------- Responsive cho Udacity 3 Cột, Classroom & Labs ---------- */
+@media (max-width: 1120px) {
+  .udacity-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cr-misconception__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 960px) {
+  .cr-nav {
+    display: none;
+  }
+  .cr-drawer {
+    position: fixed;
+    top: 52px;
+    left: 0;
+    bottom: 0;
+    z-index: 45;
+    width: 288px;
+    transform: translateX(-100%);
+    transition: transform 0.22s ease;
+    box-shadow: 12px 0 32px rgba(2, 8, 23, 0.4);
+  }
+  body.cr-drawer-open .cr-drawer {
+    transform: translateX(0);
+  }
+  body.cr-drawer-collapsed .cr-drawer {
+    width: 288px;
+    flex-basis: auto;
+    transform: translateX(-100%);
+  }
+  .cr-stage {
+    padding: 24px 20px 36px;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-content:has(.sdash-layout) {
+    padding: var(--sp-5) var(--pad-page);
+  }
+  .udacity-grid {
+    grid-template-columns: 1fr;
+  }
+  .cr-topbar {
+    padding: 0 12px;
+    gap: 8px;
+  }
+  .cr-topbar .topbar__name {
+    display: none;
+  }
+  .cr-stage {
+    padding: 20px 16px 32px;
+  }
+  .cr-footer {
+    padding: 0 12px;
+    gap: 8px;
+  }
+  .cr-footer__meta {
+    display: none;
+  }
+  .cr-footer .btn {
+    padding-inline: 14px;
+    font-size: 13px;
+  }
+  .lab-box,
+  .cr-check-card,
+  .cr-misconception {
+    padding: 16px;
+  }
+  .lab-grid,
+  .lab-hash-grid {
+    grid-template-columns: 1fr;
+  }
+  .lab-bits-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .lab-readout-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lab-parity-grid {
+    grid-template-columns: repeat(5, 44px);
+    gap: 5px;
+  }
+  .lab-cell {
+    width: 44px;
+    height: 44px;
+    font-size: 14px;
+  }
+}

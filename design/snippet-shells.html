@@ -7,6 +7,9 @@
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
   <script src="../js/theme.js"></script>
+  <script src="../js/store.js" defer></script>
+  <script src="../js/deep-cs.js" defer></script>
+  <script src="../js/app-portal.js" defer></script>
 </head>
 <body>
 <!--
@@ -72,7 +75,7 @@
         body: <body data-role="student">
         Đổi per page:
           - nav-item--active + aria-current trên đúng mục
-            (Tổng quan / Bài giảng / Thực hành / Kiểm tra / Kết quả)
+            (Tổng quan / Bài giảng / Bài tập / Kiểm tra / Kết quả)
           - rail-zones__label: "CHƯƠNG 1 • <TÊN TRANG>"
         Khối .page-content giữ nguyên vị trí; nội dung trang thay phần bên trong.
         Overlay account-menu + logout-confirm đặt CUỐI <body>, sau .app-shell.
@@ -88,8 +91,8 @@
     </div>
     <nav class="sidebar__nav" aria-label="Điều hướng sinh viên">
       <a class="nav-item" href="student-dashboard.html"><span class="nav-item__dot"></span><span class="nav-item__label">Tổng quan</span></a>
-      <a class="nav-item" href="student-lesson-view.html"><span class="nav-item__dot"></span><span class="nav-item__label">Bài giảng</span></a>
-      <a class="nav-item" href="student-practice-do.html"><span class="nav-item__dot"></span><span class="nav-item__label">Thực hành</span></a>
+      <a class="nav-item" href="student-lesson-view.html#state-chapter-list"><span class="nav-item__dot"></span><span class="nav-item__label">Bài giảng</span></a>
+      <a class="nav-item" href="student-my-assignments.html"><span class="nav-item__dot"></span><span class="nav-item__label">Bài tập</span></a>
       <a class="nav-item" href="student-quiz.html"><span class="nav-item__dot"></span><span class="nav-item__label">Kiểm tra</span></a>
       <a class="nav-item" href="student-learning-results.html"><span class="nav-item__dot"></span><span class="nav-item__label">Kết quả</span></a>
     </nav>
@@ -103,7 +106,8 @@
       <div class="topbar__context">
         <span class="topbar__course">CSE122 • Tin học đại cương</span>
         <div class="topbar__rail">
-          <span class="mono">CHƯƠNG 1/5 • TỔNG QUAN</span>
+          <span class="mono" data-only-mode="standard">CHƯƠNG 1/5 • TỔNG QUAN</span>
+          <span class="mono" data-only-mode="ocean">TẦNG 1/5 • 200M / 11.000M</span>
           <span class="topbar__rail-sep" aria-hidden="true"></span>
           <span><b class="mono-sky">26%</b> • 8/31 bài</span>
         </div>
@@ -365,6 +369,64 @@
     </div>
   </section>
 </main>
+</body>
+
+<!-- ============================================================
+     7. SHELL:classroom — dùng cho student-lesson-view, student-practice-do, student-quiz
+        body: <body data-role="student" class="classroom-mode">
+        Không có .sidebar chính; gồm .cr-topbar, .cr-drawer (#cr-drawer, #cr-curriculum-accordion),
+        .cr-main (.cr-stage) và .cr-footer (#cr-prev-btn, #cr-next-btn).
+     ============================================================ -->
+<body data-role="student" class="classroom-mode">
+<div class="cr-shell">
+  <header class="cr-topbar">
+    <div class="cr-topbar__left">
+      <button type="button" class="cr-toggle-btn" id="cr-drawer-toggle" aria-expanded="true" aria-controls="cr-drawer">Mục lục</button>
+      <a class="logo logo--sm" href="../index.html">
+        <span class="logo__mark" aria-hidden="true">TH</span>
+        <span class="logo__name">TinHocPortal</span>
+      </a>
+    </div>
+    <nav class="cr-nav" aria-label="Điều hướng học tập">
+      <a class="cr-nav__link" href="student-dashboard.html">Tổng quan</a>
+      <a class="cr-nav__link" href="student-my-assignments.html">Bài tập</a>
+      <a class="cr-nav__link" href="student-quiz.html">Kiểm tra</a>
+      <a class="cr-nav__link" href="student-learning-results.html">Kết quả</a>
+    </nav>
+    <div class="cr-topbar__account">
+      <a class="topbar__user" href="#account-menu" aria-haspopup="true">
+        <span class="avatar">A</span>
+        <span class="topbar__name">Nguyễn Minh An</span>
+      </a>
+    </div>
+  </header>
+
+  <div class="cr-body">
+    <aside class="cr-drawer" id="cr-drawer" aria-label="Mục lục khóa học">
+      <div class="cr-drawer__head" id="cr-drawer-head">
+        <p class="cr-drawer__course">CSE122 • Tin học đại cương</p>
+      </div>
+      <nav id="cr-curriculum-accordion" class="cr-accordion" aria-label="Danh sách 5 chương học"></nav>
+      <div class="cr-drawer__foot">
+        <a class="cr-drawer__back" href="student-dashboard.html">Tổng quan chương trình</a>
+      </div>
+    </aside>
+
+    <main id="main" class="cr-main">
+      <div class="page-default cr-stage-wrap">
+        <div class="cr-stage">
+          <!-- nội dung học tập trung -->
+        </div>
+        <footer class="cr-footer">
+          <button type="button" class="btn btn--secondary" id="cr-prev-btn">Bài trước</button>
+          <span class="cr-footer__meta" id="cr-footer-meta"></span>
+          <button type="button" class="btn btn--primary" id="cr-next-btn">Bài tiếp theo</button>
+        </footer>
+      </div>
+    </main>
+  </div>
+</div>
+<div id="deepcs-modal-host"></div>
 </body>
 
 </html>

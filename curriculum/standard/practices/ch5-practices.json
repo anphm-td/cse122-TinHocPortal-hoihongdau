@@ -1,0 +1,74 @@
+[
+  {
+    "id": "TH-ALG01",
+    "chapterId": "ch5",
+    "lessonId": "ch5-02",
+    "title": "Phân tích Input–Output và vẽ lưu đồ thuật toán thực tế",
+    "software": "draw.io / Mermaid / Python",
+    "status": "published",
+    "estimatedMinutes": 40,
+    "description": "Lập bảng IPO, viết giả mã và vẽ lưu đồ khối chuẩn ISO 5807 cho 3 mô-đun ứng dụng đại học: tính thời gian dự phòng UPS phòng máy, xét điều kiện học bổng và phân loại học lực 4 mức.",
+    "steps": [
+      { "order": 1, "actionType": "Phân tích IPO", "instruction": "Lập bảng Input (kèm ràng buộc hợp lệ), Process (công thức và đơn vị) và Output cho cả 3 bài toán tăng dần độ khó." },
+      { "order": 2, "actionType": "Viết giả mã", "instruction": "Viết giả mã dùng từ khóa chuẩn BEGIN/INPUT/SET/IF-ELSE IF-ELSE/OUTPUT/END, thụt lề rõ ràng và kết hợp chính xác toán tử AND/OR." },
+      { "order": 3, "actionType": "Vẽ lưu đồ khối", "instruction": "Vẽ Flowchart bằng draw.io hoặc Mermaid đúng 4 ký hiệu chuẩn (Oval, Hình bình hành, Hình chữ nhật, Hình thoi), ghi đủ nhãn Đúng/Sai." },
+      { "order": 4, "actionType": "Kiểm chứng mẫu", "instruction": "Chạy kiểm chứng bằng tay hoặc Python với toàn bộ bộ số mẫu của cả 3 bài toán (đủ 5 ca cho Bài toán 3)." }
+    ],
+    "deliverable": "Tệp báo cáo gồm bảng IPO, giả mã, hình/mã Mermaid lưu đồ khối cho 3 bài toán và bảng kết quả kiểm chứng mẫu.",
+    "rubric": [
+      { "criterion": "Bảng phân tích IPO đầy đủ biến, ràng buộc hợp lệ và công thức cho 3 bài toán", "points": 2.5 },
+      { "criterion": "Giả mã đúng từ khóa điều khiển, thụt lề nhất quán và xử lý đúng AND/OR/ELSE IF", "points": 2.5 },
+      { "criterion": "Lưu đồ khối đúng 100% ký hiệu chuẩn ISO 5807, đủ nhãn Đúng/Sai, không nhánh cụt", "points": 3.5 },
+      { "criterion": "Bảng kiểm chứng dữ liệu mẫu chính xác cho toàn bộ các ca đầu vào", "points": 1.5 }
+    ],
+    "sourceFile": "practices/TH-ALG01.md"
+  },
+  {
+    "id": "TH-ALG02",
+    "chapterId": "ch5",
+    "lessonId": "ch5-04",
+    "title": "Mô phỏng cấu trúc rẽ nhánh, vòng lặp và lập bảng vết",
+    "software": "draw.io / Mermaid / Python",
+    "status": "published",
+    "estimatedMinutes": 45,
+    "description": "Lập Bảng vết (Trace Table) từng bước cho bộ lọc dữ liệu tải CPU phòng máy, giải thích lỗi vòng lặp vô hạn và cài đặt chương trình Python thống kê tổng, trung bình, cực đại đầu tiên và đếm mức cảnh báo.",
+    "steps": [
+      { "order": 1, "actionType": "Lập Trace Table", "instruction": "Điền đầy đủ 7 vòng lặp + dòng kiểm tra dừng i = 7 cho METRIC-FILTER v1.0 trên mảng 7 phần tử có giá trị lỗi âm (-99)." },
+      { "order": 2, "actionType": "Phân tích lỗi lặp vô hạn", "instruction": "Giải thích điều gì xảy ra tại i = 2 (x = -99) nếu đặt nhầm lệnh i = i + 1 vào bên trong khối IF x >= 0." },
+      { "order": 3, "actionType": "Thiết kế giả mã Phần B", "instruction": "Thiết kế thuật toán thống kê 10 máy chủ: lọc bỏ giá trị lỗi < 0, chống chia cho 0, dùng dấu > chặt để giữ chỉ số cực đại đầu tiên." },
+      { "order": 4, "actionType": "Cài đặt & kiểm chứng Python", "instruction": "Chạy chương trình Python và đối chiếu kết quả: 8/10 mẫu hợp lệ, cực đại 91.2 tại chỉ số 4, 2 máy Cam và 2 máy Đỏ." }
+    ],
+    "deliverable": "Báo cáo gồm Bảng vết 8 cột hoàn chỉnh, phân tích lỗi lặp vô hạn, giả mã và mã nguồn Python kèm kết quả chạy thử.",
+    "rubric": [
+      { "criterion": "Bảng vết Phần A chính xác đủ 7 vòng + dòng thoát (tong=265, dem=5, canh_bao=2)", "points": 3.5 },
+      { "criterion": "Giải thích đúng nguyên nhân gây vòng lặp vô hạn khi đặt sai lệnh tăng i", "points": 1.5 },
+      { "criterion": "Giả mã và mã Python Phần B lọc nhiễu đúng, chống chia 0, giữ đúng chỉ số max đầu tiên (4)", "points": 3.5 },
+      { "criterion": "Trình bày mã sạch, biến rõ nghĩa và có minh chứng kết quả chạy thử", "points": 1.5 }
+    ],
+    "sourceFile": "practices/TH-ALG02.md"
+  },
+  {
+    "id": "TH-ALG03",
+    "chapterId": "ch5",
+    "lessonId": "ch5-06",
+    "title": "Thiết kế và kiểm thử thuật toán tìm kiếm & sắp xếp",
+    "software": "draw.io / Mermaid / Python",
+    "status": "published",
+    "estimatedMinutes": 50,
+    "description": "Mô phỏng Selection Sort trên danh sách 7 mã sách thư viện, lập bảng vết Binary Search, thiết kế 6 Test Cases 3 lớp bắt lỗi Off-by-one và sửa hàm chuẩn kèm kiểm thử hồi quy.",
+    "steps": [
+      { "order": 1, "actionType": "Mô phỏng Selection Sort", "instruction": "Lập bảng trạng thái mảng qua các lượt i = 0..5, ghi rõ giá trị nhỏ nhất và cặp hoán đổi để ra mảng tăng dần chuẩn." },
+      { "order": 2, "actionType": "Lập vết Binary Search", "instruction": "Theo dõi left, right, mid, A[mid] cho cả ca tìm thấy (x1 = 10200, 2 bước) và ca không tồn tại (x2 = 8500, dừng khi left > right)." },
+      { "order": 3, "actionType": "Thiết kế 6 Test Cases", "instruction": "Chạy kiểm thử 3 lớp (Normal, Boundary, Edge) lên hàm tim_ma_sach_loi để chỉ rõ 3 ca FAIL (TC02, TC03, TC04)." },
+      { "order": 4, "actionType": "Sửa lỗi & Hồi quy", "instruction": "Giải thích gốc rễ lỗi bỏ sót left == right, sửa while left < right thành while left <= right và kiểm thử hồi quy pass 6/6 bằng assert." }
+    ],
+    "deliverable": "Báo cáo tổng kết gồm bảng Selection Sort, 2 bảng vết Binary Search, bảng 6 Test Cases và tệp Python sửa lỗi pass 100%.",
+    "rubric": [
+      { "criterion": "Mô phỏng Selection Sort chính xác đủ các lượt i = 0..5 ra đúng mảng tăng dần", "points": 2.5 },
+      { "criterion": "Bảng vết Binary Search chuẩn xác cho cả x1 = 10200 và x2 = 8500", "points": 2.5 },
+      { "criterion": "Bộ 6 Test Cases 3 lớp phát hiện đúng các ca biên bị FAIL (TC02, TC03, TC04)", "points": 3.0 },
+      { "criterion": "Giải thích đúng Root Cause, sửa thành while left <= right và kiểm thử hồi quy đạt 6/6 PASS", "points": 2.0 }
+    ],
+    "sourceFile": "practices/TH-ALG03.md"
+  }
+]

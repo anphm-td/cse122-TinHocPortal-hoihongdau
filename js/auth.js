@@ -540,7 +540,7 @@
         items = [
           { href: "student-dashboard.html", label: "Tổng quan" },
           { href: "student-lesson-view.html", label: "Bài giảng" },
-          { href: "student-practice-do.html", label: "Thực hành" },
+          { href: "student-my-assignments.html", label: "Bài tập" },
           { href: "student-quiz.html", label: "Kiểm tra" },
           { href: "student-learning-results.html", label: "Kết quả" }
         ];

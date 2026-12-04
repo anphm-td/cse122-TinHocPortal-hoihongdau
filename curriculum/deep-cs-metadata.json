@@ -1,0 +1,2614 @@
+{
+  "schemaVersion": "2.0",
+  "methodology": {
+    "name": "DEEP-CS v2.0",
+    "version": "2.0",
+    "fullName": {
+      "standard": "Phương pháp Học tập Chủ động theo Mức Trừu tượng có Chốt Ràng buộc (DEEP-CS v2.0)",
+      "ocean": "Phương pháp Hải Trình Đại Dương Mở có Ràng Buộc (DEEP-CS v2.0 — Depth-Encoded Exploratory Pedagogy for CS)"
+    },
+    "summary": {
+      "standard": "Tổ chức học phần CSE122 theo 4 nhịp tinh gọn (Chạm → Đoán → Làm → Neo), hiệu chuẩn 2 trục chống ảo giác hiểu bài, soi chiếu Điểm gãy ẩn dụ → Notional Machine, chốt tiền đề DAG kèm Kiểm tra miễn trừ 3 phút và ôn tập ngắt quãng 1–3–7–21 ngày.",
+      "ocean": "Tổ chức hành trình lặn 0–11.000m theo 4 nhịp tinh gọn (Chạm → Đoán → Làm → Neo), hiệu chuẩn 2 trục chống ảo giác hiểu bài, soi chiếu Điểm gãy ẩn dụ → Notional Machine, chốt tiền đề DAG kèm Kiểm tra Miễn trừ Sonar 3 phút và Nhật ký Lặn 1–3–7–21 ngày."
+    },
+    "beats": [
+      {
+        "key": "touch",
+        "order": 1,
+        "label": "① Chạm",
+        "en": "Explore",
+        "description": {
+          "standard": "Tiếp cận tình huống ứng dụng thực tế và trực quan hóa khái niệm trước khi đi vào cú pháp hoặc thao tác kỹ thuật.",
+          "ocean": "Đánh thức tò mò qua hiện tượng đại dương 0–11.000m và trực quan hóa khái niệm trước khi lặn vào kỹ thuật sâu."
+        }
+      },
+      {
+        "key": "predict",
+        "order": 2,
+        "label": "② Đoán",
+        "en": "Trace",
+        "description": {
+          "standard": "Dự đoán kết quả kèm chọn mức độ tự tin (1–5) trước khi đối chiếu thực tế để hiệu chuẩn hiểu biết và phát hiện ảo giác hiểu bài.",
+          "ocean": "Dự đoán kết quả kèm mức tự tin (1–5) trước khi phát xung kiểm chứng để hiệu chuẩn nhận thức và phát hiện ảo giác hiểu bài."
+        }
+      },
+      {
+        "key": "do",
+        "order": 3,
+        "label": "③ Làm",
+        "en": "Build",
+        "description": {
+          "standard": "Thực hành biến đổi và tạo sản phẩm thực tế; khi gặp vướng mắc có thể mở Gợi ý Socratic từng bước không bị phạt điểm.",
+          "ocean": "Thực hành trên bài lab và tình huống thám hiểm; khi kẹt lỗi có thể bấm Cần Phao Hỗ Trợ Socratic không bị phạt điểm."
+        }
+      },
+      {
+        "key": "anchor",
+        "order": 4,
+        "label": "④ Neo",
+        "en": "Anchor",
+        "description": {
+          "standard": "Chỉ rõ điểm gãy của ví dụ trực quan, chuyển sang cơ chế thực thi lõi (Notional Machine) và lên lịch ôn tập 1–3–7–21 ngày.",
+          "ocean": "Soi chiếu Điểm gãy ẩn dụ đại dương → Notional Machine lõi và ghi vào Nhật ký Lặn với chu kỳ ôn tập 1–3–7–21 ngày."
+        }
+      }
+    ],
+    "stationStates": [
+      {
+        "key": "locked",
+        "label": "Đang khóa",
+        "icon": "🔒"
+      },
+      {
+        "key": "ready",
+        "label": "Sẵn sàng",
+        "icon": "🟢"
+      },
+      {
+        "key": "completed",
+        "label": "Đã xong",
+        "icon": "✅"
+      }
+    ],
+    "exemptionBadge": {
+      "standard": "⚡ Miễn trừ có xác thực",
+      "ocean": "⚡ Miễn trừ Sonar có xác thực"
+    },
+    "spacedRecallDays": [
+      1,
+      3,
+      7,
+      21
+    ],
+    "memoryDecayThreshold": 0.75,
+    "calibrationStates": [
+      {
+        "key": "calibrated-mastery",
+        "label": "Thành thạo đã hiệu chuẩn",
+        "condition": "Tự tin ≥ 4 & Đúng",
+        "advice": {
+          "standard": "Hiểu biết chắc chắn — sẵn sàng chuyển sang mức vận dụng cao hơn hoặc tiến tới bài kế tiếp.",
+          "ocean": "Độ sâu nhận thức vững vàng — sẵn sàng rút phao hỗ trợ và lặn sâu hơn xuống trạm kế tiếp."
+        }
+      },
+      {
+        "key": "illusion-of-competence",
+        "label": "Ảo giác hiểu bài",
+        "condition": "Tự tin ≥ 4 & Sai",
+        "advice": {
+          "standard": "Ưu tiên cao: đã lưu vào Nhật ký Học tập, hãy soi Điểm gãy ẩn dụ và ôn lại sau 1 ngày (T+1d).",
+          "ocean": "Tín hiệu hiệu chuẩn vàng: đã lưu vào Nhật ký Lặn, hãy soi Điểm gãy ẩn dụ và đặt lịch ôn nóng sau 1 ngày (T+1d)."
+        }
+      },
+      {
+        "key": "fragile-competence",
+        "label": "Thành thạo còn mong manh",
+        "condition": "Tự tin ≤ 3 & Đúng",
+        "advice": {
+          "standard": "Bạn đã trả lời đúng nhưng chưa thật chắc chắn — hãy đọc kỹ giải thích và thử câu chuyển giao gần.",
+          "ocean": "Bạn đoán đúng nhưng còn phân vân — hãy đọc kỹ giải thích để củng cố độ sâu trước khi đi tiếp."
+        }
+      },
+      {
+        "key": "calibrated-gap",
+        "label": "Khoảng trống đã nhận diện",
+        "condition": "Tự tin ≤ 3 & Sai",
+        "advice": {
+          "standard": "Nhận diện rất trung thực — mở Gợi ý Socratic ở nhịp ③ Làm hoặc xem lại phần ví dụ trực quan.",
+          "ocean": "Tự đánh giá chuẩn xác — mở Phao Hỗ Trợ Socratic ở nhịp ③ Làm hoặc nổi nhẹ lên xem lại phần trực quan."
+        }
+      }
+    ]
+  },
+  "dag": {
+    "maxFanIn": 2,
+    "hardGates": {
+      "ch1": [],
+      "ch2": [
+        "ch1"
+      ],
+      "ch3": [
+        "ch2"
+      ],
+      "ch4": [
+        "ch3"
+      ],
+      "ch5": [
+        "ch4"
+      ]
+    },
+    "softLinks": {
+      "ch1": [
+        "ch5"
+      ],
+      "ch2": [
+        "ch4",
+        "ch5"
+      ],
+      "ch3": [
+        "ch4"
+      ],
+      "ch4": [
+        "ch5"
+      ],
+      "ch5": []
+    },
+    "nodes": [
+      {
+        "id": "ch1",
+        "order": 1,
+        "depthZone": "Z1",
+        "hardGates": [],
+        "softLinks": [
+          "ch5"
+        ],
+        "unlockedByDefault": true,
+        "canExempt": false,
+        "exemptionCheckId": null,
+        "estimatedMinutes": 240,
+        "summary": {
+          "standard": "Cửa vào nền tảng: làm chủ Word, Excel, PowerPoint và cấu trúc dữ liệu bảng trước khi đi sâu xuống tầng hệ thống.",
+          "ocean": "Cửa lặn mở sẵn tại Tầng Mặt Trời (0–200m): làm chủ tầng ứng dụng bề mặt trước khi lặn qua ngưỡng 200m."
+        }
+      },
+      {
+        "id": "ch2",
+        "order": 2,
+        "depthZone": "Z2",
+        "hardGates": [
+          "ch1"
+        ],
+        "softLinks": [
+          "ch4",
+          "ch5"
+        ],
+        "unlockedByDefault": false,
+        "canExempt": true,
+        "exemptionCheckId": "exempt-ch2",
+        "estimatedMinutes": 180,
+        "summary": {
+          "standard": "Mở sau Chương 1 (hoặc Miễn trừ 3 phút): kiến trúc Von Neumann, hệ nhị phân/UTF-8, hệ điều hành, tệp tin, CLI và ảo hóa.",
+          "ocean": "Mở sau Chương 1 (hoặc Kiểm tra Miễn trừ Sonar 3 phút): lặn xuống Tầng Ánh Sáng Yếu (200–1.000m) khám phá CPU, HĐH, CLI và ảo hóa."
+        }
+      },
+      {
+        "id": "ch3",
+        "order": 3,
+        "depthZone": "Z3",
+        "hardGates": [
+          "ch2"
+        ],
+        "softLinks": [
+          "ch4"
+        ],
+        "unlockedByDefault": false,
+        "canExempt": true,
+        "exemptionCheckId": "exempt-ch3",
+        "estimatedMinutes": 180,
+        "summary": {
+          "standard": "Mở sau Chương 2 (hoặc Miễn trừ 3 phút): TCP/IP, địa chỉ IP, DNS, HTTP/HTTPS, chẩn đoán mạng và điện toán đám mây.",
+          "ocean": "Mở sau Chương 2 (hoặc Miễn trừ Sonar 3 phút): tiến vào Tầng Vực Tối (1.000–4.000m) dọc tuyến cáp ngầm Internet, TCP/IP và DNS."
+        }
+      },
+      {
+        "id": "ch4",
+        "order": 4,
+        "depthZone": "Z3",
+        "hardGates": [
+          "ch3"
+        ],
+        "softLinks": [
+          "ch5"
+        ],
+        "unlockedByDefault": false,
+        "canExempt": true,
+        "exemptionCheckId": "exempt-ch4",
+        "estimatedMinutes": 150,
+        "summary": {
+          "standard": "Mở sau Chương 3 (hoặc Miễn trừ 3 phút): Tam giác CIA, phòng chống Phishing, MFA/Passkeys, mã hóa, VPN, sao lưu 3-2-1 và đạo đức số.",
+          "ocean": "Mở sau Chương 3 (hoặc Miễn trừ Sonar 3 phút): gia cố lá chắn tại Tầng Vực Sâu (4.000–6.000m) với CIA, MFA, mã hóa, VPN và sao lưu 3-2-1."
+        }
+      },
+      {
+        "id": "ch5",
+        "order": 5,
+        "depthZone": "Z4",
+        "hardGates": [
+          "ch4"
+        ],
+        "softLinks": [],
+        "unlockedByDefault": false,
+        "canExempt": true,
+        "exemptionCheckId": "exempt-ch5",
+        "estimatedMinutes": 180,
+        "summary": {
+          "standard": "Mở sau Chương 4 (hoặc Miễn trừ 3 phút): tư duy máy tính, IPO, lưu đồ/giả mã, vòng lặp & bảng vết, tìm kiếm/sắp xếp Big-O và kiểm thử.",
+          "ocean": "Mở sau Chương 4 (hoặc Miễn trừ Sonar 3 phút): chạm đáy Tầng Rãnh Đại Dương (6.000–11.000m) làm chủ lõi thuật toán, Big-O và kiểm thử."
+        }
+      }
+    ],
+    "recommendedRoutes": [
+      {
+        "id": "route-complete",
+        "targets": [
+          "ch5"
+        ],
+        "chapters": [
+          "ch1",
+          "ch2",
+          "ch3",
+          "ch4",
+          "ch5"
+        ],
+        "estimatedMinutes": 930,
+        "badge": {
+          "standard": "Đầy đủ CLO1–CLO5",
+          "ocean": "Toàn hành trình 0–11.000m"
+        },
+        "title": {
+          "standard": "Lộ trình Toàn khóa Chuẩn CSE122",
+          "ocean": "Hải lưu Toàn cảnh 0–11.000m"
+        },
+        "description": {
+          "standard": "Hoàn thành tuần tự cả 5 chương từ ứng dụng văn phòng đến tư duy thuật toán, đáp ứng đầy đủ chuẩn đầu ra CLO1–CLO5.",
+          "ocean": "Lặn trọn vẹn 5 tầng đại dương từ Tầng Mặt Trời đến Rãnh Mariana, chinh phục đủ 5 sinh vật Trùm và Bài thi Tổng kết."
+        }
+      },
+      {
+        "id": "route-office-os",
+        "targets": [
+          "ch2"
+        ],
+        "chapters": [
+          "ch1",
+          "ch2"
+        ],
+        "estimatedMinutes": 420,
+        "badge": {
+          "standard": "Nhanh • Nền tảng máy tính",
+          "ocean": "Khởi động 0–1.000m"
+        },
+        "title": {
+          "standard": "Tuyến Ứng dụng Văn phòng & Hệ điều hành",
+          "ocean": "Hải lưu Nông: Mặt Trời → Ánh Sáng Yếu"
+        },
+        "description": {
+          "standard": "Tập trung làm chủ kỹ năng Word/Excel/PowerPoint kết hợp hiểu sâu phần cứng, hệ điều hành và dòng lệnh CLI.",
+          "ocean": "Lặn qua 2 tầng đầu (0–1.000m) để vững kỹ năng văn phòng và điều phối hệ thống máy tính trước khi tiến sâu hơn."
+        }
+      },
+      {
+        "id": "route-net-security",
+        "targets": [
+          "ch4"
+        ],
+        "chapters": [
+          "ch1",
+          "ch2",
+          "ch3",
+          "ch4"
+        ],
+        "estimatedMinutes": 750,
+        "badge": {
+          "standard": "Trọng tâm Mạng & Bảo mật",
+          "ocean": "Cáp ngầm & Lá chắn 0–6.000m"
+        },
+        "title": {
+          "standard": "Tuyến Mạng Internet & An toàn Thông tin",
+          "ocean": "Hải lưu Cáp Ngầm & Bảo Mật Vực Sâu"
+        },
+        "description": {
+          "standard": "Hướng tới năng lực chẩn đoán mạng TCP/IP, HTTP/HTTPS và bảo vệ tài khoản/dữ liệu an toàn (hỗ trợ miễn trừ 3 phút nếu đã vững Chương 1–2).",
+          "ocean": "Đi tới Tầng Vực Sâu (4.000–6.000m) để làm chủ mạng Internet và phòng thủ bảo mật (hỗ trợ Kiểm tra Miễn trừ Sonar 3 phút)."
+        }
+      }
+    ]
+  },
+  "chapters": {
+    "ch1": {
+      "depthZone": "Z1",
+      "schulteFocus": "Atoms → Blocks",
+      "primmFocus": "Pre-code → Modify-Make",
+      "hardGates": [],
+      "softLinks": [
+        "ch5"
+      ],
+      "unlockedByDefault": true,
+      "canExempt": false,
+      "exemptionCheckId": null,
+      "estimatedMinutes": 240,
+      "gateCriteria": {
+        "standard": "Hoàn thành các bài trọng tâm Chương 1 và đạt ≥ 7/10 ở bài Kiểm tra cuối chương 1.",
+        "ocean": "Khám phá Tầng Mặt Trời (0–200m) và hạ Trùm Cá Mập Trắng Lớn 🦈 (đạt ≥ 7/10)."
+      },
+      "deepCsSummary": {
+        "standard": "Xây dựng mô hình cấu trúc tài liệu, tham chiếu dữ liệu bảng tính và tư duy tách dữ liệu khỏi trình bày.",
+        "ocean": "Bắt đầu tại Tầng Mặt Trời (0–200m): trực quan hóa cấu trúc văn bản, bảng tính và trình chiếu ở tầng ứng dụng bề mặt."
+      }
+    },
+    "ch2": {
+      "depthZone": "Z2",
+      "schulteFocus": "Blocks",
+      "primmFocus": "Predict-Run-Investigate",
+      "hardGates": [
+        "ch1"
+      ],
+      "softLinks": [
+        "ch4",
+        "ch5"
+      ],
+      "unlockedByDefault": false,
+      "canExempt": true,
+      "exemptionCheckId": "exempt-ch2",
+      "estimatedMinutes": 180,
+      "gateCriteria": {
+        "standard": "Đạt ≥ 7/10 ở Kiểm tra cuối chương 2 (hoặc vượt qua Kiểm tra Miễn trừ 3 phút để mở sớm).",
+        "ocean": "Hạ Trùm Mực Ma Cà Rồng 🦑 (≥ 7/10) hoặc vượt qua Kiểm tra Miễn trừ Sonar 3 phút để mở sớm."
+      },
+      "deepCsSummary": {
+        "standard": "Dò vết cơ chế bên dưới phần mềm ứng dụng: CPU–RAM, biểu diễn nhị phân, tiến trình hệ điều hành, tệp tin và CLI.",
+        "ocean": "Lặn xuống Tầng Ánh Sáng Yếu (200–1.000m): đọc và dò vết cách phần cứng, hệ điều hành và dòng lệnh vận hành bên dưới bề mặt."
+      }
+    },
+    "ch3": {
+      "depthZone": "Z3",
+      "schulteFocus": "Relations",
+      "primmFocus": "Modify-Make",
+      "hardGates": [
+        "ch2"
+      ],
+      "softLinks": [
+        "ch4"
+      ],
+      "unlockedByDefault": false,
+      "canExempt": true,
+      "exemptionCheckId": "exempt-ch3",
+      "estimatedMinutes": 180,
+      "gateCriteria": {
+        "standard": "Đạt ≥ 7/10 ở Kiểm tra cuối chương 3 (hoặc vượt qua Kiểm tra Miễn trừ 3 phút để mở sớm).",
+        "ocean": "Hạ Trùm Cá Cần Câu Vực Sâu 🐟 (≥ 7/10) hoặc vượt qua Kiểm tra Miễn trừ Sonar 3 phút để mở sớm."
+      },
+      "deepCsSummary": {
+        "standard": "Hiểu mối quan hệ liên tầng giữa IP, TCP/UDP, DNS, HTTP/HTTPS và tự thực hành chẩn đoán gói tin trên DevTools/CLI.",
+        "ocean": "Tiến vào Tầng Vực Tối (1.000–4.000m): theo dấu gói tin qua cáp ngầm TCP/IP, phân giải DNS và bắt gói HTTP trên DevTools."
+      }
+    },
+    "ch4": {
+      "depthZone": "Z3",
+      "schulteFocus": "Relations → Macro Structure",
+      "primmFocus": "Modify-Make → System Transfer",
+      "hardGates": [
+        "ch3"
+      ],
+      "softLinks": [
+        "ch5"
+      ],
+      "unlockedByDefault": false,
+      "canExempt": true,
+      "exemptionCheckId": "exempt-ch4",
+      "estimatedMinutes": 150,
+      "gateCriteria": {
+        "standard": "Đạt ≥ 7/10 ở Kiểm tra cuối chương 4 (hoặc vượt qua Kiểm tra Miễn trừ 3 phút để mở sớm).",
+        "ocean": "Hạ Trùm Bạch Tuộc Dumbo 🐙 (≥ 7/10) hoặc vượt qua Kiểm tra Miễn trừ Sonar 3 phút để mở sớm."
+      },
+      "deepCsSummary": {
+        "standard": "Đánh giá rủi ro an toàn thông tin đa lớp: CIA, Phishing, MFA/Passkeys, mã hóa, VPN và chiến lược phục hồi 3-2-1.",
+        "ocean": "Chịu áp suất lớn tại Tầng Vực Sâu (4.000–6.000m): dựng phòng thủ đa lớp CIA, MFA, mã hóa, VPN và sao lưu 3-2-1."
+      }
+    },
+    "ch5": {
+      "depthZone": "Z4",
+      "schulteFocus": "Macro Structure",
+      "primmFocus": "System Transfer",
+      "hardGates": [
+        "ch4"
+      ],
+      "softLinks": [],
+      "unlockedByDefault": false,
+      "canExempt": true,
+      "exemptionCheckId": "exempt-ch5",
+      "estimatedMinutes": 180,
+      "gateCriteria": {
+        "standard": "Đạt ≥ 7/10 ở Kiểm tra cuối chương 5 để mở Bài thi Tổng kết Cuối kỳ (hoặc Miễn trừ 3 phút để mở chương).",
+        "ocean": "Hạ Trùm Cá Ốc Rãnh Mariana 🐌 (≥ 7/10) để chạm mốc 11.000m và mở Bài thi Tổng kết Cuối kỳ."
+      },
+      "deepCsSummary": {
+        "standard": "Làm chủ mô hình thực thi thuật toán ở mức hệ thống: IPO, lưu đồ, Trace Table, Big-O và thiết kế ca kiểm thử biên.",
+        "ocean": "Chạm đáy Tầng Rãnh Đại Dương (6.000–11.000m): bóc tách Notional Machine của vòng lặp, thuật toán tìm kiếm/sắp xếp và ca biên."
+      }
+    }
+  },
+  "exemptionChecks": {
+    "ch2": {
+      "id": "exempt-ch2",
+      "chapterId": "ch2",
+      "prereqChapterId": "ch1",
+      "timeLimitMinutes": 3,
+      "passPercent": 80,
+      "passCount": 3,
+      "title": {
+        "standard": "Kiểm tra Miễn trừ 3 phút • Mở khóa Chương 2 (Tiền đề Chương 1)",
+        "ocean": "Kiểm tra Miễn trừ Sonar 3 phút • Mở khóa Tầng 2 (Tiền đề Tầng 1)"
+      },
+      "description": {
+        "standard": "Gồm 2 câu Dự đoán (Predict) và 1 câu Sửa nhanh (Quick-Fix) kiểm tra kiến thức nền tảng Tin học văn phòng trước khi vào Chương 2. Đạt ≥ 80% (3/3) để mở ngay Chương 2.",
+        "ocean": "Phát xung Sonar 3 phút gồm 2 câu Dự đoán (Predict) và 1 câu Sửa nhanh (Quick-Fix) xác thực nền tảng Tầng Mặt Trời trước khi lặn xuống Tầng Ánh Sáng Yếu. Đạt ≥ 80% (3/3) mở khóa ngay."
+      },
+      "questions": [
+        {
+          "id": "EX-CH2-01",
+          "type": "predict",
+          "lessonId": "ch1-05",
+          "topic": "Tham chiếu ô tương đối & tuyệt đối trong Excel",
+          "question": {
+            "standard": "[Predict] Trong bảng điểm Excel, ô B2 chứa hệ số 0.3, ô C5 chứa điểm 8. Ô D5 nhập công thức `=C5*$B$2` rồi sao chép xuống ô D6 (với C6 = 10, B3 = 0.5). Giá trị hiển thị tại ô D6 là bao nhiêu?",
+            "ocean": "[Predict] Trên bảng nhật ký đo mẫu tại Tầng Mặt Trời, ô B2 lưu hệ số quy đổi 0.3, ô C5 = 8. Ô D5 có công thức `=C5*$B$2` rồi kéo xuống D6 (C6 = 10, B3 = 0.5). Giá trị tại D6 là bao nhiêu?"
+          },
+          "options": {
+            "A": "5.0 vì cả C5 lẫn B2 đều dịch xuống 1 hàng",
+            "B": "3.0 vì C5 đổi thành C6 còn $B$2 giữ nguyên tuyệt đối",
+            "C": "2.4 vì công thức giữ nguyên cả hai ô gốc",
+            "D": "Lỗi #REF! do có hai ký hiệu $ trong cùng một ô"
+          },
+          "correct": "B",
+          "explanation": {
+            "standard": "Khi sao chép xuống 1 hàng, tham chiếu tương đối C5 đổi thành C6 (=10), còn tham chiếu tuyệt đối $B$2 bị khóa cả cột và hàng (=0.3), nên kết quả là 10 × 0.3 = 3.0.",
+            "ocean": "Khi kéo công thức xuống 1 hàng, C5 dịch sang C6 (=10), còn $B$2 được neo tuyệt đối (=0.3), nên giá trị đo tại D6 là 10 × 0.3 = 3.0."
+          }
+        },
+        {
+          "id": "EX-CH2-02",
+          "type": "predict",
+          "lessonId": "ch1-03",
+          "topic": "Styles Heading và Mục lục tự động trong Word",
+          "question": {
+            "standard": "[Predict] Một sinh viên định dạng tất cả tiêu đề chương bằng cách bôi đậm thủ công (Bold, cỡ chữ 16pt) thay vì áp dụng Style Heading 1, rồi bấm References → Table of Contents → Automatic Table 1. Điều gì xảy ra?",
+            "ocean": "[Predict] Kỹ thuật viên soạn báo cáo khảo sát bề mặt bằng cách bôi đậm thủ công tiêu đề cỡ 16pt thay vì gắn Style Heading 1, rồi chèn Mục lục tự động. Kết quả nhận được là gì?"
+          },
+          "options": {
+            "A": "Word tự nhận diện mọi dòng chữ in đậm 16pt và lập mục lục đầy đủ",
+            "B": "Word thông báo không tìm thấy mục lục (No table of contents entries found)",
+            "C": "Word tự chuyển toàn bộ chữ in đậm thành Heading 1 trước khi lập mục lục",
+            "D": "Word chỉ chèn số trang mà không có tên mục"
+          },
+          "correct": "B",
+          "explanation": {
+            "standard": "Mục lục tự động chỉ quét cấu trúc ngữ nghĩa (Outline Level / Heading Styles), không đọc định dạng trực quan như Bold hay cỡ chữ.",
+            "ocean": "Động cơ lập mục lục chỉ đọc siêu dữ liệu cấu trúc Heading Styles chứ không nhìn bề mặt in đậm, nên sẽ báo không tìm thấy mục nào."
+          }
+        },
+        {
+          "id": "EX-CH2-03",
+          "type": "quick-fix",
+          "lessonId": "ch1-06",
+          "topic": "Sửa lỗi tra cứu VLOOKUP bị #N/A",
+          "question": {
+            "standard": "[Quick-Fix] Công thức `=VLOOKUP(A2, $E$2:$G$10, 3, TRUE)` dùng để tra chính xác mã sinh viên ở cột E, nhưng trả về sai tên khi bảng mã chưa sắp xếp tăng dần. Cách sửa đúng và nhanh nhất là gì?",
+            "ocean": "[Quick-Fix] Công thức `=VLOOKUP(A2, $E$2:$G$10, 3, TRUE)` dùng tra chính xác mã cảm biến ở cột E nhưng trả về nhầm tên do bảng chưa sắp xếp. Cần sửa tham số nào?"
+          },
+          "options": {
+            "A": "Đổi tham số thứ 4 từ TRUE thành FALSE (hoặc 0) để bật tra cứu chính xác",
+            "B": "Đổi tham số thứ 3 từ 3 thành 1 để lấy cột đầu tiên",
+            "C": "Bỏ dấu $ ở vùng $E$2:$G$10 để bảng tự co giãn",
+            "D": "Thay VLOOKUP bằng hàm SUMIF để tìm chuỗi ký tự"
+          },
+          "correct": "A",
+          "explanation": {
+            "standard": "Tham số range_lookup = TRUE tìm gần đúng và đòi hỏi cột khóa đã sắp xếp tăng dần; khi tra cứu theo mã định danh cần đặt FALSE (hoặc 0) để so khớp chính xác.",
+            "ocean": "Đặt range_lookup = FALSE (0) ép Excel so khớp chính xác từng mã cảm biến mà không phụ thuộc thứ tự sắp xếp của bảng."
+          }
+        }
+      ]
+    },
+    "ch3": {
+      "id": "exempt-ch3",
+      "chapterId": "ch3",
+      "prereqChapterId": "ch2",
+      "timeLimitMinutes": 3,
+      "passPercent": 80,
+      "passCount": 3,
+      "title": {
+        "standard": "Kiểm tra Miễn trừ 3 phút • Mở khóa Chương 3 (Tiền đề Chương 2)",
+        "ocean": "Kiểm tra Miễn trừ Sonar 3 phút • Mở khóa Tầng 3 (Tiền đề Tầng 2)"
+      },
+      "description": {
+        "standard": "Gồm 2 câu Dự đoán (Predict) và 1 câu Sửa nhanh (Quick-Fix) xác thực kiến thức nhị phân, đường dẫn và CLI Chương 2 trước khi vào Chương 3. Đạt ≥ 80% (3/3) để mở ngay.",
+        "ocean": "Phát xung Sonar 3 phút gồm 2 câu Dự đoán và 1 câu Sửa nhanh kiểm tra nền tảng nhị phân, tệp tin và dòng lệnh Tầng 2 trước khi lặn xuống Tầng Vực Tối. Đạt ≥ 80% (3/3) mở khóa ngay."
+      },
+      "questions": [
+        {
+          "id": "EX-CH3-01",
+          "type": "predict",
+          "lessonId": "ch2-02",
+          "topic": "Chuyển đổi nhị phân sang thập phân",
+          "question": {
+            "standard": "[Predict] Giá trị thập phân của chuỗi 8-bit không dấu `00101101` là bao nhiêu?",
+            "ocean": "[Predict] Cảm biến áp suất ở Tầng 2 gửi về khung 8-bit không dấu `00101101`. Giá trị thập phân tương ứng là bao nhiêu?"
+          },
+          "options": {
+            "A": "43",
+            "B": "45",
+            "C": "53",
+            "D": "90"
+          },
+          "correct": "B",
+          "explanation": {
+            "standard": "Các bit bằng 1 nằm ở vị trí 2^5 (32), 2^3 (8), 2^2 (4) và 2^0 (1). Tổng: 32 + 8 + 4 + 1 = 45.",
+            "ocean": "Cộng các trọng số có bit 1: 32 + 8 + 4 + 1 = 45."
+          }
+        },
+        {
+          "id": "EX-CH3-02",
+          "type": "predict",
+          "lessonId": "ch2-04",
+          "topic": "Đường dẫn tương đối trong cây thư mục",
+          "question": {
+            "standard": "[Predict] Thư mục làm việc hiện tại trong terminal là `/projects/cse122/lab02`. Sau khi chạy lệnh `cd ../lab01`, thư mục hiện tại sẽ là đường dẫn nào?",
+            "ocean": "[Predict] Thiết bị điều khiển đang ở thư mục `/expedition/zone2/logs`. Sau khi chạy lệnh `cd ../maps`, hệ thống đang trỏ vào đường dẫn nào?"
+          },
+          "options": {
+            "standard": {
+              "A": "/projects/cse122/lab02/lab01",
+              "B": "/projects/cse122/lab01",
+              "C": "/lab01",
+              "D": "Lệnh báo lỗi vì không được dùng dấu .. trong đường dẫn"
+            },
+            "ocean": {
+              "A": "/expedition/zone2/logs/maps",
+              "B": "/expedition/zone2/maps",
+              "C": "/maps",
+              "D": "Lệnh báo lỗi vì không được dùng dấu .. trong đường dẫn"
+            }
+          },
+          "correct": "B",
+          "explanation": {
+            "standard": "Ký hiệu `..` đại diện cho thư mục cha trực tiếp; lùi lên 1 cấp rồi đi vào thư mục anh em cùng cấp.",
+            "ocean": "Ký hiệu `..` đưa con trỏ lùi lên 1 cấp thư mục cha rồi rẽ vào nhánh thư mục cùng cấp."
+          }
+        },
+        {
+          "id": "EX-CH3-03",
+          "type": "quick-fix",
+          "lessonId": "ch2-06",
+          "topic": "Sửa lỗi không nhận diện lệnh trong Terminal (PATH)",
+          "question": {
+            "standard": "[Quick-Fix] Bạn vừa cài đặt Python vào `C:\\Python312\\`, chạy trực tiếp file `C:\\Python312\\python.exe` thì bình thường nhưng gõ `python` ở thư mục khác lại báo lỗi không tìm thấy lệnh. Cách sửa đúng chuẩn là gì?",
+            "ocean": "[Quick-Fix] Đã cài công cụ phân tích vào `C:\\Tools\\sonar.exe`, chạy bằng đường dẫn đầy đủ thì hoạt động nhưng gõ `sonar` ở thư mục khác lại báo không tìm thấy lệnh. Sửa thế nào?"
+          },
+          "options": {
+            "A": "Sao chép file .exe vào tất cả mọi thư mục trên ổ C",
+            "B": "Thêm đường dẫn thư mục chứa tệp thực thi vào biến môi trường PATH và mở lại terminal",
+            "C": "Đổi tên tệp thực thi thành chữ in hoa toàn bộ",
+            "D": "Tắt chế độ quản lý bộ nhớ ảo trong Task Manager"
+          },
+          "correct": "B",
+          "explanation": {
+            "standard": "Shell tra cứu các lệnh ngắn dựa trên danh sách thư mục trong biến môi trường PATH; cập nhật PATH giúp gọi lệnh ở mọi vị trí.",
+            "ocean": "Shell tìm tệp thực thi theo thứ tự các thư mục khai báo trong biến môi trường PATH; bổ sung đường dẫn vào PATH và mở lại phiên dòng lệnh sẽ khắc phục dứt điểm."
+          }
+        }
+      ]
+    },
+    "ch4": {
+      "id": "exempt-ch4",
+      "chapterId": "ch4",
+      "prereqChapterId": "ch3",
+      "timeLimitMinutes": 3,
+      "passPercent": 80,
+      "passCount": 3,
+      "title": {
+        "standard": "Kiểm tra Miễn trừ 3 phút • Mở khóa Chương 4 (Tiền đề Chương 3)",
+        "ocean": "Kiểm tra Miễn trừ Sonar 3 phút • Mở khóa Tầng 4 (Tiền đề Tầng 3)"
+      },
+      "description": {
+        "standard": "Gồm 2 câu Dự đoán (Predict) và 1 câu Sửa nhanh (Quick-Fix) xác thực kiến thức TCP/IP, DNS và HTTP Chương 3 trước khi vào Chương 4. Đạt ≥ 80% (3/3) để mở ngay.",
+        "ocean": "Phát xung Sonar 3 phút gồm 2 câu Dự đoán và 1 câu Sửa nhanh xác thực kiến thức cáp ngầm TCP/IP, DNS và HTTP Tầng 3 trước khi xuống Tầng Vực Sâu. Đạt ≥ 80% (3/3) mở khóa ngay."
+      },
+      "questions": [
+        {
+          "id": "EX-CH4-01",
+          "type": "predict",
+          "lessonId": "ch3-05",
+          "topic": "Chẩn đoán lỗi phân giải DNS vs mất kết nối IP",
+          "question": {
+            "standard": "[Predict] Trên máy trạm, lệnh `ping 8.8.8.8` nhận phản hồi ổn định (18 ms), nhưng `ping portal.university.edu` báo không tìm thấy máy chủ (could not find host). Nguyên nhân khả dĩ nhất là gì?",
+            "ocean": "[Predict] Trạm điều khiển cáp ngầm chạy `ping 8.8.8.8` thông suốt (18 ms), nhưng `ping relay.deepsea.org` báo không tìm thấy máy chủ. Khâu nào đang trục trặc?"
+          },
+          "options": {
+            "A": "Đứt dây cáp mạng vật lý từ máy tính đến Switch",
+            "B": "Cấu hình hoặc máy chủ phân giải tên miền DNS đang gặp lỗi",
+            "C": "Card mạng máy tính chưa được cấp địa chỉ MAC",
+            "D": "Trình duyệt web bị hỏng chứng chỉ giao diện"
+          },
+          "correct": "B",
+          "explanation": {
+            "standard": "Ping tới địa chỉ IP công cộng thành công chứng tỏ tầng vật lý và định tuyến IP vẫn thông; lỗi chỉ xảy ra khi dịch tên miền sang IP nên nằm ở DNS.",
+            "ocean": "Đường truyền IP vẫn thông suốt tới 8.8.8.8, chỉ bước dịch tên miền sang địa chỉ IP bị gãy — tức lỗi nằm ở máy chủ DNS."
+          }
+        },
+        {
+          "id": "EX-CH4-02",
+          "type": "predict",
+          "lessonId": "ch3-04",
+          "topic": "Đọc mã trạng thái HTTP Response trên DevTools",
+          "question": {
+            "standard": "[Predict] Khi gửi yêu cầu GET tới `/api/grades/2026`, tab Network trên DevTools trả về mã trạng thái `404 Not Found` (thay vì `500`). Điều này cho biết lỗi thuộc phía nào?",
+            "ocean": "[Predict] Khi tàu gửi yêu cầu HTTP GET tới `/api/telemetry/zone3`, máy chủ phản hồi mã `404 Not Found`. Tín hiệu này báo điều gì?"
+          },
+          "options": {
+            "A": "Máy chủ đang sập nguồn hoàn toàn nên không phản hồi được",
+            "B": "Yêu cầu từ phía Client hợp lệ về kết nối nhưng tài nguyên tại đường dẫn URL đó không tồn tại",
+            "C": "Kết nối được chuyển hướng vĩnh viễn sang HTTPS",
+            "D": "Yêu cầu đã tạo mới tài nguyên thành công trên cơ sở dữ liệu"
+          },
+          "correct": "B",
+          "explanation": {
+            "standard": "Nhóm mã 4xx là lỗi phía yêu cầu Client; cụ thể 404 nghĩa là máy chủ vẫn hoạt động bình thường nhưng không tìm thấy tài nguyên khớp với URL đã gọi.",
+            "ocean": "Nhóm mã 4xx chỉ lỗi ở phía yêu cầu Client; 404 xác nhận trạm máy chủ vẫn phản hồi nhưng không có tài nguyên tại đường dẫn vừa gọi."
+          }
+        },
+        {
+          "id": "EX-CH4-03",
+          "type": "quick-fix",
+          "lessonId": "ch3-02",
+          "topic": "Chọn giao thức vận chuyển phù hợp (TCP vs UDP)",
+          "question": {
+            "standard": "[Quick-Fix] Một ứng dụng truyền tệp báo cáo tài chính đang dùng UDP nên thỉnh thoảng bị thiếu vài gói dữ liệu và làm hỏng tệp. Cách khắc phục ở tầng Giao vận (Transport) là gì?",
+            "ocean": "[Quick-Fix] Kênh gửi bản đồ dữ liệu đo sâu đang dùng UDP khiến một số gói tin thất lạc làm hỏng tệp nén. Cần đổi cấu hình tầng Giao vận thế nào?"
+          },
+          "options": {
+            "A": "Chuyển sang TCP để có đánh số thứ tự, xác nhận ACK và truyền lại gói tin bị mất",
+            "B": "Tắt hoàn toàn địa chỉ IP và chỉ truyền bằng địa chỉ MAC qua Internet",
+            "C": "Đổi tên miền từ .org sang .com để gói tin không bao giờ rơi",
+            "D": "Tăng kích thước cổng nguồn (port) lên trên 65535"
+          },
+          "correct": "A",
+          "explanation": {
+            "standard": "TCP đảm bảo truyền tin tin cậy thông qua bắt tay 3 bước, số thứ tự gói tin (Sequence), xác nhận ACK và tự động truyền lại gói bị rớt.",
+            "ocean": "TCP bảo đảm toàn vẹn tệp đo sâu nhờ đánh số thứ tự, xác nhận ACK và truyền lại mọi gói tin thất lạc trên đường cáp ngầm."
+          }
+        }
+      ]
+    },
+    "ch5": {
+      "id": "exempt-ch5",
+      "chapterId": "ch5",
+      "prereqChapterId": "ch4",
+      "timeLimitMinutes": 3,
+      "passPercent": 80,
+      "passCount": 3,
+      "title": {
+        "standard": "Kiểm tra Miễn trừ 3 phút • Mở khóa Chương 5 (Tiền đề Chương 4)",
+        "ocean": "Kiểm tra Miễn trừ Sonar 3 phút • Mở khóa Tầng 5 (Tiền đề Tầng 4)"
+      },
+      "description": {
+        "standard": "Gồm 2 câu Dự đoán (Predict) và 1 câu Sửa nhanh (Quick-Fix) xác thực tư duy bảo mật CIA, mã hóa/băm và sao lưu 3-2-1 Chương 4 trước khi vào Chương 5. Đạt ≥ 80% (3/3) để mở ngay.",
+        "ocean": "Phát xung Sonar 3 phút gồm 2 câu Dự đoán và 1 câu Sửa nhanh xác thực nền tảng bảo mật Tầng Vực Sâu trước khi chạm đáy Rãnh Mariana. Đạt ≥ 80% (3/3) mở khóa ngay."
+      },
+      "questions": [
+        {
+          "id": "EX-CH5-01",
+          "type": "predict",
+          "lessonId": "ch4-04",
+          "topic": "Tính chất một chiều và hiệu ứng tuyết lở của hàm băm SHA-256",
+          "question": {
+            "standard": "[Predict] Tệp `report.pdf` có mã băm SHA-256 ban đầu là `a3f9...10c2`. Nếu chỉ sửa đúng 1 dấu chấm trong nội dung tệp rồi tính lại SHA-256, kết quả mới sẽ thế nào?",
+            "ocean": "[Predict] Gói nhật ký đo sâu `log.zip` có mã băm SHA-256 là `a3f9...10c2`. Nếu dữ liệu bị nhiễu làm đổi đúng 1 ký tự rồi băm lại, chuỗi SHA-256 mới sẽ ra sao?"
+          },
+          "options": {
+            "A": "Chỉ thay đổi đúng 1 ký tự cuối cùng của chuỗi băm",
+            "B": "Thay đổi gần như hoàn toàn không thể đoán trước (hiệu ứng tuyết lở) nhưng vẫn giữ nguyên độ dài 256 bit",
+            "C": "Chuỗi băm dài thêm 8 bit để chứa ký tự vừa sửa",
+            "D": "Giữ nguyên vì SHA-256 chỉ kiểm tra tên tệp chứ không kiểm tra nội dung"
+          },
+          "correct": "B",
+          "explanation": {
+            "standard": "Hàm băm mật mã như SHA-256 luôn cho đầu ra độ dài cố định (256 bit = 64 ký tự hex) và có hiệu ứng tuyết lở: thay đổi dù 1 bit đầu vào cũng làm biến đổi hoàn toàn chuỗi băm.",
+            "ocean": "SHA-256 luôn xuất đúng 256 bit và mang hiệu ứng tuyết lở: chỉ lệch 1 bit dữ liệu cũng làm thay đổi toàn bộ chữ ký băm, giúp phát hiện tức thì sự mất toàn vẹn."
+          }
+        },
+        {
+          "id": "EX-CH5-02",
+          "type": "predict",
+          "lessonId": "ch4-02",
+          "topic": "Phân tích tên miền lừa đảo Phishing",
+          "question": {
+            "standard": "[Predict] Bạn nhận email khẩn cấp yêu cầu đăng nhập qua đường dẫn `https://portal.university.edu.vn.verify-account-now.xyz/login`. Tên miền gốc thực sự sở hữu trang web này là gì?",
+            "ocean": "[Predict] Một tín hiệu giả mạo gửi liên kết `https://portal.deepsea.edu.vn.verify-login-fast.xyz/auth`. Máy chủ đích thực sự nhận mật khẩu nằm ở tên miền nào?"
+          },
+          "options": {
+            "standard": {
+              "A": "university.edu.vn",
+              "B": "verify-account-now.xyz",
+              "C": "https://portal",
+              "D": "/login"
+            },
+            "ocean": {
+              "A": "deepsea.edu.vn",
+              "B": "verify-login-fast.xyz",
+              "C": "https://portal",
+              "D": "/auth"
+            }
+          },
+          "correct": "B",
+          "explanation": {
+            "standard": "Trong URL, tên miền chính luôn nằm ngay trước dấu `/` đầu tiên của phần đường dẫn (tính từ phải sang trái). Phần đứng trước dấu chấm chỉ là subdomain kẻ tấn công tự tạo để đánh lừa.",
+            "ocean": "Tên miền gốc luôn đứng sát trước dấu `/` đầu tiên của path; mọi cụm đứng trước nó chỉ là tên miền phụ (subdomain) dùng để ngụy trang."
+          }
+        },
+        {
+          "id": "EX-CH5-03",
+          "type": "quick-fix",
+          "lessonId": "ch4-05",
+          "topic": "Hoàn thiện phương án sao lưu theo quy tắc 3-2-1",
+          "question": {
+            "standard": "[Quick-Fix] Một nhóm sinh viên lưu đồ án trên ổ cứng laptop (bản 1) và chép thêm 2 bản nữa vào 2 thư mục khác nhau trên cùng ổ cứng laptop đó. Cần điều chỉnh thế nào để đạt chuẩn sao lưu 3-2-1?",
+            "ocean": "[Quick-Fix] Một trạm nghiên cứu lưu dữ liệu trên ổ SSD chính (bản 1) và nhân thêm 2 bản trong cùng ổ SSD đó. Cần sửa phương án sao lưu ra sao để đúng chuẩn 3-2-1?"
+          },
+          "options": {
+            "A": "Tạo thêm bản thứ 4 trong thư mục Desktop của chính chiếc máy đó",
+            "B": "Lưu trên ít nhất 2 loại phương tiện khác nhau (ví dụ ổ cứng máy + ổ rời/Cloud) và giữ ít nhất 1 bản ở vị trí tách biệt (offsite)",
+            "C": "Đổi đuôi tệp từ .docx sang .pdf để ransomware không mã hóa được",
+            "D": "Chỉ cần bật mật khẩu đăng nhập Windows là không cần sao lưu ngoài máy"
+          },
+          "correct": "B",
+          "explanation": {
+            "standard": "Quy tắc 3-2-1 yêu cầu 3 bản sao, trên 2 loại phương tiện lưu trữ khác nhau, và ít nhất 1 bản lưu tách biệt ngoài vị trí chính (offsite/cloud) để phòng hỏng ổ cứng, cháy nổ hoặc ransomware.",
+            "ocean": "Chuẩn 3-2-1 đòi hỏi 3 bản sao trên 2 loại phương tiện khác nhau và ít nhất 1 bản tách biệt hoàn toàn (offsite/cloud) để sống sót qua sự cố phần cứng hoặc mã độc tống tiền."
+          }
+        }
+      ]
+    }
+  },
+  "lessons": {
+    "ch1-01": {
+      "depthZone": "Z1",
+      "schulteLevel": "Atoms",
+      "primmStage": "Pre-code",
+      "beats": {
+        "standard": {
+          "touch": "Một văn bản hành chính theo Nghị định 30/2020 bị lệch cột chữ ký mỗi khi đổi cỡ chữ hoặc in trên máy khác vì người soạn bấm phím Space hàng chục lần để căn lề.",
+          "predictPrompt": "Bạn dùng tổ hợp phím Enter để tách đoạn mới và đặt khoảng cách đoạn Before/After = 6pt, nhưng tại một dòng giữa đoạn bạn bấm Shift + Enter rồi chọn căn đều hai bên (Justify). Dòng ngay trước Shift + Enter sẽ hiển thị thế nào?",
+          "predictOptions": {
+            "A": "Dòng đó căn trái gọn gàng như cuối đoạn bình thường",
+            "B": "Các từ trên dòng đó bị kéo giãn thưa bất thường ra sát hai lề trái và phải",
+            "C": "Word tự động tách thành hai đoạn độc lập có khoảng cách After 6pt",
+            "D": "Cỡ chữ của dòng đó tự động nhỏ lại cho vừa trang"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "Shift + Enter tạo ngắt dòng mềm (Line Break) vẫn nằm bên trong cùng một Paragraph, nên thuộc tính Justify ép dòng đó giãn đầy bề rộng lề; muốn kết thúc đoạn phải dùng Enter.",
+          "doHintSocratic": "Hãy bật nút Show/Hide (¶) trên thanh Home trước khi chỉnh: bạn thấy dấu mũi tên gãy (↵) hay dấu chấm cách (·) nào đang làm lệch bố cục? Thử thay chuỗi Space bằng Tab Stop Right/Center trên thanh thước Ruler.",
+          "anchorSummary": "Tách bạch nội dung văn bản khỏi thông số trình bày: điều khiển khoảng cách bằng Paragraph Spacing, First Line Indent và Tab Stops thay vì Space/Enter thủ công."
+        },
+        "ocean": {
+          "touch": "Tại độ sâu 15m (Tầng Mặt Trời), nhật ký khởi hành của trạm bề mặt bị vỡ bố cục cột chữ ký khi mở trên máy in khác vì dùng hàng loạt dấu Space để đẩy chữ.",
+          "predictPrompt": "Khi soạn bản tin mặt biển căn đều hai bên (Justify), bạn bấm Shift + Enter để xuống dòng giữa đoạn. Dòng ngay trước ký tự ngắt dòng mềm đó sẽ bị hiển thị ra sao?",
+          "predictOptions": {
+            "A": "Dòng đó căn trái gọn gàng như cuối đoạn bình thường",
+            "B": "Các từ trên dòng đó bị kéo giãn thưa bất thường ra sát hai lề trái và phải",
+            "C": "Word tự động tách thành hai đoạn độc lập có khoảng cách After 6pt",
+            "D": "Cỡ chữ của dòng đó tự động nhỏ lại cho vừa trang"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "Shift + Enter chỉ ngắt dòng trong cùng một đoạn văn nên căn đều Justify kéo giãn các từ ra sát hai mép khung trang; cần dùng Enter kết thúc đoạn chuẩn.",
+          "doHintSocratic": "Bật công cụ quét ký tự ẩn Show/Hide (¶) để soi rõ dấu Space và ngắt dòng ẩn: thay toàn bộ dấu cách thủ công bằng Tab Stop trên Ruler để giữ bố cục ổn định trên mọi máy.",
+          "anchorSummary": "Tại 15m bề mặt, kỷ luật định dạng Paragraph Spacing và Tab Stops giúp hồ sơ hành trình giữ nguyên hình hài chuẩn xác trên mọi thiết bị."
+        }
+      },
+      "metaphorBreakpoint": {
+        "standard": {
+          "surfaceMetaphor": "Soạn thảo Word giống như đánh máy trên giấy: muốn chữ dịch sang phải thì gõ nhiều dấu cách, muốn cách dòng thì nhấn Enter nhiều lần.",
+          "breakpointScenario": "Khi đổi phông chữ, đổi khổ giấy A4/Letter hoặc mở trên máy khác, độ rộng ký tự thay đổi khiến toàn bộ cột căn bằng Space xô lệch hàng loạt.",
+          "notionalMachine": "Tài liệu Word (.docx) là cây XML lưu tách biệt các đối tượng Paragraph/Run với thuộc tính tọa độ (Indent, Spacing, Tab Stop); trình dàn trang tính toán lại vị trí chữ động theo quy tắc đoạn."
+        },
+        "ocean": {
+          "surfaceMetaphor": "Trang Word bề mặt giống như tờ hải đồ vẽ tay: muốn đẩy chữ sang góc phải thì gõ liên tiếp dấu cách cho tới khi nhìn vừa mắt.",
+          "breakpointScenario": "Khi xuất tài liệu sang máy trạm khác hoặc đổi cỡ chữ, hàng chục dấu Space bị dồn dòng làm vỡ hoàn toàn bảng ký duyệt.",
+          "notionalMachine": "Tài liệu Word (.docx) là cây XML lưu tách biệt các đối tượng Paragraph/Run với thuộc tính tọa độ (Indent, Spacing, Tab Stop); trình dàn trang tính toán lại vị trí chữ động theo quy tắc đoạn."
+        }
+      },
+      "spacedRecall": {
+        "intervalsDays": [
+          1,
+          3,
+          7,
+          21
+        ],
+        "transferPrompt": {
+          "standard": "Không dùng bảng và không gõ dấu Space liên tiếp, làm thế nào để căn thẳng hàng danh sách 20 mục có tên ở lề trái, dấu chấm dẫn ở giữa và số tiền thẳng hàng dấu thập phân ở lề phải?",
+          "ocean": "Hãy thiết kế dòng thông số 10 trạm đo bề mặt (tên trạm bên trái, đường chấm dẫn ở giữa, độ sâu mét thẳng hàng bên phải) chỉ bằng Tab Stops mà không dùng phím Space."
+        }
+      }
+    },
+    "ch1-02": {
+      "depthZone": "Z1",
+      "schulteLevel": "Atoms",
+      "primmStage": "Pre-code",
+      "beats": {
+        "standard": {
+          "touch": "Một bảng danh sách 80 sinh viên trải dài qua 3 trang giấy Word khiến người đọc ở trang 2 và trang 3 không biết mỗi cột thể hiện thông tin gì.",
+          "predictPrompt": "Bạn muốn dòng tiêu đề của một bảng dài 3 trang tự động lặp lại ở đầu trang 2 và trang 3 (và tự cập nhật nếu sau này chèn thêm dòng ở trang 1). Nếu chọn dòng đầu tiên rồi bật 'Repeat Header Rows', nhưng ở giữa bảng bạn vô tình nhấn Ctrl + Enter để ngắt trang thủ công thì điều gì xảy ra?",
+          "predictOptions": {
+            "A": "Dòng tiêu đề vẫn lặp lại tự động ở bảng phía sau",
+            "B": "Bảng bị tách thành hai bảng độc lập nên bảng sau không còn lặp dòng tiêu đề của bảng trước",
+            "C": "Word xóa bỏ toàn bộ dữ liệu phía dưới dấu ngắt trang",
+            "D": "Cột đầu tiên bị trộn thành một ô duy nhất"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "Repeat Header Rows chỉ có tác dụng trong phạm vi một đối tượng Table liên tục khi bảng tự tràn trang; nếu tách bảng bằng ngắt trang thủ công, phần dưới trở thành bảng mới không kế thừa hàng tiêu đề.",
+          "doHintSocratic": "Kiểm tra xem con trỏ đã đặt ở đúng hàng đầu tiên của bảng chưa, bỏ đánh dấu 'Allow row to break across pages' trong Table Properties và dùng bảng không viền (No Border) cho khu vực quốc hiệu – tiêu ngữ.",
+          "anchorSummary": "Bảng Word không chỉ để kẻ khung số liệu mà còn là lưới bố cục (Layout Grid) kiểm soát tràn trang tự động bằng Repeat Header Rows và Keep Rows Together."
+        },
+        "ocean": {
+          "touch": "Tại 40m Tầng Mặt Trời, bảng phân công ca trực trải dài sang 3 trang giấy khiến trang sau mất dòng tiêu đề cột, dễ đọc nhầm số liệu cảm biến.",
+          "predictPrompt": "Bạn bật 'Repeat Header Rows' cho bảng nhật ký dài 3 trang, nhưng lại đặt một dấu ngắt trang cứng (Ctrl + Enter) cắt đôi bảng thành hai bảng riêng. Tiêu đề ở trang sau sẽ hoạt động thế nào?",
+          "predictOptions": {
+            "A": "Dòng tiêu đề vẫn lặp lại tự động ở bảng phía sau",
+            "B": "Bảng bị tách thành hai bảng độc lập nên bảng sau không còn lặp dòng tiêu đề của bảng trước",
+            "C": "Word xóa bỏ toàn bộ dữ liệu phía dưới dấu ngắt trang",
+            "D": "Cột đầu tiên bị trộn thành một ô duy nhất"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "Thuộc tính Repeat Header Rows chỉ gắn với một đối tượng bảng liên tục; tách bảng bằng Ctrl + Enter khiến phần sau trở thành bảng độc lập không tự lặp tiêu đề.",
+          "doHintSocratic": "Mở Table Properties kiểm tra trạng thái Repeat Header Rows và tắt cắt đôi dòng qua trang; dùng lưới bảng ẩn viền (No Border) để giữ thẳng hai cột tiêu đề biểu mẫu.",
+          "anchorSummary": "Ở độ sâu 40m, cấu trúc Table đúng chuẩn giữ dữ liệu biểu mẫu nguyên vẹn qua nhiều trang mà không cần sao chép tiêu đề thủ công."
+        }
+      },
+      "metaphorBreakpoint": {
+        "standard": {
+          "surfaceMetaphor": "Bảng trong Word chỉ là những đường kẻ ô vuông vẽ lên trang giấy để đóng khung văn bản cho đẹp mắt.",
+          "breakpointScenario": "Khi chèn thêm 15 dòng ở đầu bảng hoặc ẩn viền (No Border) để dàn hai cột quốc hiệu – tiêu ngữ, tư duy 'kẻ khung vẽ tay' không giải thích được cách ô tự co giãn và lặp tiêu đề qua trang.",
+          "notionalMachine": "Bảng trong Word là cấu trúc lưới có thứ bậc (Table → Row → Cell) với thuộc tính phân trang cấp hàng (tblHeader, cantSplit) được bộ dàn trang tính lại mỗi khi nội dung thay đổi."
+        },
+        "ocean": {
+          "surfaceMetaphor": "Bảng biểu giống như khung lưới kẻ bút chì lên sổ ghi chép bề mặt để chia cột cho dễ nhìn.",
+          "breakpointScenario": "Khi thêm hàng mới làm bảng tràn sang trang tiếp theo, cách sao chép tay hàng tiêu đề cũ sẽ bị đẩy tụt xuống giữa trang, phá hỏng bảng báo cáo.",
+          "notionalMachine": "Bảng trong Word là cấu trúc lưới có thứ bậc (Table → Row → Cell) với thuộc tính phân trang cấp hàng (tblHeader, cantSplit) được bộ dàn trang tính lại mỗi khi nội dung thay đổi."
+        }
+      },
+      "spacedRecall": {
+        "intervalsDays": [
+          1,
+          3,
+          7,
+          21
+        ],
+        "transferPrompt": {
+          "standard": "Khi nào nên dùng bảng ẩn viền (No Border) thay cho Tab Stops để trình bày phần quốc hiệu – tiêu ngữ gồm nhiều dòng ở đầu văn bản hành chính?",
+          "ocean": "Vì sao khu vực tiêu đề 2 cột nhiều dòng ở đầu báo cáo bề mặt nên dùng bảng No Border thay vì Tab Stops?"
+        }
+      }
+    },
+    "ch1-03": {
+      "depthZone": "Z2",
+      "schulteLevel": "Blocks",
+      "primmStage": "Predict-Run-Investigate",
+      "beats": {
+        "standard": {
+          "touch": "Một đồ án 45 trang bị đánh số trang 1 ngay từ trang bìa, và mỗi lần sửa thêm 2 trang ở Chương 2 là sinh viên phải gõ lại tay toàn bộ số trang trong Mục lục.",
+          "predictPrompt": "Bạn chèn Section Break (Next Page) giữa trang bìa (Section 1) và trang nội dung (Section 2), rồi đánh số trang bắt đầu từ 1 ở Section 2 nhưng quên tắt nút 'Link to Previous'. Sau đó bạn xóa số trang ở Section 1. Điều gì xảy ra ở Section 2?",
+          "predictOptions": {
+            "A": "Section 2 vẫn giữ nguyên số trang từ 1 trở đi",
+            "B": "Số trang ở Section 2 cũng bị xóa theo vì Footer hai Section vẫn đang liên kết",
+            "C": "Section 2 tự đổi sang số La Mã",
+            "D": "Word tự tạo thêm một trang trắng ở giữa"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "Mặc định Header/Footer của Section mới kế thừa (Link to Previous) từ Section trước; phải tắt Link to Previous trước khi xóa hoặc định dạng riêng số trang từng phần.",
+          "doHintSocratic": "Hãy kiểm tra 3 bước theo đúng trình tự: (1) Gắn Heading 1–3 cho tiêu đề, (2) Chèn Section Break Next Page, (3) Vào Footer của Section 2 và tắt 'Link to Previous' rồi mới thiết lập Page Number.",
+          "anchorSummary": "Heading Styles tạo cây cấu trúc tài liệu để sinh Mục lục tự động; Section Break kết hợp ngắt Link to Previous cho phép tách độc lập quy tắc đánh số trang và hướng giấy."
+        },
+        "ocean": {
+          "touch": "Ở độ sâu 65m, báo cáo khảo sát 45 trang cần trang bìa không đánh số, phần mở đầu đánh số La Mã (i, ii) và nội dung chính bắt đầu từ trang 1 kèm Mục lục tự cập nhật.",
+          "predictPrompt": "Sau khi chèn Section Break (Next Page) giữa trang bìa và phần báo cáo chính, bạn xóa số trang ở Footer của Section 1 khi nút 'Link to Previous' vẫn đang bật. Kết quả ở Section 2 là gì?",
+          "predictOptions": {
+            "A": "Section 2 vẫn giữ nguyên số trang từ 1 trở đi",
+            "B": "Số trang ở Section 2 cũng bị xóa theo vì Footer hai Section vẫn đang liên kết",
+            "C": "Section 2 tự đổi sang số La Mã",
+            "D": "Word tự tạo thêm một trang trắng ở giữa"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "Khi Link to Previous còn bật, Footer của Section 2 dùng chung luồng với Section 1 nên xóa số trang ở bìa sẽ xóa luôn số trang phần nội dung.",
+          "doHintSocratic": "Kiểm tra bảng Navigation Pane xem đủ cây Heading 1–3 chưa, sau đó mở Footer của Section 2 và ngắt liên kết 'Link to Previous' trước khi đánh số lại từ 1.",
+          "anchorSummary": "Tại 65m, cặp công cụ Heading Styles + Section Break giúp điều khiển báo cáo hàng trăm trang chỉ bằng một cú bấm Update Table."
+        }
+      },
+      "metaphorBreakpoint": {
+        "standard": {
+          "surfaceMetaphor": "Mục lục là danh sách gõ tay ở đầu tài liệu, còn ngắt trang (Page Break) là đủ để tách trang bìa khỏi trang nội dung.",
+          "breakpointScenario": "Page Break chỉ đẩy văn bản sang trang mới trong cùng một Section nên không thể đổi hệ số trang (i, ii vs 1, 2) hoặc xoay ngang riêng 1 trang bảng rộng.",
+          "notionalMachine": "Tài liệu chia thành các phân vùng độc lập (Sections) quản lý Header/Footer/PageSetup riêng và một cây phân cấp Outline Level (Heading 1–9) làm nguồn dữ liệu cho trường tự động `{ TOC }`."
+        },
+        "ocean": {
+          "surfaceMetaphor": "Ngắt trang bình thường giống như lật sang trang sổ mới, đủ để trang bìa không dính số trang của phần báo cáo.",
+          "breakpointScenario": "Nếu chỉ bấm Ctrl + Enter (Page Break), mọi thay đổi số trang hoặc hướng giấy ngang sẽ áp lên toàn bộ tập hồ sơ từ bìa tới cuối.",
+          "notionalMachine": "Tài liệu chia thành các phân vùng độc lập (Sections) quản lý Header/Footer/PageSetup riêng và một cây phân cấp Outline Level (Heading 1–9) làm nguồn dữ liệu cho trường tự động `{ TOC }`."
+        }
+      },
+      "spacedRecall": {
+        "intervalsDays": [
+          1,
+          3,
+          7,
+          21
+        ],
+        "transferPrompt": {
+          "standard": "Nếu trong một báo cáo dài cần đúng trang 12 xoay ngang (Landscape) để đặt bảng dữ liệu rộng, còn trang 11 và trang 13 vẫn dọc (Portrait), cần chèn tối thiểu bao nhiêu Section Break và đặt ở đâu?",
+          "ocean": "Để xoay ngang riêng trang bản đồ số liệu ở giữa báo cáo mà giữ nguyên hướng dọc cho các trang trước và sau, cần đặt bao nhiêu Section Break?"
+        }
+      }
+    },
+    "ch1-04": {
+      "depthZone": "Z2",
+      "schulteLevel": "Relations",
+      "primmStage": "Predict-Run-Investigate",
+      "beats": {
+        "standard": {
+          "touch": "Phòng Đào tạo cần gửi 500 giấy chứng nhận có họ tên, mã sinh viên và điểm trung bình khác nhau lấy từ tệp Excel — soạn thủ công từng bản vừa chậm vừa dễ sai sót.",
+          "predictPrompt": "Khi trộn thư (Mail Merge) lấy cột Học phí định dạng `1,500,000` và cột Ngày từ tệp Excel sang Word, trường `«HocPhi»` hiển thị thành `1500000` không có dấu phân cách nghìn. Khi nhấn `Alt + F9` để sửa mã trường, cú pháp Switch nào giúp hiển thị đúng định dạng có dấu phẩy phân cách nghìn?",
+          "predictOptions": {
+            "A": "{ MERGEFIELD HocPhi \\# \"#,##0\" }",
+            "B": "{ MERGEFIELD HocPhi \\@ \"dd/MM/yyyy\" }",
+            "C": "{ MERGEFIELD HocPhi \\* Upper }",
+            "D": "Bôi đen chữ «HocPhi» rồi bấm nút Currency trên thanh Home"
+          },
+          "predictCorrect": "A",
+          "predictExplain": "Word chỉ lấy giá trị thô từ Excel qua giao thức OLE DB chứ không mang lớp hiển thị định dạng; dùng Numeric Picture Switch `\\# \"#,##0\"` để định dạng số (còn `\\@` dùng cho ngày giờ).",
+          "doHintSocratic": "Trước khi chọn Finish & Merge, bạn đã bấm Preview Results để lướt kiểm tra bản ghi đầu–cuối chưa? Nếu số hoặc ngày bị mất định dạng, hãy nhấn Alt + F9 để kiểm tra mã trường MERGEFIELD.",
+          "anchorSummary": "Mail Merge tách biệt Mẫu tài liệu (Word) và Nguồn dữ liệu (Excel); luôn dùng Preview Results để kiểm thử dữ liệu và mã trường `Alt + F9` khi cần chuẩn hóa số/ngày."
+        },
+        "ocean": {
+          "touch": "Ở độ sâu 90m, trạm điều phối cần xuất 500 thư mời và giấy chứng nhận hoàn thành khóa huấn luyện từ bảng Excel với định dạng ngày tháng và điểm số chuẩn xác.",
+          "predictPrompt": "Khi trộn thư từ bảng Excel sang Word, con số chi phí bị mất dấu phân cách nghìn. Bạn nhấn `Alt + F9` mở mã trường `{ MERGEFIELD ChiPhi }`. Thêm Switch nào để hiển thị chuẩn `1,500,000`?",
+          "predictOptions": {
+            "A": "{ MERGEFIELD ChiPhi \\# \"#,##0\" }",
+            "B": "{ MERGEFIELD ChiPhi \\@ \"dd/MM/yyyy\" }",
+            "C": "{ MERGEFIELD ChiPhi \\* Upper }",
+            "D": "Bôi đen chữ «ChiPhi» rồi bấm nút Currency trên thanh Home"
+          },
+          "predictCorrect": "A",
+          "predictExplain": "Mail Merge chỉ truyền giá trị số thô từ Excel sang Word; cần chèn Switch định dạng số `\\# \"#,##0\"` sau khi bật mã trường bằng `Alt + F9`.",
+          "doHintSocratic": "Luôn bật Preview Results để kiểm tra trước khi xuất hàng loạt; nếu ngày bị đảo tháng/ngày hoặc mất dấu phẩy nghìn, bấm Alt + F9 để gắn Switch `\\#` hoặc `\\@`.",
+          "anchorSummary": "Tại 90m, quy trình 5 bước Mail Merge kết hợp Preview Results và Switch `Alt + F9` tự động hóa hoàn toàn hàng trăm giấy chứng nhận không sai lệch."
+        }
+      },
+      "metaphorBreakpoint": {
+        "standard": {
+          "surfaceMetaphor": "Mail Merge giống như sao chép – dán nguyên hình ảnh từng ô đã định dạng đẹp từ Excel sang Word.",
+          "breakpointScenario": "Dù Excel hiển thị `05/12/2026` hay `8.50`, Word vẫn có thể in ra `12/5/2026` hoặc `8.50000000000001` vì chỉ đọc dữ liệu thô lưu bên dưới ô tính.",
+          "notionalMachine": "Mail Merge là phép kết nối dữ liệu (Data Binding) giữa tệp mẫu chứa các đối tượng Field (`MERGEFIELD`) và nguồn dữ liệu bảng thô; lớp định dạng hiển thị được xử lý bằng Field Switches tại thời điểm kết xuất."
+        },
+        "ocean": {
+          "surfaceMetaphor": "Trộn thư giống như cắt dán nguyên khung ô hiển thị từ Excel sang mẫu giấy chứng nhận Word.",
+          "breakpointScenario": "Cột số liệu làm tròn 2 chữ số trên Excel lại hiện chuỗi dài `8.49999999999` trên thư trộn Word khiến nhiều người bối rối.",
+          "notionalMachine": "Mail Merge là phép kết nối dữ liệu (Data Binding) giữa tệp mẫu chứa các đối tượng Field (`MERGEFIELD`) và nguồn dữ liệu bảng thô; lớp định dạng hiển thị được xử lý bằng Field Switches tại thời điểm kết xuất."
+        }
+      },
+      "spacedRecall": {
+        "intervalsDays": [
+          1,
+          3,
+          7,
+          21
+        ],
+        "transferPrompt": {
+          "standard": "Một trường ngày sinh trong Excel khi trộn sang Word bị đảo thành `MM/dd/yyyy`. Hãy viết đúng đoạn mã trường với Switch để hiển thị chuẩn Việt Nam `dd/MM/yyyy`.",
+          "ocean": "Làm sao dùng `Alt + F9` ép trường ngày khởi hành trong Mail Merge luôn hiển thị theo định dạng `dd/MM/yyyy` bất kể cài đặt vùng của máy tính?"
+        }
+      }
+    },
+    "ch1-05": {
+      "depthZone": "Z2",
+      "schulteLevel": "Blocks",
+      "primmStage": "Predict-Run-Investigate",
+      "beats": {
+        "standard": {
+          "touch": "Sinh viên lập bảng điểm lớp học với cột điểm cộng chung nằm ở ô H1, nhưng khi kéo công thức xuống 40 dòng thì từ dòng thứ 2 trở đi tất cả đều sai hoặc hiện lỗi `#VALUE!`.",
+          "predictPrompt": "Tại ô B2 có giá trị 10, ô C2 có chuỗi chữ \"N/A\", ô D2 bỏ trống, ô E2 có giá trị 20. Kết quả của `=AVERAGE(B2:E2)` và `=COUNT(B2:E2)` lần lượt là gì?",
+          "predictOptions": {
+            "A": "7.5 và 4",
+            "B": "15 và 2",
+            "C": "10 và 3",
+            "D": "#VALUE! và 2"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "Cả AVERAGE và COUNT khi nhận dải ô (Range) đều chỉ tính trên các ô chứa dữ liệu kiểu Số (10 và 20), tự động bỏ qua ô văn bản và ô trống: (10 + 20)/2 = 15, số ô chứa số = 2.",
+          "doHintSocratic": "Khi sao chép công thức sang phải hay xuống dưới, hãy hỏi: tọa độ nào cần dịch theo hàng, tọa độ nào cần cố định cột (`$A2`), tọa độ nào phải khóa cứng cả hai (`$H$1`, bấm phím F4)?",
+          "anchorSummary": "Phân biệt rạch ròi 3 loại địa chỉ ô (tương đối, tuyệt đối, hỗn hợp) và kiểu dữ liệu Số vs Văn bản giúp viết 1 công thức duy nhất chạy chính xác cho hàng nghìn dòng."
+        },
+        "ocean": {
+          "touch": "Ở độ sâu 115m, bảng tính tổng hợp mẫu vật cần nhân toàn bộ 40 dòng số liệu với hằng số hiệu chỉnh ở ô H1, nhưng kéo công thức xuống liền phát sinh lỗi dây chuyền.",
+          "predictPrompt": "Một hàng đo cảm biến gồm B2 = 10, C2 = \"Lỗi\", D2 để trống, E2 = 20. Khi chạy `=AVERAGE(B2:E2)` và `=COUNT(B2:E2)`, Excel trả về cặp giá trị nào?",
+          "predictOptions": {
+            "A": "7.5 và 4",
+            "B": "15 và 2",
+            "C": "10 và 3",
+            "D": "#VALUE! và 2"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "AVERAGE và COUNT trên dải ô chỉ đếm các giá trị số hợp lệ (10 và 20), bỏ qua chuỗi văn bản và ô trống nên cho 15 và 2.",
+          "doHintSocratic": "Dùng phím F4 xoay vòng 4 kiểu tham chiếu (`A1 → $A$1 → A$1 → $A1`) và tự kiểm tra trước khi kéo công thức xuống toàn bảng.",
+          "anchorSummary": "Ở 115m, khóa đúng tham chiếu tuyệt đối/hỗn hợp và hiểu cách hàm xử lý kiểu dữ liệu giúp bảng tính tự động hóa sạch lỗi `#VALUE!`, `#REF!`, `#NAME?`."
+        }
+      },
+      "metaphorBreakpoint": {
+        "standard": {
+          "surfaceMetaphor": "Công thức Excel chỉ như máy tính bỏ túi gõ phép tính cố định cho từng ô một.",
+          "breakpointScenario": "Khi kéo công thức `=B2*H1` xuống dòng dưới, Excel không nhân với H1 nữa mà tự đổi thành `=B3*H2`; đồng thời số `\"10\"` lưu dạng Text bị hàm SUM bỏ qua.",
+          "notionalMachine": "Bảng tính là đồ thị phụ thuộc phản ứng (Reactive Dependency Graph): mỗi ô lưu tách biệt Kiểu giá trị, Công thức (tọa độ tương đối theo độ lệch offset hoặc tuyệt đối khóa `$`) và Chuỗi hiển thị định dạng."
+        },
+        "ocean": {
+          "surfaceMetaphor": "Ô Excel giống như màn hình máy tính cầm tay hiển thị con số gõ vào từng ô riêng lẻ.",
+          "breakpointScenario": "Con số nhập nhầm thành chuỗi chữ nằm sát lề trái ô làm kết quả SUM bị hụt mà nhìn thoáng qua tưởng Excel cộng sai.",
+          "notionalMachine": "Bảng tính là đồ thị phụ thuộc phản ứng (Reactive Dependency Graph): mỗi ô lưu tách biệt Kiểu giá trị, Công thức (tọa độ tương đối theo độ lệch offset hoặc tuyệt đối khóa `$`) và Chuỗi hiển thị định dạng."
+        }
+      },
+      "spacedRecall": {
+        "intervalsDays": [
+          1,
+          3,
+          7,
+          21
+        ],
+        "transferPrompt": {
+          "standard": "Để lập bảng cửu chương 9×9 (hàng tiêu đề 1..9 ở B1:J1, cột tiêu đề 1..9 ở A2:A10) chỉ bằng MỘT công thức nhập ở ô B2 rồi kéo ra toàn bảng, công thức tại B2 là gì?",
+          "ocean": "Viết đúng 1 công thức dùng địa chỉ hỗn hợp tại ô B2 để nhân cột độ sâu A2:A10 với hàng hệ số B1:J1 khi kéo phủ toàn bộ lưới 9×9."
+        }
+      }
+    },
+    "ch1-06": {
+      "depthZone": "Z3",
+      "schulteLevel": "Relations",
+      "primmStage": "Modify-Make",
+      "beats": {
+        "standard": {
+          "touch": "Bảng tổng kết học phần có quy định: đạt từ 5.0 mới qua môn, nhưng nếu điểm cuối kỳ dưới 4.0 (điểm liệt) thì dù điểm trung bình đạt 7.0 vẫn phải Học lại.",
+          "predictPrompt": "Một sinh viên có Điểm TB (ô G2) = 7.5 nhưng Điểm cuối kỳ (ô F2) = 3.5. Xét công thức: `=IF(G2>=8, \"Giỏi\", IF(G2>=5, \"Đạt\", IF(F2<4, \"Học lại\", \"Học lại\")))`. Công thức này trả về gì và sai ở đâu?",
+          "predictOptions": {
+            "A": "Trả về \"Học lại\" vì F2 < 4 được kiểm tra ưu tiên",
+            "B": "Trả về \"Đạt\" vì nhánh IF(G2>=5) khớp trước và dừng luôn, không bao giờ chạy tới nhánh kiểm tra F2<4",
+            "C": "Báo lỗi #NAME? vì lồng quá 2 hàm IF",
+            "D": "Trả về FALSE vì hai điều kiện mâu thuẫn nhau"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "Hàm IF lồng đánh giá tuần tự từ trái sang phải và dừng ngay ở nhánh ĐÚNG đầu tiên (short-circuit). Do đó điều kiện loại trừ bắt buộc (điểm liệt `F2<4`) phải đặt ở ngoài cùng đầu tiên!",
+          "doHintSocratic": "Trước khi lồng IF, hãy viết ra thứ tự ưu tiên từ điều kiện chặn nghiêm ngặt nhất (điểm liệt `OR`/`MIN < 4`) rồi mới xét các bậc điểm từ cao xuống thấp; với VLOOKUP, kiểm tra đã khóa `$` cho `table_array` và đặt `FALSE` chưa?",
+          "anchorSummary": "Thứ tự nhánh trong IF lồng quyết định kết quả đánh giá; kết hợp `AND`/`OR`, `COUNTIF`/`SUMIF` và `VLOOKUP(..., FALSE)` + `IFERROR` tạo hệ thống phân loại dữ liệu chuẩn xác."
+        },
+        "ocean": {
+          "touch": "Ở độ sâu 145m, hệ thống phân hạng thiết bị tự động phải đánh dấu 'Không đạt chuẩn' nếu bất kỳ cảm biến nào vượt ngưỡng an toàn dù điểm trung bình tổng vẫn cao.",
+          "predictPrompt": "Mẫu đo có điểm tổng G2 = 7.5 nhưng chỉ số an toàn F2 = 3.5 (dưới mức liệt 4.0). Công thức `=IF(G2>=8, \"Tốt\", IF(G2>=5, \"Đạt\", IF(F2<4, \"Loại\", \"Loại\")))` trả về kết quả nào?",
+          "predictOptions": {
+            "A": "Trả về \"Loại\" vì F2 < 4 được kiểm tra ưu tiên",
+            "B": "Trả về \"Đạt\" vì nhánh IF(G2>=5) khớp trước và dừng luôn, không bao giờ chạy tới nhánh kiểm tra F2<4",
+            "C": "Báo lỗi #NAME? vì lồng quá 2 hàm IF",
+            "D": "Trả về FALSE vì hai điều kiện mâu thuẫn nhau"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "IF lồng dừng ngay tại nhánh thỏa mãn đầu tiên; muốn chặn điểm liệt hoặc ngưỡng nguy hiểm, phải đặt nhánh `F2<4` lên trước tiên.",
+          "doHintSocratic": "Kiểm tra thứ tự đánh giá điều kiện từ nhánh chặn an toàn cao nhất trước; với VLOOKUP kết hợp `LEFT`/`IFERROR`, xác minh kiểu dữ liệu khóa tra cứu có trùng nhau không.",
+          "anchorSummary": "Tại 145m, nắm cơ chế đánh giá tuần tự của IF và tra cứu chính xác VLOOKUP giúp phân loại hàng trăm bản ghi mà không sót ca biên."
+        }
+      },
+      "metaphorBreakpoint": {
+        "standard": {
+          "surfaceMetaphor": "Hàm IF lồng hoạt động như bảng quy định đọc song song tất cả các điều kiện rồi tự chọn quy tắc hợp lý nhất.",
+          "breakpointScenario": "Đặt nhánh `G2>=5` trước nhánh `F2<4` khiến máy trả về \"Đạt\" cho sinh viên bị điểm liệt mà không báo bất kỳ lỗi cú pháp nào — lỗi logic thầm lặng nguy hiểm nhất!",
+          "notionalMachine": "Hàm `IF(cond, t_val, f_val)` là cây quyết định đánh giá ngắn mạch tuần tự (sequential short-circuit evaluation); `VLOOKUP` tìm tuyến tính từ trên xuống trên cột trái nhất của `table_array` (khi `FALSE`) hoặc tìm nhị phân trên cột đã sắp xếp (khi `TRUE`)."
+        },
+        "ocean": {
+          "surfaceMetaphor": "Chuỗi hàm IF giống như người chấm điểm nhìn đồng thời mọi tiêu chí rồi tự ưu tiên điều kiện quan trọng hơn.",
+          "breakpointScenario": "Đặt nhánh điểm tổng trước nhánh cảnh báo an toàn khiến thiết bị lỗi vẫn lọt qua cổng kiểm duyệt với trạng thái \"Đạt\" mà Excel không báo lỗi.",
+          "notionalMachine": "Hàm `IF(cond, t_val, f_val)` là cây quyết định đánh giá ngắn mạch tuần tự (sequential short-circuit evaluation); `VLOOKUP` tìm tuyến tính từ trên xuống trên cột trái nhất của `table_array` (khi `FALSE`) hoặc tìm nhị phân trên cột đã sắp xếp (khi `TRUE`)."
+        }
+      },
+      "spacedRecall": {
+        "intervalsDays": [
+          1,
+          3,
+          7,
+          21
+        ],
+        "transferPrompt": {
+          "standard": "Viết lại công thức xếp loại học phần có điều kiện điểm liệt `MIN(D2:F2)<4` sao cho dù điểm trung bình đạt 9.0 nhưng có 1 thành phần dưới 4.0 vẫn trả về \"Học lại\".",
+          "ocean": "Chỉnh sửa công thức IF lồng sao cho điều kiện loại `MIN(D2:F2)<4` luôn được kiểm tra đầu tiên trước các bậc xếp hạng."
+        }
+      }
+    },
+    "ch1-07": {
+      "depthZone": "Z3",
+      "schulteLevel": "Relations",
+      "primmStage": "Modify-Make",
+      "beats": {
+        "standard": {
+          "touch": "Bảng dữ liệu bán hàng có 500 dòng giao dịch gồm Chi nhánh, Quý, Sản phẩm, Doanh thu và Tỷ suất lợi nhuận (%). Nếu vẽ chung một trục tung, đường tỷ suất 15% bị ép bẹp sát đáy 0 bên cạnh cột doanh thu 500 triệu.",
+          "predictPrompt": "Bạn tạo Pivot Table tổng hợp Doanh thu theo từng Chi nhánh. Sau đó bạn sửa số liệu một ô trong bảng nguồn gốc tăng thêm 50 triệu, nhưng nhìn sang Pivot Table thấy tổng doanh thu chưa hề đổi. Vì sao?",
+          "predictOptions": {
+            "A": "Pivot Table đã bị hỏng liên kết và phải xóa đi tạo lại từ đầu",
+            "B": "Pivot Table đọc từ bộ đệm Pivot Cache, cần bấm chuột phải chọn Refresh (Alt + F5) để nạp lại dữ liệu mới",
+            "C": "Excel không hỗ trợ sửa dữ liệu sau khi đã tạo Pivot Table",
+            "D": "Cần chuyển toàn bộ dữ liệu nguồn sang định dạng Text"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "Khác với công thức ô cập nhật tức thì, Pivot Table làm việc trên bản sao đệm trong bộ nhớ (Pivot Cache) để tính toán nhanh, nên cần bấm Refresh sau khi dữ liệu nguồn thay đổi.",
+          "doHintSocratic": "Với hai đại lượng khác hẳn đơn vị đo (ví dụ Triệu đồng và %), hãy chọn Combo Chart và bật Secondary Axis cho chuỗi đường. Trước khi tạo Pivot Table, hãy chuyển bảng nguồn thành Excel Table (Ctrl + T) để dễ mở rộng.",
+          "anchorSummary": "Chọn đúng loại biểu đồ theo mục tiêu phân tích (Cột so sánh, Đường xu hướng, Combo + Secondary Axis cho 2 đơn vị) và tận dụng Pivot Table + Slicer để tổng hợp đa chiều nhanh chóng."
+        },
+        "ocean": {
+          "touch": "Ở độ sâu 170m, bảng khảo sát gồm 500 bản ghi cần tổng hợp nhanh theo từng khu vực và vẽ chung biểu đồ Doanh số/Sản lượng (hàng trăm) với Nhiệt độ nước (12–28°C).",
+          "predictPrompt": "Sau khi cập nhật thêm số liệu đo mới vào bảng nguồn, bạn thấy bảng Pivot Table bên cạnh vẫn giữ nguyên con số cũ. Nguyên nhân kỹ thuật là gì?",
+          "predictOptions": {
+            "A": "Pivot Table đã bị hỏng liên kết và phải xóa đi tạo lại từ đầu",
+            "B": "Pivot Table đọc từ bộ đệm Pivot Cache, cần bấm chuột phải chọn Refresh (Alt + F5) để nạp lại dữ liệu mới",
+            "C": "Excel không hỗ trợ sửa dữ liệu sau khi đã tạo Pivot Table",
+            "D": "Cần chuyển toàn bộ dữ liệu nguồn sang định dạng Text"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "Pivot Table tính toán qua lớp Pivot Cache trung gian; khi bảng nguồn đổi số liệu, cần bấm Refresh (Alt + F5) để làm mới bộ đệm.",
+          "doHintSocratic": "Chuyển vùng dữ liệu nguồn thành Excel Table (Ctrl + T) trước khi tạo Pivot Table để tự mở rộng dòng mới, và bật Secondary Axis trên Combo Chart khi hai chuỗi khác đơn vị.",
+          "anchorSummary": "Tại 170m, Pivot Table + Slicer và Combo Chart hai trục tung biến hàng trăm dòng số liệu thô thành bảng điều khiển trực quan chỉ trong vài phút."
+        }
+      },
+      "metaphorBreakpoint": {
+        "standard": {
+          "surfaceMetaphor": "Pivot Table hoạt động hệt như hàm SUM tự động cập nhật ngay lập tức mỗi khi gõ đổi một số trong bảng nguồn.",
+          "breakpointScenario": "Sửa bảng nguồn hoặc thêm 10 dòng mới vào cuối bảng mà quên bấm Refresh (hoặc vùng nguồn không phải Table) khiến báo cáo và biểu đồ hiển thị số liệu cũ sai lệch.",
+          "notionalMachine": "Pivot Table là truy vấn tổng hợp (Group-By + Aggregation) chạy trên bộ nhớ đệm Pivot Cache tách khỏi bảng nguồn; biểu đồ ánh xạ các chuỗi dữ liệu lên hệ tọa độ trục chính/trục phụ độc lập."
+        },
+        "ocean": {
+          "surfaceMetaphor": "Pivot Table như màn hình cảm biến gắn trực tiếp vào bảng gốc, sửa một con số là lập tức nhảy số theo.",
+          "breakpointScenario": "Thêm bản ghi khảo sát mới bên dưới bảng nguồn nhưng Pivot Table vẫn báo tổng cũ vì phạm vi nguồn cố định và Pivot Cache chưa được Refresh.",
+          "notionalMachine": "Pivot Table là truy vấn tổng hợp (Group-By + Aggregation) chạy trên bộ nhớ đệm Pivot Cache tách khỏi bảng nguồn; biểu đồ ánh xạ các chuỗi dữ liệu lên hệ tọa độ trục chính/trục phụ độc lập."
+        }
+      },
+      "spacedRecall": {
+        "intervalsDays": [
+          1,
+          3,
+          7,
+          21
+        ],
+        "transferPrompt": {
+          "standard": "Khi nào KHÔNG nên dùng biểu đồ tròn (Pie Chart) mà nên chuyển sang biểu đồ cột ngang (Bar Chart)? Nêu ít nhất 2 tình huống cụ thể.",
+          "ocean": "Vì sao không nên dùng biểu đồ tròn (Pie Chart) để biểu diễn 12 khu vực đo có tỷ lệ xấp xỉ nhau hoặc chuỗi dữ liệu theo 12 tháng?"
+        }
+      }
+    },
+    "ch1-08": {
+      "depthZone": "Z2",
+      "schulteLevel": "Macro Structure",
+      "primmStage": "Modify-Make",
+      "beats": {
+        "standard": {
+          "touch": "Nhóm làm slide bảo vệ đồ án 25 trang, đến sát giờ báo cáo giảng viên yêu cầu đổi logo khoa và phông chữ tiêu đề — sửa tay từng slide vừa mất thời gian vừa bỏ sót vài trang.",
+          "predictPrompt": "Bạn mở View → Slide Master, chèn logo vào một Layout con (ví dụ Title and Content) thay vì Master lớn trên cùng (Slide Master #1). Logo đó sẽ xuất hiện ở đâu?",
+          "predictOptions": {
+            "A": "Xuất hiện trên tất cả mọi slide kể cả Title Slide và Section Header",
+            "B": "Chỉ xuất hiện trên các slide sử dụng đúng layout 'Title and Content'",
+            "C": "Không xuất hiện ở bất kỳ slide nào ngoài chế độ chỉnh sửa Master",
+            "D": "Tự động nhân đôi hai logo trên mọi slide"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "Slide Master hoạt động theo cấu trúc kế thừa cha–con: đặt ở Master gốc (#1) sẽ áp xuống toàn bộ layout con; đặt ở một Layout cụ thể chỉ áp dụng cho slide dùng layout đó.",
+          "doHintSocratic": "Áp dụng quy tắc 1-6-6 (1 ý chính/slide, ≤ 6 dòng, ≤ 6 từ/dòng), dùng Slide Master để khóa font/màu/logo nhất quán, kiểm tra độ tương phản chữ–nền và đặt lời dẫn chi tiết vào Speaker Notes.",
+          "anchorSummary": "Slide là phương tiện hỗ trợ trực quan cho người nói, không phải văn bản đọc thay; Slide Master quản trị kế thừa thiết kế toàn bộ bài thuyết trình."
+        },
+        "ocean": {
+          "touch": "Chạm mốc 200m cuối Tầng Mặt Trời, nhóm thám hiểm cần thiết kế bộ slide báo cáo chuyên nghiệp đồng bộ nhận diện, dễ đọc ở hội trường và chuyển cảnh mượt bằng Morph.",
+          "predictPrompt": "Trong Slide Master, bạn đặt huy hiệu vào layout con 'Title and Content' thay vì slide Master gốc ở trên cùng. Huy hiệu sẽ hiện trên những slide nào?",
+          "predictOptions": {
+            "A": "Xuất hiện trên tất cả mọi slide kể cả Title Slide và Section Header",
+            "B": "Chỉ xuất hiện trên các slide sử dụng đúng layout 'Title and Content'",
+            "C": "Không xuất hiện ở bất kỳ slide nào ngoài chế độ chỉnh sửa Master",
+            "D": "Tự động nhân đôi hai logo trên mọi slide"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "Cơ chế kế thừa cha–con của Slide Master quy định: thay đổi ở Master #1 truyền xuống mọi layout, còn đặt ở layout con chỉ áp cho các slide gắn layout đó.",
+          "doHintSocratic": "Rút gọn văn bản dài vào Speaker Notes, giữ tối đa 1 ý chính/slide với độ tương phản rõ nét, đồng bộ nhận diện bằng Slide Master và thử hiệu ứng Morph giữa 2 slide liền kề.",
+          "anchorSummary": "Vượt mốc 200m, Slide Master và nguyên tắc tối giản thông tin giúp truyền đạt kết quả thuyết phục mà không gây quá tải thị giác cho khán giả."
+        }
+      },
+      "metaphorBreakpoint": {
+        "standard": {
+          "surfaceMetaphor": "Slide thuyết trình giống như trang văn bản Word phóng to: càng chép đủ chữ từ báo cáo lên slide thì càng đỡ quên ý khi trình bày.",
+          "breakpointScenario": "Nhồi kín chữ khiến khán giả phải đọc thay vì nghe (hiệu ứng dư thừa trong Lý thuyết Tải Nhận thức), làm giảm mạnh khả năng ghi nhớ và phá vỡ tương tác thuyết trình.",
+          "notionalMachine": "PowerPoint tổ chức thiết kế theo mô hình kế thừa hướng đối tượng (Master → Layout → Slide Instance), tách kênh hiển thị thị giác (Slide) khỏi kịch bản lời nói (Speaker Notes)."
+        },
+        "ocean": {
+          "surfaceMetaphor": "Mỗi slide giống như bảng thông báo chi tiết, cần đưa trọn đoạn báo cáo lên màn chiếu để người xem tự đọc.",
+          "breakpointScenario": "Slide chật chữ và tương phản kém khiến cả hội trường không đọc kịp lẫn không nghe trọn bài báo cáo thám hiểm.",
+          "notionalMachine": "PowerPoint tổ chức thiết kế theo mô hình kế thừa hướng đối tượng (Master → Layout → Slide Instance), tách kênh hiển thị thị giác (Slide) khỏi kịch bản lời nói (Speaker Notes)."
+        }
+      },
+      "spacedRecall": {
+        "intervalsDays": [
+          1,
+          3,
+          7,
+          21
+        ],
+        "transferPrompt": {
+          "standard": "Một slide đang chứa đoạn văn dài 120 từ mô tả 4 bước quy trình. Hãy đề xuất cách tái cấu trúc slide đó theo quy tắc 1-6-6 và phân tách phần nào vào Speaker Notes.",
+          "ocean": "Biến một slide dày đặc 120 từ về quy trình 4 bước khảo sát thành bố cục trực quan đạt chuẩn 1-6-6 + Speaker Notes."
+        }
+      }
+    },
+    "ch2-01": {
+      "depthZone": "Z1",
+      "schulteLevel": "Atoms",
+      "primmStage": "Pre-code",
+      "beats": {
+        "standard": {
+          "touch": "Nhiều người thắc mắc vì sao nâng cấp SSD dung lượng 2 TB nhưng mở 30 tab trình duyệt vẫn giật lag, trong khi nâng cấp thêm RAM lại mượt lên rõ rệt.",
+          "predictPrompt": "Trong chu kỳ lệnh Fetch – Decode – Execute của kiến trúc Von Neumann, nếu một chương trình đang chạy bị mất điện đột ngột (không có pin dự phòng), dữ liệu nằm ở bộ phận nào sau đây bị mất ngay lập tức?",
+          "predictOptions": {
+            "A": "Tệp đã lưu trên ổ cứng SSD/NVMe",
+            "B": "Chương trình firmware khởi động lưu trong ROM/UEFI",
+            "C": "Dữ liệu và tiến trình đang mở trên RAM và Thanh ghi CPU (Registers)",
+            "D": "Tệp đã tải lên ổ đĩa sao lưu ngoài"
+          },
+          "predictCorrect": "C",
+          "predictExplain": "RAM và thanh ghi CPU là bộ nhớ khả biến (Volatile) cần duy trì nguồn điện để giữ trạng thái bit; khi mất điện chỉ dữ liệu đã ghi xuống bộ nhớ không khả biến (SSD/HDD/ROM) mới còn.",
+          "doHintSocratic": "Mở Task Manager → tab Performance (hoặc bài thực hành TH-OS01) để quan sát đồng thời tốc độ xung CPU, số nhân/luồng, dung lượng RAM đang dùng và độ trễ ổ đĩa.",
+          "anchorSummary": "Kiến trúc Von Neumann lưu chung lệnh và dữ liệu trong bộ nhớ chính; CPU thực thi tuần tự chu kỳ Fetch–Decode–Execute thông qua hệ thống Bus và phân cấp bộ nhớ."
+        },
+        "ocean": {
+          "touch": "Lặn xuống 300m (Tầng Ánh Sáng Yếu), bạn nhìn xuyên qua lớp ứng dụng để thấy cỗ máy Von Neumann bên dưới: CPU, RAM, bộ lưu trữ và các tuyến Bus phối hợp ra sao.",
+          "predictPrompt": "Khi nguồn điện hệ thống máy tính bị ngắt đột ngột giữa chu kỳ Fetch – Decode – Execute, dữ liệu đang lưu ở thành phần nào sẽ biến mất hoàn toàn?",
+          "predictOptions": {
+            "A": "Tệp đã lưu trên ổ cứng SSD/NVMe",
+            "B": "Chương trình firmware khởi động lưu trong ROM/UEFI",
+            "C": "Dữ liệu và tiến trình đang mở trên RAM và Thanh ghi CPU (Registers)",
+            "D": "Tệp đã tải lên ổ đĩa sao lưu ngoài"
+          },
+          "predictCorrect": "C",
+          "predictExplain": "RAM và Registers là bộ nhớ khả biến (Volatile) nên mất sạch khi ngắt điện; dữ liệu phải được ghi xuống bộ nhớ không khả biến (SSD/ROM) mới bền vững.",
+          "doHintSocratic": "Soi bảng điều khiển phần cứng trong Task Manager (TH-OS01): phân biệt rõ tốc độ (Cache > RAM > SSD) và dung lượng (SSD > RAM > Cache) theo kim tự tháp bộ nhớ.",
+          "anchorSummary": "Ở 300m, nắm vững chu kỳ Fetch–Decode–Execute và phân cấp bộ nhớ (Registers → Cache → RAM → SSD) giải thích tận gốc mọi hiện tượng nghẽn hiệu năng máy tính."
+        }
+      },
+      "metaphorBreakpoint": {
+        "standard": {
+          "surfaceMetaphor": "CPU là 'bộ não' tự đọc trực tiếp tệp từ ổ cứng SSD để xử lý, còn RAM chỉ là kho lưu phụ trợ.",
+          "breakpointScenario": "Thực tế CPU không thực thi trực tiếp chương trình nằm trên SSD/HDD; mọi lệnh và dữ liệu phải nạp qua Bus vào RAM rồi lên Cache/Registers — nếu thiếu RAM, HĐH phải tráo trang xuống ổ đĩa (paging/swap) làm máy chậm hàng chục lần.",
+          "notionalMachine": "Máy Von Neumann gồm CU + ALU + Registers giao tiếp với RAM qua Address/Data/Control Bus; CPU chỉ chạy vòng lặp Fetch (nạp lệnh theo Program Counter) → Decode → Execute trên dữ liệu nằm trong phân cấp bộ nhớ."
+        },
+        "ocean": {
+          "surfaceMetaphor": "Ổ cứng giống như kho chứa còn CPU lấy thẳng từng tệp từ ổ cứng để tính toán ngay lập tức.",
+          "breakpointScenario": "Nâng ổ SSD dung lượng lớn gấp 4 lần nhưng thiếu RAM vẫn làm hệ thống nghẽn cổ chai vì CPU luôn phải chờ nạp dữ liệu qua nút thắt bộ nhớ chính.",
+          "notionalMachine": "Máy Von Neumann gồm CU + ALU + Registers giao tiếp với RAM qua Address/Data/Control Bus; CPU chỉ chạy vòng lặp Fetch (nạp lệnh theo Program Counter) → Decode → Execute trên dữ liệu nằm trong phân cấp bộ nhớ."
+        }
+      },
+      "spacedRecall": {
+        "intervalsDays": [
+          1,
+          3,
+          7,
+          21
+        ],
+        "transferPrompt": {
+          "standard": "Giải thích tại sao một máy tính có 16 GB RAM + 512 GB SSD thường chạy đa nhiệm mượt hơn máy có 4 GB RAM + 2 TB HDD khi mở cùng lúc IDE, Excel và trình duyệt.",
+          "ocean": "So sánh vai trò của Cache, RAM và SSD khi trạm tính toán phải xử lý đồng thời nhiều luồng dữ liệu lớn."
+        }
+      }
+    },
+    "ch2-02": {
+      "depthZone": "Z2",
+      "schulteLevel": "Atoms",
+      "primmStage": "Predict-Run-Investigate",
+      "beats": {
+        "standard": {
+          "touch": "Bạn mua ổ cứng gắn nhãn '1 TB' ngoài vỏ hộp nhưng khi cắm vào Windows lại chỉ thấy hiển thị khoảng '931 GB' — liệu nhà sản xuất có bán thiếu dung lượng?",
+          "predictPrompt": "Một tệp văn bản chỉ chứa chữ `A` (mã ASCII 65) chiếm 1 byte trong UTF-8, còn một ký tự tiếng Việt có dấu như `ế` chiếm nhiều hơn 1 byte (3 byte trong UTF-8). Nếu mở tệp UTF-8 chứa chữ `ế` bằng phần mềm giải mã nhầm theo bảng mã Windows-1252 (1 byte/ký tự), điều gì xảy ra?",
+          "predictOptions": {
+            "A": "Tệp bị tự động xóa mất toàn bộ nội dung",
+            "B": "Xuất hiện chuỗi ký tự lạ vỡ chữ (Mojibake) như `áº¿` vì 3 byte của UTF-8 bị tách giải mã thành 3 ký tự riêng lẻ",
+            "C": "Chữ tự động mất dấu nhưng vẫn đọc đúng nguyên âm",
+            "D": "Máy tính không thể mở tệp và báo lỗi phần cứng RAM"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "Cùng một chuỗi bit/byte nhưng áp sai quy ước giải mã (Encoding) sẽ tạo ra các ký tự hoàn toàn khác (Mojibake). Dữ liệu số luôn bằng Chuỗi bit + Quy ước kiểu/mã hóa.",
+          "doHintSocratic": "Thử tự quy đổi tay: `1 TB (SI) = 10^12 byte`, chia cho `1024^3` (chuẩn nhị phân GiB mà Windows hiển thị dưới nhãn 'GB') xem có ra đúng ~931.32 không!",
+          "anchorSummary": "Mọi thông tin (số, chữ, ảnh, âm thanh) đều biểu diễn bằng bit 0/1; cần phân biệt chuẩn SI (1000) vs IEC (1024) và thống nhất bảng mã UTF-8 để tránh lỗi hiển thị tiếng Việt."
+        },
+        "ocean": {
+          "touch": "Ở độ sâu 440m, mọi con số, văn bản tiếng Việt và hình ảnh đều thu gọn về chuỗi đèn tín hiệu 0/1; giải mã bí ẩn ổ 1 TB chỉ hiện 931 GiB và lỗi vỡ font chữ.",
+          "predictPrompt": "Một tệp ghi chú mã hóa UTF-8 chứa từ tiếng Việt có dấu được mở bằng trình đọc mặc định dùng bảng mã 1-byte (ANSI/Windows-1252). Màn hình sẽ hiển thị hiện tượng gì?",
+          "predictOptions": {
+            "A": "Tệp bị tự động xóa mất toàn bộ nội dung",
+            "B": "Xuất hiện chuỗi ký tự lạ vỡ chữ (Mojibake) như `áº¿` vì 3 byte của UTF-8 bị tách giải mã thành 3 ký tự riêng lẻ",
+            "C": "Chữ tự động mất dấu nhưng vẫn đọc đúng nguyên âm",
+            "D": "Máy tính không thể mở tệp và báo lỗi phần cứng RAM"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "Ba byte biểu diễn chữ `ế` trong UTF-8 bị trình đọc 1-byte bẻ rời thành 3 ký tự lạ (Mojibake) — minh chứng rằng chuỗi bit chỉ có nghĩa khi đi đúng bảng mã.",
+          "doHintSocratic": "Kiểm tra phép chia `10^12 / 2^30 ≈ 931.32` để giải mã chuẩn SI (KB/MB/GB hệ 1000) vs IEC (KiB/MiB/GiB hệ 1024) và thử chuyển đổi thập phân ↔ nhị phân ↔ thập lục phân.",
+          "anchorSummary": "Tại 440m, nắm nguyên lý 'Thông tin = Chuỗi bit + Quy ước giải mã' giúp giải thích chuẩn xác nhị phân, Hex, SI/IEC và UTF-8."
+        }
+      },
+      "metaphorBreakpoint": {
+        "standard": {
+          "surfaceMetaphor": "Một ký tự văn bản hay một con số luôn lưu cố định đúng 1 ngăn nhớ duy nhất và máy tính tự biết đó là chữ gì.",
+          "breakpointScenario": "Trạng thái `0` vẫn là một giá trị bit hợp lệ (không phải trống); cùng chuỗi `01000001` có thể là số nguyên `65`, ký tự `'A'` hay một phần màu pixel tùy kiểu dữ liệu/bảng mã.",
+          "notionalMachine": "Máy tính chỉ lưu chuỗi bit nhị phân thuần túy; ý nghĩa (số nguyên bù hai, số thực IEEE 754, ký tự UTF-8 nhiều byte, điểm ảnh RGB) hoàn toàn phụ thuộc vào ngữ nghĩa kiểu và bộ giải mã."
+        },
+        "ocean": {
+          "surfaceMetaphor": "Đèn hiệu nhị phân 0/1 giống như các bóng đèn sáng–tắt: số 0 nghĩa là 'trống rỗng', và mỗi ký tự luôn chỉ cần 1 bóng đèn cố định.",
+          "breakpointScenario": "Cũng chuỗi 8 bit `01000001`, nhưng mở bằng bộ giải mã số lại ra `65`, mở bằng bảng ASCII ra `'A'`, còn sai bảng mã UTF-8 gây vỡ tiếng Việt hàng loạt.",
+          "notionalMachine": "Máy tính chỉ lưu chuỗi bit nhị phân thuần túy; ý nghĩa (số nguyên bù hai, số thực IEEE 754, ký tự UTF-8 nhiều byte, điểm ảnh RGB) hoàn toàn phụ thuộc vào ngữ nghĩa kiểu và bộ giải mã."
+        }
+      },
+      "spacedRecall": {
+        "intervalsDays": [
+          1,
+          3,
+          7,
+          21
+        ],
+        "transferPrompt": {
+          "standard": "Tại sao mã màu Web thường viết bằng hệ thập lục phân (Hex) dạng `#1E3A5F` gồm 6 ký tự thay vì viết chuỗi 24 bit nhị phân?",
+          "ocean": "Giải thích mối liên hệ giữa 1 ký tự hệ thập lục phân (Hex) và đúng 4 bit nhị phân khi biểu diễn màu đại dương `#0EA5E9`."
+        }
+      }
+    },
+    "ch2-03": {
+      "depthZone": "Z2",
+      "schulteLevel": "Blocks",
+      "primmStage": "Predict-Run-Investigate",
+      "beats": {
+        "standard": {
+          "touch": "Máy tính chỉ có 4 nhân CPU nhưng trong Task Manager lại thấy hơn 120 tiến trình (Processes) đang hoạt động đồng thời — hệ điều hành điều phối bằng cách nào?",
+          "predictPrompt": "Trên máy tính có 1 ứng dụng bị treo (Not Responding) ăn 99% CPU, bạn mở Task Manager chọn 'End Task' cho tiến trình đó. Tại sao các ứng dụng khác đang mở vẫn tiếp tục chạy bình thường mà không bị sập theo?",
+          "predictOptions": {
+            "A": "Mỗi ứng dụng chạy trên một ổ cứng vật lý khác nhau",
+            "B": "Hệ điều hành (Kernel) cô lập không gian bộ nhớ ảo riêng cho từng tiến trình (Process Isolation)",
+            "C": "Task Manager tự động khởi động lại CPU mà người dùng không biết",
+            "D": "Windows không cho phép hai ứng dụng dùng chung CPU"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "Kernel của hệ điều hành cấp phát không gian địa chỉ bộ nhớ ảo độc lập cho mỗi tiến trình; nhờ cơ chế cô lập này, lỗi hoặc việc kết thúc một tiến trình không làm hỏng vùng nhớ tiến trình khác.",
+          "doHintSocratic": "Mở Task Manager → Details/Processes (bài TH-OS01): quan sát sự khác nhau giữa Process (có PID riêng) và số lượng Thread bên trong một tiến trình như trình duyệt web.",
+          "anchorSummary": "Hệ điều hành (Kernel + Shell) là cầu nối quản lý CPU, RAM và thiết bị ngoại vi, tạo ảo giác chạy song song nhờ lập lịch chia thời gian (Time-Slicing) và bộ nhớ ảo."
+        },
+        "ocean": {
+          "touch": "Ở độ sâu 580m, Hệ điều hành đóng vai trò trung tâm điều phối tài nguyên: làm sao 4 nhân CPU gánh hơn 100 tiến trình mà người dùng vẫn cảm giác mọi ứng dụng chạy song song?",
+          "predictPrompt": "Một tiến trình phân tích bị treo ăn 99% CPU và bị buộc dừng qua Task Manager, nhưng các ứng dụng khác trên hệ thống vẫn an toàn. Cơ chế nào của HĐH bảo vệ điều này?",
+          "predictOptions": {
+            "A": "Mỗi ứng dụng chạy trên một ổ cứng vật lý khác nhau",
+            "B": "Hệ điều hành (Kernel) cô lập không gian bộ nhớ ảo riêng cho từng tiến trình (Process Isolation)",
+            "C": "Task Manager tự động khởi động lại CPU mà người dùng không biết",
+            "D": "Windows không cho phép hai ứng dụng dùng chung CPU"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "Nhân HĐH (Kernel) tạo không gian bộ nhớ ảo tách biệt cho từng tiến trình nên dừng một tiến trình treo không làm đổ vỡ các tiến trình còn lại.",
+          "doHintSocratic": "Kiểm tra cột PID, CPU, Memory trong Task Manager (TH-OS01): phân biệt vai trò của nhân Kernel (điều phối phần cứng) với Shell (giao diện tiếp nhận lệnh người dùng).",
+          "anchorSummary": "Ở 580m, hiểu rõ Kernel, Process/Thread, chuyển ngữ cảnh (Context Switch) và bộ nhớ ảo giúp chẩn đoán nhanh nguyên nhân máy chậm hoặc treo ứng dụng."
+        }
+      },
+      "metaphorBreakpoint": {
+        "standard": {
+          "surfaceMetaphor": "Máy tính chạy thật sự đồng thời cả 100 chương trình cùng một khoảnh khắc trên cùng một nhân CPU.",
+          "breakpointScenario": "Tại mỗi thời điểm vi mô, 1 nhân CPU chỉ thực thi đúng 1 luồng lệnh; HĐH liên tục chuyển ngữ cảnh (Context Switch) hàng trăm lần mỗi giây để chia lát thời gian — khi quá nhiều tiến trình tranh RAM gây Thrashing, máy sẽ đơ cứng.",
+          "notionalMachine": "Kernel vận hành bộ lập lịch ưu tiên (Preemptive Scheduler) cấp các lát thời gian CPU cho từng Thread, đồng thời ánh xạ không gian bộ nhớ ảo của mỗi Process sang khung trang RAM vật lý qua bảng trang (Page Table)."
+        },
+        "ocean": {
+          "surfaceMetaphor": "Các tiến trình như cả trăm tàu con chạy song song cùng lúc trên 1 đường ray duy nhất.",
+          "breakpointScenario": "Khi RAM cạn và HĐH phải liên tục tráo dữ liệu giữa RAM và ổ đĩa (Thrashing), thời gian chuyển ngữ cảnh lấn át thời gian tính toán khiến toàn hệ thống khựng lại.",
+          "notionalMachine": "Kernel vận hành bộ lập lịch ưu tiên (Preemptive Scheduler) cấp các lát thời gian CPU cho từng Thread, đồng thời ánh xạ không gian bộ nhớ ảo của mỗi Process sang khung trang RAM vật lý qua bảng trang (Page Table)."
+        }
+      },
+      "spacedRecall": {
+        "intervalsDays": [
+          1,
+          3,
+          7,
+          21
+        ],
+        "transferPrompt": {
+          "standard": "Phân biệt sự khác nhau cốt lõi giữa tiến trình (Process) và luồng (Thread) về mặt chia sẻ bộ nhớ khi một trình duyệt mở nhiều tab.",
+          "ocean": "Vì sao các trình duyệt hiện đại tách mỗi tab thành một Process riêng thay vì nhét tất cả vào chung 1 Process nhiều Thread?"
+        }
+      }
+    },
+    "ch2-04": {
+      "depthZone": "Z2",
+      "schulteLevel": "Blocks",
+      "primmStage": "Predict-Run-Investigate",
+      "beats": {
+        "standard": {
+          "touch": "Bạn chép tệp video thuyết trình dung lượng 5.2 GB vào USB còn trống tới 28 GB nhưng hệ điều hành vẫn báo lỗi 'The file is too large for the destination file system'.",
+          "predictPrompt": "Chiếc USB 32 GB còn trống 28 GB đang định dạng FAT32. Bạn sao chép một tệp sao lưu `.zip` nặng 4.8 GB vào USB đó. Điều gì xảy ra và cần định dạng lại sang hệ thống tệp nào để vừa chép được tệp > 4 GB vừa tương thích tốt cả Windows và macOS?",
+          "predictOptions": {
+            "A": "Giữ nguyên FAT32 và nén tệp thành .rar vì FAT32 không giới hạn kích thước tệp",
+            "B": "Chép thất bại do FAT32 giới hạn tối đa 4 GB/tệp; nên định dạng sang exFAT",
+            "C": "Chép thành công nhưng tự cắt mất 0.8 GB cuối tệp",
+            "D": "Đổi tên tệp ngắn dưới 8 ký tự là chép được ngay"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "FAT32 dùng trường 32-bit lưu kích thước tệp nên bị trần tối đa 4 GB - 1 byte mỗi tệp. exFAT bỏ giới hạn này và được hỗ trợ đọc/ghi gốc trên cả Windows lẫn macOS (trong khi NTFS mặc định chỉ đọc trên macOS).",
+          "doHintSocratic": "Kiểm tra cây thư mục trong bài TH-OS02: đặt tên tệp không dấu, không khoảng trắng (`CSE122_C2_TH-OS02_MSSV`), phân biệt đường dẫn tuyệt đối (từ gốc `C:\\` hoặc `/`) với đường dẫn tương đối (`./`, `../`).",
+          "anchorSummary": "Hệ thống tệp (NTFS, exFAT, APFS, ext4) quản lý cây thư mục, siêu dữ liệu và quyền truy cập; chọn đúng File System và quy ước đặt tên giúp tránh mất dữ liệu khi trao đổi đa nền tảng."
+        },
+        "ocean": {
+          "touch": "Ở độ sâu 720m, bạn cần sao chép gói dữ liệu 5.2 GB sang ổ USB còn trống 28 GB nhưng hệ thống từ chối — thủ phạm nằm ở định dạng Hệ thống tệp (File System).",
+          "predictPrompt": "Ổ USB 32 GB định dạng FAT32 còn trống 28 GB từ chối nhận tệp dữ liệu 4.8 GB. Hệ thống tệp nào khắc phục giới hạn 4 GB mà vẫn đọc/ghi tốt trên cả Windows và macOS?",
+          "predictOptions": {
+            "A": "Giữ nguyên FAT32 và nén tệp thành .rar vì FAT32 không giới hạn kích thước tệp",
+            "B": "Chép thất bại do FAT32 giới hạn tối đa 4 GB/tệp; nên định dạng sang exFAT",
+            "C": "Chép thành công nhưng tự cắt mất 0.8 GB cuối tệp",
+            "D": "Đổi tên tệp ngắn dưới 8 ký tự là chép được ngay"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "FAT32 bị giới hạn 4 GB mỗi tệp; chuyển sang exFAT cho phép lưu tệp dung lượng lớn đồng thời tương thích hai chiều Windows – macOS.",
+          "doHintSocratic": "Khi tổ chức kho lưu trữ ở bài TH-OS02, kiểm tra chuẩn hệ thống tệp (NTFS cho ổ Windows, exFAT cho USB đa nền tảng, ext4 cho Linux) và quy tắc đường dẫn sạch.",
+          "anchorSummary": "Tại 720m, hiểu cấu trúc cây thư mục, đường dẫn tuyệt đối/tương đối và ranh giới FAT32/NTFS/exFAT giúp quản trị lưu trữ khoa học không bao giờ thất lạc tệp."
+        }
+      },
+      "metaphorBreakpoint": {
+        "standard": {
+          "surfaceMetaphor": "Đổi đuôi mở rộng một tệp từ `.jpg` sang `.pdf` sẽ tự động chuyển đổi định dạng ảnh sang tài liệu PDF.",
+          "breakpointScenario": "Đổi `.jpg` thành `.pdf` không thay đổi một byte nào bên trong nội dung tệp — trình đọc PDF sẽ báo tệp hỏng vì chữ ký đầu tệp (Magic Bytes) vẫn là JPEG!",
+          "notionalMachine": "Hệ thống tệp tách bảng chỉ mục siêu dữ liệu (MFT/Inode chứa tên, quyền, con trỏ khối đĩa) khỏi các khối dữ liệu vật lý; phần mở rộng tên tệp chỉ là gợi ý liên kết ứng dụng, không quyết định cấu trúc nhị phân bên trong."
+        },
+        "ocean": {
+          "surfaceMetaphor": "Đuôi tệp (`.jpg`, `.pdf`) chính là bản chất nội dung bên trong tệp, chỉ cần sửa tên đuôi là đổi được định dạng.",
+          "breakpointScenario": "Đổi tên tệp ảnh sang `.pdf` khiến phần mềm đọc PDF báo lỗi ngay vì cấu trúc byte thực tế bên trong không hề bị chuyển đổi.",
+          "notionalMachine": "Hệ thống tệp tách bảng chỉ mục siêu dữ liệu (MFT/Inode chứa tên, quyền, con trỏ khối đĩa) khỏi các khối dữ liệu vật lý; phần mở rộng tên tệp chỉ là gợi ý liên kết ứng dụng, không quyết định cấu trúc nhị phân bên trong."
+        }
+      },
+      "spacedRecall": {
+        "intervalsDays": [
+          1,
+          3,
+          7,
+          21
+        ],
+        "transferPrompt": {
+          "standard": "Khi xóa một tệp lớn trên máy tính và làm trống Recycle Bin, tại sao phần mềm khôi phục dữ liệu đôi khi vẫn lấy lại được tệp đó nếu ổ đĩa chưa ghi đè?",
+          "ocean": "Giải thích ở mức chỉ mục File System vì sao xóa nhanh (Delete) diễn ra gần như tức thì với một tệp nặng 10 GB."
+        }
+      }
+    },
+    "ch2-05": {
+      "depthZone": "Z3",
+      "schulteLevel": "Relations",
+      "primmStage": "Modify-Make",
+      "beats": {
+        "standard": {
+          "touch": "Bạn cần đổi tên, lọc và tổng hợp báo cáo từ 300 tệp `.log` nằm trong một thư mục dự án — thao tác kéo thả chuột trên GUI tốn hàng giờ và dễ sót, còn trên CLI chỉ cần 1 dòng lệnh có ký tự đại diện `*` và đường ống `|`.",
+          "predictPrompt": "Trong PowerShell/Bash, tệp `summary.txt` đang chứa 5 dòng dữ liệu cũ. Bạn chạy lệnh `echo \"Done\" > summary.txt` (dùng một dấu `>` thay vì hai dấu `>>`). Nội dung tệp `summary.txt` sau lệnh này là gì?",
+          "predictOptions": {
+            "A": "Giữ nguyên 5 dòng cũ và nối thêm dòng \"Done\" vào cuối tệp",
+            "B": "Ghi đè toàn bộ 5 dòng cũ, tệp chỉ còn duy nhất dòng \"Done\"",
+            "C": "Báo lỗi không cho ghi vì tệp đã tồn tại",
+            "D": "Tạo tệp mới tên `summary_2.txt` để tránh mất dữ liệu"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "Toán tử chuyển hướng `>` luôn tạo mới hoặc cắt trắng rồi ghi đè toàn bộ tệp đích; muốn giữ dữ liệu cũ và nối thêm vào cuối bắt buộc phải dùng `>>`.",
+          "doHintSocratic": "Trước khi chạy lệnh xóa/di chuyển có wildcard (`*`), hãy chạy thử với `ls`/`dir` trước để xác nhận danh sách tệp khớp; nhớ sự khác nhau giữa `>` (ghi đè) và `>>` (nối thêm).",
+          "anchorSummary": "CLI biến các thao tác lặp lại thành chuỗi lệnh tái sử dụng được nhờ 3 sức mạnh cốt lõi: Wildcards (`*`, `?`), Chuyển hướng (`>`, `>>`) và Đường ống (`|`)."
+        },
+        "ocean": {
+          "touch": "Ở độ sâu 860m, giao diện dòng lệnh (CLI) cho phép điều khiển hàng trăm tệp nhật ký tức thì bằng ký tự đại diện `*`, đường ống Pipe `|` và chuyển hướng `>`.",
+          "predictPrompt": "Tệp nhật ký `dive.log` đang có 5 dòng lịch sử. Bạn chạy `echo \"OK\" > dive.log` với một dấu `>` duy nhất. Điều gì xảy ra với 5 dòng cũ?",
+          "predictOptions": {
+            "A": "Giữ nguyên 5 dòng cũ và nối thêm dòng \"Done\" vào cuối tệp",
+            "B": "Ghi đè toàn bộ 5 dòng cũ, tệp chỉ còn duy nhất dòng \"Done\"",
+            "C": "Báo lỗi không cho ghi vì tệp đã tồn tại",
+            "D": "Tạo tệp mới tên `summary_2.txt` để tránh mất dữ liệu"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "Dấu `>` ghi đè hoàn toàn tệp đích làm mất 5 dòng nhật ký cũ; phải dùng `>>` (append) để nối thêm dòng mới vào cuối tệp.",
+          "doHintSocratic": "Trong bài TH-OS03, luôn kiểm thử bộ lọc wildcard bằng lệnh liệt kê trước khi thực thi ghi/di chuyển, và ghép hai lệnh nhỏ bằng Pipe `|` thay vì tạo tệp tạm thủ công.",
+          "anchorSummary": "Tại 860m, làm chủ CLI cùng bộ ba Wildcard – Redirect – Pipe giúp tự động hóa thao tác hệ thống nhanh và chính xác vượt xa giao diện đồ họa."
+        }
+      },
+      "metaphorBreakpoint": {
+        "standard": {
+          "surfaceMetaphor": "Cửa sổ dòng lệnh chỉ là phiên bản chữ đen trắng cũ kỹ làm lại những nút bấm có sẵn trên giao diện chuột.",
+          "breakpointScenario": "GUI buộc thực hiện từng thao tác rời rạc thủ công, còn CLI cho phép ghép nối luồng dữ liệu chuẩn (stdin → stdout → stderr) qua Pipe `|` để tự động hóa xử lý hàng nghìn tệp chỉ trong 1 giây.",
+          "notionalMachine": "Mỗi lệnh CLI là một tiến trình nhận luồng chuẩn `stdin`, xuất kết quả qua `stdout` và báo lỗi qua `stderr`; Shell mở rộng wildcard và nối `stdout` lệnh trước vào `stdin` lệnh sau qua Pipe `|`."
+        },
+        "ocean": {
+          "surfaceMetaphor": "Terminal chỉ là bảng gõ lệnh thô sơ trước khi có chuột và cửa sổ đồ họa.",
+          "breakpointScenario": "Khi cần lọc hàng trăm tệp nhật ký và nối kết quả vào báo cáo tự động mỗi ngày, giao diện chuột không thể ghép luồng xử lý linh hoạt như đường ống CLI.",
+          "notionalMachine": "Mỗi lệnh CLI là một tiến trình nhận luồng chuẩn `stdin`, xuất kết quả qua `stdout` và báo lỗi qua `stderr`; Shell mở rộng wildcard và nối `stdout` lệnh trước vào `stdin` lệnh sau qua Pipe `|`."
+        }
+      },
+      "spacedRecall": {
+        "intervalsDays": [
+          1,
+          3,
+          7,
+          21
+        ],
+        "transferPrompt": {
+          "standard": "Giải thích sự khác nhau giữa hai lệnh: `dir *.txt > list.txt` và `dir *.txt >> list.txt` khi chạy liên tiếp 2 lần.",
+          "ocean": "Viết chuỗi 1 dòng lệnh dùng đường ống `|` và chuyển hướng `>>` để lọc các dòng chứa `ERROR` từ nhật ký rồi nối vào tệp báo cáo mà không xóa dữ liệu cũ."
+        }
+      }
+    },
+    "ch2-06": {
+      "depthZone": "Z3",
+      "schulteLevel": "Macro Structure",
+      "primmStage": "System Transfer",
+      "beats": {
+        "standard": {
+          "touch": "Một đoạn code chạy hoàn hảo trên máy sinh viên nhưng sang máy giảng viên chấm bài lại báo thiếu thư viện và sai phiên bản — bài toán kinh điển 'It works on my machine!' được giải quyết nhờ VM và Container.",
+          "predictPrompt": "Một đội phát triển cần chạy 10 dịch vụ Linux nhỏ độc lập trên cùng một máy chủ Linux có 8 GB RAM, yêu cầu khởi động mỗi dịch vụ trong chưa đầy 1 giây. Lựa chọn nào tối ưu tài nguyên hơn giữa 10 Máy ảo (VM) và 10 Container?",
+          "predictOptions": {
+            "A": "10 VM nhẹ hơn vì mỗi VM không cần hệ điều hành riêng",
+            "B": "10 Container nhẹ và khởi động nhanh hơn vì dùng chung nhân Kernel của máy chủ (Host OS), chỉ đóng gói ứng dụng và thư viện",
+            "C": "Hai giải pháp tốn đúng cùng một lượng RAM như nhau",
+            "D": "Container không thể chạy trên hệ điều hành Linux"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "Mỗi Máy ảo (VM) phải chạy một hệ điều hành khách (Guest OS) hoàn chỉnh trên lớp Hypervisor nên tốn nhiều RAM và mất hàng chục giây khởi động; Container chia sẻ chung Host Kernel nên siêu nhẹ và bật trong tích tắc.",
+          "doHintSocratic": "Hãy so sánh 2 tiêu chí khi chọn giải pháp: nếu cần chạy hệ điều hành khác hẳn nhân (ví dụ chạy Linux trên máy chủ Windows cần cô lập phần cứng tối đa) chọn VM; nếu cần đóng gói ứng dụng đồng nhất, nhẹ, triển khai nhanh chọn Container.",
+          "anchorSummary": "Driver kết nối HĐH với phần cứng, PATH định vị lệnh hệ thống, còn VM (cô lập mức phần cứng qua Hypervisor) và Container (cô lập mức tiến trình dùng chung Kernel) giải quyết bài toán môi trường đồng nhất."
+        },
+        "ocean": {
+          "touch": "Chạm mốc 1.000m đáy Tầng Ánh Sáng Yếu, bạn nắm trọn cơ chế Driver, biến môi trường PATH và công nghệ Ảo hóa (VM vs Container) giúp phần mềm chạy đồng nhất trên mọi máy chủ.",
+          "predictPrompt": "Trạm máy chủ 8 GB RAM cần khởi chạy đồng thời 10 dịch vụ phân tích Linux trong dưới 1 giây mỗi dịch vụ. Dùng 10 Máy ảo (VM) hay 10 Container sẽ tối ưu hơn và vì sao?",
+          "predictOptions": {
+            "A": "10 VM nhẹ hơn vì mỗi VM không cần hệ điều hành riêng",
+            "B": "10 Container nhẹ và khởi động nhanh hơn vì dùng chung nhân Kernel của máy chủ (Host OS), chỉ đóng gói ứng dụng và thư viện",
+            "C": "Hai giải pháp tốn đúng cùng một lượng RAM như nhau",
+            "D": "Container không thể chạy trên hệ điều hành Linux"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "Container chia sẻ chung nhân Kernel của máy chủ nên tiết kiệm RAM và khởi động tính bằng mili-giây, trong khi mỗi VM phải gánh trọn một Guest OS riêng.",
+          "doHintSocratic": "Tự kiểm tra đường dẫn biến `PATH` trên máy bằng lệnh `echo $env:PATH` (PowerShell) hoặc `echo $PATH` (Bash) và vẽ bảng so sánh 4 tầng kiến trúc VM vs Container.",
+          "anchorSummary": "Tại 1.000m, phân biệt chuẩn xác VM và Container cùng cơ chế Driver/PATH hoàn thiện bức tranh toàn cảnh về tầng Hệ điều hành & Máy tính."
+        }
+      },
+      "metaphorBreakpoint": {
+        "standard": {
+          "surfaceMetaphor": "Container đơn giản là một 'Máy ảo thu nhỏ' vẫn cài sẵn một bản Windows/Linux đầy đủ bên trong.",
+          "breakpointScenario": "Vì Container dùng chung Host Kernel, một ứng dụng Linux Container không thể chạy trực tiếp trên nhân Windows thuần mà không có lớp nhân Linux hỗ trợ (như WSL2/VM nhẹ làm nền).",
+          "notionalMachine": "VM ảo hóa phần cứng qua Hypervisor chạy nhiều Guest Kernel tách biệt; Container sử dụng tính năng cô lập của Host Kernel (Namespaces & cgroups) để tách tiến trình, mạng và tệp mà không nhân bản Kernel."
+        },
+        "ocean": {
+          "surfaceMetaphor": "Container giống như chiếc máy ảo mini tự mang theo trọn bộ nhân hệ điều hành bên trong vỏ hộp.",
+          "breakpointScenario": "Cố chạy trực tiếp Container viết cho nhân Linux lên máy chủ không có nhân Linux sẽ thất bại nếu thiếu lớp ảo hóa nền tảng hỗ trợ.",
+          "notionalMachine": "VM ảo hóa phần cứng qua Hypervisor chạy nhiều Guest Kernel tách biệt; Container sử dụng tính năng cô lập của Host Kernel (Namespaces & cgroups) để tách tiến trình, mạng và tệp mà không nhân bản Kernel."
+        }
+      },
+      "spacedRecall": {
+        "intervalsDays": [
+          1,
+          3,
+          7,
+          21
+        ],
+        "transferPrompt": {
+          "standard": "Một công ty cần chạy đồng thời 1 ứng dụng kế toán chỉ hỗ trợ Windows Server và 1 hệ thống web chỉ chạy trên Ubuntu Linux trên cùng một máy chủ vật lý. Nên chọn VM hay chỉ dùng Container thuần trên 1 Kernel?",
+          "ocean": "Giải thích khi nào cần lớp cô lập phần cứng của VM và khi nào Container là lựa chọn vượt trội về hiệu năng."
+        }
+      }
+    },
+    "ch3-01": {
+      "depthZone": "Z1",
+      "schulteLevel": "Atoms",
+      "primmStage": "Pre-code",
+      "beats": {
+        "standard": {
+          "touch": "Trong phòng máy thực hành 40 máy tính, mọi máy đều liên lạc được với nhau và cùng ra Internet qua một đường cáp quang duy nhất — Switch, Router và Access Point đang phân vai thế nào?",
+          "predictPrompt": "Một phòng lab có 20 máy tính cắm dây vào cùng một Switch để nối mạng nội bộ LAN. Khi rút dây nối từ Switch sang Router (nhưng Switch vẫn có điện), điều gì xảy ra?",
+          "predictOptions": {
+            "A": "Cả 20 máy mất hoàn toàn khả năng liên lạc với nhau lẫn với Internet",
+            "B": "20 máy vẫn truyền dữ liệu được cho nhau trong mạng LAN nội bộ, nhưng không truy cập được ra Internet (mạng ngoài)",
+            "C": "Các máy vẫn truy cập Internet bình thường qua Switch",
+            "D": "Switch tự động biến thành Modem cáp quang"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "Switch chuyển mạch khung dữ liệu dựa trên địa chỉ MAC trong phạm vi mạng nội bộ LAN; muốn định tuyến gói tin ra các mạng khác (WAN/Internet) phải đi qua Router.",
+          "doHintSocratic": "Hãy phân biệt rõ 3 vai trò thường bị gọi chung là 'cục Wi-Fi': Modem (chuyển đổi tín hiệu nhà mạng), Router (định tuyến giữa các mạng IP khác nhau) và Switch/Access Point (kết nối thiết bị trong cùng mạng LAN).",
+          "anchorSummary": "LAN kết nối cục bộ bằng Switch/Access Point (MAC), còn WAN/Internet liên kết hàng triệu mạng qua Router định tuyến gói tin và hạ tầng cáp quang."
+        },
+        "ocean": {
+          "touch": "Lặn xuống 1.500m (Tầng Vực Tối), bạn bước vào hệ thống dây thần kinh cáp quang xuyên đại dương nối mạng nội bộ LAN ra toàn cầu WAN.",
+          "predictPrompt": "Tại trạm nghiên cứu, 20 máy tính nối vào chung một Switch. Nếu ngắt cáp nối từ Switch lên Router, khả năng liên lạc của 20 máy sẽ ra sao?",
+          "predictOptions": {
+            "A": "Cả 20 máy mất hoàn toàn khả năng liên lạc với nhau lẫn với Internet",
+            "B": "20 máy vẫn truyền dữ liệu được cho nhau trong mạng LAN nội bộ, nhưng không truy cập được ra Internet (mạng ngoài)",
+            "C": "Các máy vẫn truy cập Internet bình thường qua Switch",
+            "D": "Switch tự động biến thành Modem cáp quang"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "Switch điều phối nội bộ LAN theo địa chỉ MAC nên 20 máy vẫn liên lạc cục bộ được; mất Router đồng nghĩa mất cổng định tuyến sang mạng ngoài WAN/Internet.",
+          "doHintSocratic": "Quan sát sơ đồ thiết bị mạng trong bài: tách biệt nhiệm vụ của cáp quang (truyền ánh sáng đường dài ít suy hao), Switch (tầng MAC nội bộ) và Router (tầng IP liên mạng).",
+          "anchorSummary": "Ở 1.500m, phân biệt rõ Modem – Router – Switch – Access Point và ưu thế cáp quang giúp chẩn đoán đúng vị trí đứt kết nối ngay từ cái nhìn đầu tiên."
+        }
+      },
+      "metaphorBreakpoint": {
+        "standard": {
+          "surfaceMetaphor": "'Cục Wi-Fi' trong nhà là một thiết bị duy nhất làm nhiệm vụ phát Internet trực tiếp từ không khí.",
+          "breakpointScenario": "Khi Wi-Fi vẫn hiện đủ 4 vạch sóng nhưng máy báo 'Connected, no internet', người dùng hay tưởng Wi-Fi hỏng — thực chất kết nối LAN tới Access Point vẫn tốt, lỗi nằm ở cổng WAN từ Router/Modem ra nhà mạng ISP.",
+          "notionalMachine": "Mạng cục bộ (LAN) vận hành chuyển mạch khung theo địa chỉ phần cứng MAC (Layer 2 – Switch/AP); liên mạng (WAN/Internet) định tuyến gói tin qua các bước nhảy (hops) theo địa chỉ logic IP (Layer 3 – Router)."
+        },
+        "ocean": {
+          "surfaceMetaphor": "Bộ phát Wi-Fi gia đình là một hộp đen duy nhất vừa tạo mạng vừa nối thẳng ra tuyến cáp ngầm đại dương.",
+          "breakpointScenario": "Sóng Wi-Fi đầy vạch nhưng không tải được trang web chứng minh liên kết LAN nội bộ ổn định, điểm nghẽn nằm ở Router/Modem hoặc tuyến truyền dẫn ra ngoài.",
+          "notionalMachine": "Mạng cục bộ (LAN) vận hành chuyển mạch khung theo địa chỉ phần cứng MAC (Layer 2 – Switch/AP); liên mạng (WAN/Internet) định tuyến gói tin qua các bước nhảy (hops) theo địa chỉ logic IP (Layer 3 – Router)."
+        }
+      },
+      "spacedRecall": {
+        "intervalsDays": [
+          1,
+          3,
+          7,
+          21
+        ],
+        "transferPrompt": {
+          "standard": "Khi điện thoại báo 'Đã kết nối Wi-Fi nhưng không có Internet', làm sao phân biệt nhanh lỗi do Access Point, do Router hay do đường truyền nhà mạng?",
+          "ocean": "Vì sao các tuyến kết nối xuyên lục địa dưới đáy biển sử dụng cáp sợi quang thay vì cáp đồng xoắn đôi?"
+        }
+      }
+    },
+    "ch3-02": {
+      "depthZone": "Z2",
+      "schulteLevel": "Blocks",
+      "primmStage": "Predict-Run-Investigate",
+      "beats": {
+        "standard": {
+          "touch": "Hàng chục điện thoại và laptop trong gia đình đều có địa chỉ IP kiểu `192.168.1.x`, nhưng khi kiểm tra 'What is my IP' trên web tất cả lại hiện chung một địa chỉ IP công cộng duy nhất.",
+          "predictPrompt": "Hai máy tính ở hai nhà khác nhau cùng được bộ định tuyến gia đình cấp IP nội bộ là `192.168.1.10`. Tại sao hai máy này vẫn truy cập Internet đồng thời mà không gây xung đột địa chỉ IP trên mạng toàn cầu?",
+          "predictOptions": {
+            "A": "Vì `192.168.1.10` là IP riêng (Private IP), Router dùng kỹ thuật NAT biên dịch sang địa chỉ IP công cộng (Public IP) riêng của từng nhà mạng kèm số cổng (Port)",
+            "B": "Vì Internet tự động bỏ qua địa chỉ IP và chỉ dùng tên máy tính",
+            "C": "Vì hai máy không bao giờ được phép truy cập cùng một giây",
+            "D": "Vì địa chỉ IPv4 có số lượng vô hạn nên không bao giờ trùng"
+          },
+          "predictCorrect": "A",
+          "predictExplain": "Dải `192.168.x.x` là Private IP chỉ dùng trong mạng LAN; Router thực hiện NAT (Network Address Translation) thay bằng Public IP và phân biệt từng kết nối bằng cặp IP:Port.",
+          "doHintSocratic": "Chạy `ipconfig` (Windows) hoặc `ip addr` (Linux/macOS) trong bài TH-NET01 để đối chiếu: IPv4 nội bộ, Subnet Mask, Default Gateway và so sánh với IP công cộng bạn thấy trên trình duyệt.",
+          "anchorSummary": "Mô hình TCP/IP đóng gói dữ liệu theo 4 tầng (Ứng dụng → Giao vận → Internet → Truy cập mạng); DHCP cấp IP tự động, NAT giải quyết bài toán chia sẻ IPv4 và IPv6 mở rộng không gian địa chỉ 128-bit."
+        },
+        "ocean": {
+          "touch": "Ở độ sâu 2.000m, dữ liệu được cắt thành các nang gói tin đánh số chạy theo mô hình 4 tầng TCP/IP, dùng NAT và DHCP để kết nối hàng tỷ thiết bị không cạn địa chỉ.",
+          "predictPrompt": "Hai trạm khảo sát khác nhau cùng dùng IP nội bộ `192.168.1.10` bên trong mạng riêng. Vì sao gói tin của hai trạm không đâm lẫn nhau trên mạng toàn cầu?",
+          "predictOptions": {
+            "A": "Vì `192.168.1.10` là IP riêng (Private IP), Router dùng kỹ thuật NAT biên dịch sang địa chỉ IP công cộng (Public IP) riêng của từng nhà mạng kèm số cổng (Port)",
+            "B": "Vì Internet tự động bỏ qua địa chỉ IP và chỉ dùng tên máy tính",
+            "C": "Vì hai máy không bao giờ được phép truy cập cùng một giây",
+            "D": "Vì địa chỉ IPv4 có số lượng vô hạn nên không bao giờ trùng"
+          },
+          "predictCorrect": "A",
+          "predictExplain": "Router thực hiện biên dịch địa chỉ NAT, đổi Private IP nội bộ sang Public IP riêng của từng đường truyền kết hợp số cổng Port nên không bao giờ xung đột.",
+          "doHintSocratic": "Mở terminal trong bài TH-NET01: đọc đủ bộ 3 thông số IPv4, Subnet Mask, Default Gateway và phân biệt gói tin TCP (tin cậy, có ACK) với UDP (nhanh, độ trễ thấp).",
+          "anchorSummary": "Tại 2.000m, hiểu chuyển mạch gói, TCP vs UDP và cơ chế Private IP + NAT giúp giải mã trọn vẹn cách gói tin vượt đại dương đến đúng đích."
+        }
+      },
+      "metaphorBreakpoint": {
+        "standard": {
+          "surfaceMetaphor": "Gửi dữ liệu qua Internet giống như mở một đường ống dây cố định nối thẳng từ máy mình tới máy chủ, toàn bộ tệp chảy liền một mạch theo đúng thứ tự.",
+          "breakpointScenario": "Trong chuyển mạch gói (Packet Switching), một tệp bị cắt thành nhiều gói nhỏ có thể đi qua các tuyến Router khác nhau, đến lệch thứ tự hoặc bị rớt giữa đường — tầng TCP phải đệm sắp xếp lại theo số thứ tự và yêu cầu gửi lại gói thiếu.",
+          "notionalMachine": "Chồng giao thức TCP/IP đóng gói phân tầng (Encapsulation): dữ liệu được cắt mảnh thành Segment (TCP/UDP + Port), bọc thành Packet (IP nguồn/đích), rồi Frame (MAC từng chặng) và truyền độc lập qua các Router."
+        },
+        "ocean": {
+          "surfaceMetaphor": "Gửi tệp qua cáp ngầm giống như bơm nước chảy thẳng một mạch theo một ống dẫn duy nhất từ trạm gửi tới trạm nhận.",
+          "breakpointScenario": "Khi một tuyến cáp gặp nghẽn, các gói tin của cùng một bức ảnh đi vòng qua nhiều đường khác nhau và tới trạm bờ đảo lộn thứ tự; chỉ nhờ tiêu đề TCP Sequence/ACK mới lắp ráp nguyên vẹn lại được.",
+          "notionalMachine": "Chồng giao thức TCP/IP đóng gói phân tầng (Encapsulation): dữ liệu được cắt mảnh thành Segment (TCP/UDP + Port), bọc thành Packet (IP nguồn/đích), rồi Frame (MAC từng chặng) và truyền độc lập qua các Router."
+        }
+      },
+      "spacedRecall": {
+        "intervalsDays": [
+          1,
+          3,
+          7,
+          21
+        ],
+        "transferPrompt": {
+          "standard": "Tại sao cuộc gọi video trực tuyến (Zoom/Meet) thường ưu tiên dùng UDP cho luồng hình ảnh/âm thanh thay vì TCP?",
+          "ocean": "So sánh đánh đổi giữa độ tin cậy và độ trễ khi chọn TCP hay UDP cho kênh truyền video trực tiếp từ thiết bị điều khiển từ xa."
+        }
+      }
+    },
+    "ch3-03": {
+      "depthZone": "Z2",
+      "schulteLevel": "Blocks",
+      "primmStage": "Predict-Run-Investigate",
+      "beats": {
+        "standard": {
+          "touch": "Người dùng gõ tên miền dễ nhớ như `tinhocportal.edu.vn`, nhưng các Router trên mạng chỉ hiểu địa chỉ số IP — hệ thống DNS âm thầm dịch tên miền mỗi giây trước khi trình duyệt tải được byte web đầu tiên.",
+          "predictPrompt": "Xét đường dẫn URL: `https://lms.khoacntt.edu.vn:8443/courses/cse122?tab=quiz#q5`. Thành phần nào là **tên miền phụ (Subdomain)** và thành phần nào là **chuỗi truy vấn (Query String)**?",
+          "predictOptions": {
+            "A": "Subdomain là `edu.vn`; Query String là `#q5`",
+            "B": "Subdomain là `lms` (thuộc `khoacntt.edu.vn`); Query String là `tab=quiz` (sau dấu `?`)",
+            "C": "Subdomain là `8443`; Query String là `/courses/cse122`",
+            "D": "Subdomain là `https`; Query String là `lms.khoacntt.edu.vn`"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "Cấu trúc URL chuẩn gồm: `scheme://[subdomain.]domain[:port]/path[?query][#fragment]`. Sau `?` là tham số Query gửi lên máy chủ, sau `#` là Fragment định vị trong trang phía trình duyệt.",
+          "doHintSocratic": "Dùng lệnh `nslookup` trên terminal để tự truy vấn bản ghi `A` (IPv4) và `AAAA` (IPv6) của một tên miền học thuật; luôn đọc tên miền từ dấu `/` đầu tiên lùi sang trái.",
+          "anchorSummary": "DNS phân giải tên miền phân cấp (`Root → TLD → Authoritative`) kèm bộ đệm Cache (TTL); giải phẫu chính xác 6 thành phần URL giúp hiểu đường đi yêu cầu Web và nhận diện trang giả mạo."
+        },
+        "ocean": {
+          "touch": "Ở độ sâu 2.500m, hệ thống phân giải tên miền DNS như danh bạ toàn cầu nối tên miền với tọa độ IP, còn giải phẫu URL là kỹ năng sống còn để không bấm nhầm liên kết giả mạo.",
+          "predictPrompt": "Phân tích tọa độ URL `https://sonar.deepsea.edu.vn:8443/zones/z3?depth=2500#log`: đâu là Subdomain và đâu là Query String?",
+          "predictOptions": {
+            "A": "Subdomain là `edu.vn`; Query String là `#log`",
+            "B": "Subdomain là `sonar` (thuộc `deepsea.edu.vn`); Query String là `depth=2500` (sau dấu `?`)",
+            "C": "Subdomain là `8443`; Query String là `/zones/z3`",
+            "D": "Subdomain là `https`; Query String là `sonar.deepsea.edu.vn`"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "URL phân tách chặt chẽ: `scheme` (`https`), `subdomain` (`sonar`), `domain` (`deepsea.edu.vn`), `port` (`8443`), `path`, `query` (sau `?`) và `fragment` (sau `#`).",
+          "doHintSocratic": "Chạy `nslookup` đối chiếu bản ghi `A`/`AAAA`/`CNAME` và luyện đọc ngược tên miền từ dấu `/` đầu tiên để phát hiện ngay subdomain giả mạo.",
+          "anchorSummary": "Tại 2.500m, nắm cơ chế phân giải DNS phân cấp và đọc giải phẫu URL chuẩn xác giúp định vị đúng máy chủ đích trong vùng biển mạng tối."
+        }
+      },
+      "metaphorBreakpoint": {
+        "standard": {
+          "surfaceMetaphor": "Tên miền là địa chỉ cố định gắn cứng trên máy chủ web; chỉ cần thấy tên trường đại học xuất hiện đâu đó trong đường link là trang chính chủ.",
+          "breakpointScenario": "Kẻ xấu có thể đăng ký miền `fake-login.xyz` rồi tạo subdomain `daotao.truong.edu.vn.fake-login.xyz` — trình duyệt vẫn phân giải theo miền gốc tận cùng bên phải là `fake-login.xyz`!",
+          "notionalMachine": "DNS là cơ sở dữ liệu phân tán phân cấp hình cây đọc từ phải sang trái (`Root . ← TLD ← Domain ← Subdomain`) ánh xạ tên miền sang bản ghi tài nguyên (`A`, `AAAA`, `CNAME`, `MX`) có thời gian sống TTL."
+        },
+        "ocean": {
+          "surfaceMetaphor": "Đường link có chứa tên tổ chức quen thuộc ở đầu địa chỉ đồng nghĩa đó là máy chủ chính thức của tổ chức đó.",
+          "breakpointScenario": "Trong liên kết `portal.truong.edu.vn.trap-site.net`, máy chủ thực nhận thông tin đăng nhập là `trap-site.net`, còn cụm tên trường chỉ là vỏ bọc subdomain.",
+          "notionalMachine": "DNS là cơ sở dữ liệu phân tán phân cấp hình cây đọc từ phải sang trái (`Root . ← TLD ← Domain ← Subdomain`) ánh xạ tên miền sang bản ghi tài nguyên (`A`, `AAAA`, `CNAME`, `MX`) có thời gian sống TTL."
+        }
+      },
+      "spacedRecall": {
+        "intervalsDays": [
+          1,
+          3,
+          7,
+          21
+        ],
+        "transferPrompt": {
+          "standard": "Một trang web đổi máy chủ sang địa chỉ IP mới nhưng một số người dùng vẫn truy cập nhầm vào máy chủ cũ trong vài giờ đầu. Nguyên nhân do cơ chế nào của DNS?",
+          "ocean": "Giải thích vai trò của thông số TTL (Time-To-Live) trong bộ đệm DNS khi quản trị viên di chuyển máy chủ sang IP mới."
+        }
+      }
+    },
+    "ch3-04": {
+      "depthZone": "Z3",
+      "schulteLevel": "Relations",
+      "primmStage": "Modify-Make",
+      "beats": {
+        "standard": {
+          "touch": "Mỗi khi bạn mở trang bài học hay nhấn nút nộp bài, trình duyệt âm thầm gửi hàng chục cặp HTTP Request/Response — mở F12 DevTools Network sẽ thấy toàn bộ cuộc đối thoại này.",
+          "predictPrompt": "Vì giao thức HTTP có bản chất phi trạng thái (Stateless — mỗi yêu cầu độc lập không nhớ yêu cầu trước), làm thế nào một trang web học tập vẫn biết bạn đã đăng nhập khi chuyển từ trang Bài 1 sang trang Bài 2?",
+          "predictOptions": {
+            "A": "HTTP tự giữ một sợi dây kết nối cố định không bao giờ ngắt suốt cả ngày",
+            "B": "Trình duyệt tự động đính kèm Cookie / Session Token trong tiêu đề (Header) của mỗi HTTP Request kế tiếp",
+            "C": "Máy chủ tự nhận diện gương mặt người dùng qua địa chỉ MAC",
+            "D": "Trình duyệt gửi lại mật khẩu dạng văn bản thuần trên thanh URL ở mọi trang"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "Vì HTTP phi trạng thái, ứng dụng web duy trì phiên đăng nhập bằng cách lưu Session ID / Token trong Cookie (hoặc Authorization Header) và gửi kèm theo mỗi Request.",
+          "doHintSocratic": "Mở F12 → tab Network (bài TH-NET02), tải lại trang rồi bấm vào 1 yêu cầu bất kỳ: đối chiếu Method (GET vs POST), Status Code (200, 304, 404, 500) và phần Request/Response Headers.",
+          "anchorSummary": "Web vận hành theo mô hình Client–Server trên HTTP (Stateless) với các phương thức GET/POST, nhóm mã trạng thái 2xx–5xx, Cookie duy trì phiên và TLS tạo thành HTTPS bảo mật đường truyền."
+        },
+        "ocean": {
+          "touch": "Ở độ sâu 3.000m, bạn mở ống soi F12 DevTools quan sát trực tiếp từng gói HTTP Request/Response, mã trạng thái 2xx/3xx/4xx/5xx và lớp giáp mã hóa HTTPS/TLS.",
+          "predictPrompt": "HTTP là giao thức phi trạng thái (Stateless), không tự nhớ phiên trước. Trình duyệt dùng cơ chế nào để máy chủ nhận ra bạn đã đăng nhập khi lặn từ trang này sang trang khác?",
+          "predictOptions": {
+            "A": "HTTP tự giữ một sợi dây kết nối cố định không bao giờ ngắt suốt cả ngày",
+            "B": "Trình duyệt tự động đính kèm Cookie / Session Token trong tiêu đề (Header) của mỗi HTTP Request kế tiếp",
+            "C": "Máy chủ tự nhận diện gương mặt người dùng qua địa chỉ MAC",
+            "D": "Trình duyệt gửi lại mật khẩu dạng văn bản thuần trên thanh URL ở mọi trang"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "Trình duyệt gửi kèm Cookie / Token phiên trong HTTP Request Header ở mọi lượt gọi kế tiếp để máy chủ xác nhận danh tính người dùng.",
+          "doHintSocratic": "Trong bài TH-NET02, bật DevTools Network quan sát thực tế Method GET/POST, mã trạng thái 2xx/3xx/4xx/5xx và kiểm tra chứng chỉ ổ khóa TLS của trang HTTPS.",
+          "anchorSummary": "Tại 3.000m, đọc thành thạo DevTools Network, Status Code và HTTPS/TLS giúp bạn nhìn thấu cách mọi ứng dụng Web trao đổi dữ liệu."
+        }
+      },
+      "metaphorBreakpoint": {
+        "standard": {
+          "surfaceMetaphor": "Biểu tượng ổ khóa HTTPS trên thanh địa chỉ trình duyệt chứng minh trang web đó 100% uy tín, không phải trang lừa đảo.",
+          "breakpointScenario": "HTTPS chỉ mã hóa đường truyền giữa bạn và máy chủ đó (chống nghe lén dọc đường) và xác nhận đúng tên miền đang truy cập — một trang lừa đảo vẫn có thể mua/xin chứng chỉ HTTPS miễn phí cho tên miền giả của nó!",
+          "notionalMachine": "HTTP là giao thức yêu cầu–phản hồi phi trạng thái tầng Ứng dụng chạy trên TCP; HTTPS bọc toàn bộ thông điệp HTTP trong phiên mã hóa lai TLS (bắt tay bất đối xứng xác thực chứng thư tên miền → trao đổi khóa phiên đối xứng mã hóa dữ liệu)."
+        },
+        "ocean": {
+          "surfaceMetaphor": "Thấy ổ khóa HTTPS màu xanh trên trình duyệt nghĩa là trang web hoàn toàn đáng tin cậy và an toàn tuyệt đối.",
+          "breakpointScenario": "Kẻ tấn công dễ dàng cấp chứng chỉ TLS miễn phí cho tên miền giả mạo: ổ khóa HTTPS chỉ bảo vệ 'đường ống dẫn tới máy chủ lừa đảo', không bảo chứng nội dung trang là thật.",
+          "notionalMachine": "HTTP là giao thức yêu cầu–phản hồi phi trạng thái tầng Ứng dụng chạy trên TCP; HTTPS bọc toàn bộ thông điệp HTTP trong phiên mã hóa lai TLS (bắt tay bất đối xứng xác thực chứng thư tên miền → trao đổi khóa phiên đối xứng mã hóa dữ liệu)."
+        }
+      },
+      "spacedRecall": {
+        "intervalsDays": [
+          1,
+          3,
+          7,
+          21
+        ],
+        "transferPrompt": {
+          "standard": "Phân biệt mục đích sử dụng và rủi ro bảo mật giữa HTTP GET và HTTP POST khi gửi thông tin đăng nhập tài khoản.",
+          "ocean": "Tại sao mật khẩu đăng nhập tuyệt đối không được truyền qua tham số Query của HTTP GET mà phải gửi trong Body của HTTPS POST?"
+        }
+      }
+    },
+    "ch3-05": {
+      "depthZone": "Z3",
+      "schulteLevel": "Relations",
+      "primmStage": "Modify-Make",
+      "beats": {
+        "standard": {
+          "touch": "Khi mạng phòng máy bỗng mất kết nối hoặc chơi game/học trực tuyến bị giật, kỹ thuật viên không đoán mò mà dùng chuỗi 4 lệnh `ipconfig`, `ping`, `tracert`, `nslookup` để khoanh vùng đúng điểm lỗi trong 60 giây.",
+          "predictPrompt": "Khi chạy `ipconfig`, máy tính hiển thị địa chỉ IPv4 là `169.254.82.19` và không thể truy cập mạng LAN lẫn Internet. Địa chỉ dải `169.254.x.x` (APIPA) cho biết chuyện gì đang xảy ra?",
+          "predictOptions": {
+            "A": "Máy tính vừa được cấp địa chỉ IP công cộng tốc độ cao",
+            "B": "Máy tính không liên hệ được máy chủ DHCP để xin IP nên hệ điều hành tự gán địa chỉ tạm APIPA",
+            "C": "Máy tính đang bật VPN kết nối sang nước ngoài",
+            "D": "Máy chủ DNS của Google đang quá tải"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "Dải `169.254.0.0/16` (APIPA) là địa chỉ tự cấu hình dự phòng khi máy không nhận được phản hồi từ DHCP Server (thường do lỏng cáp, sai mật khẩu/VLAN hoặc lỗi Router DHCP).",
+          "doHintSocratic": "Áp dụng quy trình chẩn đoán từ trong ra ngoài (TH-NET01): (1) `ipconfig` kiểm tra IP & Gateway → (2) `ping 127.0.0.1` (card mạng) → (3) `ping Gateway` → (4) `ping 8.8.8.8` → (5) `nslookup` (DNS).",
+          "anchorSummary": "Chẩn đoán mạng khoa học đi theo nguyên tắc cô lập từng chặng từ gần ra xa bằng bộ tứ `ipconfig` – `ping` – `tracert` – `nslookup` dựa trên chỉ số Latency, Jitter và Packet Loss."
+        },
+        "ocean": {
+          "touch": "Ở độ sâu 3.500m, bộ tứ cảm biến chẩn đoán `ipconfig`, `ping`, `tracert`, `nslookup` giúp đo độ trễ (Latency), rung trễ (Jitter), mất gói (Packet Loss) và định vị đứt gãy.",
+          "predictPrompt": "Trạm máy tính kiểm tra bằng `ipconfig` thấy IPv4 là `169.254.82.19` (APIPA) và mất liên lạc hoàn toàn. Tín hiệu chẩn đoán này nói lên điều gì?",
+          "predictOptions": {
+            "A": "Máy tính vừa được cấp địa chỉ IP công cộng tốc độ cao",
+            "B": "Máy tính không liên hệ được máy chủ DHCP để xin IP nên hệ điều hành tự gán địa chỉ tạm APIPA",
+            "C": "Máy tính đang bật VPN kết nối sang nước ngoài",
+            "D": "Máy chủ DNS của Google đang quá tải"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "IP thuộc dải APIPA `169.254.x.x` báo hiệu máy không lấy được IP từ DHCP Server — cần kiểm tra lại kết nối vật lý tới Router/Switch trước tiên.",
+          "doHintSocratic": "Đi theo chuỗi kiểm tra 5 chặng từ máy cục bộ ra cáp ngầm ngoài: `ipconfig` → `ping 127.0.0.1` → `ping Gateway` → `ping 8.8.8.8` → `tracert` & `nslookup`.",
+          "anchorSummary": "Tại 3.500m, quy trình chẩn đoán từ trong ra ngoài giúp định vị chính xác lỗi nằm ở card mạng, DHCP, Gateway, tuyến cáp hay DNS thay vì khởi động lại máy theo cảm tính."
+        }
+      },
+      "metaphorBreakpoint": {
+        "standard": {
+          "surfaceMetaphor": "Tốc độ băng thông (Mbps) cao đồng nghĩa mạng luôn phản hồi mượt và không bao giờ bị giật lag khi gọi video.",
+          "breakpointScenario": "Một đường truyền vệ tinh có băng thông 100 Mbps nhưng độ trễ (Latency) 600 ms và Jitter cao vẫn gây trễ tiếng nặng trong cuộc gọi trực tiếp; băng thông là 'độ rộng ống', còn Latency là 'thời gian gói tin đi hết quãng đường'.",
+          "notionalMachine": "Các công cụ chẩn đoán gửi gói ICMP Echo (`ping`), thay đổi trường TTL tăng dần từ 1, 2, 3... để thu thông điệp Time Exceeded từ từng Router trung gian (`tracert`), và gửi truy vấn trực tiếp tới DNS Resolver (`nslookup`)."
+        },
+        "ocean": {
+          "surfaceMetaphor": "Đường cáp băng thông càng rộng (nhiều Mbps) thì tín hiệu truyền đi càng nhanh và cuộc gọi video càng không trễ.",
+          "breakpointScenario": "Dù băng thông tải tệp rất cao, độ trễ RTT lớn hoặc mất gói 5% (Packet Loss) vẫn làm phiên tương tác thời gian thực bị đứt quãng.",
+          "notionalMachine": "Các công cụ chẩn đoán gửi gói ICMP Echo (`ping`), thay đổi trường TTL tăng dần từ 1, 2, 3... để thu thông điệp Time Exceeded từ từng Router trung gian (`tracert`), và gửi truy vấn trực tiếp tới DNS Resolver (`nslookup`)."
+        }
+      },
+      "spacedRecall": {
+        "intervalsDays": [
+          1,
+          3,
+          7,
+          21
+        ],
+        "transferPrompt": {
+          "standard": "Khi chạy `tracert` thấy các chặng 1–4 bình thường, chặng 5 hiện `* * * Request timed out`, nhưng chặng 6–10 lại phản hồi bình thường tới đích. Điều đó có nghĩa là mạng bị đứt ở chặng 5 không?",
+          "ocean": "Tại sao một nút Router trung gian trong `tracert` có thể trả về `* * *` trong khi các nút phía sau và đích cuối vẫn phản hồi bình thường?"
+        }
+      }
+    },
+    "ch3-06": {
+      "depthZone": "Z3",
+      "schulteLevel": "Macro Structure",
+      "primmStage": "System Transfer",
+      "beats": {
+        "standard": {
+          "touch": "Cả nhóm 5 sinh viên cần cùng viết một báo cáo và tìm tài liệu chuẩn PDF từ các trang đại học `.edu.vn` mà không phải gửi qua lại hàng chục bản `BaoCao_Final_v2_CuoiCung.docx`.",
+          "predictPrompt": "Trong 3 mô hình dịch vụ đám mây IaaS, PaaS và SaaS, dịch vụ nào mà người dùng cuối chỉ cần mở trình duyệt sử dụng ngay phần mềm (như Google Docs, Microsoft 365 Online) mà không phải quản trị hệ điều hành hay hạ tầng máy chủ?",
+          "predictOptions": {
+            "A": "IaaS (Infrastructure as a Service)",
+            "B": "PaaS (Platform as a Service)",
+            "C": "SaaS (Software as a Service)",
+            "D": "On-Premises truyền thống"
+          },
+          "predictCorrect": "C",
+          "predictExplain": "SaaS cung cấp trọn gói phần mềm hoàn chỉnh qua trình duyệt; PaaS cung cấp nền tảng triển khai ứng dụng cho lập trình viên; IaaS cung cấp máy chủ ảo/mạng/lưu trữ để tự cài HĐH.",
+          "doHintSocratic": "Thử áp dụng toán tử tìm kiếm trong bài TH-NET03: kết hợp `site:edu.vn filetype:pdf \"tin học đại cương\"` để lọc tài liệu học thuật chuẩn, và áp dụng nguyên tắc phân quyền tối thiểu (Viewer/Commenter/Editor) khi chia sẻ Drive.",
+          "anchorSummary": "Phân biệt rạch ròi 3 tầng IaaS–PaaS–SaaS, làm chủ toán tử tìm kiếm học thuật và nguyên tắc phân quyền cộng tác tối thiểu giúp làm việc nhóm hiệu quả và an toàn trên Cloud."
+        },
+        "ocean": {
+          "touch": "Chạm mốc 4.000m cuối Tầng Vực Tối, bạn làm chủ mô hình Điện toán Đám mây (IaaS/PaaS/SaaS), phân quyền cộng tác an toàn và toán tử tìm kiếm học thuật chính xác.",
+          "predictPrompt": "Nhóm nghiên cứu mở Google Docs trên trình duyệt để đồng soạn thảo báo cáo mà không cần cài đặt hay quản lý máy chủ. Đây thuộc mô hình điện toán đám mây nào?",
+          "predictOptions": {
+            "A": "IaaS (Infrastructure as a Service)",
+            "B": "PaaS (Platform as a Service)",
+            "C": "SaaS (Software as a Service)",
+            "D": "On-Premises truyền thống"
+          },
+          "predictCorrect": "C",
+          "predictExplain": "SaaS trao ngay ứng dụng hoàn chỉnh qua Web; người dùng không phải tự vận hành hệ điều hành (như IaaS) hay nền tảng chạy mã (như PaaS).",
+          "doHintSocratic": "Thực hành bộ toán tử `site:`, `filetype:`, `\"cụm từ chính xác\"`, `-từ_loại_trừ` (TH-NET03) và rà soát kỹ quyền truy cập 'Anyone with the link' trước khi chia sẻ thư mục nhóm.",
+          "anchorSummary": "Tại 4.000m, kết hợp tìm kiếm học thuật chuẩn xác và quản trị quyền chia sẻ đám mây giúp đội ngũ cộng tác mượt mà không rò rỉ dữ liệu."
+        }
+      },
+      "metaphorBreakpoint": {
+        "standard": {
+          "surfaceMetaphor": "'Đám mây' (Cloud) là nơi lưu dữ liệu lơ lửng vô hình trên không gian mạng, tự động an toàn và không cần quan tâm quyền chia sẻ.",
+          "breakpointScenario": "Thực tế Cloud chạy trên hàng triệu máy chủ vật lý tại các trung tâm dữ liệu; nếu cấu hình nhầm quyền 'Anyone with the link can edit', bất kỳ ai có đường link đều có thể đọc, tải hoặc xóa sạch bài làm của nhóm!",
+          "notionalMachine": "Điện toán đám mây là hạ tầng trung tâm dữ liệu vật lý được ảo hóa và cung cấp theo mô hình chia sẻ trách nhiệm (Shared Responsibility Model): nhà cung cấp bảo vệ hạ tầng, còn người dùng chịu trách nhiệm phân quyền dữ liệu và tài khoản."
+        },
+        "ocean": {
+          "surfaceMetaphor": "Lưu tài liệu lên 'Đám mây' đồng nghĩa dữ liệu tự động tách khỏi mọi máy chủ vật lý và luôn an toàn tuyệt đối.",
+          "breakpointScenario": "Chỉ một cú nhấp nhầm chế độ chia sẻ công khai 'Editor' trên đám mây có thể khiến toàn bộ dữ liệu dự án bị người lạ chỉnh sửa hoặc đánh cắp.",
+          "notionalMachine": "Điện toán đám mây là hạ tầng trung tâm dữ liệu vật lý được ảo hóa và cung cấp theo mô hình chia sẻ trách nhiệm (Shared Responsibility Model): nhà cung cấp bảo vệ hạ tầng, còn người dùng chịu trách nhiệm phân quyền dữ liệu và tài khoản."
+        }
+      },
+      "spacedRecall": {
+        "intervalsDays": [
+          1,
+          3,
+          7,
+          21
+        ],
+        "transferPrompt": {
+          "standard": "Viết một truy vấn tìm kiếm Google chỉ trả về các tệp PDF về \"an toàn thông tin\" đăng trên tên miền `.gov.vn` và loại trừ kết quả chứa từ \"quảng cáo\".",
+          "ocean": "Xây dựng câu lệnh tìm kiếm kết hợp `site:`, `filetype:` và dấu `-` để thu thập đúng tài liệu PDF chuẩn từ nguồn học thuật."
+        }
+      }
+    },
+    "ch4-01": {
+      "depthZone": "Z1",
+      "schulteLevel": "Atoms",
+      "primmStage": "Pre-code",
+      "beats": {
+        "standard": {
+          "touch": "Một bệnh viện bị mã độc Ransomware khóa toàn bộ hồ sơ bệnh án điện tử đòi tiền chuộc, đồng thời đe dọa công khai dữ liệu bệnh nhân — sự cố này đánh thẳng vào những trụ cột nào của An toàn thông tin?",
+          "predictPrompt": "Một cuộc tấn công DDoS làm sập cổng đăng ký tín chỉ của trường trong 4 giờ khiến sinh viên không thể truy cập, nhưng không có dữ liệu điểm số nào bị đọc trộm hay sửa đổi. Trụ cột nào trong Tam giác CIA bị xâm phạm trực tiếp nhất?",
+          "predictOptions": {
+            "A": "Tính Bí mật (Confidentiality)",
+            "B": "Tính Toàn vẹn (Integrity)",
+            "C": "Tính Sẵn sàng (Availability)",
+            "D": "Không trụ cột nào bị ảnh hưởng vì dữ liệu vẫn còn nguyên"
+          },
+          "predictCorrect": "C",
+          "predictExplain": "Tam giác CIA gồm: Confidentiality (Bí mật — chống truy cập trái phép), Integrity (Toàn vẹn — chống sửa đổi trái phép), Availability (Sẵn sàng — đảm bảo truy cập được khi cần). DDoS đánh trực diện vào Availability.",
+          "doHintSocratic": "Với mỗi sự cố an ninh mạng, hãy tự hỏi 3 câu lần lượt: (1) Ai không có quyền đã xem được dữ liệu? (C) — (2) Dữ liệu có bị sửa sai lệch không? (I) — (3) Người có quyền có bị chặn truy cập không? (A).",
+          "anchorSummary": "Tam giác CIA (Confidentiality – Integrity – Availability) là thước đo phân loại mọi rủi ro an toàn thông tin, được bảo vệ bằng chiến lược Phòng thủ nhiều lớp (Defense in Depth)."
+        },
+        "ocean": {
+          "touch": "Lặn xuống 4.400m (Tầng Vực Sâu), áp suất rủi ro mạng tăng cực đại: bạn đối diện Tam giác bảo mật CIA và các mối đe dọa Malware, Ransomware, DDoS.",
+          "predictPrompt": "Một đợt tấn công DDoS làm nghẽn hoàn toàn máy chủ trạm điều hành suốt 4 giờ nhưng không đánh cắp hay chỉnh sửa tệp dữ liệu nào. Trụ cột nào trong Tam giác CIA bị đánh trúng?",
+          "predictOptions": {
+            "A": "Tính Bí mật (Confidentiality)",
+            "B": "Tính Toàn vẹn (Integrity)",
+            "C": "Tính Sẵn sàng (Availability)",
+            "D": "Không trụ cột nào bị ảnh hưởng vì dữ liệu vẫn còn nguyên"
+          },
+          "predictCorrect": "C",
+          "predictExplain": "DDoS làm cạn kiệt tài nguyên khiến người dùng hợp lệ không truy cập được hệ thống — đây là đòn tấn công trực diện vào trụ cột Tính Sẵn sàng (Availability).",
+          "doHintSocratic": "Áp khung kiểm tra 3 trục C–I–A cho từng tình huống Malware, Ransomware và DDoS; lưu ý nguyên tắc Phòng thủ theo chiều sâu (Defense in Depth) không bao giờ phụ thuộc 1 lớp duy nhất.",
+          "anchorSummary": "Ở 4.400m, Tam giác CIA và tư duy Phòng thủ theo chiều sâu giúp bạn nhận diện chính xác bản chất từng cuộc tấn công thay vì chỉ nhìn vào hậu quả bề nổi."
+        }
+      },
+      "metaphorBreakpoint": {
+        "standard": {
+          "surfaceMetaphor": "Bảo mật máy tính chỉ cần cài một phần mềm diệt virus thật mạnh là đủ an toàn 100% trước mọi tấn công.",
+          "breakpointScenario": "Phần mềm diệt virus không chặn được email lừa đảo đánh vào tâm lý người dùng, không cứu được dữ liệu khi mật khẩu bị lộ hay khi ổ cứng hỏng mà không có bản sao lưu.",
+          "notionalMachine": "An toàn hệ thống vận hành theo mô hình Phòng thủ theo chiều sâu (Defense in Depth) kết hợp khung AAA (Authentication – Authorization – Accounting) để giảm xác suất rủi ro trên cả 3 trục C–I–A."
+        },
+        "ocean": {
+          "surfaceMetaphor": "Chỉ cần dựng một lớp tường lửa hoặc cài 1 phần mềm diệt virus duy nhất là trạm dữ liệu bất khả xâm phạm.",
+          "breakpointScenario": "Một lớp vỏ duy nhất sẽ vỡ ngay khi kẻ tấn công khai thác mắt xích con người (kỹ nghệ xã hội) hoặc tấn công vào lỗ hổng chưa từng được biết tới (Zero-day).",
+          "notionalMachine": "An toàn hệ thống vận hành theo mô hình Phòng thủ theo chiều sâu (Defense in Depth) kết hợp khung AAA (Authentication – Authorization – Accounting) để giảm xác suất rủi ro trên cả 3 trục C–I–A."
+        }
+      },
+      "spacedRecall": {
+        "intervalsDays": [
+          1,
+          3,
+          7,
+          21
+        ],
+        "transferPrompt": {
+          "standard": "Phân tích một vụ tấn công Ransomware (mã hóa tệp + rò rỉ dữ liệu): vụ việc tác động cụ thể tới từng trụ cột C, I và A như thế nào?",
+          "ocean": "Chỉ ra cách một vụ Ransomware làm tổn thương đồng thời cả 3 cạnh của Tam giác CIA."
+        }
+      }
+    },
+    "ch4-02": {
+      "depthZone": "Z2",
+      "schulteLevel": "Blocks",
+      "primmStage": "Predict-Run-Investigate",
+      "beats": {
+        "standard": {
+          "touch": "Một sinh viên nhận tin nhắn SMS có tên thương hiệu ngân hàng quen thuộc báo 'Tài khoản sắp bị khóa sau 30 phút, bấm link xác minh ngay' — tại sao cả người am hiểu kỹ thuật vẫn có thể mắc bẫy?",
+          "predictPrompt": "Bạn nhận email từ địa chỉ `support@paypa1-security.com` (chữ số `1` thay cho chữ `l`) kèm nội dung đe dọa khóa tài khoản trong 15 phút và nút 'Xác nhận ngay'. Dấu hiệu nào cho thấy đây là tấn công Phishing + Typosquatting?",
+          "predictOptions": {
+            "A": "Email có chữ ký ngắn gọn và không đính kèm hình ảnh",
+            "B": "Tên miền giả mạo ký tự gần giống (Typosquatting) kết hợp chiến thuật tạo áp lực thời gian khẩn cấp",
+            "C": "Email gửi vào buổi sáng thay vì buổi tối",
+            "D": "Đường dẫn bắt đầu bằng https://"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "Kẻ tấn công kết hợp kỹ thuật giả mạo tên miền gần giống (Typosquatting: `paypa1`, `micosoft`) với kỹ nghệ xã hội đánh vào nỗi sợ/sự vội vàng để khiến nạn nhân bỏ qua bước kiểm tra.",
+          "doHintSocratic": "Áp dụng quy tắc 3 bước (TH-SEC02): (1) Dừng lại khi thấy thông điệp khẩn cấp/quá hời; (2) Di chuột (Hover) soi URL gốc và kiểm tra địa chỉ người gửi thực; (3) Mở kênh chính thức độc lập thay vì bấm vào link trong tin nhắn.",
+          "anchorSummary": "Phishing và Kỹ nghệ xã hội khai thác tâm lý con người (khẩn cấp, sợ hãi, tò mò, uy quyền); phòng thủ hiệu quả nhất là kiểm chứng tên miền gốc và xác minh qua kênh độc lập."
+        },
+        "ocean": {
+          "touch": "Ở độ sâu 4.800m, kẻ săn mồi dùng mồi phát sáng giả danh: tấn công Phishing, Smishing, Quishing và Typosquatting đánh thẳng vào tâm lý khẩn cấp của con người.",
+          "predictPrompt": "Một thông báo khẩn từ `admin@micosoft-verify.com` thúc ép bạn bấm link trong 15 phút để tránh khóa tài khoản. Cặp dấu hiệu nhận diện rõ nhất của đòn lừa đảo này là gì?",
+          "predictOptions": {
+            "A": "Email có chữ ký ngắn gọn và không đính kèm hình ảnh",
+            "B": "Tên miền giả mạo ký tự gần giống (Typosquatting) kết hợp chiến thuật tạo áp lực thời gian khẩn cấp",
+            "C": "Email gửi vào buổi sáng thay vì buổi tối",
+            "D": "Đường dẫn bắt đầu bằng https://"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "Sự kết hợp giữa tên miền giả mạo tinh vi (Typosquatting) và áp lực thời gian gấp gáp nhằm vô hiệu hóa tư duy phản biện là dấu hiệu kinh điển của Phishing.",
+          "doHintSocratic": "Khi phân tích tình huống Phishing (TH-SEC02), không bao giờ bấm trực tiếp link hoặc quét mã QR lạ (Quishing) — luôn xác minh qua kênh chính thức độc lập.",
+          "anchorSummary": "Tại 4.800m, nhận diện mồi giả Typosquatting, Smishing, Quishing giúp bạn giữ vững tỉnh táo trước mọi bẫy kỹ nghệ xã hội."
+        }
+      },
+      "metaphorBreakpoint": {
+        "standard": {
+          "surfaceMetaphor": "Chỉ những người không biết công nghệ mới dính Phishing; cứ thấy email ghi đúng tên ngân hàng hoặc có mã QR dán ở nơi công cộng là thật.",
+          "breakpointScenario": "Tên hiển thị (Display Name) và thậm chí tên người gửi SMS có thể bị giả mạo; mã QR giả (Quishing) dễ dàng dán đè lên mã QR thật tại bãi xe hay bàn thanh toán.",
+          "notionalMachine": "Kỹ nghệ xã hội tấn công lớp nhận thức con người để vượt qua hàng rào kỹ thuật; xác thực chống Phishing đòi hỏi gắn danh tính phiên với tên miền gốc ở cấp giao thức (như FIDO2/Passkeys) và quy trình xác minh ngoại băng (Out-of-Band)."
+        },
+        "ocean": {
+          "surfaceMetaphor": "Tin nhắn hiện đúng tên người gửi quen thuộc hoặc mã QR in trên giấy dán thông báo chắc chắn là nguồn chính chủ.",
+          "breakpointScenario": "Mã QR dán đè ở nơi công cộng chuyển hướng sang trang đăng nhập giống hệt trang thật nhưng lấy cắp toàn bộ thông tin tài khoản và mã OTP.",
+          "notionalMachine": "Kỹ nghệ xã hội tấn công lớp nhận thức con người để vượt qua hàng rào kỹ thuật; xác thực chống Phishing đòi hỏi gắn danh tính phiên với tên miền gốc ở cấp giao thức (như FIDO2/Passkeys) và quy trình xác minh ngoại băng (Out-of-Band)."
+        }
+      },
+      "spacedRecall": {
+        "intervalsDays": [
+          1,
+          3,
+          7,
+          21
+        ],
+        "transferPrompt": {
+          "standard": "Nhận được email từ 'Phòng Công tác Sinh viên' yêu cầu tải tệp `.zip` và nhập mật khẩu email trường vào một biểu mẫu trực tuyến. Hãy nêu 4 bước kiểm chứng an toàn trước khi hành động.",
+          "ocean": "Liệt kê 4 bước xác minh nhanh khi nhận được mã QR thanh toán hoặc đường link khẩn cấp tự xưng từ hệ thống quản trị."
+        }
+      }
+    },
+    "ch4-03": {
+      "depthZone": "Z2",
+      "schulteLevel": "Blocks",
+      "primmStage": "Modify-Make",
+      "beats": {
+        "standard": {
+          "touch": "Bạn dùng cùng một mật khẩu `SinhVien@2026` cho cả diễn đàn giải trí, email trường và tài khoản ngân hàng — khi diễn đàn nhỏ bị lộ cơ sở dữ liệu, tin tặc tự động thử đăng nhập vào tất cả dịch vụ còn lại (Credential Stuffing).",
+          "predictPrompt": "So sánh giữa một mật khẩu ngắn phức tạp `P@ss1!` (6 ký tự) và một cụm mật khẩu dài ngẫu nhiên `banh-mi-ca-phe-mua-thu-48` (25 ký tự) dùng riêng cho từng dịch vụ. Yếu tố nào quyết định mạnh hơn tới khả năng chống dò mật khẩu vét cạn (Brute-force)?",
+          "predictOptions": {
+            "A": "Độ ngắn để tin tặc khó đoán",
+            "B": "Độ dài và tính ngẫu nhiên (Entropy) kết hợp việc không tái sử dụng trên nhiều dịch vụ",
+            "C": "Chỉ cần đổi mật khẩu mỗi tuần nhưng giữ nguyên công thức cũ tăng số 1, 2, 3",
+            "D": "Đặt theo ngày sinh nhưng thêm 1 dấu chấm than ở cuối"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "Không gian tổ hợp tăng theo hàm mũ theo độ dài ($N^L$): tăng độ dài chuỗi ngẫu nhiên tạo Entropy lớn vượt trội so với mật khẩu ngắn nhiều ký tự đặc biệt; không dùng trùng giúp chặn Credential Stuffing.",
+          "doHintSocratic": "Trong bài TH-SEC01, thiết lập 3 trụ cột: (1) Password Manager tạo mật khẩu riêng ngẫu nhiên ≥ 16 ký tự; (2) Bật 2FA bằng ứng dụng TOTP (an toàn hơn SMS vì chống SIM-swapping); (3) Ưu tiên Passkeys (FIDO2) nơi được hỗ trợ.",
+          "anchorSummary": "Mật khẩu mạnh ưu tiên Độ dài + Ngẫu nhiên + Duy nhất (quản lý bằng Password Manager), kết hợp MFA (TOTP/Passkeys) để dù lộ mật khẩu kẻ xấu vẫn không thể đăng nhập."
+        },
+        "ocean": {
+          "touch": "Ở độ sâu 5.200m, bạn xây dựng lá chắn tài khoản đa lớp: cụm mật khẩu Passphrase, Trình quản lý mật khẩu, mã TOTP và Passkeys (FIDO2) chống chiếm đoạt.",
+          "predictPrompt": "Giữa mật khẩu ngắn `A#9k!` (5 ký tự) và cụm Passphrase ngẫu nhiên dài 24 ký tự dùng duy nhất cho 1 tài khoản, yếu tố nào tăng độ an toàn chống vét cạn theo hàm mũ mạnh hơn?",
+          "predictOptions": {
+            "A": "Độ ngắn để tin tặc khó đoán",
+            "B": "Độ dài và tính ngẫu nhiên (Entropy) kết hợp việc không tái sử dụng trên nhiều dịch vụ",
+            "C": "Chỉ cần đổi mật khẩu mỗi tuần nhưng giữ nguyên công thức cũ tăng số 1, 2, 3",
+            "D": "Đặt theo ngày sinh nhưng thêm 1 dấu chấm than ở cuối"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "Độ dài và độ ngẫu nhiên (Entropy) làm số phép thử vét cạn tăng theo hàm mũ; dùng mật khẩu duy nhất cho mỗi tài khoản ngăn hiệu ứng domino khi 1 dịch vụ bị lộ.",
+          "doHintSocratic": "Dựng lá chắn 3 lớp trong TH-SEC01: Password Manager sinh mật khẩu độc nhất + ứng dụng xác thực TOTP (thay SMS) + Passkeys gắn chặt tên miền chống Phishing.",
+          "anchorSummary": "Tại 5.200m, kết hợp Passphrase/Password Manager cùng TOTP và Passkeys (FIDO2) triệt tiêu đồng thời nguy cơ vét cạn, Credential Stuffing và đánh cắp mật khẩu."
+        }
+      },
+      "metaphorBreakpoint": {
+        "standard": {
+          "surfaceMetaphor": "Bật xác thực 2 bước (2FA) bằng mã SMS là đã an toàn tuyệt đối trước mọi cuộc tấn công đánh cắp tài khoản.",
+          "breakpointScenario": "Tin nhắn SMS có thể bị chiếm qua SIM-swapping, hoặc nạn nhân tự gõ mã OTP 6 số vào trang Phishing trung gian (AiTM) — trong khi Passkeys (FIDO2) ký mật mã gắn cứng với tên miền thật nên tự động từ chối trang giả!",
+          "notionalMachine": "Xác thực đa yếu tố kết hợp ít nhất 2 trong 3 nhóm độc lập (Thứ bạn biết – Thứ bạn có – Thứ thuộc về bạn); Passkeys dùng mật mã khóa công khai (WebAuthn/FIDO2) ràng buộc chữ ký số với Origin tên miền hợp lệ."
+        },
+        "ocean": {
+          "surfaceMetaphor": "Chỉ cần có mã OTP gửi về tin nhắn SMS là kẻ tấn công không bao giờ vượt qua được lớp bảo vệ tài khoản.",
+          "breakpointScenario": "Nếu nạn nhân nhập cả mật khẩu lẫn mã OTP SMS vào trang giả mạo thời gian thực, tin tặc vẫn đăng nhập được; chỉ Passkeys (FIDO2) gắn chặt nguồn gốc tên miền mới chặn đứng kịch bản này.",
+          "notionalMachine": "Xác thực đa yếu tố kết hợp ít nhất 2 trong 3 nhóm độc lập (Thứ bạn biết – Thứ bạn có – Thứ thuộc về bạn); Passkeys dùng mật mã khóa công khai (WebAuthn/FIDO2) ràng buộc chữ ký số với Origin tên miền hợp lệ."
+        }
+      },
+      "spacedRecall": {
+        "intervalsDays": [
+          1,
+          3,
+          7,
+          21
+        ],
+        "transferPrompt": {
+          "standard": "Giải thích vì sao dùng một trình quản lý mật khẩu (Password Manager) bảo vệ bằng 1 Master Passphrase mạnh + 2FA lại an toàn hơn việc tự nhớ 2 mật khẩu quen thuộc rồi dùng lặp lại cho 20 trang web.",
+          "ocean": "So sánh ưu nhược điểm về bảo mật giữa 3 phương thức xác thực: SMS OTP, ứng dụng TOTP và Passkeys (FIDO2)."
+        }
+      }
+    },
+    "ch4-04": {
+      "depthZone": "Z3",
+      "schulteLevel": "Relations",
+      "primmStage": "Modify-Make",
+      "beats": {
+        "standard": {
+          "touch": "Bạn ngồi làm bài tập tại quán cà phê dùng Wi-Fi công cộng không mật khẩu — làm sao ngăn kẻ tấn công nằm giữa (Man-in-the-Middle) đọc lén lưu lượng mạng và xác minh tệp tải về không bị sửa đổi?",
+          "predictPrompt": "Một kỹ sư cần gửi tệp mật nặng 500 MB cho đồng nghiệp qua mạng Internet không tin cậy. Tại sao hệ thống thực tế như HTTPS/TLS không dùng trực tiếp mã hóa bất đối xứng (RSA) để mã hóa toàn bộ 500 MB mà dùng **mã hóa lai (Hybrid)**?",
+          "predictOptions": {
+            "A": "Vì mã hóa bất đối xứng không thể giải mã lại được như hàm băm",
+            "B": "Vì mã hóa bất đối xứng tính toán rất chậm trên dữ liệu lớn, nên chỉ dùng để trao đổi an toàn một khóa phiên đối xứng (AES) siêu nhanh",
+            "C": "Vì mã hóa đối xứng không cần khóa bí mật",
+            "D": "Vì Firewall chặn toàn bộ dữ liệu dùng khóa đối xứng"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "Mã hóa bất đối xứng (Public/Private Key) giải quyết bài toán trao đổi khóa qua kênh mở nhưng tốn tài nguyên CPU; sau khi thỏa thuận xong khóa phiên, mã hóa đối xứng (AES) mã hóa 500 MB nhanh gấp hàng trăm lần.",
+          "doHintSocratic": "Phân biệt rạch ròi 2 mục đích: **Mã hóa** (Encryption — 2 chiều, có khóa giải mã, bảo vệ Bí mật) vs **Hàm băm** (`SHA-256` — 1 chiều không giải ngược được, kiểm tra Toàn vẹn tệp). Khi dùng Wi-Fi công cộng, ưu tiên HTTPS + VPN uy tín.",
+          "anchorSummary": "Hiểu đúng vai trò bổ trợ của Mã hóa đối xứng/bất đối xứng, Hàm băm SHA-256, Tường lửa và VPN giúp bảo vệ trọn vẹn cả Bí mật lẫn Toàn vẹn dữ liệu trên đường truyền."
+        },
+        "ocean": {
+          "touch": "Ở độ sâu 5.600m, bạn vận hành hộp khóa mật mã: phân biệt Mã hóa đối xứng vs bất đối xứng, Hàm băm SHA-256, Tường lửa (Firewall) và Đường hầm VPN.",
+          "predictPrompt": "Tại sao giao thức bảo mật cáp ngầm HTTPS/TLS dùng mã hóa bất đối xứng lúc bắt tay rồi lại chuyển sang mã hóa đối xứng để truyền tệp dữ liệu lớn?",
+          "predictOptions": {
+            "A": "Vì mã hóa bất đối xứng không thể giải mã lại được như hàm băm",
+            "B": "Vì mã hóa bất đối xứng tính toán rất chậm trên dữ liệu lớn, nên chỉ dùng để trao đổi an toàn một khóa phiên đối xứng (AES) siêu nhanh",
+            "C": "Vì mã hóa đối xứng không cần khóa bí mật",
+            "D": "Vì Firewall chặn toàn bộ dữ liệu dùng khóa đối xứng"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "Mô hình lai tận dụng điểm mạnh của cả hai: bất đối xứng để xác thực & trao đổi khóa phiên an toàn, đối xứng (AES) để mã hóa tốc độ cao toàn bộ luồng dữ liệu.",
+          "doHintSocratic": "Tách bạch 3 công cụ trong TH-SEC01: Mã hóa (ẩn nội dung 2 chiều), SHA-256 (chữ ký toàn vẹn 1 chiều), Firewall (lọc lưu lượng vào/ra) và VPN (tạo đường hầm mã hóa qua Wi-Fi lạ).",
+          "anchorSummary": "Tại 5.600m, phân biệt rõ Encryption vs Hashing và Firewall vs VPN tạo thành bộ giáp truyền thông hoàn chỉnh dưới áp lực rủi ro mạng."
+        }
+      },
+      "metaphorBreakpoint": {
+        "standard": {
+          "surfaceMetaphor": "Hàm băm SHA-256 là một dạng 'mã hóa mật khẩu siêu mạnh' mà máy chủ sẽ giải mã ngược lại mỗi khi bạn đăng nhập.",
+          "breakpointScenario": "Hàm băm là phép biến đổi **một chiều** không có hàm giải ngược: máy chủ chỉ lưu `hash(mật_khẩu + salt)`; khi bạn đăng nhập, máy chủ băm lại mật khẩu bạn vừa gõ rồi so sánh hai chuỗi băm với nhau.",
+          "notionalMachine": "Mã hóa là ánh xạ song ánh có khóa (khả nghịch); Hàm băm mật mã là hàm nén một chiều chống va chạm kiểm chứng toàn vẹn; VPN đóng gói toàn bộ gói IP vào đường hầm mã hóa tới máy chủ VPN để che lưu lượng khỏi mạng cục bộ."
+        },
+        "ocean": {
+          "surfaceMetaphor": "Hàm băm mật mã giống như khóa dữ liệu vào két sắt: khi cần kiểm tra, hệ thống mở khóa giải mã ngược chuỗi băm về mật khẩu gốc.",
+          "breakpointScenario": "Nếu một dịch vụ gửi lại được nguyên văn mật khẩu cũ của bạn qua email, đó là dấu hiệu báo động đỏ: họ đã lưu mật khẩu dạng thô hoặc mã hóa giải ngược được thay vì băm một chiều!",
+          "notionalMachine": "Mã hóa là ánh xạ song ánh có khóa (khả nghịch); Hàm băm mật mã là hàm nén một chiều chống va chạm kiểm chứng toàn vẹn; VPN đóng gói toàn bộ gói IP vào đường hầm mã hóa tới máy chủ VPN để che lưu lượng khỏi mạng cục bộ."
+        }
+      },
+      "spacedRecall": {
+        "intervalsDays": [
+          1,
+          3,
+          7,
+          21
+        ],
+        "transferPrompt": {
+          "standard": "Khi bật VPN miễn phí không rõ nguồn gốc trên Wi-Fi công cộng, mối đe dọa nào được giảm bớt và rủi ro mới nào có thể phát sinh?",
+          "ocean": "Giải thích tại sao việc kiểm tra mã băm SHA-256 sau khi tải bộ cài phần mềm giúp phát hiện tệp đã bị cài mã độc dọc đường."
+        }
+      }
+    },
+    "ch4-05": {
+      "depthZone": "Z4",
+      "schulteLevel": "Macro Structure",
+      "primmStage": "System Transfer",
+      "beats": {
+        "standard": {
+          "touch": "Một ngày trước hạn nộp đồ án tốt nghiệp, laptop sinh viên bỗng hỏng ổ SSD hoặc dính Ransomware; đồng thời nhiều bạn vô tình dán dữ liệu cá nhân nhạy cảm vào công cụ AI công cộng mà không biết dấu chân số bị lưu lại.",
+          "predictPrompt": "Một sinh viên dùng công cụ AI tạo sinh (Generative AI) viết toàn bộ phần trích dẫn tài liệu tham khảo cho bài tiểu luận và nộp ngay không kiểm chứng. Rủi ro học thuật và kỹ thuật lớn nhất của hành động này là gì?",
+          "predictOptions": {
+            "A": "Tệp Word bị nhiễm virus tự động từ văn bản AI sinh ra",
+            "B": "AI có thể tạo ảo giác thông tin (Hallucination — bịa đặt trích dẫn/số liệu không có thật) kết hợp vi phạm liêm chính học thuật khi không minh bạch và kiểm chứng",
+            "C": "Mọi câu chữ của AI luôn có độ chính xác 100% nên chỉ lo lỗi phông chữ",
+            "D": "Văn bản của AI không thể lưu sang định dạng PDF"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "Mô hình ngôn ngữ lớn sinh văn bản dựa trên xác suất thống kê nên dễ tạo 'ảo giác' (bịa tên bài báo, tác giả, số liệu); sử dụng AI có trách nhiệm đòi hỏi kiểm chứng nguồn gốc, không nhập dữ liệu nhạy cảm và minh bạch trích dẫn.",
+          "doHintSocratic": "Lập kế hoạch sao lưu 3-2-1 thực tế cho bản thân trong TH-SEC02: 3 bản sao (1 chính + 2 dự phòng), 2 phương tiện khác nhau (SSD máy + ổ rời/Cloud), 1 bản offsite (và tách biệt/bật Version History chống Ransomware đồng bộ xóa).",
+          "anchorSummary": "An toàn số bền vững gồm 3 mảnh ghép: giảm thiểu Dấu chân số, duy trì sao lưu chuẩn 3-2-1 có khả năng phục hồi thực tế, và tuân thủ bản quyền Creative Commons cùng Đạo đức sử dụng AI."
+        },
+        "ocean": {
+          "touch": "Chạm mốc 6.000m đáy Tầng Vực Sâu, bạn tổng hợp chiến lược bảo vệ dài hạn: quản trị Dấu chân số (Digital Footprint), sao lưu 3-2-1, bản quyền Creative Commons và Đạo đức AI.",
+          "predictPrompt": "Nhóm báo cáo dùng AI tạo sinh tổng hợp danh sách tài liệu tham khảo và số liệu đo đạc rồi nộp thẳng không đối chiếu nguồn gốc. Rủi ro cốt lõi nào dễ xảy ra nhất?",
+          "predictOptions": {
+            "A": "Tệp Word bị nhiễm virus tự động từ văn bản AI sinh ra",
+            "B": "AI có thể tạo ảo giác thông tin (Hallucination — bịa đặt trích dẫn/số liệu không có thật) kết hợp vi phạm liêm chính học thuật khi không minh bạch và kiểm chứng",
+            "C": "Mọi câu chữ của AI luôn có độ chính xác 100% nên chỉ lo lỗi phông chữ",
+            "D": "Văn bản của AI không thể lưu sang định dạng PDF"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "AI tạo sinh hoạt động theo xác suất ngôn ngữ nên có thể bịa đặt số liệu/nguồn trích dẫn (Hallucination); người học bắt buộc kiểm chứng thực chứng và bảo vệ dữ liệu riêng tư.",
+          "doHintSocratic": "Hoàn thiện phương án 3-2-1 (TH-SEC02): chú ý kiểm tra xem bản lưu Cloud có hỗ trợ khôi phục phiên bản (Version History) hay bản offline rời mạng để không bị Ransomware mã hóa lây qua đồng bộ tự động.",
+          "anchorSummary": "Tại 6.000m, làm chủ quy tắc 3-2-1, quyền riêng tư và đạo đức AI biến bạn thành công dân số tự chủ và có trách nhiệm."
+        }
+      },
+      "metaphorBreakpoint": {
+        "standard": {
+          "surfaceMetaphor": "Đồng bộ tự động thư mục máy tính lên Google Drive/OneDrive là đã hoàn tất 100% sao lưu chống lại Ransomware.",
+          "breakpointScenario": "Đồng bộ thời gian thực (Sync) sẽ lập tức đẩy luôn các tệp vừa bị Ransomware mã hóa lên ghi đè bản sạch trên Cloud — nếu không có lịch sử phiên bản (Version History) hoặc 1 bản sao lưu ngoại tuyến/bất biến (offline/immutable), dữ liệu vẫn có thể mất sạch!",
+          "notionalMachine": "Sao lưu phục hồi thảm họa phân biệt giữa Đồng bộ trạng thái (Sync) với Ảnh chụp bất biến theo thời điểm (Point-in-time Immutable Backup); sử dụng AI có trách nhiệm đặt con người ở vai trò kiểm chứng sự thật và chịu trách nhiệm cuối cùng."
+        },
+        "ocean": {
+          "surfaceMetaphor": "Bật đồng bộ Cloud liên tục cho thư mục dự án là đã miễn nhiễm hoàn toàn trước mã độc tống tiền.",
+          "breakpointScenario": "Đồng bộ hai chiều không phải là sao lưu bất biến: mã độc mã hóa tệp cục bộ sẽ kéo theo đồng bộ tệp hỏng lên đám mây nếu thiếu bản sao lưu tách rời hoặc tính năng khôi phục phiên bản.",
+          "notionalMachine": "Sao lưu phục hồi thảm họa phân biệt giữa Đồng bộ trạng thái (Sync) với Ảnh chụp bất biến theo thời điểm (Point-in-time Immutable Backup); sử dụng AI có trách nhiệm đặt con người ở vai trò kiểm chứng sự thật và chịu trách nhiệm cuối cùng."
+        }
+      },
+      "spacedRecall": {
+        "intervalsDays": [
+          1,
+          3,
+          7,
+          21
+        ],
+        "transferPrompt": {
+          "standard": "Một hình ảnh gắn giấy phép Creative Commons `CC BY-NC-SA 4.0`. Bạn có được dùng ảnh này trong slide học tập phi thương mại không và phải tuân thủ những điều kiện bắt buộc nào?",
+          "ocean": "Giải thích ý nghĩa từng ký hiệu trong giấy phép `CC BY-NC-SA 4.0` khi sử dụng hình ảnh tư liệu khoa học cho báo cáo học phần."
+        }
+      }
+    },
+    "ch5-01": {
+      "depthZone": "Z1",
+      "schulteLevel": "Atoms",
+      "primmStage": "Pre-code",
+      "beats": {
+        "standard": {
+          "touch": "Trước khi viết một dòng code nào, kỹ sư phần mềm giải bài toán lớn 'Tính điểm tổng kết và xét học bổng cho 500 sinh viên' bằng cách chẻ nhỏ thành từng bài toán con và xác định rõ Input – Process – Output (IPO).",
+          "predictPrompt": "Khi thiết kế hệ thống tính điểm trung bình học kỳ từ danh sách điểm các môn và số tín chỉ từng môn, bước nào dưới đây thuộc trụ cột **Trừu tượng hóa (Abstraction)** trong 4 trụ cột Tư duy máy tính?",
+          "predictOptions": {
+            "A": "Ghi lại toàn bộ màu áo, sở thích và địa chỉ nhà của từng sinh viên vào công thức tính điểm",
+            "B": "Lược bỏ các chi tiết không liên quan, chỉ giữ lại đúng các thuộc tính cốt lõi (Điểm số, Số tín chỉ) để mô hình hóa bài toán",
+            "C": "Viết thẳng chương trình không cần phân tích đầu vào",
+            "D": "Chạy thử ngẫu nhiên nhiều con số cho đến khi ra kết quả"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "4 trụ cột Tư duy máy tính gồm: Phân rã (Decomposition), Nhận diện mẫu (Pattern Recognition), Trừu tượng hóa (Abstraction — giữ bản chất, bỏ nhiễu) và Thiết kế thuật toán (Algorithm Design).",
+          "doHintSocratic": "Với mọi bài toán thực tế ở TH-ALG01, hãy kẻ bảng 3 cột IPO trước: Input (kiểu dữ liệu, miền giá trị hợp lệ?), Process (các bước biến đổi?), Output (định dạng kết quả đầu ra?).",
+          "anchorSummary": "Tư duy máy tính không phải là 'suy nghĩ như cái máy' mà là phương pháp Phân rã – Nhận diện mẫu – Trừu tượng hóa – Thiết kế thuật toán theo mô hình IPO trước khi lập trình."
+        },
+        "ocean": {
+          "touch": "Lặn vào Tầng Rãnh Đại Dương (6.800m): trước khi chạm cú pháp lập trình, bạn rèn 4 trụ cột Tư duy máy tính và mô hình IPO để biến bài toán phức tạp thành quy trình rành mạch.",
+          "predictPrompt": "Khi mô hình hóa bài toán tìm tuyến di chuyển tiết kiệm pin nhất giữa các trạm đo sâu, thao tác nào thể hiện đúng trụ cột **Trừu tượng hóa (Abstraction)**?",
+          "predictOptions": {
+            "A": "Ghi lại toàn bộ màu áo, sở thích và địa chỉ nhà của từng sinh viên vào công thức tính điểm",
+            "B": "Lược bỏ các chi tiết không liên quan, chỉ giữ lại đúng các thuộc tính cốt lõi (Điểm số, Số tín chỉ) để mô hình hóa bài toán",
+            "C": "Viết thẳng chương trình không cần phân tích đầu vào",
+            "D": "Chạy thử ngẫu nhiên nhiều con số cho đến khi ra kết quả"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "Trừu tượng hóa là lọc bỏ chi tiết bề mặt không ảnh hưởng bài toán để tập trung đúng các đại lượng lõi (khoảng cách, năng lượng, độ sâu).",
+          "doHintSocratic": "Áp dụng bảng IPO trong bài TH-ALG01: hỏi rõ điều kiện ràng buộc của Input (ví dụ điểm ngoài [0, 10] xử lý ra sao?) trước khi thiết kế các bước Process.",
+          "anchorSummary": "Ở 6.800m, làm chủ 4 trụ cột Tư duy máy tính và khung IPO giúp bạn không bao giờ bị 'tê liệt trước màn hình trắng' khi gặp bài toán mới."
+        }
+      },
+      "metaphorBreakpoint": {
+        "standard": {
+          "surfaceMetaphor": "Học lập trình giỏi là gõ cú pháp càng nhanh càng tốt ngay sau khi vừa đọc xong đề bài.",
+          "breakpointScenario": "Nhảy thẳng vào gõ code khi chưa xác định rõ Input biên, quy tắc Process và Output mong muốn dẫn tới mã chắp vá, bỏ sót ca đặc biệt và tốn gấp nhiều lần thời gian sửa lỗi.",
+          "notionalMachine": "Giải quyết bài toán tính toán là quá trình ánh xạ từ miền không gian vấn đề thực tế sang mô hình hình thức IPO xác định, hữu hạn và kiểm chứng được."
+        },
+        "ocean": {
+          "surfaceMetaphor": "Giải bài toán lập trình là mở trình soạn thảo viết code ngay lập tức để thử sai cho nhanh.",
+          "breakpointScenario": "Viết code khi chưa chốt mô hình IPO khiến chương trình hỏng ngay khi gặp dữ liệu biên như danh sách rỗng hoặc giá trị âm.",
+          "notionalMachine": "Giải quyết bài toán tính toán là quá trình ánh xạ từ miền không gian vấn đề thực tế sang mô hình hình thức IPO xác định, hữu hạn và kiểm chứng được."
+        }
+      },
+      "spacedRecall": {
+        "intervalsDays": [
+          1,
+          3,
+          7,
+          21
+        ],
+        "transferPrompt": {
+          "standard": "Phân tích mô hình IPO (Input, Process, Output và ít nhất 2 ràng buộc đầu vào) cho bài toán 'Tính tiền điện bậc thang hàng tháng của một hộ gia đình'.",
+          "ocean": "Lập bảng IPO đầy đủ (kèm 2 ràng buộc biên cho Input) cho bài toán 'Cảnh báo áp suất vượt ngưỡng an toàn theo độ sâu cảm biến'."
+        }
+      }
+    },
+    "ch5-02": {
+      "depthZone": "Z2",
+      "schulteLevel": "Blocks",
+      "primmStage": "Predict-Run-Investigate",
+      "beats": {
+        "standard": {
+          "touch": "Một thuật toán tính tiền thuế viết bằng văn xuôi dài nửa trang gây hiểu nhầm hai cách khác nhau giữa hai lập trình viên — chuyển sang Lưu đồ (Flowchart ISO 5807) và Giả mã (Pseudocode) loại bỏ hoàn toàn sự mơ hồ.",
+          "predictPrompt": "Trong một Lưu đồ thuật toán chuẩn ISO 5807, hình khối nào bắt buộc có **1 mũi tên đi vào và 2 mũi tên đi ra (Đúng/Sai)** để biểu diễn điều kiện rẽ nhánh?",
+          "predictOptions": {
+            "A": "Hình bầu dục (Oval / Terminator)",
+            "B": "Hình chữ nhật (Rectangle / Process)",
+            "C": "Hình bình hành (Parallelogram / Input-Output)",
+            "D": "Hình thoi (Diamond / Decision)"
+          },
+          "predictCorrect": "D",
+          "predictExplain": "Theo chuẩn ISO 5807: Oval = Bắt đầu/Kết thúc, Hình bình hành = Nhập/Xuất (I/O), Hình chữ nhật = Xử lý tính toán, Hình thoi = Rẽ nhánh điều kiện (Decision) với hai nhánh Đúng/Sai.",
+          "doHintSocratic": "Kiểm tra lưu đồ bài TH-ALG01 theo 3 điểm: (1) Có đúng 1 điểm Start và dẫn tới được End (tính Hữu hạn)? (2) Mọi hình thoi đã ghi nhãn Đúng/Sai ở 2 nhánh ra chưa? (3) Phép nhập/xuất dùng đúng hình bình hành chưa?",
+          "anchorSummary": "Lưu đồ (ISO 5807) trực quan hóa luồng điều khiển, còn Giả mã (Pseudocode) gần với cấu trúc ngôn ngữ lập trình — cả hai đều phải đảm bảo tính Xác định và Hữu hạn của thuật toán."
+        },
+        "ocean": {
+          "touch": "Ở độ sâu 7.600m, bản thiết kế thuật toán phải đạt 5 đặc trưng chuẩn (Input, Output, Xác định, Hữu hạn, Hiệu quả) và biểu diễn rõ ràng bằng Lưu đồ chuẩn ISO 5807 & Giả mã.",
+          "predictPrompt": "Khi vẽ lưu đồ điều hướng ở 7.600m theo chuẩn ISO 5807, khối nào biểu diễn phép kiểm tra điều kiện có 2 nhánh rẽ Đúng/Sai?",
+          "predictOptions": {
+            "A": "Hình bầu dục (Oval / Terminator)",
+            "B": "Hình chữ nhật (Rectangle / Process)",
+            "C": "Hình bình hành (Parallelogram / Input-Output)",
+            "D": "Hình thoi (Diamond / Decision)"
+          },
+          "predictCorrect": "D",
+          "predictExplain": "Hình thoi (Diamond) đại diện cho nút quyết định (Decision) rẽ luồng thành hai nhánh Đúng/Sai rõ ràng; không bao giờ viết phép gán dài bên trong hình thoi.",
+          "doHintSocratic": "Rà soát lưu đồ trong TH-ALG01: bảo đảm mọi nhánh đều hội tụ về điểm kết thúc hữu hạn, ký hiệu chuẩn ISO 5807 và giả mã thụt lề nhất quán để chuyển sang Python tự nhiên.",
+          "anchorSummary": "Tại 7.600m, thiết kế thành thạo Lưu đồ & Giả mã tạo cầu nối mượt mà từ ý tưởng sang mã Python chạy thật."
+        }
+      },
+      "metaphorBreakpoint": {
+        "standard": {
+          "surfaceMetaphor": "Giả mã là bản dịch tiếng Việt tự do của bài toán, muốn viết sao miễn người đọc đoán được ý là đạt.",
+          "breakpointScenario": "Nếu một bước trong giả mã hoặc lưu đồ mơ hồ ('xử lý điểm hợp lý') hoặc thiếu điều kiện dừng vòng lặp, thuật toán vi phạm tính Xác định (Definiteness) và Hữu hạn (Finiteness) nên không thể chuyển thành chương trình đúng.",
+          "notionalMachine": "Thuật toán là đồ thị luồng điều khiển có hướng (Control Flow Graph) gồm các nút xử lý tuần tự, nút rẽ nhánh nhị phân và chu trình có điều kiện dừng hữu hạn, độc lập với ngôn ngữ lập trình cụ thể."
+        },
+        "ocean": {
+          "surfaceMetaphor": "Vẽ lưu đồ chỉ là vẽ mấy ô vuông nối mũi tên minh họa cho đẹp báo cáo, không cần chặt chẽ như code.",
+          "breakpointScenario": "Một mũi tên quay ngược trong lưu đồ quên cập nhật biến điều kiện sẽ tạo ra vòng lặp vô tận ngay từ bản thiết kế trên giấy.",
+          "notionalMachine": "Thuật toán là đồ thị luồng điều khiển có hướng (Control Flow Graph) gồm các nút xử lý tuần tự, nút rẽ nhánh nhị phân và chu trình có điều kiện dừng hữu hạn, độc lập với ngôn ngữ lập trình cụ thể."
+        }
+      },
+      "spacedRecall": {
+        "intervalsDays": [
+          1,
+          3,
+          7,
+          21
+        ],
+        "transferPrompt": {
+          "standard": "Chuyển mô tả sau thành Giả mã 5–6 dòng rõ ràng: nhập số nguyên dương `n`, nếu `n` chia hết cho 2 thì in \"Chẵn\", ngược lại in \"Lẻ\", kiểm tra chặn trường hợp `n <= 0`.",
+          "ocean": "Viết giả mã kiểm tra cảm biến nhiệt độ `t`: nếu `t < 0` báo lỗi dữ liệu, nếu `t > 80` bật cảnh báo quá nhiệt, còn lại ghi trạng thái bình thường."
+        }
+      }
+    },
+    "ch5-03": {
+      "depthZone": "Z2",
+      "schulteLevel": "Blocks",
+      "primmStage": "Predict-Run-Investigate",
+      "beats": {
+        "standard": {
+          "touch": "Nhiều người mới học lập trình bối rối trước dòng lệnh `score = score + 10` (nghĩ theo toán học là vô nghiệm!) hoặc nhầm giữa `=` (gán) với `==` (so sánh bằng).",
+          "predictPrompt": "Xét đoạn mã Python sau với đầu vào `x = 85`:\n```python\nrank = \"TB\"\nif x >= 50:\n    rank = \"Đạt\"\nif x >= 80:\n    rank = \"Giỏi\"\n```\nNếu đổi dòng `if x >= 80:` thành `elif x >= 80:`, giá trị cuối cùng của `rank` sẽ là gì?",
+          "predictOptions": {
+            "A": "\"Giỏi\" vì 85 lớn hơn cả 50 và 80",
+            "B": "\"Đạt\" vì điều kiện `>= 50` đúng trước nên toàn bộ nhánh `elif` phía sau bị bỏ qua",
+            "C": "\"TB\" vì điều kiện bị xung đột",
+            "D": "Báo lỗi cú pháp SyntaxError"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "Trong chuỗi `if / elif / else`, các nhánh loại trừ nhau: ngay khi `x >= 50` đúng, Python thực thi nhánh đó rồi nhảy qua toàn bộ các `elif` phía sau! Muốn xét bậc cao hơn phải đặt `x >= 80` lên trên cùng.",
+          "doHintSocratic": "Luôn chạy thử bằng tay trong đầu (Predict) trước khi bấm Run: phân biệt `=` (gán giá trị mới cho tên biến) với `==` (so sánh trả về `True`/`False`), và xếp điều kiện hẹp/cao hơn lên trước trong chuỗi `if/elif`.",
+          "anchorSummary": "Phép gán `x = x + 1` tính vế phải trước rồi gắn lại kết quả cho tên biến `x`; chuỗi `if/elif/else` chỉ chọn duy nhất 1 nhánh đúng đầu tiên theo thứ tự từ trên xuống."
+        },
+        "ocean": {
+          "touch": "Ở độ sâu 8.400m, bạn bước vào phòng thí nghiệm mã nguồn: dự đoán biến, kiểu dữ liệu, biểu thức logic và cấu trúc rẽ nhánh `if / elif / else` trước khi bấm chạy.",
+          "predictPrompt": "Xét đoạn mã phân tầng cảnh báo với `depth = 85`:\n```python\nstatus = \"An toàn\"\nif depth >= 50:\n    status = \"Chú ý\"\nelif depth >= 80:\n    status = \"Cảnh báo\"\n```\nKết quả cuối cùng của `status` là gì?",
+          "predictOptions": {
+            "A": "\"Cảnh báo\" vì 85 lớn hơn cả 50 và 80",
+            "B": "\"Chú ý\" vì điều kiện `>= 50` đúng trước nên toàn bộ nhánh `elif` phía sau bị bỏ qua",
+            "C": "\"An toàn\" vì điều kiện bị xung đột",
+            "D": "Báo lỗi cú pháp SyntaxError"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "`elif` chỉ được kiểm tra khi mọi nhánh `if/elif` phía trên đều Sai; vì `depth >= 50` đúng trước, nhánh `depth >= 80` không bao giờ được chạy tới!",
+          "doHintSocratic": "Khi làm bài TH-ALG02, đặt con trỏ dò từng dòng một: kiểm tra biểu thức điều kiện trả về `True` hay `False` tại đúng thời điểm con trỏ đi qua.",
+          "anchorSummary": "Tại 8.400m, phân biệt rõ chuỗi `if` độc lập với chuỗi `if/elif` loại trừ giúp triệt tiêu lỗi logic thứ tự điều kiện phổ biến nhất ở người mới."
+        }
+      },
+      "metaphorBreakpoint": {
+        "standard": {
+          "surfaceMetaphor": "Lệnh `if x > 100:` hoạt động như một cảm biến canh gác thường trực — hễ lúc nào sau này `x` vượt 100 là khối lệnh bên trong tự động kích hoạt lại.",
+          "breakpointScenario": "Câu lệnh `if` chỉ được kiểm tra **đúng một lần** tại thời điểm con trỏ thực thi đi qua dòng đó; nếu ở dòng sau `x` đổi thành 200 mà không có vòng lặp quay lại, khối `if` cũ không tự chạy lại.",
+          "notionalMachine": "CPU duy trì Con trỏ Lệnh (Instruction Pointer) chạy rời rạc từng câu lệnh; phép gán tính biểu thức vế phải rồi gắn nhãn biến tới đối tượng kết quả; lệnh `if/elif/else` đánh giá điều kiện một lần tại vị trí con trỏ rồi nhảy nhánh."
+        },
+        "ocean": {
+          "surfaceMetaphor": "Câu lệnh `if depth > 500:` giống như công tắc báo động tự động bật lên bất cứ lúc nào biến `depth` tăng vượt 500 ở các dòng sau.",
+          "breakpointScenario": "Nếu `depth` đổi từ 300 lên 600 ở dòng phía dưới mà không nằm trong vòng lặp, lệnh `if depth > 500:` ở phía trên sẽ không tự kích hoạt.",
+          "notionalMachine": "CPU duy trì Con trỏ Lệnh (Instruction Pointer) chạy rời rạc từng câu lệnh; phép gán tính biểu thức vế phải rồi gắn nhãn biến tới đối tượng kết quả; lệnh `if/elif/else` đánh giá điều kiện một lần tại vị trí con trỏ rồi nhảy nhánh."
+        }
+      },
+      "spacedRecall": {
+        "intervalsDays": [
+          1,
+          3,
+          7,
+          21
+        ],
+        "transferPrompt": {
+          "standard": "Cho 2 biến `a = 5`, `b = 9`. Tại sao viết `a = b; b = a` KHÔNG hoán đổi được giá trị của `a` và `b`? Hãy viết cách hoán đổi đúng.",
+          "ocean": "Giải thích điều gì xảy ra với giá trị ban đầu của `a` khi chạy liên tiếp `a = b` rồi `b = a`, và viết lệnh hoán đổi chuẩn trong Python."
+        }
+      }
+    },
+    "ch5-04": {
+      "depthZone": "Z3",
+      "schulteLevel": "Relations",
+      "primmStage": "Modify-Make",
+      "beats": {
+        "standard": {
+          "touch": "Một sinh viên viết vòng lặp `while` tính tổng từ 1 đến 10 nhưng quên tăng biến đếm `i = i + 1` ở cuối thân vòng — chương trình chạy mãi không dừng khiến trình duyệt treo cứng.",
+          "predictPrompt": "Dò vết bằng tay đoạn mã Python sau (không chạy máy):\n```python\ntotal = 0\nfor i in range(1, 6):\n    if i == 3:\n        continue\n    total = total + i\nprint(total)\n```\nGiá trị in ra màn hình là bao nhiêu?",
+          "predictOptions": {
+            "A": "3 (vì dừng hẳn vòng lặp khi i = 3)",
+            "B": "12 (cộng 1 + 2 + 4 + 5, bỏ qua lượt i = 3)",
+            "C": "15 (cộng đủ từ 1 đến 5)",
+            "D": "18 (vì range(1, 6) tính cả số 6)"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "`range(1, 6)` sinh dãy `1, 2, 3, 4, 5` (không gồm 6). Khi `i == 3`, `continue` chỉ bỏ qua phần còn lại của riêng lượt đó và chuyển sang `i = 4` (khác với `break` thoát hẳn vòng lặp). Tổng = 1 + 2 + 4 + 5 = 12.",
+          "doHintSocratic": "Trong bài TH-ALG02, hãy kẻ Bảng vết (Trace Table) gồm các cột `Lượt | i | Điều kiện | total` điền từng dòng một; kiểm tra mọi vòng `while` đều có bước cập nhật tiến dần tới điều kiện dừng.",
+          "anchorSummary": "Dùng `for` khi biết trước số lần lặp/tập duyệt, dùng `while` khi lặp theo điều kiện mở; Bảng vết (Trace Table) là công cụ vàng kiểm chứng vòng lặp chính xác trước khi tin vào kết quả chạy."
+        },
+        "ocean": {
+          "touch": "Ở độ sâu 9.200m, bạn làm chủ vòng lặp `for`, `while`, câu lệnh `break`/`continue` và công cụ 'X-Quang thuật toán': Bảng vết (Trace Table).",
+          "predictPrompt": "Dò vết đoạn mã tính tổng tín hiệu sau bằng Bảng vết:\n```python\ntotal = 0\nfor i in range(1, 6):\n    if i == 3:\n        continue\n    total = total + i\nprint(total)\n```\nKết quả cuối cùng của `total` là gì?",
+          "predictOptions": {
+            "A": "3 (vì dừng hẳn vòng lặp khi i = 3)",
+            "B": "12 (cộng 1 + 2 + 4 + 5, bỏ qua lượt i = 3)",
+            "C": "15 (cộng đủ từ 1 đến 5)",
+            "D": "18 (vì range(1, 6) tính cả số 6)"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "`range(1, 6)` chạy từ 1 tới 5; `continue` nhảy qua lượt `i = 3` rồi chạy tiếp `i = 4, 5` nên `total = 1 + 2 + 4 + 5 = 12`.",
+          "doHintSocratic": "Lập Bảng vết từng vòng lặp (TH-ALG02): ghi rõ giá trị biến khởi tạo trước vòng, điều kiện đầu vòng và biến tích lũy sau mỗi lượt để bắt sạch lỗi lệch 1 (off-by-one).",
+          "anchorSummary": "Tại 9.200m, Bảng vết và phân biệt rạch ròi `break` vs `continue` giúp bạn kiểm soát hoàn toàn mọi vòng lặp không bao giờ rơi vào vòng lặp vô hạn."
+        }
+      },
+      "metaphorBreakpoint": {
+        "standard": {
+          "surfaceMetaphor": "Điều kiện trong `while x < 10:` giống như rào chắn tức thời: ngay khi `x` tăng lên 10 ở giữa thân vòng lặp, chương trình lập tức thoát ngay không chạy các dòng phía dưới nữa.",
+          "breakpointScenario": "Thực tế `while` chỉ kiểm tra lại điều kiện ở **đầu mỗi lượt lặp mới**; mọi câu lệnh còn lại bên dưới trong thân vòng của lượt hiện tại vẫn chạy hết trước khi quay lên kiểm tra lại!",
+          "notionalMachine": "Vòng lặp vận hành theo chu kỳ 4 pha xác định: Khởi tạo biến trạng thái → Kiểm tra điều kiện đầu vòng → Thực thi trọn khối thân (trừ khi gặp `break`/`continue`) → Quay lại kiểm tra điều kiện."
+        },
+        "ocean": {
+          "surfaceMetaphor": "Vòng lặp `while` sẽ ngắt ngay giữa thân vòng tại đúng dòng mà biến điều kiện vừa trở nên sai.",
+          "breakpointScenario": "Nếu `x` đạt 10 ở dòng 1 của thân vòng `while x < 10:`, lệnh `print(x)` ở dòng 2 phía dưới vẫn in ra `10` rồi mới thoát ở đầu vòng kế tiếp.",
+          "notionalMachine": "Vòng lặp vận hành theo chu kỳ 4 pha xác định: Khởi tạo biến trạng thái → Kiểm tra điều kiện đầu vòng → Thực thi trọn khối thân (trừ khi gặp `break`/`continue`) → Quay lại kiểm tra điều kiện."
+        }
+      },
+      "spacedRecall": {
+        "intervalsDays": [
+          1,
+          3,
+          7,
+          21
+        ],
+        "transferPrompt": {
+          "standard": "Điều gì khác nhau về kết quả in ra nếu thay `continue` bằng `break` trong đoạn mã `for i in range(1, 6): if i == 3: ... total += i`?",
+          "ocean": "Lập Bảng vết 4 dòng cho đoạn mã `x = 1; while x < 4: x += 2; print(x)` để dự đoán chính xác tất cả các số được in ra."
+        }
+      }
+    },
+    "ch5-05": {
+      "depthZone": "Z4",
+      "schulteLevel": "Relations",
+      "primmStage": "Modify-Make",
+      "beats": {
+        "standard": {
+          "touch": "Tìm 1 mã sinh viên trong danh sách 1.000.000 hồ sơ đã sắp xếp: Tìm kiếm tuần tự có thể tốn tới 1.000.000 lần so sánh, còn Tìm kiếm nhị phân chỉ cần tối đa 20 bước chia đôi!",
+          "predictPrompt": "Bạn chạy thuật toán Tìm kiếm nhị phân (Binary Search) trên mảng `[42, 7, 19, 3, 25, 11]` để tìm số `7` mà chưa sắp xếp mảng trước. Kết quả thuật toán sẽ ra sao?",
+          "predictOptions": {
+            "A": "Vẫn luôn tìm thấy số 7 trong tối đa 3 bước vì Binary Search hoạt động trên mọi mảng",
+            "B": "Thuật toán có thể bỏ lỡ và báo 'Không tìm thấy' dù số 7 có trong mảng, vì phép loại bỏ một nửa không gian tìm kiếm chỉ đúng khi dữ liệu đã được sắp xếp",
+            "C": "Binary Search tự động sắp xếp mảng lại trong 1 bước rồi mới tìm",
+            "D": "Thuật toán chạy thành vòng lặp vô hạn trên mọi phần tử"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "Tiền điều kiện bất biến của Binary Search là danh sách phải được sắp xếp (tăng hoặc giảm). Nếu dữ liệu lộn xộn, so sánh với phần tử giữa để loại nửa trái/phải sẽ vứt nhầm nửa chứa giá trị cần tìm!",
+          "doHintSocratic": "Trong bài TH-ALG03, thử đếm số phép so sánh thực tế của Linear Search vs Binary Search và Selection Sort vs Bubble Sort khi tăng `n` từ 10 → 100 → 1.000 để thấy rõ sự khác biệt giữa $O(\\log n)$, $O(n)$ và $O(n^2)$.",
+          "anchorSummary": "Big-O đo tốc độ tăng trưởng số phép toán khi kích thước dữ liệu $n$ lớn: Binary Search đạt $O(\\log n)$ nhờ dữ liệu đã sắp xếp, còn Selection/Bubble Sort có độ phức tạp $O(n^2)$."
+        },
+        "ocean": {
+          "touch": "Ở độ sâu 10.100m, bạn đối đầu bài toán hiệu năng cốt lõi: Tìm kiếm tuần tự $O(n)$ vs Tìm kiếm nhị phân $O(\\log n)$, Selection/Bubble Sort $O(n^2)$ và phân tích Big-O.",
+          "predictPrompt": "Áp dụng thuật toán Tìm kiếm nhị phân (chia đôi vùng quét) lên danh sách chưa sắp xếp `[42, 7, 19, 3, 25, 11]` để tìm số `7`. Điều gì xảy ra?",
+          "predictOptions": {
+            "A": "Vẫn luôn tìm thấy số 7 trong tối đa 3 bước vì Binary Search hoạt động trên mọi mảng",
+            "B": "Thuật toán có thể bỏ lỡ và báo 'Không tìm thấy' dù số 7 có trong mảng, vì phép loại bỏ một nửa không gian tìm kiếm chỉ đúng khi dữ liệu đã được sắp xếp",
+            "C": "Binary Search tự động sắp xếp mảng lại trong 1 bước rồi mới tìm",
+            "D": "Thuật toán chạy thành vòng lặp vô hạn trên mọi phần tử"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "Chiến thuật chia đôi chỉ hợp lệ khi dữ liệu đã có thứ tự đơn điệu; nếu chưa sắp xếp, bước cắt nửa không gian sẽ loại nhầm chính khu vực chứa mục tiêu.",
+          "doHintSocratic": "So sánh hai chỉ số trong TH-ALG03: số phép so sánh tăng thế nào khi kích thước dữ liệu gấp 10 lần? Nhớ kiểm tra điều kiện vòng `while left <= right` khi viết Binary Search.",
+          "anchorSummary": "Tại 10.100m, nắm vững điều kiện tiền sắp xếp của Binary Search và bậc tăng trưởng Big-O giúp chọn đúng thuật toán khi quy mô dữ liệu bùng nổ."
+        }
+      },
+      "metaphorBreakpoint": {
+        "standard": {
+          "surfaceMetaphor": "Big-O cho biết chính xác chương trình chạy mất bao nhiêu mili-giây trên máy tính, và Binary Search luôn nhanh hơn Linear Search trong mọi hoàn cảnh.",
+          "breakpointScenario": "Big-O đo bậc tăng trưởng theo $n$, không đo số giây cụ thể; nếu dữ liệu chưa sắp xếp và bạn chỉ tìm đúng 1 lần, tốn $O(n \\log n)$ để sắp xếp trước rồi mới tìm nhị phân thực tế còn chậm hơn duyệt tuyến tính $O(n)$ một lượt!",
+          "notionalMachine": "Độ phức tạp tiệm cận Big-O phân loại tốc độ tăng số phép toán cơ bản theo kích thước đầu vào $n$ độc lập phần cứng; Binary Search đòi hỏi cấu trúc truy cập ngẫu nhiên $O(1)$ (mảng liên tiếp) và bất biến thứ tự đơn điệu."
+        },
+        "ocean": {
+          "surfaceMetaphor": "Thuật toán có Big-O nhỏ hơn luôn chạy nhanh hơn tức thì trên mọi tập dữ liệu, bất kể dữ liệu đã sắp xếp hay chưa.",
+          "breakpointScenario": "Nếu chỉ tìm duy nhất 1 mục tiêu trên mảng thô chưa sắp xếp, chi phí sắp xếp trước ($O(n \\log n)$ hoặc $O(n^2)$) lớn hơn hẳn một lượt quét tuyến tính $O(n)$!",
+          "notionalMachine": "Độ phức tạp tiệm cận Big-O phân loại tốc độ tăng số phép toán cơ bản theo kích thước đầu vào $n$ độc lập phần cứng; Binary Search đòi hỏi cấu trúc truy cập ngẫu nhiên $O(1)$ (mảng liên tiếp) và bất biến thứ tự đơn điệu."
+        }
+      },
+      "spacedRecall": {
+        "intervalsDays": [
+          1,
+          3,
+          7,
+          21
+        ],
+        "transferPrompt": {
+          "standard": "Cho mảng đã sắp xếp tăng dần có đúng 1.024 phần tử. Ở trường hợp xấu nhất, Tìm kiếm tuần tự và Tìm kiếm nhị phân cần tối đa xấp xỉ bao nhiêu phép so sánh?",
+          "ocean": "Khi kích thước tập dữ liệu tăng gấp đôi từ $n$ lên $2n$, số bước tối đa của Linear Search $O(n)$, Binary Search $O(\\log_2 n)$ và Bubble Sort $O(n^2)$ thay đổi thế nào?"
+        }
+      }
+    },
+    "ch5-06": {
+      "depthZone": "Z4",
+      "schulteLevel": "Macro Structure",
+      "primmStage": "System Transfer",
+      "beats": {
+        "standard": {
+          "touch": "Một hàm kiểm tra học bổng chạy hoàn hảo không báo lỗi đỏ nào, nhưng mọi sinh viên đạt đúng mốc 8.0 đều bị loại oan vì lập trình viên viết `score > 8.0` thay vì `score >= 8.0` — lỗi Logic và lỗi Biên (Off-by-one) khó phát hiện nhất.",
+          "predictPrompt": "Một chương trình chấm đậu/rớt yêu cầu: điểm hợp lệ trong đoạn `[0, 10]`, đạt từ `5.0` trở lên là Đậu. Bạn chỉ chạy thử 2 giá trị `score = 7.5` (Đậu) và `score = 3.0` (Rớt) rồi kết luận chương trình đúng 100%. Nhóm ca kiểm thử quan trọng nào bạn đã bỏ sót?",
+          "predictOptions": {
+            "A": "Chỉ cần thử thêm `score = 7.6` và `score = 3.1` là đủ",
+            "B": "Các ca biên (Boundary: `0`, `5.0`, `10`, `4.99`) và ca ngoại lệ (Edge: `-1`, `10.5`, dữ liệu rỗng/chữ)",
+            "C": "Không cần thử thêm vì chương trình không báo lỗi SyntaxError",
+            "D": "Chỉ cần đổi tên biến cho ngắn hơn"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "Lỗi Off-by-one (`>` vs `>=`, `<` vs `<=`) luôn ẩn nấp tại đúng các giá trị biên (`0`, `5.0`, `10`); kiểm thử chuyên nghiệp phải phủ đủ 3 nhóm: Normal (bình thường), Boundary (biên) và Edge (ngoại lệ/rỗng).",
+          "doHintSocratic": "Trong bài TH-ALG03, trước khi kết thúc luôn lập bảng Test Cases đủ 3 nhóm (Normal – Boundary – Edge) với cột `Input | Expected Output | Actual Output | Pass/Fail`; khi gỡ lỗi, phân biệt rõ lỗi Syntax, Runtime và Logic.",
+          "anchorSummary": "Chương trình chạy không báo lỗi đỏ chưa chắc đã đúng: kiểm thử có hệ thống theo 3 nhóm Normal – Boundary – Edge và gỡ lỗi theo giả thuyết giúp bảo đảm chất lượng thuật toán toàn diện."
+        },
+        "ocean": {
+          "touch": "Chạm đáy 11.000m Rãnh Mariana: bạn làm chủ nghệ thuật phân loại lỗi (Syntax / Runtime / Logic), thiết kế bộ Ca kiểm thử (Normal, Boundary, Edge) và săn lỗi Off-by-one.",
+          "predictPrompt": "Hàm kiểm tra vùng an toàn hợp lệ `[0, 10]` (≥ 5.0 là Đạt) mới chỉ được thử với hai mẫu `7.5` và `3.0`. Bộ ca kiểm thử nào còn thiếu để bảo đảm không dính lỗi Off-by-one?",
+          "predictOptions": {
+            "A": "Chỉ cần thử thêm `score = 7.6` và `score = 3.1` là đủ",
+            "B": "Các ca biên (Boundary: `0`, `5.0`, `10`, `4.99`) và ca ngoại lệ (Edge: `-1`, `10.5`, dữ liệu rỗng/chữ)",
+            "C": "Không cần thử thêm vì chương trình không báo lỗi SyntaxError",
+            "D": "Chỉ cần đổi tên biến cho ngắn hơn"
+          },
+          "predictCorrect": "B",
+          "predictExplain": "Các lỗi lệch 1 đơn vị chỉ lộ mặt tại đúng mốc biên (`0`, `5.0`, `10`) và đầu vào cực đoan (âm, vượt ngưỡng, rỗng) — thử vài ca giữa không thể phát hiện lỗi này.",
+          "doHintSocratic": "Hoàn tất chốt đáy 11.000m bằng bộ Test Cases 3 tầng (Normal, Boundary, Edge) và kiểm tra rà soát lỗi Off-by-one (`range(n)` vs `range(n+1)`, `<=` vs `<`).",
+          "anchorSummary": "Tại 11.000m Rãnh Mariana, tư duy Kiểm thử ca biên + Gỡ lỗi có phương pháp khép lại hành trình CSE122 với nền tảng Khoa học Máy tính vững chắc."
+        }
+      },
+      "metaphorBreakpoint": {
+        "standard": {
+          "surfaceMetaphor": "Chương trình biên dịch/chạy trơn tru không hiện dòng báo lỗi đỏ nào đồng nghĩa thuật toán đã hoàn toàn chính xác.",
+          "breakpointScenario": "Lỗi Logic (như sai dấu `>` thành `>=`, sai công thức trung bình, quên xử lý mảng rỗng gây `ZeroDivisionError`) không bao giờ bị trình thông dịch cảnh báo lúc viết — chỉ bộ ca kiểm thử biên mới lật tẩy được chúng!",
+          "notionalMachine": "Kiểm thử phần mềm phân tách 3 lớp lỗi: Syntax (vi phạm văn phạm trước khi chạy), Runtime (ngoại lệ dừng đột ngột lúc chạy như chia 0 / tràn chỉ mục), và Logic (chạy xong nhưng sai đặc tả); kiểm định dựa trên lớp tương đương và phân tích giá trị biên (Boundary Value Analysis)."
+        },
+        "ocean": {
+          "surfaceMetaphor": "Hàm chạy xanh trên 2 ví dụ mẫu đầu tiên và không văng lỗi đỏ nghĩa là đã hoàn hảo cho mọi dữ liệu thực tế.",
+          "breakpointScenario": "Trong thực tế, những sự cố đắt giá nhất đến từ lỗi Logic thầm lặng và lỗi biên Off-by-one trên các ca dữ liệu cực đoan chưa từng được kiểm thử.",
+          "notionalMachine": "Kiểm thử phần mềm phân tách 3 lớp lỗi: Syntax (vi phạm văn phạm trước khi chạy), Runtime (ngoại lệ dừng đột ngột lúc chạy như chia 0 / tràn chỉ mục), và Logic (chạy xong nhưng sai đặc tả); kiểm định dựa trên lớp tương đương và phân tích giá trị biên (Boundary Value Analysis)."
+        }
+      },
+      "spacedRecall": {
+        "intervalsDays": [
+          1,
+          3,
+          7,
+          21
+        ],
+        "transferPrompt": {
+          "standard": "Cho hàm tìm giá trị lớn nhất của một danh sách số `find_max(arr)` khởi tạo sai `max_val = 0`. Hãy thiết kế 1 ca kiểm thử (Edge Case) chứng minh hàm này trả về kết quả sai!",
+          "ocean": "Chỉ ra một mảng đầu vào cụ thể làm hỏng hàm `find_max(arr)` nếu lập trình viên lỡ khởi tạo `max_val = 0` thay vì `arr[0]`."
+        }
+      }
+    }
+  }
+}

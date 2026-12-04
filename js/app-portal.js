@@ -1,49 +1,203 @@
 /* ============================================================
    TinHocPortal — app-portal.js
-   Tương tác cho: Trang Khách (visitor-*), Cài đặt, Thông báo,
+   Tương tác toàn dự án: Chuyển đổi 2 chế độ học (Standard ↔ Ocean),
+   Trang Khách (index, visitor-*), Cài đặt, Thông báo,
    Tài khoản hub (*-account.html) và Quản trị viên (admin-*).
    ============================================================ */
 (function () {
   "use strict";
+
+  var OCEAN_CHAPTER_META = {
+    ch1: {
+      badge: "TẦNG 1 • 0–200M",
+      zone: "Tầng Mặt Trời",
+      range: "0–200m",
+      accent: "sky"
+    },
+    ch2: {
+      badge: "TẦNG 2 • 200–1.000M",
+      zone: "Tầng Ánh Sáng Yếu",
+      range: "200–1.000m",
+      accent: "blue"
+    },
+    ch3: {
+      badge: "TẦNG 3 • 1.000–4.000M",
+      zone: "Tầng Vực Tối",
+      range: "1.000–4.000m",
+      accent: "cyan"
+    },
+    ch4: {
+      badge: "TẦNG 4 • 4.000–6.000M",
+      zone: "Tầng Vực Sâu",
+      range: "4.000–6.000m",
+      accent: "teal"
+    },
+    ch5: {
+      badge: "TẦNG 5 • 6.000–11.000M",
+      zone: "Rãnh Mariana",
+      range: "6.000–11.000m",
+      accent: "purple"
+    }
+  };
+
+  var STANDARD_CHAPTER_META = {
+    ch1: { badge: "CHƯƠNG 01", desc: "Soạn thảo văn bản chuẩn, Mail Merge, hàm Excel và trình chiếu chuyên nghiệp." },
+    ch2: { badge: "CHƯƠNG 02", desc: "Kiến trúc máy tính, biểu diễn nhị phân, hệ điều hành và dòng lệnh cơ bản." },
+    ch3: { badge: "CHƯƠNG 03", desc: "Mô hình mạng TCP/IP, địa chỉ IP, tên miền DNS, HTTP/HTTPS và điện toán đám mây." },
+    ch4: { badge: "CHƯƠNG 04", desc: "Nhận diện lừa đảo Phishing, xác thực đa yếu tố, mã hóa dữ liệu và sao lưu an toàn." },
+    ch5: { badge: "CHƯƠNG 05", desc: "Tư duy máy tính, lưu đồ thuật toán, cấu trúc điều khiển và tìm kiếm nhị phân." }
+  };
+
+  function cleanChapterTitle(title) {
+    return String(title || "").replace(/^Chương\s*\d+\s*[•:\-–—]\s*/i, "").trim() || String(title || "");
+  }
 
   function fileName() {
     var p = window.location.pathname.replace(/\\/g, "/");
     return p.split("/").pop() || "index.html";
   }
 
+  function getMode() {
+    if (window.THPTheme && typeof window.THPTheme.getLearningMode === "function") {
+      return window.THPTheme.getLearningMode();
+    }
+    var attr = document.documentElement.getAttribute("data-learning-mode");
+    return attr === "ocean" ? "ocean" : "standard";
+  }
+
+  function esc(str) {
+    if (window.THPStore && typeof window.THPStore.esc === "function") {
+      return window.THPStore.esc(str);
+    }
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  /* ---------- 0. Đồng bộ toàn cục 2 chế độ học tập (Chuyển đổi trong Cài đặt) ---------- */
+  function syncSharedModeLabels(mode) {
+    var current = mode === "ocean" ? "ocean" : "standard";
+    var isOcean = current === "ocean";
+
+    if (window.THPTheme && typeof window.THPTheme.syncLearningModeControls === "function") {
+      window.THPTheme.syncLearningModeControls(current);
+    }
+
+    var footerNote = document.querySelector(".site-footer__note");
+    if (footerNote) {
+      footerNote.textContent = isOcean
+        ? "Học Tin học qua trải nghiệm thực hành • CSE122 • Hành trình 5 tầng biển sâu (0–11.000m)"
+        : "Học Tin học qua trải nghiệm thực hành • CSE122 • Lộ trình 5 chương học";
+    }
+  }
+
+  function initLearningModeGlobal() {
+    syncSharedModeLabels(getMode());
+
+    window.addEventListener("thp:modechange", function (e) {
+      var nextMode = (e && e.detail && e.detail.mode) ? e.detail.mode : getMode();
+      syncSharedModeLabels(nextMode);
+
+      if (window.THPStore) {
+        var st = window.THPStore.load("settings") || {};
+        if (st.learningMode !== nextMode) {
+          st.learningMode = nextMode;
+          window.THPStore.save("settings", st);
+        }
+        if (e && e.detail && e.detail.previousMode && e.detail.previousMode !== nextMode) {
+          window.THPStore.toast(
+            nextMode === "ocean" ? "Đã chuyển sang Chủ đề Biển sâu" : "Đã chuyển sang Học thông thường",
+            nextMode === "ocean"
+              ? "Hành trình 5 tầng biển sâu (0–11.000m) đã được áp dụng."
+              : "Giao diện học thuật tinh gọn với lộ trình 5 chương học.",
+            "info"
+          );
+        }
+      }
+    });
+  }
+
   /* ---------- 1. Khách: Xem chương trình (visitor-course-overview.html) ---------- */
   function initVisitorCourse() {
-    var cards = document.querySelectorAll(".tier-card");
-    if (!cards.length) return;
+    var gridWrap = document.getElementById("visitor-chapter-grid")
+      || document.getElementById("visitor-tier-list")
+      || document.querySelector(".udacity-grid")
+      || document.querySelector(".tier-list");
+    if (!gridWrap) return;
 
-    var chapterLessonsMap = [
-      ["Định dạng đoạn văn bản & Styles", "Làm việc với bảng biểu & mục lục tự động", "Mail Merge thư mời hàng loạt", "Hàm điều kiện, biểu đồ Excel & trình chiếu PowerPoint"],
-      ["Kiến trúc CPU, RAM và thiết bị ngoại vi", "Hệ thống tệp, thư mục và quản lý lưu trữ", "Tiến trình và điều phối tài nguyên hệ điều hành", "Cài đặt, sao lưu và tối ưu hệ thống"],
-      ["Mô hình mạng LAN/WAN và địa chỉ IPv4", "Hệ thống tên miền DNS và định tuyến", "Giao thức Web HTTP/HTTPS và trình duyệt", "Dịch vụ điện toán đám mây & cộng tác trực tuyến"],
-      ["Xác thực tài khoản và quản lý mật khẩu mạnh", "Nhận diện lừa đảo trực tuyến (Phishing)", "Mã hóa dữ liệu cơ bản và chứng chỉ số", "Phòng chống mã độc và sao lưu an toàn"],
-      ["Phân rã bài toán và biểu diễn bằng lưu đồ", "Cấu trúc rẽ nhánh và biểu thức logic", "Cấu trúc vòng lặp và xử lý danh sách", "Đánh giá độ hiệu quả của thuật toán cơ bản"]
-    ];
+    function renderFromCurriculum(payload) {
+      var mode = (payload && payload.mode) || getMode();
+      var isOcean = mode === "ocean";
+      var chapters = (payload && Array.isArray(payload.chapters) && payload.chapters.length)
+        ? payload.chapters
+        : (window.THPStore ? window.THPStore.load("chapters") : []);
+      var allLessons = (payload && Array.isArray(payload.lessons)) ? payload.lessons : [];
 
-    cards.forEach(function (card, idx) {
-      var head = card.querySelector(".tier-card__head");
-      if (!head) return;
-      var lessonsBox = card.querySelector(".tier-lessons");
-      if (!lessonsBox) {
-        lessonsBox = document.createElement("div");
-        lessonsBox.className = "tier-lessons";
-        lessonsBox.hidden = true;
-        var items = chapterLessonsMap[idx] || [];
-        lessonsBox.innerHTML = "<ol>" + items.map(function (t, i) {
-          return '<li><span class="num">0' + (i + 1) + "</span> " + window.THPStore.esc(t) + "</li>";
-        }).join("") + "</ol>";
-        card.appendChild(lessonsBox);
+      if (!chapters.length) return;
+
+      gridWrap.className = "udacity-grid";
+      gridWrap.innerHTML = chapters.map(function (ch, idx) {
+        var chId = ch.id || ("ch" + (idx + 1));
+        var num = idx + 1;
+        var oceanMeta = OCEAN_CHAPTER_META[chId] || OCEAN_CHAPTER_META.ch1;
+        var stdMeta = STANDARD_CHAPTER_META[chId] || { badge: "CHƯƠNG 0" + num, desc: "" };
+
+        var chLessons = allLessons.filter(function (l) {
+          return l && l.chapterId === chId;
+        });
+        var lessonCount = chLessons.length || ch.lessonCount || 6;
+        var practiceCount = ch.practiceCount || (idx === 0 ? 7 : 3);
+
+        var coverCls = isOcean ? ("udacity-card__cover--ocean-" + num) : ("udacity-card__cover--std-" + num);
+        var coverBadge = isOcean ? oceanMeta.badge : stdMeta.badge;
+        var titleText = cleanChapterTitle(ch.shortTitle || ch.title);
+        var descText = isOcean
+          ? (ch.pedagogicalBridge || ch.pedagogicalGoal || stdMeta.desc)
+          : (ch.pedagogicalGoal || stdMeta.desc);
+        var statusText = idx === 0
+          ? (isOcean ? oceanMeta.zone + " • Mở học thử" : "Mở học thử miễn phí")
+          : (isOcean ? oceanMeta.zone + " • Mở khi đăng ký" : "Mở sau khi đăng ký");
+        var statusDotCls = idx === 0 ? "udacity-card__dot--active" : "udacity-card__dot--muted";
+        var href = idx === 0 ? "visitor-practice-preview.html" : "register.html";
+        var actionLabel = idx === 0 ? "Học thử" : "Đăng ký học";
+
+        return (
+          '<a class="udacity-card" href="' + href + '" data-chapter-id="' + esc(chId) + '">' +
+            '<div class="udacity-card__cover ' + coverCls + '">' +
+              '<span class="udacity-card__badge">' + esc(coverBadge) + "</span>" +
+            "</div>" +
+            '<div class="udacity-card__body">' +
+              '<h2 class="udacity-card__title">' + esc(titleText) + "</h2>" +
+              '<p class="udacity-card__desc">' + esc(descText) + "</p>" +
+              '<p class="udacity-card__status">' +
+                '<span class="udacity-card__dot ' + statusDotCls + '" aria-hidden="true"></span>' +
+                "<span>" + esc(statusText) + "</span>" +
+              "</p>" +
+            "</div>" +
+            '<div class="udacity-card__foot">' +
+              "<span>" + lessonCount + " bài • " + practiceCount + " thực hành</span>" +
+              '<span class="udacity-card__action">' + esc(actionLabel) + "</span>" +
+            "</div>" +
+          "</a>"
+        );
+      }).join("");
+    }
+
+    function loadAndRender(mode) {
+      if (window.THPStore && typeof window.THPStore.loadCurriculumForMode === "function") {
+        window.THPStore.loadCurriculumForMode(mode || getMode())
+          .then(renderFromCurriculum)
+          .catch(function () {
+            renderFromCurriculum({ mode: mode || getMode(), chapters: [], lessons: [] });
+          });
       }
+    }
 
-      head.style.cursor = "pointer";
-      head.addEventListener("click", function (e) {
-        if (e.target.closest("a")) return;
-        lessonsBox.hidden = !lessonsBox.hidden;
-      });
+    loadAndRender(getMode());
+    window.addEventListener("thp:modechange", function (e) {
+      loadAndRender((e && e.detail && e.detail.mode) || getMode());
     });
   }
 
@@ -85,7 +239,7 @@
       });
     });
 
-    chips.forEach(function (chip, idx) {
+    chips.forEach(function (chip) {
       chip.style.cursor = "pointer";
       chip.addEventListener("click", function () {
         chips.forEach(function (c) { c.classList.remove("is-active"); });
@@ -130,7 +284,6 @@
     var topicInput = document.getElementById("fb-topic");
     var reasonInput = document.getElementById("fb-reason");
 
-    // Điền thông tin người dùng nếu đã đăng nhập
     var session = window.THPAuth ? window.THPAuth.getSession() : null;
     if (session) {
       if (nameInput) nameInput.value = session.name;
@@ -208,46 +361,80 @@
     var fGrades = form.querySelector('input[name="notifyGrades"]');
     var fLessons = form.querySelector('input[name="notifyLessons"]');
     var fDeadlines = form.querySelector('input[name="notifyDeadlines"]');
+    var modeInputs = form.querySelectorAll('input[name="learningMode"]');
 
-    function applyToInputs(cfg) {
+    function getSelectedLearningMode() {
+      var checked = form.querySelector('input[name="learningMode"]:checked');
+      if (checked) return checked.value === "ocean" ? "ocean" : "standard";
+      return getMode();
+    }
+
+    function syncModeRadios(modeVal) {
+      var current = modeVal === "ocean" ? "ocean" : "standard";
+      modeInputs.forEach(function (inp) {
+        inp.checked = inp.value === current;
+        var card = inp.closest(".mode-choice-card");
+        if (card) card.classList.toggle("is-active", inp.checked);
+      });
+    }
+
+    function applyToInputs(cfg, applyMode) {
       if (fDark) fDark.checked = !!cfg.darkMode;
       if (fLarge) fLarge.checked = !!cfg.largeFont;
       if (fGrades) fGrades.checked = !!cfg.notifyGrades;
       if (fLessons) fLessons.checked = !!cfg.notifyLessons;
       if (fDeadlines) fDeadlines.checked = !!cfg.notifyDeadlines;
+
+      var lm = cfg.learningMode === "ocean" ? "ocean" : "standard";
+      syncModeRadios(lm);
+
       if (window.THPTheme) {
         window.THPTheme.applyTheme(cfg.darkMode ? "dark" : "light", true);
         window.THPTheme.applyLargeFont(cfg.largeFont, true);
+        if (applyMode && typeof window.THPTheme.applyLearningMode === "function") {
+          window.THPTheme.applyLearningMode(lm, true);
+        }
       }
     }
 
-    // Đồng bộ theme hiện tại với settings
     if (window.THPTheme) {
       st.darkMode = window.THPTheme.getSavedTheme() !== "light";
       st.largeFont = window.THPTheme.getSavedLargeFont();
+      st.learningMode = window.THPTheme.getLearningMode();
+    } else {
+      st.learningMode = st.learningMode === "ocean" ? "ocean" : "standard";
     }
-    applyToInputs(st);
+    applyToInputs(st, false);
+
+    window.addEventListener("thp:modechange", function (e) {
+      var nextMode = (e && e.detail && e.detail.mode) ? e.detail.mode : getMode();
+      syncModeRadios(nextMode);
+    });
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var next = {
         darkMode: fDark ? fDark.checked : true,
         largeFont: fLarge ? fLarge.checked : false,
+        learningMode: getSelectedLearningMode(),
         notifyGrades: fGrades ? fGrades.checked : true,
         notifyLessons: fLessons ? fLessons.checked : true,
         notifyDeadlines: fDeadlines ? fDeadlines.checked : false
       };
       S.save("settings", next);
-      applyToInputs(next);
-      S.toast("Đã lưu cài đặt trải nghiệm", "Tùy chọn hiển thị và thông báo đã được áp dụng.");
+      applyToInputs(next, true);
+      S.toast(
+        "Đã lưu cài đặt trải nghiệm",
+        "Chế độ học: " + (next.learningMode === "ocean" ? "Chủ đề Biển sâu" : "Học thông thường") + "."
+      );
     });
 
     form.addEventListener("reset", function (e) {
       e.preventDefault();
-      var def = Object.assign({}, S.defaults.settings);
+      var def = Object.assign({ learningMode: "standard" }, S.defaults.settings);
       S.save("settings", def);
-      applyToInputs(def);
-      S.toast("Đã đặt lại mặc định", "Tất cả tùy chọn đã trở về trạng thái ban đầu.", "info");
+      applyToInputs(def, true);
+      S.toast("Đã đặt lại mặc định", "Tất cả tùy chọn đã trở về trạng thái ban đầu (Học thông thường).", "info");
     });
   }
 
@@ -257,7 +444,6 @@
     if (!main) return;
     var S = window.THPStore;
 
-    // Ẩn các khối :target tĩnh để JS điều khiển trực tiếp
     document.querySelectorAll("#state-unread, #state-read, #state-all-read").forEach(function (el) {
       el.remove();
     });
@@ -520,7 +706,6 @@
       S.toast("Đã cập nhật danh mục phần mềm", sws[i].name + " → " + (sws[i].status === "archived" ? "Lưu trữ" : "Đang dùng"));
     });
 
-    // Nút Thêm chương & Xem lịch sử ở page-head
     var headBtns = document.querySelectorAll(".page-head__actions button");
     if (headBtns[0]) {
       headBtns[0].addEventListener("click", function () {
@@ -550,7 +735,6 @@
       });
     }
 
-    // Phân công giảng viên cho lớp
     var selClass = document.getElementById("assign-class");
     var selTeacher = document.getElementById("assign-teacher");
     var scopeEl = document.querySelector(".assign-card__scope");
@@ -586,6 +770,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    initLearningModeGlobal();
     var f = fileName();
     if (f === "visitor-course-overview.html") initVisitorCourse();
     else if (f === "visitor-practice-preview.html") initVisitorPracticePreview();

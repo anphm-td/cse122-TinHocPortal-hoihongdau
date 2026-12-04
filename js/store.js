@@ -652,9 +652,227 @@
       .replace(/"/g, "&quot;");
   }
 
-  function hasPassedChapter1() {
+  function hasPassedChapter(chapterId) {
     var attempts = load("quizAttempts");
-    return attempts.some(function (a) { return a.chapterId === "ch1" && a.passed; });
+    if (attempts.some(function (a) { return a.chapterId === chapterId && a.passed; })) {
+      return true;
+    }
+    try {
+      if (window.THPDeepCS && typeof window.THPDeepCS.getCompletedChapters === "function") {
+        return window.THPDeepCS.getCompletedChapters().indexOf(chapterId) !== -1;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  function hasPassedChapter1() {
+    return hasPassedChapter("ch1");
+  }
+
+  /* ---------- Nạp giáo trình động theo chế độ học (standard | ocean) ---------- */
+  var _curriculumCache = {};
+  var _curriculumPromises = {};
+  var _currentCurriculum = null;
+
+  function normalizeCurriculumMode(mode) {
+    if (!mode) {
+      if (window.THPTheme && typeof window.THPTheme.getLearningMode === "function") {
+        mode = window.THPTheme.getLearningMode();
+      } else {
+        try {
+          mode = document.documentElement.getAttribute("data-learning-mode") || localStorage.getItem("thp-learning-mode") || "standard";
+        } catch (e) {
+          mode = "standard";
+        }
+      }
+    }
+    var raw = String(mode || "").toLowerCase().trim();
+    if (raw === "ocean" || raw === "ocean-themed" || raw === "biensau") {
+      return "ocean";
+    }
+    return "standard";
+  }
+
+  function resolveRootPrefix() {
+    try {
+      var scripts = document.scripts || document.getElementsByTagName("script");
+      for (var i = 0; i < scripts.length; i++) {
+        var src = scripts[i].getAttribute("src") || "";
+        var match = src.match(/^((?:\.\.\/)+|\.\/)?js\/store\.js(?:\?.*)?$/i);
+        if (match) {
+          var pfx = match[1] || "";
+          return pfx === "./" ? "" : pfx;
+        }
+      }
+    } catch (e) {}
+    try {
+      var pathname = String(window.location.pathname || "").replace(/\\/g, "/");
+      if (/\/(pages|design)\//i.test(pathname)) return "../";
+    } catch (e) {}
+    return "";
+  }
+
+  function getCurriculumUrl(mode) {
+    var m = normalizeCurriculumMode(mode);
+    var prefix = resolveRootPrefix();
+    return m === "ocean"
+      ? prefix + "curriculum/ocean-themed/db.ocean-themed.json"
+      : prefix + "curriculum/standard/db.standard.json";
+  }
+
+  function buildFallbackCurriculum(mode) {
+    var m = normalizeCurriculumMode(mode);
+    var isOcean = m === "ocean";
+    var chapters = clone(DEFAULTS.chapters).map(function (ch, idx) {
+      return Object.assign({}, ch, {
+        order: idx + 1,
+        unlockedByDefault: idx === 0,
+        quizId: "quiz-" + ch.id,
+        gatePassScore: 7
+      });
+    });
+    var lessons = clone(DEFAULTS.lessons).map(function (l, idx) {
+      return Object.assign({}, l, {
+        order: idx + 1,
+        shortTitle: l.title,
+        summary: l.shortDesc || ""
+      });
+    });
+    var practices = clone(DEFAULTS.practices);
+    var qs = clone(DEFAULTS.questions);
+    var byChapter = {};
+    qs.forEach(function (q) {
+      var cid = q.chapter || "ch1";
+      if (!byChapter[cid]) byChapter[cid] = [];
+      byChapter[cid].push(Object.assign({}, q, { chapterId: cid, explanation: q.explain || "" }));
+    });
+    var quizzes = Object.keys(byChapter).map(function (cid) {
+      return {
+        id: "quiz-" + cid,
+        chapterId: cid,
+        type: "chapter-gate",
+        title: "Kiểm tra cuối chương " + cid.toUpperCase(),
+        rules: { questionCount: byChapter[cid].length, passScore: 7, maxScore: 10 },
+        questions: byChapter[cid]
+      };
+    });
+
+    return {
+      mode: m,
+      course: {
+        code: "CSE122",
+        name: "Tin học đại cương",
+        edition: isOcean ? "ocean-themed" : "standard",
+        description: isOcean
+          ? "Tin học đại cương qua thực hành — hành trình lặn đại dương (0–11.000m)."
+          : "Giáo trình chuẩn Đại học môn Tin học đại cương — 5 chương chuẩn học thuật."
+      },
+      chapters: chapters,
+      lessons: lessons,
+      practices: practices,
+      quizzes: quizzes,
+      finalExam: null,
+      deepCs: {
+        methodology: {
+          name: "DEEP-CS v2.0",
+          beats: ["touch", "predict", "do", "anchor"],
+          spacedRecallDays: [1, 3, 7, 21]
+        },
+        dag: window.THPDeepCS ? window.THPDeepCS.DEFAULT_DAG : null,
+        exemptionChecks: {},
+        recommendedRoutes: []
+      },
+      sourceUrl: "embedded-fallback",
+      isFallback: true
+    };
+  }
+
+  function normalizeCurriculumPayload(raw, mode, sourceUrl, isFallback) {
+    var m = normalizeCurriculumMode(mode);
+    var data = raw && typeof raw === "object" ? raw : {};
+    return {
+      mode: m,
+      course: data.course || { code: "CSE122", name: "Tin học đại cương", edition: m === "ocean" ? "ocean-themed" : "standard" },
+      chapters: Array.isArray(data.chapters) ? data.chapters : [],
+      lessons: Array.isArray(data.lessons) ? data.lessons : [],
+      practices: Array.isArray(data.practices) ? data.practices : [],
+      quizzes: Array.isArray(data.quizzes) ? data.quizzes : [],
+      finalExam: data.finalExam || null,
+      deepCs: data.deepCs || null,
+      sourceUrl: sourceUrl || "",
+      isFallback: !!isFallback
+    };
+  }
+
+  function fetchJsonUrl(url) {
+    if (typeof fetch !== "function") {
+      return Promise.reject(new Error("fetch unavailable"));
+    }
+    return fetch(url, { cache: "no-cache" }).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status + " for " + url);
+      return res.json();
+    });
+  }
+
+  function loadCurriculumForMode(mode, options) {
+    var m = normalizeCurriculumMode(mode);
+    var opts = options || {};
+
+    if (!opts.forceReload && _curriculumCache[m]) {
+      _currentCurriculum = _curriculumCache[m];
+      if (window.THPDeepCS && typeof window.THPDeepCS.setCurriculumData === "function") {
+        window.THPDeepCS.setCurriculumData(_currentCurriculum);
+      }
+      return Promise.resolve(_currentCurriculum);
+    }
+
+    if (!opts.forceReload && _curriculumPromises[m]) {
+      return _curriculumPromises[m];
+    }
+
+    var primaryUrl = getCurriculumUrl(m);
+    var fallbackUrl = resolveRootPrefix() + "db.json";
+
+    var promise = fetchJsonUrl(primaryUrl)
+      .then(function (raw) {
+        return normalizeCurriculumPayload(raw, m, primaryUrl, false);
+      })
+      .catch(function () {
+        return fetchJsonUrl(fallbackUrl)
+          .then(function (raw) {
+            return normalizeCurriculumPayload(raw, m, fallbackUrl, false);
+          })
+          .catch(function () {
+            return buildFallbackCurriculum(m);
+          });
+      })
+      .then(function (payload) {
+        _curriculumCache[m] = payload;
+        _currentCurriculum = payload;
+        delete _curriculumPromises[m];
+
+        if (window.THPDeepCS && typeof window.THPDeepCS.setCurriculumData === "function") {
+          window.THPDeepCS.setCurriculumData(payload);
+        }
+
+        try {
+          window.dispatchEvent(new CustomEvent("thp:curriculumloaded", { detail: payload }));
+        } catch (e) {}
+
+        return payload;
+      });
+
+    _curriculumPromises[m] = promise;
+    return promise;
+  }
+
+  function getCurrentCurriculum() {
+    return _currentCurriculum;
+  }
+
+  function getCurriculumCache(mode) {
+    if (!mode) return Object.assign({}, _curriculumCache);
+    return _curriculumCache[normalizeCurriculumMode(mode)] || null;
   }
 
   var STATIC_CHAPTER_TOPICS = {
@@ -690,6 +908,20 @@
         return { id: l.id, num: l.num, title: l.title };
       });
     }
+    if (_currentCurriculum && Array.isArray(_currentCurriculum.lessons)) {
+      var found = _currentCurriculum.lessons.filter(function (l) {
+        return l && l.chapterId === chapterId;
+      });
+      if (found.length) {
+        return found.map(function (l, idx) {
+          return {
+            id: l.id,
+            num: String(l.order || idx + 1).padStart(2, "0"),
+            title: l.title
+          };
+        });
+      }
+    }
     return (STATIC_CHAPTER_TOPICS[chapterId] || []).map(function (t) {
       return Object.assign({}, t);
     });
@@ -706,10 +938,21 @@
     getUnreadCount: getUnreadCount,
     syncUnreadBadges: syncUnreadBadges,
     hasPassedChapter1: hasPassedChapter1,
+    hasPassedChapter: hasPassedChapter,
     getChapterTopics: getChapterTopics,
+    loadCurriculumForMode: loadCurriculumForMode,
+    getCurrentCurriculum: getCurrentCurriculum,
+    getCurriculumCache: getCurriculumCache,
+    getCurriculumUrl: getCurriculumUrl,
+    resolveRootPrefix: resolveRootPrefix,
     toast: toast,
     esc: esc
   };
+
+  window.addEventListener("thp:modechange", function (e) {
+    var nextMode = e && e.detail && e.detail.mode ? e.detail.mode : undefined;
+    loadCurriculumForMode(nextMode);
+  });
 
   document.addEventListener("DOMContentLoaded", syncUnreadBadges);
 })();

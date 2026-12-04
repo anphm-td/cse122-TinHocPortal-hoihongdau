@@ -1,0 +1,295 @@
+{
+  "id": "quiz-ch3",
+  "chapterId": "ch3",
+  "type": "chapter-gate",
+  "title": "Kiểm tra cuối chương 3 • Mạng máy tính & Internet",
+  "boss": {
+    "name": "Cá Cần Câu Vực Sâu",
+    "icon": "🐟",
+    "tierLabel": "Trùm tầng Vực Tối • 1.000–4.000m",
+    "maxHp": 100,
+    "damagePerCorrect": 10,
+    "oxygenTanks": 3
+  },
+  "rules": {
+    "questionCount": 10,
+    "bankSize": 15,
+    "timeLimitMinutes": 15,
+    "passScore": 7,
+    "maxScore": 10,
+    "unlocksChapterId": "ch4",
+    "unlimitedRetries": true
+  },
+  "questions": [
+    {
+      "id": "Q-CH3-01",
+      "chapterId": "ch3",
+      "lessonId": "ch3-01",
+      "topic": "Thiết bị mạng Switch vs Router",
+      "difficulty": "easy",
+      "bloomLevel": "Nhớ",
+      "inDefaultExam": true,
+      "question": "Sự khác biệt cốt lõi giữa thiết bị Switch và Router trong hạ tầng mạng máy tính là gì?",
+      "options": {
+        "A": "Switch chỉ dùng cho mạng không dây Wi-Fi, còn Router chỉ dùng cho cáp đồng có dây.",
+        "B": "Switch chuyển tiếp khung dữ liệu trong cùng mạng LAN dựa trên địa chỉ MAC, còn Router định tuyến gói tin giữa các mạng khác nhau dựa trên địa chỉ IP.",
+        "C": "Switch làm việc ở tầng Ứng dụng dựa trên tên miền DNS, còn Router làm việc ở tầng Vật lý để khuếch đại sóng.",
+        "D": "Switch dùng để chuyển đổi tín hiệu quang sang tín hiệu điện, còn Router chỉ dùng để cấp nguồn điện cho máy tính."
+      },
+      "correct": "B",
+      "explanation": "Switch (Tầng 2 OSI / Truy cập mạng) học và tra cứu bảng địa chỉ MAC để nối các thiết bị trong cùng một mạng LAN; Router (Tầng 3 OSI / Internet) dùng bảng định tuyến theo địa chỉ IP để kết nối các mạng khác nhau (như LAN ra Internet)."
+    },
+    {
+      "id": "Q-CH3-02",
+      "chapterId": "ch3",
+      "lessonId": "ch3-01",
+      "topic": "Phân loại mạng & Môi trường truyền dẫn",
+      "difficulty": "easy",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": false,
+      "question": "Vì sao hệ thống mạng đường trục quốc tế (WAN) kết nối giữa các châu lục dưới đáy đại dương sử dụng cáp quang thay cho cáp đồng xoắn đôi (Cat6)?",
+      "options": {
+        "A": "Cáp quang truyền tín hiệu bằng xung ánh sáng, miễn nhiễu điện từ, băng thông cực lớn và truyền xa hàng chục kilômét mà ít suy hao.",
+        "B": "Cáp quang có giá thành đầu nối rẻ hơn và có thể truyền trực tiếp nguồn điện xoay chiều cho các máy chủ.",
+        "C": "Cáp đồng xoắn đôi chỉ truyền được dữ liệu văn bản, không truyền được âm thanh hay video.",
+        "D": "Cáp quang hoạt động hoàn toàn bằng sóng vô tuyến nên không bị ảnh hưởng bởi độ sâu đại dương."
+      },
+      "correct": "A",
+      "explanation": "Cáp đồng xoắn đôi (Cat5e/Cat6) bị giới hạn khoảng cách chuẩn 100 mét và dễ nhiễu điện từ. Cáp quang dùng xung ánh sáng qua lõi thủy tinh nên miễn nhiễu, băng thông đạt hàng chục Gbps–Tbps và truyền dẫn khoảng cách rất xa."
+    },
+    {
+      "id": "Q-CH3-03",
+      "chapterId": "ch3",
+      "lessonId": "ch3-02",
+      "topic": "Mô hình TCP/IP 4 tầng",
+      "difficulty": "easy",
+      "bloomLevel": "Nhớ",
+      "inDefaultExam": true,
+      "question": "Thứ tự đúng của 4 tầng trong mô hình TCP/IP tính từ trên xuống dưới (từ phía ứng dụng người dùng đến đường truyền vật lý) là gì?",
+      "options": {
+        "A": "Vật lý → Liên kết dữ liệu → Mạng → Ứng dụng",
+        "B": "Ứng dụng → Internet → Giao vận → Truy cập mạng",
+        "C": "Ứng dụng (Application) → Giao vận (Transport) → Internet → Truy cập mạng (Network Access)",
+        "D": "Ứng dụng → Trình diễn → Phiên → Giao vận"
+      },
+      "correct": "C",
+      "explanation": "Mô hình TCP/IP thực tế gồm 4 tầng từ trên xuống dưới: (4) Ứng dụng (HTTP/DNS), (3) Giao vận (TCP/UDP), (2) Internet (IP/ICMP), và (1) Truy cập mạng (Ethernet/Wi-Fi). Đáp án B đảo sai vị trí Giao vận và Internet."
+    },
+    {
+      "id": "Q-CH3-04",
+      "chapterId": "ch3",
+      "lessonId": "ch3-02",
+      "topic": "So sánh giao thức TCP và UDP",
+      "difficulty": "medium",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": true,
+      "question": "Tại sao các ứng dụng gọi video trực tuyến (như Zoom, Google Meet) thường ưu tiên giao thức UDP cho luồng âm thanh/hình ảnh thời gian thực thay vì chỉ dùng TCP?",
+      "options": {
+        "A": "Vì UDP tự động mã hóa dữ liệu mạnh hơn TCP bằng chứng chỉ TLS.",
+        "B": "Vì UDP bắt buộc thực hiện bắt tay 3 bước nên không bao giờ bị mất gói tin.",
+        "C": "Vì TCP không hỗ trợ truyền tải dữ liệu nhị phân như âm thanh và hình ảnh.",
+        "D": "Vì UDP không thiết lập kết nối và không dừng lại chờ truyền lại gói tin cũ đã mất, giúp giảm tối đa độ trễ."
+      },
+      "correct": "D",
+      "explanation": "TCP đảm bảo tin cậy bằng bắt tay 3 bước và gửi lại gói mất, điều này gây trễ/giật khung hình trong giao tiếp thời gian thực. UDP có tiêu đề gọn (8 byte), không chờ xác nhận ACK và bỏ qua gói trễ, nhờ đó giữ độ trễ thấp."
+    },
+    {
+      "id": "Q-CH3-05",
+      "chapterId": "ch3",
+      "lessonId": "ch3-02",
+      "topic": "Đóng gói dữ liệu & Số hiệu cổng (Port)",
+      "difficulty": "medium",
+      "bloomLevel": "Phân tích",
+      "inDefaultExam": false,
+      "question": "Khi chạy lệnh `netstat -ano` trên Windows, bạn thấy dòng kết nối `TCP 192.168.1.20:51842 104.18.32.7:443 ESTABLISHED`. Thành phần `:443` trong địa chỉ đích có ý nghĩa gì?",
+      "options": {
+        "A": "Là tốc độ đường truyền tối đa 443 Mbps giữa máy tính và máy chủ.",
+        "B": "Là số hiệu cổng (Port) ở tầng Giao vận dùng để định danh dịch vụ HTTPS đang lắng nghe trên máy chủ đích.",
+        "C": "Là số chặng Router (TTL) tối đa mà gói tin được phép đi qua trên Internet.",
+        "D": "Là địa chỉ Subnet Mask của máy chủ đích viết dưới dạng rút gọn."
+      },
+      "correct": "B",
+      "explanation": "Trong một socket `IP:Port`, địa chỉ IP xác định đúng máy tính trên mạng, còn số hiệu cổng (Port 16-bit) ở tầng Giao vận xác định đúng ứng dụng/dịch vụ trên máy đó; cổng 443 là cổng mặc định của HTTPS."
+    },
+    {
+      "id": "Q-CH3-06",
+      "chapterId": "ch3",
+      "lessonId": "ch3-03",
+      "topic": "Địa chỉ IPv4 và IPv6",
+      "difficulty": "easy",
+      "bloomLevel": "Nhớ",
+      "inDefaultExam": true,
+      "question": "Phát biểu nào sau đây mô tả ĐÚNG về độ dài và cách biểu diễn của địa chỉ IPv4 so với IPv6?",
+      "options": {
+        "A": "IPv4 dài 32 bit viết bằng 4 số thập phân phân cách bởi dấu chấm; IPv6 dài 128 bit viết bằng 8 nhóm thập lục phân (Hex) phân cách bởi dấu hai chấm.",
+        "B": "IPv4 dài 64 bit viết bằng hệ nhị phân; IPv6 dài 128 bit viết bằng 6 nhóm số thập phân.",
+        "C": "IPv4 dài 32 bit chỉ dùng trong mạng LAN; IPv6 dài 48 bit được ghi cứng trên card mạng NIC.",
+        "D": "IPv4 dài 128 bit có không gian địa chỉ lớn hơn; IPv6 dài 32 bit là phiên bản rút gọn cho thiết bị di động."
+      },
+      "correct": "A",
+      "explanation": "IPv4 gồm 32 bit (4 octet, mỗi octet 0–255, ví dụ 192.168.1.1). IPv6 ra đời giải quyết cạn kiệt địa chỉ với độ dài 128 bit, biểu diễn thành 8 nhóm 16-bit hệ thập lục phân cách nhau bởi dấu hai chấm (ví dụ 2001:db8::1)."
+    },
+    {
+      "id": "Q-CH3-07",
+      "chapterId": "ch3",
+      "lessonId": "ch3-03",
+      "topic": "Dải Private IP (RFC 1918) & NAT",
+      "difficulty": "medium",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": false,
+      "question": "Trong các địa chỉ IPv4 dưới đây, địa chỉ nào KHÔNG thuộc dải địa chỉ riêng (Private IP theo RFC 1918)?",
+      "options": {
+        "A": "10.25.100.5",
+        "B": "172.24.16.10",
+        "C": "172.32.10.1",
+        "D": "192.168.100.254"
+      },
+      "correct": "C",
+      "explanation": "Ba dải Private IP theo RFC 1918 là 10.0.0.0/8, 172.16.0.0/12 (chỉ từ 172.16.0.0 đến 172.31.255.255) và 192.168.0.0/16. Do đó 172.32.10.1 nằm ngoài mốc 31 và là một địa chỉ Public IP."
+    },
+    {
+      "id": "Q-CH3-08",
+      "chapterId": "ch3",
+      "lessonId": "ch3-03",
+      "topic": "Tính toán Subnet & CIDR",
+      "difficulty": "hard",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": true,
+      "question": "Một phòng máy tính đại học được cấp mạng con IPv4 là `192.168.20.0/26` (Subnet Mask `255.255.255.192`). Số lượng địa chỉ IP khả dụng tối đa có thể gán cho các máy trạm (host) trong mạng con này là bao nhiêu?",
+      "options": {
+        "A": "64",
+        "B": "62",
+        "C": "126",
+        "D": "254"
+      },
+      "correct": "B",
+      "explanation": "Với tiền tố /26, số bit dành cho phần Host là 32 - 26 = 6 bit. Tổng số địa chỉ là 2^6 = 64, trừ đi 1 địa chỉ mạng (192.168.20.0) và 1 địa chỉ broadcast (192.168.20.63) còn đúng 2^6 - 2 = 62 địa chỉ host khả dụng."
+    },
+    {
+      "id": "Q-CH3-09",
+      "chapterId": "ch3",
+      "lessonId": "ch3-03",
+      "topic": "Chẩn đoán DHCP & APIPA",
+      "difficulty": "hard",
+      "bloomLevel": "Phân tích",
+      "inDefaultExam": false,
+      "question": "Một máy tính Windows đột ngột mất kết nối Internet. Khi chạy lệnh `ipconfig`, bạn thấy IPv4 là `169.254.82.19` và mục Default Gateway bị bỏ trống. Nguyên nhân hợp lý nhất là gì?",
+      "options": {
+        "A": "Máy tính đang kết nối thành công vào mạng doanh nghiệp dùng dải Private IP chuẩn RFC 1918.",
+        "B": "Máy tính đang chạy ở chế độ Loopback nội bộ giống địa chỉ 127.0.0.1.",
+        "C": "Máy chủ DNS của Google (8.8.8.8) đang bị quá tải nên không phân giải được tên miền.",
+        "D": "Máy tính không liên hệ được với máy chủ DHCP nên Windows tự động gán địa chỉ tạm thời APIPA (169.254.0.0/16)."
+      },
+      "correct": "D",
+      "explanation": "Dải 169.254.0.0/16 là địa chỉ APIPA (Automatic Private IP Addressing) do hệ điều hành tự cấp khi không nhận được phản hồi từ DHCP Server (thường do lỏng cáp mạng, lỗi Wi-Fi hoặc dịch vụ DHCP trên Router bị tắt)."
+    },
+    {
+      "id": "Q-CH3-10",
+      "chapterId": "ch3",
+      "lessonId": "ch3-04",
+      "topic": "Hệ thống tên miền DNS & Bản ghi DNS",
+      "difficulty": "easy",
+      "bloomLevel": "Nhớ",
+      "inDefaultExam": true,
+      "question": "Trong hệ thống phân giải tên miền DNS (mặc định chạy ở cổng 53), bản ghi loại `A` và bản ghi loại `MX` lần lượt dùng để làm gì?",
+      "options": {
+        "A": "Bản ghi A ánh xạ tên miền sang địa chỉ IPv4; bản ghi MX chỉ định máy chủ nhận thư điện tử (Email) cho tên miền.",
+        "B": "Bản ghi A lưu khóa mã hóa HTTPS; bản ghi MX ánh xạ tên miền sang địa chỉ MAC của Switch.",
+        "C": "Bản ghi A ánh xạ tên miền sang địa chỉ IPv6; bản ghi MX tạo bí danh chuyển hướng giữa hai tên miền.",
+        "D": "Bản ghi A giới hạn băng thông truy cập web; bản ghi MX dùng để đo độ trễ đường truyền."
+      },
+      "correct": "A",
+      "explanation": "Trong DNS: bản ghi A (Address) trỏ tên miền về địa chỉ IPv4 (còn AAAA trỏ về IPv6), bản ghi CNAME tạo bí danh (alias), và bản ghi MX (Mail Exchange) khai báo máy chủ nhận email cho tên miền đó."
+    },
+    {
+      "id": "Q-CH3-11",
+      "chapterId": "ch3",
+      "lessonId": "ch3-04",
+      "topic": "Giao thức HTTPS/TLS & An toàn Web",
+      "difficulty": "medium",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": false,
+      "question": "Phát biểu nào sau đây là CHÍNH XÁC nhất về giao thức HTTPS (mặc định cổng 443)?",
+      "options": {
+        "A": "HTTPS mã hóa dữ liệu truyền giữa trình duyệt và máy chủ bằng TLS giúp chống nghe lén, nhưng người dùng vẫn cần kiểm tra đúng tên miền để tránh trang giả mạo.",
+        "B": "Bất kỳ trang web nào hiển thị biểu tượng ổ khóa HTTPS đều được đảm bảo 100% không phải trang lừa đảo (Phishing).",
+        "C": "HTTPS sử dụng giao thức UDP ở cổng 80 để tăng tốc độ tải trang web so với HTTP.",
+        "D": "HTTPS tự động ẩn hoàn toàn tên miền mà bạn đang truy cập khỏi máy chủ DNS."
+      },
+      "correct": "A",
+      "explanation": "HTTPS (HTTP over TLS trên TCP cổng 443) bảo vệ bí mật và toàn vẹn dữ liệu trên đường truyền. Tuy nhiên kẻ xấu vẫn có thể đăng ký chứng chỉ TLS miễn phí cho tên miền giả mạo, nên luôn phải kiểm tra kỹ tên miền gốc."
+    },
+    {
+      "id": "Q-CH3-12",
+      "chapterId": "ch3",
+      "lessonId": "ch3-04",
+      "topic": "Mã trạng thái HTTP Status Codes",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": true,
+      "question": "Khi kiểm tra tab Network trong trình duyệt, bạn thấy 3 phản hồi lần lượt trả về mã trạng thái `301`, `403` và `500`. Ý nghĩa tương ứng của 3 mã này là gì?",
+      "options": {
+        "A": "301: Thành công; 403: Không tìm thấy trang; 500: Chuyển hướng sang HTTPS.",
+        "B": "301: Lỗi phía Client; 403: Lỗi nội bộ máy chủ; 500: Tài nguyên đã bị xóa vĩnh viễn.",
+        "C": "301: Chuyển hướng vĩnh viễn; 403: Bị cấm truy cập (không có quyền); 500: Lỗi nội bộ phía máy chủ (Server).",
+        "D": "301: Yêu cầu đăng nhập lại; 403: Hết thời gian chờ DNS; 500: Máy chủ đang bảo trì định kỳ."
+      },
+      "correct": "C",
+      "explanation": "Nhóm 3xx là chuyển hướng (301 Moved Permanently), nhóm 4xx là lỗi phía Client (403 Forbidden: bị từ chối quyền truy cập; 404 Not Found: không tìm thấy URL), còn nhóm 5xx là lỗi phía Server (500 Internal Server Error)."
+    },
+    {
+      "id": "Q-CH3-13",
+      "chapterId": "ch3",
+      "lessonId": "ch3-05",
+      "topic": "Điện toán đám mây (IaaS/PaaS/SaaS) & Dịch vụ Email",
+      "difficulty": "medium",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": true,
+      "question": "Nhóm sinh viên sử dụng trực tiếp Google Docs và Microsoft 365 trên trình duyệt để cùng soạn thảo báo cáo mà không cần cài đặt hay quản trị máy chủ. Dịch vụ này thuộc mô hình điện toán đám mây nào?",
+      "options": {
+        "A": "IaaS (Infrastructure as a Service)",
+        "B": "SaaS (Software as a Service)",
+        "C": "PaaS (Platform as a Service)",
+        "D": "LANaaS (Local Area Network as a Service)"
+      },
+      "correct": "B",
+      "explanation": "SaaS (Phần mềm như một dịch vụ) cung cấp ứng dụng hoàn chỉnh qua Internet (Google Docs, Gmail, Microsoft 365). IaaS cung cấp máy ảo/hạ tầng (AWS EC2), còn PaaS cung cấp nền tảng chạy mã nguồn (App Engine, Render)."
+    },
+    {
+      "id": "Q-CH3-14",
+      "chapterId": "ch3",
+      "lessonId": "ch3-05",
+      "topic": "Toán tử tìm kiếm học thuật & Phân quyền Cloud",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": true,
+      "question": "Để tìm trên Google các tệp PDF giảng dạy về cụm từ chính xác \"chuyển mạch gói\" chỉ từ các trường đại học Việt Nam (`.edu.vn`) và loại bỏ kết quả chứa từ `quảng cáo`, chuỗi truy vấn nào viết ĐÚNG cú pháp?",
+      "options": {
+        "A": "site: edu.vn filetype: pdf \"chuyển mạch gói\" -quảng-cáo",
+        "B": "domain=edu.vn type=pdf (chuyển mạch gói) NOT quảng cáo",
+        "C": "site:edu.vn \"chuyển mạch gói\" +pdf /quảng-cáo",
+        "D": "site:edu.vn filetype:pdf \"chuyển mạch gói\" -\"quảng cáo\""
+      },
+      "correct": "D",
+      "explanation": "Các toán tử `site:` và `filetype:` bắt buộc viết liền không có dấu cách sau dấu hai chấm; cụm từ chính xác đặt trong ngoặc kép `\"...\"` và dấu trừ `-` đặt sát trước từ/cụm từ cần loại trừ."
+    },
+    {
+      "id": "Q-CH3-15",
+      "chapterId": "ch3",
+      "lessonId": "ch3-06",
+      "topic": "Chẩn đoán sự cố mạng tổng hợp",
+      "difficulty": "hard",
+      "bloomLevel": "Phân tích",
+      "inDefaultExam": true,
+      "question": "Một sinh viên không thể mở bất kỳ trang web nào trên trình duyệt (báo lỗi không tìm thấy địa chỉ máy chủ). Khi mở Command Prompt kiểm tra, lệnh `ping -n 4 8.8.8.8` trả về `Reply` ổn định (`0% loss`, `time=22ms`), nhưng lệnh `nslookup google.com` báo `DNS request timed out`. Kết luận chẩn đoán nào sau đây là ĐÚNG?",
+      "options": {
+        "A": "Cáp mạng từ máy tính tới Switch trong phòng đã bị đứt hoàn toàn.",
+        "B": "Card mạng NIC bị hỏng nên không thể khởi tạo giao thức TCP/IP nội bộ.",
+        "C": "Kết nối mạng tầng Internet (IP & Default Gateway) vẫn thông ra ngoài bình thường, nhưng máy chủ DNS đang cấu hình trên máy gặp sự cố phân giải tên miền.",
+        "D": "Cổng 443 của giao thức HTTPS trên toàn cầu đang bị ngừng hoạt động."
+      },
+      "correct": "C",
+      "explanation": "Việc `ping 8.8.8.8` thành công bằng địa chỉ IP thuần chứng tỏ NIC, cáp LAN, Default Gateway và đường truyền ra Internet đều hoạt động tốt. Chỉ riêng bước dịch tên miền sang IP (DNS) thất bại nên trình duyệt không truy cập được bằng tên miền."
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+[
+  {
+    "id": "TH-OS01",
+    "chapterId": "ch2",
+    "lessonId": "ch2-03",
+    "title": "Khảo sát cấu hình phần cứng và giám sát tiến trình",
+    "software": "Windows Settings / Task Manager / Activity Monitor",
+    "status": "published",
+    "estimatedMinutes": 35,
+    "description": "Thu thập đầy đủ thông số CPU, RAM, ổ đĩa lưu trữ của máy tính cá nhân/phòng máy, giải thích chênh lệch dung lượng GB vs GiB và theo dõi tiến trình tiêu thụ tài nguyên trong Task Manager.",
+    "steps": [
+      { "order": 1, "actionType": "Khảo sát phần cứng", "instruction": "Mở System Information / Task Manager → Performance để ghi tên CPU, số nhân/luồng, xung nhịp, dung lượng RAM và loại ổ đĩa SSD/HDD." },
+      { "order": 2, "actionType": "Đối chiếu GB vs GiB", "instruction": "Kiểm tra dung lượng thực hiển thị trong This PC / Disk Management và tính quy đổi giữa chuẩn thập phân (10^9) với chuẩn nhị phân (2^30) của hệ điều hành." },
+      { "order": 3, "actionType": "Giám sát tiến trình", "instruction": "Mở Task Manager → Processes, sắp xếp theo CPU và Memory để xác định 3 tiến trình chiếm tài nguyên cao nhất kèm mã PID." },
+      { "order": 4, "actionType": "Xử lý ứng dụng treo", "instruction": "Mô phỏng đóng an toàn một tiến trình thử nghiệm (như Notepad) bằng End Task và phân biệt tiến trình hệ thống không được tắt." },
+      { "order": 5, "actionType": "Tổng hợp báo cáo", "instruction": "Hoàn thiện phiếu khảo sát kèm ảnh chụp màn hình và nộp tệp CSE122_TH-OS01_MSSV_HoTen.pdf." }
+    ],
+    "deliverable": "Báo cáo khảo sát cấu hình phần cứng, phép tính quy đổi GB/GiB và nhật ký giám sát tiến trình kèm ảnh chụp Task Manager.",
+    "rubric": [
+      { "criterion": "Trích xuất đúng và đủ thông số CPU, RAM, ổ đĩa và hệ điều hành", "points": 2.5 },
+      { "criterion": "Giải thích và tính toán chính xác chênh lệch dung lượng GB vs GiB", "points": 2.5 },
+      { "criterion": "Phân tích đúng top tiến trình tiêu thụ CPU/RAM kèm mã PID trong Task Manager", "points": 3.0 },
+      { "criterion": "Trình bày rõ quy trình xử lý ứng dụng treo an toàn và minh chứng đầy đủ", "points": 2.0 }
+    ],
+    "sourceFile": "practices/TH-OS01.md"
+  },
+  {
+    "id": "TH-OS02",
+    "chapterId": "ch2",
+    "lessonId": "ch2-04",
+    "title": "Tổ chức cây thư mục và quản lý tệp tin khoa học",
+    "software": "File Explorer / Finder / 7-Zip",
+    "status": "published",
+    "estimatedMinutes": 35,
+    "description": "Thiết kế cây thư mục học tập chuẩn hóa không dấu theo chuẩn ngày ISO-8601, bật hiển thị đuôi tệp để phòng chống giả mạo mở rộng kép, phân tích hệ thống tệp NTFS/exFAT và nén lưu trữ chuẩn.",
+    "steps": [
+      { "order": 1, "actionType": "Bật phần mở rộng tệp", "instruction": "Mở File Explorer → View → Show → File name extensions để hiển thị đầy đủ đuôi tệp thực tế và nhận diện nguy cơ đuôi kép như .pdf.exe." },
+      { "order": 2, "actionType": "Dựng cây thư mục chuẩn", "instruction": "Tạo cây thư mục 3 cấp cho học kỳ CSE122 theo chuẩn tên không dấu, gạch dưới và tiền tố ngày YYYY-MM-DD." },
+      { "order": 3, "actionType": "Thực hành đường dẫn", "instruction": "Ghi chính xác đường dẫn tuyệt đối và đường dẫn tương đối (dùng . và ..) giữa các thư mục con trong cây." },
+      { "order": 4, "actionType": "Kiểm tra hệ thống tệp & Nén", "instruction": "Kiểm tra định dạng phân vùng ổ đĩa (NTFS/exFAT/FAT32), so sánh giới hạn dung lượng tệp và nén toàn bộ cây thành tệp .zip/.7z." }
+    ],
+    "deliverable": "Tệp nén cây thư mục chuẩn hóa kèm báo cáo đường dẫn tuyệt đối/tương đối và ảnh chụp bật File name extensions.",
+    "rubric": [
+      { "criterion": "Cây thư mục đủ 3 cấp, đặt tên khoa học không dấu chuẩn ISO-8601", "points": 3.0 },
+      { "criterion": "Bật hiển thị đuôi tệp và giải thích đúng rủi ro phần mở rộng giả mạo", "points": 2.0 },
+      { "criterion": "Viết chính xác đường dẫn tuyệt đối và tương đối bằng ký hiệu . và ..", "points": 2.5 },
+      { "criterion": "So sánh đúng NTFS/exFAT/FAT32 và đóng gói nén lưu trữ sạch", "points": 2.5 }
+    ],
+    "sourceFile": "practices/TH-OS02.md"
+  },
+  {
+    "id": "TH-OS03",
+    "chapterId": "ch2",
+    "lessonId": "ch2-05",
+    "title": "Tự động hóa thao tác tệp tin bằng dòng lệnh (CLI)",
+    "software": "PowerShell / Terminal (Bash)",
+    "status": "published",
+    "estimatedMinutes": 45,
+    "description": "Điều hướng thư mục, tạo cấu trúc dự án hàng loạt, lọc tệp bằng ký tự đại diện wildcard (*), chuyển hướng đầu ra (> / >>) và kết hợp đường ống pipe (|) hoàn toàn trên PowerShell hoặc Terminal.",
+    "steps": [
+      { "order": 1, "actionType": "Điều hướng CLI", "instruction": "Dùng pwd, ls/dir, cd và cd .. để di chuyển trong cây thư mục mà không cần giao diện đồ họa." },
+      { "order": 2, "actionType": "Tạo và tổ chức tệp", "instruction": "Dùng mkdir tạo cấu trúc thư mục học tập và tạo các tệp mẫu (.txt, .csv, .log) bằng dòng lệnh." },
+      { "order": 3, "actionType": "Lọc với Wildcard *", "instruction": "Dùng ký tự đại diện *.txt, *.log để sao chép (cp/Copy-Item) và di chuyển (mv/Move-Item) tệp vào đúng thư mục đích." },
+      { "order": 4, "actionType": "Chuyển hướng & Pipe", "instruction": "Dùng toán tử > và >> ghi danh sách tệp ra tệp báo cáo, kết hợp pipe | lọc dòng theo từ khóa." },
+      { "order": 5, "actionType": "Lưu lịch sử lệnh", "instruction": "Chụp ảnh phiên dòng lệnh, kiểm tra cây kết quả và nộp báo cáo CSE122_TH-OS03_MSSV_HoTen.pdf." }
+    ],
+    "deliverable": "Nhật ký lệnh CLI hoàn chỉnh, tệp báo cáo xuất từ chuyển hướng > và ảnh chụp màn hình phiên PowerShell/Terminal.",
+    "rubric": [
+      { "criterion": "Thực hiện đúng nhóm lệnh điều hướng và tạo cây thư mục trên CLI", "points": 2.5 },
+      { "criterion": "Sử dụng chính xác wildcard (*) để sao chép và phân loại tệp hàng loạt", "points": 2.5 },
+      { "criterion": "Vận dụng đúng toán tử chuyển hướng (> / >>) và đường ống (|)", "points": 3.0 },
+      { "criterion": "Trình bày nhật ký lệnh rõ ràng kèm minh chứng ảnh chụp xác thực", "points": 2.0 }
+    ],
+    "sourceFile": "practices/TH-OS03.md"
+  }
+]

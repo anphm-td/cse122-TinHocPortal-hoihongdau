@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="../css/responsive.css">
   <script src="../js/theme.js"></script>
   <script src="../js/store.js" defer></script>
+  <script src="../js/deep-cs.js" defer></script>
   <script src="../js/auth.js" defer></script>
   <script src="../js/app-portal.js" defer></script>
 </head>
@@ -26,14 +27,11 @@
     </div>
     <nav class="sidebar__nav" aria-label="Điều hướng sinh viên">
       <a class="nav-item" href="student-dashboard.html"><span class="nav-item__dot"></span><span class="nav-item__label">Tổng quan</span></a>
-      <a class="nav-item" href="student-lesson-view.html"><span class="nav-item__dot"></span><span class="nav-item__label">Bài giảng</span></a>
-      <a class="nav-item" href="student-practice-do.html"><span class="nav-item__dot"></span><span class="nav-item__label">Thực hành</span></a>
+      <a class="nav-item" href="student-lesson-view.html#state-chapter-list"><span class="nav-item__dot"></span><span class="nav-item__label">Bài giảng</span></a>
+      <a class="nav-item" href="student-my-assignments.html"><span class="nav-item__dot"></span><span class="nav-item__label">Bài tập</span></a>
       <a class="nav-item" href="student-quiz.html"><span class="nav-item__dot"></span><span class="nav-item__label">Kiểm tra</span></a>
       <a class="nav-item" href="student-learning-results.html"><span class="nav-item__dot"></span><span class="nav-item__label">Kết quả</span></a>
     </nav>
-    <div class="sidebar__utilities">
-      <a class="sidebar__utility" href="#logout-confirm">Đăng xuất</a>
-    </div>
   </aside>
 
   <div class="main-area">
@@ -91,6 +89,29 @@
                 <input class="switch__input" type="checkbox" name="largeFont" checked>
                 <span class="switch__track" aria-hidden="true"></span>
               </span>
+            </label>
+          </section>
+
+          <section class="account-card" aria-labelledby="learning-mode-heading" id="learning-mode-settings">
+            <div class="section-heading">
+              <h2 id="learning-mode-heading" class="section-heading__title">Chế độ học tập</h2>
+              <p class="section-heading__desc">Chọn phong cách trình bày học liệu phù hợp. Toàn bộ tiến độ và kết quả được giữ nguyên ở cả 2 chế độ.</p>
+            </div>
+
+            <label class="setting-row mode-choice-card" for="learning-mode-standard">
+              <span class="setting-row__copy">
+                <span class="setting-row__title">Học thông thường</span>
+                <span class="setting-row__desc">Giao diện thuần học thuật theo lộ trình 5 chương, kèm mô phỏng thực hành tương tác và ôn tập định kỳ.</span>
+              </span>
+              <input id="learning-mode-standard" type="radio" name="learningMode" value="standard" checked>
+            </label>
+
+            <label class="setting-row mode-choice-card" for="learning-mode-ocean">
+              <span class="setting-row__copy">
+                <span class="setting-row__title">Chủ đề Biển sâu</span>
+                <span class="setting-row__desc">Hành trình khám phá 5 tầng đại dương từ 0 đến 11.000m, thước đo độ sâu và thử thách cuối mỗi tầng.</span>
+              </span>
+              <input id="learning-mode-ocean" type="radio" name="learningMode" value="ocean">
             </label>
           </section>
 
