@@ -10,13 +10,16 @@
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
   <script src="../js/theme.js"></script>
+  <script src="../js/store.js" defer></script>
+  <script src="../js/auth.js" defer></script>
+  <script src="../js/app-portal.js" defer></script>
 </head>
 <body data-role="admin">
 <!-- SHELL:admin — sửa qua design/snippet-shells.html -->
 <div class="app-shell">
   <aside class="sidebar">
     <div class="sidebar__brand">
-      <a class="logo logo--sm" href="index.html">
+      <a class="logo logo--sm" href="../index.html">
         <span class="logo__mark">TH</span>
         <span class="logo__name">TinHocPortal</span>
       </a>
@@ -64,18 +67,37 @@
           <div class="page-head__row">
             <div class="stack" style="gap: var(--sp-2);">
               <h1 class="page-title">Quản lý tài khoản</h1>
-              <p class="page-head__desc">Thêm, chỉnh sửa và vô hiệu hóa tài khoản. Không xóa cứng dữ liệu.</p>
+              <p class="page-head__desc">Thêm, chỉnh sửa và vô hiệu hóa tài khoản. Đồng bộ trực tiếp với danh sách sinh viên và đăng nhập hệ thống.</p>
             </div>
             <div class="page-head__actions">
+              <span id="admin-users-count" class="badge badge--info">24 tài khoản</span>
               <a class="btn btn--primary" href="#account-editor">Thêm tài khoản</a>
             </div>
           </div>
         </div>
 
-        <div class="filter-badges" role="group" aria-label="Bộ lọc tài khoản">
-          <span class="badge badge--info">Tất cả vai trò</span>
-          <span class="badge badge--neutral">Đang hoạt động</span>
-          <span class="badge badge--neutral">Tìm email hoặc tên</span>
+        <div class="toolbar-grid" role="search" aria-label="Lọc và tìm kiếm tài khoản">
+          <div class="field">
+            <label class="field__label sr-only" for="admin-user-search">Tìm kiếm tài khoản</label>
+            <input class="field__input" id="admin-user-search" type="search" placeholder="Tìm theo họ tên, mã số, email hoặc lớp...">
+          </div>
+          <div class="select-field">
+            <label class="sr-only" for="admin-role-filter">Lọc theo vai trò</label>
+            <select class="field__input" id="admin-role-filter">
+              <option value="all" selected>Tất cả vai trò</option>
+              <option value="student">Sinh viên</option>
+              <option value="teacher">Giảng viên</option>
+              <option value="admin">Quản trị viên</option>
+            </select>
+          </div>
+          <div class="select-field">
+            <label class="sr-only" for="admin-status-filter">Lọc theo trạng thái</label>
+            <select class="field__input" id="admin-status-filter">
+              <option value="all" selected>Tất cả trạng thái</option>
+              <option value="active">Đang hoạt động</option>
+              <option value="disabled">Vô hiệu hóa</option>
+            </select>
+          </div>
         </div>
 
         <section class="table-wrap table-wrap--light" aria-label="Danh sách tài khoản">
@@ -89,96 +111,9 @@
                 <th scope="col">Thao tác</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody id="admin-users-tbody">
               <tr>
-                <td data-label="Tài khoản">
-                  <div class="user-cell">
-                    <span class="user-cell__name">Nguyễn Minh An</span>
-                    <span class="user-cell__email">minhan@example.com</span>
-                  </div>
-                </td>
-                <td data-label="Vai trò">Sinh viên</td>
-                <td data-label="Lớp/Đơn vị">CSE122.01</td>
-                <td data-label="Trạng thái">Hoạt động</td>
-                <td data-label="Thao tác">
-                  <span class="table-actions">
-                    <a href="#account-editor">Sửa</a>
-                    <span aria-hidden="true">•</span>
-                    <a href="#modal-deactivate">Vô hiệu hóa</a>
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td data-label="Tài khoản">
-                  <div class="user-cell">
-                    <span class="user-cell__name">Trần Thu Hà</span>
-                    <span class="user-cell__email">ha.tran@example.com</span>
-                  </div>
-                </td>
-                <td data-label="Vai trò">Giảng viên</td>
-                <td data-label="Lớp/Đơn vị">Bộ môn Tin</td>
-                <td data-label="Trạng thái">Hoạt động</td>
-                <td data-label="Thao tác">
-                  <span class="table-actions">
-                    <a href="#account-editor">Sửa</a>
-                    <span aria-hidden="true">•</span>
-                    <a href="#modal-deactivate">Vô hiệu hóa</a>
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td data-label="Tài khoản">
-                  <div class="user-cell">
-                    <span class="user-cell__name">Lê Gia Bảo</span>
-                    <span class="user-cell__email">bao.le@example.com</span>
-                  </div>
-                </td>
-                <td data-label="Vai trò">Sinh viên</td>
-                <td data-label="Lớp/Đơn vị">CSE122.01</td>
-                <td data-label="Trạng thái">Hoạt động</td>
-                <td data-label="Thao tác">
-                  <span class="table-actions">
-                    <a href="#account-editor">Sửa</a>
-                    <span aria-hidden="true">•</span>
-                    <a href="#modal-deactivate">Vô hiệu hóa</a>
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td data-label="Tài khoản">
-                  <div class="user-cell">
-                    <span class="user-cell__name">Phạm Khánh Linh</span>
-                    <span class="user-cell__email">linh.pham@example.com</span>
-                  </div>
-                </td>
-                <td data-label="Vai trò">Sinh viên</td>
-                <td data-label="Lớp/Đơn vị">CSE122.02</td>
-                <td data-label="Trạng thái">Vô hiệu hóa</td>
-                <td data-label="Thao tác">
-                  <span class="table-actions">
-                    <a href="#account-editor">Sửa</a>
-                    <span aria-hidden="true">•</span>
-                    <a href="#modal-activate">Kích hoạt</a>
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td data-label="Tài khoản">
-                  <div class="user-cell">
-                    <span class="user-cell__name">Vũ Quốc Bảo</span>
-                    <span class="user-cell__email">bao.vu@example.com</span>
-                  </div>
-                </td>
-                <td data-label="Vai trò">Giảng viên</td>
-                <td data-label="Lớp/Đơn vị">Bộ môn Tin</td>
-                <td data-label="Trạng thái">Hoạt động</td>
-                <td data-label="Thao tác">
-                  <span class="table-actions">
-                    <a href="#account-editor">Sửa</a>
-                    <span aria-hidden="true">•</span>
-                    <a href="#modal-deactivate">Vô hiệu hóa</a>
-                  </span>
-                </td>
+                <td colspan="5" style="text-align:center; padding: 24px;">Đang tải danh sách tài khoản...</td>
               </tr>
             </tbody>
           </table>
@@ -186,19 +121,36 @@
 
         <section id="account-editor" class="editor-card admin-editor-card" aria-labelledby="account-editor-title">
           <div class="section-heading">
-            <h2 id="account-editor-title" class="section-heading__title">Thêm tài khoản giảng viên</h2>
-            <p class="section-heading__desc">Email phải là duy nhất. Mật khẩu tạm được gửi sau khi tạo.</p>
+            <h2 id="account-editor-title" class="section-heading__title">Thêm tài khoản mới</h2>
+            <p class="section-heading__desc">Email phải là duy nhất. Mật khẩu mặc định ban đầu là <span class="mono">12345678</span>.</p>
           </div>
 
-          <form class="stack" action="#toast-account-created" method="get">
+          <div id="admin-form-error" class="alert alert--error" role="alert" hidden>
+            <p class="alert__title">Không thể lưu tài khoản</p>
+            <p class="alert__desc"></p>
+          </div>
+
+          <form id="admin-account-form" class="stack" action="#" method="post" novalidate>
+            <input type="hidden" id="account-edit-id" value="">
             <div class="editor-grid2">
               <div class="field">
                 <label class="field__label" for="account-fullname">Họ và tên</label>
-                <input class="field__input" id="account-fullname" name="fullname" type="text" value="Vũ Quốc Bảo">
+                <input class="field__input" id="account-fullname" name="fullname" type="text" placeholder="Ví dụ: Nguyễn Văn Nam" required>
               </div>
               <div class="field">
+                <label class="field__label" for="account-code">Mã sinh viên / Mã cán bộ</label>
+                <input class="field__input" id="account-code" name="code" type="text" placeholder="Ví dụ: CSE12251 hoặc GV-012">
+              </div>
+            </div>
+
+            <div class="editor-grid2">
+              <div class="field">
                 <label class="field__label" for="account-email">Email</label>
-                <input class="field__input" id="account-email" name="email" type="email" value="bao.vu@example.com">
+                <input class="field__input" id="account-email" name="email" type="email" placeholder="email@example.com" required>
+              </div>
+              <div class="field">
+                <label class="field__label" for="account-unit">Lớp / Đơn vị</label>
+                <input class="field__input" id="account-unit" name="unit" type="text" value="CSE122.01" placeholder="CSE122.01, CSE122.02 hoặc Bộ môn Tin">
               </div>
             </div>
 
@@ -207,8 +159,8 @@
                 <label class="field__label" for="account-role">Vai trò</label>
                 <div class="select-field">
                   <select class="field__input" id="account-role" name="role">
-                    <option value="teacher" selected>Giảng viên</option>
-                    <option value="student">Sinh viên</option>
+                    <option value="student" selected>Sinh viên</option>
+                    <option value="teacher">Giảng viên</option>
                     <option value="admin">Quản trị viên</option>
                   </select>
                 </div>
@@ -225,8 +177,8 @@
             </div>
 
             <div class="admin-editor-actions">
-              <a class="btn btn--outline" href="#">Hủy</a>
-              <a class="btn btn--primary" href="#toast-account-created">Tạo tài khoản</a>
+              <button class="btn btn--outline" id="account-cancel-btn" type="button">Hủy</button>
+              <button class="btn btn--primary" id="account-submit-btn" type="submit">Tạo tài khoản</button>
             </div>
           </form>
         </section>
@@ -239,42 +191,10 @@
 <div id="toast-account-created" class="toast alert alert--success" role="status">
   <div class="row" style="justify-content: space-between; width: 100%;">
     <div>
-      <p class="alert__title">Đã tạo tài khoản mới</p>
-      <p class="alert__desc">Mật khẩu tạm đã được gửi tới email đăng ký.</p>
+      <p class="alert__title">Đã lưu thông tin tài khoản</p>
+      <p class="alert__desc">Danh sách tài khoản và quyền đăng nhập đã được cập nhật.</p>
     </div>
     <a class="btn btn--ghost btn--sm" href="#" aria-label="Đóng thông báo">×</a>
-  </div>
-</div>
-
-<!-- Xác nhận vô hiệu hóa tài khoản -->
-<div id="modal-deactivate" class="overlay">
-  <a class="overlay__backdrop" href="#" aria-label="Đóng hộp thoại"></a>
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="deactivate-title">
-    <a class="modal__close" href="#" aria-label="Đóng hộp thoại">×</a>
-    <div class="modal__head">
-      <h2 id="deactivate-title" class="modal__title">Vô hiệu hóa tài khoản?</h2>
-      <p class="modal__text">Tài khoản bị vô hiệu hóa sẽ không thể đăng nhập nhưng dữ liệu học tập và bài nộp vẫn được giữ nguyên.</p>
-    </div>
-    <div class="modal__actions">
-      <a class="btn btn--outline" href="#">Hủy</a>
-      <a class="btn btn--danger" href="#">Xác nhận vô hiệu hóa</a>
-    </div>
-  </div>
-</div>
-
-<!-- Xác nhận kích hoạt lại tài khoản -->
-<div id="modal-activate" class="overlay">
-  <a class="overlay__backdrop" href="#" aria-label="Đóng hộp thoại"></a>
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="activate-title">
-    <a class="modal__close" href="#" aria-label="Đóng hộp thoại">×</a>
-    <div class="modal__head">
-      <h2 id="activate-title" class="modal__title">Kích hoạt lại tài khoản?</h2>
-      <p class="modal__text">Người dùng có thể đăng nhập trở lại với quyền hiện tại ngay sau khi kích hoạt.</p>
-    </div>
-    <div class="modal__actions">
-      <a class="btn btn--outline" href="#">Hủy</a>
-      <a class="btn btn--primary" href="#">Kích hoạt</a>
-    </div>
   </div>
 </div>
 

@@ -1,0 +1,1135 @@
+/* ============================================================
+   TinHocPortal — app-teacher.js
+   Tương tác toàn bộ luồng Giảng viên:
+   Tổng quan • Bài thực hành • Bài giảng • Chấm bài • Giao bài • Ngân hàng câu hỏi • Phân tích
+   ============================================================ */
+(function () {
+  "use strict";
+
+  function fileName() {
+    var p = window.location.pathname.replace(/\\/g, "/");
+    return p.split("/").pop() || "";
+  }
+
+  function syncTeacherTopbar() {
+    var S = window.THPStore;
+    if (!S) return;
+    var pending = S.load("submissions").filter(function (s) {
+      return s.status === "waiting" || s.status === "resubmitted";
+    }).length;
+    var badge = document.querySelector(".topbar__context .mono-sky");
+    if (badge) badge.textContent = pending + " bài";
+  }
+
+  /* ---------- 1. Tổng quan giảng viên (teacher-dashboard.html) ---------- */
+  function initTeacherDashboard() {
+    var S = window.THPStore;
+    var A = window.THPAuth;
+    if (!S || !A) return;
+
+    var students = A.getStudentsByClass("all");
+    var subs = S.load("submissions");
+    var pendingSubs = subs.filter(function (s) { return s.status === "waiting" || s.status === "resubmitted"; });
+    var openPractices = S.load("practices").filter(function (p) { return p.status !== "archived"; });
+    var gradedStudents = students.filter(function (s) { return s.gpa && s.gpa > 0; });
+    var avgGpa = gradedStudents.length
+      ? (gradedStudents.reduce(function (sum, s) { return sum + Number(s.gpa); }, 0) / gradedStudents.length).toFixed(1)
+      : "7.8";
+
+    var stats = document.querySelectorAll(".grid--4 .stat-card");
+    if (stats[0]) {
+      stats[0].querySelector(".stat-card__value").textContent = String(students.length);
+      stats[0].querySelector(".stat-card__meta").textContent = "2 lớp đang giảng dạy";
+    }
+    if (stats[1]) {
+      stats[1].querySelector(".stat-card__value").textContent = String(pendingSubs.length).padStart(2, "0");
+    }
+    if (stats[2]) {
+      stats[2].querySelector(".stat-card__value").textContent = String(openPractices.length).padStart(2, "0");
+    }
+    if (stats[3]) {
+      stats[3].querySelector(".stat-card__value").textContent = avgGpa;
+    }
+
+    var tbody = document.querySelector(".table--light tbody");
+    if (tbody) {
+      var rows = subs.slice(0, 5);
+      tbody.innerHTML = rows.map(function (sub) {
+        var stLabel = sub.status === "graded" ? "Đã chấm (" + sub.score + ")" : sub.status === "rejected" ? "Yêu cầu sửa" : sub.status === "resubmitted" ? "Đã nộp lại" : "Chờ chấm";
+        return (
+          "<tr>" +
+            '<td data-label="Sinh viên">' + S.esc(sub.studentName) + "</td>" +
+            '<td data-label="Bài"><span class="mono">' + S.esc(sub.practiceId) + "</span></td>" +
+            '<td data-label="Thời gian">' + S.esc(sub.submittedAt) + "</td>" +
+            '<td data-label="Trạng thái">' + S.esc(stLabel) + "</td>" +
+            '<td data-label="Hành động"><a href="teacher-grading.html?sub=' + encodeURIComponent(sub.id) + '">' + (sub.status === "graded" ? "Xem điểm" : "Chấm") + "</a></td>" +
+          "</tr>"
+        );
+      }).join("");
+    }
+  }
+
+  /* ---------- 2. Quản lý bài thực hành (teacher-practice-manage.html) ---------- */
+  function initPracticeManage() {
+    var plistEl = document.querySelector(".plist");
+    var editor = document.querySelector(".editor-card");
+    if (!plistEl || !editor) return;
+
+    var S = window.THPStore;
+    var swFilter = "all";
+    var selectedId = null;
+
+    var filterWrap = document.querySelector(".filter-badges");
+    var countHeading = document.querySelector(".manage-layout .card__title");
+    var newBtn = document.querySelector(".page-head__actions a.btn--primary");
+    var editHeading = document.getElementById("edit-practice-title");
+    var editSub = editor.querySelector(".editor-card__sub");
+    var savedBadge = editor.querySelector(".editor-card__head .badge");
+    var nameInput = document.getElementById("practice-name");
+    var swInput = document.getElementById("practice-software");
+    var chInput = document.getElementById("practice-chapter");
+    var descInput = document.getElementById("practice-desc");
+    var stepsWrap = editor.querySelector(".step-tiles");
+    var addStepBtn = editor.querySelector('button.btn--secondary.w-full');
+    var actionLinks = editor.querySelectorAll(".editor-card__actions a");
+
+    var draftSteps = [];
+
+    function renderFilterBadges() {
+      if (!filterWrap) return;
+      var opts = [
+        { k: "all", l: "Tất cả" },
+        { k: "Word", l: "Word" },
+        { k: "Excel", l: "Excel" },
+        { k: "PowerPoint", l: "PowerPoint" }
+      ];
+      filterWrap.innerHTML = opts.map(function (o) {
+        return '<button type="button" class="badge ' + (swFilter === o.k ? "badge--info" : "badge--neutral") + '" data-pm-filter="' + o.k + '">' + o.l + "</button>";
+      }).join("");
+    }
+
+    function renderSteps() {
+      if (!stepsWrap) return;
+      stepsWrap.innerHTML = draftSteps.map(function (st, idx) {
+        return (
+          '<div class="step-tile">' +
+            '<span class="step-tile__num">BƯỚC ' + (idx + 1) + '</span>' +
+            '<input class="field__input step-inline-input" type="text" data-step-text="' + idx + '" value="' + S.esc(st.text) + '" aria-label="Nội dung bước ' + (idx + 1) + '">' +
+            '<button type="button" class="btn btn--ghost btn--sm" data-step-del="' + idx + '" aria-label="Xóa bước">×</button>' +
+          "</div>"
+        );
+      }).join("");
+    }
+
+    function loadIntoEditor(p) {
+      if (!p) {
+        selectedId = null;
+        if (editHeading) editHeading.textContent = "Tạo bài thực hành mới";
+        if (editSub) editSub.textContent = "Trạng thái: Đang soạn mới";
+        if (savedBadge) { savedBadge.textContent = "Mới"; savedBadge.className = "badge badge--info"; }
+        if (nameInput) nameInput.value = "";
+        if (swInput) swInput.value = "Word";
+        if (chInput) chInput.value = "Chương 1 • Tin học văn phòng";
+        if (descInput) descInput.value = "";
+        draftSteps = [{ type: "Thao tác", text: "Bước 1: Mở tệp thực hành mẫu và kiểm tra yêu cầu." }];
+      } else {
+        selectedId = p.id;
+        if (editHeading) editHeading.textContent = "Chỉnh sửa " + p.id;
+        if (editSub) editSub.textContent = "Trạng thái: " + (p.status === "archived" ? "Đã lưu trữ" : p.status === "draft" ? "Bản nháp" : "Đang mở cho sinh viên");
+        if (savedBadge) {
+          savedBadge.textContent = p.status === "archived" ? "Lưu trữ" : p.status === "draft" ? "Bản nháp" : "Đang mở";
+          savedBadge.className = "badge " + (p.status === "archived" ? "badge--warning" : p.status === "draft" ? "badge--neutral" : "badge--success");
+        }
+        if (nameInput) nameInput.value = p.title;
+        if (swInput) swInput.value = p.software;
+        if (chInput) chInput.value = p.chapter;
+        if (descInput) descInput.value = p.desc;
+        draftSteps = (p.steps || []).map(function (st) { return Object.assign({}, st); });
+      }
+      renderSteps();
+    }
+
+    function renderList() {
+      var list = S.load("practices");
+      var filtered = list.filter(function (p) {
+        return swFilter === "all" || p.software.toLowerCase() === swFilter.toLowerCase();
+      });
+      if (countHeading) countHeading.textContent = filtered.length + " bài thực hành";
+      if (!selectedId && filtered.length) {
+        loadIntoEditor(filtered[0]);
+      }
+
+      plistEl.innerHTML = filtered.map(function (p) {
+        var isSel = p.id === selectedId;
+        var badge = p.status === "archived"
+          ? '<span class="badge badge--warning">Lưu trữ</span>'
+          : p.status === "draft"
+            ? '<span class="badge badge--neutral">Nháp</span>'
+            : '<span class="badge badge--info">' + S.esc(p.software) + "</span>";
+        return (
+          '<article class="plist-card' + (isSel ? " plist-card--selected" : "") + '" data-select-practice="' + S.esc(p.id) + '" style="cursor:pointer;">' +
+            '<div class="plist-card__badges">' +
+              '<span class="editor-chip mono">' + S.esc(p.id) + "</span>" +
+              badge +
+            "</div>" +
+            '<h3 class="plist-card__title">' + S.esc(p.title) + "</h3>" +
+            '<p class="plist-card__meta">' + (p.steps ? p.steps.length : 0) + " bước • " + S.esc(p.classCode || "CSE122.01") + "</p>" +
+          "</article>"
+        );
+      }).join("");
+    }
+
+    function savePractice(nextStatus) {
+      var title = nameInput ? nameInput.value.trim() : "";
+      var sw = swInput ? swInput.value.trim() : "Word";
+      var ch = chInput ? chInput.value.trim() : "Chương 1 • Tin học văn phòng";
+      var desc = descInput ? descInput.value.trim() : "";
+
+      // Đồng bộ nội dung bước từ input
+      stepsWrap.querySelectorAll("[data-step-text]").forEach(function (inp) {
+        var idx = Number(inp.getAttribute("data-step-text"));
+        if (draftSteps[idx]) draftSteps[idx].text = inp.value.trim();
+      });
+      var validSteps = draftSteps.filter(function (st) { return st.text.length > 0; });
+
+      if (!title) {
+        S.toast("Thiếu tên bài thực hành", "Vui lòng nhập tên bài trước khi lưu.", "error");
+        return;
+      }
+      if (!validSteps.length) {
+        S.toast("Thiếu bước thao tác", "Mỗi bài thực hành cần ít nhất 1 bước thao tác.", "error");
+        return;
+      }
+
+      var list = S.load("practices");
+      if (selectedId) {
+        var idx = list.findIndex(function (p) { return p.id === selectedId; });
+        if (idx !== -1) {
+          list[idx] = Object.assign({}, list[idx], {
+            title: title, software: sw, chapter: ch, desc: desc,
+            status: nextStatus, steps: validSteps
+          });
+        }
+      } else {
+        var prefix = sw.toLowerCase().indexOf("excel") !== -1 ? "TH-E" : sw.toLowerCase().indexOf("power") !== -1 ? "TH-P" : "TH-W";
+        var newId = prefix + String(list.length + 1).padStart(2, "0");
+        list.unshift({
+          id: newId, software: sw, chapter: ch, title: title, desc: desc,
+          classCode: "CSE122.01", due: "05/12/2026 • 23:59 (GMT+7)",
+          status: nextStatus, steps: validSteps
+        });
+        selectedId = newId;
+      }
+
+      S.save("practices", list);
+      S.pushActivity("Giảng viên cập nhật bài thực hành " + selectedId + " (" + title + ")");
+      renderList();
+      var saved = list.find(function (p) { return p.id === selectedId; });
+      if (saved) loadIntoEditor(saved);
+
+      var msg = nextStatus === "archived" ? "Đã lưu trữ bài thực hành." : nextStatus === "draft" ? "Đã lưu bản nháp." : "Đã lưu và mở bài cho sinh viên!";
+      S.toast("Cập nhật thành công (" + selectedId + ")", msg);
+    }
+
+    if (filterWrap) {
+      filterWrap.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-pm-filter]");
+        if (!btn) return;
+        swFilter = btn.getAttribute("data-pm-filter");
+        renderFilterBadges();
+        renderList();
+      });
+    }
+
+    plistEl.addEventListener("click", function (e) {
+      var card = e.target.closest("[data-select-practice]");
+      if (!card) return;
+      var pid = card.getAttribute("data-select-practice");
+      var found = S.load("practices").find(function (p) { return p.id === pid; });
+      if (found) {
+        loadIntoEditor(found);
+        renderList();
+      }
+    });
+
+    if (newBtn) {
+      newBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        loadIntoEditor(null);
+        renderList();
+        if (nameInput) nameInput.focus();
+      });
+    }
+
+    if (addStepBtn) {
+      addStepBtn.addEventListener("click", function () {
+        draftSteps.push({ type: "Thao tác", text: "Bước " + (draftSteps.length + 1) + ": Nhập hướng dẫn thao tác..." });
+        renderSteps();
+      });
+    }
+
+    if (stepsWrap) {
+      stepsWrap.addEventListener("click", function (e) {
+        var del = e.target.closest("[data-step-del]");
+        if (!del) return;
+        var idx = Number(del.getAttribute("data-step-del"));
+        if (draftSteps.length <= 1) {
+          S.toast("Không thể xóa", "Bài thực hành cần tối thiểu 1 bước thao tác.", "warning");
+          return;
+        }
+        draftSteps.splice(idx, 1);
+        renderSteps();
+      });
+    }
+
+    if (actionLinks[0]) {
+      actionLinks[0].addEventListener("click", function (e) { e.preventDefault(); savePractice("archived"); });
+    }
+    if (actionLinks[1]) {
+      actionLinks[1].addEventListener("click", function (e) { e.preventDefault(); savePractice("draft"); });
+    }
+    if (actionLinks[2]) {
+      actionLinks[2].addEventListener("click", function (e) { e.preventDefault(); savePractice("open"); });
+    }
+
+    renderFilterBadges();
+    renderList();
+  }
+
+  /* ---------- 3. Soạn bài giảng (teacher-lesson-manage.html) ---------- */
+  function initLessonManage() {
+    var listWrap = document.querySelector(".lesson-manage-layout .card .stack");
+    var editor = document.querySelector(".lesson-manage-layout .editor-card");
+    if (!listWrap || !editor) return;
+
+    var S = window.THPStore;
+    var lessons = S.load("lessons");
+    var selectedId = lessons[lessons.length - 1] ? lessons[lessons.length - 1].id : null;
+
+    var titleInput = document.getElementById("lesson-title");
+    var descInput = document.getElementById("lesson-desc");
+    var toolbar = editor.querySelector(".editor-toolbar");
+    var preview = editor.querySelector(".doc-preview");
+    var metaDesc = document.querySelector(".lesson-manage-layout .card .card__desc");
+    var topPublishBtn = document.querySelector(".page-head__actions a.btn--primary");
+    var draftBtn = editor.querySelector(".editor-card__actions a.btn--secondary");
+    var saveBtn = editor.querySelector(".editor-card__actions a.btn--primary");
+
+    function updatePreview(lesson) {
+      if (!preview) return;
+      var t = titleInput ? titleInput.value.trim() : lesson.title;
+      var d = descInput ? descInput.value.trim() : lesson.shortDesc;
+      var bullets = (lesson && lesson.bullets) || [];
+      preview.innerHTML =
+        "<h2>" + S.esc(t || "Chưa có tiêu đề") + "</h2>" +
+        "<p>" + S.esc(d || "Nhập mô tả ngắn cho bài giảng...") + "</p>" +
+        "<h2>Nội dung chính</h2>" +
+        "<ol>" + bullets.map(function (b) { return "<li>" + b + "</li>"; }).join("") + "</ol>";
+    }
+
+    function loadLesson(id) {
+      lessons = S.load("lessons");
+      var found = lessons.find(function (l) { return l.id === id; }) || lessons[0];
+      if (!found) return;
+      selectedId = found.id;
+      if (titleInput) titleInput.value = found.title;
+      if (descInput) descInput.value = found.shortDesc || found.intro || "";
+      updatePreview(found);
+      renderList();
+    }
+
+    function renderList() {
+      lessons = S.load("lessons");
+      var pubCount = lessons.filter(function (l) { return l.status !== "draft"; }).length;
+      if (metaDesc) metaDesc.textContent = lessons.length + " bài • " + pubCount + " đã đăng • " + (lessons.length - pubCount) + " nháp";
+      listWrap.innerHTML = lessons.map(function (l) {
+        var isCur = l.id === selectedId;
+        var isDraft = l.status === "draft";
+        return (
+          '<button type="button" class="lesson-tile' + (isCur ? " lesson-tile--current" : "") + '" data-select-lesson="' + S.esc(l.id) + '" style="text-align:left;">' +
+            '<span class="lesson-tile__title"><span class="mono" style="color: var(--c-text-muted);">' + S.esc(l.num) + "</span> • " + S.esc(l.title) + "</span>" +
+            '<span class="badge ' + (isDraft ? "badge--warning" : "badge--success") + '">' + (isDraft ? "Bản nháp" : "Đã đăng") + "</span>" +
+          "</button>"
+        );
+      }).join("");
+    }
+
+    function saveLesson(status) {
+      var t = titleInput ? titleInput.value.trim() : "";
+      var d = descInput ? descInput.value.trim() : "";
+      if (!t) {
+        S.toast("Thiếu tiêu đề bài giảng", "Vui lòng nhập tiêu đề trước khi lưu.", "error");
+        return;
+      }
+      lessons = S.load("lessons");
+      var idx = lessons.findIndex(function (l) { return l.id === selectedId; });
+      if (idx !== -1) {
+        lessons[idx].title = t;
+        lessons[idx].shortDesc = d;
+        lessons[idx].intro = d;
+        lessons[idx].status = status;
+        S.save("lessons", lessons);
+        S.pushActivity("Giảng viên " + (status === "draft" ? "lưu nháp" : "cập nhật") + " bài giảng: " + t);
+        if (status === "published") {
+          S.pushNotification("Bài giảng vừa được cập nhật", t + " • Chương 1", "student-lesson-view.html?lesson=" + encodeURIComponent(selectedId));
+        }
+        renderList();
+        updatePreview(lessons[idx]);
+        S.toast(status === "draft" ? "Đã lưu nháp bài giảng" : "Đã lưu và đăng bài giảng", "Nội dung mới đã được đồng bộ sang trang Sinh viên.");
+      }
+    }
+
+    listWrap.addEventListener("click", function (e) {
+      var tile = e.target.closest("[data-select-lesson]");
+      if (!tile) return;
+      loadLesson(tile.getAttribute("data-select-lesson"));
+    });
+
+    if (titleInput) titleInput.addEventListener("input", function () {
+      var cur = S.load("lessons").find(function (l) { return l.id === selectedId; });
+      if (cur) updatePreview(cur);
+    });
+    if (descInput) descInput.addEventListener("input", function () {
+      var cur = S.load("lessons").find(function (l) { return l.id === selectedId; });
+      if (cur) updatePreview(cur);
+    });
+
+    if (toolbar) {
+      toolbar.querySelectorAll(".editor-chip").forEach(function (chip) {
+        chip.style.cursor = "pointer";
+        chip.addEventListener("click", function () {
+          chip.classList.toggle("editor-chip--on");
+          if (descInput) {
+            var tag = chip.textContent.trim();
+            if (tag === "Danh sách") descInput.value += "\n- Ý chính mới...";
+            else if (tag === "Đoạn mã") descInput.value += " `=SUM(A1:A10)`";
+            descInput.dispatchEvent(new Event("input"));
+          }
+        });
+      });
+    }
+
+    if (draftBtn) draftBtn.addEventListener("click", function (e) { e.preventDefault(); saveLesson("draft"); });
+    if (saveBtn) saveBtn.addEventListener("click", function (e) { e.preventDefault(); saveLesson("published"); });
+    if (topPublishBtn) topPublishBtn.addEventListener("click", function (e) { e.preventDefault(); saveLesson("published"); });
+
+    loadLesson(selectedId);
+  }
+
+  /* ---------- 4. Chấm bài thực hành (teacher-grading.html) ---------- */
+  function initTeacherGrading() {
+    var plist = document.querySelector(".grading-layout .plist");
+    var editor = document.querySelector(".grading-layout .editor-card");
+    if (!plist || !editor) return;
+
+    var S = window.THPStore;
+    var A = window.THPAuth;
+    var filterWrap = document.querySelector(".filter-badges");
+    var pageDesc = document.querySelector(".page-head__desc");
+    var codeChip = editor.querySelector(".editor-chip");
+    var stuHeading = document.getElementById("grading-detail-title");
+    var statusBadge = editor.querySelector(".editor-card__head .badge");
+    var subMeta = editor.querySelector(".editor-card__sub");
+    var scoreInput = document.getElementById("grade-score");
+    var statusSelect = document.getElementById("grade-status");
+    var feedbackInput = document.getElementById("grade-feedback");
+    var rejectBtn = editor.querySelector(".editor-card__actions a.btn--danger");
+    var saveBtn = editor.querySelector(".editor-card__actions a.btn--primary");
+
+    var statusFilter = "all";
+    var params = new URLSearchParams(window.location.search);
+    var selectedSubId = params.get("sub") || null;
+
+    function renderFilters() {
+      if (!filterWrap) return;
+      var opts = [
+        { k: "all", l: "Tất cả bài nộp" },
+        { k: "pending", l: "Chờ chấm" },
+        { k: "graded", l: "Đã chấm" },
+        { k: "rejected", l: "Yêu cầu sửa" }
+      ];
+      filterWrap.innerHTML = opts.map(function (o) {
+        return '<button type="button" class="badge ' + (statusFilter === o.k ? "badge--info" : "badge--neutral") + '" data-gr-filter="' + o.k + '">' + o.l + "</button>";
+      }).join("");
+    }
+
+    function statusMeta(st) {
+      if (st === "graded") return { cls: "badge--success", text: "Đã chấm" };
+      if (st === "rejected") return { cls: "badge--error", text: "Yêu cầu sửa" };
+      if (st === "resubmitted") return { cls: "badge--info", text: "Đã nộp lại" };
+      return { cls: "badge--warning", text: "Chờ chấm" };
+    }
+
+    function loadDetail(sub) {
+      if (!sub) return;
+      selectedSubId = sub.id;
+      var sm = statusMeta(sub.status);
+      if (codeChip) codeChip.textContent = sub.id;
+      if (stuHeading) stuHeading.textContent = sub.studentName;
+      if (statusBadge) { statusBadge.textContent = sm.text; statusBadge.className = "badge " + sm.cls; }
+      if (subMeta) subMeta.textContent = sub.practiceId + " • Nộp " + sub.submittedAt + " • " + (sub.classCode || "CSE122.01");
+      if (scoreInput) scoreInput.value = sub.score !== null && sub.score !== undefined ? String(sub.score) : "";
+      if (statusSelect) statusSelect.selectedIndex = sub.status === "rejected" ? 1 : 0;
+      if (feedbackInput) feedbackInput.value = sub.feedback || "";
+    }
+
+    function renderQueue() {
+      var subs = S.load("submissions");
+      var pendingCount = subs.filter(function (s) { return s.status === "waiting" || s.status === "resubmitted"; }).length;
+      if (pageDesc) pageDesc.textContent = pendingCount + " bài chờ chấm • CSE122.01 • Phản hồi trong 48 giờ.";
+      syncTeacherTopbar();
+
+      var shown = subs.filter(function (s) {
+        if (statusFilter === "pending") return s.status === "waiting" || s.status === "resubmitted";
+        if (statusFilter === "graded") return s.status === "graded";
+        if (statusFilter === "rejected") return s.status === "rejected";
+        return true;
+      });
+
+      if (!selectedSubId && shown.length) loadDetail(shown[0]);
+      else {
+        var cur = subs.find(function (s) { return s.id === selectedSubId; });
+        if (cur) loadDetail(cur);
+      }
+
+      if (!shown.length) {
+        plist.innerHTML = '<div class="empty-state"><p class="empty-state__title">Không có bài nộp nào</p><p class="empty-state__desc">Chuyển bộ lọc để xem các bài đã chấm.</p></div>';
+        return;
+      }
+
+      plist.innerHTML = shown.map(function (sub) {
+        var sm = statusMeta(sub.status);
+        var isSel = sub.id === selectedSubId;
+        return (
+          '<article class="plist-card' + (isSel ? " plist-card--selected" : "") + '" data-select-sub="' + S.esc(sub.id) + '" style="cursor:pointer;">' +
+            '<div class="plist-card__badges">' +
+              '<span class="editor-chip mono">' + S.esc(sub.practiceId) + "</span>" +
+              '<span class="badge ' + sm.cls + '">' + sm.text + (sub.score !== null ? " • " + sub.score : "") + "</span>" +
+            "</div>" +
+            '<h3 class="plist-card__title">' + S.esc(sub.studentName) + "</h3>" +
+            '<p class="plist-card__meta">' + S.esc(sub.submittedAt) + " • " + sub.stepsDone + "/" + sub.stepsTotal + " bước</p>" +
+          "</article>"
+        );
+      }).join("");
+    }
+
+    function gradeCurrent(isReject) {
+      var subs = S.load("submissions");
+      var idx = subs.findIndex(function (s) { return s.id === selectedSubId; });
+      if (idx === -1) return;
+
+      var feedback = feedbackInput ? feedbackInput.value.trim() : "";
+      var session = A ? A.getSession() : null;
+      var graderName = session ? session.name : "Trần Thu Hà";
+
+      if (isReject) {
+        if (!feedback) {
+          S.toast("Thiếu nhận xét sửa bài", "Vui lòng ghi rõ lý do yêu cầu sinh viên nộp lại.", "error");
+          return;
+        }
+        subs[idx].status = "rejected";
+        subs[idx].score = null;
+        subs[idx].feedback = feedback;
+        subs[idx].gradedAt = S.nowDateTime();
+        subs[idx].grader = graderName;
+        S.save("submissions", subs);
+        S.pushNotification("Yêu cầu sửa bài " + subs[idx].practiceId, "GV " + graderName + ": “" + feedback + "”", "student-submission-result.html#state-rejected");
+        S.pushActivity(graderName + " yêu cầu " + subs[idx].studentName + " sửa bài " + subs[idx].practiceId);
+        renderQueue();
+        S.toast("Đã gửi yêu cầu nộp lại", "Thông báo đã gửi tới " + subs[idx].studentName + ".", "warning");
+        return;
+      }
+
+      var scoreNum = parseFloat(String(scoreInput ? scoreInput.value : "").replace(",", "."));
+      if (isNaN(scoreNum) || scoreNum < 0 || scoreNum > 10) {
+        S.toast("Điểm chưa hợp lệ", "Vui lòng nhập điểm số từ 0 đến 10.", "error");
+        return;
+      }
+
+      subs[idx].status = "graded";
+      subs[idx].score = Math.round(scoreNum * 10) / 10;
+      subs[idx].feedback = feedback || "Bài làm đạt yêu cầu.";
+      subs[idx].gradedAt = S.nowDateTime();
+      subs[idx].grader = graderName;
+      S.save("submissions", subs);
+
+      // Cập nhật trạng thái theo dõi sinh viên trong THPAuth
+      if (A && subs[idx].studentId) {
+        A.updateAccount(subs[idx].studentId, {
+          gpa: subs[idx].score,
+          tracking: subs[idx].practiceId + " • Đã chấm " + subs[idx].score + "/10",
+          trackingType: subs[idx].score < 6 ? "support" : "done"
+        });
+      }
+
+      S.pushNotification("Đã có điểm " + subs[idx].practiceId + " (" + subs[idx].score + "/10)", "Giảng viên " + graderName + " đã chấm bài của bạn.", "student-submission-result.html");
+      S.pushActivity(graderName + " chấm " + subs[idx].studentName + " (" + subs[idx].practiceId + ": " + subs[idx].score + "/10)");
+      renderQueue();
+      S.toast("Đã lưu điểm " + subs[idx].score + "/10", "Điểm và nhận xét của " + subs[idx].studentName + " đã được đồng bộ.");
+    }
+
+    if (filterWrap) {
+      filterWrap.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-gr-filter]");
+        if (!btn) return;
+        statusFilter = btn.getAttribute("data-gr-filter");
+        renderFilters();
+        renderQueue();
+      });
+    }
+
+    plist.addEventListener("click", function (e) {
+      var card = e.target.closest("[data-select-sub]");
+      if (!card) return;
+      selectedSubId = card.getAttribute("data-select-sub");
+      renderQueue();
+    });
+
+    if (rejectBtn) rejectBtn.addEventListener("click", function (e) { e.preventDefault(); gradeCurrent(true); });
+    if (saveBtn) saveBtn.addEventListener("click", function (e) { e.preventDefault(); gradeCurrent(false); });
+
+    renderFilters();
+    renderQueue();
+  }
+
+  /* ---------- 5. Giao bài cho lớp (teacher-assign-practice.html & teacher-assigned-list.html) ---------- */
+  function initAssignPractice() {
+    var selClass = document.getElementById("assign-class");
+    var dueInput = document.getElementById("assign-due");
+    var selMat = document.getElementById("assign-material");
+    var noteInput = document.getElementById("assign-note");
+    var submitLink = document.querySelector(".class-actions a.btn--primary");
+    if (!selClass || !submitLink) return;
+
+    var S = window.THPStore;
+    var A = window.THPAuth;
+    var classList = S.load("classes") || [];
+    if (!classList.length) {
+      classList = [{ code: "CSE122.01" }, { code: "CSE122.02" }];
+    }
+
+    selClass.innerHTML = classList.map(function (c, idx) {
+      var cnt = A ? A.getStudentsByClass(c.code).length : 0;
+      return '<option value="' + S.esc(c.code) + '"' + (idx === 0 ? " selected" : "") + ">" + S.esc(c.code) + " • " + cnt + " sinh viên</option>";
+    }).join("");
+
+    var practices = S.load("practices").filter(function (p) { return p.status !== "archived"; });
+    if (selMat && practices.length) {
+      selMat.innerHTML = practices.map(function (p) {
+        return '<option value="' + S.esc(p.id) + '">' + S.esc(p.id) + " • " + S.esc(p.title) + " (" + p.steps.length + " bước)</option>";
+      }).join("");
+    }
+
+    function syncBtnText() {
+      var cls = selClass.value;
+      var cnt = A ? A.getStudentsByClass(cls).length : 0;
+      submitLink.textContent = "Giao bài cho " + cnt + " sinh viên";
+    }
+    selClass.addEventListener("change", syncBtnText);
+    syncBtnText();
+
+    submitLink.addEventListener("click", function () {
+      var cls = selClass.value;
+      var pid = selMat ? selMat.value : "TH-W02";
+      var p = practices.find(function (x) { return x.id === pid; }) || practices[0];
+      var cnt = A ? A.getStudentsByClass(cls).length : 0;
+      var list = S.load("assignments");
+      list.unshift({
+        id: "asg-" + Date.now(),
+        classCode: cls,
+        studentCount: cnt,
+        practiceId: p.id,
+        practiceTitle: p.title,
+        due: dueInput ? dueInput.value.trim() : p.due,
+        note: noteInput ? noteInput.value.trim() : "",
+        stepsCount: p.steps.length,
+        assignedAt: S.nowDateTime()
+      });
+      S.save("assignments", list);
+      S.pushNotification("Bài thực hành mới: " + p.id, p.title + " • Hạn " + (dueInput ? dueInput.value.trim() : p.due), "student-my-assignments.html");
+      S.pushActivity("Giảng viên giao " + p.id + " cho lớp " + cls);
+    });
+  }
+
+  function initAssignedList() {
+    var S = window.THPStore;
+    if (!S) return;
+    var list = S.load("assignments");
+    var latest = list[0];
+    if (!latest) return;
+
+    var sub = document.querySelector(".page-default .page-sub");
+    var alertTitle = document.querySelector(".alert--success .alert__title");
+    var cardTitle = document.getElementById("assigned-summary-title");
+    var ul = document.querySelector(".class-summary-list");
+    if (sub) sub.textContent = latest.classCode + " • " + (latest.studentCount || 12) + " sinh viên";
+    if (alertTitle) alertTitle.textContent = "Đã giao " + latest.practiceId;
+    if (cardTitle) cardTitle.textContent = latest.practiceTitle;
+    if (ul) {
+      ul.innerHTML =
+        "<li>Lớp: " + S.esc(latest.classCode) + "</li>" +
+        "<li>Hạn nộp: " + S.esc(latest.due) + "</li>" +
+        "<li>Số bước thực hành: " + latest.stepsCount + "</li>" +
+        "<li>Thông báo: Đã gửi tới lớp lúc " + S.esc(latest.assignedAt || S.nowDateTime()) + "</li>";
+    }
+  }
+
+  /* ---------- 6. Ngân hàng câu hỏi theo Chương → Bài học con + List CRUD (teacher-question-bank.html) ---------- */
+  function initQuestionBank() {
+    var chSelect = document.getElementById("qbank-chapter");
+    var topicSelect = document.getElementById("qbank-topic");
+    var listTitle = document.getElementById("qbank-list-title");
+    var listMeta = document.getElementById("qbank-list-meta");
+    var listEl = document.getElementById("qbank-list");
+    var emptyEl = document.getElementById("qbank-empty");
+
+    var btnCreate = document.getElementById("qbank-btn-create");
+    var btnEdit = document.getElementById("qbank-btn-edit");
+    var btnDelete = document.getElementById("qbank-btn-delete");
+
+    var editorCard = document.getElementById("qbank-editor-card");
+    var editorTitle = document.getElementById("qbank-editor-title");
+    var editorSub = document.getElementById("qbank-editor-sub");
+    var editChapterSel = document.getElementById("qbank-edit-chapter");
+    var editTopicSel = document.getElementById("qbank-edit-topic");
+    var qInput = document.getElementById("qbank-question");
+    var optA = document.getElementById("qbank-opt-a");
+    var optB = document.getElementById("qbank-opt-b");
+    var optC = document.getElementById("qbank-opt-c");
+    var optD = document.getElementById("qbank-opt-d");
+    var correctSel = document.getElementById("qbank-correct");
+    var explainInput = document.getElementById("qbank-explain");
+    var btnSave = document.getElementById("qbank-btn-save");
+    var btnCancel = document.getElementById("qbank-btn-cancel");
+    var btnCloseEditor = document.getElementById("qbank-editor-close");
+
+    var delModal = document.getElementById("modal-delete-question");
+    var delText = document.getElementById("modal-del-q-text");
+    var btnConfirmDel = document.getElementById("qbank-confirm-delete");
+    var delCloseBtns = document.querySelectorAll("[data-close-del-q]");
+
+    if (!chSelect || !topicSelect || !listEl) return;
+
+    var S = window.THPStore;
+    var state = {
+      chapter: chSelect.value || "ch1",
+      topic: "all",
+      selectedId: null,
+      editingId: null
+    };
+
+    function chapterLabel(chId) {
+      var opt = Array.prototype.find.call(chSelect.options, function (o) { return o.value === chId; });
+      return opt ? opt.textContent : chId;
+    }
+
+    function topicTitleOf(chId, topicId) {
+      var topics = S.getChapterTopics(chId);
+      var found = topics.find(function (t) { return t.id === topicId; });
+      return found ? ("Bài " + found.num + " • " + found.title) : topicId;
+    }
+
+    function populateFilterTopics() {
+      var topics = S.getChapterTopics(state.chapter);
+      var allQ = S.load("questions");
+      var chQ = allQ.filter(function (q) { return q.chapter === state.chapter; });
+
+      topicSelect.innerHTML =
+        '<option value="all">Tất cả bài trong ' + S.esc(chapterLabel(state.chapter).split("•")[0].trim()) + " (" + chQ.length + " câu)</option>" +
+        topics.map(function (t) {
+          var count = chQ.filter(function (q) { return q.topic === t.id; }).length;
+          return '<option value="' + S.esc(t.id) + '">Bài ' + S.esc(t.num) + " • " + S.esc(t.title) + " (" + count + " câu)</option>";
+        }).join("");
+
+      if (state.topic !== "all" && !topics.some(function (t) { return t.id === state.topic; })) {
+        state.topic = "all";
+      }
+      topicSelect.value = state.topic;
+    }
+
+    function populateEditorTopics(chId, preferredTopicId) {
+      if (!editTopicSel) return;
+      var topics = S.getChapterTopics(chId);
+      editTopicSel.innerHTML = topics.map(function (t) {
+        return '<option value="' + S.esc(t.id) + '">Bài ' + S.esc(t.num) + " • " + S.esc(t.title) + "</option>";
+      }).join("");
+      if (preferredTopicId && topics.some(function (t) { return t.id === preferredTopicId; })) {
+        editTopicSel.value = preferredTopicId;
+      } else if (topics.length) {
+        editTopicSel.value = topics[0].id;
+      }
+    }
+
+    function syncCorrectDropdown() {
+      var curVal = correctSel.value || "A";
+      correctSel.options[0].text = "A • " + (optA.value.trim() || "Đáp án A");
+      correctSel.options[1].text = "B • " + (optB.value.trim() || "Đáp án B");
+      correctSel.options[2].text = "C • " + (optC.value.trim() || "Đáp án C");
+      correctSel.options[3].text = "D • " + (optD.value.trim() || "Đáp án D");
+      correctSel.value = curVal;
+    }
+
+    function getFilteredQuestions() {
+      return S.load("questions").filter(function (q) {
+        if (q.chapter !== state.chapter) return false;
+        if (state.topic !== "all" && q.topic !== state.topic) return false;
+        return true;
+      });
+    }
+
+    function syncToolbarButtons(filtered) {
+      var hasSelection = filtered.some(function (q) { return q.id === state.selectedId; });
+      if (!hasSelection) {
+        state.selectedId = filtered.length ? filtered[0].id : null;
+        hasSelection = !!state.selectedId;
+      }
+      if (btnEdit) btnEdit.disabled = !hasSelection;
+      if (btnDelete) btnDelete.disabled = !hasSelection;
+    }
+
+    function renderList() {
+      populateFilterTopics();
+      var filtered = getFilteredQuestions();
+      syncToolbarButtons(filtered);
+
+      var scopeLabel = state.topic === "all"
+        ? chapterLabel(state.chapter)
+        : topicTitleOf(state.chapter, state.topic);
+
+      if (listTitle) listTitle.textContent = "Danh sách câu hỏi • " + scopeLabel + " (" + filtered.length + " câu)";
+      if (listMeta) {
+        listMeta.textContent = filtered.length
+          ? "Nhấp chọn một câu hỏi trong danh sách rồi dùng nút Chỉnh sửa câu hỏi hoặc Xóa câu hỏi ở phía trên."
+          : "Chưa có câu hỏi trong mục này. Nhấn + Tạo câu hỏi để bổ sung.";
+      }
+
+      if (emptyEl) emptyEl.hidden = filtered.length > 0;
+      if (!filtered.length) {
+        listEl.innerHTML = "";
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(function (q, idx) {
+        var isSel = q.id === state.selectedId;
+        var optsHtml = ["A", "B", "C", "D"].map(function (letter) {
+          var isRight = q.correct === letter;
+          return (
+            '<div class="qbank-opt-chip' + (isRight ? " qbank-opt-chip--correct" : "") + '">' +
+              '<strong>' + letter + '.</strong> ' + S.esc((q.options && q.options[letter]) || "") +
+            "</div>"
+          );
+        }).join("");
+
+        return (
+          '<article class="qbank-list-item' + (isSel ? " qbank-list-item--selected" : "") + '" role="option" aria-selected="' + (isSel ? "true" : "false") + '" data-q-item="' + S.esc(q.id) + '">' +
+            '<div class="qbank-list-item__head">' +
+              '<div class="qbank-list-item__tags">' +
+                '<span class="editor-chip mono">Câu ' + String(idx + 1).padStart(2, "0") + "</span>" +
+                '<span class="badge badge--info">' + S.esc(topicTitleOf(q.chapter, q.topic)) + "</span>" +
+                '<span class="badge badge--success">Đáp án đúng: ' + S.esc(q.correct) + "</span>" +
+              "</div>" +
+              (isSel ? '<span class="badge badge--teal">Đang chọn</span>' : "") +
+            "</div>" +
+            '<h3 class="qbank-list-item__question">' + S.esc(q.question) + "</h3>" +
+            '<div class="qbank-list-item__opts">' + optsHtml + "</div>" +
+            '<p class="qbank-list-item__explain"><strong>Giải thích:</strong> ' + S.esc(q.explain || "—") + "</p>" +
+          "</article>"
+        );
+      }).join("");
+    }
+
+    function openCreateEditor() {
+      state.editingId = null;
+      if (editorTitle) editorTitle.textContent = "Tạo câu hỏi mới";
+      if (editorSub) editorSub.textContent = "Câu hỏi mới sẽ được lưu vào đúng chương và bài học bạn chọn bên dưới.";
+      if (editChapterSel) editChapterSel.value = state.chapter;
+      populateEditorTopics(state.chapter, state.topic !== "all" ? state.topic : null);
+      qInput.value = "";
+      optA.value = "";
+      optB.value = "";
+      optC.value = "";
+      optD.value = "";
+      correctSel.value = "A";
+      explainInput.value = "";
+      syncCorrectDropdown();
+      if (editorCard) {
+        editorCard.hidden = false;
+        editorCard.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      qInput.focus();
+    }
+
+    function openEditEditor() {
+      if (!state.selectedId) return;
+      var q = S.load("questions").find(function (x) { return x.id === state.selectedId; });
+      if (!q) return;
+      state.editingId = q.id;
+      if (editorTitle) editorTitle.textContent = "Chỉnh sửa câu hỏi";
+      if (editorSub) editorSub.textContent = "Đang sửa câu hỏi thuộc " + chapterLabel(q.chapter) + " — " + topicTitleOf(q.chapter, q.topic);
+      if (editChapterSel) editChapterSel.value = q.chapter;
+      populateEditorTopics(q.chapter, q.topic);
+      qInput.value = q.question || "";
+      optA.value = (q.options && q.options.A) || "";
+      optB.value = (q.options && q.options.B) || "";
+      optC.value = (q.options && q.options.C) || "";
+      optD.value = (q.options && q.options.D) || "";
+      correctSel.value = q.correct || "A";
+      explainInput.value = q.explain || "";
+      syncCorrectDropdown();
+      if (editorCard) {
+        editorCard.hidden = false;
+        editorCard.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      qInput.focus();
+    }
+
+    function closeEditor() {
+      if (editorCard) editorCard.hidden = true;
+      state.editingId = null;
+    }
+
+    function openDeleteModal() {
+      if (!state.selectedId || !delModal) return;
+      var q = S.load("questions").find(function (x) { return x.id === state.selectedId; });
+      if (!q) return;
+      if (delText) {
+        delText.textContent = "Bạn chắc chắn muốn xóa câu hỏi: “" + q.question + "” khỏi " + topicTitleOf(q.chapter, q.topic) + "?";
+      }
+      delModal.classList.add("is-open");
+    }
+
+    function closeDeleteModal() {
+      if (delModal) delModal.classList.remove("is-open");
+    }
+
+    chSelect.addEventListener("change", function () {
+      state.chapter = chSelect.value;
+      state.topic = "all";
+      state.selectedId = null;
+      closeEditor();
+      renderList();
+    });
+
+    topicSelect.addEventListener("change", function () {
+      state.topic = topicSelect.value;
+      state.selectedId = null;
+      renderList();
+    });
+
+    listEl.addEventListener("click", function (e) {
+      var item = e.target.closest("[data-q-item]");
+      if (!item) return;
+      state.selectedId = item.getAttribute("data-q-item");
+      renderList();
+    });
+
+    listEl.addEventListener("dblclick", function (e) {
+      var item = e.target.closest("[data-q-item]");
+      if (!item) return;
+      state.selectedId = item.getAttribute("data-q-item");
+      renderList();
+      openEditEditor();
+    });
+
+    if (editChapterSel) {
+      editChapterSel.addEventListener("change", function () {
+        populateEditorTopics(editChapterSel.value, null);
+      });
+    }
+
+    [optA, optB, optC, optD].forEach(function (inp) {
+      inp.addEventListener("input", syncCorrectDropdown);
+    });
+
+    if (btnCreate) btnCreate.addEventListener("click", openCreateEditor);
+    if (btnEdit) btnEdit.addEventListener("click", openEditEditor);
+    if (btnDelete) btnDelete.addEventListener("click", openDeleteModal);
+    if (btnCancel) btnCancel.addEventListener("click", closeEditor);
+    if (btnCloseEditor) btnCloseEditor.addEventListener("click", closeEditor);
+
+    delCloseBtns.forEach(function (b) {
+      b.addEventListener("click", function (e) {
+        e.preventDefault();
+        closeDeleteModal();
+      });
+    });
+
+    if (btnConfirmDel) {
+      btnConfirmDel.addEventListener("click", function () {
+        if (!state.selectedId) return;
+        var all = S.load("questions");
+        var target = all.find(function (x) { return x.id === state.selectedId; });
+        var next = all.filter(function (x) { return x.id !== state.selectedId; });
+        S.save("questions", next);
+        if (target) S.pushActivity("Giảng viên xóa câu hỏi khỏi " + topicTitleOf(target.chapter, target.topic));
+        if (state.editingId === state.selectedId) closeEditor();
+        state.selectedId = null;
+        closeDeleteModal();
+        renderList();
+        S.toast("Đã xóa câu hỏi", "Danh sách câu hỏi đã được cập nhật.", "info");
+      });
+    }
+
+    if (btnSave) {
+      btnSave.addEventListener("click", function () {
+        var qText = qInput.value.trim();
+        var a = optA.value.trim(), b = optB.value.trim(), c = optC.value.trim(), d = optD.value.trim();
+        var exp = explainInput.value.trim();
+        var chId = editChapterSel ? editChapterSel.value : state.chapter;
+        var topicId = editTopicSel ? editTopicSel.value : "";
+
+        if (!topicId) {
+          S.toast("Thiếu bài học (chủ đề)", "Vui lòng chọn bài học thuộc chương.", "error");
+          return;
+        }
+        if (!qText || !a || !b || !c || !d || !exp) {
+          S.toast("Thiếu thông tin câu hỏi", "Cần nhập đủ nội dung câu hỏi, 4 đáp án A–D và giải thích.", "error");
+          return;
+        }
+
+        var all = S.load("questions");
+        var isUpdate = !!state.editingId;
+        var entry = {
+          id: isUpdate ? state.editingId : "q-" + chId + "-" + Date.now(),
+          chapter: chId,
+          topic: topicId,
+          question: qText,
+          options: { A: a, B: b, C: c, D: d },
+          correct: correctSel.value || "A",
+          explain: exp
+        };
+
+        if (isUpdate) {
+          var idx = all.findIndex(function (x) { return x.id === state.editingId; });
+          if (idx !== -1) all[idx] = entry;
+          else all.push(entry);
+        } else {
+          all.push(entry);
+        }
+
+        S.save("questions", all);
+        S.pushActivity("Giảng viên " + (isUpdate ? "chỉnh sửa" : "tạo mới") + " câu hỏi cho " + topicTitleOf(chId, topicId));
+
+        state.chapter = chId;
+        chSelect.value = chId;
+        if (state.topic !== "all") state.topic = topicId;
+        state.selectedId = entry.id;
+
+        closeEditor();
+        renderList();
+        S.toast(isUpdate ? "Đã cập nhật câu hỏi" : "Đã tạo câu hỏi mới", "Câu hỏi đã được lưu vào " + topicTitleOf(chId, topicId) + ".");
+      });
+    }
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeDeleteModal();
+    });
+
+    renderList();
+  }
+
+  /* ---------- 7. Phân tích năng lực lớp (teacher-analysis.html) ---------- */
+  function initTeacherAnalysis() {
+    var A = window.THPAuth;
+    var S = window.THPStore;
+    if (!A || !S) return;
+
+    var filterWrap = document.querySelector(".filter-badges");
+    var exportBtn = document.querySelector(".page-head__actions a");
+    var tbody = document.querySelector(".table--light tbody");
+    var stats = document.querySelectorAll(".grid--3 .stat-card");
+    var clsFilter = "all";
+
+    function render() {
+      var list = A.getStudentsByClass(clsFilter);
+      var graded = list.filter(function (s) { return s.gpa && s.gpa > 0; });
+      var avg = graded.length ? (graded.reduce(function (sum, s) { return sum + Number(s.gpa); }, 0) / graded.length).toFixed(1) : "—";
+      var completed = list.filter(function (s) { return Number(s.progress) >= 23; }).length;
+      var compPct = list.length ? Math.round((completed / list.length) * 100) : 0;
+      var support = list.filter(function (s) { return s.trackingType === "support" || (s.gpa > 0 && s.gpa < 6); });
+
+      if (stats[0]) stats[0].querySelector(".stat-card__value").textContent = avg;
+      if (stats[1]) {
+        stats[1].querySelector(".stat-card__value").textContent = compPct + "%";
+        stats[1].querySelector(".stat-card__meta").textContent = completed + "/" + list.length + " sinh viên";
+      }
+      if (stats[2]) stats[2].querySelector(".stat-card__value").textContent = String(support.length).padStart(2, "0");
+
+      if (filterWrap) {
+        var opts = [
+          { k: "all", l: "Tất cả lớp (" + A.getStudentsByClass("all").length + " SV)" },
+          { k: "CSE122.01", l: "CSE122.01 (" + A.getStudentsByClass("CSE122.01").length + " SV)" },
+          { k: "CSE122.02", l: "CSE122.02 (" + A.getStudentsByClass("CSE122.02").length + " SV)" }
+        ];
+        filterWrap.innerHTML = opts.map(function (o) {
+          return '<button type="button" class="badge ' + (clsFilter === o.k ? "badge--info" : "badge--neutral") + '" data-an-cls="' + o.k + '">' + o.l + "</button>";
+        }).join("");
+      }
+
+      if (tbody) {
+        if (!support.length) {
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:24px; color:#64748b;">Không có sinh viên nào dưới mức 6.0 trong lớp này.</td></tr>';
+        } else {
+          tbody.innerHTML = support.map(function (st) {
+            return (
+              "<tr>" +
+                '<td data-label="Sinh viên">' + S.esc(st.name) + ' <span class="mono" style="color:#64748b;">(' + S.esc(st.code) + ")</span></td>" +
+                '<td data-label="Chủ đề yếu">' + S.esc(st.tracking || "Cần ôn tập") + "</td>" +
+                '<td data-label="Điểm TB"><span class="mono" style="color:#be123c; font-weight:700;">' + Number(st.gpa || 0).toFixed(1) + "</span></td>" +
+                '<td data-label="Lớp">' + S.esc(st.unit) + "</td>" +
+                '<td data-label="Đề xuất">Giao bài bổ trợ &amp; nhắc tiến độ</td>' +
+                '<td data-label="Hành động"><a href="teacher-assign-practice.html">Giao bài</a></td>' +
+              "</tr>"
+            );
+          }).join("");
+        }
+      }
+    }
+
+    if (filterWrap) {
+      filterWrap.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-an-cls]");
+        if (!btn) return;
+        clsFilter = btn.getAttribute("data-an-cls");
+        render();
+      });
+    }
+
+    if (exportBtn) {
+      exportBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        var list = A.getStudentsByClass(clsFilter);
+        var csv = "\uFEFFMaSV,HoTen,Email,Lop,TienDo(%),DiemTB,TheoDoi\n" +
+          list.map(function (s) {
+            return [s.code, s.name, s.email, s.unit, s.progress || 0, s.gpa || 0, '"' + (s.tracking || "") + '"'].join(",");
+          }).join("\n");
+        var blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "BaoCao_NangLuc_" + (clsFilter === "all" ? "CSE122" : clsFilter) + ".csv";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        S.toast("Đã xuất báo cáo CSV", "Tệp " + a.download + " đã sẵn sàng.");
+      });
+    }
+
+    render();
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    if (!window.THPStore) return;
+    var f = fileName();
+    if (f.indexOf("teacher-") === 0) syncTeacherTopbar();
+    if (f === "teacher-dashboard.html") initTeacherDashboard();
+    else if (f === "teacher-practice-manage.html") initPracticeManage();
+    else if (f === "teacher-lesson-manage.html") initLessonManage();
+    else if (f === "teacher-grading.html") initTeacherGrading();
+    else if (f === "teacher-assign-practice.html") initAssignPractice();
+    else if (f === "teacher-assigned-list.html") initAssignedList();
+    else if (f === "teacher-question-bank.html") initQuestionBank();
+    else if (f === "teacher-analysis.html") initTeacherAnalysis();
+  });
+})();

@@ -10,17 +10,21 @@
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
   <script src="../js/theme.js"></script>
+  <script src="../js/store.js" defer></script>
+  <script src="../js/auth.js" defer></script>
+  <script src="../js/app-student.js" defer></script>
+  <script src="../js/app-portal.js" defer></script>
+  <script src="../js/results.js" defer></script>
 </head>
 <body data-role="student">
 <!-- SHELL:student — sửa qua design/snippet-shells.html -->
 <div class="app-shell">
   <aside class="sidebar">
     <div class="sidebar__brand">
-      <a class="logo logo--sm" href="index.html">
+      <a class="logo logo--sm" href="../index.html">
         <span class="logo__mark">TH</span>
         <span class="logo__name">TinHocPortal</span>
       </a>
-      <span class="badge badge--info">SINH VIÊN</span>
     </div>
     <nav class="sidebar__nav" aria-label="Điều hướng sinh viên">
       <a class="nav-item" href="student-dashboard.html"><span class="nav-item__dot"></span><span class="nav-item__label">Tổng quan</span></a>
@@ -30,8 +34,6 @@
       <a class="nav-item nav-item--active" href="student-learning-results.html" aria-current="page"><span class="nav-item__dot"></span><span class="nav-item__label">Kết quả</span></a>
     </nav>
     <div class="sidebar__utilities">
-      <a class="sidebar__utility" href="notifications.html">Thông báo</a>
-      <a class="sidebar__utility" href="settings.html">Cài đặt</a>
       <a class="sidebar__utility" href="#logout-confirm">Đăng xuất</a>
     </div>
   </aside>
@@ -41,18 +43,12 @@
       <div class="topbar__context">
         <span class="topbar__course">CSE122 • Tin học đại cương</span>
         <div class="topbar__rail">
-          <div class="rail-zones">
-            <span class="rail-zones__label">CHƯƠNG 1 • KẾT QUẢ TH-W02</span>
-            <span class="rail-zones__bars" aria-hidden="true"><i class="is-active"></i><i></i><i></i><i></i><i></i></span>
-          </div>
+          <span class="mono">CHƯƠNG 1/5 • KẾT QUẢ TH-W02</span>
           <span class="topbar__rail-sep" aria-hidden="true"></span>
-          <span class="mono"><span class="mono-sky">200m</span> / 11.000m</span>
-          <span class="topbar__rail-sep" aria-hidden="true"></span>
-          <span><b class="mono-sky">26%</b> 8/31 bài</span>
+          <span><b class="mono-sky">26%</b> • 8/31 bài</span>
         </div>
       </div>
       <div class="topbar__account">
-        <a class="badge badge--info" href="notifications.html">3 thông báo</a>
         <a class="topbar__user" href="#account-menu" aria-haspopup="true">
           <span class="avatar">A</span>
           <span class="topbar__name">Nguyễn Minh An</span>
@@ -71,7 +67,7 @@
           <p class="page-sub">TH-W02 • Tạo thư mời hàng loạt trong Word</p>
           <div class="alert alert--success">
             <p class="alert__title">Nộp bài thành công</p>
-            <p class="alert__text">Bài làm đã được lưu. Bạn có thể rời trang.</p>
+            <p class="alert__desc">Bài làm đã được lưu. Bạn có thể rời trang.</p>
           </div>
           <section class="state-panel">
             <span class="badge badge--warning">CHỜ CHẤM</span>
@@ -107,20 +103,25 @@
             <p class="state-panel__note">Hạn nộp lại sẽ do giảng viên thông báo. Bài nộp trước vẫn được lưu trong lịch sử.</p>
             <div class="state-panel__actions">
               <a class="btn btn--secondary" href="student-my-assignments.html">Xem bài tập của tôi</a>
+              <a class="btn btn--primary" href="student-practice-do.html">Mở bài để sửa và nộp lại</a>
             </div>
           </section>
-          <p class="stat-card__meta">Bản nộp trước vẫn được lưu. Sau khi sửa, chọn Kiểm tra &amp; nộp bài để gửi phiên bản mới.</p>
-          <a class="btn btn--secondary" href="student-practice-do.html">Mở bài để sửa và nộp lại</a>
           <p><a class="text-secondary" href="#">← Về kết quả bài thực hành</a></p>
         </div>
       </div>
 
       <!-- D17 • student_submission_result -->
-      <div class="page-default stack">
-        <div class="stack" style="gap: var(--sp-2);">
-          <p class="page-head__eyebrow">Kết quả bài thực hành</p>
-          <h1 class="page-title">Tạo thư mời hàng loạt trong Word</h1>
-          <p class="page-sub">TH-W02 • SUB-023 • Nộp lúc 23/11/2026 • 09:42</p>
+      <div class="page-default stack" style="gap: var(--sp-5);">
+        <div class="page-head__row">
+          <div class="stack" style="gap: var(--sp-2);">
+            <p class="lesson-breadcrumb"><a href="student-learning-results.html">← Kết quả học tập</a> / TH-W02</p>
+            <h1 class="page-title">Tạo thư mời hàng loạt trong Word</h1>
+            <p class="page-sub">TH-W02 • SUB-023 • Nộp lúc 23/11/2026 • 09:42</p>
+          </div>
+          <div class="page-head__actions">
+            <button id="btn-download-submission" class="btn btn--secondary" type="button">Tải bài đã nộp</button>
+            <a class="btn btn--primary" href="student-practice-do.html">Làm bài tiếp theo</a>
+          </div>
         </div>
 
         <section class="result-hero" aria-label="Tổng kết bài nộp">
@@ -135,32 +136,37 @@
           </div>
         </section>
 
-        <section class="card stack" style="gap: var(--sp-5);" aria-labelledby="badges-title">
+        <!-- Mốc hoàn thành 5 chương học -->
+        <section class="card stack" style="gap: var(--sp-4);" aria-labelledby="milestones-title">
           <div class="section-heading">
-            <h2 id="badges-title" class="section-heading__title">Bộ sưu tập huy hiệu</h2>
-            <p class="section-heading__desc">Hoàn thành bài kiểm tra tổng kết chương để mở khóa huy hiệu sinh vật của tầng đó.</p>
+            <h2 id="milestones-title" class="section-heading__title">Tiến độ chứng nhận theo chương</h2>
+            <p class="section-heading__desc">Hoàn thành bài thực hành và đạt kiểm tra cuối chương để mở khóa chứng nhận từng chương.</p>
           </div>
           <div class="badge-shelf">
             <div class="badge-slot badge-slot--unlocked">
-              <span class="badge-slot__coin" aria-hidden="true">1</span>
-              <span class="badge-slot__name">Cá Mập Trắng Lớn</span>
+              <span class="badge-slot__coin" aria-hidden="true">01</span>
+              <span class="badge-slot__name">Tin học văn phòng</span>
               <span class="badge badge--warning">SẴN SÀNG</span>
             </div>
             <div class="badge-slot">
-              <span class="badge-slot__coin" aria-hidden="true">2</span>
-              <span class="badge-slot__name">Mực Ma Cà Rồng</span>
+              <span class="badge-slot__coin" aria-hidden="true">02</span>
+              <span class="badge-slot__name">Hệ điều hành &amp; Máy tính</span>
+              <span class="badge badge--neutral">CHƯA MỞ</span>
             </div>
             <div class="badge-slot">
-              <span class="badge-slot__coin" aria-hidden="true">3</span>
-              <span class="badge-slot__name">Cá Cần Câu Vực Sâu</span>
+              <span class="badge-slot__coin" aria-hidden="true">03</span>
+              <span class="badge-slot__name">Mạng máy tính &amp; Internet</span>
+              <span class="badge badge--neutral">KHÓA</span>
             </div>
             <div class="badge-slot">
-              <span class="badge-slot__coin" aria-hidden="true">4</span>
-              <span class="badge-slot__name">Bạch Tuộc Dumbo</span>
+              <span class="badge-slot__coin" aria-hidden="true">04</span>
+              <span class="badge-slot__name">An toàn &amp; Bảo mật</span>
+              <span class="badge badge--neutral">KHÓA</span>
             </div>
             <div class="badge-slot">
-              <span class="badge-slot__coin" aria-hidden="true">5</span>
-              <span class="badge-slot__name">Cá Ốc Rãnh Mariana</span>
+              <span class="badge-slot__coin" aria-hidden="true">05</span>
+              <span class="badge-slot__name">Tư duy thuật toán</span>
+              <span class="badge badge--neutral">KHÓA</span>
             </div>
           </div>
         </section>
@@ -170,19 +176,19 @@
             <div class="section-heading">
               <h2 id="feedback-title" class="section-heading__title">Nhận xét của giảng viên</h2>
             </div>
-            <p class="text-secondary">“Thao tác đúng quy trình, thư mời hiển thị đủ dữ liệu. Cần kiểm tra định dạng tên người nhận trước khi hoàn tất Mail Merge.”</p>
-            <h3 class="section-heading__title">Chi tiết theo tiêu chí</h3>
+            <blockquote class="feedback-quote">“Thao tác đúng quy trình, thư mời hiển thị đủ dữ liệu. Cần kiểm tra định dạng tên người nhận trước khi hoàn tất Mail Merge.”</blockquote>
+            <h3 class="section-heading__title">Chi tiết theo tiêu chí chấm</h3>
             <div class="stack" style="gap: var(--sp-3);">
               <div class="prog-row">
-                <div class="prog-row__head"><span>Quy trình Mail Merge</span><span class="prog-row__value value--sky">90%</span></div>
+                <div class="prog-row__head"><span>Quy trình Mail Merge (4 điểm)</span><span class="prog-row__value value--sky">90% • 3.6/4</span></div>
                 <div class="prog-row__track"><span class="prog-row__fill prog-row__fill--sky" style="width: 90%;"></span></div>
               </div>
               <div class="prog-row">
-                <div class="prog-row__head"><span>Dữ liệu và Merge Field</span><span class="prog-row__value value--teal">100%</span></div>
+                <div class="prog-row__head"><span>Dữ liệu và Merge Field (3 điểm)</span><span class="prog-row__value value--teal">100% • 3.0/3</span></div>
                 <div class="prog-row__track"><span class="prog-row__fill prog-row__fill--teal" style="width: 100%;"></span></div>
               </div>
               <div class="prog-row">
-                <div class="prog-row__head"><span>Định dạng thư mời</span><span class="prog-row__value value--sky">80%</span></div>
+                <div class="prog-row__head"><span>Định dạng thư mời (3 điểm)</span><span class="prog-row__value value--sky">80% • 2.4/3</span></div>
                 <div class="prog-row__track"><span class="prog-row__fill prog-row__fill--sky" style="width: 80%;"></span></div>
               </div>
             </div>
@@ -214,13 +220,13 @@
               </div>
             </div>
             <div class="result-side">
-              <a class="btn btn--secondary" href="#">Tải bài đã nộp</a>
-              <a class="btn btn--primary" href="student-practice-do.html">Làm bài tiếp theo</a>
+              <a class="btn btn--secondary" href="student-learning-results.html">← Về bảng kết quả</a>
+              <a class="btn btn--primary" href="student-quiz.html">Làm kiểm tra chương 1</a>
             </div>
           </aside>
         </div>
 
-        <p class="stat-card__meta">Trạng thái khác: <a href="#state-waiting">Chờ chấm</a> • <a href="#state-rejected">Yêu cầu sửa</a></p>
+        <p class="stat-card__meta">Xem trạng thái bài nộp khác: <a href="#state-waiting">Chờ chấm</a> • <a href="#state-rejected">Yêu cầu sửa</a></p>
       </div>
 
     </main>
@@ -242,7 +248,6 @@
     <div class="account-menu__sep" role="separator"></div>
     <a class="account-menu__item" href="profile.html">Hồ sơ cá nhân</a>
     <a class="account-menu__item" href="settings.html">Cài đặt trải nghiệm</a>
-    <a class="account-menu__item" href="notifications.html">Thông báo (2 chưa đọc)</a>
     <a class="account-menu__item" href="student-account.html">Trợ giúp</a>
     <div class="account-menu__sep" role="separator"></div>
     <a class="account-menu__item account-menu__item--danger" href="#logout-confirm">Đăng xuất</a>

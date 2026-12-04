@@ -10,17 +10,20 @@
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
   <script src="../js/theme.js"></script>
+  <script src="../js/store.js" defer></script>
+  <script src="../js/auth.js" defer></script>
+  <script src="../js/app-student.js" defer></script>
+  <script src="../js/app-portal.js" defer></script>
 </head>
 <body data-role="student">
 <!-- SHELL:student — sửa qua design/snippet-shells.html -->
 <div class="app-shell">
   <aside class="sidebar">
     <div class="sidebar__brand">
-      <a class="logo logo--sm" href="index.html">
+      <a class="logo logo--sm" href="../index.html">
         <span class="logo__mark">TH</span>
         <span class="logo__name">TinHocPortal</span>
       </a>
-      <span class="badge badge--info">SINH VIÊN</span>
     </div>
     <nav class="sidebar__nav" aria-label="Điều hướng sinh viên">
       <a class="nav-item" href="student-dashboard.html"><span class="nav-item__dot"></span><span class="nav-item__label">Tổng quan</span></a>
@@ -30,8 +33,6 @@
       <a class="nav-item" href="student-learning-results.html"><span class="nav-item__dot"></span><span class="nav-item__label">Kết quả</span></a>
     </nav>
     <div class="sidebar__utilities">
-      <a class="sidebar__utility" href="notifications.html">Thông báo</a>
-      <a class="sidebar__utility" href="settings.html">Cài đặt</a>
       <a class="sidebar__utility" href="#logout-confirm">Đăng xuất</a>
     </div>
   </aside>
@@ -41,18 +42,12 @@
       <div class="topbar__context">
         <span class="topbar__course">CSE122 • Tin học đại cương</span>
         <div class="topbar__rail">
-          <div class="rail-zones">
-            <span class="rail-zones__label">CHƯƠNG 1 • CHỜ KIỂM TRA</span>
-            <span class="rail-zones__bars" aria-hidden="true"><i class="is-active"></i><i></i><i></i><i></i><i></i></span>
-          </div>
+          <span class="mono">CHƯƠNG 1/5 • CHỜ KIỂM TRA</span>
           <span class="topbar__rail-sep" aria-hidden="true"></span>
-          <span class="mono"><span class="mono-sky">200m</span> / 11.000m</span>
-          <span class="topbar__rail-sep" aria-hidden="true"></span>
-          <span><b class="mono-sky">26%</b> 8/31 bài</span>
+          <span><b class="mono-sky">26%</b> • 8/31 bài</span>
         </div>
       </div>
       <div class="topbar__account">
-        <a class="badge badge--info" href="notifications.html">3 thông báo</a>
         <a class="topbar__user" href="#account-menu" aria-haspopup="true">
           <span class="avatar">A</span>
           <span class="topbar__name">Nguyễn Minh An</span>
@@ -69,10 +64,9 @@
           <p class="hub-sub">Quản lý hồ sơ, tùy chọn và cập nhật của bạn.</p>
         </div>
 
-        <nav class="hub-tabs" aria-label="Các mục tài khoản">
+        <nav class="hub-tabs" style="grid-template-columns: repeat(3, 1fr);" aria-label="Các mục tài khoản">
           <a class="btn btn--panel-border" href="profile.html">Hồ sơ cá nhân</a>
           <a class="btn btn--panel-border" href="settings.html">Cài đặt trải nghiệm</a>
-          <a class="btn btn--panel-border" href="notifications.html">Thông báo (2 chưa đọc)</a>
           <a class="btn btn--panel-border" href="student-account.html" aria-current="page">Trợ giúp</a>
         </nav>
 
@@ -122,7 +116,6 @@
     <div class="account-menu__sep" role="separator"></div>
     <a class="account-menu__item" href="profile.html">Hồ sơ cá nhân</a>
     <a class="account-menu__item" href="settings.html">Cài đặt trải nghiệm</a>
-    <a class="account-menu__item" href="notifications.html">Thông báo (2 chưa đọc)</a>
     <a class="account-menu__item" href="student-account.html">Trợ giúp</a>
     <div class="account-menu__sep" role="separator"></div>
     <a class="account-menu__item account-menu__item--danger" href="#logout-confirm">Đăng xuất</a>

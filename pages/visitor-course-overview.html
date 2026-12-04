@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Chương trình Tin học đại cương CSE122: 5 chương, 31 bài học và 18 bài thực hành theo hành trình lặn đại dương.">
+  <meta name="description" content="Chương trình Tin học đại cương CSE122: 5 chương học thuật chuẩn, 31 bài học và 18 bài thực hành.">
   <title>Chương trình CSE122 • TinHocPortal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,19 +11,22 @@
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
   <script src="../js/theme.js"></script>
+  <script src="../js/store.js" defer></script>
+  <script src="../js/auth.js" defer></script>
+  <script src="../js/app-portal.js" defer></script>
 </head>
 <body data-role="guest" data-page="visitor-course">
 
   <!-- SHELL:site-header — sửa qua design/snippet-shells.html -->
   <header class="site-header">
     <div class="container">
-      <a class="logo" href="index.html">
+      <a class="logo" href="../index.html">
         <span class="logo__mark" aria-hidden="true">TH</span>
         <span class="logo__name">TinHocPortal</span>
       </a>
       <nav class="site-nav" aria-label="Điều hướng công khai">
         <a href="visitor-course-overview.html" aria-current="page">Chương trình</a>
-        <a href="index.html#cach-hoc">Cách học</a>
+        <a href="../index.html#cach-hoc">Cách học</a>
         <a href="visitor-topic-feedback.html">Góp ý</a>
       </nav>
       <div class="site-header__actions">
@@ -40,16 +43,9 @@
         <div class="stack" style="gap: var(--sp-2);">
           <p class="page-head__eyebrow">Chương trình CSE122</p>
           <h1 class="title-xl">Tin học đại cương qua thực hành</h1>
-          <p class="page-sub">31 bài học • 18 bài thực hành • 5 chương • Lặn từ tầng mặt trời xuống rãnh đại dương.</p>
+          <p class="page-sub">31 bài học • 18 bài thực hành • 5 chương học thuật chuẩn theo đề cương môn học.</p>
         </div>
         <a class="btn btn--primary" href="register.html">Đăng ký để bắt đầu</a>
-      </div>
-
-      <div class="filter-badges" role="group" aria-label="Lọc chương theo phần mềm">
-        <a class="badge badge--info" href="#" aria-pressed="true">Tất cả</a>
-        <a class="badge badge--neutral" href="#">Word</a>
-        <a class="badge badge--neutral" href="#">Excel</a>
-        <a class="badge badge--neutral" href="#">PowerPoint</a>
       </div>
 
       <div class="tier-list">
@@ -57,18 +53,18 @@
           <div class="tier-card__head">
             <span class="tier-card__num" aria-hidden="true">01</span>
             <div class="tier-card__copy">
-              <p class="tier-card__eyebrow tier-card__eyebrow--sky">TẦNG 1 • MẶT TRỜI</p>
+              <p class="tier-card__eyebrow tier-card__eyebrow--sky">CHƯƠNG 01 • NỀN TẢNG ỨNG DỤNG</p>
               <h2 class="tier-card__title">Chương 1 • Tin học văn phòng</h2>
-              <p class="tier-card__meta">8 bài học • 7 bài thực hành • 0–200m</p>
+              <p class="tier-card__meta">8 bài học • 7 bài thực hành • Word, Excel, PowerPoint</p>
             </div>
-            <a class="tier-card__side tier-card__side--sky" href="#" aria-current="true">Đang mở</a>
+            <a class="tier-card__side tier-card__side--sky" href="visitor-practice-preview.html" aria-current="true">Học thử</a>
           </div>
           <div class="tier-lessons">
             <ol>
-              <li><span class="num">01</span> Định dạng đoạn văn bản</li>
-              <li><span class="num">02</span> Làm việc với bảng biểu</li>
-              <li><span class="num">03</span> Tạo mục lục tự động</li>
-              <li><span class="num">04</span> Mail Merge thư mời hàng loạt</li>
+              <li><span class="num">01</span> Định dạng đoạn văn bản &amp; Styles</li>
+              <li><span class="num">02</span> Làm việc với bảng biểu &amp; mục lục tự động</li>
+              <li><span class="num">03</span> Mail Merge thư mời hàng loạt</li>
+              <li><span class="num">04</span> Hàm điều kiện, biểu đồ Excel &amp; trình chiếu PowerPoint</li>
             </ol>
           </div>
         </article>
@@ -77,11 +73,11 @@
           <div class="tier-card__head">
             <span class="tier-card__num" aria-hidden="true">02</span>
             <div class="tier-card__copy">
-              <p class="tier-card__eyebrow tier-card__eyebrow--blue">TẦNG 2 • ÁNH SÁNG YẾU</p>
+              <p class="tier-card__eyebrow tier-card__eyebrow--blue">CHƯƠNG 02 • HỆ THỐNG &amp; PHẦN CỨNG</p>
               <h2 class="tier-card__title">Chương 2 • Hệ điều hành &amp; Máy tính</h2>
-              <p class="tier-card__meta">6 bài học • 3 bài thực hành • 200–1.000m</p>
+              <p class="tier-card__meta">6 bài học • 3 bài thực hành • CPU, RAM, Hệ thống tệp</p>
             </div>
-            <a class="tier-card__side tier-card__side--blue" href="#">Xem nội dung</a>
+            <a class="tier-card__side tier-card__side--blue" href="register.html">Đăng ký học</a>
           </div>
         </article>
 
@@ -89,11 +85,11 @@
           <div class="tier-card__head">
             <span class="tier-card__num" aria-hidden="true">03</span>
             <div class="tier-card__copy">
-              <p class="tier-card__eyebrow tier-card__eyebrow--cyan">TẦNG 3 • VỰC TỐI</p>
+              <p class="tier-card__eyebrow tier-card__eyebrow--cyan">CHƯƠNG 03 • MẠNG &amp; INTERNET</p>
               <h2 class="tier-card__title">Chương 3 • Mạng máy tính &amp; Internet</h2>
-              <p class="tier-card__meta">6 bài học • 3 bài thực hành • 1.000–4.000m</p>
+              <p class="tier-card__meta">6 bài học • 3 bài thực hành • TCP/IP, DNS, Cloud</p>
             </div>
-            <a class="tier-card__side tier-card__side--cyan" href="#">Xem nội dung</a>
+            <a class="tier-card__side tier-card__side--cyan" href="register.html">Đăng ký học</a>
           </div>
         </article>
 
@@ -101,11 +97,11 @@
           <div class="tier-card__head">
             <span class="tier-card__num" aria-hidden="true">04</span>
             <div class="tier-card__copy">
-              <p class="tier-card__eyebrow tier-card__eyebrow--teal">TẦNG 4 • VỰC SÂU</p>
+              <p class="tier-card__eyebrow tier-card__eyebrow--teal">CHƯƠNG 04 • AN TOÀN THÔNG TIN</p>
               <h2 class="tier-card__title">Chương 4 • An toàn &amp; Bảo mật</h2>
-              <p class="tier-card__meta">5 bài học • 2 bài thực hành • 4.000–6.000m</p>
+              <p class="tier-card__meta">5 bài học • 2 bài thực hành • Xác thực, Mã hóa, Phòng chống mã độc</p>
             </div>
-            <a class="tier-card__side tier-card__side--teal" href="#">Xem nội dung</a>
+            <a class="tier-card__side tier-card__side--teal" href="register.html">Đăng ký học</a>
           </div>
         </article>
 
@@ -113,11 +109,11 @@
           <div class="tier-card__head">
             <span class="tier-card__num" aria-hidden="true">05</span>
             <div class="tier-card__copy">
-              <p class="tier-card__eyebrow tier-card__eyebrow--purple">TẦNG 5 • RÃNH ĐẠI DƯƠNG</p>
+              <p class="tier-card__eyebrow tier-card__eyebrow--purple">CHƯƠNG 05 • TƯ DUY THUẬT TOÁN</p>
               <h2 class="tier-card__title">Chương 5 • Tư duy thuật toán</h2>
-              <p class="tier-card__meta">6 bài học • 3 bài thực hành • 6.000–11.000m</p>
+              <p class="tier-card__meta">6 bài học • 3 bài thực hành • Lưu đồ, Rẽ nhánh, Vòng lặp</p>
             </div>
-            <a class="tier-card__side tier-card__side--purple" href="#">Xem nội dung</a>
+            <a class="tier-card__side tier-card__side--purple" href="register.html">Đăng ký học</a>
           </div>
         </article>
       </div>
@@ -127,7 +123,7 @@
   <!-- SHELL:site-footer — sửa qua design/snippet-shells.html -->
   <footer class="site-footer">
     <div class="container">
-      <a class="logo logo--sm" href="index.html">
+      <a class="logo logo--sm" href="../index.html">
         <span class="logo__mark" aria-hidden="true">TH</span>
         <span class="logo__name">TinHocPortal</span>
       </a>

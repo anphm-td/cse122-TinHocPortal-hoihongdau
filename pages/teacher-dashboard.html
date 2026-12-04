@@ -10,28 +10,30 @@
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
   <script src="../js/theme.js"></script>
+  <script src="../js/store.js" defer></script>
+  <script src="../js/auth.js" defer></script>
+  <script src="../js/app-teacher.js" defer></script>
+  <script src="../js/app-portal.js" defer></script>
 </head>
 <body data-role="teacher">
 <!-- SHELL:teacher — sửa qua design/snippet-shells.html -->
 <div class="app-shell">
   <aside class="sidebar">
     <div class="sidebar__brand">
-      <a class="logo logo--sm" href="index.html">
+      <a class="logo logo--sm" href="../index.html">
         <span class="logo__mark">TH</span>
         <span class="logo__name">TinHocPortal</span>
       </a>
-      <span class="badge badge--info">GIẢNG VIÊN</span>
     </div>
     <nav class="sidebar__nav" aria-label="Điều hướng giảng viên">
       <a class="nav-item nav-item--active" href="teacher-dashboard.html" aria-current="page"><span class="nav-item__dot"></span><span class="nav-item__label">Tổng quan</span></a>
+      <a class="nav-item" href="teacher-my-classes.html"><span class="nav-item__dot"></span><span class="nav-item__label">Sinh viên</span></a>
       <a class="nav-item" href="teacher-practice-manage.html"><span class="nav-item__dot"></span><span class="nav-item__label">Bài thực hành</span></a>
       <a class="nav-item" href="teacher-lesson-manage.html"><span class="nav-item__dot"></span><span class="nav-item__label">Bài giảng</span></a>
       <a class="nav-item" href="teacher-grading.html"><span class="nav-item__dot"></span><span class="nav-item__label">Chấm bài</span></a>
       <a class="nav-item" href="teacher-analysis.html"><span class="nav-item__dot"></span><span class="nav-item__label">Phân tích</span></a>
     </nav>
     <div class="sidebar__utilities">
-      <a class="sidebar__utility" href="notifications.html">Thông báo</a>
-      <a class="sidebar__utility" href="settings.html">Cài đặt</a>
       <a class="sidebar__utility" href="#logout-confirm">Đăng xuất</a>
     </div>
   </aside>
@@ -46,10 +48,6 @@
         <span><b class="mono-sky">12 bài</b> chờ chấm</span>
       </div>
       <div class="topbar__account">
-        <span class="row" style="gap: var(--sp-2);">
-          <span class="stat-dot stat-dot--warning" aria-hidden="true"></span>
-          <span class="topbar__course">Cần xử lý hôm nay</span>
-        </span>
         <a class="topbar__user" href="#account-menu" aria-haspopup="true">
           <span class="avatar">H</span>
           <span class="topbar__name">Trần Thu Hà</span>
@@ -222,7 +220,6 @@
     <div class="account-menu__sep" role="separator"></div>
     <a class="account-menu__item" href="profile.html">Hồ sơ cá nhân</a>
     <a class="account-menu__item" href="settings.html">Cài đặt trải nghiệm</a>
-    <a class="account-menu__item" href="notifications.html">Thông báo (3)</a>
     <a class="account-menu__item" href="teacher-account.html">Trợ giúp</a>
     <div class="account-menu__sep" role="separator"></div>
     <a class="account-menu__item account-menu__item--danger" href="#logout-confirm">Đăng xuất</a>

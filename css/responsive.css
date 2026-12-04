@@ -432,3 +432,82 @@
   .modal__actions { flex-direction: column-reverse; align-items: stretch; }
   .modal__actions .btn { width: 100%; }
 }
+
+/* ---------- Responsive cho các thành phần bổ sung (Roadmap, Kết quả, Danh sách sinh viên) ---------- */
+@media (max-width: 1024px) {
+  .roadmap-grid { grid-template-columns: repeat(2, 1fr); }
+  .toolbar-grid { grid-template-columns: 1fr 1fr; }
+  .toolbar-grid > :first-child { grid-column: 1 / -1; }
+  .results-tabs { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .auth-demo__grid,
+  .roadmap-grid,
+  .toolbar-grid,
+  .student-detail-grid {
+    grid-template-columns: 1fr;
+  }
+  .results-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--sp-5);
+  }
+  .res-item {
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--sp-4);
+  }
+  .res-item__side {
+    justify-content: space-between;
+    padding-top: var(--sp-3);
+    border-top: 1px solid var(--c-border);
+  }
+  .res-item__score-wrap {
+    align-items: flex-start;
+  }
+  .student-cell { justify-content: flex-end; }
+  .student-track { align-items: flex-end; }
+}
+
+@media (max-width: 640px) {
+  .qbank-list-header {
+    top: 64px;
+    margin: calc(var(--sp-4) * -1) calc(var(--sp-4) * -1) 0;
+    padding: var(--sp-3) var(--sp-4);
+  }
+  .qbank-list-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .qbank-list-actions .btn { width: 100%; }
+  .qbank-list-item__opts { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 1024px) {
+  .class-manager__controls {
+    grid-template-columns: 1fr 200px;
+  }
+}
+
+@media (max-width: 640px) {
+  .class-manager { padding: var(--sp-4); }
+  .class-manager__controls { grid-template-columns: 1fr; }
+  .class-grid-scroll { grid-template-columns: 1fr; max-height: 280px; }
+  .class-active-bar .btn { width: 100%; }
+}
+
+@media (max-width: 1120px) {
+  .sdash-layout { grid-template-columns: 1fr; }
+  .sdash-cards { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .sdash-cards { grid-template-columns: 1fr; }
+  .sdash-continue__bottom {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .sdash-resume-btn { width: 100%; }
+}

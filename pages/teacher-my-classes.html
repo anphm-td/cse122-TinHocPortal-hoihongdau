@@ -3,35 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lớp của tôi • TinHocPortal</title>
+  <title>Danh sách sinh viên &amp; Lớp của tôi • TinHocPortal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
   <script src="../js/theme.js"></script>
+  <script src="../js/store.js" defer></script>
+  <script src="../js/auth.js" defer></script>
+  <script src="../js/app-teacher.js" defer></script>
+  <script src="../js/app-portal.js" defer></script>
+  <script src="../js/students.js" defer></script>
 </head>
 <body data-role="teacher">
 <!-- SHELL:teacher — sửa qua design/snippet-shells.html -->
 <div class="app-shell">
   <aside class="sidebar">
     <div class="sidebar__brand">
-      <a class="logo logo--sm" href="index.html">
+      <a class="logo logo--sm" href="../index.html">
         <span class="logo__mark">TH</span>
         <span class="logo__name">TinHocPortal</span>
       </a>
-      <span class="badge badge--info">GIẢNG VIÊN</span>
     </div>
     <nav class="sidebar__nav" aria-label="Điều hướng giảng viên">
-      <a class="nav-item nav-item--active" href="teacher-dashboard.html" aria-current="page"><span class="nav-item__dot"></span><span class="nav-item__label">Tổng quan</span></a>
+      <a class="nav-item" href="teacher-dashboard.html"><span class="nav-item__dot"></span><span class="nav-item__label">Tổng quan</span></a>
+      <a class="nav-item nav-item--active" href="teacher-my-classes.html" aria-current="page"><span class="nav-item__dot"></span><span class="nav-item__label">Sinh viên</span></a>
       <a class="nav-item" href="teacher-practice-manage.html"><span class="nav-item__dot"></span><span class="nav-item__label">Bài thực hành</span></a>
       <a class="nav-item" href="teacher-lesson-manage.html"><span class="nav-item__dot"></span><span class="nav-item__label">Bài giảng</span></a>
       <a class="nav-item" href="teacher-grading.html"><span class="nav-item__dot"></span><span class="nav-item__label">Chấm bài</span></a>
       <a class="nav-item" href="teacher-analysis.html"><span class="nav-item__dot"></span><span class="nav-item__label">Phân tích</span></a>
     </nav>
     <div class="sidebar__utilities">
-      <a class="sidebar__utility" href="notifications.html">Thông báo</a>
-      <a class="sidebar__utility" href="settings.html">Cài đặt</a>
       <a class="sidebar__utility" href="#logout-confirm">Đăng xuất</a>
     </div>
   </aside>
@@ -41,16 +44,11 @@
       <div class="topbar__context">
         <span class="topbar__course">CSE122 • Tin học đại cương</span>
         <span class="topbar__rail-sep" aria-hidden="true"></span>
-        <span class="mono">LỚP CSE122.01</span>
+        <span id="topbar-active-class" class="mono">LỚP CSE122.01</span>
         <span class="topbar__rail-sep" aria-hidden="true"></span>
         <span><b class="mono-sky">12 bài</b> chờ chấm</span>
       </div>
       <div class="topbar__account">
-        <a class="badge badge--info" href="notifications.html">3 thông báo</a>
-        <span class="row" style="gap: var(--sp-2);">
-          <span class="stat-dot stat-dot--warning" aria-hidden="true"></span>
-          <span class="topbar__course">Cần xử lý hôm nay</span>
-        </span>
         <a class="topbar__user" href="#account-menu" aria-haspopup="true">
           <span class="avatar">H</span>
           <span class="topbar__name">Trần Thu Hà</span>
@@ -60,160 +58,330 @@
     </header>
 
     <main id="main" class="page-content">
-      <!-- D36 • teacher_my_classes -->
-      <div id="state-class-02" class="state stack">
+      <!-- D36 • teacher_my_classes (Quản lý nhiều lớp gọn gàng + Danh sách sinh viên đầy đủ) -->
+      <div class="page-default stack" style="gap: var(--sp-5);">
         <div class="quick-nav" role="navigation" aria-label="Đi tới nhanh">
-          <a class="btn btn--secondary" href="teacher-my-classes.html" aria-current="page">Lớp của tôi</a>
+          <a class="btn btn--secondary is-on" href="teacher-my-classes.html" aria-current="page">Lớp &amp; Sinh viên</a>
           <a class="btn btn--secondary" href="teacher-assign-practice.html">Giao bài cho lớp</a>
           <a class="btn btn--secondary" href="teacher-question-bank.html">Ngân hàng câu hỏi</a>
         </div>
 
-        <div class="stack" style="gap: var(--sp-2);">
-          <p class="page-head__eyebrow">Quản lý giảng dạy</p>
-          <h1 class="page-title">Lớp của tôi</h1>
-          <p class="page-sub">Theo dõi danh sách sinh viên, bài được giao và những em cần hỗ trợ.</p>
-        </div>
-
-        <div class="grid grid--2" role="group" aria-label="Chọn lớp">
-          <a class="btn btn--secondary class-pill" href="#">CSE122.01</a>
-          <a class="btn btn--secondary class-pill class-pill--active" href="#state-class-02" aria-current="true">CSE122.02 • Đang chọn</a>
-        </div>
-
-        <div class="grid grid--3" aria-label="Thống kê lớp CSE122.02">
-          <div class="stat-card stat-card--panel class-stat">
-            <h2 class="stat-card__heading">32 sinh viên</h2>
-            <p class="card__desc">Lớp CSE122.02 • Tin học đại cương</p>
+        <div class="page-head__row">
+          <div class="stack" style="gap: var(--sp-2);">
+            <p class="page-head__eyebrow">Quản lý giảng dạy</p>
+            <h1 class="page-title">Lớp của tôi &amp; Danh sách sinh viên</h1>
+            <p class="page-sub">Chọn nhanh, tìm kiếm và quản lý nhiều lớp học phần cùng danh sách sinh viên đồng bộ hệ thống.</p>
           </div>
-          <div class="stat-card stat-card--panel class-stat">
-            <h2 class="stat-card__heading">4 bài chờ chấm</h2>
-            <p class="card__desc">Mở hàng đợi để phản hồi đúng hạn</p>
-          </div>
-          <div class="stat-card stat-card--panel class-stat">
-            <h2 class="stat-card__heading">2 sinh viên cần hỗ trợ</h2>
-            <p class="card__desc">Theo báo cáo năng lực của lớp</p>
+          <div class="page-head__actions">
+            <button id="btn-open-add-class" class="btn btn--secondary" type="button">+ Tạo lớp mới</button>
+            <button id="btn-open-add-student" class="btn btn--primary" type="button">+ Thêm sinh viên</button>
+            <a class="btn btn--secondary" href="teacher-assign-practice.html">Giao bài cho lớp</a>
           </div>
         </div>
 
-        <div class="class-actions">
-          <a class="btn btn--primary class-action-btn" href="teacher-assign-practice.html">Giao bài cho lớp</a>
-          <a class="btn btn--secondary class-action-btn" href="teacher-analysis.html">Xem phân tích lớp</a>
-        </div>
-
-        <section class="class-panel" aria-labelledby="class-students-title-02">
-          <h2 id="class-students-title-02" class="section-heading__title">Sinh viên lớp CSE122.02</h2>
-          <div class="field">
-            <label class="field__label" for="student-search-02">Tìm sinh viên</label>
-            <input class="field__input" id="student-search-02" name="student-search-02" type="search" placeholder="Nhập họ tên hoặc mã sinh viên">
+        <!-- Khối quản lý nhiều lớp học phần -->
+        <section class="class-manager" aria-labelledby="class-manager-title">
+          <div class="class-manager__head">
+            <div class="row" style="gap: var(--sp-3); flex-wrap: wrap;">
+              <h2 id="class-manager-title" class="section-heading__title">Danh mục lớp phụ trách</h2>
+              <span id="class-manager-badge" class="badge badge--info">4 lớp • 20 sinh viên</span>
+            </div>
+            <button id="btn-toggle-class-grid" class="btn btn--ghost btn--sm" type="button" aria-expanded="true">Thu gọn thẻ lớp</button>
           </div>
-          <table class="table class-table">
-            <thead>
-              <tr>
-                <th scope="col">Sinh viên</th>
-                <th scope="col">Theo dõi học tập</th>
-                <th scope="col">Việc cần làm</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td data-label="Sinh viên">Đặng Quang Huy</td>
-                <td data-label="Theo dõi học tập">TH-W02 đã nộp</td>
-                <td data-label="Việc cần làm"><a class="btn btn--secondary class-table__btn" href="teacher-grading.html">Xem bài nộp</a></td>
-              </tr>
-              <tr>
-                <td data-label="Sinh viên">Vũ Thảo My</td>
-                <td data-label="Theo dõi học tập">TH-E03 chờ chấm</td>
-                <td data-label="Việc cần làm"><a class="btn btn--secondary class-table__btn" href="teacher-grading.html">Chấm bài</a></td>
-              </tr>
-              <tr>
-                <td data-label="Sinh viên">Bùi Minh Quân</td>
-                <td data-label="Theo dõi học tập">Cần hỗ trợ PowerPoint</td>
-                <td data-label="Việc cần làm"><a class="btn btn--secondary class-table__btn" href="teacher-analysis.html">Xem phân tích</a></td>
-              </tr>
-            </tbody>
-          </table>
-          <p class="class-panel__note">Hiển thị các sinh viên cần xử lý trước. Danh sách lớp có 32 sinh viên.</p>
+
+          <div class="class-manager__controls" role="search" aria-label="Chọn và lọc lớp học phần">
+            <div class="field">
+              <label class="field__label sr-only" for="class-select">Chuyển nhanh lớp học phần</label>
+              <div class="select-field">
+                <select class="field__input" id="class-select"></select>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field__label sr-only" for="class-filter">Lọc lớp theo trạng thái</label>
+              <div class="select-field">
+                <select class="field__input" id="class-filter">
+                  <option value="all" selected>Tất cả trạng thái</option>
+                  <option value="active">Đang giảng dạy</option>
+                  <option value="pending">Có bài chờ chấm</option>
+                  <option value="archived">Đã lưu trữ</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div id="class-grid-wrap" class="class-grid-scroll" role="listbox" aria-label="Danh sách các lớp học phần"></div>
+
+          <div id="class-active-bar" class="class-active-bar" hidden>
+            <div id="class-active-info" class="class-active-bar__info"></div>
+            <div class="row" style="gap: var(--sp-2); flex-wrap: wrap;">
+              <button id="btn-add-sv-to-active-class" class="btn btn--primary btn--sm" type="button">+ Thêm SV vào lớp</button>
+              <button id="btn-edit-active-class" class="btn btn--secondary btn--sm" type="button">Sửa thông tin lớp</button>
+              <button id="btn-delete-active-class" class="btn btn--danger btn--sm" type="button">Xóa lớp</button>
+            </div>
+          </div>
         </section>
-      </div>
 
-      <div class="page-default stack">
-        <div class="quick-nav" role="navigation" aria-label="Đi tới nhanh">
-          <a class="btn btn--secondary" href="teacher-my-classes.html" aria-current="page">Lớp của tôi</a>
-          <a class="btn btn--secondary" href="teacher-assign-practice.html">Giao bài cho lớp</a>
-          <a class="btn btn--secondary" href="teacher-question-bank.html">Ngân hàng câu hỏi</a>
-        </div>
-
-        <div class="stack" style="gap: var(--sp-2);">
-          <p class="page-head__eyebrow">Quản lý giảng dạy</p>
-          <h1 class="page-title">Lớp của tôi</h1>
-          <p class="page-sub">Theo dõi danh sách sinh viên, bài được giao và những em cần hỗ trợ.</p>
-        </div>
-
-        <div class="grid grid--2" role="group" aria-label="Chọn lớp">
-          <a class="btn btn--secondary class-pill class-pill--active" href="teacher-my-classes.html" aria-current="true">CSE122.01 • Đang chọn</a>
-          <a class="btn btn--secondary class-pill" href="#state-class-02">CSE122.02</a>
-        </div>
-
-        <div class="grid grid--3" aria-label="Thống kê lớp CSE122.01">
+        <!-- 4 Thống kê lớp đang chọn -->
+        <div class="grid grid--4" aria-label="Thống kê lớp đang chọn">
           <div class="stat-card stat-card--panel class-stat">
-            <h2 class="stat-card__heading">36 sinh viên</h2>
-            <p class="card__desc">Lớp CSE122.01 • Tin học đại cương</p>
+            <span class="stat-card__label-row">Sĩ số lớp <span class="stat-dot stat-dot--sky" aria-hidden="true"></span></span>
+            <h2 id="stat-total-students" class="stat-card__heading">12 sinh viên</h2>
+            <p id="stat-total-desc" class="card__desc">Lớp CSE122.01 • Tin học đại cương</p>
           </div>
           <div class="stat-card stat-card--panel class-stat">
-            <h2 class="stat-card__heading">12 bài chờ chấm</h2>
+            <span class="stat-card__label-row">Hàng đợi chấm <span class="stat-dot stat-dot--warning" aria-hidden="true"></span></span>
+            <h2 id="stat-pending-count" class="stat-card__heading">3 bài chờ chấm</h2>
             <p class="card__desc">Mở hàng đợi để phản hồi đúng hạn</p>
           </div>
           <div class="stat-card stat-card--panel class-stat">
-            <h2 class="stat-card__heading">5 sinh viên cần hỗ trợ</h2>
-            <p class="card__desc">Theo báo cáo năng lực của lớp</p>
+            <span class="stat-card__label-row">Cần hỗ trợ <span class="stat-dot stat-dot--warning" aria-hidden="true"></span></span>
+            <h2 id="stat-support-count" class="stat-card__heading">4 cần hỗ trợ</h2>
+            <p class="card__desc">Điểm TB dưới 6.0 hoặc cần nhắc tiến độ</p>
+          </div>
+          <div class="stat-card stat-card--panel class-stat">
+            <span class="stat-card__label-row">Điểm TB lớp <span class="stat-dot stat-dot--teal" aria-hidden="true"></span></span>
+            <h2 id="stat-avg-gpa" class="stat-card__heading">7.4 / 10</h2>
+            <p class="card__desc">Cập nhật tự động từ bảng điểm</p>
           </div>
         </div>
 
-        <div class="class-actions">
-          <a class="btn btn--primary class-action-btn" href="teacher-assign-practice.html">Giao bài cho lớp</a>
-          <a class="btn btn--secondary class-action-btn" href="teacher-analysis.html">Xem phân tích lớp</a>
-        </div>
-
+        <!-- Bảng danh sách sinh viên đầy đủ -->
         <section class="class-panel" aria-labelledby="class-students-title">
-          <h2 id="class-students-title" class="section-heading__title">Sinh viên lớp CSE122.01</h2>
-          <div class="field">
-            <label class="field__label" for="student-search">Tìm sinh viên</label>
-            <input class="field__input" id="student-search" name="student-search" type="search" placeholder="Nhập họ tên hoặc mã sinh viên">
+          <div class="page-head__row">
+            <div class="stack" style="gap: 4px;">
+              <h2 id="class-students-title" class="section-heading__title">Danh sách sinh viên lớp CSE122.01</h2>
+              <p class="card__desc">Nhấp “Hồ sơ” để xem chi tiết thông tin liên hệ, tiến độ và nhận xét.</p>
+            </div>
+            <a class="btn btn--secondary btn--sm" href="teacher-analysis.html">Xem phân tích lớp</a>
           </div>
-          <table class="table class-table">
-            <thead>
-              <tr>
-                <th scope="col">Sinh viên</th>
-                <th scope="col">Theo dõi học tập</th>
-                <th scope="col">Việc cần làm</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td data-label="Sinh viên">Nguyễn Minh An</td>
-                <td data-label="Theo dõi học tập">TH-W02 đã nộp</td>
-                <td data-label="Việc cần làm"><a class="btn btn--secondary class-table__btn" href="teacher-grading.html">Xem bài nộp</a></td>
-              </tr>
-              <tr>
-                <td data-label="Sinh viên">Lê Gia Bảo</td>
-                <td data-label="Theo dõi học tập">TH-E03 chờ chấm</td>
-                <td data-label="Việc cần làm"><a class="btn btn--secondary class-table__btn" href="teacher-grading.html">Chấm bài</a></td>
-              </tr>
-              <tr>
-                <td data-label="Sinh viên">Phạm Khánh Linh</td>
-                <td data-label="Theo dõi học tập">TH-W02 chờ chấm</td>
-                <td data-label="Việc cần làm"><a class="btn btn--secondary class-table__btn" href="teacher-grading.html">Chấm bài</a></td>
-              </tr>
-              <tr>
-                <td data-label="Sinh viên">Trần Đức Nam</td>
-                <td data-label="Theo dõi học tập">Cần hỗ trợ Excel</td>
-                <td data-label="Việc cần làm"><a class="btn btn--secondary class-table__btn" href="teacher-analysis.html">Xem phân tích</a></td>
-              </tr>
-            </tbody>
-          </table>
-          <p class="class-panel__note">Hiển thị các sinh viên cần xử lý trước. Danh sách lớp có 36 sinh viên.</p>
+
+          <div class="toolbar-grid" role="search" aria-label="Tìm kiếm và lọc sinh viên">
+            <div class="field">
+              <label class="field__label sr-only" for="student-search">Tìm sinh viên</label>
+              <input class="field__input" id="student-search" name="student-search" type="search" placeholder="Tìm họ tên, mã sinh viên (CSE12201), email...">
+            </div>
+            <div class="select-field">
+              <label class="sr-only" for="student-status-filter">Lọc trạng thái học tập</label>
+              <select class="field__input" id="student-status-filter">
+                <option value="all" selected>Tất cả trạng thái</option>
+                <option value="pending">Chờ chấm bài</option>
+                <option value="support">Cần hỗ trợ</option>
+                <option value="done">Đạt tiến độ / Đã nộp</option>
+                <option value="disabled">Tài khoản bị khóa</option>
+              </select>
+            </div>
+            <div class="select-field">
+              <label class="sr-only" for="student-sort">Sắp xếp danh sách</label>
+              <select class="field__input" id="student-sort">
+                <option value="code" selected>Sắp xếp: Mã SV</option>
+                <option value="name">Sắp xếp: Họ tên (A–Z)</option>
+                <option value="gpa-desc">Điểm TB: Cao → Thấp</option>
+                <option value="gpa-asc">Điểm TB: Thấp → Cao</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap table-wrap--light">
+            <table class="table table--light">
+              <thead>
+                <tr>
+                  <th scope="col">Mã SV</th>
+                  <th scope="col">Sinh viên</th>
+                  <th scope="col">Lớp</th>
+                  <th scope="col">Tiến độ</th>
+                  <th scope="col">Điểm TB</th>
+                  <th scope="col">Theo dõi học tập</th>
+                  <th scope="col">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="students-tbody">
+                <tr>
+                  <td colspan="7" style="text-align:center; padding: 24px;">Đang tải danh sách sinh viên...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="roster-footer">
+            <p id="class-students-note" class="class-panel__note">Đang tải...</p>
+            <div id="students-pagination" class="pagination" aria-label="Phân trang danh sách sinh viên"></div>
+          </div>
         </section>
       </div>
     </main>
+  </div>
+</div>
+
+<!-- Modal tạo / chỉnh sửa lớp học -->
+<div id="class-add-modal" class="overlay overlay--js" aria-hidden="true">
+  <a class="overlay__backdrop" href="#" data-close-class-modal aria-label="Đóng hộp thoại lớp học"></a>
+  <div class="modal modal--wide" role="dialog" aria-modal="true" aria-labelledby="class-modal-heading">
+    <button class="modal__close" type="button" data-close-class-modal aria-label="Đóng hộp thoại">×</button>
+    <div class="modal__head">
+      <h2 id="class-modal-heading" class="modal__title">Tạo lớp học phần mới</h2>
+      <p class="modal__text">Lớp mới sẽ xuất hiện ngay trong danh sách chọn lớp, biểu mẫu thêm sinh viên và trang giao bài.</p>
+    </div>
+
+    <div id="class-form-error" class="alert alert--error" role="alert" hidden>
+      <p class="alert__title">Không thể lưu lớp học</p>
+      <p class="alert__desc"></p>
+    </div>
+
+    <form id="class-form" class="stack" style="gap: var(--sp-4);" novalidate>
+      <input type="hidden" id="edit-class-id" value="">
+      <div class="editor-grid2">
+        <div class="field">
+          <label class="field__label" for="cls-code">Mã lớp</label>
+          <input class="field__input" id="cls-code" type="text" placeholder="Ví dụ: CSE122.05" required>
+        </div>
+        <div class="field">
+          <label class="field__label" for="cls-term">Học kỳ</label>
+          <input class="field__input" id="cls-term" type="text" value="HK1 2026–2027" placeholder="HK1 2026–2027" required>
+        </div>
+      </div>
+      <div class="field">
+        <label class="field__label" for="cls-name">Tên lớp / Nhóm</label>
+        <input class="field__input" id="cls-name" type="text" placeholder="Ví dụ: Tin học đại cương — Nhóm 05" required>
+      </div>
+      <div class="editor-grid2">
+        <div class="field">
+          <label class="field__label" for="cls-schedule">Lịch học</label>
+          <input class="field__input" id="cls-schedule" type="text" placeholder="Ví dụ: Thứ 3 • Tiết 4–6">
+        </div>
+        <div class="field">
+          <label class="field__label" for="cls-room">Phòng học</label>
+          <input class="field__input" id="cls-room" type="text" placeholder="Ví dụ: Lab 03-A2">
+        </div>
+      </div>
+      <div class="field">
+        <label class="field__label" for="cls-status">Trạng thái lớp</label>
+        <div class="select-field">
+          <select class="field__input" id="cls-status">
+            <option value="active" selected>Đang giảng dạy</option>
+            <option value="archived">Lưu trữ</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal__actions">
+        <button class="btn btn--secondary" type="button" data-close-class-modal>Hủy</button>
+        <button class="btn btn--primary" id="cls-submit-btn" type="submit">Lưu lớp học</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal xác nhận xóa lớp học -->
+<div id="class-delete-modal" class="overlay overlay--js" aria-hidden="true">
+  <a class="overlay__backdrop" href="#" data-close-del-class aria-label="Đóng hộp thoại xóa lớp"></a>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="class-del-heading">
+    <button class="modal__close" type="button" data-close-del-class aria-label="Đóng hộp thoại">×</button>
+    <div class="modal__head">
+      <h2 id="class-del-heading" class="modal__title">Xóa lớp học phần?</h2>
+      <p id="class-del-text" class="modal__text">Lớp học sẽ bị xóa khỏi danh mục lớp phụ trách.</p>
+    </div>
+    <div class="modal__actions">
+      <button class="btn btn--secondary" type="button" data-close-del-class>Hủy</button>
+      <button class="btn btn--danger" id="btn-confirm-delete-class" type="button">Xác nhận xóa lớp</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal xác nhận xóa sinh viên -->
+<div id="student-delete-modal" class="overlay overlay--js" aria-hidden="true">
+  <a class="overlay__backdrop" href="#" data-close-del-sv aria-label="Đóng hộp thoại xóa sinh viên"></a>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="sv-del-heading">
+    <button class="modal__close" type="button" data-close-del-sv aria-label="Đóng hộp thoại">×</button>
+    <div class="modal__head">
+      <h2 id="sv-del-heading" class="modal__title">Xóa sinh viên khỏi hệ thống?</h2>
+      <p id="sv-del-text" class="modal__text">Sinh viên này sẽ bị xóa khỏi danh sách lớp và hệ thống tài khoản.</p>
+    </div>
+    <div class="modal__actions">
+      <button class="btn btn--secondary" type="button" data-close-del-sv>Hủy</button>
+      <button class="btn btn--danger" id="btn-confirm-delete-sv" type="button">Xác nhận xóa</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal chi tiết sinh viên -->
+<div id="student-detail-modal" class="overlay overlay--js" aria-hidden="true">
+  <a class="overlay__backdrop" href="#" data-close-detail aria-label="Đóng hồ sơ sinh viên"></a>
+  <div class="modal modal--wide" role="dialog" aria-modal="true" aria-labelledby="student-detail-heading">
+    <button class="modal__close" type="button" data-close-detail aria-label="Đóng hộp thoại">×</button>
+    <div class="modal__head">
+      <h2 id="student-detail-heading" class="modal__title">Hồ sơ học tập sinh viên</h2>
+    </div>
+    <div id="student-detail-body" class="stack" style="gap: var(--sp-4);"></div>
+  </div>
+</div>
+
+<!-- Modal thêm sinh viên vào lớp (chọn sinh viên có sẵn hoặc tạo mới) -->
+<div id="student-add-modal" class="overlay overlay--js" aria-hidden="true">
+  <a class="overlay__backdrop" href="#" data-close-add aria-label="Đóng hộp thoại thêm sinh viên"></a>
+  <div class="modal modal--wide" role="dialog" aria-modal="true" aria-labelledby="student-add-heading">
+    <button class="modal__close" type="button" data-close-add aria-label="Đóng hộp thoại">×</button>
+    <div class="modal__head">
+      <h2 id="student-add-heading" class="modal__title">Thêm sinh viên vào lớp</h2>
+      <p class="modal__text">Chọn sinh viên có sẵn trong hệ thống hoặc tạo tài khoản sinh viên mới cho lớp học phần.</p>
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="new-sv-class">Lớp học phần nhận sinh viên</label>
+      <div class="select-field">
+        <select class="field__input" id="new-sv-class"></select>
+      </div>
+    </div>
+
+    <div class="modal-tabs" role="tablist" aria-label="Cách thêm sinh viên">
+      <button type="button" class="btn btn--secondary btn--sm is-on" id="tab-add-existing" role="tab" aria-selected="true" data-add-mode="existing">Chọn sinh viên có sẵn</button>
+      <button type="button" class="btn btn--secondary btn--sm" id="tab-add-new" role="tab" aria-selected="false" data-add-mode="new">Tạo sinh viên mới</button>
+    </div>
+
+    <div id="add-student-error" class="alert alert--error" role="alert" hidden>
+      <p class="alert__title">Không thể thêm sinh viên</p>
+      <p class="alert__desc"></p>
+    </div>
+
+    <!-- Chế độ 1: Chọn sinh viên có sẵn vào lớp -->
+    <div id="panel-add-existing" class="stack" style="gap: var(--sp-3);">
+      <div class="field">
+        <label class="field__label sr-only" for="pick-sv-search">Tìm sinh viên để thêm vào lớp</label>
+        <input class="field__input" id="pick-sv-search" type="search" placeholder="Tìm theo họ tên, mã SV hoặc email...">
+      </div>
+      <div id="pick-sv-list" class="pick-sv-list" role="group" aria-label="Danh sách sinh viên có thể thêm vào lớp"></div>
+      <div class="modal__actions">
+        <button class="btn btn--secondary" type="button" data-close-add>Hủy</button>
+        <button class="btn btn--primary" id="btn-confirm-add-existing" type="button">Thêm vào lớp</button>
+      </div>
+    </div>
+
+    <!-- Chế độ 2: Tạo tài khoản sinh viên mới -->
+    <form id="add-student-form" class="stack" style="gap: var(--sp-4);" novalidate hidden>
+      <div class="editor-grid2">
+        <div class="field">
+          <label class="field__label" for="new-sv-name">Họ và tên</label>
+          <input class="field__input" id="new-sv-name" type="text" placeholder="Ví dụ: Nguyễn Minh Quân" required>
+        </div>
+        <div class="field">
+          <label class="field__label" for="new-sv-code">Mã sinh viên</label>
+          <input class="field__input" id="new-sv-code" type="text" placeholder="Ví dụ: CSE12255" required>
+        </div>
+      </div>
+      <div class="editor-grid2">
+        <div class="field">
+          <label class="field__label" for="new-sv-email">Email sinh viên</label>
+          <input class="field__input" id="new-sv-email" type="email" placeholder="ten.sv@example.com" required>
+        </div>
+        <div class="field">
+          <label class="field__label" for="new-sv-phone">Số điện thoại (không bắt buộc)</label>
+          <input class="field__input" id="new-sv-phone" type="tel" placeholder="09xx xxx xxx">
+        </div>
+      </div>
+      <p class="field__hint">Mật khẩu mặc định ban đầu là <span class="mono">12345678</span> và đồng bộ trực tiếp với Quản trị viên.</p>
+      <div class="modal__actions">
+        <button class="btn btn--secondary" type="button" data-close-add>Hủy</button>
+        <button class="btn btn--primary" type="submit">Tạo &amp; thêm vào lớp</button>
+      </div>
+    </form>
   </div>
 </div>
 
@@ -232,7 +400,6 @@
     <div class="account-menu__sep" role="separator"></div>
     <a class="account-menu__item" href="profile.html">Hồ sơ cá nhân</a>
     <a class="account-menu__item" href="settings.html">Cài đặt trải nghiệm</a>
-    <a class="account-menu__item" href="notifications.html">Thông báo (3)</a>
     <a class="account-menu__item" href="teacher-account.html">Trợ giúp</a>
     <div class="account-menu__sep" role="separator"></div>
     <a class="account-menu__item account-menu__item--danger" href="#logout-confirm">Đăng xuất</a>

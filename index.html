@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TinHocPortal — cổng học tập môn Tin học đại cương CSE122: lộ trình 5 chương chuẩn, bài giảng trực quan, thực hành mô phỏng từng bước và kiểm tra đánh giá năng lực.">
+  <title>TinHocPortal — Cổng học tập Tin học đại cương CSE122</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/theme.js"></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/auth.js" defer></script>
+</head>
+<body data-role="guest" data-page="index">
+
+  <!-- SHELL:site-header -->
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html" aria-current="page">
+        <span class="logo__mark" aria-hidden="true">TH</span>
+        <span class="logo__name">TinHocPortal</span>
+      </a>
+      <nav class="site-nav" aria-label="Điều hướng công khai">
+        <a href="pages/visitor-course-overview.html">Chương trình</a>
+        <a href="#cach-hoc">Cách học</a>
+        <a href="pages/visitor-topic-feedback.html">Góp ý</a>
+      </nav>
+      <div class="site-header__actions">
+        <a class="btn btn--outline" href="pages/login.html">Đăng nhập</a>
+        <a class="btn btn--primary" href="pages/register.html">Đăng ký</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero container">
+      <div class="hero__copy">
+        <span class="badge badge--teal hero__badge">CỔNG HỌC TẬP CSE122</span>
+        <h1 class="hero__title">Hiểu rõ Tin học.<br>Làm được từ bước đầu.</h1>
+        <p class="hero__sub">Học qua bài giảng trực quan, thực hành từng thao tác trên mô phỏng Office và nhận phản hồi rõ ràng từ giảng viên.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="pages/visitor-course-overview.html">Xem chương trình</a>
+          <a class="btn btn--secondary" href="pages/visitor-practice-preview.html">Học thử ngay</a>
+        </div>
+        <p class="hero__note text-muted">Không yêu cầu kinh nghiệm • Lộ trình 5 chương chuẩn • Học mọi lúc</p>
+      </div>
+
+      <aside class="learning-preview card" aria-label="Xem trước tiến độ học tập">
+        <div class="row" style="justify-content: space-between;">
+          <h2 class="learning-preview__title">Tiến độ của bạn</h2>
+          <span class="badge badge--info">Tuần 4</span>
+        </div>
+        <div class="progress">
+          <p class="progress__label"><span>Chương 1 • Tin học văn phòng</span><strong>100%</strong></p>
+          <div class="progress__track"><span class="progress__bar" style="width: 100%;"></span></div>
+        </div>
+        <div class="progress">
+          <p class="progress__label"><span>Chương 2 • Hệ điều hành</span><strong>0%</strong></p>
+          <div class="progress__track"><span class="progress__bar" style="width: 0%;"></span></div>
+        </div>
+        <a class="next-lesson" href="pages/visitor-practice-preview.html">
+          <span class="next-lesson__eyebrow">Bài thực hành mẫu</span>
+          <span class="next-lesson__title">Tạo thư mời hàng loạt</span>
+          <span class="next-lesson__meta text-secondary">5 bước • Khoảng 20 phút</span>
+        </a>
+      </aside>
+    </section>
+
+    <!-- Program stats -->
+    <section class="stats-band" aria-label="Thống kê chương trình">
+      <div class="container grid grid--4">
+        <div class="stat-card"><span class="stat-card__value">5</span><span class="stat-card__label">chương học</span></div>
+        <div class="stat-card"><span class="stat-card__value">31</span><span class="stat-card__label">bài giảng</span></div>
+        <div class="stat-card"><span class="stat-card__value">18</span><span class="stat-card__label">bài thực hành</span></div>
+        <div class="stat-card"><span class="stat-card__value">3</span><span class="stat-card__label">phần mềm cốt lõi</span></div>
+      </div>
+    </section>
+
+    <!-- Program courses -->
+    <section class="container section courses" id="chuong-trinh">
+      <div class="section-heading mb-6">
+        <h2 class="section-heading__title">Một chương trình, ba kỹ năng cốt lõi</h2>
+        <p class="section-heading__desc">Lộ trình thực hành với Word, Excel và PowerPoint cùng kiến thức nền tảng hệ thống dành cho sinh viên CSE122.</p>
+      </div>
+      <div class="grid grid--3">
+        <article class="course-card">
+          <div class="course-card__visual course-card__visual--word">
+            <span class="badge badge--neutral">WORD</span>
+            <span class="course-card__glyph" aria-hidden="true">Aa</span>
+          </div>
+          <div class="course-card__copy">
+            <h3 class="course-card__title">Soạn thảo chuyên nghiệp</h3>
+            <p class="course-card__desc">Định dạng văn bản, Styles, bảng biểu, mục lục tự động và Mail Merge.</p>
+            <p class="course-card__meta text-muted">
+              <span>6 bài thực hành</span>
+              <a href="pages/visitor-course-overview.html">Xem chương →</a>
+            </p>
+          </div>
+        </article>
+        <article class="course-card">
+          <div class="course-card__visual course-card__visual--excel">
+            <span class="badge badge--neutral">EXCEL</span>
+            <span class="course-card__glyph" aria-hidden="true">&#8721;</span>
+          </div>
+          <div class="course-card__copy">
+            <h3 class="course-card__title">Xử lý dữ liệu hiệu quả</h3>
+            <p class="course-card__desc">Công thức, hàm điều kiện, biểu đồ trực quan và phân tích bảng tính.</p>
+            <p class="course-card__meta text-muted">
+              <span>7 bài thực hành</span>
+              <a href="pages/visitor-course-overview.html">Xem chương →</a>
+            </p>
+          </div>
+        </article>
+        <article class="course-card">
+          <div class="course-card__visual course-card__visual--ppt">
+            <span class="badge badge--neutral">POWERPOINT</span>
+            <span class="course-card__glyph course-card__glyph--slide" aria-hidden="true"></span>
+          </div>
+          <div class="course-card__copy">
+            <h3 class="course-card__title">Thuyết trình ấn tượng</h3>
+            <p class="course-card__desc">Bố cục slide, hình ảnh, chuyển động và kỹ năng trình bày ý tưởng.</p>
+            <p class="course-card__meta text-muted">
+              <span>5 bài thực hành</span>
+              <a href="pages/visitor-course-overview.html">Xem chương →</a>
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Learning flow -->
+    <section class="band" id="cach-hoc">
+      <div class="container section">
+        <div class="section-heading mb-6">
+          <h2 class="section-heading__title">Bốn cách học kết nối</h2>
+          <p class="section-heading__desc">Mỗi hoạt động giúp bạn hiểu, luyện, kiểm tra và ghi nhớ kiến thức theo lộ trình 5 chương.</p>
+        </div>
+        <div class="grid grid--4">
+          <a class="method-card card method-card--link" href="pages/visitor-practice-preview.html">
+            <span class="method-card__num">01</span>
+            <h3 class="method-card__title">Làm trên mô phỏng</h3>
+            <p class="method-card__desc">Thao tác trực tiếp với giao diện Office quen thuộc theo từng bước.</p>
+          </a>
+          <a class="method-card card method-card--link" href="pages/visitor-course-overview.html">
+            <span class="method-card__num">02</span>
+            <h3 class="method-card__title">Học bài trực quan</h3>
+            <p class="method-card__desc">Mục lục 5 chương rõ ràng, tóm tắt trọng tâm dễ theo dõi.</p>
+          </a>
+          <a class="method-card card method-card--link" href="pages/login.html">
+            <span class="method-card__num">03</span>
+            <h3 class="method-card__title">Kiểm tra hiểu bài</h3>
+            <p class="method-card__desc">Trắc nghiệm cuối chương có giải thích ngay khi trả lời sai.</p>
+          </a>
+          <a class="method-card card method-card--link" href="pages/login.html">
+            <span class="method-card__num">04</span>
+            <h3 class="method-card__title">Ghi nhớ bằng sơ đồ</h3>
+            <p class="method-card__desc">Sơ đồ kiến thức kết nối các chủ đề trọng tâm trong chương trình.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SHELL:site-footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <a class="logo logo--sm" href="index.html">
+        <span class="logo__mark" aria-hidden="true">TH</span>
+        <span class="logo__name">TinHocPortal</span>
+      </a>
+      <p class="site-footer__note">Học Tin học qua trải nghiệm thực hành • CSE122</p>
+    </div>
+  </footer>
+
+</body>
+</html>
