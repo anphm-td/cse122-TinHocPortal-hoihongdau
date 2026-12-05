@@ -56,8 +56,8 @@
   --sp-7: 48px;
 
   /* font */
-  --font-sans: "Be Vietnam Pro", system-ui, "Segoe UI", Arial, sans-serif;
-  --font-mono: "JetBrains Mono", Consolas, monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, "Segoe UI", Arial, sans-serif;
+  --font-mono: -apple-system, "SF Pro Text", Consolas, monospace;
 
   /* type scale */
   --fs-h1: 48px;    --lh-h1: 56px;
