@@ -720,6 +720,41 @@
       : prefix + "curriculum/standard/db.standard.json";
   }
 
+  function getCurriculumBundleUrl(mode) {
+    var m = normalizeCurriculumMode(mode);
+    var prefix = resolveRootPrefix();
+    return m === "ocean"
+      ? prefix + "curriculum/ocean-themed/db.ocean-themed.js"
+      : prefix + "curriculum/standard/db.standard.js";
+  }
+
+  function loadScriptBundle(mode) {
+    var m = normalizeCurriculumMode(mode);
+    if (window.__THP_CURRICULUM_BUNDLES && window.__THP_CURRICULUM_BUNDLES[m]) {
+      return Promise.resolve(window.__THP_CURRICULUM_BUNDLES[m]);
+    }
+    if (typeof document === "undefined") {
+      return Promise.reject(new Error("document unavailable"));
+    }
+    var src = getCurriculumBundleUrl(m);
+    return new Promise(function (resolve, reject) {
+      var script = document.createElement("script");
+      script.src = src;
+      script.async = true;
+      script.onload = function () {
+        if (window.__THP_CURRICULUM_BUNDLES && window.__THP_CURRICULUM_BUNDLES[m]) {
+          resolve(window.__THP_CURRICULUM_BUNDLES[m]);
+        } else {
+          reject(new Error("Bundle loaded without payload: " + src));
+        }
+      };
+      script.onerror = function () {
+        reject(new Error("Failed to load script bundle: " + src));
+      };
+      (document.head || document.documentElement).appendChild(script);
+    });
+  }
+
   function buildFallbackCurriculum(mode) {
     var m = normalizeCurriculumMode(mode);
     var isOcean = m === "ocean";
@@ -831,21 +866,47 @@
     }
 
     var primaryUrl = getCurriculumUrl(m);
+    var bundleUrl = getCurriculumBundleUrl(m);
     var fallbackUrl = resolveRootPrefix() + "db.json";
+    var isFileProtocol = false;
+    try {
+      isFileProtocol = window.location && window.location.protocol === "file:";
+    } catch (e) {}
 
-    var promise = fetchJsonUrl(primaryUrl)
-      .then(function (raw) {
-        return normalizeCurriculumPayload(raw, m, primaryUrl, false);
-      })
-      .catch(function () {
-        return fetchJsonUrl(fallbackUrl)
-          .then(function (raw) {
-            return normalizeCurriculumPayload(raw, m, fallbackUrl, false);
-          })
-          .catch(function () {
-            return buildFallbackCurriculum(m);
-          });
-      })
+    var promise;
+    if (window.__THP_CURRICULUM_BUNDLES && window.__THP_CURRICULUM_BUNDLES[m]) {
+      promise = Promise.resolve(normalizeCurriculumPayload(window.__THP_CURRICULUM_BUNDLES[m], m, bundleUrl, false));
+    } else if (isFileProtocol) {
+      promise = loadScriptBundle(m)
+        .then(function (raw) {
+          return normalizeCurriculumPayload(raw, m, bundleUrl, false);
+        })
+        .catch(function () {
+          return buildFallbackCurriculum(m);
+        });
+    } else {
+      promise = fetchJsonUrl(primaryUrl)
+        .then(function (raw) {
+          return normalizeCurriculumPayload(raw, m, primaryUrl, false);
+        })
+        .catch(function () {
+          return loadScriptBundle(m)
+            .then(function (raw) {
+              return normalizeCurriculumPayload(raw, m, bundleUrl, false);
+            })
+            .catch(function () {
+              return fetchJsonUrl(fallbackUrl)
+                .then(function (raw) {
+                  return normalizeCurriculumPayload(raw, m, fallbackUrl, false);
+                })
+                .catch(function () {
+                  return buildFallbackCurriculum(m);
+                });
+            });
+        });
+    }
+
+    promise = promise
       .then(function (payload) {
         _curriculumCache[m] = payload;
         _currentCurriculum = payload;

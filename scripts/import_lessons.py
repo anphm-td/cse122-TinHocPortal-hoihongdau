@@ -2154,8 +2154,18 @@ def build_edition(
     serialized = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
     out_path.write_text(serialized, encoding="utf-8")
 
+    # Emit companion JS bundle so opening pages directly via file:// loads full curriculum without CORS errors
+    bundle_key = "ocean" if edition == "ocean-themed" else "standard"
+    bundle_path = out_path.with_suffix(".js")
+    bundle_json = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    bundle_path.write_text(
+        "window.__THP_CURRICULUM_BUNDLES = window.__THP_CURRICULUM_BUNDLES || {};\n"
+        f'window.__THP_CURRICULUM_BUNDLES["{bundle_key}"] = {bundle_json};\n',
+        encoding="utf-8",
+    )
+
     print(
-        f"[{edition}] Built {out_path}: {len(data['lessons'])} lessons (+{inserted}/~{updated}), "
+        f"[{edition}] Built {out_path} (+ {bundle_path.name}): {len(data['lessons'])} lessons (+{inserted}/~{updated}), "
         f"{practices_cnt} practices, {quizzes_cnt} chapter quizzes, "
         f"finalExam={'yes' if has_final else 'no'}, "
         f"deepCs=({dc_ch}ch/{dc_ls}ls/{dc_ex}ex) across {len(data['chapters'])} chapters."

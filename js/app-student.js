@@ -428,6 +428,9 @@
     if (window.THPDeepCS && typeof window.THPDeepCS.getChapterStatus === "function") {
       return window.THPDeepCS.getChapterStatus(chId);
     }
+    if (window.THPAuth && typeof window.THPAuth.hasFullAccess === "function" && window.THPAuth.hasFullAccess()) {
+      return { chapterId: chId, status: "ready", unlocked: true, missingPrereqs: [], label: "Đã mở toàn bộ" };
+    }
     if (chId === "ch1") {
       return { chapterId: "ch1", status: "ready", unlocked: true, missingPrereqs: [], label: "Đang học" };
     }
@@ -1348,7 +1351,7 @@
 
   /* ---------- 2. Phòng học Bài giảng (student-lesson-view.html) ---------- */
   function initStudentLessonView() {
-    var stage = document.querySelector(".cr-stage") || document.querySelector(".lesson-stage");
+    var stage = document.querySelector(".page-default .lesson-stage") || document.querySelector(".lesson-stage") || document.querySelector(".page-default .cr-stage");
     if (!stage) return;
 
     var S = window.THPStore;
@@ -1759,6 +1762,7 @@
           : ((chObj ? chObj.title : CHAPTER_NAMES[chId] || chId) + " / Bài " + (idxInCh + 1) + " / " + chLessons.length);
       }
       if (titleEl) titleEl.textContent = lesson.title;
+      document.title = lesson.title + " • TinHocPortal";
       if (badgeEl) {
         var isLastInCh = idxInCh === chLessons.length - 1;
         badgeEl.textContent = isLastInCh

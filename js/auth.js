@@ -43,6 +43,12 @@
       tracking: "TH-W02 đã nộp", trackingType: "done", actionLabel: "Xem bài nộp", actionHref: "teacher-grading.html"
     },
     {
+      id: "sv-full", code: "CSE12299", name: "Nguyễn Toàn Khóa", email: "fullaccess@example.com",
+      password: "12345678", role: "student", unit: "CSE122.01", phone: "0900 999 888",
+      status: "active", fullAccess: true, gpa: 9.5, progress: 100, completedLessons: 31,
+      tracking: "Mở toàn bộ 5 chương (31 bài)", trackingType: "done", actionLabel: "Xem bài nộp", actionHref: "teacher-grading.html"
+    },
+    {
       id: "sv-02", code: "CSE12202", name: "Lê Gia Bảo", email: "bao.le@example.com",
       password: "12345678", role: "student", unit: "CSE122.01", phone: "0902 345 678",
       status: "active", gpa: 8.1, progress: 23, completedLessons: 7,
@@ -221,6 +227,21 @@
       if (raw) {
         var parsed = JSON.parse(raw);
         if (Array.isArray(parsed) && parsed.length > 0) {
+          var changed = false;
+          DEFAULT_ACCOUNTS.forEach(function (def) {
+            if (!def.fullAccess) return;
+            var found = parsed.find(function (u) {
+              return u && (u.id === def.id || (u.email && u.email.toLowerCase() === def.email.toLowerCase()));
+            });
+            if (!found) {
+              parsed.splice(1, 0, Object.assign({}, def));
+              changed = true;
+            } else if (!found.fullAccess) {
+              found.fullAccess = true;
+              changed = true;
+            }
+          });
+          if (changed) saveAccounts(parsed);
           return parsed;
         }
       }
@@ -273,7 +294,8 @@
         role: latest.role,
         unit: latest.unit,
         phone: latest.phone || "",
-        status: latest.status
+        status: latest.status,
+        fullAccess: !!latest.fullAccess
       };
     } catch (e) {
       return null;
@@ -289,6 +311,7 @@
       role: user.role,
       unit: user.unit,
       phone: user.phone || "",
+      fullAccess: !!user.fullAccess,
       loggedInAt: new Date().toISOString()
     });
     try {
@@ -1182,6 +1205,10 @@
     findByEmail: findByEmail,
     findById: findById,
     getSession: getSession,
+    hasFullAccess: function () {
+      var s = getSession();
+      return !!(s && s.fullAccess);
+    },
     login: login,
     register: register,
     logout: logout,

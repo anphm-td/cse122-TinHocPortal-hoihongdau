@@ -380,6 +380,22 @@
     return Number((Math.log(n + 1) / Math.LN2).toFixed(2));
   }
 
+  function hasFullLessonAccess() {
+    try {
+      if (global.THPAuth && typeof global.THPAuth.getSession === "function") {
+        var s = global.THPAuth.getSession();
+        if (s && s.fullAccess) return true;
+      }
+      var raw = (global.sessionStorage && global.sessionStorage.getItem("thp_session_v2")) ||
+                (global.localStorage && global.localStorage.getItem("thp_session_v2"));
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && parsed.fullAccess) return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
   function getChapterStatus(chapterId, dagConfig, completedSetInput, exemptedSetInput) {
     var dag = normalizeDag(dagConfig);
     var node = dag[chapterId];
@@ -416,6 +432,16 @@
       };
     }
 
+    if (hasFullLessonAccess()) {
+      return {
+        chapterId: chapterId,
+        status: "ready",
+        unlocked: true,
+        missingPrereqs: [],
+        label: "Đã mở toàn bộ"
+      };
+    }
+
     var missing = (node.hard || []).filter(function (prereqId) {
       return !completed[prereqId] && !exempted[prereqId];
     });
@@ -448,9 +474,11 @@
     var completed = getCompletedChapterSet(completedSetInput);
     var exempted = getExemptedChapterSet(exemptedSetInput);
 
+    var fullAccess = hasFullLessonAccess();
     var ready = Object.keys(dag)
       .filter(function (id) {
         if (completed[id] || exempted[id]) return false;
+        if (fullAccess) return true;
         return (dag[id].hard || []).every(function (p) {
           return !!completed[p] || !!exempted[p];
         });
