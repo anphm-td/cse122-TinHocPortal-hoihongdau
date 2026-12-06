@@ -23,8 +23,8 @@ depth: "4.400m"
 
 # Bài 01: Tam giác bảo mật CIA và các mối đe dọa số
 
-🛡️ **TẦNG 4 • VỰC SÂU (4.000–6.000m) • 🐙 Bạch Tuộc Dumbo** | Chương 4 • An toàn & Bảo mật  
-⏱️ **Thời gian đọc:** 12 phút | 🤿 **Độ sâu trạm học:** 4.400m | 🔐 **Chủ đề:** An toàn & Bảo mật | ✅ **Điều kiện hoàn thành:** Đọc tối thiểu 12 phút & cuộn 90% bài học
+ **TẦNG 4 • VỰC SÂU (4.000–6.000m) • Bạch Tuộc Dumbo** | Chương 4 • An toàn & Bảo mật
+ **Thời gian đọc:** 12 phút | **Độ sâu trạm học:** 4.400m | **Chủ đề:** An toàn & Bảo mật | **Điều kiện hoàn thành:** Đọc tối thiểu 12 phút & cuộn 90% bài học
 
 ---
 
@@ -49,7 +49,7 @@ Sau khi học xong bài này, người học có thể:
 
 ## Liên tưởng đại dương
 
-Ở độ sâu **4.400m** của **Tầng Vực Sâu (Abyssal Zone)** — lãnh địa của **Bạch Tuộc Dumbo 🐙**, cột nước khổng lồ phía trên tạo ra áp suất hơn 440 kg trên mỗi xăng-ti-mét vuông vỏ tàu. Một con tàu lặn thám hiểm muốn sống sót và hoàn thành sứ mệnh khoa học phải giữ vững đồng thời ba điều kiện: khoang liên lạc không bị rò rỉ tín hiệu mật ra ngoài (**Tính bí mật**), cảm biến đo đạc áp suất không bị sai lệch thông số (**Tính toàn vẹn**), và hệ thống dưỡng khí cùng động cơ luôn sẵn sàng vận hành khi cần nổi lên (**Tính sẵn sàng**).
+Ở độ sâu **4.400m** của **Tầng Vực Sâu (Abyssal Zone)** — lãnh địa của **Bạch Tuộc Dumbo **, cột nước khổng lồ phía trên tạo ra áp suất hơn 440 kg trên mỗi xăng-ti-mét vuông vỏ tàu. Một con tàu lặn thám hiểm muốn sống sót và hoàn thành sứ mệnh khoa học phải giữ vững đồng thời ba điều kiện: khoang liên lạc không bị rò rỉ tín hiệu mật ra ngoài (**Tính bí mật**), cảm biến đo đạc áp suất không bị sai lệch thông số (**Tính toàn vẹn**), và hệ thống dưỡng khí cùng động cơ luôn sẵn sàng vận hành khi cần nổi lên (**Tính sẵn sàng**).
 
 Bên ngoài lớp kính cường lực dày hàng chục xăng-ti-mét kia là những loài ký sinh trùng biển sâu, vi khuẩn ăn mòn vỏ thép và những mối nguy hiểm ẩn mình trong bóng tối — giống hệt thế giới **phần mềm độc hại (Malware)** đang âm thầm rình rập mọi lỗ hổng hệ điều hành chưa vá trên chiếc laptop của bạn. Muốn gia cố vỏ tàu, trước hết bạn phải hiểu rõ kết cấu chịu lực của nó và nhận mặt từng kẻ thù dưới đáy biển.
 

@@ -15,7 +15,7 @@ depth: "80m"
 
 # Thực hành TH-W03: Dàn trang báo cáo và tạo mục lục tự động
 
-⏱️ **Thời lượng:** 45 phút | 🌊 **Độ sâu nhiệm vụ:** 80m | 🛠️ **Công cụ:** Word | 🔗 **Bài học liên quan:** Bài 01, Bài 02, Bài 03
+ **Thời lượng:** 45 phút | **Độ sâu nhiệm vụ:** 80m | **Công cụ:** Word | **Bài học liên quan:** Bài 01, Bài 02, Bài 03
 
 ---
 

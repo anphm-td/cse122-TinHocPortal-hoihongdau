@@ -13,13 +13,13 @@ type: "bai-thuc-hanh"
 
 # Thực hành TH-NET03: Tìm kiếm học thuật nâng cao và tổ chức không gian đám mây
 
-⏱️ **Thời lượng:** 35 phút | 🌊 **Độ sâu nhiệm vụ:** 4.000m | 🛠️ **Công cụ:** Google Search / Google Scholar + Google Drive hoặc OneDrive | 🔗 **Bài học liên quan:** [Bài 03](../lessons/ch3-03-he-thong-phan-giai-ten-mien-dns-va-giai-phau-url.md), [Bài 06](../lessons/ch3-06-dich-vu-dam-may-va-cong-tac-truc-tuyen.md)
+ **Thời lượng:** 35 phút | **Độ sâu nhiệm vụ:** 4.000m | **Công cụ:** Google Search / Google Scholar + Google Drive hoặc OneDrive | **Bài học liên quan:** [Bài 03](../lessons/ch3-03-he-thong-phan-giai-ten-mien-dns-va-giai-phau-url.md), [Bài 06](../lessons/ch3-06-dich-vu-dam-may-va-cong-tac-truc-tuyen.md)
 
 ---
 
 ## Bối cảnh nhiệm vụ đại dương
 
-Chúc mừng bạn đã chạm tới mốc `4.000m` — đáy của **Tầng Vực Tối**! Trước khi bước vào trận **Đấu Trùm Chương 3** cùng **Cá Cần Câu Vực Sâu 🐟** để lặn sang Tầng Vực Sâu (Chương 4), đoàn thám hiểm **TinHocPortal** cần thu thập gấp các báo cáo nghiên cứu khoa học chính thống từ các viện hải dương học và trường đại học uy tín, sau đó đồng bộ toàn bộ hồ sơ khảo sát lên kho lưu trữ đám mây chung của tàu mẹ. Nếu chỉ tìm kiếm bằng từ khóa thông thường, bạn sẽ bị nhấn chìm giữa hàng triệu kết quả quảng cáo và tin rác; còn nếu chia sẻ thư mục đám mây sai phân quyền, dữ liệu nghiên cứu quý giá có thể bị xóa nhầm chỉ sau một cú nhấp chuột! Nhiệm vụ này rèn luyện cho bạn kỹ năng dùng **"đèn pha sonar" Search Operators** để lọc tài liệu học thuật chuẩn xác và thiết lập **không gian cộng tác đám mây phân quyền chặt chẽ**.
+Chúc mừng bạn đã chạm tới mốc `4.000m` — đáy của **Tầng Vực Tối**! Trước khi bước vào trận **Đấu Trùm Chương 3** cùng **Cá Cần Câu Vực Sâu ** để lặn sang Tầng Vực Sâu (Chương 4), đoàn thám hiểm **TinHocPortal** cần thu thập gấp các báo cáo nghiên cứu khoa học chính thống từ các viện hải dương học và trường đại học uy tín, sau đó đồng bộ toàn bộ hồ sơ khảo sát lên kho lưu trữ đám mây chung của tàu mẹ. Nếu chỉ tìm kiếm bằng từ khóa thông thường, bạn sẽ bị nhấn chìm giữa hàng triệu kết quả quảng cáo và tin rác; còn nếu chia sẻ thư mục đám mây sai phân quyền, dữ liệu nghiên cứu quý giá có thể bị xóa nhầm chỉ sau một cú nhấp chuột! Nhiệm vụ này rèn luyện cho bạn kỹ năng dùng **"đèn pha sonar" Search Operators** để lọc tài liệu học thuật chuẩn xác và thiết lập **không gian cộng tác đám mây phân quyền chặt chẽ**.
 
 ---
 
@@ -174,8 +174,8 @@ Thay vì gõ những câu dài dòng tự nhiên, hãy luyện cách kết hợp
 ## Thử thách lặn sâu hơn (Nâng cao)
 
 1. **Truy tìm dữ liệu mở bằng toán tử `intitle:` và `inurl:`**: Hãy thử kết hợp `intitle:"tin học đại cương" filetype:pdf` để chỉ lọc những tệp PDF có cụm từ *"tin học đại cương"* nằm ngay trong **tiêu đề chính** của tài liệu, so sánh độ chính xác với khi không dùng `intitle:`.
-2. **Thiết lập Làm việc ngoại tuyến (`Offline Access`) khi tàu lặn mất sóng**: Tìm trong phần cài đặt của Google Drive (biểu tượng bánh răng ⚙️ → *Settings* → *Offline*) hoặc tính năng *Always keep on this device* của OneDrive để đánh dấu tệp quan trọng vẫn mở và chỉnh sửa được khi ngắt Wi-Fi, sau đó tự động đồng bộ lại ngay khi có mạng!
+2. **Thiết lập Làm việc ngoại tuyến (`Offline Access`) khi tàu lặn mất sóng**: Tìm trong phần cài đặt của Google Drive (biểu tượng bánh răng → *Settings* → *Offline*) hoặc tính năng *Always keep on this device* của OneDrive để đánh dấu tệp quan trọng vẫn mở và chỉnh sửa được khi ngắt Wi-Fi, sau đó tự động đồng bộ lại ngay khi có mạng!
 
 ---
 
-📍 **Điều hướng nhiệm vụ:** [⬅️ TH-NET02: Giải mã HTTP với DevTools](./TH-NET02.md) | [Ôn lại Bài 06: Dịch vụ đám mây](../lessons/ch3-06-dich-vu-dam-may-va-cong-tac-truc-tuyen.md) | [Về Tổng quan Chương 3 🏠](../chapters/ch3-readme.md)
+ **Điều hướng nhiệm vụ:** [TH-NET02: Giải mã HTTP với DevTools](./TH-NET02.md) | [Ôn lại Bài 06: Dịch vụ đám mây](../lessons/ch3-06-dich-vu-dam-may-va-cong-tac-truc-tuyen.md) | [Về Tổng quan Chương 3 ](../chapters/ch3-readme.md)

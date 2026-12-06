@@ -28,11 +28,11 @@ TinHocPortal tổ chức 5 chương CSE122 theo ẩn dụ **hành trình lặn t
 
 ```mermaid
 flowchart TD
-    Z1["Tầng 1 • Mặt Trời (0–200m)<br/>Chương 1: Tin học văn phòng<br/>Trùm: Cá Mập Trắng Lớn 🦈"]
-    Z2["Tầng 2 • Ánh Sáng Yếu (200–1.000m)<br/>Chương 2: Hệ điều hành & Máy tính<br/>Trùm: Mực Ma Cà Rồng 🦑"]
-    Z3["Tầng 3 • Vực Tối (1.000–4.000m)<br/>Chương 3: Mạng máy tính & Internet<br/>Trùm: Cá Cần Câu Vực Sâu 🐟"]
-    Z4["Tầng 4 • Vực Sâu (4.000–6.000m)<br/>Chương 4: An toàn & Bảo mật<br/>Trùm: Bạch Tuộc Dumbo 🐙"]
-    Z5["Tầng 5 • Rãnh Đại Dương (6.000–11.000m)<br/>Chương 5: Tư duy thuật toán<br/>Trùm: Cá Ốc Rãnh Mariana 🐌"]
+    Z1["Tầng 1 • Mặt Trời (0–200m)<br/>Chương 1: Tin học văn phòng<br/>Trùm: Cá Mập Trắng Lớn "]
+    Z2["Tầng 2 • Ánh Sáng Yếu (200–1.000m)<br/>Chương 2: Hệ điều hành & Máy tính<br/>Trùm: Mực Ma Cà Rồng "]
+    Z3["Tầng 3 • Vực Tối (1.000–4.000m)<br/>Chương 3: Mạng máy tính & Internet<br/>Trùm: Cá Cần Câu Vực Sâu "]
+    Z4["Tầng 4 • Vực Sâu (4.000–6.000m)<br/>Chương 4: An toàn & Bảo mật<br/>Trùm: Bạch Tuộc Dumbo "]
+    Z5["Tầng 5 • Rãnh Đại Dương (6.000–11.000m)<br/>Chương 5: Tư duy thuật toán<br/>Trùm: Cá Ốc Rãnh Mariana "]
     FIN["Chinh phục 11.000m<br/>Bài thi Tổng kết Cuối kỳ (quiz-final)<br/>25 câu trắc nghiệm + Capstone liên chương"]
 
     Z1 -->|"Đấu Trùm Ch1 ≥ 7/10"| Z2
@@ -44,11 +44,11 @@ flowchart TD
 
 | Chương | Tầng đại dương & Độ sâu | Sinh vật biểu tượng (Trùm) | Tầng Khoa học Máy tính | Cầu nối sư phạm | Trọng tâm kiến thức |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Chương 1 (`ch1`)** | **Tầng 1 • Mặt Trời (Sunlight)**<br/>`0–200m` | Cá Mập Trắng Lớn 🦈 | Tầng Ứng dụng (*Application Layer*) | Nơi ánh sáng và người dùng gặp nhau trực tiếp: soạn thảo, bảng tính và thuyết trình ở tầng ứng dụng bề mặt. | Word Styles & Mail Merge, Excel Hàm & Biểu đồ, PowerPoint, Email & Cloud |
-| **Chương 2 (`ch2`)** | **Tầng 2 • Ánh Sáng Yếu (Twilight)**<br/>`200–1.000m` | Mực Ma Cà Rồng 🦑 | Tầng Hệ thống & Phần cứng (*OS & Hardware*) | Lặn qua bề mặt ứng dụng để thấy CPU, RAM, hệ thống tệp và hệ điều hành điều phối tài nguyên bên dưới. | Kiến trúc Von Neumann, CPU & RAM, Tiến trình OS, Cây thư mục & Đường dẫn |
-| **Chương 3 (`ch3`)** | **Tầng 3 • Vực Tối (Midnight)**<br/>`1.000–4.000m` | Cá Cần Câu Vực Sâu 🐟 | Tầng Mạng & Internet (*Network Layer*) | Như hệ thống cáp quang ngầm xuyên đại dương: giải thích gói tin, địa chỉ IP, DNS và giao thức web toàn cầu. | Mô hình TCP/IP, Chuyển mạch gói, IPv4/IPv6 & Subnet, DNS & HTTP/HTTPS |
-| **Chương 4 (`ch4`)** | **Tầng 4 • Vực Sâu (Abyssal)**<br/>`4.000–6.000m` | Bạch Tuộc Dumbo 🐙 | Tầng An toàn & Bảo mật (*Security Layer*) | Dưới áp suất lớn của rủi ro mạng, dữ liệu cần lớp giáp bảo vệ: xác thực, mã hóa và phòng chống mã độc. | Tam giác CIA, Mật khẩu mạnh & 2FA, Mã hóa & TLS/SHA-256, Phishing & 3-2-1 |
-| **Chương 5 (`ch5`)** | **Tầng 5 • Rãnh Đại Dương (Hadal Trench)**<br/>`6.000–11.000m` | Cá Ốc Rãnh Mariana 🐌 | Tầng Lõi Thuật toán (*Algorithm Core*) | Đáy lõi sâu nhất của khoa học máy tính: phân rã bài toán, lưu đồ, cấu trúc điều khiển làm nền cho mọi phần mềm. | Phân rã bài toán, Lưu đồ & Mã giả, Rẽ nhánh & Vòng lặp, Tìm kiếm/Sắp xếp & Big-O |
+| **Chương 1 (`ch1`)** | **Tầng 1 • Mặt Trời (Sunlight)**<br/>`0–200m` | Cá Mập Trắng Lớn | Tầng Ứng dụng (*Application Layer*) | Nơi ánh sáng và người dùng gặp nhau trực tiếp: soạn thảo, bảng tính và thuyết trình ở tầng ứng dụng bề mặt. | Word Styles & Mail Merge, Excel Hàm & Biểu đồ, PowerPoint, Email & Cloud |
+| **Chương 2 (`ch2`)** | **Tầng 2 • Ánh Sáng Yếu (Twilight)**<br/>`200–1.000m` | Mực Ma Cà Rồng | Tầng Hệ thống & Phần cứng (*OS & Hardware*) | Lặn qua bề mặt ứng dụng để thấy CPU, RAM, hệ thống tệp và hệ điều hành điều phối tài nguyên bên dưới. | Kiến trúc Von Neumann, CPU & RAM, Tiến trình OS, Cây thư mục & Đường dẫn |
+| **Chương 3 (`ch3`)** | **Tầng 3 • Vực Tối (Midnight)**<br/>`1.000–4.000m` | Cá Cần Câu Vực Sâu | Tầng Mạng & Internet (*Network Layer*) | Như hệ thống cáp quang ngầm xuyên đại dương: giải thích gói tin, địa chỉ IP, DNS và giao thức web toàn cầu. | Mô hình TCP/IP, Chuyển mạch gói, IPv4/IPv6 & Subnet, DNS & HTTP/HTTPS |
+| **Chương 4 (`ch4`)** | **Tầng 4 • Vực Sâu (Abyssal)**<br/>`4.000–6.000m` | Bạch Tuộc Dumbo | Tầng An toàn & Bảo mật (*Security Layer*) | Dưới áp suất lớn của rủi ro mạng, dữ liệu cần lớp giáp bảo vệ: xác thực, mã hóa và phòng chống mã độc. | Tam giác CIA, Mật khẩu mạnh & 2FA, Mã hóa & TLS/SHA-256, Phishing & 3-2-1 |
+| **Chương 5 (`ch5`)** | **Tầng 5 • Rãnh Đại Dương (Hadal Trench)**<br/>`6.000–11.000m` | Cá Ốc Rãnh Mariana | Tầng Lõi Thuật toán (*Algorithm Core*) | Đáy lõi sâu nhất của khoa học máy tính: phân rã bài toán, lưu đồ, cấu trúc điều khiển làm nền cho mọi phần mềm. | Phân rã bài toán, Lưu đồ & Mã giả, Rẽ nhánh & Vòng lặp, Tìm kiếm/Sắp xếp & Big-O |
 
 ---
 
@@ -159,11 +159,11 @@ Mỗi bài thực hành gồm `4–5` bước hướng dẫn có cấu trúc, s�
 
 | Mã bài thi | Chương | Trùm đại dương | Ngân hàng câu hỏi | Số câu đề chuẩn | Thời gian | Điểm đạt | Mở khóa | Tệp nguồn |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| `quiz-ch1` | `ch1` | Cá Mập Trắng Lớn 🦈 (`100 HP`) | 15 câu (`Q-CH1-01..15`) | 10 câu | 15 phút | ≥ 7/10 | `ch2` | `ch1-quiz.json` |
-| `quiz-ch2` | `ch2` | Mực Ma Cà Rồng 🦑 (`100 HP`) | 15 câu (`Q-CH2-01..15`) | 10 câu | 15 phút | ≥ 7/10 | `ch3` | `ch2-quiz.json` |
-| `quiz-ch3` | `ch3` | Cá Cần Câu Vực Sâu 🐟 (`100 HP`) | 15 câu (`Q-CH3-01..15`) | 10 câu | 15 phút | ≥ 7/10 | `ch4` | `ch3-quiz.json` |
-| `quiz-ch4` | `ch4` | Bạch Tuộc Dumbo 🐙 (`100 HP`) | 15 câu (`Q-CH4-01..15`) | 10 câu | 15 phút | ≥ 7/10 | `ch5` | `ch4-quiz.json` |
-| `quiz-ch5` | `ch5` | Cá Ốc Rãnh Mariana 🐌 (`100 HP`) | 15 câu (`Q-CH5-01..15`) | 10 câu | 15 phút | ≥ 7/10 | `final-exam` | `ch5-quiz.json` |
+| `quiz-ch1` | `ch1` | Cá Mập Trắng Lớn (`100 HP`) | 15 câu (`Q-CH1-01..15`) | 10 câu | 15 phút | ≥ 7/10 | `ch2` | `ch1-quiz.json` |
+| `quiz-ch2` | `ch2` | Mực Ma Cà Rồng (`100 HP`) | 15 câu (`Q-CH2-01..15`) | 10 câu | 15 phút | ≥ 7/10 | `ch3` | `ch2-quiz.json` |
+| `quiz-ch3` | `ch3` | Cá Cần Câu Vực Sâu (`100 HP`) | 15 câu (`Q-CH3-01..15`) | 10 câu | 15 phút | ≥ 7/10 | `ch4` | `ch3-quiz.json` |
+| `quiz-ch4` | `ch4` | Bạch Tuộc Dumbo (`100 HP`) | 15 câu (`Q-CH4-01..15`) | 10 câu | 15 phút | ≥ 7/10 | `ch5` | `ch4-quiz.json` |
+| `quiz-ch5` | `ch5` | Cá Ốc Rãnh Mariana (`100 HP`) | 15 câu (`Q-CH5-01..15`) | 10 câu | 15 phút | ≥ 7/10 | `final-exam` | `ch5-quiz.json` |
 
 ### 6.2. Bài thi Tổng kết Cuối kỳ (`content/quizzes/final-exam.json`)
 
@@ -182,11 +182,11 @@ Mỗi bài thực hành gồm `4–5` bước hướng dẫn có cấu trúc, s�
 
 | Thành phần đánh giá | Trọng số điểm HP | Hình thức & Quy mô | CLO1 | CLO2 | CLO3 | CLO4 | CLO5 |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| **1. Chuyên cần & Bài giảng (31 bài)** | `10%` | Hoàn thành đọc lý thuyết, video & tự kiểm tra nhanh | ✓ | ✓ | ✓ | ✓ | ✓ |
-| **2. Thực hành theo chương (18 bài)** | `25%` | Nộp sản phẩm thực hành chấm theo Rubric 10 điểm (`TH-W01..TH-ALG03`) | ✓ (`7`) | ✓ (`3`) | ✓ (`3`) | ✓ (`2`) | ✓ (`3`) |
-| **3. Kiểm tra Đấu Trùm (5 chương)** | `25%` | 5 bài × 10 câu / 15 phút (Ngân hàng 75 câu, đạt ≥ 7/10) | ✓ (`quiz-ch1`) | ✓ (`quiz-ch2`) | ✓ (`quiz-ch3`) | ✓ (`quiz-ch4`) | ✓ (`quiz-ch5`) |
-| **4. Thi Tổng kết — Trắc nghiệm (60% CK)** | `24%` | `quiz-final`: 25 câu / 40 phút (`5` câu mỗi chương, đạt ≥ 18/25) | ✓ (`5` câu) | ✓ (`5` câu) | ✓ (`5` câu) | ✓ (`5` câu) | ✓ (`5` câu) |
-| **5. Thi Tổng kết — Capstone (40% CK)** | `16%` | Đề thực hành tổng hợp 3 nhiệm vụ liên chương (Rubric 10 điểm) | ✓ (NV1) | ✓ (NV2) | ✓ (NV2) | ✓ (NV2) | ✓ (NV3) |
+| **1. Chuyên cần & Bài giảng (31 bài)** | `10%` | Hoàn thành đọc lý thuyết, video & tự kiểm tra nhanh | Có | Có | Có | Có | Có |
+| **2. Thực hành theo chương (18 bài)** | `25%` | Nộp sản phẩm thực hành chấm theo Rubric 10 điểm (`TH-W01..TH-ALG03`) | (`7`) | (`3`) | (`3`) | (`2`) | (`3`) |
+| **3. Kiểm tra Đấu Trùm (5 chương)** | `25%` | 5 bài × 10 câu / 15 phút (Ngân hàng 75 câu, đạt ≥ 7/10) | (`quiz-ch1`) | (`quiz-ch2`) | (`quiz-ch3`) | (`quiz-ch4`) | (`quiz-ch5`) |
+| **4. Thi Tổng kết — Trắc nghiệm (60% CK)** | `24%` | `quiz-final`: 25 câu / 40 phút (`5` câu mỗi chương, đạt ≥ 18/25) | (`5` câu) | (`5` câu) | (`5` câu) | (`5` câu) | (`5` câu) |
+| **5. Thi Tổng kết — Capstone (40% CK)** | `16%` | Đề thực hành tổng hợp 3 nhiệm vụ liên chương (Rubric 10 điểm) | (NV1) | (NV2) | (NV2) | (NV2) | (NV3) |
 | **Tổng cộng** | **`100%`** | **Phủ toàn diện 5/5 chuẩn đầu ra** | **Đạt** | **Đạt** | **Đạt** | **Đạt** | **Đạt** |
 
 ---

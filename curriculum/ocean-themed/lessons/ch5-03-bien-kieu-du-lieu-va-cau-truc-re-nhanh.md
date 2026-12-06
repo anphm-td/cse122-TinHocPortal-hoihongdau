@@ -23,9 +23,9 @@ depth: "8.400m"
 
 # Bài 03: Biến, kiểu dữ liệu và cấu trúc rẽ nhánh
 
-🔮 **TẦNG 5 • RÃNH ĐẠI DƯƠNG (6.000–11.000m)** | Chương 5 • Tư duy thuật toán
+ **TẦNG 5 • RÃNH ĐẠI DƯƠNG (6.000–11.000m)** | Chương 5 • Tư duy thuật toán
 
-⏱️ **Thời gian đọc:** 12 phút | 🤿 **Độ sâu trạm học:** `8.400m` | 🧠 **Chủ đề:** Tư duy thuật toán | ✅ **Điều kiện hoàn thành:** Đọc tối thiểu 12 phút & cuộn 90% bài học
+ **Thời gian đọc:** 12 phút | **Độ sâu trạm học:** `8.400m` | **Chủ đề:** Tư duy thuật toán | **Điều kiện hoàn thành:** Đọc tối thiểu 12 phút & cuộn 90% bài học
 
 ---
 

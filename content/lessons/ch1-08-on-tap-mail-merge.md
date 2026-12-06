@@ -31,7 +31,7 @@ Mail Merge tạo nhiều thư mời từ một mẫu văn bản và một danh s
 
 ## Checklist ôn tập Chương 1 trước Đấu Trùm
 
-Trước khi bước vào thử thách **Đấu Trùm Cá Mập Trắng Lớn 🦈** (Tầng Mặt Trời 0–200m • 10 câu hỏi • 15 phút • đạt từ **7/10** để mở khóa **Chương 2**), hãy tự rà soát chuỗi kỹ năng liên kết **Word – Excel – PowerPoint – Cloud**:
+Trước khi bước vào thử thách **Đấu Trùm Cá Mập Trắng Lớn ** (Tầng Mặt Trời 0–200m • 10 câu hỏi • 15 phút • đạt từ **7/10** để mở khóa **Chương 2**), hãy tự rà soát chuỗi kỹ năng liên kết **Word – Excel – PowerPoint – Cloud**:
 
 | Mảng kỹ năng | Nội dung trọng tâm cần nắm chắc | Bài liên quan |
 | :--- | :--- | :--- |

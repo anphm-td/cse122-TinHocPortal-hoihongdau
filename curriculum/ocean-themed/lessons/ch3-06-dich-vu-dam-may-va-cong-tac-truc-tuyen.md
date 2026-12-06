@@ -23,7 +23,7 @@ depth: "4.000m"
 
 # Bài 06: Dịch vụ đám mây và cộng tác trực tuyến
 
-⏱️ **Thời gian đọc:** 10 phút | 🤿 **Độ sâu trạm học:** 4.000m | 📡 **Chủ đề:** Mạng & Internet | ✅ **Điều kiện hoàn thành:** Đọc tối thiểu 10 phút & cuộn 90% bài học
+ **Thời gian đọc:** 10 phút | **Độ sâu trạm học:** 4.000m | **Chủ đề:** Mạng & Internet | **Điều kiện hoàn thành:** Đọc tối thiểu 10 phút & cuộn 90% bài học
 
 ---
 
@@ -198,4 +198,4 @@ flowchart TD
 
 ---
 
-📍 **Điều hướng hành trình Vực Tối:** [⬅️ Bài 05: Công cụ chẩn đoán mạng](./ch3-05-cong-cu-chan-doan-mang-va-kiem-tra-ket-noi.md) | [🛠️ Bước vào TH-NET03: Tìm kiếm học thuật & Không gian đám mây (4.000m) ➡️](../practices/TH-NET03.md)
+ **Điều hướng hành trình Vực Tối:** [Bài 05: Công cụ chẩn đoán mạng](./ch3-05-cong-cu-chan-doan-mang-va-kiem-tra-ket-noi.md) | [Bước vào TH-NET03: Tìm kiếm học thuật & Không gian đám mây (4.000m) ](../practices/TH-NET03.md)

@@ -23,9 +23,9 @@ depth: "7.600m"
 
 # Bài 02: Biểu diễn thuật toán bằng giả mã và lưu đồ
 
-🔮 **TẦNG 5 • RÃNH ĐẠI DƯƠNG (6.000–11.000m)** | Chương 5 • Tư duy thuật toán
+ **TẦNG 5 • RÃNH ĐẠI DƯƠNG (6.000–11.000m)** | Chương 5 • Tư duy thuật toán
 
-⏱️ **Thời gian đọc:** 12 phút | 🤿 **Độ sâu trạm học:** `7.600m` | 🧠 **Chủ đề:** Tư duy thuật toán | ✅ **Điều kiện hoàn thành:** Đọc tối thiểu 12 phút & cuộn 90% bài học
+ **Thời gian đọc:** 12 phút | **Độ sâu trạm học:** `7.600m` | **Chủ đề:** Tư duy thuật toán | **Điều kiện hoàn thành:** Đọc tối thiểu 12 phút & cuộn 90% bài học
 
 ---
 

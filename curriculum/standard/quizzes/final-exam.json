@@ -29,7 +29,7 @@
       "bloomLevel": "Vận dụng",
       "question": "Một báo cáo tiểu luận dài 35 trang trong Word đã định dạng tiêu đề chương bằng cách bôi đậm thủ công cỡ 16pt và đặt chung một Section với trang bìa, khiến Automatic Table of Contents báo rỗng và số trang xuất hiện cả trên trang bìa. Cách xử lý đúng chuẩn nhất là gì?",
       "options": {
-        "A": "Lưu tệp dưới định dạng .doc cũ để Word tự nhận diện cỡ chữ 16pt làm mục lục.",
+        "A": "Lưu tệp dưới định dạng.doc cũ để Word tự nhận diện cỡ chữ 16pt làm mục lục.",
         "B": "Áp dụng Heading Styles (Heading 1, Heading 2...) cho tiêu đề rồi nhấn Update Table; đồng thời chèn Section Break (Next Page) sau trang bìa và tắt Link to Previous để đánh số trang riêng cho phần nội dung.",
         "C": "Bật Track Changes và chèn Page Break trước mỗi đoạn văn bản.",
         "D": "Gõ thủ công từng dòng mục lục và dùng phím dấu cách để căn số trang bên phải."
@@ -167,7 +167,7 @@
       "options": {
         "A": ".\\DuLieu\\mau.csv; ký tự `|` dùng để xóa vĩnh viễn tệp tin.",
         "B": "..\\..\\DuLieu\\mau.csv; ký tự `|` chuyển đầu ra chuẩn (stdout) của lệnh phía trước làm đầu vào (stdin) cho lệnh phía sau.",
-        "C": "..\\DuLieu\\mau.csv; ký tự `|` dùng để nén thư mục thành định dạng .zip.",
+        "C": "..\\DuLieu\\mau.csv; ký tự `|` dùng để nén thư mục thành định dạng.zip.",
         "D": "\\DuLieu\\mau.csv; ký tự `|` chạy song song hai hệ điều hành cùng lúc."
       },
       "correct": "B",
@@ -401,7 +401,7 @@
       "topic": "Dò vết vòng lặp (Trace Table) với điều kiện lọc",
       "difficulty": "medium",
       "bloomLevel": "Vận dụng",
-      "question": "Cho danh sách điểm A = [6, 9, 4, 8, 7] và đoạn giả mã:\n  dem = 0; tong = 0\n  Với mỗi x trong A:\n    Nếu x >= 7 thì:\n      dem = dem + 1\n      tong = tong + x\nSau khi vòng lặp kết thúc, cặp giá trị (dem, tong) bằng bao nhiêu?",
+      "question": "Cho danh sách điểm A = [6, 9, 4, 8, 7] và đoạn giả mã:\n dem = 0; tong = 0\n Với mỗi x trong A:\n Nếu x >= 7 thì:\n dem = dem + 1\n tong = tong + x\nSau khi vòng lặp kết thúc, cặp giá trị (dem, tong) bằng bao nhiêu?",
       "options": {
         "A": "(3, 24)",
         "B": "(4, 30)",
@@ -486,7 +486,7 @@
       "CSE122_Academic_<MSSV>/02_System_Net_Sec/cli-log.txt",
       "CSE122_Academic_<MSSV>/02_System_Net_Sec/network-diagnostics.txt",
       "CSE122_Academic_<MSSV>/02_System_Net_Sec/backup-plan-321.md",
-      "CSE122_Academic_<MSSV>/03_Algorithm/thuat-toan-hoc-vu.md (hoặc .pdf kèm lưu đồ, Python, Trace Table & Test Cases)",
+      "CSE122_Academic_<MSSV>/03_Algorithm/thuat-toan-hoc-vu.md (hoặc.pdf kèm lưu đồ, Python, Trace Table & Test Cases)",
       "CSE122_Academic_<MSSV>.zip và tệp checksum-sha256.txt"
     ],
     "rubric": [
@@ -507,7 +507,7 @@
         "points": 1.0
       },
       {
-        "criterion": "Tạo và đối chiếu đúng mã băm SHA-256 cho tệp .zip; kế hoạch sao lưu 3-2-1 đầy đủ, chống được Ransomware",
+        "criterion": "Tạo và đối chiếu đúng mã băm SHA-256 cho tệp.zip; kế hoạch sao lưu 3-2-1 đầy đủ, chống được Ransomware",
         "points": 1.5
       },
       {

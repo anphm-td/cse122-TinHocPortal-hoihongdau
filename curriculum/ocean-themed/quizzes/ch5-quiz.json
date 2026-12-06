@@ -5,7 +5,7 @@
   "title": "Kiểm tra cuối chương 5 • Tư duy thuật toán",
   "boss": {
     "name": "Cá Ốc Rãnh Mariana",
-    "icon": "🐌",
+    "icon": "",
     "tierLabel": "Trùm tầng Rãnh Đại Dương • 6.000–11.000m",
     "maxHp": 100,
     "damagePerCorrect": 10,
@@ -155,7 +155,7 @@
       "difficulty": "medium",
       "bloomLevel": "Phân tích",
       "inDefaultExam": true,
-      "question": "Xét đoạn giả mã:\n`i = 1; S = 0`\n`WHILE i <= 5 DO`\n`  S = S + i`\n`  i = i + 2`\n`ENDWHILE`\nSau khi vòng lặp kết thúc, giá trị của cặp `(i, S)` là bao nhiêu?",
+      "question": "Xét đoạn giả mã:\n`i = 1; S = 0`\n`WHILE i <= 5 DO`\n` S = S + i`\n` i = i + 2`\n`ENDWHILE`\nSau khi vòng lặp kết thúc, giá trị của cặp `(i, S)` là bao nhiêu?",
       "options": {
         "A": "`i = 5, S = 9`",
         "B": "`i = 7, S = 9`",

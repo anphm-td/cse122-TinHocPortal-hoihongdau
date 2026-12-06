@@ -23,8 +23,8 @@ depth: "4.800m"
 
 # Bài 02: Tấn công lừa đảo Phishing và kỹ nghệ xã hội
 
-🛡️ **TẦNG 4 • VỰC SÂU (4.000–6.000m) • 🐙 Bạch Tuộc Dumbo** | Chương 4 • An toàn & Bảo mật  
-⏱️ **Thời gian đọc:** 12 phút | 🤿 **Độ sâu trạm học:** 4.800m | 🔐 **Chủ đề:** An toàn & Bảo mật | ✅ **Điều kiện hoàn thành:** Đọc tối thiểu 12 phút & cuộn 90% bài học
+ **TẦNG 4 • VỰC SÂU (4.000–6.000m) • Bạch Tuộc Dumbo** | Chương 4 • An toàn & Bảo mật
+ **Thời gian đọc:** 12 phút | **Độ sâu trạm học:** 4.800m | **Chủ đề:** An toàn & Bảo mật | **Điều kiện hoàn thành:** Đọc tối thiểu 12 phút & cuộn 90% bài học
 
 ---
 
@@ -49,7 +49,7 @@ Sau khi học xong bài này, người học có thể:
 
 ## Liên tưởng đại dương
 
-Giữa bóng tối đặc quánh ở độ sâu **4.800m** của **Tầng Vực Sâu** — vùng lãnh địa của **Bạch Tuộc Dumbo 🐙**, tầm nhìn của tàu lặn gần như bằng không và mọi quyết định đều phải dựa vào tín hiệu cảm biến. Nhiều sinh vật săn mồi biển sâu lợi dụng màn đêm này bằng cách phát ra những xung ánh sáng sinh học dịu nhẹ giả dạng tín hiệu đèn dẫn đường hoặc mồi thức ăn. Nếu hoa tiêu tàu lặn chỉ tin vào mắt thường mà không đối chiếu tọa độ trên radar chuẩn, con tàu rất dễ bị dẫn dụ lạc hướng vào vùng nguy hiểm.
+Giữa bóng tối đặc quánh ở độ sâu **4.800m** của **Tầng Vực Sâu** — vùng lãnh địa của **Bạch Tuộc Dumbo **, tầm nhìn của tàu lặn gần như bằng không và mọi quyết định đều phải dựa vào tín hiệu cảm biến. Nhiều sinh vật săn mồi biển sâu lợi dụng màn đêm này bằng cách phát ra những xung ánh sáng sinh học dịu nhẹ giả dạng tín hiệu đèn dẫn đường hoặc mồi thức ăn. Nếu hoa tiêu tàu lặn chỉ tin vào mắt thường mà không đối chiếu tọa độ trên radar chuẩn, con tàu rất dễ bị dẫn dụ lạc hướng vào vùng nguy hiểm.
 
 Trên không gian mạng, ngay cả khi máy tính của bạn được cập nhật bản vá mới nhất và bật tường lửa kiên cố nhất, tin tặc vẫn có thể chiếm đoạt tài khoản mà không cần viết một dòng mã khai thác lỗ hổng phần cứng nào. Chúng chỉ cần tung ra một "tín hiệu phát quang giả mạo" — một email báo *"Cảnh báo đình chỉ học vụ khẩn cấp"* hay tin nhắn *"Tài khoản ngân hàng của bạn bị trừ 8.500.000đ"* — để chính bạn tự tay gõ mật khẩu và mã OTP dâng cho chúng. Đó chính là **Phishing** (Tấn công lừa đảo) và **Social Engineering** (Kỹ nghệ xã hội).
 

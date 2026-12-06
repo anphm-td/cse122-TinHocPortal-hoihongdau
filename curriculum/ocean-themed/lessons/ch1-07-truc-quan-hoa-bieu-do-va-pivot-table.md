@@ -23,7 +23,7 @@ depth: "170m"
 
 # Bài 07: Trực quan hóa biểu đồ và Pivot Table
 
-⏱️ **Thời gian đọc:** 12 phút | 🤿 **Độ sâu trạm học:** 170m | 🏷️ **Công cụ:** Excel | ✅ **Điều kiện hoàn thành:** Đọc tối thiểu 12 phút & cuộn 90% bài học
+ **Thời gian đọc:** 12 phút | **Độ sâu trạm học:** 170m | **Công cụ:** Excel | **Điều kiện hoàn thành:** Đọc tối thiểu 12 phút & cuộn 90% bài học
 
 ---
 
@@ -83,7 +83,7 @@ Nằm ngay tại thẻ **Home** → **Conditional Formatting**, tính năng này
 | **Top/Bottom Rules** | Tô màu `Top 10 Items`, `Top 10%`, `Above Average`. | Làm nổi bật 3 trạm đo có lượng oxy hòa tan cao nhất khu vực. |
 | **Data Bars** | Vẽ thanh biểu đồ ngang trực tiếp bên trong từng ô số liệu tương ứng độ lớn. | So sánh trực quan kinh phí hoặc tiến độ hoàn thành `%` ngay trên bảng số. |
 | **Color Scales** | Phủ dải màu chuyển sắc (*Heatmap* 2 hoặc 3 màu: Xanh – Vàng – Đỏ). | Bản đồ nhiệt độ nước biển hoặc ma trận doanh thu theo 12 tháng. |
-| **Icon Sets** | Gắn biểu tượng đèn giao thông `🟢 🟡 🔴` hoặc mũi tên xu hướng `⬆️ ➡️ ⬇️`. | Báo cáo KPI, trạng thái an toàn thiết bị lặn. |
+| **Icon Sets** | Gắn biểu tượng đèn giao thông (Xanh / Vàng / Đỏ) hoặc mũi tên xu hướng (Tăng / Ngang / Giảm). | Báo cáo KPI, trạng thái an toàn thiết bị lặn. |
 
 *(Khi muốn chỉnh sửa hoặc xóa bỏ luật tô màu đã tạo, hãy vào `Conditional Formatting → Manage Rules...` hoặc `Clear Rules`).*
 

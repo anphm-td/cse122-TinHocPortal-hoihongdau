@@ -15,7 +15,7 @@ depth: "200m"
 
 # Thực hành TH-P01: Xây dựng bộ Slide bảo vệ dự án với Slide Master
 
-⏱️ **Thời lượng:** 45 phút | 🌊 **Độ sâu nhiệm vụ:** 200m | 🛠️ **Công cụ:** PowerPoint | 🔗 **Bài học liên quan:** Bài 08
+ **Thời lượng:** 45 phút | **Độ sâu nhiệm vụ:** 200m | **Công cụ:** PowerPoint | **Bài học liên quan:** Bài 08
 
 ---
 

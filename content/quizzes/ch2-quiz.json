@@ -5,7 +5,7 @@
   "title": "Kiểm tra cuối chương 2 • Hệ điều hành & Máy tính",
   "boss": {
     "name": "Mực Ma Cà Rồng",
-    "icon": "🦑",
+    "icon": "",
     "tierLabel": "Trùm tầng Ánh Sáng Yếu • 200–1.000m",
     "maxHp": 100,
     "damagePerCorrect": 10,
@@ -209,7 +209,7 @@
       "difficulty": "medium",
       "bloomLevel": "Vận dụng",
       "inDefaultExam": true,
-      "question": "Trên Windows, giả sử thư mục làm việc hiện tại của bạn là C:\\CSE122\\Chuong2\\ThucHanh. Đường dẫn tương đối ..\\LyThuyet\\Bai04.md trỏ tới tệp nào sau đây?",
+      "question": "Trên Windows, giả sử thư mục làm việc hiện tại của bạn là C:\\CSE122\\Chuong2\\ThucHanh. Đường dẫn tương đối..\\LyThuyet\\Bai04.md trỏ tới tệp nào sau đây?",
       "options": {
         "A": "C:\\CSE122\\Chuong2\\LyThuyet\\Bai04.md",
         "B": "C:\\CSE122\\LyThuyet\\Bai04.md",
@@ -253,7 +253,7 @@
         "D": "Cấu trúc dữ liệu bên trong vẫn là tệp Word nên trình đọc PDF sẽ báo lỗi không mở được; muốn đổi định dạng phải dùng Export / Save As PDF."
       },
       "correct": "D",
-      "explanation": "Phần mở rộng chỉ báo cho hệ điều hành biết nên gọi ứng dụng nào để mở tệp, hoàn toàn không biến đổi cấu trúc nhị phân bên trong. Đổi đuôi thủ công từ .docx sang .pdf sẽ làm phần mềm PDF báo hỏng tệp."
+      "explanation": "Phần mở rộng chỉ báo cho hệ điều hành biết nên gọi ứng dụng nào để mở tệp, hoàn toàn không biến đổi cấu trúc nhị phân bên trong. Đổi đuôi thủ công từ.docx sang.pdf sẽ làm phần mềm PDF báo hỏng tệp."
     },
     {
       "id": "Q-CH2-14",

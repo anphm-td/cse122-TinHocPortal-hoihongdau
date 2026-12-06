@@ -23,7 +23,7 @@ depth: "1.500m"
 
 # Bài 01: Tổng quan mạng máy tính và thiết bị kết nối
 
-⏱️ **Thời gian đọc:** 10 phút | 🤿 **Độ sâu trạm học:** 1.500m | 📡 **Chủ đề:** Mạng & Internet | ✅ **Điều kiện hoàn thành:** Đọc tối thiểu 10 phút & cuộn 90% bài học
+ **Thời gian đọc:** 10 phút | **Độ sâu trạm học:** 1.500m | **Chủ đề:** Mạng & Internet | **Điều kiện hoàn thành:** Đọc tối thiểu 10 phút & cuộn 90% bài học
 
 ---
 
@@ -208,4 +208,4 @@ Việt Nam kết nối Internet quốc tế chủ yếu qua các tuyến cáp qu
 
 ---
 
-📍 **Điều hướng hành trình Vực Tối:** [⬅️ Quay lại Tổng quan Chương 3](../chapters/ch3-readme.md) | [Tiếp tục lặn xuống 2.000m: Bài 02 – Mô hình TCP/IP và địa chỉ IP ➡️](./ch3-02-mo-hinh-tcp-ip-va-dia-chi-ip.md)
+ **Điều hướng hành trình Vực Tối:** [Quay lại Tổng quan Chương 3](../chapters/ch3-readme.md) | [Tiếp tục lặn xuống 2.000m: Bài 02 – Mô hình TCP/IP và địa chỉ IP ](./ch3-02-mo-hinh-tcp-ip-va-dia-chi-ip.md)

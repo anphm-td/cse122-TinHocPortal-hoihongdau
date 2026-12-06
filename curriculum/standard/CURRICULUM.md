@@ -180,11 +180,11 @@ Mỗi bài thực hành gồm tệp hướng dẫn đầy đủ (`practices/TH-*
 
 | Thành phần đánh giá | Trọng số HP | Quy mô & Hình thức | CLO1 | CLO2 | CLO3 | CLO4 | CLO5 |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| **1. Chuyên cần & Tự học bài giảng (31 bài)** | `10%` | Hoàn thành đọc lý thuyết & câu hỏi tự kiểm tra cuối bài | ✓ | ✓ | ✓ | ✓ | ✓ |
-| **2. Thực hành theo chương (18 bài)** | `25%` | Nộp sản phẩm thực hành chấm theo Rubric 10 điểm (`TH-W01..TH-ALG03`) | ✓ (7) | ✓ (3) | ✓ (3) | ✓ (2) | ✓ (3) |
-| **3. Kiểm tra cuối chương (5 chương)** | `25%` | 5 bài × 10 câu / 15 phút (Ngân hàng 75 câu, đạt ≥ 7/10) | ✓ | ✓ | ✓ | ✓ | ✓ |
-| **4. Thi Tổng kết — Trắc nghiệm (60% CK)** | `24%` | `quiz-final`: 25 câu / 40 phút (5 câu/chương, đạt ≥ 18/25) | ✓ (5) | ✓ (5) | ✓ (5) | ✓ (5) | ✓ (5) |
-| **5. Thi Tổng kết — Capstone (40% CK)** | `16%` | `TH-FINAL-01`: 3 nhiệm vụ tích hợp liên chương (Rubric 10 điểm) | ✓ (NV1) | ✓ (NV2) | ✓ (NV2) | ✓ (NV2) | ✓ (NV3) |
+| **1. Chuyên cần & Tự học bài giảng (31 bài)** | `10%` | Hoàn thành đọc lý thuyết & câu hỏi tự kiểm tra cuối bài | Có | Có | Có | Có | Có |
+| **2. Thực hành theo chương (18 bài)** | `25%` | Nộp sản phẩm thực hành chấm theo Rubric 10 điểm (`TH-W01..TH-ALG03`) | (7) | (3) | (3) | (2) | (3) |
+| **3. Kiểm tra cuối chương (5 chương)** | `25%` | 5 bài × 10 câu / 15 phút (Ngân hàng 75 câu, đạt ≥ 7/10) | Có | Có | Có | Có | Có |
+| **4. Thi Tổng kết — Trắc nghiệm (60% CK)** | `24%` | `quiz-final`: 25 câu / 40 phút (5 câu/chương, đạt ≥ 18/25) | (5) | (5) | (5) | (5) | (5) |
+| **5. Thi Tổng kết — Capstone (40% CK)** | `16%` | `TH-FINAL-01`: 3 nhiệm vụ tích hợp liên chương (Rubric 10 điểm) | (NV1) | (NV2) | (NV2) | (NV2) | (NV3) |
 | **Tổng cộng** | **`100%`** | **Đáp ứng toàn diện 5/5 chuẩn đầu ra** | **Đạt** | **Đạt** | **Đạt** | **Đạt** | **Đạt** |
 
 ---
@@ -211,6 +211,6 @@ Phiên bản chuẩn học thuật (`standard`) tích hợp đồng bộ khung s
 2. **Hiệu chuẩn 2 trục chống Ảo giác hiểu bài:** Đối chiếu đồng thời *Độ tự tin chủ quan (1–5)* và *Kết quả thực chứng* để phân loại 4 trạng thái (*Thành thạo đã hiệu chuẩn*, *Ảo giác hiểu bài*, *Thành thạo còn mong manh*, *Khoảng trống đã nhận diện*). Các câu trả lời **Tự tin cao (≥ 4/5) nhưng Sai** được tự động lưu vào *Nhật ký Học tập* và ưu tiên nhắc ôn tập sau `1` ngày (`T+1d`).
 3. **Điểm gãy ví dụ trực quan → Notional Machine:** Mỗi bài giảng trong 31 bài đều cung cấp bản đối chiếu giữa mô hình trực giác ban đầu, tình huống biên khiến mô hình đó sai lệch (ví dụ sai thứ tự nhánh `IF`, vỡ bảng mã `UTF-8`, nhầm ổ khóa HTTPS với uy tín nội dung, lỗi biên `Off-by-one`) và mô hình hoạt động chính xác của hệ thống máy tính.
 4. **Đồ thị ràng buộc tiền đề (DAG), Kiểm tra Miễn trừ 3 phút & Tự tạo Lộ trình Cá nhân:**
-   - 5 chương được tổ chức trên đồ thị phụ thuộc (`hardGates`, `max fan-in ≤ 2`, Chương 1 mở mặc định) với 3 trạng thái rõ ràng (`🔒 Đang khóa`, `🟢 Sẵn sàng`, `✅ Đã xong`) cùng 3 tuyến học gợi ý (`Lộ trình Toàn khóa`, `Tuyến Ứng dụng & Hệ điều hành`, `Tuyến Mạng & An toàn Thông tin`).
-   - Sinh viên có thể chọn chương mục tiêu để hệ thống tự dựng lộ trình học tối thiểu hợp lệ; người học đã có kiến thức nền tảng vững ở chương trước có thể làm bài **Kiểm tra Miễn trừ Tiền đề 3 phút** (`ch2`..`ch5`, gồm `2` câu *Predict* + `1` câu *Quick-Fix*, đạt `≥ 80%`) để nhận xác nhận **`⚡ Miễn trừ có xác thực`** và mở học ngay chương đích.
+   - 5 chương được tổ chức trên đồ thị phụ thuộc (`hardGates`, `max fan-in ≤ 2`, Chương 1 mở mặc định) với 3 trạng thái rõ ràng (` Đang khóa`, ` Sẵn sàng`, ` Đã xong`) cùng 3 tuyến học gợi ý (`Lộ trình Toàn khóa`, `Tuyến Ứng dụng & Hệ điều hành`, `Tuyến Mạng & An toàn Thông tin`).
+   - Sinh viên có thể chọn chương mục tiêu để hệ thống tự dựng lộ trình học tối thiểu hợp lệ; người học đã có kiến thức nền tảng vững ở chương trước có thể làm bài **Kiểm tra Miễn trừ Tiền đề 3 phút** (`ch2`..`ch5`, gồm `2` câu *Predict* + `1` câu *Quick-Fix*, đạt `≥ 80%`) để nhận xác nhận **` Miễn trừ có xác thực`** và mở học ngay chương đích.
 5. **Nhật ký Học tập & Ôn tập ngắt quãng `1–3–7–21` ngày:** Theo dõi độ bền trí nhớ theo công thức $R(t) = e^{-t/S}$; khi $R(t) < 0{,}75$, hệ thống hiển thị lời nhắc ôn tập bằng bài toán chuyển giao (*Transfer Prompt*) hoàn toàn mới mà không khóa tiến độ đã hoàn thành.

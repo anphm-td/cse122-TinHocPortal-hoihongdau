@@ -28,7 +28,7 @@
       "bloomLevel": "Vận dụng",
       "question": "Một báo cáo dài 35 trang trong Word đã định dạng tiêu đề chương bằng cách bôi đậm thủ công và tăng cỡ chữ lên 16pt, nhưng khi chèn Automatic Table of Contents thì Word báo không tìm thấy mục nào. Nguyên nhân gốc rễ và cách sửa nhanh nhất là gì?",
       "options": {
-        "A": "Word chỉ lập mục lục khi tệp được lưu dưới định dạng .doc thay vì .docx.",
+        "A": "Word chỉ lập mục lục khi tệp được lưu dưới định dạng.doc thay vì.docx.",
         "B": "Các tiêu đề chưa được gán Heading Styles (Heading 1, Heading 2...); cần áp dụng Heading Styles rồi nhấn Update Table.",
         "C": "Chưa bật chế độ Track Changes trước khi chèn mục lục tự động.",
         "D": "Cần chèn Page Break trước mỗi tiêu đề chương thì mục lục mới tự nhận diện."
@@ -400,7 +400,7 @@
       "topic": "Dò vết vòng lặp (Trace Table)",
       "difficulty": "medium",
       "bloomLevel": "Vận dụng",
-      "question": "Cho danh sách điểm A = [6, 9, 4, 8, 7] và đoạn mã giả:\n  count = 0; tong = 0\n  Với mỗi x trong A:\n    Nếu x >= 7 thì:\n      count = count + 1\n      tong = tong + x\nSau khi vòng lặp kết thúc, giá trị của cặp (count, tong) là bao nhiêu?",
+      "question": "Cho danh sách điểm A = [6, 9, 4, 8, 7] và đoạn mã giả:\n count = 0; tong = 0\n Với mỗi x trong A:\n Nếu x >= 7 thì:\n count = count + 1\n tong = tong + x\nSau khi vòng lặp kết thúc, giá trị của cặp (count, tong) là bao nhiêu?",
       "options": {
         "A": "(3, 24)",
         "B": "(4, 30)",
@@ -467,7 +467,7 @@
           "ch4"
         ],
         "title": "Nhiệm vụ 2 • Cây thư mục chuẩn, Chẩn đoán mạng & Bảo mật 3-2-1 / SHA-256",
-        "instruction": "Tổ chức toàn bộ sản phẩm trong cây thư mục CSE122_Final_<MSSV> gồm 3 thư mục con: 01_Office, 02_Network_Security, 03_Algorithm (ghi chú ví dụ 1 đường dẫn tuyệt đối và 1 đường dẫn tương đối). Mở PowerShell/Command Prompt chạy các lệnh ipconfig, ping 8.8.8.8 -n 4 và nslookup google.com rồi lưu kết quả vào tệp 02_Network_Security/network-check.txt. Nén toàn bộ thư mục bài làm thành tệp .zip, tạo mã băm SHA-256 (Get-FileHash) lưu vào checksum-sha256.txt và viết bảng kế hoạch sao lưu bài làm theo quy tắc 3-2-1 trong backup-plan-321.md."
+        "instruction": "Tổ chức toàn bộ sản phẩm trong cây thư mục CSE122_Final_<MSSV> gồm 3 thư mục con: 01_Office, 02_Network_Security, 03_Algorithm (ghi chú ví dụ 1 đường dẫn tuyệt đối và 1 đường dẫn tương đối). Mở PowerShell/Command Prompt chạy các lệnh ipconfig, ping 8.8.8.8 -n 4 và nslookup google.com rồi lưu kết quả vào tệp 02_Network_Security/network-check.txt. Nén toàn bộ thư mục bài làm thành tệp.zip, tạo mã băm SHA-256 (Get-FileHash) lưu vào checksum-sha256.txt và viết bảng kế hoạch sao lưu bài làm theo quy tắc 3-2-1 trong backup-plan-321.md."
       },
       {
         "order": 3,
@@ -484,7 +484,7 @@
       "CSE122_Final_<MSSV>/01_Office/phieu-bao-ket-qua.docx",
       "CSE122_Final_<MSSV>/02_Network_Security/network-check.txt",
       "CSE122_Final_<MSSV>/02_Network_Security/backup-plan-321.md",
-      "CSE122_Final_<MSSV>/03_Algorithm/thuat-toan-bang-diem.pdf (hoặc .md kèm ảnh lưu đồ & Trace Table)",
+      "CSE122_Final_<MSSV>/03_Algorithm/thuat-toan-bang-diem.pdf (hoặc.md kèm ảnh lưu đồ & Trace Table)",
       "CSE122_Final_<MSSV>.zip và tệp checksum-sha256.txt"
     ],
     "rubric": [
@@ -505,7 +505,7 @@
         "points": 1.0
       },
       {
-        "criterion": "Tạo và đối chiếu đúng mã băm SHA-256 cho gói .zip; kế hoạch sao lưu 3-2-1 khả thi và phòng được Ransomware",
+        "criterion": "Tạo và đối chiếu đúng mã băm SHA-256 cho gói.zip; kế hoạch sao lưu 3-2-1 khả thi và phòng được Ransomware",
         "points": 1.5
       },
       {

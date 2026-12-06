@@ -16,8 +16,8 @@ type: "bai-thuc-hanh"
 
 # Thực hành TH-OS03: Tự động hóa thao tác tệp tin bằng dòng lệnh (CLI)
 
-🤿 **NHIỆM VỤ THÁM HIỂM • TẦNG 2: ÁNH SÁNG YẾU (200–1.000m)** | Chương 2 • Hệ điều hành & Máy tính  
-⏱️ **Thời lượng:** 45 phút | 🌊 **Độ sâu nhiệm vụ:** 1.000m | 🛠️ **Công cụ:** Windows PowerShell (Windows Terminal) hoặc Bash/Zsh Terminal (macOS/Linux) | 🔗 **Bài học liên quan:** `ch2-04`, `ch2-05`
+ **NHIỆM VỤ THÁM HIỂM • TẦNG 2: ÁNH SÁNG YẾU (200–1.000m)** | Chương 2 • Hệ điều hành & Máy tính
+ **Thời lượng:** 45 phút | **Độ sâu nhiệm vụ:** 1.000m | **Công cụ:** Windows PowerShell (Windows Terminal) hoặc Bash/Zsh Terminal (macOS/Linux) | **Bài học liên quan:** `ch2-04`, `ch2-05`
 
 ---
 

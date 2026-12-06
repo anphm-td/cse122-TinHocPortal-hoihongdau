@@ -23,8 +23,8 @@ depth: "440m"
 
 # Bài 02: Hệ đếm nhị phân và biểu diễn thông tin
 
-🦑 **TẦNG 2 • ÁNH SÁNG YẾU (200–1.000m)** | Chương 2 • Hệ điều hành & Máy tính  
-⏱️ **Thời gian đọc:** 15 phút | 🤿 **Độ sâu trạm học:** 440m | 🖥️ **Chủ đề:** Hệ điều hành & Máy tính | ✅ **Điều kiện hoàn thành:** Đọc tối thiểu 15 phút & cuộn 90% bài học
+ **TẦNG 2 • ÁNH SÁNG YẾU (200–1.000m)** | Chương 2 • Hệ điều hành & Máy tính
+ **Thời gian đọc:** 15 phút | **Độ sâu trạm học:** 440m | **Chủ đề:** Hệ điều hành & Máy tính | **Điều kiện hoàn thành:** Đọc tối thiểu 15 phút & cuộn 90% bài học
 
 ---
 
@@ -111,14 +111,14 @@ Máy tính không lưu "chữ A" mà lưu một con số nguyên đại diện c
 1. **Bảng mã ASCII (*American Standard Code for Information Interchange*):**
    - Ra đời thập niên 1960, sử dụng **7 bit** (thường đặt trong 1 Byte) để mã hóa `2⁷ = 128` ký tự tiếng Anh cơ bản, chữ số và ký tự điều khiển.
    - Ví dụ kinh điển: Chữ `'A'` có mã thập phân `65` (`01000001`), chữ `'a'` là `97` (`01100001`), chữ số `'0'` là `48` (`00110000`), dấu cách Space là `32`.
-   - *Hạn chế:* 128 hay mở rộng lên 256 vị trí (Extended ASCII) hoàn toàn không đủ chỗ cho tiếng Việt có dấu, chữ Hán, chữ Nhật, chữ Ả Rập hay các biểu tượng Emoji `🦑`. Trước đây Việt Nam từng phải dùng nhiều bảng mã cục bộ khác nhau như `TCVN3`, `VNI Windows`, dẫn đến tình trạng mang văn bản sang máy khác bị biến dạng chữ.
+   - *Hạn chế:* 128 hay mở rộng lên 256 vị trí (Extended ASCII) hoàn toàn không đủ chỗ cho tiếng Việt có dấu, chữ Hán, chữ Nhật, chữ Ả Rập hay các biểu tượng Emoji ``. Trước đây Việt Nam từng phải dùng nhiều bảng mã cục bộ khác nhau như `TCVN3`, `VNI Windows`, dẫn đến tình trạng mang văn bản sang máy khác bị biến dạng chữ.
 
 2. **Unicode và phương thức mã hóa `UTF-8`:**
    - **Unicode** là bộ quy chuẩn thống nhất toàn cầu gán cho mỗi ký tự của mọi ngôn ngữ trên thế giới (kể cả ký hiệu toán học và Emoji) một mã định danh duy nhất gọi là *Code Point* (hiện hỗ trợ hơn 149.000 ký tự).
    - **`UTF-8` (*8-bit Unicode Transformation Format*)** là cách lưu trữ Unicode phổ biến nhất trên hơn 98% trang web hiện nay nhờ cơ chế **độ dài biến thiên thông minh từ 1 đến 4 Byte**:
      - Các ký tự tiếng Anh không dấu (`A-Z`, `0-9`): Chỉ tốn đúng **1 Byte** và tương thích ngược 100% với ASCII.
      - Các ký tự tiếng Việt có dấu (như `ă`, `ê`, `ệ`, `ư`): Thường dùng **2 đến 3 Byte** (ví dụ chữ `'ệ'` chiếm 3 Byte `E1 BB 87` ở hệ Hex).
-     - Các biểu tượng Emoji (như `🦑`, `🤿`): Dùng **4 Byte**.
+     - Các biểu tượng Emoji (như ``, ``): Dùng **4 Byte**.
 
 > [!WARNING]
 > **Nguyên nhân gây lỗi chữ loạn xạ khi mở file CSV hoặc văn bản tiếng Việt:** Nếu một tệp văn bản được lưu bằng chuẩn `UTF-8`, nhưng phần mềm đọc (như một số phiên bản Microsoft Excel cũ mở trực tiếp file `.csv`) lại diễn giải chuỗi Byte đó theo bảng mã 1-byte `Windows-1252`, chữ `"Hệ điều hành"` sẽ bị đọc chệch thành `"Há»‡ Ä‘iá» u hÃ nh"`. Khắc phục bằng cách chọn chuẩn mã hóa **`UTF-8` (hoặc `UTF-8 with BOM`)** khi xuất và nhập dữ liệu!

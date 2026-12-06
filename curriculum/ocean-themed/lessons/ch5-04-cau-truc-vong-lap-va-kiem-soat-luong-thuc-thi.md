@@ -23,9 +23,9 @@ depth: "9.200m"
 
 # Bài 04: Cấu trúc vòng lặp và kiểm soát luồng thực thi
 
-🔮 **TẦNG 5 • RÃNH ĐẠI DƯƠNG (6.000–11.000m)** | Chương 5 • Tư duy thuật toán
+ **TẦNG 5 • RÃNH ĐẠI DƯƠNG (6.000–11.000m)** | Chương 5 • Tư duy thuật toán
 
-⏱️ **Thời gian đọc:** 15 phút | 🤿 **Độ sâu trạm học:** `9.200m` | 🧠 **Chủ đề:** Tư duy thuật toán | ✅ **Điều kiện hoàn thành:** Đọc tối thiểu 15 phút & cuộn 90% bài học
+ **Thời gian đọc:** 15 phút | **Độ sâu trạm học:** `9.200m` | **Chủ đề:** Tư duy thuật toán | **Điều kiện hoàn thành:** Đọc tối thiểu 15 phút & cuộn 90% bài học
 
 ---
 
@@ -164,7 +164,7 @@ Hãy lập **Bảng vết chi tiết** cho đoạn thuật toán ở mục `4.3`
 | **Vòng lặp 4** | `60` | `85 + 60 =` **`145`** | `60 > 30` → **`True`** | `1 + 1 =` **`2`** |
 | **Vòng lặp 5 (Cuối)** | `15` | `145 + 15 =` **`160`** | `15 > 30` → `False` | `2` *(giữ nguyên)* |
 
-👉 **Kết quả xuất ra sau khi thoát vòng lặp:** `tong_E = 160` và `dem_vuot_nguong = 2`. Nhờ Bảng vết, mọi biến đổi nội bộ đều hiện rõ như ban ngày!
+ **Kết quả xuất ra sau khi thoát vòng lặp:** `tong_E = 160` và `dem_vuot_nguong = 2`. Nhờ Bảng vết, mọi biến đổi nội bộ đều hiện rõ như ban ngày!
 
 ---
 

@@ -16,8 +16,8 @@ type: "bai-thuc-hanh"
 
 # Thực hành TH-OS02: Tổ chức cây thư mục và quản lý tệp tin khoa học
 
-🤿 **NHIỆM VỤ THÁM HIỂM • TẦNG 2: ÁNH SÁNG YẾU (200–1.000m)** | Chương 2 • Hệ điều hành & Máy tính  
-⏱️ **Thời lượng:** 35 phút | 🌊 **Độ sâu nhiệm vụ:** 750m | 🛠️ **Công cụ:** File Explorer / Finder, Trình soạn thảo văn bản, Công cụ nén `.zip` / 7-Zip | 🔗 **Bài học liên quan:** `ch2-04`, `ch2-06`
+ **NHIỆM VỤ THÁM HIỂM • TẦNG 2: ÁNH SÁNG YẾU (200–1.000m)** | Chương 2 • Hệ điều hành & Máy tính
+ **Thời lượng:** 35 phút | **Độ sâu nhiệm vụ:** 750m | **Công cụ:** File Explorer / Finder, Trình soạn thảo văn bản, Công cụ nén `.zip` / 7-Zip | **Bài học liên quan:** `ch2-04`, `ch2-06`
 
 ---
 

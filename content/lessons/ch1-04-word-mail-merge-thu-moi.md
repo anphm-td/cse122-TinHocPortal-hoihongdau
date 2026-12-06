@@ -53,7 +53,7 @@ Toàn bộ thao tác Mail Merge tập trung trong thẻ **Mailings** của Micro
 2. **Bước 2 — Chọn loại tài liệu và mở nguồn người nhận:** Chọn **Letters** (thư mời/giấy báo), sau đó bấm **Select Recipients → Use an Existing List…**.
 3. **Bước 3 — Kết nối danh sách sinh viên từ Excel:** Duyệt chọn tệp `.xlsx`, chọn đúng trang tính (*Sheet*) chứa danh sách và tích chọn **First row of data contains column headers** → bấm *OK*. (Có thể dùng **Edit Recipient List** để lọc/sắp xếp hoặc bỏ chọn người không gửi).
 4. **Bước 4 — Chèn trường trộn dữ liệu:** Đặt con trỏ vào đúng vị trí trong mẫu thư → bấm **Insert Merge Field** để chèn `«HoTen»` và `«Lop»` (chú ý gõ khoảng trắng trước/sau trường và định dạng in đậm/màu chữ cho trường nếu cần).
-5. **Bước 5 — Xem trước và hoàn tất:** Bấm **Preview Results** rồi dùng nút mũi tên `◀` `▶` kiểm tra dữ liệu thực tế trên từng thư (tên, lớp, khoảng trắng, ngắt dòng). Khi mọi bản ghi đều chính xác, chọn **Finish & Merge**:
+5. **Bước 5 — Xem trước và hoàn tất:** Bấm **Preview Results** rồi dùng nút mũi tên Trước / Sau kiểm tra dữ liệu thực tế trên từng thư (tên, lớp, khoảng trắng, ngắt dòng). Khi mọi bản ghi đều chính xác, chọn **Finish & Merge**:
    - **Edit Individual Documents…**: Xuất ra một tệp Word mới chứa toàn bộ các thư đã trộn để lưu trữ hoặc chỉnh riêng từng thư.
    - **Print Documents…**: Gửi thẳng sang máy in.
    - **Send Email Messages…**: Gửi email hàng loạt (khi cấu hình Outlook).

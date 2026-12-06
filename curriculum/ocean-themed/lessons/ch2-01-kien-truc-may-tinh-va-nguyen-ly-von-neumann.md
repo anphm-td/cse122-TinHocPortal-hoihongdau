@@ -23,8 +23,8 @@ depth: "300m"
 
 # Bài 01: Kiến trúc máy tính và nguyên lý Von Neumann
 
-🦑 **TẦNG 2 • ÁNH SÁNG YẾU (200–1.000m)** | Chương 2 • Hệ điều hành & Máy tính  
-⏱️ **Thời gian đọc:** 12 phút | 🤿 **Độ sâu trạm học:** 300m | 🖥️ **Chủ đề:** Hệ điều hành & Máy tính | ✅ **Điều kiện hoàn thành:** Đọc tối thiểu 12 phút & cuộn 90% bài học
+ **TẦNG 2 • ÁNH SÁNG YẾU (200–1.000m)** | Chương 2 • Hệ điều hành & Máy tính
+ **Thời gian đọc:** 12 phút | **Độ sâu trạm học:** 300m | **Chủ đề:** Hệ điều hành & Máy tính | **Điều kiện hoàn thành:** Đọc tối thiểu 12 phút & cuộn 90% bài học
 
 ---
 

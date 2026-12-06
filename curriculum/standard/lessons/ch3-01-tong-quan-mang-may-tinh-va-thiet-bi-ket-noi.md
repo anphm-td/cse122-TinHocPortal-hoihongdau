@@ -206,4 +206,4 @@ Việt Nam kết nối Internet quốc tế chủ yếu qua các tuyến cáp qu
 
 ---
 
-**Điều hướng Chương 3:** [⬅️ Quay lại Tổng quan Chương 3](../chapters/ch3-readme.md) | [Bài 02: Mô hình TCP/IP và địa chỉ IP ➡️](./ch3-02-mo-hinh-tcp-ip-va-dia-chi-ip.md)
+**Điều hướng Chương 3:** [Quay lại Tổng quan Chương 3](../chapters/ch3-readme.md) | [Bài 02: Mô hình TCP/IP và địa chỉ IP ](./ch3-02-mo-hinh-tcp-ip-va-dia-chi-ip.md)

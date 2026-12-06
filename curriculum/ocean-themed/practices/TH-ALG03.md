@@ -15,13 +15,13 @@ depth: "11.000m"
 
 # Thực hành TH-ALG03: Thiết kế và kiểm thử thuật toán tìm kiếm & sắp xếp
 
-⏱️ **Thời lượng:** 50 phút | 🌊 **Độ sâu nhiệm vụ:** `11.000m` | 🛠️ **Công cụ:** draw.io / Mermaid / Python hoặc Giấy bút | 🔗 **Bài học liên quan:** [Bài 05](../lessons/ch5-05-bai-toan-tim-kiem-va-sap-xep-co-ban.md), [Bài 06](../lessons/ch5-06-kiem-thu-go-loi-va-toi-uu-hoa-thuat-toan.md)
+ **Thời lượng:** 50 phút | **Độ sâu nhiệm vụ:** `11.000m` | **Công cụ:** draw.io / Mermaid / Python hoặc Giấy bút | **Bài học liên quan:** [Bài 05](../lessons/ch5-05-bai-toan-tim-kiem-va-sap-xep-co-ban.md), [Bài 06](../lessons/ch5-06-kiem-thu-go-loi-va-toi-uu-hoa-thuat-toan.md)
 
 ---
 
 ## Bối cảnh nhiệm vụ đại dương
 
-Chào mừng bạn chạm tới **Đáy vực thẳm Challenger Deep (`11.000m`)** thuộc rãnh Mariana — điểm kết thúc của hành trình lặn xuyên 5 tầng đại dương! Robot tự hành đã thu thập 7 lõi đá trầm tích ở các độ sâu lộn xộn. Để chuẩn bị gửi dữ liệu lên tàu mẹ và sẵn sàng bước vào trận **Đấu Trùm Chương 5 (Cá Ốc Rãnh Mariana 🐌)**, bạn cần thực hiện 3 nhiệm vụ liên hoàn:
+Chào mừng bạn chạm tới **Đáy vực thẳm Challenger Deep (`11.000m`)** thuộc rãnh Mariana — điểm kết thúc của hành trình lặn xuyên 5 tầng đại dương! Robot tự hành đã thu thập 7 lõi đá trầm tích ở các độ sâu lộn xộn. Để chuẩn bị gửi dữ liệu lên tàu mẹ và sẵn sàng bước vào trận **Đấu Trùm Chương 5 (Cá Ốc Rãnh Mariana)**, bạn cần thực hiện 3 nhiệm vụ liên hoàn:
 1. Sắp xếp danh sách độ sâu các mẫu địa chất tăng dần bằng **Selection Sort**.
 2. Mô phỏng từng bước **Binary Search** cho cả trường hợp tìm thấy và không tìm thấy.
 3. Thiết kế bộ **Test Cases** 3 lớp để vạch trần và sửa triệt để lỗi biên **Off-by-one** trong hàm tìm kiếm có sẵn.
@@ -90,12 +90,12 @@ Lập 2 bảng vết (`left`, `right`, `mid`, `A[mid]`) trên `mau_tang_dan`:
 
 | Mã TC | Phân loại | Mảng `A` | `x` | `Expected` | `Actual` *(hàm lỗi)* | Kết luận |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: |
-| **TC01** | `Normal` — Phần tử giữa | `[6400, 7250, 8100, 8900, 9650, 10200, 10920]` | `8900` | `3` | `3` | ✅ `PASS` |
-| **TC02** | `Boundary` — Phần tử cuối | `[6400, 7250, 8100, 8900, 9650, 10200, 10920]` | `10920` | `6` | `-1` | ❌ `FAIL` |
-| **TC03** | `Boundary` — Phần tử đầu | `[6400, 7250, 8100, 8900, 9650, 10200, 10920]` | `6400` | `0` | `-1` | ❌ `FAIL` |
-| **TC04** | `Edge` — Mảng 1 phần tử | `[11000]` | `11000` | `0` | `-1` | ❌ `FAIL` |
-| **TC05** | `Edge` — Mảng rỗng | `[]` | `11000` | `-1` | `-1` | ✅ `PASS` |
-| **TC06** | `Normal Absent` — Không có | `[6400, 7250, 8100, 8900, 9650, 10200, 10920]` | `8500` | `-1` | `-1` | ✅ `PASS` |
+| **TC01** | `Normal` — Phần tử giữa | `[6400, 7250, 8100, 8900, 9650, 10200, 10920]` | `8900` | `3` | `3` | `PASS` |
+| **TC02** | `Boundary` — Phần tử cuối | `[6400, 7250, 8100, 8900, 9650, 10200, 10920]` | `10920` | `6` | `-1` | `FAIL` |
+| **TC03** | `Boundary` — Phần tử đầu | `[6400, 7250, 8100, 8900, 9650, 10200, 10920]` | `6400` | `0` | `-1` | `FAIL` |
+| **TC04** | `Edge` — Mảng 1 phần tử | `[11000]` | `11000` | `0` | `-1` | `FAIL` |
+| **TC05** | `Edge` — Mảng rỗng | `[]` | `11000` | `-1` | `-1` | `PASS` |
+| **TC06** | `Normal Absent` — Không có | `[6400, 7250, 8100, 8900, 9650, 10200, 10920]` | `8500` | `-1` | `-1` | `PASS` |
 
 ### Bước 4: Giải thích Root Cause, sửa code & Kiểm thử hồi quy (10 phút)
 1. Giải thích vì sao khi vùng tìm kiếm chỉ còn đúng 1 phần tử (`left == right`), điều kiện `while left < right:` thoát sớm và bỏ qua chính phần tử cuối cùng đó.

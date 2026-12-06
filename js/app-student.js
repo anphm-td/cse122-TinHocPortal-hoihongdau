@@ -1062,19 +1062,22 @@
         if (st.unlocked && isOpen) {
           lessonsHtml =
             '<div class="cr-acc-panel">' +
-              chLessons.map(function (l) {
+              chLessons.map(function (l, lIdx) {
                 var isDone = doneIds.indexOf(l.id) !== -1;
                 var isCurrent = activePage === "lesson" && l.id === activeLessonId;
+                var lNum = String(l.order || (lIdx + 1)).padStart(2, "0");
                 var href = opts.onSelectLesson ? ("#lesson-" + encodeURIComponent(l.id)) : ("student-lesson-view.html?lesson=" + encodeURIComponent(l.id));
+                var checkTip = isDone ? "Đã đọc đủ yêu cầu hoàn thành bài" : "Cần đọc đủ thời gian và cuộn hết nội dung bài";
                 return (
                   '<a class="cr-acc-lesson' + (isCurrent ? " is-current" : "") + (isDone ? " is-done" : "") + '" href="' + href + '" data-cr-lesson="' + esc(l.id) + '"' + (isCurrent ? ' aria-current="page"' : "") + ">" +
-                    svgCheck(isDone) +
+                    '<span class="cr-acc-lesson__num">' + esc(lNum) + "</span>" +
                     '<span class="cr-acc-lesson__title">' + esc(l.title) + "</span>" +
+                    '<span class="cr-acc-lesson__check" title="' + esc(checkTip) + '">' + svgCheck(isDone) + "</span>" +
                   "</a>"
                 );
               }).join("") +
               '<div class="cr-acc-extras">' +
-                '<a class="cr-acc-extra' + (activePage === "practice" && activeChapterId === chId ? " is-current" : "") + '" href="student-practice-do.html?chapter=' + encodeURIComponent(chId) + '">Thực hành chương ' + num + "</a>" +
+                '<a class="cr-acc-extra' + (activePage === "practice" && activeChapterId === chId ? " is-current" : "") + '" href="student-practice-detail.html?chapter=' + encodeURIComponent(chId) + '">Thực hành chương ' + num + "</a>" +
                 '<a class="cr-acc-extra' + (activePage === "quiz" && activeChapterId === chId ? " is-current" : "") + '" href="student-quiz.html?quiz=quiz-' + encodeURIComponent(chId) + '">' + (isOcean ? "Thử thách tầng " + num : "Kiểm tra chương " + num) + "</a>" +
               "</div>" +
             "</div>";
@@ -1376,6 +1379,7 @@
     var videoCaption = stage.querySelector(".video-player__caption");
     var videoTime = stage.querySelector(".video-player__time");
     var readingCard = stage.querySelector(".reading-card");
+    var readReqEl = document.getElementById("lesson-read-req");
     var noteTitle = stage.querySelector(".alert--info .alert__title");
     var noteText = stage.querySelector(".alert--info .alert__text");
     var labMount = document.getElementById("lesson-interactive-lab");
@@ -1387,6 +1391,233 @@
     var playTimer = null;
     var isPlaying = false;
     var elapsedSec = 0;
+
+    /* ---------- Theo dõi yêu cầu đọc bài (thời gian đọc + độ cuộn) ---------- */
+    var READ_PROG_KEY = "thp_lesson_read_progress_v1";
+    var readTimer = null;
+    var readSaveCounter = 0;
+
+    function loadReadProgressMap() {
+      try {
+        var raw = localStorage.getItem(READ_PROG_KEY);
+        var parsed = raw ? JSON.parse(raw) : {};
+        return (parsed && typeof parsed === "object") ? parsed : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    var readProgressMap = loadReadProgressMap();
+
+    function saveReadProgressMap() {
+      try {
+        localStorage.setItem(READ_PROG_KEY, JSON.stringify(readProgressMap));
+      } catch (e) {}
+    }
+
+    function getLessonReadingReq(lesson) {
+      var rt = String((lesson && lesson.readingTime) || "10 phút");
+      var mMatch = rt.match(/(\d+)/);
+      var reqMin = mMatch ? Math.max(1, parseInt(mMatch[1], 10)) : 10;
+      var st = String((lesson && lesson.scrollTarget) || "90%");
+      var sMatch = st.match(/(\d+)/);
+      var reqScrollPct = sMatch ? Math.min(100, Math.max(50, parseInt(sMatch[1], 10))) : 90;
+      return {
+        requiredMin: reqMin,
+        requiredSec: reqMin * 60,
+        requiredScrollPct: reqScrollPct
+      };
+    }
+
+    function getLessonReadProg(lessonId) {
+      if (!readProgressMap[lessonId]) {
+        readProgressMap[lessonId] = { seconds: 0, maxScrollPct: 0 };
+      }
+      return readProgressMap[lessonId];
+    }
+
+    function formatMinSec(sec) {
+      var s = Math.max(0, Math.floor(Number(sec) || 0));
+      var mm = String(Math.floor(s / 60)).padStart(2, "0");
+      var ss = String(s % 60).padStart(2, "0");
+      return mm + ":" + ss;
+    }
+
+    function isLessonCompleted(lessonId) {
+      var done = S.load("completedLessons") || [];
+      return done.indexOf(lessonId) !== -1;
+    }
+
+    function meetsReadingReq(lesson) {
+      if (!lesson) return false;
+      var req = getLessonReadingReq(lesson);
+      var prog = getLessonReadProg(lesson.id);
+      return prog.seconds >= req.requiredSec && prog.maxScrollPct >= req.requiredScrollPct;
+    }
+
+    function stopReadTracker() {
+      if (readTimer) {
+        clearInterval(readTimer);
+        readTimer = null;
+      }
+      saveReadProgressMap();
+    }
+
+    function computeCurrentScrollPct() {
+      var target = readingCard || stage;
+      if (!target) return 0;
+      var rect = target.getBoundingClientRect();
+      var targetTop = rect.top + window.scrollY;
+      var targetHeight = Math.max(1, target.offsetHeight);
+      var viewportBottom = window.scrollY + window.innerHeight;
+      var seen = viewportBottom - targetTop;
+      return Math.max(0, Math.min(100, Math.round((seen / targetHeight) * 100)));
+    }
+
+    function renderReadReqBar(lesson) {
+      if (!readReqEl || !lesson) return;
+      var alreadyDone = isLessonCompleted(lesson.id);
+      if (alreadyDone) {
+        readReqEl.hidden = true;
+        readReqEl.removeAttribute("data-req-lesson");
+        readReqEl.innerHTML = "";
+        return;
+      }
+
+      var req = getLessonReadingReq(lesson);
+      var prog = getLessonReadProg(lesson.id);
+      var curSec = prog.seconds;
+      var curScroll = prog.maxScrollPct;
+
+      var timePct = Math.min(100, Math.round((curSec / req.requiredSec) * 100));
+      var scrollBarPct = Math.min(100, Math.round((curScroll / req.requiredScrollPct) * 100));
+      var timeMet = curSec >= req.requiredSec;
+      var scrollMet = curScroll >= req.requiredScrollPct;
+
+      readReqEl.hidden = false;
+      if (readReqEl.getAttribute("data-req-lesson") !== lesson.id) {
+        readReqEl.setAttribute("data-req-lesson", lesson.id);
+        readReqEl.innerHTML =
+          '<details class="cr-read-req-mini">' +
+            '<summary class="cr-read-req-mini__toggle">' +
+              "<span>Điều kiện hoàn thành</span>" +
+              '<svg class="cr-read-req-mini__chev" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">' +
+                '<path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+              "</svg>" +
+            "</summary>" +
+            '<div class="cr-read-req-mini__panel">' +
+              '<div class="cr-read-req-mini__item" data-req-time-item>' +
+                '<div class="cr-read-req-mini__row">' +
+                  "<span>Thời gian đọc</span>" +
+                  '<span class="cr-read-req-mini__val" data-req-time-val></span>' +
+                "</div>" +
+                '<div class="cr-read-req-mini__track"><span class="cr-read-req-mini__fill" data-req-time-fill></span></div>' +
+              "</div>" +
+              '<div class="cr-read-req-mini__item" data-req-scroll-item>' +
+                '<div class="cr-read-req-mini__row">' +
+                  "<span>Cuộn nội dung</span>" +
+                  '<span class="cr-read-req-mini__val" data-req-scroll-val></span>' +
+                "</div>" +
+                '<div class="cr-read-req-mini__track"><span class="cr-read-req-mini__fill" data-req-scroll-fill></span></div>' +
+              "</div>" +
+            "</div>" +
+          "</details>";
+      }
+
+      var timeItem = readReqEl.querySelector("[data-req-time-item]");
+      var timeVal = readReqEl.querySelector("[data-req-time-val]");
+      var timeFill = readReqEl.querySelector("[data-req-time-fill]");
+      var scrollItem = readReqEl.querySelector("[data-req-scroll-item]");
+      var scrollVal = readReqEl.querySelector("[data-req-scroll-val]");
+      var scrollFill = readReqEl.querySelector("[data-req-scroll-fill]");
+
+      if (timeItem) timeItem.classList.toggle("is-met", timeMet);
+      if (timeVal) timeVal.textContent = formatMinSec(Math.min(curSec, req.requiredSec)) + " / " + formatMinSec(req.requiredSec);
+      if (timeFill) timeFill.style.width = timePct + "%";
+
+      if (scrollItem) scrollItem.classList.toggle("is-met", scrollMet);
+      if (scrollVal) scrollVal.textContent = Math.min(100, curScroll) + "% / " + req.requiredScrollPct + "%";
+      if (scrollFill) scrollFill.style.width = scrollBarPct + "%";
+    }
+
+    function evaluateReadingCompletion(lesson) {
+      if (!lesson || isLessonCompleted(lesson.id)) return false;
+      if (!meetsReadingReq(lesson)) return false;
+
+      markCompleted(lesson.id);
+      saveReadProgressMap();
+      if (window.THPDeepCS) {
+        var checkData = resolveLessonCheckData(lesson, getMode());
+        if (typeof window.THPDeepCS.markBeat === "function") {
+          window.THPDeepCS.markBeat(lesson.id, "anchor", true, {
+            chapterId: lesson.chapterId,
+            lessonTitle: lesson.title,
+            transferPrompt: checkData.transferPrompt
+          });
+        }
+        if (typeof window.THPDeepCS.scheduleRecall === "function") {
+          window.THPDeepCS.scheduleRecall(lesson.id, {
+            chapterId: lesson.chapterId,
+            lessonTitle: lesson.title,
+            transferPrompt: checkData.transferPrompt
+          });
+        }
+      }
+      S.toast("Đã hoàn thành bài học", "Bạn đã đọc đủ yêu cầu của bài “" + lesson.title + "” và nhận dấu tích hoàn thành.", "success");
+      renderReadReqBar(lesson);
+      drawerCtrl.render(curriculum, { page: "lesson", chapterId: lesson.chapterId, lessonId: lesson.id });
+      renderInlineCheck(lesson);
+      renderChapterListState();
+      return true;
+    }
+
+    function updateScrollProgressForCurrent() {
+      var lesson = allLessons.find(function (l) { return l.id === currentLessonId; });
+      if (!lesson) return;
+      var prog = getLessonReadProg(lesson.id);
+      var pct = computeCurrentScrollPct();
+      if (pct > prog.maxScrollPct) {
+        prog.maxScrollPct = pct;
+        saveReadProgressMap();
+        renderReadReqBar(lesson);
+        evaluateReadingCompletion(lesson);
+      }
+    }
+
+    function startReadTracker(lesson) {
+      stopReadTracker();
+      if (!lesson) return;
+      renderReadReqBar(lesson);
+      if (isLessonCompleted(lesson.id)) return;
+
+      readSaveCounter = 0;
+      setTimeout(updateScrollProgressForCurrent, 120);
+
+      readTimer = setInterval(function () {
+        if (document.hidden) return;
+        if (currentLessonId !== lesson.id) return;
+        if (isLessonCompleted(lesson.id)) {
+          stopReadTracker();
+          return;
+        }
+        var prog = getLessonReadProg(lesson.id);
+        prog.seconds += 1;
+        readSaveCounter += 1;
+        if (readSaveCounter >= 5) {
+          readSaveCounter = 0;
+          saveReadProgressMap();
+        }
+        renderReadReqBar(lesson);
+        evaluateReadingCompletion(lesson);
+      }, 1000);
+    }
+
+    window.addEventListener("scroll", updateScrollProgressForCurrent, { passive: true });
+    window.addEventListener("resize", updateScrollProgressForCurrent, { passive: true });
+    window.addEventListener("beforeunload", saveReadProgressMap);
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) saveReadProgressMap();
+    });
 
     function stopVideo() {
       if (playTimer) clearInterval(playTimer);
@@ -1429,14 +1660,16 @@
         var ratio = chLessons.length > 1 ? (pos / (chLessons.length - 1)) : 0.5;
         depthVal = Math.round(ocean.depthMin + ratio * (ocean.depthMax - ocean.depthMin));
       }
-      var pct = Math.min(100, Math.max(2, Math.round((depthVal / 11000) * 100)));
+      var pct = Math.min(100, Math.max(3, Math.round((depthVal / 11000) * 100)));
+      var shortTier = String(ocean.tier || "Tầng 1").split("•")[0].trim();
 
+      ticker.title = ocean.tier + " (" + ocean.range + ") — Độ sâu: " + formatMeters(depthVal) + " / 11.000m";
       ticker.innerHTML =
-        '<div class="depth-ticker__head">' +
-          '<span class="depth-ticker__title">' + esc(ocean.tier + " (" + ocean.range + ")") + "</span>" +
-          '<span class="depth-ticker__meter">Độ sâu: ' + formatMeters(depthVal) + " / 11.000m</span>" +
+        '<div class="cr-topbar-depth__row">' +
+          '<span class="cr-topbar-depth__tier">' + esc(shortTier) + "</span>" +
+          '<span class="cr-topbar-depth__meter">' + formatMeters(depthVal) + " / 11.000m</span>" +
         "</div>" +
-        '<div class="depth-ticker__track"><div class="depth-ticker__fill" style="width:' + pct + '%;"></div></div>';
+        '<div class="cr-topbar-depth__track"><span class="cr-topbar-depth__fill" style="width:' + pct + '%;"></span></div>';
     }
 
     function mountInteractiveLab(lesson) {
@@ -1455,7 +1688,6 @@
               chapterId: lesson.chapterId,
               mode: mode,
               onComplete: function () {
-                markCompleted(lesson.id);
                 if (window.THPDeepCS && typeof window.THPDeepCS.markBeat === "function") {
                   window.THPDeepCS.markBeat(lesson.id, "do", true, {
                     chapterId: lesson.chapterId,
@@ -1524,8 +1756,10 @@
       }
 
       var practiceHref = lesson.practiceId
-        ? ("student-practice-do.html?id=" + encodeURIComponent(lesson.practiceId))
-        : ("student-practice-do.html?chapter=" + encodeURIComponent(lesson.chapterId || "ch1"));
+        ? ("student-practice-detail.html?id=" + encodeURIComponent(lesson.practiceId))
+        : ("student-practice-detail.html?chapter=" + encodeURIComponent(lesson.chapterId || "ch1"));
+
+      var reqMet = isLessonDone || meetsReadingReq(lesson);
 
       inlineCheckMount.innerHTML =
         '<section class="cr-check-card" aria-label="Kiểm tra nhanh">' +
@@ -1570,8 +1804,8 @@
         "</details>" +
         '<div class="cr-lesson-actions">' +
           '<a class="btn btn--secondary btn--sm" href="' + practiceHref + '">Mở bài thực hành liên quan</a>' +
-          '<button type="button" class="btn btn--sm ' + (isLessonDone ? "btn--secondary" : "btn--primary") + '" data-cr-mark-done="1">' +
-            (isLessonDone ? "Đã hoàn thành bài học" : "Đánh dấu hoàn thành bài") +
+          '<button type="button" class="btn btn--sm ' + (isLessonDone ? "btn--secondary" : "btn--primary") + '" data-cr-mark-done="1"' + (!reqMet || isLessonDone ? " disabled" : "") + ">" +
+            (isLessonDone ? "Đã hoàn thành bài học" : (reqMet ? "Đánh dấu hoàn thành bài" : "Đọc đủ yêu cầu để hoàn thành")) +
           "</button>" +
         "</div>";
 
@@ -1646,6 +1880,11 @@
       var doneBtn = inlineCheckMount.querySelector("[data-cr-mark-done]");
       if (doneBtn) {
         doneBtn.addEventListener("click", function () {
+          if (!isLessonCompleted(lesson.id) && !meetsReadingReq(lesson)) {
+            var req = getLessonReadingReq(lesson);
+            S.toast("Chưa đủ yêu cầu đọc bài", "Bạn cần đọc tối thiểu " + req.requiredMin + " phút và cuộn ít nhất " + req.requiredScrollPct + "% nội dung bài học.", "info");
+            return;
+          }
           markCompleted(lesson.id);
           if (window.THPDeepCS) {
             if (typeof window.THPDeepCS.unlockBreakpoint === "function") {
@@ -1746,7 +1985,7 @@
         }
       } catch (e) {}
 
-      markCompleted(lesson.id);
+      syncTopbarProgress(curriculum);
 
       var mode = getMode();
       var isOcean = mode === "ocean";
@@ -1754,21 +1993,18 @@
       var chObj = allChapters.find(function (c) { return c.id === chId; });
       var chLessons = allLessons.filter(function (l) { return l.chapterId === chId; });
       var idxInCh = chLessons.findIndex(function (l) { return l.id === lesson.id; });
+      var lessonNo = lesson.order || (idxInCh + 1);
       var ocean = OCEAN_META[chId] || OCEAN_META.ch1;
 
       if (breadcrumb) {
         breadcrumb.textContent = isOcean
-          ? (ocean.tier + (lesson.depth ? " (" + lesson.depth + ")" : "") + " / Bài " + (idxInCh + 1) + " / " + chLessons.length)
-          : ((chObj ? chObj.title : CHAPTER_NAMES[chId] || chId) + " / Bài " + (idxInCh + 1) + " / " + chLessons.length);
+          ? (ocean.tier + (lesson.depth ? " (" + lesson.depth + ")" : "") + " / Bài " + lessonNo + " / " + chLessons.length)
+          : ((chObj ? chObj.title : CHAPTER_NAMES[chId] || chId) + " / Bài " + lessonNo + " / " + chLessons.length);
       }
-      if (titleEl) titleEl.textContent = lesson.title;
-      document.title = lesson.title + " • TinHocPortal";
+      if (titleEl) titleEl.textContent = "Bài " + lessonNo + ". " + lesson.title;
+      document.title = "Bài " + lessonNo + " • " + lesson.title + " • TinHocPortal";
       if (badgeEl) {
-        var isLastInCh = idxInCh === chLessons.length - 1;
-        badgeEl.textContent = isLastInCh
-          ? (isOcean ? "Sẵn sàng thử thách cuối tầng" : "Bài cuối chương")
-          : (lesson.readingTime ? "Đọc " + lesson.readingTime : "Bài giảng");
-        badgeEl.className = "badge " + (isLastInCh ? "badge--warning" : "badge--info");
+        badgeEl.hidden = true;
       }
 
       var videoObj = lesson.video || {};
@@ -1798,6 +2034,7 @@
       updateFooterButtons(lesson);
       drawerCtrl.render(curriculum, { page: "lesson", chapterId: chId, lessonId: lesson.id });
       renderChapterListState();
+      startReadTracker(lesson);
     }
 
     if (videoBox) {
@@ -1999,6 +2236,50 @@
     });
   }
 
+  function shortSoftwareLabel(raw) {
+    var s = String(raw || "Office").trim();
+    var low = s.toLowerCase();
+    if (low.indexOf("word") !== -1 && low.indexOf("excel") !== -1) return "Word & Excel";
+    if (low.indexOf("word") !== -1) return "Word";
+    if (low.indexOf("excel") !== -1) return "Excel";
+    if (low.indexOf("powerpoint") !== -1) return "PowerPoint";
+    if (low.indexOf("devtools") !== -1) return "DevTools";
+    if (low.indexOf("task manager") !== -1 || low.indexOf("windows settings") !== -1) return "Hệ điều hành";
+    if (low.indexOf("file explorer") !== -1 || low.indexOf("7-zip") !== -1) return "Quản lý tệp";
+    if (low.indexOf("ipconfig") !== -1 || low.indexOf("nslookup") !== -1) return "Mạng / CLI";
+    if (low.indexOf("powershell") !== -1 || low.indexOf("terminal") !== -1 || low.indexOf("bash") !== -1) return "Terminal";
+    if (low.indexOf("google search") !== -1 || low.indexOf("onedrive") !== -1) return "Cloud & Tìm kiếm";
+    if (low.indexOf("bitwarden") !== -1 || low.indexOf("authenticator") !== -1) return "Bảo mật / 2FA";
+    if (low.indexOf("draw.io") !== -1 || low.indexOf("mermaid") !== -1 || low.indexOf("python") !== -1) return "Lưu đồ / Python";
+    if (low.indexOf("trình duyệt") !== -1 || low.indexOf("bảng tính") !== -1) return "An toàn dữ liệu";
+    return s.length > 22 ? s.slice(0, 20).trim() + "…" : s;
+  }
+
+  function normalizePracticeRecord(p) {
+    var steps = (Array.isArray(p.steps) ? p.steps : []).map(function (st, i) {
+      return {
+        type: st.actionType || st.type || ("Bước " + (i + 1)),
+        text: stripEmoji(st.instruction || st.text || "")
+      };
+    });
+    return {
+      id: p.id,
+      chapterId: p.chapterId || "ch1",
+      chapter: p.chapter || CHAPTER_NAMES[p.chapterId || "ch1"] || "Chương 1 • Tin học văn phòng",
+      software: p.software || "Office",
+      shortSoftware: shortSoftwareLabel(p.software || "Office"),
+      title: stripEmoji(p.title || p.id),
+      desc: stripEmoji(p.description || p.desc || ""),
+      due: p.due || "30/11/2026",
+      status: p.status || "open",
+      estimatedMinutes: p.estimatedMinutes || 30,
+      steps: steps.length ? steps : [{ type: "Thực hiện", text: "Hoàn thành các thao tác theo yêu cầu của đề bài." }],
+      deliverable: p.deliverable || "",
+      rubric: Array.isArray(p.rubric) ? p.rubric : [],
+      contentHtml: p.contentHtml || ""
+    };
+  }
+
   /* ---------- 3. Phòng học Thực hành (student-practice-do.html) ---------- */
   function initStudentPracticeDo() {
     var panel = document.querySelector(".practice-panel");
@@ -2020,6 +2301,7 @@
     var eyebrow = document.querySelector(".page-default .page-head__eyebrow");
     var titleEl = document.querySelector(".page-default .page-title");
     var subEl = document.querySelector(".page-default .page-sub");
+    var briefLink = document.getElementById("practice-view-brief-link");
     var progHead = document.querySelector(".page-default .cr-stage > .prog-row .prog-row__head span:first-child, .page-default > .prog-row .prog-row__head span:first-child");
     var progVal = document.querySelector(".page-default .cr-stage > .prog-row .prog-row__value, .page-default > .prog-row .prog-row__value");
     var progFill = document.querySelector(".page-default .cr-stage > .prog-row .prog-row__fill, .page-default > .prog-row .prog-row__fill");
@@ -2039,18 +2321,6 @@
     var footerMeta = document.getElementById("cr-footer-meta");
     var practiceLabMount = document.getElementById("lesson-interactive-lab");
 
-    var guideWrap = document.getElementById("deepcs-practice-guide");
-    if (!guideWrap) {
-      var layoutEl = document.querySelector(".practice-layout");
-      if (layoutEl && layoutEl.parentNode) {
-        guideWrap = document.createElement("section");
-        guideWrap.id = "deepcs-practice-guide";
-        guideWrap.className = "stack";
-        guideWrap.style.gap = "var(--sp-3)";
-        layoutEl.parentNode.insertBefore(guideWrap, layoutEl.nextSibling);
-      }
-    }
-
     var stepsWrap = document.createElement("div");
     stepsWrap.className = "stack";
     stepsWrap.style.gap = "var(--sp-3)";
@@ -2058,28 +2328,6 @@
     if (oldSteps.length) {
       oldSteps[0].parentNode.insertBefore(stepsWrap, oldSteps[0]);
       oldSteps.forEach(function (el) { el.remove(); });
-    }
-
-    function normalizePractice(p) {
-      var steps = (Array.isArray(p.steps) ? p.steps : []).map(function (st, i) {
-        return {
-          type: st.actionType || st.type || ("Bước " + (i + 1)),
-          text: stripEmoji(st.instruction || st.text || "")
-        };
-      });
-      return {
-        id: p.id,
-        chapterId: p.chapterId || "ch1",
-        chapter: p.chapter || CHAPTER_NAMES[p.chapterId || "ch1"] || "Chương 1 • Tin học văn phòng",
-        software: p.software || "Office",
-        title: stripEmoji(p.title || p.id),
-        desc: stripEmoji(p.description || p.desc || ""),
-        estimatedMinutes: p.estimatedMinutes || 30,
-        steps: steps.length ? steps : [{ type: "Thực hiện", text: "Hoàn thành các thao tác theo hướng dẫn chi tiết bên dưới." }],
-        deliverable: p.deliverable || "",
-        rubric: Array.isArray(p.rubric) ? p.rubric : [],
-        contentHtml: p.contentHtml || ""
-      };
     }
 
     function persistSteps() {
@@ -2091,24 +2339,26 @@
 
     function updateFooterButtons() {
       if (!practice || !mergedPractices.length) return;
-      var idx = mergedPractices.findIndex(function (p) { return p.id === practice.id; });
-      if (footerMeta) footerMeta.textContent = "Thực hành • " + practice.id + " (" + (idx + 1) + "/" + mergedPractices.length + ")";
+      var chPractices = mergedPractices.filter(function (p) { return p.chapterId === practice.chapterId; });
+      if (!chPractices.length) chPractices = mergedPractices;
+      var idx = chPractices.findIndex(function (p) { return p.id === practice.id; });
+      if (footerMeta) footerMeta.textContent = "Thực hành • " + practice.id + " (" + (idx + 1) + "/" + chPractices.length + " trong chương)";
       if (prevBtn) {
         if (idx > 0) {
           prevBtn.textContent = "Bài trước";
-          prevBtn.setAttribute("data-nav-practice", mergedPractices[idx - 1].id);
-          prevBtn.setAttribute("href", "student-practice-do.html?id=" + encodeURIComponent(mergedPractices[idx - 1].id));
+          prevBtn.setAttribute("data-nav-practice", chPractices[idx - 1].id);
+          prevBtn.setAttribute("href", "student-practice-do.html?id=" + encodeURIComponent(chPractices[idx - 1].id));
         } else {
-          prevBtn.textContent = "Về bài giảng";
+          prevBtn.textContent = "Về đề bài";
           prevBtn.removeAttribute("data-nav-practice");
-          prevBtn.setAttribute("href", "student-lesson-view.html?chapter=" + encodeURIComponent(practice.chapterId));
+          prevBtn.setAttribute("href", "student-practice-detail.html?id=" + encodeURIComponent(practice.id));
         }
       }
       if (nextBtn) {
-        if (idx >= 0 && idx < mergedPractices.length - 1) {
+        if (idx >= 0 && idx < chPractices.length - 1) {
           nextBtn.textContent = "Bài tiếp theo";
-          nextBtn.setAttribute("data-nav-practice", mergedPractices[idx + 1].id);
-          nextBtn.setAttribute("href", "student-practice-do.html?id=" + encodeURIComponent(mergedPractices[idx + 1].id));
+          nextBtn.setAttribute("data-nav-practice", chPractices[idx + 1].id);
+          nextBtn.setAttribute("href", "student-practice-do.html?id=" + encodeURIComponent(chPractices[idx + 1].id));
         } else {
           nextBtn.textContent = "Làm kiểm tra";
           nextBtn.removeAttribute("data-nav-practice");
@@ -2129,55 +2379,6 @@
       });
     });
 
-    function renderGuide() {
-      if (!guideWrap || !practice) return;
-      var switcherHtml = mergedPractices.map(function (p) {
-        var active = p.id === practice.id;
-        return (
-          '<button type="button" class="btn btn--sm ' + (active ? "btn--primary" : "btn--secondary") + '" data-pick-practice="' + esc(p.id) + '">' +
-            esc(p.id) + " • " + esc(p.software) +
-          "</button>"
-        );
-      }).join("");
-
-      var rubricHtml = practice.rubric.length
-        ? '<div class="card stack" style="gap:var(--sp-3);">' +
-            '<div class="row" style="justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">' +
-              '<h2 style="font-size:var(--fs-lg);">Tiêu chí chấm điểm (Thang 10 điểm)</h2>' +
-              (practice.deliverable ? '<span class="editor-chip mono">Tệp nộp: ' + esc(practice.deliverable) + "</span>" : "") +
-            "</div>" +
-            '<div class="reading-card" style="padding:0; border:0; background:transparent;">' +
-              "<table><thead><tr><th>Tiêu chí đánh giá</th><th style=\"width:110px;\">Điểm</th></tr></thead><tbody>" +
-              practice.rubric.map(function (r) {
-                return "<tr><td>" + esc(r.criterion) + '</td><td class="mono">' + esc(r.points) + " điểm</td></tr>";
-              }).join("") +
-              "</tbody></table>" +
-            "</div>" +
-          "</div>"
-        : "";
-
-      var contentCardHtml = practice.contentHtml
-        ? '<article class="reading-card">' + practice.contentHtml + "</article>"
-        : '<article class="reading-card"><h3>Hướng dẫn thực hành ' + esc(practice.id) + "</h3><p>" + esc(practice.desc) + "</p></article>";
-
-      guideWrap.innerHTML =
-        '<div class="card stack" style="gap:var(--sp-3);">' +
-          '<div class="row" style="justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">' +
-            '<h2 style="font-size:var(--fs-base);">Danh sách bài thực hành (' + mergedPractices.length + " bài)</h2>" +
-            '<span class="badge badge--info">' + (getMode() === "ocean" ? "Chủ đề Biển sâu" : "Học thông thường") + "</span>" +
-          "</div>" +
-          '<div class="row" style="gap:6px; flex-wrap:wrap;">' + switcherHtml + "</div>" +
-        "</div>" +
-        rubricHtml +
-        contentCardHtml;
-
-      guideWrap.querySelectorAll("[data-pick-practice]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          selectPractice(btn.getAttribute("data-pick-practice"));
-        });
-      });
-    }
-
     function render() {
       if (!practice) return;
       var total = practice.steps.length;
@@ -2186,15 +2387,16 @@
       var nextIdx = stepChecks.indexOf(false);
       var activeIdx = nextIdx === -1 ? total - 1 : nextIdx;
 
-      if (eyebrow) eyebrow.textContent = practice.id + " • " + practice.software + " • " + practice.estimatedMinutes + " phút";
+      if (eyebrow) eyebrow.textContent = practice.id + " • " + practice.shortSoftware + " • " + practice.estimatedMinutes + " phút";
       if (titleEl) titleEl.textContent = practice.title;
-      if (subEl) subEl.textContent = practice.chapter + " • Mô phỏng " + practice.software + " • " + doneCount + "/" + total + " bước";
+      if (subEl) subEl.textContent = practice.chapter + " • " + practice.shortSoftware + " • " + doneCount + "/" + total + " bước";
+      if (briefLink) briefLink.setAttribute("href", "student-practice-detail.html?id=" + encodeURIComponent(practice.id));
       if (progHead) progHead.textContent = "Đã hoàn thành " + doneCount + "/" + total + " bước";
       if (progVal) progVal.textContent = pct + "%";
       if (progFill) progFill.style.width = pct + "%";
 
       var tbTitle = work.querySelector(".office__titlebar > span:first-child");
-      if (tbTitle) tbTitle.textContent = practice.id + " • " + practice.software;
+      if (tbTitle) tbTitle.textContent = practice.id + " • " + practice.shortSoftware;
 
       if (curBadge) {
         curBadge.textContent = nextIdx === -1 ? "ĐÃ HOÀN THÀNH " + total + " BƯỚC" : "BƯỚC " + (activeIdx + 1) + " • ĐANG THỰC HIỆN";
@@ -2203,7 +2405,7 @@
       if (curTitle) curTitle.textContent = practice.steps[activeIdx].text;
       if (curDesc) curDesc.textContent = nextIdx === -1
         ? "Bạn đã hoàn tất toàn bộ thao tác. Nhấn “Kiểm tra & nộp bài” để gửi cho giảng viên."
-        : "Nhấp vào bước tương ứng hoặc thao tác trên thanh công cụ " + practice.software + " bên dưới để hoàn thành bước này.";
+        : "Nhấp vào bước tương ứng hoặc thao tác trên khung " + practice.shortSoftware + " bên dưới để hoàn thành bước này.";
       if (doneAlert) doneAlert.hidden = nextIdx !== -1;
 
       stepsWrap.innerHTML = practice.steps.map(function (st, i) {
@@ -2233,7 +2435,7 @@
         } else {
           docEl.innerHTML =
             "<h4>" + esc(practice.id + " — " + practice.title) + "</h4>" +
-            "<p>" + esc(practice.desc || "Thực hiện lần lượt từng bước trong bảng bên phải và đối chiếu hướng dẫn chi tiết bên dưới.") + "</p>" +
+            "<p>" + esc(practice.desc || "Thực hiện lần lượt từng bước trong bảng bên phải. Bạn có thể bấm “Xem đề bài & tiêu chí” ở góc trên để đọc hướng dẫn chi tiết.") + "</p>" +
             '<p class="text-secondary">Tiến độ hiện tại: <strong>' + doneCount + "/" + total + " bước</strong>" +
             (practice.deliverable ? (" • Tệp nộp chuẩn: <code>" + esc(practice.deliverable) + "</code>") : "") + "</p>";
         }
@@ -2246,7 +2448,6 @@
         }).join("\n");
       }
 
-      renderGuide();
       updateFooterButtons();
       if (practiceLabMount && window.THPLabs && typeof window.THPLabs.mount === "function") {
         practiceLabMount.hidden = false;
@@ -2273,6 +2474,13 @@
       if (!found) return;
       practice = found;
       activePracticeId = found.id;
+
+      try {
+        var nextUrl = window.location.pathname + "?id=" + encodeURIComponent(found.id) + (window.location.hash || "");
+        if (window.history && typeof window.history.replaceState === "function") {
+          window.history.replaceState(null, "", nextUrl);
+        }
+      } catch (e) {}
 
       var allStepsState = S.load("practiceSteps") || {};
       stepChecks = allStepsState[practice.id];
@@ -2376,13 +2584,13 @@
         var storePractices = S.load("practices") || [];
 
         jsonPractices.forEach(function (p) {
-          var norm = normalizePractice(p);
+          var norm = normalizePracticeRecord(p);
           map[norm.id] = norm;
           list.push(norm);
         });
         storePractices.forEach(function (p) {
           if (!map[p.id]) {
-            var norm = normalizePractice(p);
+            var norm = normalizePracticeRecord(p);
             map[norm.id] = norm;
             list.push(norm);
           }
@@ -2399,6 +2607,312 @@
     });
   }
 
+  /* ---------- 3b. Trang Đề bài thực hành & Thẻ trượt theo chương (student-practice-detail.html) ---------- */
+  function initStudentPracticeDetail() {
+    var track = document.getElementById("pdetail-track");
+    if (!track) return;
+
+    var S = window.THPStore;
+    var s = currentStudent();
+    var params = new URLSearchParams(window.location.search);
+    var reqPid = params.get("id") || "";
+    var reqCh = params.get("chapter") || "";
+
+    var shelfTitle = document.getElementById("pdetail-shelf-title");
+    var modeBadge = document.getElementById("pdetail-mode-badge");
+    var chTabs = document.getElementById("pdetail-chapter-tabs");
+    var prevScroll = document.getElementById("pdetail-scroll-prev");
+    var nextScroll = document.getElementById("pdetail-scroll-next");
+    var eyebrowEl = document.getElementById("pdetail-eyebrow");
+    var titleEl = document.getElementById("pdetail-title");
+    var subEl = document.getElementById("pdetail-sub");
+    var stepsPreview = document.getElementById("pdetail-steps-preview");
+    var contentEl = document.getElementById("pdetail-content");
+    var statusBadge = document.getElementById("pdetail-status-badge");
+    var metaList = document.getElementById("pdetail-meta-list");
+    var progLabel = document.getElementById("pdetail-prog-label");
+    var progVal = document.getElementById("pdetail-prog-val");
+    var progFill = document.getElementById("pdetail-prog-fill");
+    var startBtn = document.getElementById("pdetail-start-btn");
+    var rubricEl = document.getElementById("pdetail-rubric");
+
+    var mergedPractices = [];
+    var activeChapterId = reqCh || "ch1";
+    var activePracticeId = reqPid || "";
+
+    function getPracticeProgress(p) {
+      var stepsMap = S.load("practiceSteps") || {};
+      var subs = S.load("submissions") || [];
+      var mySub = subs.find(function (sub) {
+        return sub.practiceId === p.id && (!s || sub.studentId === s.id || sub.studentName === s.name);
+      });
+      var saved = Array.isArray(stepsMap[p.id]) ? stepsMap[p.id] : [];
+      var doneSteps = saved.filter(Boolean).length;
+      var totalSteps = p.steps.length;
+      var pct = totalSteps ? Math.round((doneSteps / totalSteps) * 100) : 0;
+      var badgeText = "Chưa bắt đầu";
+      var badgeCls = "badge--neutral";
+      var ctaLabel = "Bắt đầu làm bài";
+      var isDone = false;
+
+      if (mySub) {
+        if (mySub.status === "graded") {
+          badgeText = "Đạt " + Number(mySub.score).toFixed(1) + "/10";
+          badgeCls = "badge--success";
+          ctaLabel = "Xem & luyện lại";
+          isDone = true;
+          pct = 100;
+        } else if (mySub.status === "rejected") {
+          badgeText = "Cần sửa";
+          badgeCls = "badge--error";
+          ctaLabel = "Mở bài để sửa";
+        } else {
+          badgeText = "Chờ chấm";
+          badgeCls = "badge--warning";
+          ctaLabel = "Xem bài đã làm";
+          isDone = true;
+          pct = 100;
+        }
+      } else if (doneSteps > 0) {
+        badgeText = doneSteps >= totalSteps ? "Sẵn sàng nộp" : ("Đang làm • " + doneSteps + "/" + totalSteps);
+        badgeCls = doneSteps >= totalSteps ? "badge--success" : "badge--info";
+        ctaLabel = "Làm tiếp (" + doneSteps + "/" + totalSteps + " bước)";
+        isDone = doneSteps >= totalSteps;
+      }
+
+      return {
+        saved: saved,
+        doneSteps: doneSteps,
+        totalSteps: totalSteps,
+        pct: pct,
+        sub: mySub,
+        badgeText: badgeText,
+        badgeCls: badgeCls,
+        ctaLabel: ctaLabel,
+        isDone: isDone
+      };
+    }
+
+    function getUnlockedChapters() {
+      return ["ch1", "ch2", "ch3", "ch4", "ch5"].filter(function (cid) {
+        var hasItems = mergedPractices.some(function (p) { return p.chapterId === cid; });
+        return hasItems && getChapterStatusSafe(cid).unlocked;
+      });
+    }
+
+    function renderChapterTabs() {
+      if (!chTabs) return;
+      var unlocked = getUnlockedChapters();
+      if (unlocked.length <= 1) {
+        chTabs.innerHTML = "";
+        chTabs.hidden = true;
+        return;
+      }
+      chTabs.hidden = false;
+      chTabs.innerHTML = unlocked.map(function (cid) {
+        var cnt = mergedPractices.filter(function (p) { return p.chapterId === cid; }).length;
+        var num = cid.replace(/\D/g, "") || "1";
+        var active = cid === activeChapterId;
+        return (
+          '<button type="button" class="pdetail-ch-tab' + (active ? " is-active" : "") + '" role="tab" aria-selected="' + (active ? "true" : "false") + '" data-pdetail-ch="' + esc(cid) + '">' +
+            "Chương " + num + " (" + cnt + " bài)" +
+          "</button>"
+        );
+      }).join("");
+    }
+
+    function renderDetail() {
+      var chPractices = mergedPractices.filter(function (p) { return p.chapterId === activeChapterId; });
+      if (!chPractices.length) {
+        var unlocked = getUnlockedChapters();
+        activeChapterId = unlocked[0] || "ch1";
+        chPractices = mergedPractices.filter(function (p) { return p.chapterId === activeChapterId; });
+      }
+      var current = chPractices.find(function (p) { return p.id === activePracticeId; }) || chPractices[0];
+      if (!current) return;
+      activePracticeId = current.id;
+
+      try {
+        var nextUrl = window.location.pathname + "?id=" + encodeURIComponent(current.id);
+        if (window.history && typeof window.history.replaceState === "function") {
+          window.history.replaceState(null, "", nextUrl);
+        }
+      } catch (e) {}
+
+      if (modeBadge) {
+        modeBadge.textContent = getMode() === "ocean" ? "Chủ đề Biển sâu" : "Học thông thường";
+      }
+      if (shelfTitle) {
+        shelfTitle.textContent = (CHAPTER_NAMES[activeChapterId] || activeChapterId) + " (" + chPractices.length + " bài thực hành)";
+      }
+
+      renderChapterTabs();
+
+      track.innerHTML = chPractices.map(function (p) {
+        var st = getPracticeProgress(p);
+        var active = p.id === current.id;
+        return (
+          '<button type="button" class="pdetail-card' + (active ? " is-active" : "") + (st.isDone ? " is-done" : "") + '" data-pdetail-id="' + esc(p.id) + '" aria-pressed="' + (active ? "true" : "false") + '">' +
+            '<div class="pdetail-card__top">' +
+              '<span class="pdetail-card__code">' + esc(p.id) + "</span>" +
+              '<span class="pdetail-card__sw">' + esc(p.shortSoftware) + "</span>" +
+            "</div>" +
+            '<span class="pdetail-card__title">' + esc(p.title) + "</span>" +
+            '<div class="pdetail-card__foot">' +
+              '<div class="pdetail-card__meta">' +
+                "<span>" + esc(st.badgeText) + "</span>" +
+                '<span class="mono">' + p.estimatedMinutes + "p</span>" +
+              "</div>" +
+              '<span class="pdetail-card__bar"><span class="pdetail-card__fill" style="width:' + st.pct + '%;"></span></span>' +
+            "</div>" +
+          "</button>"
+        );
+      }).join("");
+
+      var activeCard = track.querySelector(".pdetail-card.is-active");
+      if (activeCard && typeof activeCard.scrollIntoView === "function") {
+        activeCard.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
+      }
+
+      var curState = getPracticeProgress(current);
+      if (eyebrowEl) eyebrowEl.textContent = current.id + " • " + current.shortSoftware + " • " + current.estimatedMinutes + " phút";
+      if (titleEl) titleEl.textContent = current.title;
+      if (subEl) subEl.textContent = current.chapter + " • Công cụ: " + current.software;
+
+      if (stepsPreview) {
+        stepsPreview.innerHTML =
+          '<p class="pdetail-steps__title">Các bước thực hiện (' + current.steps.length + " bước)</p>" +
+          '<div class="pdetail-steps__list">' +
+            current.steps.map(function (st, idx) {
+              var done = !!curState.saved[idx];
+              return (
+                '<div class="pdetail-steps__item' + (done ? " is-done" : "") + '">' +
+                  '<span class="pdetail-steps__num">' + (done ? "✓" : (idx + 1)) + "</span>" +
+                  "<span>" + esc(st.text) + "</span>" +
+                "</div>"
+              );
+            }).join("") +
+          "</div>";
+      }
+
+      if (contentEl) {
+        contentEl.innerHTML = current.contentHtml
+          ? current.contentHtml
+          : ("<h3>Mô tả yêu cầu bài " + esc(current.id) + "</h3><p>" + esc(current.desc || "Thực hiện đầy đủ các bước theo danh sách phía trên và kiểm tra tiêu chí chấm điểm trước khi nộp.") + "</p>");
+      }
+
+      if (statusBadge) {
+        statusBadge.textContent = curState.badgeText;
+        statusBadge.className = "badge " + curState.badgeCls;
+      }
+
+      if (metaList) {
+        metaList.innerHTML =
+          '<div class="pdetail-meta-row"><dt>Chương học</dt><dd>' + esc(CHAPTER_NAMES[current.chapterId] || current.chapter) + "</dd></div>" +
+          '<div class="pdetail-meta-row"><dt>Công cụ</dt><dd>' + esc(current.shortSoftware) + "</dd></div>" +
+          '<div class="pdetail-meta-row"><dt>Thời lượng</dt><dd>' + current.estimatedMinutes + " phút</dd></div>" +
+          '<div class="pdetail-meta-row"><dt>Số bước</dt><dd>' + current.steps.length + " bước</dd></div>" +
+          (current.deliverable ? '<div class="pdetail-meta-row' + (current.deliverable.length > 40 ? " pdetail-meta-row--stack" : "") + '"><dt>Tệp nộp</dt><dd>' + esc(current.deliverable) + "</dd></div>" : "");
+      }
+
+      if (progLabel) progLabel.textContent = "Tiến độ " + curState.doneSteps + "/" + curState.totalSteps + " bước";
+      if (progVal) progVal.textContent = curState.pct + "%";
+      if (progFill) progFill.style.width = curState.pct + "%";
+
+      if (startBtn) {
+        startBtn.textContent = curState.ctaLabel;
+        startBtn.setAttribute("href", "student-practice-do.html?id=" + encodeURIComponent(current.id));
+      }
+
+      if (rubricEl) {
+        if (current.rubric.length) {
+          rubricEl.hidden = false;
+          rubricEl.innerHTML =
+            '<h2 id="pdetail-rubric-title" class="pdetail-action-card__title">Tiêu chí chấm điểm (Thang 10)</h2>' +
+            '<table class="pdetail-rubric-table"><thead><tr><th>Tiêu chí</th><th style="text-align:right;">Điểm</th></tr></thead><tbody>' +
+            current.rubric.map(function (r) {
+              return (
+                '<tr><td data-label="Tiêu chí">' + esc(r.criterion) + '</td><td class="pdetail-rubric-pts" data-label="Điểm">' + esc(r.points) + "đ</td></tr>"
+              );
+            }).join("") +
+            "</tbody></table>";
+        } else {
+          rubricEl.hidden = true;
+          rubricEl.innerHTML = "";
+        }
+      }
+    }
+
+    if (chTabs) {
+      chTabs.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-pdetail-ch]");
+        if (!btn) return;
+        activeChapterId = btn.getAttribute("data-pdetail-ch") || "ch1";
+        var firstInCh = mergedPractices.find(function (p) { return p.chapterId === activeChapterId; });
+        activePracticeId = firstInCh ? firstInCh.id : "";
+        renderDetail();
+      });
+    }
+
+    track.addEventListener("click", function (e) {
+      var card = e.target.closest("[data-pdetail-id]");
+      if (!card) return;
+      activePracticeId = card.getAttribute("data-pdetail-id") || "";
+      renderDetail();
+    });
+
+    if (prevScroll) {
+      prevScroll.addEventListener("click", function () {
+        track.scrollBy({ left: -300, behavior: "smooth" });
+      });
+    }
+    if (nextScroll) {
+      nextScroll.addEventListener("click", function () {
+        track.scrollBy({ left: 300, behavior: "smooth" });
+      });
+    }
+
+    function loadAll(mode) {
+      loadStudentCurriculum(mode).then(function (data) {
+        var map = {};
+        var list = [];
+        var jsonPractices = Array.isArray(data.practices) ? data.practices : [];
+        var storePractices = S.load("practices") || [];
+
+        jsonPractices.forEach(function (p) {
+          var norm = normalizePracticeRecord(p);
+          map[norm.id] = norm;
+          list.push(norm);
+        });
+        storePractices.forEach(function (p) {
+          if (!map[p.id]) {
+            var norm = normalizePracticeRecord(p);
+            map[norm.id] = norm;
+            list.push(norm);
+          }
+        });
+
+        mergedPractices = list;
+        if (activePracticeId) {
+          var matched = mergedPractices.find(function (p) { return p.id === activePracticeId; });
+          if (matched && getChapterStatusSafe(matched.chapterId).unlocked) {
+            activeChapterId = matched.chapterId;
+          }
+        }
+        if (!getChapterStatusSafe(activeChapterId).unlocked) {
+          var unlocked = getUnlockedChapters();
+          activeChapterId = unlocked[0] || "ch1";
+        }
+        renderDetail();
+      });
+    }
+
+    loadAll(getMode());
+    window.addEventListener("thp:modechange", function (e) {
+      loadAll((e && e.detail && e.detail.mode) || getMode());
+    });
+  }
+
   /* ---------- 4. Bài tập của tôi (student-my-assignments.html) ---------- */
   function initStudentAssignments() {
     var filterRow = document.querySelector(".filter-row");
@@ -2409,6 +2923,7 @@
     var s = currentStudent();
     var filterBtns = filterRow.querySelectorAll("button");
     var currentTab = "todo";
+    var mergedPractices = [];
 
     container.querySelectorAll("section.assign-card:not(.assign-card--column)").forEach(function (el) { el.remove(); });
     var flowCard = container.querySelector("section.assign-card--column");
@@ -2419,7 +2934,9 @@
     else container.appendChild(listWrap);
 
     function getItems() {
-      var practices = S.load("practices").filter(function (p) { return p.status !== "archived"; });
+      var practices = mergedPractices.filter(function (p) {
+        return p.status !== "archived" && getChapterStatusSafe(p.chapterId).unlocked;
+      });
       var subs = S.load("submissions");
       var stepsMap = S.load("practiceSteps") || {};
       return practices.map(function (p) {
@@ -2468,33 +2985,44 @@
 
       listWrap.innerHTML = shown.map(function (item) {
         var p = item.practice;
+        var detailHref = "student-practice-detail.html?id=" + encodeURIComponent(p.id);
+        var doHref = "student-practice-do.html?id=" + encodeURIComponent(p.id);
         var desc = "";
-        var ctaLabel = "Làm bài";
-        var ctaHref = "student-practice-do.html?id=" + encodeURIComponent(p.id);
+        var actionsHtml = "";
+
         if (item.status === "todo") {
-          desc = (item.savedSteps > 0 ? "Đã làm " + item.savedSteps + "/" + p.steps.length + " bước • Chưa nộp" : "Chưa bắt đầu") + " • Hạn " + p.due;
-          ctaLabel = item.savedSteps > 0 ? "Làm tiếp" : "Bắt đầu làm";
+          desc = (item.savedSteps > 0 ? "Đã làm " + item.savedSteps + "/" + p.steps.length + " bước • Chưa nộp" : "Chưa bắt đầu") + " • " + p.chapter + " • " + p.estimatedMinutes + " phút";
+          if (item.savedSteps > 0) {
+            actionsHtml =
+              '<a class="btn btn--secondary btn--sm" href="' + detailHref + '">Xem đề bài</a>' +
+              '<a class="btn btn--primary btn--sm" href="' + doHref + '">Làm tiếp</a>';
+          } else {
+            actionsHtml = '<a class="btn btn--primary btn--sm" href="' + detailHref + '">Xem đề bài</a>';
+          }
         } else if (item.status === "waiting") {
           desc = "Đã nộp " + item.sub.submittedAt + " • Đang chờ giảng viên chấm";
-          ctaLabel = "Xem trạng thái";
-          ctaHref = "student-submission-result.html#state-waiting";
+          actionsHtml =
+            '<a class="btn btn--secondary btn--sm" href="' + detailHref + '">Xem đề bài</a>' +
+            '<a class="btn btn--primary btn--sm" href="student-submission-result.html#state-waiting">Xem trạng thái</a>';
         } else if (item.status === "rejected") {
           desc = "Giảng viên yêu cầu chỉnh sửa: “" + (item.sub.feedback || "Vui lòng kiểm tra lại định dạng") + "”";
-          ctaLabel = "Sửa & nộp lại";
-          ctaHref = "student-practice-do.html?id=" + encodeURIComponent(p.id);
+          actionsHtml =
+            '<a class="btn btn--secondary btn--sm" href="' + detailHref + '">Xem đề bài</a>' +
+            '<a class="btn btn--primary btn--sm" href="' + doHref + '">Sửa &amp; nộp lại</a>';
         } else {
           desc = "Điểm: " + Number(item.sub.score).toFixed(1) + "/10 • Chấm " + (item.sub.gradedAt || "gần đây");
-          ctaLabel = "Xem nhận xét";
-          ctaHref = "student-submission-result.html";
+          actionsHtml =
+            '<a class="btn btn--secondary btn--sm" href="' + detailHref + '">Xem đề bài</a>' +
+            '<a class="btn btn--primary btn--sm" href="student-submission-result.html">Xem nhận xét</a>';
         }
         return (
           '<section class="assign-card">' +
             '<div class="assign-card__copy">' +
-              '<p class="assign-card__meta">' + S.esc(p.id) + " • " + S.esc(p.software) + "</p>" +
+              '<p class="assign-card__meta">' + S.esc(p.id) + " • " + S.esc(p.shortSoftware) + "</p>" +
               '<h2 class="assign-card__title">' + S.esc(p.title) + "</h2>" +
               '<p class="assign-card__desc">' + S.esc(desc) + "</p>" +
             "</div>" +
-            '<a class="btn btn--primary btn--sm" href="' + ctaHref + '">' + ctaLabel + "</a>" +
+            '<div class="assign-card__actions">' + actionsHtml + "</div>" +
           "</section>"
         );
       }).join("");
@@ -2508,7 +3036,31 @@
       });
     });
 
-    render();
+    function loadAssignments(mode) {
+      loadStudentCurriculum(mode).then(function (data) {
+        var map = {};
+        var list = [];
+        (Array.isArray(data.practices) ? data.practices : []).forEach(function (p) {
+          var norm = normalizePracticeRecord(p);
+          map[norm.id] = norm;
+          list.push(norm);
+        });
+        (S.load("practices") || []).forEach(function (p) {
+          if (!map[p.id]) {
+            var norm = normalizePracticeRecord(p);
+            map[norm.id] = norm;
+            list.push(norm);
+          }
+        });
+        mergedPractices = list;
+        render();
+      });
+    }
+
+    loadAssignments(getMode());
+    window.addEventListener("thp:modechange", function (e) {
+      loadAssignments((e && e.detail && e.detail.mode) || getMode());
+    });
   }
 
   /* ---------- 5. Phòng học Kiểm tra (student-quiz.html) ---------- */
@@ -3106,6 +3658,285 @@
     });
   }
 
+  /* ---------- 5b. Sảnh Trung tâm Kiểm tra (student-quiz-list.html) ---------- */
+  function initStudentQuizList() {
+    var grid = document.getElementById("quiz-hub-grid");
+    if (!grid) return;
+
+    var S = window.THPStore;
+    var eyebrowEl = document.getElementById("quiz-hub-eyebrow");
+    var titleEl = document.getElementById("quiz-hub-title");
+    var subEl = document.getElementById("quiz-hub-sub");
+    var filterWrap = document.getElementById("quiz-hub-filters");
+    var activeFilter = "all";
+    var currentCurriculum = null;
+
+    function isFullAccessStudent() {
+      var s = currentStudent();
+      return !!(s && s.fullAccess);
+    }
+
+    function getAttemptsForQuiz(quizId, chId) {
+      var all = S.load("quizAttempts") || [];
+      return all.filter(function (a) {
+        if (a.quizId) return a.quizId === quizId;
+        if (chId === "final") return a.chapterId === "final";
+        if (a.chapterId) return a.chapterId === chId;
+        if (a.chapter) return a.chapter === chId;
+        return chId === "ch1";
+      });
+    }
+
+    function buildQuizItems(curriculum) {
+      var isOcean = getMode() === "ocean";
+      var fullAccess = isFullAccessStudent();
+      var chapters = (curriculum && Array.isArray(curriculum.chapters) && curriculum.chapters.length)
+        ? curriculum.chapters
+        : S.load("chapters");
+      var quizzes = (curriculum && Array.isArray(curriculum.quizzes)) ? curriculum.quizzes : [];
+      var fe = (curriculum && curriculum.finalExam) ? curriculum.finalExam : null;
+
+      var passedChapterCount = 0;
+      var items = ["ch1", "ch2", "ch3", "ch4", "ch5"].map(function (chId, idx) {
+        var num = idx + 1;
+        var quizId = "quiz-" + chId;
+        var chObj = chapters.find(function (c) { return c.id === chId; }) || {};
+        var qObj = quizzes.find(function (q) { return q.id === quizId || q.chapterId === chId; }) || {};
+        var rules = qObj.rules || {};
+        var ocean = OCEAN_META[chId] || OCEAN_META.ch1;
+        var st = getChapterStatusSafe(chId);
+        var attempts = getAttemptsForQuiz(quizId, chId);
+
+        var totalQ = rules.examQuestionCount || 10;
+        var passScore = rules.passScore || 7;
+        var timeMin = rules.timeLimitMinutes || 15;
+        var best = null;
+        var hasPassedAttempt = false;
+        attempts.forEach(function (a) {
+          var sc = Number(a.score) || 0;
+          var tot = Number(a.total) || totalQ;
+          if (!best || sc > best.score) best = { score: sc, total: tot };
+          if (a.passed || sc >= passScore) hasPassedAttempt = true;
+        });
+
+        var isPassed = hasPassedAttempt || st.status === "completed" || st.status === "exempted";
+        if (isPassed) passedChapterCount++;
+
+        var unlocked = fullAccess || st.unlocked;
+        var cleanChName = cleanChapterTitle(chObj.shortTitle || chObj.title || CHAPTER_NAMES[chId]);
+
+        return {
+          quizId: quizId,
+          chapterId: chId,
+          isFinal: false,
+          unlocked: unlocked,
+          passed: isPassed,
+          exempted: st.status === "exempted" && !hasPassedAttempt,
+          attemptsCount: attempts.length,
+          best: best,
+          coverCls: isOcean ? ("udacity-card__cover--ocean-" + num) : ("udacity-card__cover--std-" + num),
+          badgeText: isOcean ? ocean.badge : ("CHƯƠNG 0" + num),
+          title: isOcean
+            ? ("Tầng " + num + " • " + ocean.challenge)
+            : ("Kiểm tra cuối chương " + num + " • " + cleanChName),
+          desc: isOcean
+            ? (ocean.tier + " (" + ocean.range + ") — " + cleanChName + ".")
+            : (stripEmoji(qObj.description || chObj.pedagogicalGoal || ("Đánh giá kiến thức trọng tâm " + cleanChName + " để mở khóa chương tiếp theo."))),
+          metaLine: totalQ + " câu • " + timeMin + " phút • Đạt ≥ " + passScore + "/" + totalQ,
+          lockReason: "Hoàn thành và đạt kiểm tra chương " + (num - 1) + " để mở."
+        };
+      });
+
+      var feRules = (fe && fe.rules) ? fe.rules : {};
+      var feTotalQ = feRules.examQuestionCount || (fe && Array.isArray(fe.theoryQuestions) ? fe.theoryQuestions.length : 25) || 25;
+      var fePass = feRules.passScore || 18;
+      var feTime = feRules.timeLimitMinutes || 40;
+      var feAttempts = getAttemptsForQuiz("quiz-final", "final");
+      var feBest = null;
+      var fePassed = false;
+      feAttempts.forEach(function (a) {
+        var sc = Number(a.score) || 0;
+        var tot = Number(a.total) || feTotalQ;
+        if (!feBest || sc > feBest.score) feBest = { score: sc, total: tot };
+        if (a.passed || sc >= fePass) fePassed = true;
+      });
+      var feUnlocked = fullAccess || passedChapterCount >= 5;
+
+      items.push({
+        quizId: "quiz-final",
+        chapterId: "final",
+        isFinal: true,
+        unlocked: feUnlocked,
+        passed: fePassed,
+        exempted: false,
+        attemptsCount: feAttempts.length,
+        best: feBest,
+        coverCls: isOcean ? "udacity-card__cover--ocean-final" : "udacity-card__cover--std-final",
+        badgeText: isOcean ? "TỔNG KẾT • 11.000M" : "THI CUỐI KỲ",
+        title: isOcean
+          ? "Thử thách Tổng kết Rãnh Mariana"
+          : "Bài thi Tổng kết Cuối kỳ CSE122",
+        desc: isOcean
+          ? "Chinh phục toàn bộ 5 tầng biển sâu (0–11.000m) với 25 câu tổng hợp kiến thức cốt lõi."
+          : "Tổng hợp kiến thức trọng tâm cả 5 chương học CSE122 trong một bài đánh giá hoàn chỉnh.",
+        metaLine: feTotalQ + " câu • " + feTime + " phút • Đạt ≥ " + fePass + "/" + feTotalQ,
+        lockReason: "Hoàn thành và đạt đủ 5/5 chương (" + passedChapterCount + "/5) để mở bài thi cuối kỳ."
+      });
+
+      return items;
+    }
+
+    function renderHub(curriculum) {
+      var isOcean = getMode() === "ocean";
+      if (eyebrowEl) {
+        eyebrowEl.textContent = isOcean ? "Thử thách qua tầng" : "Đánh giá qua chương";
+      }
+      if (titleEl) {
+        titleEl.textContent = isOcean ? "Hải đồ thử thách cuối tầng" : "Trung tâm kiểm tra";
+      }
+      if (subEl) {
+        subEl.textContent = isOcean
+          ? "Chọn thử thách ở từng tầng biển để mở độ sâu tiếp theo, hoặc chinh phục Rãnh Mariana khi đã vượt qua đủ 5 tầng."
+          : "Chọn bài kiểm tra cuối chương để mở khóa chương tiếp theo, hoặc làm bài thi tổng kết cuối kỳ khi đã hoàn thành đủ 5 chương.";
+      }
+
+      var items = buildQuizItems(curriculum);
+      var counts = {
+        all: items.length,
+        open: items.filter(function (x) { return x.unlocked; }).length,
+        passed: items.filter(function (x) { return x.passed; }).length,
+        locked: items.filter(function (x) { return !x.unlocked; }).length
+      };
+
+      if (filterWrap) {
+        filterWrap.querySelectorAll("[data-qhub-filter]").forEach(function (btn) {
+          var key = btn.getAttribute("data-qhub-filter");
+          var labels = {
+            all: "Tất cả (" + counts.all + ")",
+            open: "Có thể làm (" + counts.open + ")",
+            passed: "Đã đạt (" + counts.passed + ")",
+            locked: "Chưa mở (" + counts.locked + ")"
+          };
+          if (labels[key]) btn.textContent = labels[key];
+          var isOn = key === activeFilter;
+          btn.classList.toggle("is-on", isOn);
+          btn.setAttribute("aria-pressed", isOn ? "true" : "false");
+        });
+      }
+
+      var filtered = items.filter(function (item) {
+        if (activeFilter === "open") return item.unlocked;
+        if (activeFilter === "passed") return item.passed;
+        if (activeFilter === "locked") return !item.unlocked;
+        return true;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML =
+          '<section class="card" style="grid-column: 1 / -1;">' +
+            '<p class="text-secondary" style="margin:0;">Không có bài kiểm tra nào thuộc nhóm bộ lọc này.</p>' +
+          "</section>";
+        return;
+      }
+
+      grid.innerHTML = filtered.map(function (item) {
+        var dotCls = item.passed
+          ? (item.exempted ? "udacity-card__dot--exempt" : "udacity-card__dot--done")
+          : item.unlocked
+            ? "udacity-card__dot--active"
+            : "udacity-card__dot--muted";
+
+        var statusText = item.passed
+          ? (item.best
+              ? ("Đã đạt • Cao nhất " + item.best.score + "/" + item.best.total + " (" + item.attemptsCount + " lần)")
+              : (item.exempted ? "Đã miễn trừ chương" : "Đã đạt yêu cầu"))
+          : item.unlocked
+            ? (item.best
+                ? ("Chưa đạt • Cao nhất " + item.best.score + "/" + item.best.total + " (" + item.attemptsCount + " lần)")
+                : "Sẵn sàng làm bài")
+            : item.lockReason;
+
+        var actionLabel = item.unlocked
+          ? (item.attemptsCount > 0 ? "Làm lại" : "Bắt đầu làm")
+          : (item.isFinal ? "Chưa mở" : "Mở khóa 3 phút");
+
+        var isInteractive = item.unlocked || !item.isFinal;
+
+        return (
+          '<article class="udacity-card' + (item.unlocked ? "" : " udacity-card--locked") + '"' +
+            (isInteractive ? ' tabindex="0" role="button"' : ' aria-disabled="true"') +
+            ' data-qhub-quiz="' + esc(item.quizId) + '"' +
+            ' data-qhub-ch="' + esc(item.chapterId) + '"' +
+            ' data-qhub-unlocked="' + (item.unlocked ? "1" : "0") + '"' +
+            ' data-qhub-final="' + (item.isFinal ? "1" : "0") + '">' +
+            '<div class="udacity-card__cover ' + item.coverCls + '">' +
+              '<span class="udacity-card__badge">' + esc(item.badgeText) + "</span>" +
+            "</div>" +
+            '<div class="udacity-card__body">' +
+              '<h2 class="udacity-card__title">' + esc(item.title) + "</h2>" +
+              '<p class="udacity-card__desc">' + esc(item.desc) + "</p>" +
+              '<p class="udacity-card__status">' +
+                '<span class="udacity-card__dot ' + dotCls + '" aria-hidden="true"></span>' +
+                "<span>" + esc(statusText) + "</span>" +
+              "</p>" +
+            "</div>" +
+            '<div class="udacity-card__foot">' +
+              "<span>" + esc(item.metaLine) + "</span>" +
+              '<span class="udacity-card__action">' + esc(actionLabel) + "</span>" +
+            "</div>" +
+          "</article>"
+        );
+      }).join("");
+
+      grid.querySelectorAll("[data-qhub-quiz]").forEach(function (card) {
+        function activate() {
+          var qid = card.getAttribute("data-qhub-quiz");
+          var chId = card.getAttribute("data-qhub-ch");
+          var unlocked = card.getAttribute("data-qhub-unlocked") === "1";
+          var isFinal = card.getAttribute("data-qhub-final") === "1";
+
+          if (unlocked) {
+            window.location.href = "student-quiz.html?quiz=" + encodeURIComponent(qid);
+          } else if (!isFinal) {
+            openLockedChapterModal(chId, currentCurriculum, refreshHub);
+          } else {
+            S.toast("Chưa mở bài thi cuối kỳ", "Hãy hoàn thành và đạt kiểm tra đủ 5/5 chương trước khi làm bài thi tổng kết.", "info");
+          }
+        }
+        card.addEventListener("click", activate);
+        card.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            activate();
+          }
+        });
+      });
+    }
+
+    if (filterWrap) {
+      filterWrap.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-qhub-filter]");
+        if (!btn) return;
+        activeFilter = btn.getAttribute("data-qhub-filter") || "all";
+        if (currentCurriculum) renderHub(currentCurriculum);
+      });
+    }
+
+    function refreshHub() {
+      loadStudentCurriculum(getMode()).then(function (curriculum) {
+        currentCurriculum = curriculum;
+        syncTopbarProgress(curriculum);
+        renderHub(curriculum);
+      });
+    }
+
+    refreshHub();
+    window.addEventListener("thp:modechange", refreshHub);
+    window.addEventListener("thp:deepcschange", function () {
+      if (currentCurriculum) renderHub(currentCurriculum);
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     if (!window.THPStore) return;
     var f = fileName();
@@ -3114,8 +3945,10 @@
     }
     if (f === "student-dashboard.html") initStudentDashboard();
     else if (f === "student-lesson-view.html") initStudentLessonView();
+    else if (f === "student-practice-detail.html") initStudentPracticeDetail();
     else if (f === "student-practice-do.html") initStudentPracticeDo();
     else if (f === "student-my-assignments.html") initStudentAssignments();
+    else if (f === "student-quiz-list.html") initStudentQuizList();
     else if (f === "student-quiz.html") initStudentQuiz();
   });
 })();

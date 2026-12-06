@@ -215,4 +215,4 @@ flowchart LR
 
 ---
 
-**Điều hướng Chương 3:** [⬅️ Bài 03: DNS & Giải phẫu URL](./ch3-03-he-thong-phan-giai-ten-mien-dns-va-giai-phau-url.md) | [Thực hành TH-NET02: DevTools Network](../practices/TH-NET02.md) | [Bài 05: Công cụ chẩn đoán mạng ➡️](./ch3-05-cong-cu-chan-doan-mang-va-kiem-tra-ket-noi.md)
+**Điều hướng Chương 3:** [Bài 03: DNS & Giải phẫu URL](./ch3-03-he-thong-phan-giai-ten-mien-dns-va-giai-phau-url.md) | [Thực hành TH-NET02: DevTools Network](../practices/TH-NET02.md) | [Bài 05: Công cụ chẩn đoán mạng ](./ch3-05-cong-cu-chan-doan-mang-va-kiem-tra-ket-noi.md)

@@ -81,4 +81,4 @@ Sau khi hoàn thành 6 bài học và 3 bài thực hành, sinh viên thực hi�
 
 ---
 
-**Điều hướng chương trình:** [⬅️ Chương 2: Hệ điều hành & Máy tính](./ch2-readme.md) | [Đề cương học phần CSE122](../CURRICULUM.md) | [Chương 4: An toàn & Bảo mật ➡️](./ch4-readme.md)
+**Điều hướng chương trình:** [Chương 2: Hệ điều hành & Máy tính](./ch2-readme.md) | [Đề cương học phần CSE122](../CURRICULUM.md) | [Chương 4: An toàn & Bảo mật ](./ch4-readme.md)

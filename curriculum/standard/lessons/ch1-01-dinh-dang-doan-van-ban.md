@@ -21,7 +21,7 @@ scrollTarget: "90%"
 
 # Bài 01: Định dạng đoạn văn bản
 
-⏱️ **Thời gian đọc:** 10 phút | 🏷️ **Công cụ:** Word | ✅ **Điều kiện hoàn thành:** Đọc tối thiểu 10 phút & cuộn 90% bài học
+ **Thời gian đọc:** 10 phút | **Công cụ:** Word | **Điều kiện hoàn thành:** Đọc tối thiểu 10 phút & cuộn 90% bài học
 
 ---
 

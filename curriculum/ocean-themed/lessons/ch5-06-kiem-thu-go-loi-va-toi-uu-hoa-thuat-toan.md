@@ -23,9 +23,9 @@ depth: "11.000m"
 
 # Bài 06: Kiểm thử, gỡ lỗi và tối ưu hóa thuật toán
 
-🔮 **TẦNG 5 • RÃNH ĐẠI DƯƠNG (6.000–11.000m)** | Chương 5 • Tư duy thuật toán
+ **TẦNG 5 • RÃNH ĐẠI DƯƠNG (6.000–11.000m)** | Chương 5 • Tư duy thuật toán
 
-⏱️ **Thời gian đọc:** 12 phút | 🤿 **Độ sâu trạm học:** `11.000m` | 🧠 **Chủ đề:** Tư duy thuật toán | ✅ **Điều kiện hoàn thành:** Đọc tối thiểu 12 phút & cuộn 90% bài học
+ **Thời gian đọc:** 12 phút | **Độ sâu trạm học:** `11.000m` | **Chủ đề:** Tư duy thuật toán | **Điều kiện hoàn thành:** Đọc tối thiểu 12 phút & cuộn 90% bài học
 
 ---
 
@@ -33,7 +33,7 @@ depth: "11.000m"
 
 1. **Cách học hiệu quả tại trạm đích `11.000m`:** Ở các bài trước, bạn đã học cách *xây dựng* thuật toán; ở bài học kết thúc chương này, bạn sẽ học cách tư duy như một **chuyên gia thẩm định an toàn**: cố tình tìm những dữ liệu "khó nhằn" nhất để thử thách thuật toán của chính mình trước khi đưa vào vận hành.
 2. **Trọng tâm cần nắm chắc:** Phân biệt rạch ròi 3 nhóm lỗi (`Syntax`, `Runtime`, `Logic`), cách thiết kế bộ `Test Cases` đủ 3 lớp (`Normal`, `Boundary`, `Edge`) và tư duy tối ưu thuật toán.
-3. **Minh chứng hoàn thành trên TinHocPortal:** Đảm bảo thời gian đọc tích lũy tối thiểu **12 phút**, cuộn đọc tối thiểu **90% trang** và trả lời trọn vẹn **3 câu hỏi tự kiểm tra** cuối bài trước khi chinh phục **Thực hành `TH-ALG03` (`11.000m`)** và **Đấu Trùm Cá Ốc Rãnh Mariana 🐌 (`quiz-ch5`)**.
+3. **Minh chứng hoàn thành trên TinHocPortal:** Đảm bảo thời gian đọc tích lũy tối thiểu **12 phút**, cuộn đọc tối thiểu **90% trang** và trả lời trọn vẹn **3 câu hỏi tự kiểm tra** cuối bài trước khi chinh phục **Thực hành `TH-ALG03` (`11.000m`)** và **Đấu Trùm Cá Ốc Rãnh Mariana (`quiz-ch5`)**.
 
 ---
 
@@ -50,7 +50,7 @@ Sau khi học xong bài này, người học có thể:
 
 ## Liên tưởng đại dương
 
-Xin chúc mừng! Con tàu tri thức của chúng ta đã chạm tới đáy vực **Challenger Deep ở độ sâu `11.000m`** — điểm sâu nhất trên bề mặt vỏ Trái Đất, lãnh địa của Trùm **Cá Ốc Rãnh Mariana 🐌**! Dưới cột nước nặng hơn 1,1 tấn đè lên mỗi centimet vuông vỏ tàu, chỉ một sai sót nhỏ xíu trong phần mềm điều khiển van cân bằng áp suất (chẳng hạn viết nhầm dấu `<` thành `<=`, hay quên kiểm tra trường hợp danh sách cảm biến rỗng) cũng đủ gây ra thảm họa không thể cứu vãn.
+Xin chúc mừng! Con tàu tri thức của chúng ta đã chạm tới đáy vực **Challenger Deep ở độ sâu `11.000m`** — điểm sâu nhất trên bề mặt vỏ Trái Đất, lãnh địa của Trùm **Cá Ốc Rãnh Mariana **! Dưới cột nước nặng hơn 1,1 tấn đè lên mỗi centimet vuông vỏ tàu, chỉ một sai sót nhỏ xíu trong phần mềm điều khiển van cân bằng áp suất (chẳng hạn viết nhầm dấu `<` thành `<=`, hay quên kiểm tra trường hợp danh sách cảm biến rỗng) cũng đủ gây ra thảm họa không thể cứu vãn.
 
 Trong lịch sử chinh phục không gian và đại dương, năm 1999 tàu thăm dò sao Hỏa *Mars Climate Orbiter* trị giá hàng trăm triệu đô la đã bị phá hủy chỉ vì một mô-đun phần mềm tính lực đẩy theo hệ Anh (`pound-force`) trong khi mô-đun kia đọc theo hệ Mét (`Newton`) — một **lỗi logic** không hề làm máy báo đỏ lúc biên dịch! Vì vậy, đỉnh cao của Tư duy thuật toán tại độ sâu `11.000m` không chỉ là viết ra lời giải chạy được với dữ liệu đẹp, mà là **kiểm thử khắc nghiệt, gỡ lỗi khoa học và tối ưu hóa đến mức tinh gọn nhất**.
 
@@ -100,11 +100,11 @@ Hãy xem bảng kiểm thử 3 lớp lật tẩy lỗi này như thế nào:
 
 | Mã Test | Phân loại | Input `ds_nhiet_do` | Kết quả kỳ vọng (`Expected`) | Kết quả hàm chạy (`Actual`) | Đánh giá |
 | :---: | :--- | :--- | :---: | :---: | :---: |
-| **TC01** | **Chuẩn (`Normal`)** | `[4.2, 18.5, 9.0, 12.1]` | `18.5` | `18.5` | ✅ `PASS` *(Bị đánh lừa là đúng!)* |
-| **TC02** | **Biên (`Boundary`)** | `[25.0, 3.0, 1.5]` *(Max ở đầu mảng)* | `25.0` | `25.0` | ✅ `PASS` |
-| **TC03** | **Đặc biệt (`Edge` — Toàn số âm)** | `[-1.8, -0.5, -2.1]` *(Nước biển siêu lạnh dưới 0°C)* | **`-0.5`** | **`0`** | ❌ **`FAIL`!** *(Phát hiện Bug!)* |
+| **TC01** | **Chuẩn (`Normal`)** | `[4.2, 18.5, 9.0, 12.1]` | `18.5` | `18.5` | `PASS` *(Bị đánh lừa là đúng!)* |
+| **TC02** | **Biên (`Boundary`)** | `[25.0, 3.0, 1.5]` *(Max ở đầu mảng)* | `25.0` | `25.0` | `PASS` |
+| **TC03** | **Đặc biệt (`Edge` — Toàn số âm)** | `[-1.8, -0.5, -2.1]` *(Nước biển siêu lạnh dưới 0°C)* | **`-0.5`** | **`0`** | **`FAIL`!** *(Phát hiện Bug!)* |
 
-👉 **Nguyên nhân & Cách sửa triệt để:** Vì khởi tạo `max_val = 0`, khi mọi số trong mảng đều âm (`< 0`), điều kiện `t > max_val` không bao giờ đúng nên hàm trả về con số `0` không hề có trong mảng! Cách chuẩn xác tuyệt đối là **khởi tạo `max_val` bằng ngay phần tử đầu tiên của danh sách**: `max_val = ds_nhiet_do[0]` (sau khi đã kiểm tra danh sách khác rỗng).
+ **Nguyên nhân & Cách sửa triệt để:** Vì khởi tạo `max_val = 0`, khi mọi số trong mảng đều âm (`< 0`), điều kiện `t > max_val` không bao giờ đúng nên hàm trả về con số `0` không hề có trong mảng! Cách chuẩn xác tuyệt đối là **khởi tạo `max_val` bằng ngay phần tử đầu tiên của danh sách**: `max_val = ds_nhiet_do[0]` (sau khi đã kiểm tra danh sách khác rỗng).
 
 ---
 

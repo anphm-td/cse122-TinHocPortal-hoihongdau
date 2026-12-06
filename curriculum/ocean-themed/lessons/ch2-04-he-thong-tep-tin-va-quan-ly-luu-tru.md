@@ -23,8 +23,8 @@ depth: "720m"
 
 # Bài 04: Hệ thống tệp tin và quản lý lưu trữ
 
-🦑 **TẦNG 2 • ÁNH SÁNG YẾU (200–1.000m)** | Chương 2 • Hệ điều hành & Máy tính  
-⏱️ **Thời gian đọc:** 10 phút | 🤿 **Độ sâu trạm học:** 720m | 🖥️ **Chủ đề:** Hệ điều hành & Máy tính | ✅ **Điều kiện hoàn thành:** Đọc tối thiểu 10 phút & cuộn 90% bài học
+ **TẦNG 2 • ÁNH SÁNG YẾU (200–1.000m)** | Chương 2 • Hệ điều hành & Máy tính
+ **Thời gian đọc:** 10 phút | **Độ sâu trạm học:** 720m | **Chủ đề:** Hệ điều hành & Máy tính | **Điều kiện hoàn thành:** Đọc tối thiểu 10 phút & cuộn 90% bài học
 
 ---
 

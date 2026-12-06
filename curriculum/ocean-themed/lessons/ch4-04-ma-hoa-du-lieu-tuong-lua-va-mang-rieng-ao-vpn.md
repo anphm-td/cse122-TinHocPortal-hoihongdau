@@ -23,8 +23,8 @@ depth: "5.600m"
 
 # Bài 04: Mã hóa dữ liệu, Tường lửa và Mạng riêng ảo (VPN)
 
-🛡️ **TẦNG 4 • VỰC SÂU (4.000–6.000m) • 🐙 Bạch Tuộc Dumbo** | Chương 4 • An toàn & Bảo mật  
-⏱️ **Thời gian đọc:** 12 phút | 🤿 **Độ sâu trạm học:** 5.600m | 🔐 **Chủ đề:** An toàn & Bảo mật | ✅ **Điều kiện hoàn thành:** Đọc tối thiểu 12 phút & cuộn 90% bài học
+ **TẦNG 4 • VỰC SÂU (4.000–6.000m) • Bạch Tuộc Dumbo** | Chương 4 • An toàn & Bảo mật
+ **Thời gian đọc:** 12 phút | **Độ sâu trạm học:** 5.600m | **Chủ đề:** An toàn & Bảo mật | **Điều kiện hoàn thành:** Đọc tối thiểu 12 phút & cuộn 90% bài học
 
 ---
 
@@ -49,7 +49,7 @@ Sau khi học xong bài này, người học có thể:
 
 ## Liên tưởng đại dương
 
-Ở độ sâu **5.600m** dưới đáy Vực Sâu — vùng lãnh địa sâu thẳm của **Bạch Tuộc Dumbo 🐙**, sóng âm thanh sonar truyền qua làn nước biển có thể bị mọi thiết bị thu âm ngầm xung quanh bắt sóng được. Để bảo vệ tọa độ mỏ khoáng sản quý hiếm mới phát hiện, tàu lặn thám hiểm không bao giờ phát đi thông điệp thô bằng tiếng nói thông thường. Mọi tín hiệu liên lạc lên tàu mẹ trên mặt biển đều được biến đổi bằng thuật toán mật mã thành chuỗi nhiễu âm vô nghĩa đối với kẻ nghe lén, đồng thời bản thân thân tàu có van một chiều (**Tường lửa**) ngăn dòng nước độc bên ngoài tràn vào khoang máy, và một ống dẫn cáp quang bọc thép riêng biệt (**VPN**) nối thẳng về trung tâm chỉ huy.
+Ở độ sâu **5.600m** dưới đáy Vực Sâu — vùng lãnh địa sâu thẳm của **Bạch Tuộc Dumbo **, sóng âm thanh sonar truyền qua làn nước biển có thể bị mọi thiết bị thu âm ngầm xung quanh bắt sóng được. Để bảo vệ tọa độ mỏ khoáng sản quý hiếm mới phát hiện, tàu lặn thám hiểm không bao giờ phát đi thông điệp thô bằng tiếng nói thông thường. Mọi tín hiệu liên lạc lên tàu mẹ trên mặt biển đều được biến đổi bằng thuật toán mật mã thành chuỗi nhiễu âm vô nghĩa đối với kẻ nghe lén, đồng thời bản thân thân tàu có van một chiều (**Tường lửa**) ngăn dòng nước độc bên ngoài tràn vào khoang máy, và một ống dẫn cáp quang bọc thép riêng biệt (**VPN**) nối thẳng về trung tâm chỉ huy.
 
 Khi bạn ngồi làm bài tập ở quán cà phê và kết nối Wi-Fi miễn phí, hàng tỷ gói tin bay trong không khí quanh bạn cũng giống hệt sóng âm giữa đại dương mở — nếu thiếu lớp áo giáp **Mã hóa**, mọi bí mật đều phơi bày.
 

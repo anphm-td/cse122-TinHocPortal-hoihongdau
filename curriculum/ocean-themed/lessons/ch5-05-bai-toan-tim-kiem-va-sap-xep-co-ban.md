@@ -23,9 +23,9 @@ depth: "10.100m"
 
 # Bài 05: Bài toán tìm kiếm và sắp xếp cơ bản
 
-🔮 **TẦNG 5 • RÃNH ĐẠI DƯƠNG (6.000–11.000m)** | Chương 5 • Tư duy thuật toán
+ **TẦNG 5 • RÃNH ĐẠI DƯƠNG (6.000–11.000m)** | Chương 5 • Tư duy thuật toán
 
-⏱️ **Thời gian đọc:** 15 phút | 🤿 **Độ sâu trạm học:** `10.100m` | 🧠 **Chủ đề:** Tư duy thuật toán | ✅ **Điều kiện hoàn thành:** Đọc tối thiểu 15 phút & cuộn 90% bài học
+ **Thời gian đọc:** 15 phút | **Độ sâu trạm học:** `10.100m` | **Chủ đề:** Tư duy thuật toán | **Điều kiện hoàn thành:** Đọc tối thiểu 15 phút & cuộn 90% bài học
 
 ---
 

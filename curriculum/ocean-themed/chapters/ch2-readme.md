@@ -6,7 +6,7 @@ chapter_title: "Hệ điều hành & Máy tính"
 ocean_layer: "TẦNG 2 • ÁNH SÁNG YẾU"
 depth_range: "200–1.000m"
 boss_name: "Mực Ma Cà Rồng"
-boss_icon: "🦑"
+boss_icon: ""
 quiz_id: "quiz-ch2"
 ui_accent_color: "#3B82F6"
 ui_card_bg: "#0B2545"
@@ -15,20 +15,20 @@ practices_count: 3
 type: "chuong-readme"
 ---
 
-# 🦑 Chương 2 • Hệ điều hành & Máy tính
+# Chương 2 • Hệ điều hành & Máy tính
 
 **Tầng đại dương:** `TẦNG 2 • ÁNH SÁNG YẾU` (*Twilight Zone / Mesopelagic Zone*)  
 **Độ sâu hải trình:** `200–1.000m`  
-**Trùm giữ cửa chương:** `Mực Ma Cà Rồng 🦑` (`quiz-ch2` — đạt ≥ 7/10 mở khóa Chương 3)  
+**Trùm giữ cửa chương:** `Mực Ma Cà Rồng ` (`quiz-ch2` — đạt ≥ 7/10 mở khóa Chương 3)
 **Học phần:** CSE122 — Tin học đại cương qua thực hành (*TinHocPortal*)
 
 ---
 
 ## 1. Ý nghĩa chủ đề Đại dương
 
-Rời khỏi vùng nước nông ngập tràn ánh nắng của các khái niệm nhập môn và giao diện quen thuộc ở Tầng Mặt Trời, tàu lặn của người học bắt đầu hạ độ sâu xuống vùng **`200–1.000m` — Tầng Ánh Sáng Yếu (Mesopelagic Zone)**. Tại đây, ánh sáng mặt trời chỉ còn lờ mờ chạng vạng, nhường chỗ cho những dải phát quang sinh học xanh lam kỳ ảo của sứa biển sâu và **Mực Ma Cà Rồng 🦑** (*Vampire Squid*) ẩn mình ở ranh giới bóng tối.
+Rời khỏi vùng nước nông ngập tràn ánh nắng của các khái niệm nhập môn và giao diện quen thuộc ở Tầng Mặt Trời, tàu lặn của người học bắt đầu hạ độ sâu xuống vùng **`200–1.000m` — Tầng Ánh Sáng Yếu (Mesopelagic Zone)**. Tại đây, ánh sáng mặt trời chỉ còn lờ mờ chạng vạng, nhường chỗ cho những dải phát quang sinh học xanh lam kỳ ảo của sứa biển sâu và **Mực Ma Cà Rồng ** (*Vampire Squid*) ẩn mình ở ranh giới bóng tối.
 
-Hải trình ở tầng đại dương này tượng trưng cho bước chuyển mình quan trọng trong tư duy Tin học: **đi xuyên qua lớp vỏ đồ họa hào nhoáng bên ngoài để khám phá cỗ máy phần cứng vật lý, những dòng xung điện nhị phân `0–1` phát sáng lấp lánh trong mạch bán dẫn, và Hệ điều hành (Operating System) đang âm thầm điều phối mọi nhịp đập của máy tính.** Khi chạm tới mốc `1.000m` ở cuối chương, người học đủ bản lĩnh điều khiển hệ thống trực tiếp bằng dòng lệnh (CLI), làm chủ môi trường phần mềm và ảo hóa, sẵn sàng đối đầu **Mực Ma Cà Rồng 🦑** để tiến xuống Tầng Vực Tối (Chương 3).
+Hải trình ở tầng đại dương này tượng trưng cho bước chuyển mình quan trọng trong tư duy Tin học: **đi xuyên qua lớp vỏ đồ họa hào nhoáng bên ngoài để khám phá cỗ máy phần cứng vật lý, những dòng xung điện nhị phân `0–1` phát sáng lấp lánh trong mạch bán dẫn, và Hệ điều hành (Operating System) đang âm thầm điều phối mọi nhịp đập của máy tính.** Khi chạm tới mốc `1.000m` ở cuối chương, người học đủ bản lĩnh điều khiển hệ thống trực tiếp bằng dòng lệnh (CLI), làm chủ môi trường phần mềm và ảo hóa, sẵn sàng đối đầu **Mực Ma Cà Rồng ** để tiến xuống Tầng Vực Tối (Chương 3).
 
 ---
 
@@ -41,7 +41,7 @@ Hải trình ở tầng đại dương này tượng trưng cho bước chuyển
 - **Badge chương:** `02`
 - **Nhãn tầng đại dương:** `TẦNG 2 • ÁNH SÁNG YẾU`
 - **Tên chương hiển thị:** `Chương 2 • Hệ điều hành & Máy tính`
-- **Sinh vật Trùm chương:** `Mực Ma Cà Rồng 🦑` (`200–1.000m`)
+- **Sinh vật Trùm chương:** `Mực Ma Cà Rồng ` (`200–1.000m`)
 - **Dòng thông số (Meta):** `6 bài học • 3 bài thực hành • Đấu Trùm 10 câu • 200–1.000m`
 - **Mã màu chủ đạo (Accent / Stroke / Glow):** `#3B82F6` (*Twilight Deep Blue*)
 - **Mã màu nền thẻ (Card Fill):** `#0B2545` (*Deep Mesopelagic Navy*)
@@ -51,7 +51,7 @@ Hải trình ở tầng đại dương này tượng trưng cho bước chuyển
 
 ```text
 02
-TẦNG 2 • ÁNH SÁNG YẾU • MỰC MA CÀ RỒNG 🦑
+TẦNG 2 • ÁNH SÁNG YẾU • MỰC MA CÀ RỒNG 
 Chương 2 • Hệ điều hành & Máy tính
 6 bài học • 3 bài thực hành • 1 Đấu Trùm • 200–1.000m
 
@@ -69,7 +69,7 @@ TH-OS02 Tổ chức cây thư mục và quản lý tệp tin khoa học (750m �
 TH-OS03 Tự động hóa thao tác tệp tin bằng dòng lệnh (CLI) (1.000m • 45 phút)
 
 ĐẤU TRÙM CHƯƠNG 2:
-quiz-ch2 Mực Ma Cà Rồng 🦑 (10 câu / 15 phút • Đạt ≥ 7/10 mở Chương 3)
+quiz-ch2 Mực Ma Cà Rồng  (10 câu / 15 phút • Đạt ≥ 7/10 mở Chương 3)
 ```
 
 ---
@@ -99,7 +99,7 @@ flowchart TD
 
 ## 4. Danh mục đầy đủ Bài học & Bài thực hành
 
-### 📘 Danh sách 6 Bài học lý thuyết – trực quan
+### Danh sách 6 Bài học lý thuyết – trực quan
 
 | Mã bài | Tên bài học | Độ sâu | Thời lượng | Thực hành gắn kết | Trọng tâm kiến thức | Liên kết file |
 | :---: | :--- | :---: | :---: | :---: | :--- | :--- |
@@ -110,7 +110,7 @@ flowchart TD
 | **`ch2-05`** | Giao diện dòng lệnh (CLI) cơ bản | `860m` | 15 phút | `TH-OS03` | GUI vs CLI, PowerShell & Terminal, lệnh điều hướng và thao tác file, ký tự đại diện `*`, chuyển hướng `>` và `\|` | [Xem Bài 05](../lessons/ch2-05-giao-dien-dong-lenh-cli-co-ban.md) |
 | **`ch2-06`** | Cấu hình hệ thống, phần mềm và ảo hóa | `1.000m` | 10 phút | `TH-OS02` | Phần mềm hệ thống vs ứng dụng, OSS vs thương mại, cài/gỡ sạch, Driver, biến môi trường `PATH`, VM & Container | [Xem Bài 06](../lessons/ch2-06-cau-hinh-he-thong-phan-mem-va-ao-hoa.md) |
 
-### 🤿 Danh sách 3 Nhiệm vụ thực hành tại trạm lặn
+### Danh sách 3 Nhiệm vụ thực hành tại trạm lặn
 
 | Mã TH | Tên bài thực hành | Độ sâu | Thời lượng | Bài học liên quan | Liên kết file |
 | :---: | :--- | :---: | :---: | :---: | :--- |
@@ -120,12 +120,12 @@ flowchart TD
 
 ---
 
-## 5. Đấu Trùm Chương 2 — Mực Ma Cà Rồng 🦑
+## 5. Đấu Trùm Chương 2 — Mực Ma Cà Rồng
 
 Sau khi hoàn thành 6 bài học và 3 nhiệm vụ thực hành tại Tầng Ánh Sáng Yếu, bạn sẽ bước vào trận **Đấu Trùm Chương 2** để vượt qua cổng kiểm định cuối tầng:
 
 - **Mã bài kiểm tra:** `quiz-ch2` ([quizzes/ch2-quiz.json](../quizzes/ch2-quiz.json))
-- **Trùm giữ cửa:** **Mực Ma Cà Rồng 🦑** (*Trùm tầng Ánh Sáng Yếu • 200–1.000m*)
+- **Trùm giữ cửa:Mực Ma Cà Rồng ** (*Trùm tầng Ánh Sáng Yếu • 200–1.000m*)
 - **Cơ chế chiến đấu:**
   - Máu Trùm (`maxHp`): **100 HP** (mỗi câu trả lời đúng gây **10 sát thương**).
   - Dự trữ oxy tàu lặn (`oxygenTanks`): **3 bình oxy** (mỗi lần làm bài có tối đa 15 phút).

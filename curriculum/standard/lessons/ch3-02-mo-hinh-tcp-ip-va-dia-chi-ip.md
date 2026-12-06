@@ -229,4 +229,4 @@ flowchart LR
 
 ---
 
-**Điều hướng Chương 3:** [⬅️ Bài 01: Tổng quan mạng & thiết bị kết nối](./ch3-01-tong-quan-mang-may-tinh-va-thiet-bi-ket-noi.md) | [Thực hành TH-NET01](../practices/TH-NET01.md) | [Bài 03: DNS & Giải phẫu URL ➡️](./ch3-03-he-thong-phan-giai-ten-mien-dns-va-giai-phau-url.md)
+**Điều hướng Chương 3:** [Bài 01: Tổng quan mạng & thiết bị kết nối](./ch3-01-tong-quan-mang-may-tinh-va-thiet-bi-ket-noi.md) | [Thực hành TH-NET01](../practices/TH-NET01.md) | [Bài 03: DNS & Giải phẫu URL ](./ch3-03-he-thong-phan-giai-ten-mien-dns-va-giai-phau-url.md)

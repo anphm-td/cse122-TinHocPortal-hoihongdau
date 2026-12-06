@@ -23,8 +23,8 @@ depth: "5.200m"
 
 # Bài 03: Xác thực đa yếu tố và quản lý mật khẩu an toàn
 
-🛡️ **TẦNG 4 • VỰC SÂU (4.000–6.000m) • 🐙 Bạch Tuộc Dumbo** | Chương 4 • An toàn & Bảo mật  
-⏱️ **Thời gian đọc:** 12 phút | 🤿 **Độ sâu trạm học:** 5.200m | 🔐 **Chủ đề:** An toàn & Bảo mật | ✅ **Điều kiện hoàn thành:** Đọc tối thiểu 12 phút & cuộn 90% bài học
+ **TẦNG 4 • VỰC SÂU (4.000–6.000m) • Bạch Tuộc Dumbo** | Chương 4 • An toàn & Bảo mật
+ **Thời gian đọc:** 12 phút | **Độ sâu trạm học:** 5.200m | **Chủ đề:** An toàn & Bảo mật | **Điều kiện hoàn thành:** Đọc tối thiểu 12 phút & cuộn 90% bài học
 
 ---
 
@@ -49,7 +49,7 @@ Sau khi học xong bài này, người học có thể:
 
 ## Liên tưởng đại dương
 
-Trên các tàu lặn thám hiểm ở độ sâu **5.200m** giữa lãnh địa của **Bạch Tuộc Dumbo 🐙**, cửa sập nối thông ra lòng đại dương không bao giờ chỉ dùng một chiếc chốt gài đơn giản. Nó được thiết kế theo cơ chế **buồng khóa khí kép (Double Airlock)**: muốn mở chốt phải khớp đúng tổ hợp mã cơ khí, đồng thời phải có thẻ từ định danh của thuyền trưởng và xác nhận áp suất cân bằng bên trong khoang. Nếu dùng chung một chiếc chìa khóa mỏng manh cho cả tủ đồ cá nhân, phòng bếp lẫn cửa khoang động cơ, chỉ cần đánh rơi chìa khóa ở bến cảng là toàn bộ con tàu gặp nguy hiểm.
+Trên các tàu lặn thám hiểm ở độ sâu **5.200m** giữa lãnh địa của **Bạch Tuộc Dumbo **, cửa sập nối thông ra lòng đại dương không bao giờ chỉ dùng một chiếc chốt gài đơn giản. Nó được thiết kế theo cơ chế **buồng khóa khí kép (Double Airlock)**: muốn mở chốt phải khớp đúng tổ hợp mã cơ khí, đồng thời phải có thẻ từ định danh của thuyền trưởng và xác nhận áp suất cân bằng bên trong khoang. Nếu dùng chung một chiếc chìa khóa mỏng manh cho cả tủ đồ cá nhân, phòng bếp lẫn cửa khoang động cơ, chỉ cần đánh rơi chìa khóa ở bến cảng là toàn bộ con tàu gặp nguy hiểm.
 
 Trong đời sống số, việc bạn đặt một mật khẩu ngắn gọn kiểu `12345678`, `nguyenvana2006` rồi dùng đi dùng lại cho cả diễn đàn game, web xem phim lậu, email sinh viên lẫn tài khoản ngân hàng cũng nguy hiểm y hệt chiếc chìa khóa vạn năng mỏng manh đó.
 

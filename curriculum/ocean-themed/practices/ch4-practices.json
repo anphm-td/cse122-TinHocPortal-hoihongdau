@@ -9,18 +9,50 @@
     "estimatedMinutes": 40,
     "description": "Kiểm toán rò rỉ email, thiết kế Master Passphrase an toàn, thiết lập kho mật khẩu bằng Bitwarden/KeePassXC, kích hoạt xác thực 2 yếu tố TOTP và phương án lưu Recovery Codes an toàn (che mờ thông tin nhạy cảm khi nộp minh chứng).",
     "steps": [
-      { "order": 1, "actionType": "Kiểm toán rò rỉ", "instruction": "Kiểm tra email cá nhân/học tập trên Have I Been Pwned để nhận diện các sự cố lộ lọt dữ liệu (Credential Stuffing) và lập danh sách tài khoản cần đổi mật khẩu." },
-      { "order": 2, "actionType": "Tạo Master Passphrase", "instruction": "Thiết kế cụm mật khẩu chính dạng Passphrase dài tối thiểu 16 ký tự (4–5 từ ngẫu nhiên không liên quan + ký tự đặc biệt/số), dễ nhớ nhưng chống dò quét Brute-force." },
-      { "order": 3, "actionType": "Cấu hình Password Manager", "instruction": "Khởi tạo kho mật khẩu trên Bitwarden hoặc KeePassXC, sinh mật khẩu ngẫu nhiên >= 16 ký tự duy nhất cho từng tài khoản thử nghiệm." },
-      { "order": 4, "actionType": "Kích hoạt 2FA TOTP", "instruction": "Bật xác thực hai yếu tố bằng ứng dụng tạo mã TOTP (Google Authenticator / Aegis / 2FAS) và mô tả phương án cất giữ mã khôi phục dự phòng (Recovery Codes) ngoại tuyến." },
-      { "order": 5, "actionType": "Che mờ & nộp bài", "instruction": "Che mờ (Redact/Blur) toàn bộ mật khẩu thật, mã QR và Recovery Codes trên ảnh chụp trước khi xuất tệp nộp." }
+      {
+        "order": 1,
+        "actionType": "Kiểm toán rò rỉ",
+        "instruction": "Kiểm tra email cá nhân/học tập trên Have I Been Pwned để nhận diện các sự cố lộ lọt dữ liệu (Credential Stuffing) và lập danh sách tài khoản cần đổi mật khẩu."
+      },
+      {
+        "order": 2,
+        "actionType": "Tạo Master Passphrase",
+        "instruction": "Thiết kế cụm mật khẩu chính dạng Passphrase dài tối thiểu 16 ký tự (4–5 từ ngẫu nhiên không liên quan + ký tự đặc biệt/số), dễ nhớ nhưng chống dò quét Brute-force."
+      },
+      {
+        "order": 3,
+        "actionType": "Cấu hình Password Manager",
+        "instruction": "Khởi tạo kho mật khẩu trên Bitwarden hoặc KeePassXC, sinh mật khẩu ngẫu nhiên >= 16 ký tự duy nhất cho từng tài khoản thử nghiệm."
+      },
+      {
+        "order": 4,
+        "actionType": "Kích hoạt 2FA TOTP",
+        "instruction": "Bật xác thực hai yếu tố bằng ứng dụng tạo mã TOTP (Google Authenticator / Aegis / 2FAS) và mô tả phương án cất giữ mã khôi phục dự phòng (Recovery Codes) ngoại tuyến."
+      },
+      {
+        "order": 5,
+        "actionType": "Che mờ & nộp bài",
+        "instruction": "Che mờ (Redact/Blur) toàn bộ mật khẩu thật, mã QR và Recovery Codes trên ảnh chụp trước khi xuất tệp nộp."
+      }
     ],
     "deliverable": "Báo cáo kiểm toán tài khoản, nguyên tắc thiết kế Passphrase, ảnh chụp đã che mờ cấu hình Password Manager & 2FA TOTP.",
     "rubric": [
-      { "criterion": "Kiểm toán rò rỉ email và lập kế hoạch ưu tiên bảo vệ tài khoản hợp lý", "points": 2.0 },
-      { "criterion": "Thiết kế Master Passphrase đúng chuẩn entropy cao và không dùng thông tin cá nhân", "points": 2.5 },
-      { "criterion": "Cấu hình thành công Password Manager với mật khẩu sinh ngẫu nhiên độc lập", "points": 2.5 },
-      { "criterion": "Kích hoạt 2FA TOTP, phương án lưu Recovery Codes và tuân thủ che mờ (Redact/Blur)", "points": 3.0 }
+      {
+        "criterion": "Kiểm toán rò rỉ email và lập kế hoạch ưu tiên bảo vệ tài khoản hợp lý",
+        "points": 2.0
+      },
+      {
+        "criterion": "Thiết kế Master Passphrase đúng chuẩn entropy cao và không dùng thông tin cá nhân",
+        "points": 2.5
+      },
+      {
+        "criterion": "Cấu hình thành công Password Manager với mật khẩu sinh ngẫu nhiên độc lập",
+        "points": 2.5
+      },
+      {
+        "criterion": "Kích hoạt 2FA TOTP, phương án lưu Recovery Codes và tuân thủ che mờ (Redact/Blur)",
+        "points": 3.0
+      }
     ],
     "sourceFile": "practices/TH-SEC01.md"
   },
@@ -34,17 +66,45 @@
     "estimatedMinutes": 45,
     "description": "Giám định kỹ thuật 5 mẫu Email/SMS/QR tình huống để bóc trần Typosquatting, Subdomain Spoofing và kỹ nghệ xã hội, đồng thời xây dựng và diễn tập khôi phục phương án sao lưu 3-2-1 kháng Ransomware cho dữ liệu học kỳ.",
     "steps": [
-      { "order": 1, "actionType": "Giám định 5 mẫu Phishing", "instruction": "Áp dụng quy trình 5 điểm kiểm tra (Người gửi, Tên miền gốc, Tính khẩn cấp giả tạo, Yêu cầu thông tin nhạy cảm, Tệp/QR đính kèm) cho 5 tình huống mẫu." },
-      { "order": 2, "actionType": "Giải phẫu URL lừa đảo", "instruction": "Chỉ rõ kỹ thuật Typosquatting và Subdomain Spoofing trong từng liên kết nghi ngờ mà không nhấp trực tiếp vào link thật." },
-      { "order": 3, "actionType": "Thiết kế kiến trúc 3-2-1", "instruction": "Lập bảng phân bổ 3 bản sao trên 2 loại phương tiện khác nhau và ít nhất 1 bản sao ngoại vi (Offsite/Cloud có Version History) cho dữ liệu học kỳ." },
-      { "order": 4, "actionType": "Diễn tập khôi phục", "instruction": "Thử nghiệm xóa nhầm một tệp giả lập và khôi phục thành công từ bản sao dự phòng, ghi lại thời gian phục hồi (RTO) vào báo cáo." }
+      {
+        "order": 1,
+        "actionType": "Giám định 5 mẫu Phishing",
+        "instruction": "Áp dụng quy trình 5 điểm kiểm tra (Người gửi, Tên miền gốc, Tính khẩn cấp giả tạo, Yêu cầu thông tin nhạy cảm, Tệp/QR đính kèm) cho 5 tình huống mẫu."
+      },
+      {
+        "order": 2,
+        "actionType": "Giải phẫu URL lừa đảo",
+        "instruction": "Chỉ rõ kỹ thuật Typosquatting và Subdomain Spoofing trong từng liên kết nghi ngờ mà không nhấp trực tiếp vào link thật."
+      },
+      {
+        "order": 3,
+        "actionType": "Thiết kế kiến trúc 3-2-1",
+        "instruction": "Lập bảng phân bổ 3 bản sao trên 2 loại phương tiện khác nhau và ít nhất 1 bản sao ngoại vi (Offsite/Cloud có Version History) cho dữ liệu học kỳ."
+      },
+      {
+        "order": 4,
+        "actionType": "Diễn tập khôi phục",
+        "instruction": "Thử nghiệm xóa nhầm một tệp giả lập và khôi phục thành công từ bản sao dự phòng, ghi lại thời gian phục hồi (RTO) vào báo cáo."
+      }
     ],
     "deliverable": "Biên bản giám định 5 tình huống Phishing và bản thiết kế + minh chứng diễn tập khôi phục sao lưu 3-2-1.",
     "rubric": [
-      { "criterion": "Phân tích chính xác đủ 5 tình huống Phishing/Smishing/Quishing theo 5 điểm kiểm tra", "points": 3.5 },
-      { "criterion": "Chỉ ra đúng tên miền gốc, dấu hiệu Typosquatting/Subdomain Spoofing và tâm lý thao túng", "points": 2.5 },
-      { "criterion": "Bản kế hoạch sao lưu đáp ứng đầy đủ 3 bản sao – 2 phương tiện – 1 ngoại vi chống Ransomware", "points": 2.5 },
-      { "criterion": "Có minh chứng diễn tập khôi phục tệp thành công và kết luận an toàn rõ ràng", "points": 1.5 }
+      {
+        "criterion": "Phân tích chính xác đủ 5 tình huống Phishing/Smishing/Quishing theo 5 điểm kiểm tra",
+        "points": 3.5
+      },
+      {
+        "criterion": "Chỉ ra đúng tên miền gốc, dấu hiệu Typosquatting/Subdomain Spoofing và tâm lý thao túng",
+        "points": 2.5
+      },
+      {
+        "criterion": "Bản kế hoạch sao lưu đáp ứng đầy đủ 3 bản sao – 2 phương tiện – 1 ngoại vi chống Ransomware",
+        "points": 2.5
+      },
+      {
+        "criterion": "Có minh chứng diễn tập khôi phục tệp thành công và kết luận an toàn rõ ràng",
+        "points": 1.5
+      }
     ],
     "sourceFile": "practices/TH-SEC02.md"
   }

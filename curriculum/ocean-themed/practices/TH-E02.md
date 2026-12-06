@@ -15,7 +15,7 @@ depth: "175m"
 
 # Thực hành TH-E02: Phân tích dữ liệu khảo sát với VLOOKUP và Pivot Table
 
-⏱️ **Thời lượng:** 50 phút | 🌊 **Độ sâu nhiệm vụ:** 175m | 🛠️ **Công cụ:** Excel | 🔗 **Bài học liên quan:** Bài 06, Bài 07
+ **Thời lượng:** 50 phút | **Độ sâu nhiệm vụ:** 175m | **Công cụ:** Excel | **Bài học liên quan:** Bài 06, Bài 07
 
 ---
 

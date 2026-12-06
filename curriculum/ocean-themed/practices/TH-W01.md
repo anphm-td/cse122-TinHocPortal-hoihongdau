@@ -15,7 +15,7 @@ depth: "25m"
 
 # Thực hành TH-W01: Soạn thảo và chuẩn hóa văn bản hành chính
 
-⏱️ **Thời lượng:** 30 phút | 🌊 **Độ sâu nhiệm vụ:** 25m | 🛠️ **Công cụ:** Word | 🔗 **Bài học liên quan:** Bài 01
+ **Thời lượng:** 30 phút | **Độ sâu nhiệm vụ:** 25m | **Công cụ:** Word | **Bài học liên quan:** Bài 01
 
 ---
 

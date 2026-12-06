@@ -15,7 +15,7 @@
   var EXTENDED_INTERVALS = [1, 3, 7, 21, 45];
   var HAZE_THRESHOLD = 0.75;
   var VALID_BEATS = ["touch", "predict", "do", "anchor"];
-  var EXEMPTION_BADGE = "⚡ Miễn trừ có xác thực";
+  var EXEMPTION_BADGE = "Miễn trừ có xác thực";
   var MS_PER_DAY = 86400000;
 
   var DEFAULT_DAG = {

@@ -68,7 +68,7 @@
       {
         "order": 1,
         "actionType": "analyze",
-        "instruction": "Thực hiện Phishing Triage với 5 mẫu email/tin nhắn và URL giả lập (bao gồm mẫu giả mạo phòng đào tạo, thông báo khóa tài khoản ngân hàng, tệp đính kèm đuôi kép .pdf.exe, URL chứa subdomain đánh lừa như https://portal.edu.vn.verify-account.xyz/login và 1 mẫu thông báo hợp lệ). Ghi rõ phán quyết (Phishing / Hợp lệ) và liệt kê ít nhất 3 dấu hiệu kỹ thuật cho từng mẫu lừa đảo."
+        "instruction": "Thực hiện Phishing Triage với 5 mẫu email/tin nhắn và URL giả lập (bao gồm mẫu giả mạo phòng đào tạo, thông báo khóa tài khoản ngân hàng, tệp đính kèm đuôi kép.pdf.exe, URL chứa subdomain đánh lừa như https://portal.edu.vn.verify-account.xyz/login và 1 mẫu thông báo hợp lệ). Ghi rõ phán quyết (Phishing / Hợp lệ) và liệt kê ít nhất 3 dấu hiệu kỹ thuật cho từng mẫu lừa đảo."
       },
       {
         "order": 2,

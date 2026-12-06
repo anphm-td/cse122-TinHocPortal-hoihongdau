@@ -57,22 +57,22 @@
       {
         "key": "locked",
         "label": "Đang khóa",
-        "icon": "🔒"
+        "icon": ""
       },
       {
         "key": "ready",
         "label": "Sẵn sàng",
-        "icon": "🟢"
+        "icon": ""
       },
       {
         "key": "completed",
         "label": "Đã xong",
-        "icon": "✅"
+        "icon": ""
       }
     ],
     "exemptionBadge": {
-      "standard": "⚡ Miễn trừ có xác thực",
-      "ocean": "⚡ Miễn trừ Sonar có xác thực"
+      "standard": "Miễn trừ có xác thực",
+      "ocean": "Miễn trừ Sonar có xác thực"
     },
     "spacedRecallDays": [
       1,
@@ -339,7 +339,7 @@
       "estimatedMinutes": 240,
       "gateCriteria": {
         "standard": "Hoàn thành các bài trọng tâm Chương 1 và đạt ≥ 7/10 ở bài Kiểm tra cuối chương 1.",
-        "ocean": "Khám phá Tầng Mặt Trời (0–200m) và hạ Trùm Cá Mập Trắng Lớn 🦈 (đạt ≥ 7/10)."
+        "ocean": "Khám phá Tầng Mặt Trời (0–200m) và hạ Trùm Cá Mập Trắng Lớn (đạt ≥ 7/10)."
       },
       "deepCsSummary": {
         "standard": "Xây dựng mô hình cấu trúc tài liệu, tham chiếu dữ liệu bảng tính và tư duy tách dữ liệu khỏi trình bày.",
@@ -363,7 +363,7 @@
       "estimatedMinutes": 180,
       "gateCriteria": {
         "standard": "Đạt ≥ 7/10 ở Kiểm tra cuối chương 2 (hoặc vượt qua Kiểm tra Miễn trừ 3 phút để mở sớm).",
-        "ocean": "Hạ Trùm Mực Ma Cà Rồng 🦑 (≥ 7/10) hoặc vượt qua Kiểm tra Miễn trừ Sonar 3 phút để mở sớm."
+        "ocean": "Hạ Trùm Mực Ma Cà Rồng (≥ 7/10) hoặc vượt qua Kiểm tra Miễn trừ Sonar 3 phút để mở sớm."
       },
       "deepCsSummary": {
         "standard": "Dò vết cơ chế bên dưới phần mềm ứng dụng: CPU–RAM, biểu diễn nhị phân, tiến trình hệ điều hành, tệp tin và CLI.",
@@ -386,7 +386,7 @@
       "estimatedMinutes": 180,
       "gateCriteria": {
         "standard": "Đạt ≥ 7/10 ở Kiểm tra cuối chương 3 (hoặc vượt qua Kiểm tra Miễn trừ 3 phút để mở sớm).",
-        "ocean": "Hạ Trùm Cá Cần Câu Vực Sâu 🐟 (≥ 7/10) hoặc vượt qua Kiểm tra Miễn trừ Sonar 3 phút để mở sớm."
+        "ocean": "Hạ Trùm Cá Cần Câu Vực Sâu (≥ 7/10) hoặc vượt qua Kiểm tra Miễn trừ Sonar 3 phút để mở sớm."
       },
       "deepCsSummary": {
         "standard": "Hiểu mối quan hệ liên tầng giữa IP, TCP/UDP, DNS, HTTP/HTTPS và tự thực hành chẩn đoán gói tin trên DevTools/CLI.",
@@ -409,7 +409,7 @@
       "estimatedMinutes": 150,
       "gateCriteria": {
         "standard": "Đạt ≥ 7/10 ở Kiểm tra cuối chương 4 (hoặc vượt qua Kiểm tra Miễn trừ 3 phút để mở sớm).",
-        "ocean": "Hạ Trùm Bạch Tuộc Dumbo 🐙 (≥ 7/10) hoặc vượt qua Kiểm tra Miễn trừ Sonar 3 phút để mở sớm."
+        "ocean": "Hạ Trùm Bạch Tuộc Dumbo (≥ 7/10) hoặc vượt qua Kiểm tra Miễn trừ Sonar 3 phút để mở sớm."
       },
       "deepCsSummary": {
         "standard": "Đánh giá rủi ro an toàn thông tin đa lớp: CIA, Phishing, MFA/Passkeys, mã hóa, VPN và chiến lược phục hồi 3-2-1.",
@@ -430,7 +430,7 @@
       "estimatedMinutes": 180,
       "gateCriteria": {
         "standard": "Đạt ≥ 7/10 ở Kiểm tra cuối chương 5 để mở Bài thi Tổng kết Cuối kỳ (hoặc Miễn trừ 3 phút để mở chương).",
-        "ocean": "Hạ Trùm Cá Ốc Rãnh Mariana 🐌 (≥ 7/10) để chạm mốc 11.000m và mở Bài thi Tổng kết Cuối kỳ."
+        "ocean": "Hạ Trùm Cá Ốc Rãnh Mariana (≥ 7/10) để chạm mốc 11.000m và mở Bài thi Tổng kết Cuối kỳ."
       },
       "deepCsSummary": {
         "standard": "Làm chủ mô hình thực thi thuật toán ở mức hệ thống: IPO, lưu đồ, Trace Table, Big-O và thiết kế ca kiểm thử biên.",
@@ -563,21 +563,21 @@
           "lessonId": "ch2-04",
           "topic": "Đường dẫn tương đối trong cây thư mục",
           "question": {
-            "standard": "[Predict] Thư mục làm việc hiện tại trong terminal là `/projects/cse122/lab02`. Sau khi chạy lệnh `cd ../lab01`, thư mục hiện tại sẽ là đường dẫn nào?",
-            "ocean": "[Predict] Thiết bị điều khiển đang ở thư mục `/expedition/zone2/logs`. Sau khi chạy lệnh `cd ../maps`, hệ thống đang trỏ vào đường dẫn nào?"
+            "standard": "[Predict] Thư mục làm việc hiện tại trong terminal là `/projects/cse122/lab02`. Sau khi chạy lệnh `cd../lab01`, thư mục hiện tại sẽ là đường dẫn nào?",
+            "ocean": "[Predict] Thiết bị điều khiển đang ở thư mục `/expedition/zone2/logs`. Sau khi chạy lệnh `cd../maps`, hệ thống đang trỏ vào đường dẫn nào?"
           },
           "options": {
             "standard": {
               "A": "/projects/cse122/lab02/lab01",
               "B": "/projects/cse122/lab01",
               "C": "/lab01",
-              "D": "Lệnh báo lỗi vì không được dùng dấu .. trong đường dẫn"
+              "D": "Lệnh báo lỗi vì không được dùng dấu.. trong đường dẫn"
             },
             "ocean": {
               "A": "/expedition/zone2/logs/maps",
               "B": "/expedition/zone2/maps",
               "C": "/maps",
-              "D": "Lệnh báo lỗi vì không được dùng dấu .. trong đường dẫn"
+              "D": "Lệnh báo lỗi vì không được dùng dấu.. trong đường dẫn"
             }
           },
           "correct": "B",
@@ -596,7 +596,7 @@
             "ocean": "[Quick-Fix] Đã cài công cụ phân tích vào `C:\\Tools\\sonar.exe`, chạy bằng đường dẫn đầy đủ thì hoạt động nhưng gõ `sonar` ở thư mục khác lại báo không tìm thấy lệnh. Sửa thế nào?"
           },
           "options": {
-            "A": "Sao chép file .exe vào tất cả mọi thư mục trên ổ C",
+            "A": "Sao chép file.exe vào tất cả mọi thư mục trên ổ C",
             "B": "Thêm đường dẫn thư mục chứa tệp thực thi vào biến môi trường PATH và mở lại terminal",
             "C": "Đổi tên tệp thực thi thành chữ in hoa toàn bộ",
             "D": "Tắt chế độ quản lý bộ nhớ ảo trong Task Manager"
@@ -679,7 +679,7 @@
           "options": {
             "A": "Chuyển sang TCP để có đánh số thứ tự, xác nhận ACK và truyền lại gói tin bị mất",
             "B": "Tắt hoàn toàn địa chỉ IP và chỉ truyền bằng địa chỉ MAC qua Internet",
-            "C": "Đổi tên miền từ .org sang .com để gói tin không bao giờ rơi",
+            "C": "Đổi tên miền từ.org sang.com để gói tin không bao giờ rơi",
             "D": "Tăng kích thước cổng nguồn (port) lên trên 65535"
           },
           "correct": "A",
@@ -768,7 +768,7 @@
           "options": {
             "A": "Tạo thêm bản thứ 4 trong thư mục Desktop của chính chiếc máy đó",
             "B": "Lưu trên ít nhất 2 loại phương tiện khác nhau (ví dụ ổ cứng máy + ổ rời/Cloud) và giữ ít nhất 1 bản ở vị trí tách biệt (offsite)",
-            "C": "Đổi đuôi tệp từ .docx sang .pdf để ransomware không mã hóa được",
+            "C": "Đổi đuôi tệp từ.docx sang.pdf để ransomware không mã hóa được",
             "D": "Chỉ cần bật mật khẩu đăng nhập Windows là không cần sao lưu ngoài máy"
           },
           "correct": "B",
@@ -1439,7 +1439,7 @@
           "touch": "Bạn chép tệp video thuyết trình dung lượng 5.2 GB vào USB còn trống tới 28 GB nhưng hệ điều hành vẫn báo lỗi 'The file is too large for the destination file system'.",
           "predictPrompt": "Chiếc USB 32 GB còn trống 28 GB đang định dạng FAT32. Bạn sao chép một tệp sao lưu `.zip` nặng 4.8 GB vào USB đó. Điều gì xảy ra và cần định dạng lại sang hệ thống tệp nào để vừa chép được tệp > 4 GB vừa tương thích tốt cả Windows và macOS?",
           "predictOptions": {
-            "A": "Giữ nguyên FAT32 và nén tệp thành .rar vì FAT32 không giới hạn kích thước tệp",
+            "A": "Giữ nguyên FAT32 và nén tệp thành.rar vì FAT32 không giới hạn kích thước tệp",
             "B": "Chép thất bại do FAT32 giới hạn tối đa 4 GB/tệp; nên định dạng sang exFAT",
             "C": "Chép thành công nhưng tự cắt mất 0.8 GB cuối tệp",
             "D": "Đổi tên tệp ngắn dưới 8 ký tự là chép được ngay"
@@ -1453,7 +1453,7 @@
           "touch": "Ở độ sâu 720m, bạn cần sao chép gói dữ liệu 5.2 GB sang ổ USB còn trống 28 GB nhưng hệ thống từ chối — thủ phạm nằm ở định dạng Hệ thống tệp (File System).",
           "predictPrompt": "Ổ USB 32 GB định dạng FAT32 còn trống 28 GB từ chối nhận tệp dữ liệu 4.8 GB. Hệ thống tệp nào khắc phục giới hạn 4 GB mà vẫn đọc/ghi tốt trên cả Windows và macOS?",
           "predictOptions": {
-            "A": "Giữ nguyên FAT32 và nén tệp thành .rar vì FAT32 không giới hạn kích thước tệp",
+            "A": "Giữ nguyên FAT32 và nén tệp thành.rar vì FAT32 không giới hạn kích thước tệp",
             "B": "Chép thất bại do FAT32 giới hạn tối đa 4 GB/tệp; nên định dạng sang exFAT",
             "C": "Chép thành công nhưng tự cắt mất 0.8 GB cuối tệp",
             "D": "Đổi tên tệp ngắn dưới 8 ký tự là chép được ngay"
@@ -1763,12 +1763,12 @@
         "standard": {
           "surfaceMetaphor": "Tên miền là địa chỉ cố định gắn cứng trên máy chủ web; chỉ cần thấy tên trường đại học xuất hiện đâu đó trong đường link là trang chính chủ.",
           "breakpointScenario": "Kẻ xấu có thể đăng ký miền `fake-login.xyz` rồi tạo subdomain `daotao.truong.edu.vn.fake-login.xyz` — trình duyệt vẫn phân giải theo miền gốc tận cùng bên phải là `fake-login.xyz`!",
-          "notionalMachine": "DNS là cơ sở dữ liệu phân tán phân cấp hình cây đọc từ phải sang trái (`Root . ← TLD ← Domain ← Subdomain`) ánh xạ tên miền sang bản ghi tài nguyên (`A`, `AAAA`, `CNAME`, `MX`) có thời gian sống TTL."
+          "notionalMachine": "DNS là cơ sở dữ liệu phân tán phân cấp hình cây đọc từ phải sang trái (`Root. ← TLD ← Domain ← Subdomain`) ánh xạ tên miền sang bản ghi tài nguyên (`A`, `AAAA`, `CNAME`, `MX`) có thời gian sống TTL."
         },
         "ocean": {
           "surfaceMetaphor": "Đường link có chứa tên tổ chức quen thuộc ở đầu địa chỉ đồng nghĩa đó là máy chủ chính thức của tổ chức đó.",
           "breakpointScenario": "Trong liên kết `portal.truong.edu.vn.trap-site.net`, máy chủ thực nhận thông tin đăng nhập là `trap-site.net`, còn cụm tên trường chỉ là vỏ bọc subdomain.",
-          "notionalMachine": "DNS là cơ sở dữ liệu phân tán phân cấp hình cây đọc từ phải sang trái (`Root . ← TLD ← Domain ← Subdomain`) ánh xạ tên miền sang bản ghi tài nguyên (`A`, `AAAA`, `CNAME`, `MX`) có thời gian sống TTL."
+          "notionalMachine": "DNS là cơ sở dữ liệu phân tán phân cấp hình cây đọc từ phải sang trái (`Root. ← TLD ← Domain ← Subdomain`) ánh xạ tên miền sang bản ghi tài nguyên (`A`, `AAAA`, `CNAME`, `MX`) có thời gian sống TTL."
         }
       },
       "spacedRecall": {
@@ -2381,7 +2381,7 @@
       "beats": {
         "standard": {
           "touch": "Nhiều người mới học lập trình bối rối trước dòng lệnh `score = score + 10` (nghĩ theo toán học là vô nghiệm!) hoặc nhầm giữa `=` (gán) với `==` (so sánh bằng).",
-          "predictPrompt": "Xét đoạn mã Python sau với đầu vào `x = 85`:\n```python\nrank = \"TB\"\nif x >= 50:\n    rank = \"Đạt\"\nif x >= 80:\n    rank = \"Giỏi\"\n```\nNếu đổi dòng `if x >= 80:` thành `elif x >= 80:`, giá trị cuối cùng của `rank` sẽ là gì?",
+          "predictPrompt": "Xét đoạn mã Python sau với đầu vào `x = 85`:\n```python\nrank = \"TB\"\nif x >= 50:\n rank = \"Đạt\"\nif x >= 80:\n rank = \"Giỏi\"\n```\nNếu đổi dòng `if x >= 80:` thành `elif x >= 80:`, giá trị cuối cùng của `rank` sẽ là gì?",
           "predictOptions": {
             "A": "\"Giỏi\" vì 85 lớn hơn cả 50 và 80",
             "B": "\"Đạt\" vì điều kiện `>= 50` đúng trước nên toàn bộ nhánh `elif` phía sau bị bỏ qua",
@@ -2395,7 +2395,7 @@
         },
         "ocean": {
           "touch": "Ở độ sâu 8.400m, bạn bước vào phòng thí nghiệm mã nguồn: dự đoán biến, kiểu dữ liệu, biểu thức logic và cấu trúc rẽ nhánh `if / elif / else` trước khi bấm chạy.",
-          "predictPrompt": "Xét đoạn mã phân tầng cảnh báo với `depth = 85`:\n```python\nstatus = \"An toàn\"\nif depth >= 50:\n    status = \"Chú ý\"\nelif depth >= 80:\n    status = \"Cảnh báo\"\n```\nKết quả cuối cùng của `status` là gì?",
+          "predictPrompt": "Xét đoạn mã phân tầng cảnh báo với `depth = 85`:\n```python\nstatus = \"An toàn\"\nif depth >= 50:\n status = \"Chú ý\"\nelif depth >= 80:\n status = \"Cảnh báo\"\n```\nKết quả cuối cùng của `status` là gì?",
           "predictOptions": {
             "A": "\"Cảnh báo\" vì 85 lớn hơn cả 50 và 80",
             "B": "\"Chú ý\" vì điều kiện `>= 50` đúng trước nên toàn bộ nhánh `elif` phía sau bị bỏ qua",
@@ -2440,7 +2440,7 @@
       "beats": {
         "standard": {
           "touch": "Một sinh viên viết vòng lặp `while` tính tổng từ 1 đến 10 nhưng quên tăng biến đếm `i = i + 1` ở cuối thân vòng — chương trình chạy mãi không dừng khiến trình duyệt treo cứng.",
-          "predictPrompt": "Dò vết bằng tay đoạn mã Python sau (không chạy máy):\n```python\ntotal = 0\nfor i in range(1, 6):\n    if i == 3:\n        continue\n    total = total + i\nprint(total)\n```\nGiá trị in ra màn hình là bao nhiêu?",
+          "predictPrompt": "Dò vết bằng tay đoạn mã Python sau (không chạy máy):\n```python\ntotal = 0\nfor i in range(1, 6):\n if i == 3:\n continue\n total = total + i\nprint(total)\n```\nGiá trị in ra màn hình là bao nhiêu?",
           "predictOptions": {
             "A": "3 (vì dừng hẳn vòng lặp khi i = 3)",
             "B": "12 (cộng 1 + 2 + 4 + 5, bỏ qua lượt i = 3)",
@@ -2454,7 +2454,7 @@
         },
         "ocean": {
           "touch": "Ở độ sâu 9.200m, bạn làm chủ vòng lặp `for`, `while`, câu lệnh `break`/`continue` và công cụ 'X-Quang thuật toán': Bảng vết (Trace Table).",
-          "predictPrompt": "Dò vết đoạn mã tính tổng tín hiệu sau bằng Bảng vết:\n```python\ntotal = 0\nfor i in range(1, 6):\n    if i == 3:\n        continue\n    total = total + i\nprint(total)\n```\nKết quả cuối cùng của `total` là gì?",
+          "predictPrompt": "Dò vết đoạn mã tính tổng tín hiệu sau bằng Bảng vết:\n```python\ntotal = 0\nfor i in range(1, 6):\n if i == 3:\n continue\n total = total + i\nprint(total)\n```\nKết quả cuối cùng của `total` là gì?",
           "predictOptions": {
             "A": "3 (vì dừng hẳn vòng lặp khi i = 3)",
             "B": "12 (cộng 1 + 2 + 4 + 5, bỏ qua lượt i = 3)",
@@ -2487,7 +2487,7 @@
           21
         ],
         "transferPrompt": {
-          "standard": "Điều gì khác nhau về kết quả in ra nếu thay `continue` bằng `break` trong đoạn mã `for i in range(1, 6): if i == 3: ... total += i`?",
+          "standard": "Điều gì khác nhau về kết quả in ra nếu thay `continue` bằng `break` trong đoạn mã `for i in range(1, 6): if i == 3:... total += i`?",
           "ocean": "Lập Bảng vết 4 dòng cho đoạn mã `x = 1; while x < 4: x += 2; print(x)` để dự đoán chính xác tất cả các số được in ra."
         }
       }

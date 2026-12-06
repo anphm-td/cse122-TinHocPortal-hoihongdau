@@ -21,7 +21,7 @@ scrollTarget: "90%"
 
 # Bài 08: Thiết kế Slide và thuyết trình chuyên nghiệp
 
-⏱️ **Thời gian đọc:** 10 phút | 🏷️ **Công cụ:** PowerPoint | ✅ **Điều kiện hoàn thành:** Đọc tối thiểu 10 phút & cuộn 90% bài học
+ **Thời gian đọc:** 10 phút | **Công cụ:** PowerPoint | **Điều kiện hoàn thành:** Đọc tối thiểu 10 phút & cuộn 90% bài học
 
 ---
 

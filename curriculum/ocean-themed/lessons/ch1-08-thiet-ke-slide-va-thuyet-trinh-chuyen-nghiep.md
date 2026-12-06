@@ -23,7 +23,7 @@ depth: "200m"
 
 # Bài 08: Thiết kế Slide và thuyết trình chuyên nghiệp
 
-⏱️ **Thời gian đọc:** 10 phút | 🤿 **Độ sâu trạm học:** 200m | 🏷️ **Công cụ:** PowerPoint | ✅ **Điều kiện hoàn thành:** Đọc tối thiểu 10 phút & cuộn 90% bài học
+ **Thời gian đọc:** 10 phút | **Độ sâu trạm học:** 200m | **Công cụ:** PowerPoint | **Điều kiện hoàn thành:** Đọc tối thiểu 10 phút & cuộn 90% bài học
 
 ---
 

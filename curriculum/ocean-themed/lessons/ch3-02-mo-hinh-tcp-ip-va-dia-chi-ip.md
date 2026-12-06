@@ -23,7 +23,7 @@ depth: "2.000m"
 
 # Bài 02: Mô hình TCP/IP và địa chỉ IP
 
-⏱️ **Thời gian đọc:** 12 phút | 🤿 **Độ sâu trạm học:** 2.000m | 📡 **Chủ đề:** Mạng & Internet | ✅ **Điều kiện hoàn thành:** Đọc tối thiểu 12 phút & cuộn 90% bài học
+ **Thời gian đọc:** 12 phút | **Độ sâu trạm học:** 2.000m | **Chủ đề:** Mạng & Internet | **Điều kiện hoàn thành:** Đọc tối thiểu 12 phút & cuộn 90% bài học
 
 ---
 
@@ -231,4 +231,4 @@ flowchart LR
 
 ---
 
-📍 **Điều hướng hành trình Vực Tối:** [⬅️ Bài 01: Tổng quan mạng & thiết bị kết nối](./ch3-01-tong-quan-mang-may-tinh-va-thiet-bi-ket-noi.md) | [🛠️ Thử sức TH-NET01 (2.200m)](../practices/TH-NET01.md) | [Tiếp tục lặn xuống 2.500m: Bài 03 – DNS & Giải phẫu URL ➡️](./ch3-03-he-thong-phan-giai-ten-mien-dns-va-giai-phau-url.md)
+ **Điều hướng hành trình Vực Tối:** [Bài 01: Tổng quan mạng & thiết bị kết nối](./ch3-01-tong-quan-mang-may-tinh-va-thiet-bi-ket-noi.md) | [Thử sức TH-NET01 (2.200m)](../practices/TH-NET01.md) | [Tiếp tục lặn xuống 2.500m: Bài 03 – DNS & Giải phẫu URL ](./ch3-03-he-thong-phan-giai-ten-mien-dns-va-giai-phau-url.md)

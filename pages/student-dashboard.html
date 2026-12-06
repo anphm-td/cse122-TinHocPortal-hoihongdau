@@ -6,7 +6,7 @@
   <title>Tổng quan sinh viên • TinHocPortal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
   <script src="../js/theme.js"></script>
@@ -30,7 +30,7 @@
       <a class="nav-item nav-item--active" href="student-dashboard.html" aria-current="page"><span class="nav-item__dot"></span><span class="nav-item__label">Tổng quan</span></a>
       <a class="nav-item" href="student-lesson-view.html#state-chapter-list"><span class="nav-item__dot"></span><span class="nav-item__label">Bài giảng</span></a>
       <a class="nav-item" href="student-my-assignments.html"><span class="nav-item__dot"></span><span class="nav-item__label">Bài tập</span></a>
-      <a class="nav-item" href="student-quiz.html"><span class="nav-item__dot"></span><span class="nav-item__label">Kiểm tra</span></a>
+      <a class="nav-item" href="student-quiz-list.html"><span class="nav-item__dot"></span><span class="nav-item__label">Kiểm tra</span></a>
       <a class="nav-item" href="student-learning-results.html"><span class="nav-item__dot"></span><span class="nav-item__label">Kết quả</span></a>
     </nav>
   </aside>
@@ -104,18 +104,17 @@ Thuyết trình
           <p class="kmap-connect">Ví dụ kết nối: Danh sách sinh viên trong Excel → Trộn thư trong Word → Giới thiệu kết quả bằng PowerPoint.</p>
           <div class="kmap-actions">
             <a class="btn btn--primary" href="student-lesson-view.html">Ôn lại Mail Merge</a>
-            <a class="btn btn--primary" href="student-quiz.html">Làm kiểm tra chương 1</a>
+            <a class="btn btn--primary" href="student-quiz.html?quiz=quiz-ch1">Làm kiểm tra chương 1</a>
           </div>
           <p><a class="text-secondary" href="#">← Về tổng quan</a></p>
         </article>
       </div>
 
-      <!-- D13 • student_dashboard (Thiết kế tối giản 2 cột) -->
+      <!-- D13 • student_dashboard (Bố cục 1 cột tối giản kiểu Udacity) -->
       <div class="page-default stack" style="gap: var(--sp-5);">
         <h1 class="sdash-welcome"><span class="greet sdash-greet">Chào Minh An</span></h1>
 
         <div class="sdash-layout">
-          <!-- Cột trái: Tiếp tục học + Lộ trình gọn -->
           <div class="sdash-main stack" style="gap: var(--sp-6);">
 
             <!-- Tiếp tục học -->
@@ -154,58 +153,6 @@ Thuyết trình
               <div id="chapter-cards-grid" class="udacity-grid" aria-label="Danh sách 5 chương học"></div>
             </section>
           </div>
-
-          <!-- Cột phải: Tiến độ 2x2 + Hỗ trợ nhanh -->
-          <aside class="sdash-aside stack" style="gap: var(--sp-4);" aria-label="Tiến độ và lối tắt">
-            <section class="sdash-panel">
-              <div class="sdash-panel__head">
-                <h2 class="sdash-panel__title">Tiến độ của bạn</h2>
-                <span class="badge badge--neutral">CSE122</span>
-              </div>
-              <div class="sdash-metrics">
-                <div class="sdash-metric">
-                  <span class="stat-dot stat-dot--sky" aria-hidden="true"></span>
-                  <strong id="sdash-m-pct" class="sdash-metric__val mono">26%</strong>
-                  <span class="sdash-metric__lbl">Tiến độ tổng</span>
-                </div>
-                <div class="sdash-metric">
-                  <span class="stat-dot stat-dot--teal" aria-hidden="true"></span>
-                  <strong id="sdash-m-gpa" class="sdash-metric__val mono">8.6</strong>
-                  <span class="sdash-metric__lbl">Điểm trung bình</span>
-                </div>
-                <div class="sdash-metric">
-                  <span class="stat-dot stat-dot--success" aria-hidden="true"></span>
-                  <strong id="sdash-m-lessons" class="sdash-metric__val mono">8/31</strong>
-                  <span class="sdash-metric__lbl">Bài hoàn thành</span>
-                </div>
-                <div class="sdash-metric">
-                  <span class="stat-dot stat-dot--warning" aria-hidden="true"></span>
-                  <strong id="sdash-m-due" class="sdash-metric__val mono">02</strong>
-                  <span class="sdash-metric__lbl">Bài sắp đến hạn</span>
-                </div>
-              </div>
-            </section>
-
-            <section class="sdash-panel sdash-links" aria-label="Lối tắt nhanh">
-              <a class="sdash-link-row" href="student-my-assignments.html">
-                <span class="sdash-link-row__title">Bài tập của tôi</span>
-                <span class="sdash-link-row__desc">Xem bài sắp đến hạn và bài cần sửa</span>
-                <span class="sdash-link-row__cta">XEM BÀI TẬP →</span>
-              </a>
-              <div class="sdash-link-sep" role="separator"></div>
-              <a class="sdash-link-row" href="student-learning-results.html">
-                <span class="sdash-link-row__title">Kết quả học tập</span>
-                <span class="sdash-link-row__desc">Xem điểm số, nhận xét và lịch sử chấm</span>
-                <span class="sdash-link-row__cta">XEM KẾT QUẢ →</span>
-              </a>
-              <div class="sdash-link-sep" role="separator"></div>
-              <a class="sdash-link-row" href="student-account.html">
-                <span class="sdash-link-row__title">Trợ giúp tài khoản</span>
-                <span class="sdash-link-row__desc">Thông tin sinh viên và hỗ trợ học tập</span>
-                <span class="sdash-link-row__cta">MỞ TRỢ GIÚP →</span>
-              </a>
-            </section>
-          </aside>
         </div>
       </div>
 

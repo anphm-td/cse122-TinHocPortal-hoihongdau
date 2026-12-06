@@ -1936,7 +1936,7 @@ def validate_db(db_path: Path, edition: str | None = None) -> list[str]:
                 if not isinstance(boss, dict):
                     errors.append(f"{qz_label}: missing 'boss' object.")
                 else:
-                    for b_field in ("name", "icon", "tierLabel", "maxHp", "damagePerCorrect", "oxygenTanks"):
+                    for b_field in ("name", "tierLabel", "maxHp", "damagePerCorrect", "oxygenTanks"):
                         if boss.get(b_field) in (None, ""):
                             errors.append(f"{qz_label}: boss missing '{b_field}'.")
 

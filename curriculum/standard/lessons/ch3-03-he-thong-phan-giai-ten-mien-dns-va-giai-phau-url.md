@@ -215,4 +215,4 @@ Hãy so sánh các ví dụ thực tế dưới đây:
 
 ---
 
-**Điều hướng Chương 3:** [⬅️ Bài 02: Mô hình TCP/IP và địa chỉ IP](./ch3-02-mo-hinh-tcp-ip-va-dia-chi-ip.md) | [Bài 04: World Wide Web & HTTP/HTTPS ➡️](./ch3-04-world-wide-web-va-giao-thuc-http-https.md)
+**Điều hướng Chương 3:** [Bài 02: Mô hình TCP/IP và địa chỉ IP](./ch3-02-mo-hinh-tcp-ip-va-dia-chi-ip.md) | [Bài 04: World Wide Web & HTTP/HTTPS ](./ch3-04-world-wide-web-va-giao-thuc-http-https.md)

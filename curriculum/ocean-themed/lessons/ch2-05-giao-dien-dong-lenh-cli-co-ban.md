@@ -23,8 +23,8 @@ depth: "860m"
 
 # Bài 05: Giao diện dòng lệnh (CLI) cơ bản
 
-🦑 **TẦNG 2 • ÁNH SÁNG YẾU (200–1.000m)** | Chương 2 • Hệ điều hành & Máy tính  
-⏱️ **Thời gian đọc:** 15 phút | 🤿 **Độ sâu trạm học:** 860m | 🖥️ **Chủ đề:** Hệ điều hành & Máy tính | ✅ **Điều kiện hoàn thành:** Đọc tối thiểu 15 phút & cuộn 90% bài học
+ **TẦNG 2 • ÁNH SÁNG YẾU (200–1.000m)** | Chương 2 • Hệ điều hành & Máy tính
+ **Thời gian đọc:** 15 phút | **Độ sâu trạm học:** 860m | **Chủ đề:** Hệ điều hành & Máy tính | **Điều kiện hoàn thành:** Đọc tối thiểu 15 phút & cuộn 90% bài học
 
 ---
 

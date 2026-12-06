@@ -5,7 +5,7 @@
   "title": "Kiểm tra cuối chương 5 • Tư duy thuật toán",
   "boss": {
     "name": "Cá Ốc Rãnh Mariana",
-    "icon": "🐌",
+    "icon": "",
     "tierLabel": "Trùm tầng Rãnh Đại Dương • 6.000–11.000m",
     "maxHp": 100,
     "damagePerCorrect": 10,
@@ -173,7 +173,7 @@
       "difficulty": "hard",
       "bloomLevel": "Vận dụng",
       "inDefaultExam": true,
-      "question": "Thực hiện dò vết đoạn mã giả sau: \"s <- 0; i <- 1; TRONG KHI i <= 5 THÌ: NẾU i MOD 2 != 0 THÌ s <- s + i; KẾT THÚC NẾU; i <- i + 1; KẾT THÚC TRONG KHI\". Sau khi vòng lặp kết thúc, giá trị của s và i lần lượt là bao nhiêu?",
+      "question": "Thực hiện dò vết đoạn mã giả sau: \"s <- 0; i <- 1; TRONG KHI i <= 5 THÌ: NẾU i MOD 2!= 0 THÌ s <- s + i; KẾT THÚC NẾU; i <- i + 1; KẾT THÚC TRONG KHI\". Sau khi vòng lặp kết thúc, giá trị của s và i lần lượt là bao nhiêu?",
       "options": {
         "A": "s = 15 và i = 5",
         "B": "s = 6 và i = 6",

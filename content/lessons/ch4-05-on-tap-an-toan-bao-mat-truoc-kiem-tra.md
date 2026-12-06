@@ -21,7 +21,7 @@ rememberText: "Bài kiểm tra cuối Chương 4 gồm 10 câu trong 15 phút, c
 
 ## Mục tiêu bài học
 
-Bạn đã hoàn thành toàn bộ chặng lý thuyết tại **Tầng 4 • Vực Sâu (4.000–6.000m)**. Trước khi đối mặt với **Trùm Bạch Tuộc Dumbo 🐙** để mở khóa cánh cửa xuống **Chương 5 • Tư duy thuật toán (Tầng Rãnh Đại Dương 6.000–11.000m)**, bài ôn tập này giúp bạn:
+Bạn đã hoàn thành toàn bộ chặng lý thuyết tại **Tầng 4 • Vực Sâu (4.000–6.000m)**. Trước khi đối mặt với **Trùm Bạch Tuộc Dumbo ** để mở khóa cánh cửa xuống **Chương 5 • Tư duy thuật toán (Tầng Rãnh Đại Dương 6.000–11.000m)**, bài ôn tập này giúp bạn:
 
 - Hệ thống hóa nhanh toàn bộ khung kiến thức trọng tâm từ bài `ch4-01` đến `ch4-04`.
 - Luyện phản xạ xử lý 5 dạng câu hỏi tình huống xuất hiện nhiều nhất trong bài kiểm tra cuối chương và bài thi cuối kỳ.
@@ -60,4 +60,4 @@ Trước khi vào phòng **Đấu Trùm Chương 4** (10 câu • 15 phút • �
 2. Phương thức 2FA nào có khả năng chống tấn công Phishing tốt nhất nhờ ràng buộc mật mã với tên miền thật? *(Đáp án: Passkey / Khóa bảo mật phần cứng chuẩn FIDO2/WebAuthn.)*
 3. Trong TLS Handshake, vai trò của mã hóa bất đối xứng là gì so với mã hóa đối xứng? *(Đáp án: Xác thực máy chủ và thỏa thuận an toàn khóa phiên; sau đó dùng mã hóa đối xứng để mã hóa dữ liệu truyền tải cho nhanh.)*
 4. Một tệp giả mạo mang tên `DeCuongOnTap.pdf.exe` đính kèm trong email là dấu hiệu đặc trưng của mối đe dọa nào? *(Đáp án: Phishing phát tán mã độc / Trojan lợi dụng ẩn phần mở rộng tệp.)*
-5. Nếu bạn đã tự tin trả lời đúng ít nhất 4/5 câu trên và hoàn thành thực hành **TH-SEC01**, **TH-SEC02**, hãy sẵn sàng chinh phục **Trùm Bạch Tuộc Dumbo 🐙**!
+5. Nếu bạn đã tự tin trả lời đúng ít nhất 4/5 câu trên và hoàn thành thực hành **TH-SEC01**, **TH-SEC02**, hãy sẵn sàng chinh phục **Trùm Bạch Tuộc Dumbo **!

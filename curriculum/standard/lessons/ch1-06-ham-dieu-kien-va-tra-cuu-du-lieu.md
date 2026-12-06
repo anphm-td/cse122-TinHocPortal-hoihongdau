@@ -21,7 +21,7 @@ scrollTarget: "90%"
 
 # Bài 06: Hàm điều kiện và tra cứu dữ liệu
 
-⏱️ **Thời gian đọc:** 15 phút | 🏷️ **Công cụ:** Excel | ✅ **Điều kiện hoàn thành:** Đọc tối thiểu 15 phút & cuộn 90% bài học
+ **Thời gian đọc:** 15 phút | **Công cụ:** Excel | **Điều kiện hoàn thành:** Đọc tối thiểu 15 phút & cuộn 90% bài học
 
 ---
 

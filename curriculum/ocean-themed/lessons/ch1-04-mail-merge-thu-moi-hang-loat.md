@@ -23,7 +23,7 @@ depth: "90m"
 
 # Bài 04: Mail Merge thư mời hàng loạt
 
-⏱️ **Thời gian đọc:** 12 phút | 🤿 **Độ sâu trạm học:** 90m | 🏷️ **Công cụ:** Word | ✅ **Điều kiện hoàn thành:** Đọc tối thiểu 12 phút & cuộn 90% bài học
+ **Thời gian đọc:** 12 phút | **Độ sâu trạm học:** 90m | **Công cụ:** Word | **Điều kiện hoàn thành:** Đọc tối thiểu 12 phút & cuộn 90% bài học
 
 ---
 
@@ -91,7 +91,7 @@ Mở file phôi văn bản đã dàn trang đẹp mắt trên **Microsoft Word**
    - Đặt con trỏ vào đúng vị trí cần điền thông tin (xóa bỏ các dấu chấm `......` giữ chỗ nếu có, vì độ dài họ tên mỗi người khác nhau) → nhấn nửa dưới nút **Insert Merge Field** → chọn trường tương ứng.
    - Trên màn hình sẽ xuất hiện cặp ngoặc kép dạng `«Ho_Ten»`, `«Don_Vi»`, `«Cap_Do_Lan»`. Bạn có thể bôi đen nguyên cụm `«Ho_Ten»` để chỉnh chữ **In Đậm**, màu xanh `#0EA5E9` hoặc tăng cỡ chữ — mọi tên người sau khi trộn sẽ mang đúng định dạng đó!
 5. **Bước 5 – Xem trước kết quả (`Preview Results`):**
-   - Bật nút kính lúp **Preview Results** trên thẻ `Mailings`, dùng nút mũi tên qua lại `◀` `▶` để duyệt thử người thứ 1, thứ 2, thứ 10 xem có dòng nào bị tràn lề hay thiếu khoảng trắng giữa hai trường hay không.
+   - Bật nút kính lúp **Preview Results** trên thẻ `Mailings`, dùng nút mũi tên Trước / Sau để duyệt thử người thứ 1, thứ 2, thứ 10 xem có dòng nào bị tràn lề hay thiếu khoảng trắng giữa hai trường hay không.
 6. **Bước 6 – Xuất bản thành phẩm (`Finish & Merge`):**
    - **Edit Individual Documents...** → chọn `All` → **OK**: Word sẽ sinh ra một **file Word mới hoàn toàn** chứa toàn bộ `N` trang thư mời riêng lẻ (ngăn cách nhau bởi *Section Break*). Bạn có thể kiểm tra lần cuối, sửa riêng cho một cá nhân đặc biệt nếu cần, hoặc nhấn `F12` chọn **Save as PDF** để lưu trữ và đem in!
    - **Print Documents...**: Đẩy thẳng ra máy in (chỉ dùng khi đã kiểm tra kỹ ở chế độ Preview).

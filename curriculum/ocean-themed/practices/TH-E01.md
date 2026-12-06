@@ -15,7 +15,7 @@ depth: "140m"
 
 # Thực hành TH-E01: Lập bảng điểm và thống kê kết quả học tập
 
-⏱️ **Thời lượng:** 45 phút | 🌊 **Độ sâu nhiệm vụ:** 140m | 🛠️ **Công cụ:** Excel | 🔗 **Bài học liên quan:** Bài 05, Bài 06
+ **Thời lượng:** 45 phút | **Độ sâu nhiệm vụ:** 140m | **Công cụ:** Excel | **Bài học liên quan:** Bài 05, Bài 06
 
 ---
 

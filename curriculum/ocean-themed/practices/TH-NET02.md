@@ -13,7 +13,7 @@ type: "bai-thuc-hanh"
 
 # Thực hành TH-NET02: Quan sát HTTP Request & Response với trình duyệt DevTools
 
-⏱️ **Thời lượng:** 40 phút | 🌊 **Độ sâu nhiệm vụ:** 3.200m | 🛠️ **Công cụ:** Chrome / Edge DevTools (Phím F12 – Thẻ Network) | 🔗 **Bài học liên quan:** [Bài 03](../lessons/ch3-03-he-thong-phan-giai-ten-mien-dns-va-giai-phau-url.md), [Bài 04](../lessons/ch3-04-world-wide-web-va-giao-thuc-http-https.md)
+ **Thời lượng:** 40 phút | **Độ sâu nhiệm vụ:** 3.200m | **Công cụ:** Chrome / Edge DevTools (Phím F12 – Thẻ Network) | **Bài học liên quan:** [Bài 03](../lessons/ch3-03-he-thong-phan-giai-ten-mien-dns-va-giai-phau-url.md), [Bài 04](../lessons/ch3-04-world-wide-web-va-giao-thuc-http-https.md)
 
 ---
 
@@ -111,12 +111,12 @@ flowchart LR
 
 ### Bước 2: Bắt tận tay chuỗi chuyển hướng `http → https` và mã lỗi `404` (10 phút)
 
-1. Nhấn biểu tượng **Clear network log** (`🚫` – hình tròn gạch chéo ở góc trên bên trái thẻ Network) để làm sạch màn hình ghi. Đảm bảo ô **`Preserve log` vẫn đang được tích chọn**.
+1. Nhấn biểu tượng **Clear network log** (hình tròn gạch chéo ở góc trên bên trái thẻ Network) để làm sạch màn hình ghi. Đảm bảo ô **`Preserve log` vẫn đang được tích chọn**.
 2. **Thí nghiệm A – Xem cơ chế tự động nâng cấp bảo mật**:
    - Nhập cố tình giao thức không mã hóa `http://wikipedia.org` (không có chữ `s`) vào thanh địa chỉ và nhấn `Enter`.
    - Quan sát 2–3 dòng đầu tiên xuất hiện trong bảng Network: Bạn sẽ thấy dòng đầu tiên có cột **Status** báo mã **`301`** hoặc **`307`** (chuyển hướng từ `http://` sang `https://www.wikipedia.org/`), và dòng tiếp theo mới đạt mã **`200`**! Nhấp vào dòng `301/307` và tìm dòng `location:` trong *Response Headers* để thấy địa chỉ mới mà Server chỉ đường cho trình duyệt nhảy tới.
 3. **Thí nghiệm B – Quan sát phản hồi `404 Not Found` thực tế**:
-   - Xóa log cũ (`🚫`), sau đó dán đường dẫn không tồn tại sau vào thanh địa chỉ:
+   - Xóa log cũ, sau đó dán đường dẫn không tồn tại sau vào thanh địa chỉ:
      `https://vi.wikipedia.org/wiki/Trang_Khong_Ton_Tai_CSE122_Abyss`
    - Quan sát dòng tài liệu đầu tiên được tô đỏ trong bảng Network với cột **Status** hiện rõ con số **`404`**. Dù báo mã `404`, khi bấm sang tab `Preview`, bạn vẫn thấy máy chủ Wikipedia trả về một trang giao diện HTML thông báo rất lịch sự rằng *"Wikipedia hiện chưa có bài viết với tên này"*.
 4. Điền bảng kết quả vào **Nhiệm vụ 2** và chụp ảnh màn hình **`TH-NET02_Buoc2_StatusCodes.png`**.
@@ -127,7 +127,7 @@ flowchart LR
 
 Một trang web thực tế không chỉ tải 1 tệp duy nhất mà gồm hàng chục mảnh ghép tải song song:
 
-1. Xóa log cũ (`🚫`), truy cập vào bài viết `https://vi.wikipedia.org/wiki/Internet`.
+1. Xóa log cũ, truy cập vào bài viết `https://vi.wikipedia.org/wiki/Internet`.
 2. Nhìn xuống **thanh trạng thái dưới cùng** của khung Network: Ghi nhận tổng số lượng yêu cầu (`... requests`), dung lượng truyền qua mạng (`... transferred`) và tổng thời gian hoàn tất.
 3. Trên thanh bộ lọc loại tệp (nằm ngay dưới thanh công cụ Network: `All`, `Fetch/XHR`, `Doc`, `CSS`, `JS`, `Font`, `Img`...):
    - Bấm thử vào **`Doc`**: Chỉ hiện khung xương văn bản HTML chính.
@@ -180,4 +180,4 @@ Làm sao trình duyệt biết chắc chắn trang `vi.wikipedia.org` là Wikipe
 
 ---
 
-📍 **Điều hướng nhiệm vụ:** [⬅️ TH-NET01: Cấu hình IP & Chẩn đoán mạng](./TH-NET01.md) | [Ôn lại Bài 04: HTTP/HTTPS](../lessons/ch3-04-world-wide-web-va-giao-thuc-http-https.md) | [Nhiệm vụ cuối Chương 3: TH-NET03 – Tìm kiếm học thuật & Đám mây (4.000m) ➡️](./TH-NET03.md)
+ **Điều hướng nhiệm vụ:** [TH-NET01: Cấu hình IP & Chẩn đoán mạng](./TH-NET01.md) | [Ôn lại Bài 04: HTTP/HTTPS](../lessons/ch3-04-world-wide-web-va-giao-thuc-http-https.md) | [Nhiệm vụ cuối Chương 3: TH-NET03 – Tìm kiếm học thuật & Đám mây (4.000m) ](./TH-NET03.md)

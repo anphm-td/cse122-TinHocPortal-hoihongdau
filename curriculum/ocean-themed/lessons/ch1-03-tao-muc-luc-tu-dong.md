@@ -23,7 +23,7 @@ depth: "65m"
 
 # Bài 03: Tạo mục lục tự động
 
-⏱️ **Thời gian đọc:** 12 phút | 🤿 **Độ sâu trạm học:** 65m | 🏷️ **Công cụ:** Word | ✅ **Điều kiện hoàn thành:** Đọc tối thiểu 12 phút & cuộn 90% bài học
+ **Thời gian đọc:** 12 phút | **Độ sâu trạm học:** 65m | **Công cụ:** Word | **Điều kiện hoàn thành:** Đọc tối thiểu 12 phút & cuộn 90% bài học
 
 ---
 

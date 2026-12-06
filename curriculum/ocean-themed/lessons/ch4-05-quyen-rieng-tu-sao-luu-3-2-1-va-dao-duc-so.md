@@ -23,8 +23,8 @@ depth: "6.000m"
 
 # Bài 05: Quyền riêng tư, quy tắc sao lưu 3-2-1 và đạo đức số
 
-🛡️ **TẦNG 4 • VỰC SÂU (4.000–6.000m) • 🐙 Bạch Tuộc Dumbo** | Chương 4 • An toàn & Bảo mật  
-⏱️ **Thời gian đọc:** 10 phút | 🤿 **Độ sâu trạm học:** 6.000m | 🔐 **Chủ đề:** An toàn & Bảo mật | ✅ **Điều kiện hoàn thành:** Đọc tối thiểu 10 phút & cuộn 90% bài học
+ **TẦNG 4 • VỰC SÂU (4.000–6.000m) • Bạch Tuộc Dumbo** | Chương 4 • An toàn & Bảo mật
+ **Thời gian đọc:** 10 phút | **Độ sâu trạm học:** 6.000m | **Chủ đề:** An toàn & Bảo mật | **Điều kiện hoàn thành:** Đọc tối thiểu 10 phút & cuộn 90% bài học
 
 ---
 
@@ -33,7 +33,7 @@ depth: "6.000m"
 Chạm tới ranh giới đáy của Tầng Vực Sâu ở độ sâu `6.000m`, bạn sẽ hoàn thiện mảnh ghép cuối cùng của an toàn thông tin hiện đại: bảo vệ quyền riêng tư, xây dựng phương án phục hồi dữ liệu sau thảm họa và rèn luyện bản lĩnh đạo đức công dân số:
 - Đọc trọn vẹn bài học trong tối thiểu **10 phút** và cuộn đạt **90%** chiều dài nội dung.
 - Đối chiếu sơ đồ **Sao lưu 3-2-1** với cách bạn đang lưu trữ bài tập, đồ án trên máy tính hiện tại để chuẩn bị lập kế hoạch thực tế ở bài thực hành **TH-SEC02**.
-- Trả lời **3 câu hỏi trắc nghiệm tình huống** cuối bài để hoàn thành toàn bộ 5 trạm lý thuyết Chương 4 và sẵn sàng đối đầu **Bạch Tuộc Dumbo 🐙** ở bài kiểm tra cuối chương.
+- Trả lời **3 câu hỏi trắc nghiệm tình huống** cuối bài để hoàn thành toàn bộ 5 trạm lý thuyết Chương 4 và sẵn sàng đối đầu **Bạch Tuộc Dumbo ** ở bài kiểm tra cuối chương.
 
 ---
 
@@ -49,7 +49,7 @@ Sau khi học xong bài này, người học có thể:
 
 ## Liên tưởng đại dương
 
-Ở cột mốc **6.000m** — rìa đáy sâu thẳm nhất của **Tầng Vực Sâu** nơi **Bạch Tuộc Dumbo 🐙** canh giữ cánh cổng xuống Rãnh Đại Dương — mọi con tàu thám hiểm viễn dương đều mang theo một thiết bị bất khả xâm phạm: **Hộp đen cứu sinh (Submersible Black Box)** bọc titan chịu nhiệt và phao tự nổi độc lập. Dù thân tàu chính có gặp sự cố va chạm đá ngầm hay chập điện toàn cục, hộp đen vẫn tự động tách rời và đưa toàn bộ dữ liệu nghiên cứu quý giá nổi lên mặt biển an toàn. Đồng thời, các đoàn khoa học quốc tế khi lặn xuống đây luôn tuân thủ nghiêm ngặt công ước bảo tồn sinh cảnh biển sâu: không xả rác thải, không phá hủy hệ sinh thái và minh bạch nguồn dữ liệu công bố.
+Ở cột mốc **6.000m** — rìa đáy sâu thẳm nhất của **Tầng Vực Sâu** nơi **Bạch Tuộc Dumbo ** canh giữ cánh cổng xuống Rãnh Đại Dương — mọi con tàu thám hiểm viễn dương đều mang theo một thiết bị bất khả xâm phạm: **Hộp đen cứu sinh (Submersible Black Box)** bọc titan chịu nhiệt và phao tự nổi độc lập. Dù thân tàu chính có gặp sự cố va chạm đá ngầm hay chập điện toàn cục, hộp đen vẫn tự động tách rời và đưa toàn bộ dữ liệu nghiên cứu quý giá nổi lên mặt biển an toàn. Đồng thời, các đoàn khoa học quốc tế khi lặn xuống đây luôn tuân thủ nghiêm ngặt công ước bảo tồn sinh cảnh biển sâu: không xả rác thải, không phá hủy hệ sinh thái và minh bạch nguồn dữ liệu công bố.
 
 Trong thế giới số, **Quy tắc sao lưu 3-2-1** chính là chiếc hộp đen cứu sinh bất bại của bạn, còn **Quyền riêng tư & Đạo đức số** là la bàn giữ cho danh tiếng học thuật và nghề nghiệp của bạn bền vững suốt nhiều thập kỷ sau khi ra trường.
 

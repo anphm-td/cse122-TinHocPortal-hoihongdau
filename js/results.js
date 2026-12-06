@@ -164,7 +164,7 @@
         statusLabel: "Cần hoàn thành",
         dateLabel: "15 phút • 10 câu",
         actionLabel: "Làm kiểm tra",
-        actionHref: "student-quiz.html",
+        actionHref: "student-quiz.html?quiz=quiz-ch1",
         actionVariant: "primary"
       });
     }

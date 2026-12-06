@@ -1,14 +1,14 @@
-# 🛡️ Chương 4 • An toàn & Bảo mật
+# Chương 4 • An toàn & Bảo mật
 
 > **TẦNG 4 • VỰC SÂU (Abyssal Zone • 4.000–6.000m)**  
-> **Sinh vật biểu tượng / Trùm chương:** 🐙 **Bạch Tuộc Dumbo**  
+> **Sinh vật biểu tượng / Trùm chương:Bạch Tuộc Dumbo**
 > *Hành trình TinHocPortal — Học phần CSE122: Tin học đại cương qua thực hành*
 
 ---
 
-## 🌊 Tổng quan trạm thám hiểm Tầng 4: Vực Sâu
+## Tổng quan trạm thám hiểm Tầng 4: Vực Sâu
 
-Khi tàu lặn rời khỏi **Tầng Vực Tối (Midnight Zone)** và hạ độ sâu xuống mốc **4.000–6.000m**, bạn chính thức tiến vào **Tầng Vực Sâu (Abyssal Zone)** — vùng biển tối đen vĩnh cửu, nhiệt độ tiệm cận mức đóng băng và áp suất thủy tĩnh lên tới hàng trăm atmosphere sẵn sàng nghiền nát mọi kết cấu mỏng manh. Giữa làn nước sâu thẳm ấy là lãnh địa của loài **Bạch Tuộc Dumbo 🐙**, sinh vật huyền bí thích nghi tuyệt hảo với áp suất cực đại nhờ cấu trúc cơ thể dẻo dai và khả năng cảm nhận tinh nhạy mọi rung động xung quanh.
+Khi tàu lặn rời khỏi **Tầng Vực Tối (Midnight Zone)** và hạ độ sâu xuống mốc **4.000–6.000m**, bạn chính thức tiến vào **Tầng Vực Sâu (Abyssal Zone)** — vùng biển tối đen vĩnh cửu, nhiệt độ tiệm cận mức đóng băng và áp suất thủy tĩnh lên tới hàng trăm atmosphere sẵn sàng nghiền nát mọi kết cấu mỏng manh. Giữa làn nước sâu thẳm ấy là lãnh địa của loài **Bạch Tuộc Dumbo **, sinh vật huyền bí thích nghi tuyệt hảo với áp suất cực đại nhờ cấu trúc cơ thể dẻo dai và khả năng cảm nhận tinh nhạy mọi rung động xung quanh.
 
 Không gian mạng hiện đại vận hành giống hệt Tầng Vực Sâu:
 - **Áp suất vây ép liên tục** chính là hàng triệu cuộc dò quét mật khẩu tự động, mã độc tống tiền (**Ransomware**), phần mềm gián điệp (**Spyware/Keylogger**) và tấn công nghe lén (**MitM / Evil Twin**) trên mạng Wi-Fi công cộng.
@@ -19,14 +19,14 @@ Chương 4 giúp người học chuyển dịch tư duy từ *"người dùng th
 
 ---
 
-## 🎨 Dữ liệu gắn trực tiếp vào Card Figma Trang chủ
+## Dữ liệu gắn trực tiếp vào Card Figma Trang chủ
 
 Khối thông số chuẩn hóa dưới đây được thiết kế để sao chép trực tiếp vào thẻ chương (Chapter Card) trên giao diện Figma của cổng học tập **TinHocPortal**:
 
 ```text
 Badge: 04
 Tầng đại dương: TẦNG 4 • VỰC SÂU
-Sinh vật biểu tượng / Trùm: Bạch Tuộc Dumbo 🐙
+Sinh vật biểu tượng / Trùm: Bạch Tuộc Dumbo 
 Tên chương: Chương 4 • An toàn & Bảo mật
 Thông số: 5 bài học • 2 bài thực hành • 4.000–6.000m
 Mã màu UI chủ đạo (Accent): #10B981 (Abyssal Emerald Teal)
@@ -44,12 +44,12 @@ TH-SEC01 Thiết lập lá chắn tài khoản với trình quản lý mật kh�
 TH-SEC02 Phân tích tình huống Phishing và lập kế hoạch sao lưu 3-2-1 (6.000m • 45 phút)
 
 Đấu Trùm Chương 4:
-quiz-ch4 • Trùm: Bạch Tuộc Dumbo 🐙 • 10/15 câu • 15 phút • Đạt >= 7/10 mở khóa Chương 5
+quiz-ch4 • Trùm: Bạch Tuộc Dumbo  • 10/15 câu • 15 phút • Đạt >= 7/10 mở khóa Chương 5
 ```
 
 ---
 
-## 🗺️ Sơ đồ lộ trình lặn Chương 4
+## Sơ đồ lộ trình lặn Chương 4
 
 ```mermaid
 flowchart TD
@@ -71,7 +71,7 @@ flowchart TD
 
 ---
 
-## 📚 Danh mục học liệu Chương 4
+## Danh mục học liệu Chương 4
 
 ### 1. Hệ thống 5 Bài học lý thuyết & tình huống
 
@@ -92,20 +92,20 @@ flowchart TD
 
 ---
 
-## 🐙 Đấu Trùm Chương 4 — Thử thách Bạch Tuộc Dumbo (`quiz-ch4`)
+## Đấu Trùm Chương 4 — Thử thách Bạch Tuộc Dumbo (`quiz-ch4`)
 
 Để hoàn tất hành trình tại **Tầng 4 • Vực Sâu (4.000–6.000m)** và mở khóa cánh cổng bước xuống **Chương 5 • Tư duy thuật toán (Tầng Rãnh Đại Dương)**, người học cần vượt qua bài kiểm tra Đấu Trùm cuối chương:
 
 - **Mã bài kiểm tra:** `quiz-ch4` ([ch4-quiz.json](../quizzes/ch4-quiz.json))
-- **Trùm bảo vệ cổng:** **Bạch Tuộc Dumbo 🐙** — *Trùm tầng Vực Sâu • 4.000–6.000m*
+- **Trùm bảo vệ cổng:Bạch Tuộc Dumbo ** — *Trùm tầng Vực Sâu • 4.000–6.000m*
 - **Cấu trúc đề thi:** **10 câu trắc nghiệm** rút từ ngân hàng **15 câu hỏi chuẩn hóa** (`Q-CH4-01`..`Q-CH4-15`), phủ đều 5 bài học `ch4-01`..`ch4-05`.
 - **Thời gian làm bài:** **15 phút** (được phép làm lại không giới hạn số lần).
 - **Cơ chế chiến đấu:** Trùm có `100 HP` (mỗi câu đúng gây `10 sát thương`), tàu lặn mang `3 bình oxy`.
-- **Điều kiện qua cổng:** Đạt tối thiểu **7/10 điểm** để đánh bại **Bạch Tuộc Dumbo 🐙** và tự động mở khóa **Chương 5 (`ch5`)**.
+- **Điều kiện qua cổng:** Đạt tối thiểu **7/10 điểm** để đánh bại **Bạch Tuộc Dumbo ** và tự động mở khóa **Chương 5 (`ch5`)**.
 
 ---
 
-## 🎯 Chuẩn đầu ra Chương 4 (Learning Outcomes)
+## Chuẩn đầu ra Chương 4 (Learning Outcomes)
 
 Sau khi hoàn thành trọn vẹn 5 bài học (tổng thời gian đọc 58 phút), 2 nhiệm vụ thực hành (85 phút) và Đấu Trùm Chương 4 tại Tầng Vực Sâu, người học đạt được các năng lực thực tiễn:
 1. **Nhận diện rủi ro & mã độc:** Phân tích sự cố theo Tam giác bảo mật **CIA**, mô hình **AAA** và phân biệt rõ cơ chế hoạt động của Virus, Worm, Trojan, Ransomware, Spyware/Keylogger, Adware.

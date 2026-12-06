@@ -5,7 +5,7 @@
   "title": "Kiểm tra cuối chương 1 • Tin học văn phòng",
   "boss": {
     "name": "Cá Mập Trắng Lớn",
-    "icon": "🦈",
+    "icon": "",
     "tierLabel": "Trùm tầng Mặt Trời • 0–200m",
     "maxHp": 100,
     "damagePerCorrect": 10,
@@ -37,7 +37,7 @@
         "D": ".txt vì mọi hệ điều hành đều mở được mà không cần Office"
       },
       "correct": "C",
-      "explanation": "Định dạng .xlsx (OOXML của Excel) lưu đầy đủ công thức, hàm, địa chỉ ô và biểu đồ để giảng viên kiểm tra. Định dạng .pdf chỉ cố định hình ảnh hiển thị, không lưu công thức tính toán."
+      "explanation": "Định dạng.xlsx (OOXML của Excel) lưu đầy đủ công thức, hàm, địa chỉ ô và biểu đồ để giảng viên kiểm tra. Định dạng.pdf chỉ cố định hình ảnh hiển thị, không lưu công thức tính toán."
     },
     {
       "id": "Q-CH1-02",
@@ -267,11 +267,11 @@
       "options": {
         "A": "Bật tính năng Embed fonts in the file trong File → Options → Save và xuất thêm một bản dự phòng PDF",
         "B": "Chuyển toàn bộ chữ trên mọi slide xuống cỡ 12 pt để không bị tràn khung",
-        "C": "Đổi đuôi tệp từ .pptx sang .docx trước khi mang đến lớp",
+        "C": "Đổi đuôi tệp từ.pptx sang.docx trước khi mang đến lớp",
         "D": "Tắt hết hình ảnh và xóa Slide Master trước khi sao chép sang USB"
       },
       "correct": "A",
-      "explanation": "Nhúng phông chữ (Embed fonts) đóng gói bộ phông đi kèm tệp .pptx để máy chiếu hiển thị đúng, đồng thời mang theo bản .pdf dự phòng đảm bảo không gián đoạn khi thuyết trình."
+      "explanation": "Nhúng phông chữ (Embed fonts) đóng gói bộ phông đi kèm tệp.pptx để máy chiếu hiển thị đúng, đồng thời mang theo bản.pdf dự phòng đảm bảo không gián đoạn khi thuyết trình."
     },
     {
       "id": "Q-CH1-15",

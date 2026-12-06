@@ -13,7 +13,7 @@ type: practice
 
 # Thực hành TH-NET02: Quan sát HTTP Request & Response với trình duyệt DevTools
 
-⏱️ **Thời lượng:** 40 phút | 🛠️ **Công cụ:** Chrome / Edge DevTools (Phím F12 – Thẻ Network) | 🔗 **Bài học liên quan:** [Bài 03](../lessons/ch3-03-he-thong-phan-giai-ten-mien-dns-va-giai-phau-url.md), [Bài 04](../lessons/ch3-04-world-wide-web-va-giao-thuc-http-https.md)
+ **Thời lượng:** 40 phút | **Công cụ:** Chrome / Edge DevTools (Phím F12 – Thẻ Network) | **Bài học liên quan:** [Bài 03](../lessons/ch3-03-he-thong-phan-giai-ten-mien-dns-va-giai-phau-url.md), [Bài 04](../lessons/ch3-04-world-wide-web-va-giao-thuc-http-https.md)
 
 ---
 
@@ -101,13 +101,13 @@ flowchart LR
 6. Điền **Phần 1** và chụp ảnh **`TH-NET02_Buoc1_ExampleHeaders.png`**.
 
 ### Bước 2: Quan sát chuyển hướng `http → https` và mã lỗi `404` (10 phút)
-1. Nhấn **Clear network log** (`🚫`), đảm bảo **`Preserve log`** vẫn bật.
+1. Nhấn **Clear network log**, đảm bảo **`Preserve log`** vẫn bật.
 2. **Thí nghiệm chuyển hướng bảo mật:** Nhập `http://wikipedia.org` (không có chữ `s`) và nhấn `Enter`. Quan sát dòng đầu báo mã **`301`** hoặc **`307`** (kiểm tra dòng `location:` trong *Response Headers*), theo sau là trang đích mã **`200`**.
-3. **Thí nghiệm mã lỗi `404`:** Xóa log (`🚫`), truy cập `https://vi.wikipedia.org/wiki/Trang_Khong_Ton_Tai_CSE122_Lab`. Quan sát dòng tài liệu đầu tiên hiện màu đỏ với mã **`404`**, dù tab `Preview` vẫn hiển thị trang thông báo HTML thân thiện.
+3. **Thí nghiệm mã lỗi `404`:** Xóa log, truy cập `https://vi.wikipedia.org/wiki/Trang_Khong_Ton_Tai_CSE122_Lab`. Quan sát dòng tài liệu đầu tiên hiện màu đỏ với mã **`404`**, dù tab `Preview` vẫn hiển thị trang thông báo HTML thân thiện.
 4. Điền **Phần 2** và chụp ảnh **`TH-NET02_Buoc2_StatusCodes.png`**.
 
 ### Bước 3: Lọc tài nguyên và đọc biểu đồ `Waterfall` (10 phút)
-1. Xóa log (`🚫`), truy cập `https://vi.wikipedia.org/wiki/Internet`.
+1. Xóa log, truy cập `https://vi.wikipedia.org/wiki/Internet`.
 2. Đọc tổng số `requests` và dung lượng `transferred` ở thanh trạng thái cuối bảng Network.
 3. Dùng thanh bộ lọc loại tệp (`Doc`, `CSS`, `JS`, `Img`) để quan sát từng nhóm tài nguyên; trong mục **`Img`**, sắp xếp giảm dần theo cột **`Size`** để tìm tệp ảnh lớn nhất.
 4. Chọn lại **`All`**, mở thẻ **`Timing`** của dòng đầu tiên để xem thời gian *DNS Lookup → Initial connection & SSL → Waiting (TTFB) → Content Download*.

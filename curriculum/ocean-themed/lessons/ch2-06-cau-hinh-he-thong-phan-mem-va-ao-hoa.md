@@ -23,8 +23,8 @@ depth: "1.000m"
 
 # Bài 06: Cấu hình hệ thống, phần mềm và ảo hóa
 
-🦑 **TẦNG 2 • ÁNH SÁNG YẾU (200–1.000m)** | Chương 2 • Hệ điều hành & Máy tính  
-⏱️ **Thời gian đọc:** 10 phút | 🤿 **Độ sâu trạm học:** 1.000m | 🖥️ **Chủ đề:** Hệ điều hành & Máy tính | ✅ **Điều kiện hoàn thành:** Đọc tối thiểu 10 phút & cuộn 90% bài học
+ **TẦNG 2 • ÁNH SÁNG YẾU (200–1.000m)** | Chương 2 • Hệ điều hành & Máy tính
+ **Thời gian đọc:** 10 phút | **Độ sâu trạm học:** 1.000m | **Chủ đề:** Hệ điều hành & Máy tính | **Điều kiện hoàn thành:** Đọc tối thiểu 10 phút & cuộn 90% bài học
 
 ---
 
@@ -79,7 +79,7 @@ Mọi chương trình chạy trên máy tính được phân chia theo **vai tr�
 
 ### 2. Trình điều khiển thiết bị — Device Driver
 Mỗi hãng sản xuất card đồ họa (NVIDIA, AMD, Intel), máy in (Canon, HP), bảng vẽ điện tử hay cảm biến chuyên dụng đều có thiết kế mạch điện riêng. Hệ điều hành không thể tự biết trước chi tiết điều khiển của hàng triệu linh kiện mới ra đời sau nó.  
-**Driver (Trình điều khiển)** chính là **"người thông dịch chuyên biệt"** giúp hệ điều hành giao tiếp chuẩn xác với từng thiết bị phần cứng. Nếu thiếu hoặc lỗi Driver: màn hình không chỉnh được độ phân giải/tần số quét tối đa, loa mất tiếng, máy in không nhận lệnh hoặc laptop không bắt được Wi-Fi. Bạn có thể kiểm tra trạng thái Driver trên Windows qua công cụ **Device Manager** (các thiết bị thiếu/lỗi Driver sẽ hiện biểu tượng tam giác vàng chấm than `⚠️`).
+**Driver (Trình điều khiển)** chính là **"người thông dịch chuyên biệt"** giúp hệ điều hành giao tiếp chuẩn xác với từng thiết bị phần cứng. Nếu thiếu hoặc lỗi Driver: màn hình không chỉnh được độ phân giải/tần số quét tối đa, loa mất tiếng, máy in không nhận lệnh hoặc laptop không bắt được Wi-Fi. Bạn có thể kiểm tra trạng thái Driver trên Windows qua công cụ **Device Manager** (các thiết bị thiếu/lỗi Driver sẽ hiện biểu tượng tam giác vàng chấm than).
 
 ---
 

@@ -5,7 +5,7 @@
   "title": "Kiểm tra cuối chương 2 • Hệ điều hành & Máy tính",
   "boss": {
     "name": "Mực Ma Cà Rồng",
-    "icon": "🦑",
+    "icon": "",
     "tierLabel": "Trùm tầng Ánh Sáng Yếu • 200–1.000m",
     "maxHp": 100,
     "damagePerCorrect": 10,
@@ -211,13 +211,13 @@
       "inDefaultExam": true,
       "question": "Trong PowerShell/Terminal, lệnh nào liệt kê TẤT CẢ các tệp có đuôi `.csv` trong thư mục hiện tại, và lệnh nào quay lùi ra thư mục cha liền kề?",
       "options": {
-        "A": "`ls *.csv` và `cd ..`",
+        "A": "`ls *.csv` và `cd..`",
         "B": "`mkdir *.csv` và `pwd`",
-        "C": "`rm *.csv` và `cd .`",
+        "C": "`rm *.csv` và `cd.`",
         "D": "`cat *.csv` và `cd /`"
       },
       "correct": "A",
-      "explanation": "Ký tự đại diện `*` khớp chuỗi bất kỳ nên `ls *.csv` (hoặc `dir *.csv`) lọc tất cả tệp .csv; `..` đại diện cho thư mục cha nên `cd ..` di chuyển lên một cấp."
+      "explanation": "Ký tự đại diện `*` khớp chuỗi bất kỳ nên `ls *.csv` (hoặc `dir *.csv`) lọc tất cả tệp.csv; `..` đại diện cho thư mục cha nên `cd..` di chuyển lên một cấp."
     },
     {
       "id": "Q-CH2-12",

@@ -196,4 +196,4 @@ flowchart TD
 
 ---
 
-**Điều hướng Chương 3:** [⬅️ Bài 05: Công cụ chẩn đoán mạng](./ch3-05-cong-cu-chan-doan-mang-va-kiem-tra-ket-noi.md) | [Thực hành TH-NET03: Tìm kiếm học thuật & Không gian đám mây ➡️](../practices/TH-NET03.md)
+**Điều hướng Chương 3:** [Bài 05: Công cụ chẩn đoán mạng](./ch3-05-cong-cu-chan-doan-mang-va-kiem-tra-ket-noi.md) | [Thực hành TH-NET03: Tìm kiếm học thuật & Không gian đám mây ](../practices/TH-NET03.md)

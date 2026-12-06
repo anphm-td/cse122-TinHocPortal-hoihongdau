@@ -15,7 +15,7 @@ depth: "7.800m"
 
 # Thực hành TH-ALG01: Phân tích Input–Output và vẽ lưu đồ thuật toán thực tế
 
-⏱️ **Thời lượng:** 40 phút | 🌊 **Độ sâu nhiệm vụ:** `7.800m` | 🛠️ **Công cụ:** draw.io / Mermaid / Python hoặc Giấy bút | 🔗 **Bài học liên quan:** [Bài 01](../lessons/ch5-01-tu-duy-may-tinh-va-quy-trinh-giai-quyet-bai-toan.md), [Bài 02](../lessons/ch5-02-bieu-dien-thuat-toan-bang-gia-ma-va-luu-do.md)
+ **Thời lượng:** 40 phút | **Độ sâu nhiệm vụ:** `7.800m` | **Công cụ:** draw.io / Mermaid / Python hoặc Giấy bút | **Bài học liên quan:** [Bài 01](../lessons/ch5-01-tu-duy-may-tinh-va-quy-trinh-giai-quyet-bai-toan.md), [Bài 02](../lessons/ch5-02-bieu-dien-thuat-toan-bang-gia-ma-va-luu-do.md)
 
 ---
 

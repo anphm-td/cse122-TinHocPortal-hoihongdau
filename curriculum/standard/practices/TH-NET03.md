@@ -13,7 +13,7 @@ type: practice
 
 # Thực hành TH-NET03: Tìm kiếm học thuật nâng cao và tổ chức không gian đám mây
 
-⏱️ **Thời lượng:** 35 phút | 🛠️ **Công cụ:** Google Search / Google Scholar + Google Drive hoặc OneDrive | 🔗 **Bài học liên quan:** [Bài 03](../lessons/ch3-03-he-thong-phan-giai-ten-mien-dns-va-giai-phau-url.md), [Bài 06](../lessons/ch3-06-dich-vu-dam-may-va-cong-tac-truc-tuyen.md)
+ **Thời lượng:** 35 phút | **Công cụ:** Google Search / Google Scholar + Google Drive hoặc OneDrive | **Bài học liên quan:** [Bài 03](../lessons/ch3-03-he-thong-phan-giai-ten-mien-dns-va-giai-phau-url.md), [Bài 06](../lessons/ch3-06-dich-vu-dam-may-va-cong-tac-truc-tuyen.md)
 
 ---
 

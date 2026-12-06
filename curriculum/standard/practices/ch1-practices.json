@@ -9,18 +9,50 @@
     "estimatedMinutes": 30,
     "description": "Chuẩn hóa Thông báo tuyển thành viên Ban Tổ chức Hội thảo Sinh viên NCKH Khoa CNTT theo Nghị định 30/2020/NĐ-CP: khổ A4, lề chuẩn, Quốc hiệu bằng bảng ẩn viền, định dạng đoạn và Phiếu đăng ký dùng Right Tab + Leader.",
     "steps": [
-      { "order": 1, "actionType": "Thiết lập trang", "instruction": "Layout → Size: A4, Margins → Custom: Top 2 cm, Bottom 2 cm, Left 3 cm, Right 2 cm; chọn Times New Roman 13 pt và bật Show/Hide ¶ (Ctrl+Shift+8) để xóa dòng trống thừa." },
-      { "order": 2, "actionType": "Dàn Quốc hiệu", "instruction": "Chèn bảng 2 cột × 2 dòng cho Quốc hiệu – Tiêu ngữ – Số hiệu – Ngày tháng, chọn Table Design → Borders → No Border; định dạng THÔNG BÁO 15 pt đậm căn giữa." },
-      { "order": 3, "actionType": "Định dạng đoạn", "instruction": "Bôi đen nội dung: Justify (Ctrl+J), Special: First line 1.27 cm, Spacing Before 0 pt / After 6 pt, Line spacing Multiple 1.2; dùng Format Painter cho các tiêu đề mục 1, 2, 3." },
-      { "order": 4, "actionType": "Tab Stops & Leader", "instruction": "Bôi đen 5 dòng Phiếu đăng ký → Paragraph → Tabs...: Tab stop 16 cm, Alignment Right, Leader 2 (......) → Set → OK; nhấn Tab 1 lần ở cuối mỗi nhãn." },
-      { "order": 5, "actionType": "Kiểm tra & nộp", "instruction": "Bảo đảm toàn bộ nằm gọn 1 trang A4, lưu CSE122_C1_TH-W01_MSSV_HoTen.docx và xuất thêm bản PDF." }
+      {
+        "order": 1,
+        "actionType": "Thiết lập trang",
+        "instruction": "Layout → Size: A4, Margins → Custom: Top 2 cm, Bottom 2 cm, Left 3 cm, Right 2 cm; chọn Times New Roman 13 pt và bật Show/Hide ¶ (Ctrl+Shift+8) để xóa dòng trống thừa."
+      },
+      {
+        "order": 2,
+        "actionType": "Dàn Quốc hiệu",
+        "instruction": "Chèn bảng 2 cột × 2 dòng cho Quốc hiệu – Tiêu ngữ – Số hiệu – Ngày tháng, chọn Table Design → Borders → No Border; định dạng THÔNG BÁO 15 pt đậm căn giữa."
+      },
+      {
+        "order": 3,
+        "actionType": "Định dạng đoạn",
+        "instruction": "Bôi đen nội dung: Justify (Ctrl+J), Special: First line 1.27 cm, Spacing Before 0 pt / After 6 pt, Line spacing Multiple 1.2; dùng Format Painter cho các tiêu đề mục 1, 2, 3."
+      },
+      {
+        "order": 4,
+        "actionType": "Tab Stops & Leader",
+        "instruction": "Bôi đen 5 dòng Phiếu đăng ký → Paragraph → Tabs...: Tab stop 16 cm, Alignment Right, Leader 2 (......) → Set → OK; nhấn Tab 1 lần ở cuối mỗi nhãn."
+      },
+      {
+        "order": 5,
+        "actionType": "Kiểm tra & nộp",
+        "instruction": "Bảo đảm toàn bộ nằm gọn 1 trang A4, lưu CSE122_C1_TH-W01_MSSV_HoTen.docx và xuất thêm bản PDF."
+      }
     ],
     "deliverable": "Tệp CSE122_C1_TH-W01_MSSV_HoTen.docx (1 trang A4) đúng chuẩn NĐ 30/2020, Quốc hiệu bằng bảng No Border, đoạn văn dùng First Line Indent và Phiếu đăng ký dùng Right Tab + Leader.",
     "rubric": [
-      { "criterion": "Thiết lập trang A4, căn lề chuẩn hành chính và gói gọn trong 1 trang", "points": 2 },
-      { "criterion": "Quốc hiệu & chữ ký cân đối bằng bảng 2 cột No Border, đúng cỡ chữ và kiểu chữ", "points": 2 },
-      { "criterion": "Định dạng đoạn văn: Times New Roman 13 pt, Justify, First Line Indent 1.27 cm, không Enter/Space thừa", "points": 3 },
-      { "criterion": "Dùng đúng Right Tab tại 16 cm kèm Leader 2 cho Phiếu đăng ký, không gõ chấm thủ công", "points": 3 }
+      {
+        "criterion": "Thiết lập trang A4, căn lề chuẩn hành chính và gói gọn trong 1 trang",
+        "points": 2
+      },
+      {
+        "criterion": "Quốc hiệu & chữ ký cân đối bằng bảng 2 cột No Border, đúng cỡ chữ và kiểu chữ",
+        "points": 2
+      },
+      {
+        "criterion": "Định dạng đoạn văn: Times New Roman 13 pt, Justify, First Line Indent 1.27 cm, không Enter/Space thừa",
+        "points": 3
+      },
+      {
+        "criterion": "Dùng đúng Right Tab tại 16 cm kèm Leader 2 cho Phiếu đăng ký, không gõ chấm thủ công",
+        "points": 3
+      }
     ],
     "sourceFile": "practices/TH-W01.md"
   },
@@ -34,18 +66,50 @@
     "estimatedMinutes": 35,
     "description": "Dựng Bảng Lịch trực & Quản lý thiết bị 12 ca thực hành phòng máy Khoa CNTT trên khổ A4 ngang từ văn bản thô bằng Convert Text to Table, tiêu đề 2 tầng gộp ô, căn 9 hướng và tự động lặp tiêu đề qua trang 2.",
     "steps": [
-      { "order": 1, "actionType": "Chuyển văn bản thành bảng", "instruction": "Layout → A4 Landscape; dán 12 dòng dữ liệu, bôi đen → Insert → Table → Convert Text to Table: 8 cột, Separate text at Other '|', AutoFit to window." },
-      { "order": 2, "actionType": "Gộp ô tiêu đề 2 tầng", "instruction": "Insert Above 2 lần ở đầu bảng; Merge Cells dọc cho các cột đơn và Merge ngang cho các nhóm cột tiêu đề 2 tầng." },
-      { "order": 3, "actionType": "Căn 9 hướng & Cell Margins", "instruction": "Cell Margins 0.2 cm; tiêu đề và cột số dùng Align Center, cột văn bản dùng Align Center Left; tô nền xanh học thuật #1E3A5F chữ trắng cho tiêu đề, #EFF6FF xen kẽ cho dòng chẵn." },
-      { "order": 4, "actionType": "Bảng nhiều trang", "instruction": "Bôi đen CẢ 2 dòng tiêu đề → Table Layout → Repeat Header Rows; Table Properties → Row: bỏ tích Allow row to break across pages." },
-      { "order": 5, "actionType": "Dòng tổng kết & chữ ký", "instruction": "Thêm dòng tổng kết gộp 7 cột, tạo bảng 3 cột No Border cho 3 chữ ký; lưu CSE122_C1_TH-W02_MSSV_HoTen.docx." }
+      {
+        "order": 1,
+        "actionType": "Chuyển văn bản thành bảng",
+        "instruction": "Layout → A4 Landscape; dán 12 dòng dữ liệu, bôi đen → Insert → Table → Convert Text to Table: 8 cột, Separate text at Other '|', AutoFit to window."
+      },
+      {
+        "order": 2,
+        "actionType": "Gộp ô tiêu đề 2 tầng",
+        "instruction": "Insert Above 2 lần ở đầu bảng; Merge Cells dọc cho các cột đơn và Merge ngang cho các nhóm cột tiêu đề 2 tầng."
+      },
+      {
+        "order": 3,
+        "actionType": "Căn 9 hướng & Cell Margins",
+        "instruction": "Cell Margins 0.2 cm; tiêu đề và cột số dùng Align Center, cột văn bản dùng Align Center Left; tô nền xanh học thuật #1E3A5F chữ trắng cho tiêu đề, #EFF6FF xen kẽ cho dòng chẵn."
+      },
+      {
+        "order": 4,
+        "actionType": "Bảng nhiều trang",
+        "instruction": "Bôi đen CẢ 2 dòng tiêu đề → Table Layout → Repeat Header Rows; Table Properties → Row: bỏ tích Allow row to break across pages."
+      },
+      {
+        "order": 5,
+        "actionType": "Dòng tổng kết & chữ ký",
+        "instruction": "Thêm dòng tổng kết gộp 7 cột, tạo bảng 3 cột No Border cho 3 chữ ký; lưu CSE122_C1_TH-W02_MSSV_HoTen.docx."
+      }
     ],
     "deliverable": "Tệp CSE122_C1_TH-W02_MSSV_HoTen.docx gồm bảng 12 ca thực hành phòng máy khổ A4 ngang, tiêu đề 2 tầng gộp ô, lặp tiêu đề sang trang 2 và khung chữ ký 3 cột No Border.",
     "rubric": [
-      { "criterion": "Dựng bảng đủ 12 dòng + dòng tổng kết, A4 ngang, gộp ô đúng cấu trúc tiêu đề 2 tầng", "points": 2.5 },
-      { "criterion": "Căn chỉnh 9 hướng và Cell Margins 0.2 cm, không dùng Enter để đẩy chữ", "points": 2.5 },
-      { "criterion": "Thẩm mỹ màu sắc, đường viền và khung chữ ký 3 cột No Border", "points": 2.5 },
-      { "criterion": "Bật Repeat Header Rows cho cả 2 dòng tiêu đề và tắt Allow row to break across pages", "points": 2.5 }
+      {
+        "criterion": "Dựng bảng đủ 12 dòng + dòng tổng kết, A4 ngang, gộp ô đúng cấu trúc tiêu đề 2 tầng",
+        "points": 2.5
+      },
+      {
+        "criterion": "Căn chỉnh 9 hướng và Cell Margins 0.2 cm, không dùng Enter để đẩy chữ",
+        "points": 2.5
+      },
+      {
+        "criterion": "Thẩm mỹ màu sắc, đường viền và khung chữ ký 3 cột No Border",
+        "points": 2.5
+      },
+      {
+        "criterion": "Bật Repeat Header Rows cho cả 2 dòng tiêu đề và tắt Allow row to break across pages",
+        "points": 2.5
+      }
     ],
     "sourceFile": "practices/TH-W02.md"
   },
@@ -59,18 +123,50 @@
     "estimatedMinutes": 45,
     "description": "Dàn trang Báo cáo Khoa học Sinh viên 'Ứng dụng Công nghệ số trong Giáo dục' thành 3 Section: Bìa không số, Lời mở đầu & Mục lục đánh số La Mã, nội dung đánh số Ả Rập từ 1, kèm Heading Styles, Multilevel List và Mục lục tự động 3 cấp.",
     "steps": [
-      { "order": 1, "actionType": "Styles & Multilevel List", "instruction": "Modify Normal / Heading 1–3 (Times New Roman); gắn Heading cho các đề mục, tắt Numbering cho LỜI MỞ ĐẦU và TÀI LIỆU THAM KHẢO, liên kết Multilevel List 'CHƯƠNG 1.' – 1.1. – 1.1.1." },
-      { "order": 2, "actionType": "Chia Section", "instruction": "Layout → Breaks → Section Break (Next Page) sau Trang bìa và sau Mục lục để tạo 3 Section; Page Borders chỉ áp dụng 'This section' cho bìa." },
-      { "order": 3, "actionType": "Đánh số trang độc lập", "instruction": "Tắt Link to Previous ở Footer Section 2 và 3; Section 2: Format Page Numbers i, ii, iii (Start at i); Section 3: 1, 2, 3 (Start at 1); bìa không có số." },
-      { "order": 4, "actionType": "Chèn mục lục", "instruction": "References → Table of Contents → Custom Table of Contents: Show levels 3, Tab leader; không gắn Heading 1 cho chữ MỤC LỤC." },
-      { "order": 5, "actionType": "Cập nhật & kiểm tra", "instruction": "Update Field → Update page numbers only; Ctrl+click vào mục lục để kiểm tra liên kết; lưu CSE122_C1_TH-W03_MSSV_HoTen.docx." }
+      {
+        "order": 1,
+        "actionType": "Styles & Multilevel List",
+        "instruction": "Modify Normal / Heading 1–3 (Times New Roman); gắn Heading cho các đề mục, tắt Numbering cho LỜI MỞ ĐẦU và TÀI LIỆU THAM KHẢO, liên kết Multilevel List 'CHƯƠNG 1.' – 1.1. – 1.1.1."
+      },
+      {
+        "order": 2,
+        "actionType": "Chia Section",
+        "instruction": "Layout → Breaks → Section Break (Next Page) sau Trang bìa và sau Mục lục để tạo 3 Section; Page Borders chỉ áp dụng 'This section' cho bìa."
+      },
+      {
+        "order": 3,
+        "actionType": "Đánh số trang độc lập",
+        "instruction": "Tắt Link to Previous ở Footer Section 2 và 3; Section 2: Format Page Numbers i, ii, iii (Start at i); Section 3: 1, 2, 3 (Start at 1); bìa không có số."
+      },
+      {
+        "order": 4,
+        "actionType": "Chèn mục lục",
+        "instruction": "References → Table of Contents → Custom Table of Contents: Show levels 3, Tab leader; không gắn Heading 1 cho chữ MỤC LỤC."
+      },
+      {
+        "order": 5,
+        "actionType": "Cập nhật & kiểm tra",
+        "instruction": "Update Field → Update page numbers only; Ctrl+click vào mục lục để kiểm tra liên kết; lưu CSE122_C1_TH-W03_MSSV_HoTen.docx."
+      }
     ],
     "deliverable": "Tệp CSE122_C1_TH-W03_MSSV_HoTen.docx có Trang bìa không số, Mục lục tự động 3 cấp đánh số i, ii và nội dung đánh số 1, 2, 3 độc lập qua 3 Section.",
     "rubric": [
-      { "criterion": "Heading Styles 1–3 và Multilevel List đúng, hiển thị đủ cây trong Navigation Pane", "points": 3 },
-      { "criterion": "Chia đúng 3 Section bằng Next Page, khung viền bìa chỉ ở Section 1", "points": 2.5 },
-      { "criterion": "Tắt Link to Previous; bìa không số, mục lục i, ii, nội dung bắt đầu từ 1", "points": 2.5 },
-      { "criterion": "Mục lục tự động đủ 3 cấp, không chứa chữ MỤC LỤC, số trang khớp thực tế", "points": 2 }
+      {
+        "criterion": "Heading Styles 1–3 và Multilevel List đúng, hiển thị đủ cây trong Navigation Pane",
+        "points": 3
+      },
+      {
+        "criterion": "Chia đúng 3 Section bằng Next Page, khung viền bìa chỉ ở Section 1",
+        "points": 2.5
+      },
+      {
+        "criterion": "Tắt Link to Previous; bìa không số, mục lục i, ii, nội dung bắt đầu từ 1",
+        "points": 2.5
+      },
+      {
+        "criterion": "Mục lục tự động đủ 3 cấp, không chứa chữ MỤC LỤC, số trang khớp thực tế",
+        "points": 2
+      }
     ],
     "sourceFile": "practices/TH-W03.md"
   },
@@ -84,18 +180,50 @@
     "estimatedMinutes": 40,
     "description": "Kết hợp Excel (10 bản ghi thành viên CLB Tin học) với Word Mail Merge để xuất 10 Thư mời & Giấy chứng nhận: tự đổi Anh/Chị bằng If...Then...Else, chuẩn hóa ngày, tiền, chữ IN HOA bằng Switches Alt+F9 và kiểm tra bằng Preview Results.",
     "steps": [
-      { "order": 1, "actionType": "Chuẩn bị nguồn Excel", "instruction": "Sheet DS_ThanhVien, tiêu đề tại A1 (Ma_The, Ho_Ten, Gioi_Tinh, Don_Vi, Vai_Tro, Hang_Chung_Chi, Ngay_Cap, Kinh_Phi_Ho_Tro, Vi_Tri_Ghe), 10 bản ghi; lưu rồi đóng Excel." },
-      { "order": 2, "actionType": "Thiết kế phôi", "instruction": "Word A4 dọc, Page Borders; dán nội dung thư mời, dựng Khung Chứng nhận bằng bảng 2 cột × 5 dòng." },
-      { "order": 3, "actionType": "Mailings & Rules", "instruction": "Start Mail Merge → Letters → Select Recipients → Use an Existing List → DS_ThanhVien$; Rules → If...Then...Else (Gioi_Tinh = Nam → Anh, ngược lại Chị); Insert Merge Field cho các trường." },
-      { "order": 4, "actionType": "Switches Alt+F9", "instruction": "Alt+F9: { MERGEFIELD Ho_Ten \\* Upper }, { MERGEFIELD Ngay_Cap \\@ \"dd/MM/yyyy\" }, { MERGEFIELD Kinh_Phi_Ho_Tro \\# \"#,##0\" }; Alt+F9, F9, rồi duyệt bằng Preview Results." },
-      { "order": 5, "actionType": "Xuất hàng loạt", "instruction": "Finish & Merge → Edit Individual Documents → All (10 trang); lưu _PhoiGoc.docx, _KetQua.docx, xuất PDF và nén .zip cùng DanhSach_ThanhVien.xlsx." }
+      {
+        "order": 1,
+        "actionType": "Chuẩn bị nguồn Excel",
+        "instruction": "Sheet DS_ThanhVien, tiêu đề tại A1 (Ma_The, Ho_Ten, Gioi_Tinh, Don_Vi, Vai_Tro, Hang_Chung_Chi, Ngay_Cap, Kinh_Phi_Ho_Tro, Vi_Tri_Ghe), 10 bản ghi; lưu rồi đóng Excel."
+      },
+      {
+        "order": 2,
+        "actionType": "Thiết kế phôi",
+        "instruction": "Word A4 dọc, Page Borders; dán nội dung thư mời, dựng Khung Chứng nhận bằng bảng 2 cột × 5 dòng."
+      },
+      {
+        "order": 3,
+        "actionType": "Mailings & Rules",
+        "instruction": "Start Mail Merge → Letters → Select Recipients → Use an Existing List → DS_ThanhVien$; Rules → If...Then...Else (Gioi_Tinh = Nam → Anh, ngược lại Chị); Insert Merge Field cho các trường."
+      },
+      {
+        "order": 4,
+        "actionType": "Switches Alt+F9",
+        "instruction": "Alt+F9: { MERGEFIELD Ho_Ten \\* Upper }, { MERGEFIELD Ngay_Cap \\@ \"dd/MM/yyyy\" }, { MERGEFIELD Kinh_Phi_Ho_Tro \\# \"#,##0\" }; Alt+F9, F9, rồi duyệt bằng Preview Results."
+      },
+      {
+        "order": 5,
+        "actionType": "Xuất hàng loạt",
+        "instruction": "Finish & Merge → Edit Individual Documents → All (10 trang); lưu _PhoiGoc.docx, _KetQua.docx, xuất PDF và nén.zip cùng DanhSach_ThanhVien.xlsx."
+      }
     ],
     "deliverable": "Tệp CSE122_C1_TH-W04_MSSV_HoTen.zip gồm DanhSach_ThanhVien.xlsx, phôi gốc _PhoiGoc.docx và tệp kết quả _KetQua.docx đủ 10 trang cá nhân hóa.",
     "rubric": [
-      { "criterion": "Bảng nguồn Excel chuẩn: tiêu đề ở dòng 1, không gộp ô, đủ 10 bản ghi đúng kiểu Ngày và Số", "points": 2 },
-      { "criterion": "Phôi thư mời thẩm mỹ, mỗi người gói gọn 1 trang, chèn đủ Merge Field", "points": 2.5 },
-      { "criterion": "Rules If...Then...Else đổi Anh/Chị đúng; dùng đúng Switches \\* Upper, \\@ \"dd/MM/yyyy\", \\# \"#,##0\"", "points": 3.5 },
-      { "criterion": "Tệp _KetQua.docx xuất đủ 10 trang độc lập, không lỗi khoảng trắng", "points": 2 }
+      {
+        "criterion": "Bảng nguồn Excel chuẩn: tiêu đề ở dòng 1, không gộp ô, đủ 10 bản ghi đúng kiểu Ngày và Số",
+        "points": 2
+      },
+      {
+        "criterion": "Phôi thư mời thẩm mỹ, mỗi người gói gọn 1 trang, chèn đủ Merge Field",
+        "points": 2.5
+      },
+      {
+        "criterion": "Rules If...Then...Else đổi Anh/Chị đúng; dùng đúng Switches \\* Upper, \\@ \"dd/MM/yyyy\", \\# \"#,##0\"",
+        "points": 3.5
+      },
+      {
+        "criterion": "Tệp _KetQua.docx xuất đủ 10 trang độc lập, không lỗi khoảng trắng",
+        "points": 2
+      }
     ],
     "sourceFile": "practices/TH-W04.md"
   },
@@ -109,18 +237,50 @@
     "estimatedMinutes": 45,
     "description": "Xây dựng Bảng điểm học phần CSE122 cho 12 sinh viên: tính điểm tổng kết bằng địa chỉ tuyệt đối $D$3:$F$3 và ROUND, bắt điểm liệt bằng IF + AND + MIN, phân loại học lực, xét học bổng khuyến khích và thống kê bằng COUNTIF.",
     "steps": [
-      { "order": 1, "actionType": "Tính điểm tổng kết", "instruction": "Tại G6: =ROUND(D6*$D$3 + E6*$E$3 + F6*$F$3, 1), kéo Fill Handle đến G17; dòng 18–20 dùng AVERAGE, MAX, MIN cho cột D:G." },
-      { "order": 2, "actionType": "Xét Đạt/Chưa đạt", "instruction": "Tại H6: =IF(AND(G6>=5, MIN(D6:F6)>=4), \"Đạt\", \"Chưa đạt\"), kéo xuống H17; kiểm chứng các sinh viên có điểm liệt < 4.0." },
-      { "order": 3, "actionType": "Xếp loại & học bổng", "instruction": "Tại I6: IF lồng Học lại / Xuất sắc (>=9) / Giỏi (>=8) / Khá (>=6.5) / Trung bình; tại J6: công thức xét học bổng khuyến khích kiểu Số và dùng SUM tổng hợp." },
-      { "order": 4, "actionType": "Thống kê COUNTIF", "instruction": "Lập bảng thống kê bằng =COUNTIF($I$6:$I$17, ...), tính tỷ lệ % định dạng 0.0% và kiểm tra tổng đúng 12 sinh viên." },
-      { "order": 5, "actionType": "Conditional Formatting & kiểm lỗi", "instruction": "Tô đỏ ô điểm < 4, tô vàng 'Chưa đạt'; rà soát lỗi #N/A, #VALUE!, #NAME?, ####; lưu CSE122_C1_TH-E01_MSSV_HoTen.xlsx." }
+      {
+        "order": 1,
+        "actionType": "Tính điểm tổng kết",
+        "instruction": "Tại G6: =ROUND(D6*$D$3 + E6*$E$3 + F6*$F$3, 1), kéo Fill Handle đến G17; dòng 18–20 dùng AVERAGE, MAX, MIN cho cột D:G."
+      },
+      {
+        "order": 2,
+        "actionType": "Xét Đạt/Chưa đạt",
+        "instruction": "Tại H6: =IF(AND(G6>=5, MIN(D6:F6)>=4), \"Đạt\", \"Chưa đạt\"), kéo xuống H17; kiểm chứng các sinh viên có điểm liệt < 4.0."
+      },
+      {
+        "order": 3,
+        "actionType": "Xếp loại & học bổng",
+        "instruction": "Tại I6: IF lồng Học lại / Xuất sắc (>=9) / Giỏi (>=8) / Khá (>=6.5) / Trung bình; tại J6: công thức xét học bổng khuyến khích kiểu Số và dùng SUM tổng hợp."
+      },
+      {
+        "order": 4,
+        "actionType": "Thống kê COUNTIF",
+        "instruction": "Lập bảng thống kê bằng =COUNTIF($I$6:$I$17,...), tính tỷ lệ % định dạng 0.0% và kiểm tra tổng đúng 12 sinh viên."
+      },
+      {
+        "order": 5,
+        "actionType": "Conditional Formatting & kiểm lỗi",
+        "instruction": "Tô đỏ ô điểm < 4, tô vàng 'Chưa đạt'; rà soát lỗi #N/A, #VALUE!, #NAME?, ####; lưu CSE122_C1_TH-E01_MSSV_HoTen.xlsx."
+      }
     ],
     "deliverable": "Tệp CSE122_C1_TH-E01_MSSV_HoTen.xlsx chứa công thức động, bảng thống kê COUNTIF và Conditional Formatting cảnh báo điểm liệt.",
     "rubric": [
-      { "criterion": "Điểm tổng kết dùng đúng $D$3, $E$3, $F$3 với ROUND(...,1); AVERAGE, MAX, MIN chính xác", "points": 2.5 },
-      { "criterion": "IF + AND + MIN bắt chính xác điểm liệt < 4.0 theo quy chế học vụ", "points": 2.5 },
-      { "criterion": "Xếp loại đúng 5 mức, không cấp nhầm cho sinh viên bị điểm liệt; học bổng kiểu Số cộng SUM được", "points": 2.5 },
-      { "criterion": "Bảng thống kê COUNTIF đủ số lượng và tỷ lệ % tổng 100%, có Conditional Formatting", "points": 2.5 }
+      {
+        "criterion": "Điểm tổng kết dùng đúng $D$3, $E$3, $F$3 với ROUND(...,1); AVERAGE, MAX, MIN chính xác",
+        "points": 2.5
+      },
+      {
+        "criterion": "IF + AND + MIN bắt chính xác điểm liệt < 4.0 theo quy chế học vụ",
+        "points": 2.5
+      },
+      {
+        "criterion": "Xếp loại đúng 5 mức, không cấp nhầm cho sinh viên bị điểm liệt; học bổng kiểu Số cộng SUM được",
+        "points": 2.5
+      },
+      {
+        "criterion": "Bảng thống kê COUNTIF đủ số lượng và tỷ lệ % tổng 100%, có Conditional Formatting",
+        "points": 2.5
+      }
     ],
     "sourceFile": "practices/TH-E01.md"
   },
@@ -134,18 +294,50 @@
     "estimatedMinutes": 50,
     "description": "Phân tích 16 giao dịch từ 5 chi nhánh bán lẻ thiết bị công nghệ bằng VLOOKUP + LEFT + IFERROR, tính chiết khấu/phụ phí và doanh thu bằng IF, tổng hợp Pivot Table + Slicer (Average cho tỷ suất lợi nhuận) và vẽ Combo Chart có Secondary Axis.",
     "steps": [
-      { "order": 1, "actionType": "VLOOKUP liên Sheet", "instruction": "Dùng IFERROR(VLOOKUP(LEFT(A2,2), DanhMuc_ChiNhanh!$A$2:$D$6, ...)) để tra cứu chính xác Tên chi nhánh và Đơn giá cho 16 giao dịch." },
-      { "order": 2, "actionType": "Chiết khấu & doanh thu", "instruction": "Viết hàm IF phân bậc chiết khấu/phụ phí và tính Doanh thu, định dạng #,##0 và áp dụng Color Scales cho chỉ số hiệu suất." },
-      { "order": 3, "actionType": "Pivot Table", "instruction": "Insert → PivotTable → New Worksheet BaoCao_Pivot: tổng hợp Sum Doanh thu, Sum Số lượng và đổi sang Average cho các chỉ số tỷ suất/hài lòng qua Value Field Settings." },
-      { "order": 4, "actionType": "Pivot chéo & Slicer", "instruction": "Tạo Pivot phân tích chéo Chi nhánh × Quý và chèn Slicer lọc động theo Quý." },
-      { "order": 5, "actionType": "Combo Chart", "instruction": "Vẽ Combo Chart: Doanh thu dạng Clustered Column, Tỷ suất lợi nhuận dạng Line with Markers tích Secondary Axis; đủ tiêu đề trục và Data Labels." }
+      {
+        "order": 1,
+        "actionType": "VLOOKUP liên Sheet",
+        "instruction": "Dùng IFERROR(VLOOKUP(LEFT(A2,2), DanhMuc_ChiNhanh!$A$2:$D$6,...)) để tra cứu chính xác Tên chi nhánh và Đơn giá cho 16 giao dịch."
+      },
+      {
+        "order": 2,
+        "actionType": "Chiết khấu & doanh thu",
+        "instruction": "Viết hàm IF phân bậc chiết khấu/phụ phí và tính Doanh thu, định dạng #,##0 và áp dụng Color Scales cho chỉ số hiệu suất."
+      },
+      {
+        "order": 3,
+        "actionType": "Pivot Table",
+        "instruction": "Insert → PivotTable → New Worksheet BaoCao_Pivot: tổng hợp Sum Doanh thu, Sum Số lượng và đổi sang Average cho các chỉ số tỷ suất/hài lòng qua Value Field Settings."
+      },
+      {
+        "order": 4,
+        "actionType": "Pivot chéo & Slicer",
+        "instruction": "Tạo Pivot phân tích chéo Chi nhánh × Quý và chèn Slicer lọc động theo Quý."
+      },
+      {
+        "order": 5,
+        "actionType": "Combo Chart",
+        "instruction": "Vẽ Combo Chart: Doanh thu dạng Clustered Column, Tỷ suất lợi nhuận dạng Line with Markers tích Secondary Axis; đủ tiêu đề trục và Data Labels."
+      }
     ],
     "deliverable": "Tệp CSE122_C1_TH-E02_MSSV_HoTen.xlsx gồm 3 Sheet với VLOOKUP/IFERROR, Pivot Table, Slicer và Combo Chart 2 trục tung.",
     "rubric": [
-      { "criterion": "VLOOKUP + LEFT + IFERROR khóa đúng bảng tra cứu tuyệt đối cho 16 giao dịch", "points": 2.5 },
-      { "criterion": "Công thức IF phân bậc và Doanh thu chính xác, định dạng #,##0 và Color Scales", "points": 2 },
-      { "criterion": "Pivot Table dùng đúng Average cho chỉ số tỷ suất, có bảng chéo theo Quý và Slicer", "points": 3 },
-      { "criterion": "Combo Chart Cột + Đường có Secondary Axis, đầy đủ tiêu đề trục và nhãn số liệu", "points": 2.5 }
+      {
+        "criterion": "VLOOKUP + LEFT + IFERROR khóa đúng bảng tra cứu tuyệt đối cho 16 giao dịch",
+        "points": 2.5
+      },
+      {
+        "criterion": "Công thức IF phân bậc và Doanh thu chính xác, định dạng #,##0 và Color Scales",
+        "points": 2
+      },
+      {
+        "criterion": "Pivot Table dùng đúng Average cho chỉ số tỷ suất, có bảng chéo theo Quý và Slicer",
+        "points": 3
+      },
+      {
+        "criterion": "Combo Chart Cột + Đường có Secondary Axis, đầy đủ tiêu đề trục và nhãn số liệu",
+        "points": 2.5
+      }
     ],
     "sourceFile": "practices/TH-E02.md"
   },
@@ -159,18 +351,50 @@
     "estimatedMinutes": 45,
     "description": "Thiết kế bộ Slide 8 trang 16:9 bảo vệ đề tài 'Hệ thống Chuyển đổi số Học vụ Khoa CNTT' bằng Slide Master, thẻ chỉ số lớn, SmartArt, biểu đồ từ TH-E02, chuyển cảnh Morph, Speaker Notes và Embed Fonts.",
     "steps": [
-      { "order": 1, "actionType": "Slide Master", "instruction": "Design → Slide Size: Widescreen 16:9; View → Slide Master, chọn trang Master gốc trên cùng: nền #0F172A/#1E3A5F, Fonts Segoe UI, huy hiệu 'CSE122 • KHOA CNTT', số trang, Footer; Title Slide Layout tích Hide Background Graphics." },
-      { "order": 2, "actionType": "Slide 1, 2, 3, 7, 8", "instruction": "Bìa tên dự án 44 pt đậm; Slide 2 dùng 3 thẻ chỉ số lớn căn thẳng hàng; Slide 3 Convert to SmartArt quy trình 4 bước; Slide 7 Two Content; Slide 8 Q&A." },
-      { "order": 3, "actionType": "Morph & biểu đồ", "instruction": "Duplicate Slide 4 thành Slide 5, phóng to Phân hệ 2, Transitions → Morph 1.25 s; Slide 6 chèn biểu đồ từ TH-E02 với chữ sáng trên nền tối; các trang khác dùng Fade 0.5 s." },
-      { "order": 4, "actionType": "Speaker Notes", "instruction": "Mở Notes, viết lời dẫn 2–3 câu cho tối thiểu 4 slide; tập dượt Presenter View bằng Alt+F5." },
-      { "order": 5, "actionType": "Nhúng phông & nộp", "instruction": "File → Options → Save → Embed fonts in the file; lưu CSE122_C1_TH-P01_MSSV_HoTen.pptx và đảm bảo cỡ chữ nội dung >= 18 pt." }
+      {
+        "order": 1,
+        "actionType": "Slide Master",
+        "instruction": "Design → Slide Size: Widescreen 16:9; View → Slide Master, chọn trang Master gốc trên cùng: nền #0F172A/#1E3A5F, Fonts Segoe UI, huy hiệu 'CSE122 • KHOA CNTT', số trang, Footer; Title Slide Layout tích Hide Background Graphics."
+      },
+      {
+        "order": 2,
+        "actionType": "Slide 1, 2, 3, 7, 8",
+        "instruction": "Bìa tên dự án 44 pt đậm; Slide 2 dùng 3 thẻ chỉ số lớn căn thẳng hàng; Slide 3 Convert to SmartArt quy trình 4 bước; Slide 7 Two Content; Slide 8 Q&A."
+      },
+      {
+        "order": 3,
+        "actionType": "Morph & biểu đồ",
+        "instruction": "Duplicate Slide 4 thành Slide 5, phóng to Phân hệ 2, Transitions → Morph 1.25 s; Slide 6 chèn biểu đồ từ TH-E02 với chữ sáng trên nền tối; các trang khác dùng Fade 0.5 s."
+      },
+      {
+        "order": 4,
+        "actionType": "Speaker Notes",
+        "instruction": "Mở Notes, viết lời dẫn 2–3 câu cho tối thiểu 4 slide; tập dượt Presenter View bằng Alt+F5."
+      },
+      {
+        "order": 5,
+        "actionType": "Nhúng phông & nộp",
+        "instruction": "File → Options → Save → Embed fonts in the file; lưu CSE122_C1_TH-P01_MSSV_HoTen.pptx và đảm bảo cỡ chữ nội dung >= 18 pt."
+      }
     ],
     "deliverable": "Tệp CSE122_C1_TH-P01_MSSV_HoTen.pptx (8 slide 16:9) dùng Slide Master, SmartArt, thẻ chỉ số lớn, biểu đồ, Morph, Speaker Notes và đã nhúng phông chữ.",
     "rubric": [
-      { "criterion": "Quản trị gốc bằng Slide Master: huy hiệu, màu nền, bộ Font, số trang; trang bìa ẩn huy hiệu và số trang", "points": 3 },
-      { "criterion": "Đủ 8 trang 16:9, quy tắc 1–6–6, cỡ chữ nội dung >= 18 pt, độ tương phản nền – chữ tốt", "points": 2.5 },
-      { "criterion": "3 thẻ chỉ số lớn thẳng hàng, SmartArt Slide 3 và biểu đồ chữ sáng rõ nét ở Slide 6", "points": 2.5 },
-      { "criterion": "Morph Slide 4 → 5 mượt, có Speaker Notes và đã bật Embed fonts", "points": 2 }
+      {
+        "criterion": "Quản trị gốc bằng Slide Master: huy hiệu, màu nền, bộ Font, số trang; trang bìa ẩn huy hiệu và số trang",
+        "points": 3
+      },
+      {
+        "criterion": "Đủ 8 trang 16:9, quy tắc 1–6–6, cỡ chữ nội dung >= 18 pt, độ tương phản nền – chữ tốt",
+        "points": 2.5
+      },
+      {
+        "criterion": "3 thẻ chỉ số lớn thẳng hàng, SmartArt Slide 3 và biểu đồ chữ sáng rõ nét ở Slide 6",
+        "points": 2.5
+      },
+      {
+        "criterion": "Morph Slide 4 → 5 mượt, có Speaker Notes và đã bật Embed fonts",
+        "points": 2
+      }
     ],
     "sourceFile": "practices/TH-P01.md"
   }

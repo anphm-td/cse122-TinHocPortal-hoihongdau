@@ -23,7 +23,7 @@ depth: "2.500m"
 
 # Bài 03: Hệ thống phân giải tên miền DNS và giải phẫu URL
 
-⏱️ **Thời gian đọc:** 12 phút | 🤿 **Độ sâu trạm học:** 2.500m | 📡 **Chủ đề:** Mạng & Internet | ✅ **Điều kiện hoàn thành:** Đọc tối thiểu 12 phút & cuộn 90% bài học
+ **Thời gian đọc:** 12 phút | **Độ sâu trạm học:** 2.500m | **Chủ đề:** Mạng & Internet | **Điều kiện hoàn thành:** Đọc tối thiểu 12 phút & cuộn 90% bài học
 
 ---
 
@@ -217,4 +217,4 @@ Hãy so sánh các ví dụ thực tế dưới đây:
 
 ---
 
-📍 **Điều hướng hành trình Vực Tối:** [⬅️ Bài 02: Mô hình TCP/IP và địa chỉ IP](./ch3-02-mo-hinh-tcp-ip-va-dia-chi-ip.md) | [Tiếp tục lặn xuống 3.000m: Bài 04 – World Wide Web & HTTP/HTTPS ➡️](./ch3-04-world-wide-web-va-giao-thuc-http-https.md)
+ **Điều hướng hành trình Vực Tối:** [Bài 02: Mô hình TCP/IP và địa chỉ IP](./ch3-02-mo-hinh-tcp-ip-va-dia-chi-ip.md) | [Tiếp tục lặn xuống 3.000m: Bài 04 – World Wide Web & HTTP/HTTPS ](./ch3-04-world-wide-web-va-giao-thuc-http-https.md)

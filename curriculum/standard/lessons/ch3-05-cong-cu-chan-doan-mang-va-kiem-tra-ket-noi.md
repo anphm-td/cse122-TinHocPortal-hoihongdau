@@ -195,4 +195,4 @@ flowchart TD
 
 ---
 
-**Điều hướng Chương 3:** [⬅️ Bài 04: World Wide Web & HTTP/HTTPS](./ch3-04-world-wide-web-va-giao-thuc-http-https.md) | [Thực hành TH-NET01: Chẩn đoán đường truyền mạng](../practices/TH-NET01.md) | [Bài 06: Dịch vụ đám mây & Cộng tác trực tuyến ➡️](./ch3-06-dich-vu-dam-may-va-cong-tac-truc-tuyen.md)
+**Điều hướng Chương 3:** [Bài 04: World Wide Web & HTTP/HTTPS](./ch3-04-world-wide-web-va-giao-thuc-http-https.md) | [Thực hành TH-NET01: Chẩn đoán đường truyền mạng](../practices/TH-NET01.md) | [Bài 06: Dịch vụ đám mây & Cộng tác trực tuyến ](./ch3-06-dich-vu-dam-may-va-cong-tac-truc-tuyen.md)

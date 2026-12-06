@@ -115,7 +115,7 @@ Máy tính không lưu "chữ A" mà lưu một con số nguyên đại diện c
    - **`UTF-8` (*8-bit Unicode Transformation Format*)** là cách lưu trữ Unicode phổ biến nhất trên hơn 98% trang web hiện nay nhờ cơ chế **độ dài biến thiên thông minh từ 1 đến 4 Byte**:
      - Các ký tự tiếng Anh không dấu (`A-Z`, `0-9`): Chỉ tốn đúng **1 Byte** và tương thích ngược 100% với ASCII.
      - Các ký tự tiếng Việt có dấu (như `ă`, `ê`, `ệ`, `ư`): Thường dùng **2 đến 3 Byte** (ví dụ chữ `'ệ'` chiếm 3 Byte `E1 BB 87` ở hệ Hex).
-     - Các ký tự đặc biệt mở rộng và biểu tượng Emoji (như `🎓`, `💻`): Dùng **4 Byte**.
+     - Các ký tự đặc biệt mở rộng và biểu tượng cảm xúc (Emoji): Dùng **4 Byte**.
 
 > [!WARNING]
 > **Nguyên nhân gây lỗi chữ loạn xạ khi mở file CSV hoặc văn bản tiếng Việt:** Nếu một tệp văn bản được lưu bằng chuẩn `UTF-8`, nhưng phần mềm đọc (như một số phiên bản Microsoft Excel cũ mở trực tiếp file `.csv`) lại diễn giải chuỗi Byte đó theo bảng mã 1-byte `Windows-1252`, chữ `"Hệ điều hành"` sẽ bị đọc chệch thành `"Há»‡ Ä‘iá» u hÃ nh"`. Khắc phục bằng cách chọn chuẩn mã hóa **`UTF-8` (hoặc `UTF-8 with BOM`)** khi xuất và nhập dữ liệu!

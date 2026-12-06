@@ -16,8 +16,8 @@ type: "bai-thuc-hanh"
 
 # Thực hành TH-OS01: Khảo sát cấu hình phần cứng và giám sát tiến trình
 
-🤿 **NHIỆM VỤ THÁM HIỂM • TẦNG 2: ÁNH SÁNG YẾU (200–1.000m)** | Chương 2 • Hệ điều hành & Máy tính  
-⏱️ **Thời lượng:** 35 phút | 🌊 **Độ sâu nhiệm vụ:** 450m | 🛠️ **Công cụ:** System Information (`msinfo32` / `dxdiag`), Task Manager / Activity Monitor, Calculator (Programmer) | 🔗 **Bài học liên quan:** `ch2-01`, `ch2-02`, `ch2-03`
+ **NHIỆM VỤ THÁM HIỂM • TẦNG 2: ÁNH SÁNG YẾU (200–1.000m)** | Chương 2 • Hệ điều hành & Máy tính
+ **Thời lượng:** 35 phút | **Độ sâu nhiệm vụ:** 450m | **Công cụ:** System Information (`msinfo32` / `dxdiag`), Task Manager / Activity Monitor, Calculator (Programmer) | **Bài học liên quan:** `ch2-01`, `ch2-02`, `ch2-03`
 
 ---
 
@@ -126,7 +126,7 @@ flowchart LR
    - Ở chế độ **Standard / Scientific**: Lấy con số `Bytes` vừa đọc được:
      - Chia cho `1.000.000.000` (`10⁹`) -> ghi kết quả chuẩn thập phân `GB` vào phiếu.
      - Chia cho `1.073.741.824` (`2³⁰`) -> ghi kết quả chuẩn nhị phân `GiB` vào phiếu và đối chiếu xem có khớp khít với con số hệ điều hành hiển thị không!
-   - Chuyển Calculator sang chế độ **Programmer** (`☰` -> **Programmer**):
+   - Chuyển Calculator sang chế độ **Programmer** (menu góc trên trái -> **Programmer**):
      - Nhấp chọn dòng **`DEC`** (Thập phân) và nhập độ sâu nhiệm vụ là `450`.
      - Đọc kết quả quy đổi tự động ở dòng **`BIN`** (`0001 1100 0010`) và **`HEX`** (`1C2`), sau đó tự kiểm tra nhẩm lại bằng tay (`1 × 16² + 12 × 16¹ + 2 × 16⁰ = 256 + 192 + 2 = 450`) rồi điền vào mục 3 của phiếu kiểm định.
 

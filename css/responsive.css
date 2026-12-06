@@ -699,3 +699,32 @@
     font-size: 14px;
   }
 }
+
+@media (max-width: 1024px) {
+  .pdetail-grid {
+    grid-template-columns: 1fr;
+  }
+  .pdetail-aside {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .pdetail-shelf,
+  .pdetail-brief,
+  .pdetail-action-card,
+  .pdetail-rubric-card {
+    padding: var(--sp-4);
+  }
+  .pdetail-card {
+    width: 240px;
+  }
+  .assign-card__actions {
+    width: 100%;
+  }
+  .assign-card__actions .btn {
+    flex: 1;
+    justify-content: center;
+  }
+}
+

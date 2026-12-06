@@ -13,7 +13,7 @@ type: practice
 
 # Thực hành TH-NET01: Khám phá cấu hình IP và chẩn đoán đường truyền mạng
 
-⏱️ **Thời lượng:** 40 phút | 🛠️ **Công cụ:** Command Prompt / PowerShell / Terminal | 🔗 **Bài học liên quan:** [Bài 01](../lessons/ch3-01-tong-quan-mang-may-tinh-va-thiet-bi-ket-noi.md), [Bài 02](../lessons/ch3-02-mo-hinh-tcp-ip-va-dia-chi-ip.md), [Bài 05](../lessons/ch3-05-cong-cu-chan-doan-mang-va-kiem-tra-ket-noi.md)
+ **Thời lượng:** 40 phút | **Công cụ:** Command Prompt / PowerShell / Terminal | **Bài học liên quan:** [Bài 01](../lessons/ch3-01-tong-quan-mang-may-tinh-va-thiet-bi-ket-noi.md), [Bài 02](../lessons/ch3-02-mo-hinh-tcp-ip-va-dia-chi-ip.md), [Bài 05](../lessons/ch3-05-cong-cu-chan-doan-mang-va-kiem-tra-ket-noi.md)
 
 ---
 

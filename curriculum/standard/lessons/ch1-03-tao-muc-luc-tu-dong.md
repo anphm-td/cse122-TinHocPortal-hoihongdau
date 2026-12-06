@@ -21,7 +21,7 @@ scrollTarget: "90%"
 
 # Bài 03: Tạo mục lục tự động
 
-⏱️ **Thời gian đọc:** 12 phút | 🏷️ **Công cụ:** Word | ✅ **Điều kiện hoàn thành:** Đọc tối thiểu 12 phút & cuộn 90% bài học
+ **Thời gian đọc:** 12 phút | **Công cụ:** Word | **Điều kiện hoàn thành:** Đọc tối thiểu 12 phút & cuộn 90% bài học
 
 ---
 

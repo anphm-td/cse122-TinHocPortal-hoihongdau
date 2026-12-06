@@ -15,14 +15,14 @@ type: "bai-thuc-hanh"
 
 # Thực hành TH-SEC01: Thiết lập lá chắn tài khoản với trình quản lý mật khẩu và 2FA
 
-🤿 **NHIỆM VỤ THÁM HIỂM • TẦNG 4: VỰC SÂU (4.000–6.000m) • 🐙 Bạch Tuộc Dumbo** | Chương 4 • An toàn & Bảo mật  
-⏱️ **Thời lượng:** 40 phút | 🌊 **Độ sâu nhiệm vụ:** 5.000m | 🛠️ **Công cụ:** Bitwarden / KeePassXC, App Authenticator (TOTP), Windows Security / macOS Settings | 🔗 **Bài học liên quan:** `ch4-01`, `ch4-03`, `ch4-04`
+ **NHIỆM VỤ THÁM HIỂM • TẦNG 4: VỰC SÂU (4.000–6.000m) • Bạch Tuộc Dumbo** | Chương 4 • An toàn & Bảo mật
+ **Thời lượng:** 40 phút | **Độ sâu nhiệm vụ:** 5.000m | **Công cụ:** Bitwarden / KeePassXC, App Authenticator (TOTP), Windows Security / macOS Settings | **Bài học liên quan:** `ch4-01`, `ch4-03`, `ch4-04`
 
 ---
 
 ## Bối cảnh nhiệm vụ đại dương
 
-Tàu thám hiểm của đoàn nghiên cứu **CSE122** vừa hạ độ sâu xuống mốc **5.000m** giữa **Tầng Vực Sâu** — vùng lãnh địa của **Bạch Tuộc Dumbo 🐙**. Hệ thống radar cảnh báo phát hiện hàng loạt sóng dò quét tự động (*Credential Stuffing*) đang thử xâm nhập vào khoang điều khiển của các thành viên dùng mật khẩu yếu hoặc trùng lặp từ những vụ rò rỉ dữ liệu cũ trên mặt biển.
+Tàu thám hiểm của đoàn nghiên cứu **CSE122** vừa hạ độ sâu xuống mốc **5.000m** giữa **Tầng Vực Sâu** — vùng lãnh địa của **Bạch Tuộc Dumbo **. Hệ thống radar cảnh báo phát hiện hàng loạt sóng dò quét tự động (*Credential Stuffing*) đang thử xâm nhập vào khoang điều khiển của các thành viên dùng mật khẩu yếu hoặc trùng lặp từ những vụ rò rỉ dữ liệu cũ trên mặt biển.
 
 Với vai trò **Kỹ sư An toàn Khoang điều áp**, nhiệm vụ của bạn trong 40 phút tới là kiểm toán lại toàn bộ hiện trạng lộ lọt định danh cá nhân, đúc một chiếc chìa khóa gốc **Master Passphrase** chịu áp suất cực đại, khởi tạo két sắt mã hóa trên **Trình quản lý mật khẩu**, lắp đặt chốt khóa kép **Xác thực 2 yếu tố (TOTP 2FA)** kèm phương án lưu giữ **Mã khôi phục dự phòng (Recovery Codes)** và rà soát lớp giáp bảo vệ thiết bị cục bộ.
 

@@ -23,7 +23,7 @@ depth: "3.000m"
 
 # Bài 04: World Wide Web và giao thức HTTP/HTTPS
 
-⏱️ **Thời gian đọc:** 12 phút | 🤿 **Độ sâu trạm học:** 3.000m | 📡 **Chủ đề:** Mạng & Internet | ✅ **Điều kiện hoàn thành:** Đọc tối thiểu 12 phút & cuộn 90% bài học
+ **Thời gian đọc:** 12 phút | **Độ sâu trạm học:** 3.000m | **Chủ đề:** Mạng & Internet | **Điều kiện hoàn thành:** Đọc tối thiểu 12 phút & cuộn 90% bài học
 
 ---
 
@@ -217,4 +217,4 @@ flowchart LR
 
 ---
 
-📍 **Điều hướng hành trình Vực Tối:** [⬅️ Bài 03: DNS & Giải phẫu URL](./ch3-03-he-thong-phan-giai-ten-mien-dns-va-giai-phau-url.md) | [🛠️ Thử sức TH-NET02: DevTools Network (3.200m)](../practices/TH-NET02.md) | [Tiếp tục lặn xuống 3.500m: Bài 05 – Công cụ chẩn đoán mạng ➡️](./ch3-05-cong-cu-chan-doan-mang-va-kiem-tra-ket-noi.md)
+ **Điều hướng hành trình Vực Tối:** [Bài 03: DNS & Giải phẫu URL](./ch3-03-he-thong-phan-giai-ten-mien-dns-va-giai-phau-url.md) | [Thử sức TH-NET02: DevTools Network (3.200m)](../practices/TH-NET02.md) | [Tiếp tục lặn xuống 3.500m: Bài 05 – Công cụ chẩn đoán mạng ](./ch3-05-cong-cu-chan-doan-mang-va-kiem-tra-ket-noi.md)

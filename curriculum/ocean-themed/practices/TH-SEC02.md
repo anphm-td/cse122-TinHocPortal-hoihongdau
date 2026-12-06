@@ -15,16 +15,16 @@ type: "bai-thuc-hanh"
 
 # Thực hành TH-SEC02: Phân tích tình huống Phishing và lập kế hoạch sao lưu 3-2-1
 
-🤿 **NHIỆM VỤ THÁM HIỂM • TẦNG 4: VỰC SÂU (4.000–6.000m) • 🐙 Bạch Tuộc Dumbo** | Chương 4 • An toàn & Bảo mật  
-⏱️ **Thời lượng:** 45 phút | 🌊 **Độ sâu nhiệm vụ:** 6.000m | 🛠️ **Công cụ:** Tư duy giám định URL/Header, Sơ đồ kiến trúc lưu trữ, Cloud Drive & Ổ lưu trữ ngoài | 🔗 **Bài học liên quan:** `ch4-02`, `ch4-04`, `ch4-05`
+ **NHIỆM VỤ THÁM HIỂM • TẦNG 4: VỰC SÂU (4.000–6.000m) • Bạch Tuộc Dumbo** | Chương 4 • An toàn & Bảo mật
+ **Thời lượng:** 45 phút | **Độ sâu nhiệm vụ:** 6.000m | **Công cụ:** Tư duy giám định URL/Header, Sơ đồ kiến trúc lưu trữ, Cloud Drive & Ổ lưu trữ ngoài | **Bài học liên quan:** `ch4-02`, `ch4-04`, `ch4-05`
 
 ---
 
 ## Bối cảnh nhiệm vụ đại dương
 
-Tàu lặn nghiên cứu đã chạm mốc **6.000m** — đáy sâu nhất của **Tầng Vực Sâu**, lãnh địa của **Bạch Tuộc Dumbo 🐙**, nơi bóng tối bao trùm tuyệt đối và những tín hiệu phát quang giả mạo liên tục xuất hiện đánh lừa cảm biến định vị của tàu. Trong vòng 24 giờ qua, trung tâm liên lạc của đoàn thám hiểm nhận được **5 bức điện tín (Email, SMS, tờ rơi QR)** lẫn lộn giữa thông báo vận hành thật sự của nhà trường và những cái bẫy lừa đảo tinh vi nhằm cướp quyền điều khiển hoặc thả mã độc khóa dữ liệu.
+Tàu lặn nghiên cứu đã chạm mốc **6.000m** — đáy sâu nhất của **Tầng Vực Sâu**, lãnh địa của **Bạch Tuộc Dumbo **, nơi bóng tối bao trùm tuyệt đối và những tín hiệu phát quang giả mạo liên tục xuất hiện đánh lừa cảm biến định vị của tàu. Trong vòng 24 giờ qua, trung tâm liên lạc của đoàn thám hiểm nhận được **5 bức điện tín (Email, SMS, tờ rơi QR)** lẫn lộn giữa thông báo vận hành thật sự của nhà trường và những cái bẫy lừa đảo tinh vi nhằm cướp quyền điều khiển hoặc thả mã độc khóa dữ liệu.
 
-Bạn được giao hai sứ mệnh then chốt trước khi đối đầu **Bạch Tuộc Dumbo 🐙** để bước xuống tầng cuối cùng của đại dương:
+Bạn được giao hai sứ mệnh then chốt trước khi đối đầu **Bạch Tuộc Dumbo ** để bước xuống tầng cuối cùng của đại dương:
 1. **Sứ mệnh Giám định An ninh:** Phân tích từng chi tiết kỹ thuật và tâm lý của cả **5 mẫu tình huống**, vạch trần đâu là mồi nhử lừa đảo (**Phishing / Smishing / Quishing**) và xác nhận đâu là thông báo chính thống (**Hợp lệ / An toàn**) để không bỏ lỡ công việc học tập thật.
 2. **Sứ mệnh Thiết kế Hộp đen Cứu sinh:** Xây dựng kiến trúc, sổ tay ứng phó sự cố và lịch trình **Sao lưu 3-2-1 kháng Ransomware** hoàn chỉnh cho toàn bộ kho dữ liệu học tập học kỳ hiện tại của chính bạn.
 
@@ -46,7 +46,7 @@ Sau khi hoàn thành nhiệm vụ thực hành này, người học có thể:
 
 ---
 
-### 📩 MẪU TÌNH HUỐNG #01 — Email cảnh báo dung lượng hộp thư sinh viên
+### MẪU TÌNH HUỐNG #01 — Email cảnh báo dung lượng hộp thư sinh viên
 ```text
 Từ (From): Ban Quản Trị Hệ Thống CNTT <it-helpdesk@daihoc-support247.com>
 Tới (To): sinhvien2026@st.tinhocportal.edu.vn
@@ -63,7 +63,7 @@ https://login.microsoftonline.com.xacthuc-edu-vn.top/oauth2/reverify?id=sv2026
 
 ---
 
-### 📩 MẪU TÌNH HUỐNG #02 — Email thông báo lịch thi kết thúc học phần
+### MẪU TÌNH HUỐNG #02 — Email thông báo lịch thi kết thúc học phần
 ```text
 Từ (From): Phòng Đào Tạo Đại Học <phongdaotao@tinhocportal.edu.vn>
 Chữ ký xác thực máy chủ (SPF/DKIM): PASS (tinhocportal.edu.vn)
@@ -85,7 +85,7 @@ Phòng Đào Tạo.
 
 ---
 
-### 📱 MẪU TÌNH HUỐNG #03 — Tin nhắn SMS thông báo hoàn học phí & điểm rèn luyện
+### MẪU TÌNH HUỐNG #03 — Tin nhắn SMS thông báo hoàn học phí & điểm rèn luyện
 ```text
 Người gửi: +84 918 XXX 402
 Nội dung SMS:
@@ -94,7 +94,7 @@ Nội dung SMS:
 
 ---
 
-### 📎 MẪU TÌNH HUỐNG #04 — Email mời thực tập hưởng lương cao kèm tệp nén có mật khẩu
+### MẪU TÌNH HUỐNG #04 — Email mời thực tập hưởng lương cao kèm tệp nén có mật khẩu
 ```text
 Từ (From): Phòng Tuyển Dụng Tập Đoàn Quốc Tế <hr.tuyendung.fptsoftware@gmail.com>
 Tới (To): Bạn (gửi đích danh Họ tên và Mã số sinh viên của bạn)
@@ -108,7 +108,7 @@ Do tài liệu Hợp đồng chứa mức lương bảo mật nên hệ thống 
 
 ---
 
-### 📷 MẪU TÌNH HUỐNG #05 — Cảnh báo bảo mật tự động và Tờ rơi QR tại quán nước cổng trường
+### MẪU TÌNH HUỐNG #05 — Cảnh báo bảo mật tự động và Tờ rơi QR tại quán nước cổng trường
 Mẫu này gồm **2 tiểu mục nhỏ (5A và 5B)** xuất hiện trong cùng một buổi chiều khi bạn vừa đăng nhập tài khoản Google trên máy tính phòng thực hành tầng 3 của trường, sau đó bước ra quán trà sữa đối diện cổng trường:
 - **5A (Email gửi về điện thoại lúc bạn vừa đăng nhập ở phòng máy):**
   - Từ: `Google <no-reply@accounts.google.com>` (Xác thực DKIM: `accounts.google.com`).

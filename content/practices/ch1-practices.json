@@ -27,7 +27,7 @@
       {
         "order": 4,
         "actionType": "Định dạng Tab",
-        "instruction": "Mở hộp thoại Paragraph → Tabs để thiết lập Right Tab kèm đường dẫn chấm (Leader ....) cho dòng điền thông tin và khu vực ký tên."
+        "instruction": "Mở hộp thoại Paragraph → Tabs để thiết lập Right Tab kèm đường dẫn chấm (Leader....) cho dòng điền thông tin và khu vực ký tên."
       },
       {
         "order": 5,
@@ -162,7 +162,7 @@
         "points": 3
       },
       {
-        "criterion": "Hình thức trình bày nhất quán, tên tệp và định dạng .docx đạt chuẩn",
+        "criterion": "Hình thức trình bày nhất quán, tên tệp và định dạng.docx đạt chuẩn",
         "points": 1
       }
     ]

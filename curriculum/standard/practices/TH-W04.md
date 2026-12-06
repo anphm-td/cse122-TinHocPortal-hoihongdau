@@ -13,7 +13,7 @@ type: practice
 
 # Thực hành TH-W04: Trộn thư mời và giấy chứng nhận hàng loạt
 
-⏱️ **Thời lượng:** 40 phút | 🛠️ **Công cụ:** Word & Excel | 🔗 **Bài học liên quan:** Bài 04
+ **Thời lượng:** 40 phút | **Công cụ:** Word & Excel | **Bài học liên quan:** Bài 04
 
 ---
 

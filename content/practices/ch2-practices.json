@@ -119,7 +119,7 @@
     "software": "Windows File Explorer, PowerShell / Command Prompt",
     "status": "published",
     "estimatedMinutes": 40,
-    "description": "Xây dựng cây thư mục học tập chuẩn cho môn CSE122 bằng cả File Explorer và dòng lệnh PowerShell, bật hiển thị phần mở rộng tệp, thực hành viết và kiểm chứng đường dẫn tuyệt đối–tương đối, sau đó đóng gói nén .zip và giải nén kiểm tra toàn vẹn.",
+    "description": "Xây dựng cây thư mục học tập chuẩn cho môn CSE122 bằng cả File Explorer và dòng lệnh PowerShell, bật hiển thị phần mở rộng tệp, thực hành viết và kiểm chứng đường dẫn tuyệt đối–tương đối, sau đó đóng gói nén.zip và giải nén kiểm tra toàn vẹn.",
     "steps": [
       {
         "order": 1,
@@ -129,12 +129,12 @@
       {
         "order": 2,
         "actionType": "create",
-        "instruction": "Mở PowerShell tại ổ đĩa làm việc (ví dụ D:\\ hoặc C:\\Users\\<Ten>\\Documents\\) và dùng các lệnh mkdir, cd, New-Item tạo cây thư mục chuẩn: CSE122_MSSV gồm 3 nhánh LyThuyet, ThucHanh (chứa Ch1, Ch2) và TaiLieu; tạo sẵn 3 tệp mẫu (.txt, .md) bên trong đúng nhánh."
+        "instruction": "Mở PowerShell tại ổ đĩa làm việc (ví dụ D:\\ hoặc C:\\Users\\<Ten>\\Documents\\) và dùng các lệnh mkdir, cd, New-Item tạo cây thư mục chuẩn: CSE122_MSSV gồm 3 nhánh LyThuyet, ThucHanh (chứa Ch1, Ch2) và TaiLieu; tạo sẵn 3 tệp mẫu (.txt,.md) bên trong đúng nhánh."
       },
       {
         "order": 3,
         "actionType": "navigate",
-        "instruction": "Đứng tại thư mục CSE122_MSSV\\ThucHanh\\Ch2, viết và chạy thử trong PowerShell cả đường dẫn tuyệt đối và đường dẫn tương đối (sử dụng . và ..) để đọc tệp ở nhánh LyThuyet và sao chép 1 tệp sang nhánh TaiLieu; xuất sơ đồ cây bằng lệnh tree /f."
+        "instruction": "Đứng tại thư mục CSE122_MSSV\\ThucHanh\\Ch2, viết và chạy thử trong PowerShell cả đường dẫn tuyệt đối và đường dẫn tương đối (sử dụng. và..) để đọc tệp ở nhánh LyThuyet và sao chép 1 tệp sang nhánh TaiLieu; xuất sơ đồ cây bằng lệnh tree /f."
       },
       {
         "order": 4,
@@ -144,7 +144,7 @@
       {
         "order": 5,
         "actionType": "verify",
-        "instruction": "Giải nén tệp .zip vừa tạo sang một thư mục kiểm tra riêng (Test_Extract) bằng Expand-Archive hoặc Extract All để xác nhận 100% cấu trúc cây thư mục và nội dung tệp được bảo toàn không lỗi phông chữ hay thiếu tệp."
+        "instruction": "Giải nén tệp.zip vừa tạo sang một thư mục kiểm tra riêng (Test_Extract) bằng Expand-Archive hoặc Extract All để xác nhận 100% cấu trúc cây thư mục và nội dung tệp được bảo toàn không lỗi phông chữ hay thiếu tệp."
       }
     ],
     "deliverable": "Gói nén MSSV_HoTen_TH-OS03.zip chứa trọn vẹn cây thư mục CSE122_MSSV và tệp KetQua_TH-OS03.txt (hoặc PDF) lưu kết quả lệnh tree /f, danh sách đường dẫn tuyệt đối/tương đối đã kiểm chứng và ảnh bật hiển thị đuôi tệp.",
@@ -158,11 +158,11 @@
         "points": 2
       },
       {
-        "criterion": "Viết và kiểm chứng chính xác cả đường dẫn tuyệt đối lẫn đường dẫn tương đối (dùng . và ..) giữa các nhánh thư mục",
+        "criterion": "Viết và kiểm chứng chính xác cả đường dẫn tuyệt đối lẫn đường dẫn tương đối (dùng. và..) giữa các nhánh thư mục",
         "points": 3
       },
       {
-        "criterion": "Nén tệp .zip đúng quy ước tên và giải nén kiểm chứng bảo toàn đầy đủ cấu trúc cây thư mục",
+        "criterion": "Nén tệp.zip đúng quy ước tên và giải nén kiểm chứng bảo toàn đầy đủ cấu trúc cây thư mục",
         "points": 2
       }
     ]

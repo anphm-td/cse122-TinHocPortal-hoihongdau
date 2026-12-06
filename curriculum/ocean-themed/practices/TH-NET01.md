@@ -13,7 +13,7 @@ type: "bai-thuc-hanh"
 
 # Thực hành TH-NET01: Khám phá cấu hình IP và chẩn đoán đường truyền mạng
 
-⏱️ **Thời lượng:** 40 phút | 🌊 **Độ sâu nhiệm vụ:** 2.200m | 🛠️ **Công cụ:** Command Prompt / PowerShell / Terminal | 🔗 **Bài học liên quan:** [Bài 01](../lessons/ch3-01-tong-quan-mang-may-tinh-va-thiet-bi-ket-noi.md), [Bài 02](../lessons/ch3-02-mo-hinh-tcp-ip-va-dia-chi-ip.md), [Bài 05](../lessons/ch3-05-cong-cu-chan-doan-mang-va-kiem-tra-ket-noi.md)
+ **Thời lượng:** 40 phút | **Độ sâu nhiệm vụ:** 2.200m | **Công cụ:** Command Prompt / PowerShell / Terminal | **Bài học liên quan:** [Bài 01](../lessons/ch3-01-tong-quan-mang-may-tinh-va-thiet-bi-ket-noi.md), [Bài 02](../lessons/ch3-02-mo-hinh-tcp-ip-va-dia-chi-ip.md), [Bài 05](../lessons/ch3-05-cong-cu-chan-doan-mang-va-kiem-tra-ket-noi.md)
 
 ---
 
@@ -200,4 +200,4 @@ Dành cho các nhà thám hiểm muốn chinh phục thêm điểm thưởng ho�
 
 ---
 
-📍 **Điều hướng nhiệm vụ:** [⬅️ Ôn lại Bài 05: Công cụ chẩn đoán mạng](../lessons/ch3-05-cong-cu-chan-doan-mang-va-kiem-tra-ket-noi.md) | [Quay về Tổng quan Chương 3](../chapters/ch3-readme.md) | [Nhiệm vụ tiếp theo: TH-NET02 – Quan sát HTTP với DevTools (3.200m) ➡️](./TH-NET02.md)
+ **Điều hướng nhiệm vụ:** [Ôn lại Bài 05: Công cụ chẩn đoán mạng](../lessons/ch3-05-cong-cu-chan-doan-mang-va-kiem-tra-ket-noi.md) | [Quay về Tổng quan Chương 3](../chapters/ch3-readme.md) | [Nhiệm vụ tiếp theo: TH-NET02 – Quan sát HTTP với DevTools (3.200m) ](./TH-NET02.md)

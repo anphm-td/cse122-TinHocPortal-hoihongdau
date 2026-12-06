@@ -98,9 +98,9 @@ Hãy xem bảng kiểm thử 3 lớp lật tẩy lỗi này như thế nào:
 
 | Mã Test | Phân loại | Input `ds_nhiet_do` | Kết quả kỳ vọng (`Expected`) | Kết quả hàm chạy (`Actual`) | Đánh giá |
 | :---: | :--- | :--- | :---: | :---: | :---: |
-| **TC01** | **Chuẩn (`Normal`)** | `[4.2, 18.5, 9.0, 12.1]` | `18.5` | `18.5` | ✅ `PASS` *(Bị đánh lừa là đúng!)* |
-| **TC02** | **Biên (`Boundary`)** | `[25.0, 3.0, 1.5]` *(Max ở đầu mảng)* | `25.0` | `25.0` | ✅ `PASS` |
-| **TC03** | **Đặc biệt (`Edge` — Toàn số âm)** | `[-1.8, -0.5, -2.1]` *(Kho lạnh âm độ bảo quản sinh phẩm)* | **`-0.5`** | **`0`** | ❌ **`FAIL`!** *(Phát hiện Bug!)* |
+| **TC01** | **Chuẩn (`Normal`)** | `[4.2, 18.5, 9.0, 12.1]` | `18.5` | `18.5` | `PASS` *(Bị đánh lừa là đúng!)* |
+| **TC02** | **Biên (`Boundary`)** | `[25.0, 3.0, 1.5]` *(Max ở đầu mảng)* | `25.0` | `25.0` | `PASS` |
+| **TC03** | **Đặc biệt (`Edge` — Toàn số âm)** | `[-1.8, -0.5, -2.1]` *(Kho lạnh âm độ bảo quản sinh phẩm)* | **`-0.5`** | **`0`** | **`FAIL`!** *(Phát hiện Bug!)* |
 
 **Nguyên nhân & Cách sửa triệt để:** Vì khởi tạo `max_val = 0`, khi mọi số trong mảng đều âm (`< 0`), điều kiện `t > max_val` không bao giờ đúng nên hàm trả về con số `0` không hề có trong mảng! Cách chuẩn xác tuyệt đối là **khởi tạo `max_val` bằng ngay phần tử đầu tiên của danh sách**: `max_val = ds_nhiet_do[0]` (sau khi đã kiểm tra danh sách khác rỗng).
 

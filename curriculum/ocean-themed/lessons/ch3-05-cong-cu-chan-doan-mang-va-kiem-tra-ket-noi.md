@@ -23,7 +23,7 @@ depth: "3.500m"
 
 # Bài 05: Công cụ chẩn đoán mạng và kiểm tra kết nối
 
-⏱️ **Thời gian đọc:** 12 phút | 🤿 **Độ sâu trạm học:** 3.500m | 📡 **Chủ đề:** Mạng & Internet | ✅ **Điều kiện hoàn thành:** Đọc tối thiểu 12 phút & cuộn 90% bài học
+ **Thời gian đọc:** 12 phút | **Độ sâu trạm học:** 3.500m | **Chủ đề:** Mạng & Internet | **Điều kiện hoàn thành:** Đọc tối thiểu 12 phút & cuộn 90% bài học
 
 ---
 
@@ -197,4 +197,4 @@ flowchart TD
 
 ---
 
-📍 **Điều hướng hành trình Vực Tối:** [⬅️ Bài 04: World Wide Web & HTTP/HTTPS](./ch3-04-world-wide-web-va-giao-thuc-http-https.md) | [🛠️ Thực hành ngay TH-NET01: Chẩn đoán đường truyền mạng](../practices/TH-NET01.md) | [Chạm mốc 4.000m: Bài 06 – Dịch vụ đám mây & Cộng tác trực tuyến ➡️](./ch3-06-dich-vu-dam-may-va-cong-tac-truc-tuyen.md)
+ **Điều hướng hành trình Vực Tối:** [Bài 04: World Wide Web & HTTP/HTTPS](./ch3-04-world-wide-web-va-giao-thuc-http-https.md) | [Thực hành ngay TH-NET01: Chẩn đoán đường truyền mạng](../practices/TH-NET01.md) | [Chạm mốc 4.000m: Bài 06 – Dịch vụ đám mây & Cộng tác trực tuyến ](./ch3-06-dich-vu-dam-may-va-cong-tac-truc-tuyen.md)

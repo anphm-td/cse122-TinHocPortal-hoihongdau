@@ -1,12 +1,12 @@
-# 🔮 Chương 5 • Tư duy thuật toán
+# Chương 5 • Tư duy thuật toán
 
-> **TẦNG 5 • RÃNH ĐẠI DƯƠNG (`6.000–11.000m`)** | **Trùm tầng:** 🐌 **Cá Ốc Rãnh Mariana** | Học phần **CSE122 — Tin học đại cương qua thực hành** | Hệ thống **TinHocPortal**
+> **TẦNG 5 • RÃNH ĐẠI DƯƠNG (`6.000–11.000m`)** | **Trùm tầng:Cá Ốc Rãnh Mariana** | Học phần **CSE122 — Tin học đại cương qua thực hành** | Hệ thống **TinHocPortal**
 
 ---
 
-## 🌊 Ý nghĩa chủ đề Đại dương — Chạm đáy Rãnh Đại Dương
+## Ý nghĩa chủ đề Đại dương — Chạm đáy Rãnh Đại Dương
 
-Chào mừng bạn đến với chặng cuối cùng và cũng là đỉnh cao trí tuệ của hành trình **“Lặn từ tầng mặt trời xuống rãnh đại dương”**! Sau khi đi qua Tầng Mặt Trời (0–200m), Tầng Ánh Sáng Yếu (200–1.000m), Tầng Vực Tối (1.000–4.000m) và Tầng Vực Sâu (4.000–6.000m), con tàu tri thức của chúng ta chính thức tiến vào **Tầng 5 • Rãnh Đại Dương (Hadal Trench, độ sâu `6.000–11.000m`)** — nơi tọa lạc vực thẳm **Challenger Deep** thuộc rãnh Mariana sâu nhất hành tinh, lãnh địa của Trùm **Cá Ốc Rãnh Mariana 🐌**.
+Chào mừng bạn đến với chặng cuối cùng và cũng là đỉnh cao trí tuệ của hành trình **“Lặn từ tầng mặt trời xuống rãnh đại dương”**! Sau khi đi qua Tầng Mặt Trời (0–200m), Tầng Ánh Sáng Yếu (200–1.000m), Tầng Vực Tối (1.000–4.000m) và Tầng Vực Sâu (4.000–6.000m), con tàu tri thức của chúng ta chính thức tiến vào **Tầng 5 • Rãnh Đại Dương (Hadal Trench, độ sâu `6.000–11.000m`)** — nơi tọa lạc vực thẳm **Challenger Deep** thuộc rãnh Mariana sâu nhất hành tinh, lãnh địa của Trùm **Cá Ốc Rãnh Mariana **.
 
 Ở độ sâu gần `11.000m`, bóng tối bao trùm tuyệt đối, nhiệt độ tiệm cận mức đóng băng và áp suất cột nước vượt ngưỡng **1.100 lần áp suất khí quyển mặt biển**. Tại môi trường khắc nghiệt ấy, không một thủy thủ nào có thể điều khiển tàu lặn bằng cảm tính hay phản xạ ngẫu hứng. Mọi hoạt động sinh tồn — từ cân bằng áp suất, né vách đá ngầm, quét sonar dò tìm mẫu địa chất cho đến tự động nổi khẩn cấp — đều phải dựa vào bộ não cốt lõi nhất của Khoa học máy tính: **Tư duy thuật toán (Algorithmic Thinking)**.
 
@@ -14,7 +14,7 @@ Chương 5 trang bị cho bạn năng lực tư duy như một kiến trúc sư 
 
 ---
 
-## 🎨 Dữ liệu gắn trực tiếp vào Card Figma Trang chủ
+## Dữ liệu gắn trực tiếp vào Card Figma Trang chủ
 
 > [!TIP]
 > Khối thông số dưới đây được chuẩn hóa đúng cấu trúc thiết kế giao diện **TinHocPortal** để đội ngũ thiết kế hoặc giảng viên sao chép trực tiếp vào **Card Chương 5 trên Figma Trang chủ**.
@@ -26,7 +26,7 @@ THÔNG SỐ CARD FIGMA TRANG CHỦ — CHƯƠNG 5
 • Badge chương       : 05
 • Nhãn tầng đại dương: TẦNG 5 • RÃNH ĐẠI DƯƠNG
 • Tên chương         : Chương 5 • Tư duy thuật toán
-• Trùm tầng (Boss)   : Cá Ốc Rãnh Mariana 🐌 (6.000–11.000m)
+• Trùm tầng (Boss)   : Cá Ốc Rãnh Mariana  (6.000–11.000m)
 • Thông số tóm tắt   : 6 bài học • 3 bài thực hành • 1 Đấu Trùm • 6.000–11.000m
 • Màu nhấn (Accent)  : #8B5CF6 (Hadal Trench Violet)
 • Nền thẻ (Card BG)  : #1E1B4B (Deep Indigo Trench)
@@ -46,13 +46,13 @@ TH-ALG02 Mô phỏng cấu trúc rẽ nhánh, vòng lặp và lập bảng vết
 TH-ALG03 Thiết kế và kiểm thử thuật toán tìm kiếm & sắp xếp          | 11.000m | 50 phút
 
 ĐẤU TRÙM CHƯƠNG 5 (GATE BOSS):
-quiz-ch5 Đấu Trùm Cá Ốc Rãnh Mariana 🐌 • 10/15 câu • 15 phút • Đạt >= 7/10 mở Bài thi Tổng kết Cuối kỳ
+quiz-ch5 Đấu Trùm Cá Ốc Rãnh Mariana  • 10/15 câu • 15 phút • Đạt >= 7/10 mở Bài thi Tổng kết Cuối kỳ
 ====================================================================
 ```
 
 ---
 
-## 🧭 Bản đồ hành trình lặn Chương 5 (`6.800m` → `11.000m`)
+## Bản đồ hành trình lặn Chương 5 (`6.800m` → `11.000m`)
 
 ```mermaid
 flowchart TD
@@ -64,15 +64,15 @@ flowchart TD
     TH02 --> B05["10.100m • ch5-05: Thuật toán tìm kiếm & Sắp xếp cơ bản"]
     B05 --> B06["11.000m • ch5-06: Kiểm thử, gỡ lỗi & Tối ưu hóa thuật toán"]
     B06 --> TH03(["11.000m • TH-ALG03: Thiết kế & Kiểm thử tìm kiếm – sắp xếp"])
-    TH03 --> BOSS{"🐌 Đấu Trùm Cá Ốc Rãnh Mariana (quiz-ch5)"}
-    BOSS -- "Đạt >= 7/10 điểm" --> FINAL(["🏆 Mở khóa Bài thi Tổng kết Cuối kỳ (final-exam)"])
+    TH03 --> BOSS{" Đấu Trùm Cá Ốc Rãnh Mariana (quiz-ch5)"}
+    BOSS -- "Đạt >= 7/10 điểm" --> FINAL(["Mở khóa Bài thi Tổng kết Cuối kỳ (final-exam)"])
     BOSS -- "Chưa đạt (< 7/10)" --> REVIEW["Ôn tập lại bài học & Thử lại không giới hạn"]
     REVIEW --> BOSS
 ```
 
 ---
 
-## 📚 Danh mục Bài học lý thuyết (6 Bài học)
+## Danh mục Bài học lý thuyết (6 Bài học)
 
 | Mã bài | Tên bài học | Độ sâu | Thời lượng | Thực hành gắn kết | Nội dung trọng tâm |
 | :---: | :--- | :---: | :---: | :---: | :--- |
@@ -85,7 +85,7 @@ flowchart TD
 
 ---
 
-## 🛠️ Danh mục Nhiệm vụ thực hành (3 Bài thực hành)
+## Danh mục Nhiệm vụ thực hành (3 Bài thực hành)
 
 | Mã TH | Tên bài thực hành | Độ sâu | Thời lượng | Bài học liên kết | Kỹ năng rèn luyện |
 | :---: | :--- | :---: | :---: | :---: | :--- |
@@ -95,14 +95,14 @@ flowchart TD
 
 ---
 
-## 🐌 Quy định Đấu Trùm Chương 5 (`quiz-ch5`)
+## Quy định Đấu Trùm Chương 5 (`quiz-ch5`)
 
 Để chinh phục hoàn toàn **Tầng 5 • Rãnh Đại Dương** và mở khóa **Bài thi Tổng kết Cuối kỳ (`final-exam`)**, người học phải vượt qua thử thách **Đấu Trùm Chương 5**:
 
 | Thông số Đấu Trùm | Quy định áp dụng |
 | :--- | :--- |
 | **Mã bài kiểm tra** | `quiz-ch5` ([quizzes/ch5-quiz.json](../quizzes/ch5-quiz.json)) |
-| **Trùm bảo vệ tầng** | **Cá Ốc Rãnh Mariana 🐌** *(Trùm tầng Rãnh Đại Dương • 6.000–11.000m)* |
+| **Trùm bảo vệ tầng** | **Cá Ốc Rãnh Mariana ** *(Trùm tầng Rãnh Đại Dương • 6.000–11.000m)* |
 | **Cơ chế chiến đấu** | Máu Trùm (`maxHp`): **100 HP** • Mỗi câu đúng gây **10 sát thương** • Dự trữ **3 bình oxy** (`oxygenTanks: 3`) |
 | **Cấu trúc đề thi** | **10 câu trắc nghiệm** rút từ ngân hàng **15 câu** (`Q-CH5-01`..`Q-CH5-15`) phủ trọn 6 bài `ch5-01`..`ch5-06` |
 | **Thời gian làm bài** | **15 phút** |
@@ -111,7 +111,7 @@ flowchart TD
 
 ---
 
-## 🎯 Chuẩn đầu ra Chương 5 (CLO5 — Learning Outcomes)
+## Chuẩn đầu ra Chương 5 (CLO5 — Learning Outcomes)
 
 Sau khi hoàn thành toàn bộ 6 trạm bài học, 3 nhiệm vụ thực hành và vượt qua Đấu Trùm ở **Tầng 5 • Rãnh Đại Dương**, người học đạt được các năng lực cốt lõi sau:
 

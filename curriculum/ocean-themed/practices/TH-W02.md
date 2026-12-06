@@ -15,7 +15,7 @@ depth: "55m"
 
 # Thực hành TH-W02: Thiết kế biểu mẫu và lịch trình bằng bảng biểu
 
-⏱️ **Thời lượng:** 35 phút | 🌊 **Độ sâu nhiệm vụ:** 55m | 🛠️ **Công cụ:** Word | 🔗 **Bài học liên quan:** Bài 02
+ **Thời lượng:** 35 phút | **Độ sâu nhiệm vụ:** 55m | **Công cụ:** Word | **Bài học liên quan:** Bài 02
 
 ---
 

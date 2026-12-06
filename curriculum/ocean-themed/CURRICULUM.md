@@ -1,4 +1,4 @@
-# 🌊 Đề cương học phần CSE122 • Tin học đại cương (Phiên bản Đại dương — TinHocPortal)
+# Đề cương học phần CSE122 • Tin học đại cương (Phiên bản Đại dương — TinHocPortal)
 
 > **Mã học phần:** `CSE122`  
 > **Tên học phần:** Tin học đại cương (*Introduction to Computing*)  
@@ -28,11 +28,11 @@ TinHocPortal tổ chức 5 chương CSE122 theo hành trình lặn từ mặt bi
 
 ```mermaid
 flowchart TD
-    Z1["Tầng 1 • Mặt Trời (0–200m)<br/>Chương 1: Tin học văn phòng<br/>Trùm: Cá Mập Trắng Lớn 🦈"]
-    Z2["Tầng 2 • Ánh Sáng Yếu (200–1.000m)<br/>Chương 2: Hệ điều hành & Máy tính<br/>Trùm: Mực Ma Cà Rồng 🦑"]
-    Z3["Tầng 3 • Vực Tối (1.000–4.000m)<br/>Chương 3: Mạng máy tính & Internet<br/>Trùm: Cá Cần Câu Vực Sâu 🐟"]
-    Z4["Tầng 4 • Vực Sâu (4.000–6.000m)<br/>Chương 4: An toàn & Bảo mật<br/>Trùm: Bạch Tuộc Dumbo 🐙"]
-    Z5["Tầng 5 • Rãnh Đại Dương (6.000–11.000m)<br/>Chương 5: Tư duy thuật toán<br/>Trùm: Cá Ốc Rãnh Mariana 🐌"]
+    Z1["Tầng 1 • Mặt Trời (0–200m)<br/>Chương 1: Tin học văn phòng<br/>Trùm: Cá Mập Trắng Lớn "]
+    Z2["Tầng 2 • Ánh Sáng Yếu (200–1.000m)<br/>Chương 2: Hệ điều hành & Máy tính<br/>Trùm: Mực Ma Cà Rồng "]
+    Z3["Tầng 3 • Vực Tối (1.000–4.000m)<br/>Chương 3: Mạng máy tính & Internet<br/>Trùm: Cá Cần Câu Vực Sâu "]
+    Z4["Tầng 4 • Vực Sâu (4.000–6.000m)<br/>Chương 4: An toàn & Bảo mật<br/>Trùm: Bạch Tuộc Dumbo "]
+    Z5["Tầng 5 • Rãnh Đại Dương (6.000–11.000m)<br/>Chương 5: Tư duy thuật toán<br/>Trùm: Cá Ốc Rãnh Mariana "]
     FIN["Chinh phục 11.000m<br/>Bài thi Tổng kết Cuối kỳ (quiz-final)<br/>25 câu trắc nghiệm + Capstone Thám hiểm 11.000m"]
 
     Z1 -->|"Đấu Trùm Ch1 ≥ 7/10"| Z2
@@ -44,18 +44,18 @@ flowchart TD
 
 | Mã | Tầng đại dương & Độ sâu | Sinh vật Trùm chuẩn | Tầng Khoa học Máy tính | Số lượng | Accent / Nền thẻ Figma | Tài liệu chương |
 | :---: | :--- | :--- | :--- | :---: | :---: | :--- |
-| **ch1** | **TẦNG 1 • MẶT TRỜI** (`0–200m`) | Cá Mập Trắng Lớn 🦈 | Tầng Ứng dụng (*Application Layer*) | 8 bài · 7 TH | `#0EA5E9` / `#082F49` | [`chapters/ch1-readme.md`](./chapters/ch1-readme.md) |
-| **ch2** | **TẦNG 2 • ÁNH SÁNG YẾU** (`200–1.000m`) | Mực Ma Cà Rồng 🦑 | Tầng Hệ thống & Phần cứng (*OS & Hardware*) | 6 bài · 3 TH | `#3B82F6` / `#0B2545` | [`chapters/ch2-readme.md`](./chapters/ch2-readme.md) |
-| **ch3** | **TẦNG 3 • VỰC TỐI** (`1.000–4.000m`) | Cá Cần Câu Vực Sâu 🐟 | Tầng Mạng & Internet (*Network Layer*) | 6 bài · 3 TH | `#06B6D4` / `#083344` | [`chapters/ch3-readme.md`](./chapters/ch3-readme.md) |
-| **ch4** | **TẦNG 4 • VỰC SÂU** (`4.000–6.000m`) | Bạch Tuộc Dumbo 🐙 | Tầng An toàn & Bảo mật (*Security Layer*) | 5 bài · 2 TH | `#10B981` / `#062E2B` | [`chapters/ch4-readme.md`](./chapters/ch4-readme.md) |
-| **ch5** | **TẦNG 5 • RÃNH ĐẠI DƯƠNG** (`6.000–11.000m`) | Cá Ốc Rãnh Mariana 🐌 | Tầng Lõi Thuật toán (*Algorithm Core*) | 6 bài · 3 TH | `#8B5CF6` / `#1E1B4B` | [`chapters/ch5-readme.md`](./chapters/ch5-readme.md) |
+| **ch1** | **TẦNG 1 • MẶT TRỜI** (`0–200m`) | Cá Mập Trắng Lớn | Tầng Ứng dụng (*Application Layer*) | 8 bài · 7 TH | `#0EA5E9` / `#082F49` | [`chapters/ch1-readme.md`](./chapters/ch1-readme.md) |
+| **ch2** | **TẦNG 2 • ÁNH SÁNG YẾU** (`200–1.000m`) | Mực Ma Cà Rồng | Tầng Hệ thống & Phần cứng (*OS & Hardware*) | 6 bài · 3 TH | `#3B82F6` / `#0B2545` | [`chapters/ch2-readme.md`](./chapters/ch2-readme.md) |
+| **ch3** | **TẦNG 3 • VỰC TỐI** (`1.000–4.000m`) | Cá Cần Câu Vực Sâu | Tầng Mạng & Internet (*Network Layer*) | 6 bài · 3 TH | `#06B6D4` / `#083344` | [`chapters/ch3-readme.md`](./chapters/ch3-readme.md) |
+| **ch4** | **TẦNG 4 • VỰC SÂU** (`4.000–6.000m`) | Bạch Tuộc Dumbo | Tầng An toàn & Bảo mật (*Security Layer*) | 5 bài · 2 TH | `#10B981` / `#062E2B` | [`chapters/ch4-readme.md`](./chapters/ch4-readme.md) |
+| **ch5** | **TẦNG 5 • RÃNH ĐẠI DƯƠNG** (`6.000–11.000m`) | Cá Ốc Rãnh Mariana | Tầng Lõi Thuật toán (*Algorithm Core*) | 6 bài · 3 TH | `#8B5CF6` / `#1E1B4B` | [`chapters/ch5-readme.md`](./chapters/ch5-readme.md) |
 | **Tổng** | **5 tầng đại dương (`0–11.000m`)** | **5 Trùm chuẩn** | **Toàn khóa CSE122** | **31 bài · 18 TH** | `#061325` / `#0C1E35` | `curriculum/ocean-themed/` |
 
 ---
 
 ## 3. Dữ liệu Copy Nhanh Gắn Vào Các Card Trang Chủ Trên Figma
 
-### Card 01 — `TẦNG 1 • MẶT TRỜI` (`8 bài học • 7 bài thực hành • 0–200m • Trùm: Cá Mập Trắng Lớn 🦈`)
+### Card 01 — `TẦNG 1 • MẶT TRỜI` (`8 bài học • 7 bài thực hành • 0–200m • Trùm: Cá Mập Trắng Lớn `)
 ```text
 BÀI HỌC (8 bài • Bộ lọc: Word | Excel | PowerPoint)
 01 Định dạng đoạn văn bản [Word]
@@ -77,7 +77,7 @@ TH-E02 Phân tích dữ liệu khảo sát với VLOOKUP và Pivot Table [Excel]
 TH-P01 Xây dựng bộ Slide bảo vệ dự án với Slide Master [PowerPoint]
 ```
 
-### Card 02 — `TẦNG 2 • ÁNH SÁNG YẾU` (`6 bài học • 3 bài thực hành • 200–1.000m • Trùm: Mực Ma Cà Rồng 🦑`)
+### Card 02 — `TẦNG 2 • ÁNH SÁNG YẾU` (`6 bài học • 3 bài thực hành • 200–1.000m • Trùm: Mực Ma Cà Rồng `)
 ```text
 BÀI HỌC (6 bài)
 01 Kiến trúc máy tính & Von Neumann
@@ -93,7 +93,7 @@ TH-OS02 Tổ chức cây thư mục và quản lý tệp tin khoa học
 TH-OS03 Tự động hóa thao tác tệp tin bằng dòng lệnh (CLI)
 ```
 
-### Card 03 — `TẦNG 3 • VỰC TỐI` (`6 bài học • 3 bài thực hành • 1.000–4.000m • Trùm: Cá Cần Câu Vực Sâu 🐟`)
+### Card 03 — `TẦNG 3 • VỰC TỐI` (`6 bài học • 3 bài thực hành • 1.000–4.000m • Trùm: Cá Cần Câu Vực Sâu `)
 ```text
 BÀI HỌC (6 bài)
 01 Tổng quan mạng & Thiết bị kết nối
@@ -109,7 +109,7 @@ TH-NET02 Quan sát HTTP Request & Response với trình duyệt DevTools
 TH-NET03 Tìm kiếm học thuật nâng cao và tổ chức không gian đám mây
 ```
 
-### Card 04 — `TẦNG 4 • VỰC SÂU` (`5 bài học • 2 bài thực hành • 4.000–6.000m • Trùm: Bạch Tuộc Dumbo 🐙`)
+### Card 04 — `TẦNG 4 • VỰC SÂU` (`5 bài học • 2 bài thực hành • 4.000–6.000m • Trùm: Bạch Tuộc Dumbo `)
 ```text
 BÀI HỌC (5 bài)
 01 Tam giác CIA & Các mối đe dọa số
@@ -123,7 +123,7 @@ TH-SEC01 Thiết lập lá chắn tài khoản với trình quản lý mật kh�
 TH-SEC02 Phân tích tình huống Phishing và lập kế hoạch sao lưu 3-2-1
 ```
 
-### Card 05 — `TẦNG 5 • RÃNH ĐẠI DƯƠNG` (`6 bài học • 3 bài thực hành • 6.000–11.000m • Trùm: Cá Ốc Rãnh Mariana 🐌`)
+### Card 05 — `TẦNG 5 • RÃNH ĐẠI DƯƠNG` (`6 bài học • 3 bài thực hành • 6.000–11.000m • Trùm: Cá Ốc Rãnh Mariana `)
 ```text
 BÀI HỌC (6 bài)
 01 Tư duy máy tính & Quy trình giải quyết bài toán
@@ -248,11 +248,11 @@ Mỗi bài thực hành có đầy đủ tệp hướng dẫn chi tiết (`pract
 
 | Mã bài thi | Chương | Trùm đại dương | Ngân hàng | Đề chuẩn | Thời gian | Điểm đạt | Mở khóa | Tệp nguồn |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| `quiz-ch1` | `ch1` | Cá Mập Trắng Lớn 🦈 (`100 HP`) | 15 câu | 10 câu | 15 phút | ≥ 7/10 | `ch2` | `quizzes/ch1-quiz.json` |
-| `quiz-ch2` | `ch2` | Mực Ma Cà Rồng 🦑 (`100 HP`) | 15 câu | 10 câu | 15 phút | ≥ 7/10 | `ch3` | `quizzes/ch2-quiz.json` |
-| `quiz-ch3` | `ch3` | Cá Cần Câu Vực Sâu 🐟 (`100 HP`) | 15 câu | 10 câu | 15 phút | ≥ 7/10 | `ch4` | `quizzes/ch3-quiz.json` |
-| `quiz-ch4` | `ch4` | Bạch Tuộc Dumbo 🐙 (`100 HP`) | 15 câu | 10 câu | 15 phút | ≥ 7/10 | `ch5` | `quizzes/ch4-quiz.json` |
-| `quiz-ch5` | `ch5` | Cá Ốc Rãnh Mariana 🐌 (`100 HP`) | 15 câu | 10 câu | 15 phút | ≥ 7/10 | `final-exam` | `quizzes/ch5-quiz.json` |
+| `quiz-ch1` | `ch1` | Cá Mập Trắng Lớn (`100 HP`) | 15 câu | 10 câu | 15 phút | ≥ 7/10 | `ch2` | `quizzes/ch1-quiz.json` |
+| `quiz-ch2` | `ch2` | Mực Ma Cà Rồng (`100 HP`) | 15 câu | 10 câu | 15 phút | ≥ 7/10 | `ch3` | `quizzes/ch2-quiz.json` |
+| `quiz-ch3` | `ch3` | Cá Cần Câu Vực Sâu (`100 HP`) | 15 câu | 10 câu | 15 phút | ≥ 7/10 | `ch4` | `quizzes/ch3-quiz.json` |
+| `quiz-ch4` | `ch4` | Bạch Tuộc Dumbo (`100 HP`) | 15 câu | 10 câu | 15 phút | ≥ 7/10 | `ch5` | `quizzes/ch4-quiz.json` |
+| `quiz-ch5` | `ch5` | Cá Ốc Rãnh Mariana (`100 HP`) | 15 câu | 10 câu | 15 phút | ≥ 7/10 | `final-exam` | `quizzes/ch5-quiz.json` |
 
 ### 7.2. Bài thi Tổng kết Cuối kỳ (`quizzes/final-exam.json`)
 
@@ -269,11 +269,11 @@ Mỗi bài thực hành có đầy đủ tệp hướng dẫn chi tiết (`pract
 
 | Thành phần đánh giá | Trọng số HP | Quy mô & Hình thức | CLO1 | CLO2 | CLO3 | CLO4 | CLO5 |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| **1. Tiến độ đọc bài giảng (31 bài)** | `10%` | Đọc ≥ 90% độ dài bài, tự kiểm tra nhanh `<details>` | ✓ | ✓ | ✓ | ✓ | ✓ |
-| **2. Thực hành theo chương (18 bài)** | `25%` | Nộp sản phẩm theo hướng dẫn `TH-*.md`, chấm Rubric 10đ | ✓ (7) | ✓ (3) | ✓ (3) | ✓ (2) | ✓ (3) |
-| **3. Đấu Trùm qua chương (5 bài)** | `25%` | 5 bài × 10 câu / 15 phút (Ngân hàng 75 câu, đạt ≥ 7/10) | ✓ | ✓ | ✓ | ✓ | ✓ |
-| **4. Thi Cuối kỳ — Trắc nghiệm (60% CK)** | `24%` | `quiz-final`: 25 câu / 40 phút (5 câu/chương, đạt ≥ 18/25) | ✓ (5) | ✓ (5) | ✓ (5) | ✓ (5) | ✓ (5) |
-| **5. Thi Cuối kỳ — Capstone (40% CK)** | `16%` | `TH-FINAL-01`: 3 nhiệm vụ liên chương (Rubric 10 điểm) | ✓ (NV1) | ✓ (NV2) | ✓ (NV2) | ✓ (NV2) | ✓ (NV3) |
+| **1. Tiến độ đọc bài giảng (31 bài)** | `10%` | Đọc ≥ 90% độ dài bài, tự kiểm tra nhanh `<details>` | Có | Có | Có | Có | Có |
+| **2. Thực hành theo chương (18 bài)** | `25%` | Nộp sản phẩm theo hướng dẫn `TH-*.md`, chấm Rubric 10đ | (7) | (3) | (3) | (2) | (3) |
+| **3. Đấu Trùm qua chương (5 bài)** | `25%` | 5 bài × 10 câu / 15 phút (Ngân hàng 75 câu, đạt ≥ 7/10) | Có | Có | Có | Có | Có |
+| **4. Thi Cuối kỳ — Trắc nghiệm (60% CK)** | `24%` | `quiz-final`: 25 câu / 40 phút (5 câu/chương, đạt ≥ 18/25) | (5) | (5) | (5) | (5) | (5) |
+| **5. Thi Cuối kỳ — Capstone (40% CK)** | `16%` | `TH-FINAL-01`: 3 nhiệm vụ liên chương (Rubric 10 điểm) | (NV1) | (NV2) | (NV2) | (NV2) | (NV3) |
 | **Tổng cộng** | **`100%`** | **Phủ toàn diện 5/5 chuẩn đầu ra** | **Đạt** | **Đạt** | **Đạt** | **Đạt** | **Đạt** |
 
 ---
@@ -299,6 +299,6 @@ Phiên bản `ocean-themed` tích hợp trọn vẹn kiến trúc sư phạm **D
 2. **Hiệu chuẩn 2 trục chống Ảo giác hiểu bài:** Hệ thống đối chiếu *Độ tự tin (1–5) × Kết quả thực tế* để nhận diện tức thì 4 trạng thái (*Thành thạo đã hiệu chuẩn*, *Ảo giác hiểu bài*, *Thành thạo còn mong manh*, *Khoảng trống đã nhận diện*). Mọi ca **Tự tin ≥ 4 nhưng Sai** được đánh dấu ưu tiên trong *Nhật ký Lặn* và đặt lịch ôn nóng sau `1` ngày (`T+1d`).
 3. **Điểm gãy ẩn dụ → Notional Machine:** Mỗi bài giảng trong 31 bài đều kèm thẻ đối chiếu rõ nơi ẩn dụ bề mặt (ví dụ "đèn nhị phân 0 là trống", "ống dây mạng truyền liền mạch", "ổ khóa HTTPS bảo đảm web uy tín") không còn đúng và chuyển sang mô hình thực thi chuẩn của Khoa học Máy tính.
 4. **Đồ thị ràng buộc DAG, Kiểm tra Miễn trừ Sonar 3 phút & Tự tạo Lộ trình Cá nhân:**
-   - 5 tầng đại dương liên kết theo chốt tiền đề cứng (`hardGates`, `max fan-in ≤ 2`, Tầng 1 `ch1` mở mặc định) kèm 3 trạng thái trạm (`🔒 Đang khóa`, `🟢 Sẵn sàng`, `✅ Đã xong`) và 3 tuyến Hải lưu gợi ý (`route-complete`, `route-office-os`, `route-net-security`).
-   - Người học chọn bất kỳ tầng đích nào để động cơ DAG tự động vạch lộ trình hợp lệ; sinh viên đã có nền tảng ở tầng trước có thể làm bài **Kiểm tra Miễn trừ Sonar 3 phút** (`ch2`..`ch5`, mỗi bài gồm `2` câu *Predict* + `1` câu *Quick-Fix*, đạt `≥ 80%`) để nhận nhãn **`⚡ Miễn trừ Sonar có xác thực`** và mở khóa thẳng tầng đích.
+   - 5 tầng đại dương liên kết theo chốt tiền đề cứng (`hardGates`, `max fan-in ≤ 2`, Tầng 1 `ch1` mở mặc định) kèm 3 trạng thái trạm (` Đang khóa`, ` Sẵn sàng`, ` Đã xong`) và 3 tuyến Hải lưu gợi ý (`route-complete`, `route-office-os`, `route-net-security`).
+   - Người học chọn bất kỳ tầng đích nào để động cơ DAG tự động vạch lộ trình hợp lệ; sinh viên đã có nền tảng ở tầng trước có thể làm bài **Kiểm tra Miễn trừ Sonar 3 phút** (`ch2`..`ch5`, mỗi bài gồm `2` câu *Predict* + `1` câu *Quick-Fix*, đạt `≥ 80%`) để nhận nhãn **` Miễn trừ Sonar có xác thực`** và mở khóa thẳng tầng đích.
 5. **Nhật ký Lặn & Ôn tập ngắt quãng `1–3–7–21` ngày:** Theo dõi độ bền trí nhớ $R(t) = e^{-t/S}$; khi $R(t) < 0{,}75$, trạm hiển thị lớp **Sương Mù Phù Sa** nhẹ nhàng mời sinh viên giải một bài tập chuyển giao (*Transfer Prompt*) mới trong 60 giây mà không bao giờ khóa lại tiến độ đã mở.

@@ -21,7 +21,7 @@ scrollTarget: "90%"
 
 # Bài 05: Địa chỉ ô và hàm tính toán cơ bản
 
-⏱️ **Thời gian đọc:** 12 phút | 🏷️ **Công cụ:** Excel | ✅ **Điều kiện hoàn thành:** Đọc tối thiểu 12 phút & cuộn 90% bài học
+ **Thời gian đọc:** 12 phút | **Công cụ:** Excel | **Điều kiện hoàn thành:** Đọc tối thiểu 12 phút & cuộn 90% bài học
 
 ---
 

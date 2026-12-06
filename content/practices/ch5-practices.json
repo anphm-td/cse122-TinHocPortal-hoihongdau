@@ -22,7 +22,7 @@
       {
         "order": 3,
         "actionType": "Viết mã giả",
-        "instruction": "Chuyển đổi lưu đồ ở Bước 2 sang mã giả chuẩn CSE122 (dùng BẮT ĐẦU / KẾT THÚC, NHẬP / XUẤT, phép gán <-, cấu trúc NẾU ... NGƯỢC LẠI NẾU ... NGƯỢC LẠI ... KẾT THÚC NẾU và thụt lề 4 khoảng trắng nhất quán)."
+        "instruction": "Chuyển đổi lưu đồ ở Bước 2 sang mã giả chuẩn CSE122 (dùng BẮT ĐẦU / KẾT THÚC, NHẬP / XUẤT, phép gán <-, cấu trúc NẾU... NGƯỢC LẠI NẾU... NGƯỢC LẠI... KẾT THÚC NẾU và thụt lề 4 khoảng trắng nhất quán)."
       },
       {
         "order": 4,
@@ -35,7 +35,7 @@
         "instruction": "Xuất lưu đồ thành ảnh PNG độ phân giải cao, ghép cùng phần phân tích IPO, mã giả và bảng kiểm thử thành một tài liệu PDF sạch sẽ để nộp."
       }
     ],
-    "deliverable": "Gồm 2 tệp: TH-ALG01_LuuDo_XepLoai.png (hoặc .drawio) và TH-ALG01_BaoCao_MaGia.pdf chứa phân tích IPO, mã giả và bảng kiểm thử 6 trường hợp biên.",
+    "deliverable": "Gồm 2 tệp: TH-ALG01_LuuDo_XepLoai.png (hoặc.drawio) và TH-ALG01_BaoCao_MaGia.pdf chứa phân tích IPO, mã giả và bảng kiểm thử 6 trường hợp biên.",
     "rubric": [
       {
         "criterion": "Phân tích đúng mô hình IPO và phân rã rõ ràng các bước con có kiểm tra đầu vào hợp lệ",
@@ -134,7 +134,7 @@
       {
         "order": 3,
         "actionType": "Mô phỏng Bubble Sort từng lượt",
-        "instruction": "Trên sheet BubbleSortTrace, lấy dãy chưa sắp xếp B = [7.2, 5.5, 9.0, 6.4, 8.1, 4.8]. Ghi lại trạng thái của dãy sau mỗi cặp so sánh/hoán đổi ở từng lượt i = 0, 1, 2, ... cho đến khi dãy tăng dần hoàn chỉnh (có áp dụng cờ daHoanDoi để dừng sớm nếu đã có thứ tự)."
+        "instruction": "Trên sheet BubbleSortTrace, lấy dãy chưa sắp xếp B = [7.2, 5.5, 9.0, 6.4, 8.1, 4.8]. Ghi lại trạng thái của dãy sau mỗi cặp so sánh/hoán đổi ở từng lượt i = 0, 1, 2,... cho đến khi dãy tăng dần hoàn chỉnh (có áp dụng cờ daHoanDoi để dừng sớm nếu đã có thứ tự)."
       },
       {
         "order": 4,

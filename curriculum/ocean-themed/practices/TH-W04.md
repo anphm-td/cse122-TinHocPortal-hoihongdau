@@ -15,7 +15,7 @@ depth: "105m"
 
 # Thực hành TH-W04: Trộn thư mời và giấy chứng nhận hàng loạt
 
-⏱️ **Thời lượng:** 40 phút | 🌊 **Độ sâu nhiệm vụ:** 105m | 🛠️ **Công cụ:** Word & Excel | 🔗 **Bài học liên quan:** Bài 04
+ **Thời lượng:** 40 phút | **Độ sâu nhiệm vụ:** 105m | **Công cụ:** Word & Excel | **Bài học liên quan:** Bài 04
 
 ---
 

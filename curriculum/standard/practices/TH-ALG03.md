@@ -13,7 +13,7 @@ type: practice
 
 # Thực hành TH-ALG03: Thiết kế và kiểm thử thuật toán tìm kiếm & sắp xếp
 
-⏱️ **Thời lượng:** 50 phút | 🛠️ **Công cụ:** draw.io / Mermaid / Python hoặc Giấy bút | 🔗 **Bài học liên quan:** [Bài 05](../lessons/ch5-05-bai-toan-tim-kiem-va-sap-xep-co-ban.md), [Bài 06](../lessons/ch5-06-kiem-thu-go-loi-va-toi-uu-hoa-thuat-toan.md)
+ **Thời lượng:** 50 phút | **Công cụ:** draw.io / Mermaid / Python hoặc Giấy bút | **Bài học liên quan:** [Bài 05](../lessons/ch5-05-bai-toan-tim-kiem-va-sap-xep-co-ban.md), [Bài 06](../lessons/ch5-06-kiem-thu-go-loi-va-toi-uu-hoa-thuat-toan.md)
 
 ---
 
@@ -88,12 +88,12 @@ Lập 2 bảng vết (`left`, `right`, `mid`, `A[mid]`) trên `ma_tang_dan`:
 
 | Mã TC | Phân loại | Mảng `A` | `x` | `Expected` | `Actual` *(hàm lỗi)* | Kết luận |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: |
-| **TC01** | `Normal` — Phần tử giữa | `[6400, 7250, 8100, 8900, 9650, 10200, 10920]` | `8900` | `3` | `3` | ✅ `PASS` |
-| **TC02** | `Boundary` — Phần tử cuối | `[6400, 7250, 8100, 8900, 9650, 10200, 10920]` | `10920` | `6` | `-1` | ❌ `FAIL` |
-| **TC03** | `Boundary` — Phần tử đầu | `[6400, 7250, 8100, 8900, 9650, 10200, 10920]` | `6400` | `0` | `-1` | ❌ `FAIL` |
-| **TC04** | `Edge` — Mảng 1 phần tử | `[11000]` | `11000` | `0` | `-1` | ❌ `FAIL` |
-| **TC05** | `Edge` — Mảng rỗng | `[]` | `11000` | `-1` | `-1` | ✅ `PASS` |
-| **TC06** | `Normal Absent` — Không có | `[6400, 7250, 8100, 8900, 9650, 10200, 10920]` | `8500` | `-1` | `-1` | ✅ `PASS` |
+| **TC01** | `Normal` — Phần tử giữa | `[6400, 7250, 8100, 8900, 9650, 10200, 10920]` | `8900` | `3` | `3` | `PASS` |
+| **TC02** | `Boundary` — Phần tử cuối | `[6400, 7250, 8100, 8900, 9650, 10200, 10920]` | `10920` | `6` | `-1` | `FAIL` |
+| **TC03** | `Boundary` — Phần tử đầu | `[6400, 7250, 8100, 8900, 9650, 10200, 10920]` | `6400` | `0` | `-1` | `FAIL` |
+| **TC04** | `Edge` — Mảng 1 phần tử | `[11000]` | `11000` | `0` | `-1` | `FAIL` |
+| **TC05** | `Edge` — Mảng rỗng | `[]` | `11000` | `-1` | `-1` | `PASS` |
+| **TC06** | `Normal Absent` — Không có | `[6400, 7250, 8100, 8900, 9650, 10200, 10920]` | `8500` | `-1` | `-1` | `PASS` |
 
 ### Bước 4: Phân tích Root Cause, sửa code & Kiểm thử hồi quy (10 phút)
 1. Giải thích: khi vùng tìm kiếm thu hẹp còn đúng 1 phần tử (`left == right`), điều kiện sai `while left < right:` kết thúc vòng lặp sớm và bỏ sót phần tử cần tìm.

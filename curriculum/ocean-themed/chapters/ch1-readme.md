@@ -6,7 +6,7 @@ chapterTitle: "Chương 1 • Tin học văn phòng"
 oceanLayer: "TẦNG 1 • MẶT TRỜI"
 depthRange: "0–200m"
 bossName: "Cá Mập Trắng Lớn"
-bossIcon: "🦈"
+bossIcon: ""
 uiAccentColor: "#0EA5E9"
 uiCardBg: "#082F49"
 lessonsCount: 8
@@ -16,9 +16,9 @@ status: "Đang mở"
 type: "chapter-readme"
 ---
 
-# 🌊 Chương 1 • Tin học văn phòng
+# Chương 1 • Tin học văn phòng
 
-> **TẦNG 1 • MẶT TRỜI (`Sunlight Zone / Epipelagic Zone`)** • Độ sâu: **`0–200m`** • Trùm chốt tầng: **🦈 Cá Mập Trắng Lớn**  
+> **TẦNG 1 • MẶT TRỜI (`Sunlight Zone / Epipelagic Zone`)** • Độ sâu: **`0–200m`** • Trùm chốt tầng: ** Cá Mập Trắng Lớn**
 > **Học phần:** CSE122 – Tin học đại cương qua thực hành | **Cổng học tập:** TinHocPortal
 
 ---
@@ -45,7 +45,7 @@ Khối thông số dưới đây được chuẩn hóa sẵn theo cấu trúc UI
 | **Badge Chương** | `01` |
 | **Nhãn Tầng đại dương** | `TẦNG 1 • MẶT TRỜI` |
 | **Tiêu đề Chương** | `Chương 1 • Tin học văn phòng` |
-| **Trùm chốt tầng (Boss)** | `🦈 Cá Mập Trắng Lớn • Trùm tầng Mặt Trời (0–200m)` |
+| **Trùm chốt tầng (Boss)** | ` Cá Mập Trắng Lớn • Trùm tầng Mặt Trời (0–200m)` |
 | **Thông số tóm tắt** | `8 bài học • 7 bài thực hành • 1 Đấu Trùm • 0–200m` |
 | **Trạng thái mở khóa** | `Đang mở` *(Mở mặc định)* |
 | **Mã màu UI gợi ý** | Accent: `#0EA5E9` *(Sky Ocean Blue)* \| Nền thẻ: `#082F49` *(Deep Epipelagic Navy)* |
@@ -74,7 +74,7 @@ TH-E02 Phân tích dữ liệu khảo sát với VLOOKUP và Pivot Table • Exc
 TH-P01 Xây dựng bộ Slide bảo vệ dự án với Slide Master • PowerPoint • 200m • 45 phút
 
 ĐẤU TRÙM CHƯƠNG 1
-quiz-ch1 • 🦈 Cá Mập Trắng Lớn • 10 câu / 15 phút • Đạt ≥ 7/10 mở khóa Chương 2
+quiz-ch1 •  Cá Mập Trắng Lớn • 10 câu / 15 phút • Đạt ≥ 7/10 mở khóa Chương 2
 ```
 
 ---
@@ -110,12 +110,12 @@ quiz-ch1 • 🦈 Cá Mập Trắng Lớn • 10 câu / 15 phút • Đạt ≥ 
 
 ## 5. Quy định Đấu Trùm Chương 1 (`quiz-ch1`)
 
-Để mở khóa hành trình xuống **Chương 2 • Hệ điều hành & Máy tính (Tầng Ánh Sáng Yếu • 200–1.000m)**, thợ lặn phải vượt qua cửa ải **Đấu Trùm Chương 1** đối đầu **🦈 Cá Mập Trắng Lớn** (file dữ liệu: [`../quizzes/ch1-quiz.json`](../quizzes/ch1-quiz.json)):
+Để mở khóa hành trình xuống **Chương 2 • Hệ điều hành & Máy tính (Tầng Ánh Sáng Yếu • 200–1.000m)**, thợ lặn phải vượt qua cửa ải **Đấu Trùm Chương 1** đối đầu ** Cá Mập Trắng Lớn** (file dữ liệu: [`../quizzes/ch1-quiz.json`](../quizzes/ch1-quiz.json)):
 
 | Thông số Đấu Trùm | Quy định chuẩn |
 | :--- | :--- |
 | **Mã bài kiểm tra** | `quiz-ch1` (`type: chapter-gate`) |
-| **Sinh vật Trùm** | **🦈 Cá Mập Trắng Lớn** — *Trùm tầng Mặt Trời • 0–200m* |
+| **Sinh vật Trùm** | ** Cá Mập Trắng Lớn** — *Trùm tầng Mặt Trời • 0–200m* |
 | **Cơ chế chiến đấu** | `maxHp: 100` • Mỗi câu đúng gây `10` sát thương • Trang bị `3` bình oxy tàu lặn (`oxygenTanks: 3`) |
 | **Cấu trúc đề thi** | **10 câu trắc nghiệm** rút từ ngân hàng **15 câu** (`Q-CH1-01`..`Q-CH1-15`), phủ đều 8 bài `ch1-01`..`ch1-08` |
 | **Thời gian làm bài** | **15 phút** |
@@ -131,4 +131,4 @@ quiz-ch1 • 🦈 Cá Mập Trắng Lớn • 10 câu / 15 phút • Đạt ≥ 
 1. **Chặng 1 – Vùng Sáng Mặt Nước (`0m → 55m` | Word Cơ sở):** Học `ch1-01` → làm `TH-W01` → học `ch1-02` → làm `TH-W02`.
 2. **Chặng 2 – Rạn San Hô Trung Tầng (`65m → 105m` | Word Tự động hóa):** Học `ch1-03` → làm `TH-W03` → học `ch1-04` → làm `TH-W04`.
 3. **Chặng 3 – Hải Lưu Dữ Liệu (`115m → 175m` | Excel Phân tích):** Học `ch1-05` + `ch1-06` → làm `TH-E01` → học `ch1-07` → làm `TH-E02`.
-4. **Chặng 4 – Chốt Chặn Ranh Giới Đáy (`200m` | PowerPoint & Đấu Trùm):** Học `ch1-08` → hoàn thành `TH-P01` → chinh phục **Đấu Trùm 🦈 Cá Mập Trắng Lớn (`quiz-ch1`, ≥ 7/10)** để chính thức mở khóa **Chương 2 (Tầng Ánh Sáng Yếu • 200–1.000m)**!
+4. **Chặng 4 – Chốt Chặn Ranh Giới Đáy (`200m` | PowerPoint & Đấu Trùm):** Học `ch1-08` → hoàn thành `TH-P01` → chinh phục **Đấu Trùm Cá Mập Trắng Lớn (`quiz-ch1`, ≥ 7/10)** để chính thức mở khóa **Chương 2 (Tầng Ánh Sáng Yếu • 200–1.000m)**!

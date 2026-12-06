@@ -15,7 +15,7 @@ depth: "9.500m"
 
 # Thực hành TH-ALG02: Mô phỏng cấu trúc rẽ nhánh, vòng lặp và lập bảng vết
 
-⏱️ **Thời lượng:** 45 phút | 🌊 **Độ sâu nhiệm vụ:** `9.500m` | 🛠️ **Công cụ:** draw.io / Mermaid / Python hoặc Giấy bút | 🔗 **Bài học liên quan:** [Bài 03](../lessons/ch5-03-bien-kieu-du-lieu-va-cau-truc-re-nhanh.md), [Bài 04](../lessons/ch5-04-cau-truc-vong-lap-va-kiem-soat-luong-thuc-thi.md)
+ **Thời lượng:** 45 phút | **Độ sâu nhiệm vụ:** `9.500m` | **Công cụ:** draw.io / Mermaid / Python hoặc Giấy bút | **Bài học liên quan:** [Bài 03](../lessons/ch5-03-bien-kieu-du-lieu-va-cau-truc-re-nhanh.md), [Bài 04](../lessons/ch5-04-cau-truc-vong-lap-va-kiem-soat-luong-thuc-thi.md)
 
 ---
 
