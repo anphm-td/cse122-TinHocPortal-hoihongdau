@@ -1,0 +1,159 @@
+[
+  {
+    "id": "TH-SEC01",
+    "chapterId": "ch4",
+    "lessonId": "ch4-03",
+    "title": "Thiết lập lá chắn tài khoản với trình quản lý mật khẩu và 2FA",
+    "software": "Bitwarden / KeePassXC & Authenticator App (TOTP)",
+    "status": "published",
+    "estimatedMinutes": 40,
+    "description": "Kiểm toán rò rỉ email, thiết kế Master Passphrase an toàn, thiết lập kho mật khẩu bằng Bitwarden/KeePassXC, kích hoạt xác thực 2 yếu tố TOTP và phương án lưu Recovery Codes an toàn (che mờ thông tin nhạy cảm khi nộp minh chứng).",
+    "steps": [
+      {
+        "order": 1,
+        "actionType": "Kiểm toán rò rỉ",
+        "instruction": "Kiểm tra email cá nhân/học tập trên Have I Been Pwned để nhận diện các sự cố lộ lọt dữ liệu (Credential Stuffing) và lập danh sách tài khoản cần đổi mật khẩu."
+      },
+      {
+        "order": 2,
+        "actionType": "Tạo Master Passphrase",
+        "instruction": "Thiết kế cụm mật khẩu chính dạng Passphrase dài tối thiểu 16 ký tự (4–5 từ ngẫu nhiên không liên quan + ký tự đặc biệt/số), dễ nhớ nhưng chống dò quét Brute-force."
+      },
+      {
+        "order": 3,
+        "actionType": "Cấu hình Password Manager",
+        "instruction": "Khởi tạo kho mật khẩu trên Bitwarden hoặc KeePassXC, sinh mật khẩu ngẫu nhiên >= 16 ký tự duy nhất cho từng tài khoản thử nghiệm."
+      },
+      {
+        "order": 4,
+        "actionType": "Kích hoạt 2FA TOTP",
+        "instruction": "Bật xác thực hai yếu tố bằng ứng dụng tạo mã TOTP (Google Authenticator / Aegis / 2FAS) và mô tả phương án cất giữ mã khôi phục dự phòng (Recovery Codes) ngoại tuyến."
+      },
+      {
+        "order": 5,
+        "actionType": "Che mờ & nộp bài",
+        "instruction": "Che mờ (Redact/Blur) toàn bộ mật khẩu thật, mã QR và Recovery Codes trên ảnh chụp trước khi xuất tệp nộp."
+      }
+    ],
+    "deliverable": "Báo cáo kiểm toán tài khoản, nguyên tắc thiết kế Passphrase, ảnh chụp đã che mờ cấu hình Password Manager & 2FA TOTP.",
+    "rubric": [
+      {
+        "criterion": "Kiểm toán rò rỉ email và lập kế hoạch ưu tiên bảo vệ tài khoản hợp lý",
+        "points": 2.0
+      },
+      {
+        "criterion": "Thiết kế Master Passphrase đúng chuẩn entropy cao và không dùng thông tin cá nhân",
+        "points": 2.5
+      },
+      {
+        "criterion": "Cấu hình thành công Password Manager với mật khẩu sinh ngẫu nhiên độc lập",
+        "points": 2.5
+      },
+      {
+        "criterion": "Kích hoạt 2FA TOTP, phương án lưu Recovery Codes và tuân thủ che mờ (Redact/Blur)",
+        "points": 3.0
+      }
+    ],
+    "sourceFile": "practices/TH-SEC01.md"
+  },
+  {
+    "id": "TH-SEC02",
+    "chapterId": "ch4",
+    "lessonId": "ch4-05",
+    "title": "Phân tích tình huống Phishing và lập kế hoạch sao lưu 3-2-1",
+    "software": "Trình duyệt / Bảng tính / Google Drive hoặc OneDrive",
+    "status": "published",
+    "estimatedMinutes": 45,
+    "description": "Giám định kỹ thuật 5 mẫu Email/SMS/QR tình huống để bóc trần Typosquatting, Subdomain Spoofing và kỹ nghệ xã hội, đồng thời xây dựng và diễn tập khôi phục phương án sao lưu 3-2-1 kháng Ransomware cho dữ liệu học kỳ.",
+    "steps": [
+      {
+        "order": 1,
+        "actionType": "Giám định 5 mẫu Phishing",
+        "instruction": "Áp dụng quy trình 5 điểm kiểm tra (Người gửi, Tên miền gốc, Tính khẩn cấp giả tạo, Yêu cầu thông tin nhạy cảm, Tệp/QR đính kèm) cho 5 tình huống mẫu."
+      },
+      {
+        "order": 2,
+        "actionType": "Giải phẫu URL lừa đảo",
+        "instruction": "Chỉ rõ kỹ thuật Typosquatting và Subdomain Spoofing trong từng liên kết nghi ngờ mà không nhấp trực tiếp vào link thật."
+      },
+      {
+        "order": 3,
+        "actionType": "Thiết kế kiến trúc 3-2-1",
+        "instruction": "Lập bảng phân bổ 3 bản sao trên 2 loại phương tiện khác nhau và ít nhất 1 bản sao ngoại vi (Offsite/Cloud có Version History) cho dữ liệu học kỳ."
+      },
+      {
+        "order": 4,
+        "actionType": "Diễn tập khôi phục",
+        "instruction": "Thử nghiệm xóa nhầm một tệp giả lập và khôi phục thành công từ bản sao dự phòng, ghi lại thời gian phục hồi (RTO) vào báo cáo."
+      }
+    ],
+    "deliverable": "Biên bản giám định 5 tình huống Phishing và bản thiết kế + minh chứng diễn tập khôi phục sao lưu 3-2-1.",
+    "rubric": [
+      {
+        "criterion": "Phân tích chính xác đủ 5 tình huống Phishing/Smishing/Quishing theo 5 điểm kiểm tra",
+        "points": 3.5
+      },
+      {
+        "criterion": "Chỉ ra đúng tên miền gốc, dấu hiệu Typosquatting/Subdomain Spoofing và tâm lý thao túng",
+        "points": 2.5
+      },
+      {
+        "criterion": "Bản kế hoạch sao lưu đáp ứng đầy đủ 3 bản sao – 2 phương tiện – 1 ngoại vi chống Ransomware",
+        "points": 2.5
+      },
+      {
+        "criterion": "Có minh chứng diễn tập khôi phục tệp thành công và kết luận an toàn rõ ràng",
+        "points": 1.5
+      }
+    ],
+    "sourceFile": "practices/TH-SEC02.md"
+  },
+  {
+    "id": "TH-SEC03",
+    "chapterId": "ch4",
+    "lessonId": "ch4-06",
+    "title": "Phân loại dữ liệu doanh nghiệp, Ẩn danh PII trước khi dùng AI và Kiểm tra an toàn Shadow AI / Macro",
+    "software": "Excel / Google Sheets, Trình soạn thảo Markdown/Word & Khung Nghị định 13/2023/NĐ-CP",
+    "status": "published",
+    "estimatedMinutes": 45,
+    "description": "Ở độ sâu 6.000m Tầng Vực Sâu, sinh viên đóng vai Chuyên viên Kiểm toán An toàn Dữ liệu AI phân loại 10 tài liệu doanh nghiệp vào 4 cấp độ nhạy cảm gắn với Nghị định 13/2023/NĐ-CP, ẩn danh hoàn toàn tập dữ liệu nhân sự/bảng lương trước khi viết Prompt CGSE phân tích, và xây dựng bộ Checklist 12 tiêu chí phòng vệ Shadow AI, Prompt Injection, Macro .xlsm và kiểm toán OOD ROV AURA-05.",
+    "steps": [
+      {
+        "order": 1,
+        "actionType": "Phân loại dữ liệu 4 cấp",
+        "instruction": "Phân loại 10 tài liệu doanh nghiệp (TL-01 đến TL-10) vào 4 cấp độ nhạy cảm, xác định nhóm dữ liệu cá nhân cơ bản/nhạy cảm theo Nghị định 13/2023/NĐ-CP và quy định sử dụng trên Consumer Free AI vs Enterprise AI."
+      },
+      {
+        "order": 2,
+        "actionType": "Ẩn danh PII & Redaction Log",
+        "instruction": "Lập bảng Redaction Log cho 10 cột dữ liệu nhân sự giả lập, áp dụng Suppress/Tokenize/Generalize xuất bảng 8 dòng sạch 100% PII & thông tin sức khỏe."
+      },
+      {
+        "order": 3,
+        "actionType": "Soạn Prompt CGSE an toàn",
+        "instruction": "Viết 01 Prompt chuẩn CGSE dựa trên bảng đã ẩn danh (hoặc Schema + dữ liệu giả lập) để nhờ AI gợi ý công thức Excel phát hiện giờ làm thêm bất thường chạy cục bộ."
+      },
+      {
+        "order": 4,
+        "actionType": "Checklist Shadow AI, .xlsm & OOD",
+        "instruction": "Xây dựng Checklist 12 tiêu chí (4 nhóm) chống Shadow AI, Indirect Prompt Injection, Macro .xlsm (MOTW) và kiểm toán thiên kiến dữ liệu / OOD Human-in-the-Loop (kết nối ROV AURA-05)."
+      }
+    ],
+    "deliverable": "01 tệp báo cáo PDF đặt tên `CSE122_TH-SEC03_<MSSV>_<HoTenKhongDau>.pdf` gồm Ma trận 10 tài liệu + giải đáp Nghị định 13, Redaction Log + bảng sạch PII + Prompt CGSE, và Checklist 12 tiêu chí an toàn AI & Macro.",
+    "rubric": [
+      {
+        "criterion": "Phân loại chính xác >= 9/10 tài liệu vào 4 cấp bảo mật, nhận diện đúng dữ liệu nhạy cảm và nguyên tắc đồng ý rõ ràng theo Nghị định 13/2023/NĐ-CP",
+        "points": 3.5
+      },
+      {
+        "criterion": "Lập Redaction Log đầy đủ 10 cột, bảng sau ẩn danh sạch 100% PII và ghi chú sức khỏe, kèm Prompt CGSE an toàn lấy công thức chạy cục bộ",
+        "points": 3.5
+      },
+      {
+        "criterion": "Bộ Checklist đủ 12 tiêu chí across 4 nhóm (Shadow AI/Zero Data Retention, Prompt Injection, Macro .xlsm/MOTW, AI Bias/FPR/OOD Human-in-the-Loop)",
+        "points": 3.0
+      }
+    ],
+    "sourceFile": "practices/TH-SEC03.md"
+  }
+]

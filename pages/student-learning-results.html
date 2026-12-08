@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kết quả học tập • TinHocPortal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script src="../js/theme.js"></script>
+  <script src="../js/icons.js" defer></script>
+  <script src="../js/store.js" defer></script>
+  <script src="../js/deep-cs.js" defer></script>
+  <script src="../js/auth.js" defer></script>
+  <script src="../js/app-student.js" defer></script>
+  <script src="../js/app-portal.js" defer></script>
+  <script src="../js/results.js" defer></script>
+</head>
+<body data-role="student">
+<!-- SHELL:student — sửa qua design/snippet-shells.html -->
+<div class="app-shell">
+  <aside class="sidebar">
+    <nav class="sidebar__nav" aria-label="Điều hướng sinh viên">
+      <a class="nav-item" href="student-dashboard.html"><span class="nav-item__dot"></span><span class="nav-item__label">Tổng quan</span></a>
+      <a class="nav-item" href="student-lesson-view.html#state-chapter-list"><span class="nav-item__dot"></span><span class="nav-item__label">Bài giảng</span></a>
+      <a class="nav-item" href="student-my-assignments.html"><span class="nav-item__dot"></span><span class="nav-item__label">Bài tập</span></a>
+      <a class="nav-item" href="student-quiz-list.html"><span class="nav-item__dot"></span><span class="nav-item__label">Kiểm tra</span></a>
+      <a class="nav-item nav-item--active" href="student-learning-results.html" aria-current="page"><span class="nav-item__dot"></span><span class="nav-item__label">Kết quả</span></a>
+    </nav>
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar">
+      <div class="topbar__brand">
+        <a class="logo logo--sm" href="../index.html">
+          <span class="logo__mark">TH</span>
+          <span class="logo__name">TinHocPortal</span>
+        </a>
+      </div>
+      <div class="topbar__context">
+        <span class="topbar__course">CSE122 • Tin học đại cương</span>
+        <div class="topbar__rail">
+          <span class="mono" data-only-mode="standard">CHƯƠNG 1/5 • KẾT QUẢ HỌC TẬP</span>
+          <span class="mono" data-only-mode="ocean">TẦNG 1 • NHẬT KÝ LẶN 200M</span>
+          <span class="topbar__rail-sep" aria-hidden="true"></span>
+          <span><b class="mono-sky">26%</b> • 8/31 bài</span>
+        </div>
+      </div>
+      <div class="topbar__account">
+        <a class="topbar__user" href="#account-menu" aria-haspopup="true">
+          <span class="avatar">A</span>
+          <span class="topbar__name">Nguyễn Minh An</span>
+          <span class="topbar__chevron" aria-hidden="true">▼</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="main" class="page-content">
+      <!-- D28 • student_learning_results (Thiết kế mới) -->
+      <div class="page-default stack" style="gap: var(--sp-5);">
+        <div class="page-head__row">
+          <div class="stack" style="gap: var(--sp-2);">
+            <p class="page-head__eyebrow">Điểm số &amp; đánh giá năng lực</p>
+            <h1 class="page-title">Kết quả học tập</h1>
+            <p class="page-sub">Theo dõi điểm từng bài thực hành, bài kiểm tra, nhận xét giảng viên và mục tiêu cần hoàn thành.</p>
+          </div>
+          <div class="page-head__actions">
+            <a class="btn btn--secondary" href="student-my-assignments.html">Bài tập của tôi</a>
+            <a class="btn btn--primary" href="student-quiz-list.html">Trung tâm kiểm tra</a>
+          </div>
+        </div>
+
+        <!-- Hero tổng kết điểm -->
+        <section class="results-banner" aria-label="Tổng quan kết quả học tập">
+          <div class="results-banner__copy">
+            <span class="badge badge--success">XẾP LOẠI GIỎI • HỌC KỲ HIỆN TẠI</span>
+            <h2 class="results-banner__title">Tiến độ ổn định ở Chương 1 — Tin học văn phòng</h2>
+            <p class="results-banner__desc">Điểm trung bình của bạn tăng <strong>+0.4 điểm</strong> so với tuần trước. Hoàn thành bài thực hành <strong>TH-E03</strong> và đạt <strong>Kiểm tra chương 1</strong> (≥ 7/10) để mở khóa Chương 2.</p>
+            <div class="results-banner__chips">
+              <span class="editor-chip">Word: 9.0/10</span>
+              <span class="editor-chip">Excel: 8.2/10</span>
+              <span class="editor-chip">Trắc nghiệm: 8.0/10</span>
+            </div>
+          </div>
+          <div class="results-gauge" role="img" aria-label="Điểm trung bình 8.6 trên 10">
+            <svg class="results-gauge__svg" viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="results-gauge__bg" cx="60" cy="60" r="50"></circle>
+              <circle class="results-gauge__fill" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="43.98"></circle>
+            </svg>
+            <div class="results-gauge__center">
+              <span class="results-gauge__value mono">8.6</span>
+              <span class="results-gauge__label">/ 10 điểm</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4 chỉ số chính -->
+        <section class="grid grid--4" aria-label="Tóm tắt số liệu kết quả">
+          <article class="stat-card stat-card--panel">
+            <div class="stat-card__label-row"><span>Điểm trung bình</span><span class="stat-dot stat-dot--teal" aria-hidden="true"></span></div>
+            <p class="stat-card__value">8.6</p>
+            <p class="stat-card__meta">Tăng 0.4 so với tuần trước</p>
+          </article>
+          <article class="stat-card stat-card--panel">
+            <div class="stat-card__label-row"><span>Bài đã có điểm</span><span class="stat-dot stat-dot--success" aria-hidden="true"></span></div>
+            <p class="stat-card__value">04</p>
+            <p class="stat-card__meta">3 thực hành • 1 trắc nghiệm</p>
+          </article>
+          <article class="stat-card stat-card--panel">
+            <div class="stat-card__label-row"><span>Cần hoàn thành</span><span class="stat-dot stat-dot--warning" aria-hidden="true"></span></div>
+            <p class="stat-card__value">02</p>
+            <p class="stat-card__meta">TH-E03 và Kiểm tra Ch.1</p>
+          </article>
+          <article class="stat-card stat-card--panel">
+            <div class="stat-card__label-row"><span>Tiến độ bài giảng</span><span class="stat-dot stat-dot--sky" aria-hidden="true"></span></div>
+            <p class="stat-card__value">26%</p>
+            <p class="stat-card__meta">8/31 bài đã hoàn thành</p>
+          </article>
+        </section>
+
+        <!-- Nhật ký ôn tập và các chủ đề cần củng cố -->
+        <section id="deepcs-divelog-panel" class="divelog-panel" aria-label="Nhật ký ôn tập và các chủ đề cần củng cố"></section>
+
+        <!-- Bảng điểm & Bộ lọc tương tác -->
+        <section class="card stack" style="gap: var(--sp-4);" aria-labelledby="results-table-title">
+          <div class="results-toolbar">
+            <div class="section-heading">
+              <h2 id="results-table-title" class="section-heading__title">Chi tiết điểm từng bài</h2>
+              <p class="section-heading__desc">Lọc theo loại bài tập hoặc tìm theo mã bài, phần mềm và nhận xét.</p>
+            </div>
+            <div class="field results-toolbar__search">
+              <label class="sr-only" for="results-search">Tìm kiếm bài làm</label>
+              <input class="field__input" id="results-search" type="search" placeholder="Tìm mã bài, tên bài hoặc phần mềm...">
+            </div>
+          </div>
+
+          <div class="filter-row results-tabs" role="group" aria-label="Lọc kết quả theo nhóm">
+            <button class="btn btn--secondary btn--sm is-on" type="button" data-result-filter="all" aria-pressed="true">Tất cả (6)</button>
+            <button class="btn btn--secondary btn--sm" type="button" data-result-filter="practice" aria-pressed="false">Thực hành (4)</button>
+            <button class="btn btn--secondary btn--sm" type="button" data-result-filter="quiz" aria-pressed="false">Kiểm tra (2)</button>
+            <button class="btn btn--secondary btn--sm" type="button" data-result-filter="todo" aria-pressed="false">Cần hoàn thành (2)</button>
+          </div>
+
+          <div id="results-list-body" class="results-list"></div>
+
+          <div id="results-empty" class="empty-state" hidden>
+            <p class="empty-state__title">Không tìm thấy bài phù hợp</p>
+            <p class="empty-state__desc">Thử xóa từ khóa tìm kiếm hoặc chọn tab "Tất cả".</p>
+          </div>
+        </section>
+
+        <!-- Năng lực theo chủ đề + Lịch sử chấm bài -->
+        <div class="result-grid">
+          <section class="card stack" style="gap: var(--sp-4);" aria-labelledby="competency-title">
+            <div class="section-heading">
+              <h2 id="competency-title" class="section-heading__title">Năng lực theo nhóm kỹ năng</h2>
+              <p class="section-heading__desc">Tổng hợp từ bài thực hành đã chấm và bài trắc nghiệm Chương 1.</p>
+            </div>
+            <div class="stack" style="gap: var(--sp-3);">
+              <div class="prog-row">
+                <div class="prog-row__head"><span>Word • Soạn thảo &amp; Mail Merge</span><span class="prog-row__value value--sky">9.0 / 10</span></div>
+                <div class="prog-row__track"><span class="prog-row__fill prog-row__fill--sky" style="width: 90%;"></span></div>
+              </div>
+              <div class="prog-row">
+                <div class="prog-row__head"><span>Excel • Công thức &amp; Xử lý dữ liệu</span><span class="prog-row__value value--teal">8.2 / 10</span></div>
+                <div class="prog-row__track"><span class="prog-row__fill prog-row__fill--teal" style="width: 82%;"></span></div>
+              </div>
+              <div class="prog-row">
+                <div class="prog-row__head"><span>PowerPoint • Bố cục &amp; Trình chiếu</span><span class="prog-row__value value--blue">8.5 / 10</span></div>
+                <div class="prog-row__track"><span class="prog-row__fill prog-row__fill--blue" style="width: 85%;"></span></div>
+              </div>
+              <div class="prog-row">
+                <div class="prog-row__head"><span>Kiến thức lý thuyết Chương 1</span><span class="prog-row__value value--purple">8.0 / 10</span></div>
+                <div class="prog-row__track"><span class="prog-row__fill prog-row__fill--purple" style="width: 80%;"></span></div>
+              </div>
+            </div>
+            <div class="alert alert--info" role="note">
+              <p class="alert__title">Gợi ý cải thiện tuần này</p>
+              <p class="alert__desc">Tập trung hoàn thiện phần biểu đồ trong Excel (TH-E03) và ôn kỹ bước <strong>Preview Results</strong> trước khi làm Kiểm tra cuối chương 1.</p>
+            </div>
+          </section>
+
+          <aside class="card stack" style="gap: var(--sp-4);" aria-labelledby="history-title">
+            <div class="section-heading">
+              <h2 id="history-title" class="section-heading__title">Lịch sử nộp &amp; chấm gần nhất</h2>
+              <p class="section-heading__desc">Cập nhật tự động theo trạng thái phản hồi của giảng viên.</p>
+            </div>
+            <div class="timeline">
+              <div class="timeline__item timeline__item--done">
+                <span class="timeline__num" aria-hidden="true">01</span>
+                <div>
+                  <p class="timeline__title">TH-W02 hoàn thành • 9.0/10</p>
+                  <p class="timeline__meta">23/11/2026 • 14:18 • GV Trần Thu Hà</p>
+                </div>
+              </div>
+              <div class="timeline__item">
+                <span class="timeline__num" aria-hidden="true">02</span>
+                <div>
+                  <p class="timeline__title">Giảng viên tiếp nhận chấm TH-W02</p>
+                  <p class="timeline__meta">23/11/2026 • 13:55</p>
+                </div>
+              </div>
+              <div class="timeline__item timeline__item--done">
+                <span class="timeline__num" aria-hidden="true">03</span>
+                <div>
+                  <p class="timeline__title">Nộp bài thực hành TH-W02 (5/5 bước)</p>
+                  <p class="timeline__meta">23/11/2026 • 09:42 • Mã SUB-023</p>
+                </div>
+              </div>
+              <div class="timeline__item timeline__item--done">
+                <span class="timeline__num" aria-hidden="true">04</span>
+                <div>
+                  <p class="timeline__title">Kiểm tra Ch.1 (Lần 01) • 8.0/10</p>
+                  <p class="timeline__meta">20/11/2026 • 20:15</p>
+                </div>
+              </div>
+            </div>
+            <a class="btn btn--secondary w-full" href="student-submission-result.html">Xem chi tiết bài nộp TH-W02</a>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Menu tài khoản -->
+<div id="account-menu" class="overlay overlay--menu">
+  <a class="overlay__backdrop" href="#" aria-label="Đóng menu tài khoản"></a>
+  <div class="account-menu" role="dialog" aria-label="Menu tài khoản Nguyễn Minh An">
+    <div class="account-menu__head">
+      <div>
+        <p class="account-menu__name">Nguyễn Minh An</p>
+        <p class="account-menu__meta">Sinh viên • CSE122.01</p>
+        <p class="account-menu__meta">minhan@example.com</p>
+      </div>
+      <a class="account-menu__close" href="#" aria-label="Đóng menu tài khoản">×</a>
+    </div>
+    <div class="account-menu__sep" role="separator"></div>
+    <a class="account-menu__item" href="profile.html">Hồ sơ cá nhân</a>
+    <a class="account-menu__item" href="settings.html">Cài đặt trải nghiệm</a>
+    <a class="account-menu__item" href="student-account.html">Trợ giúp</a>
+    <div class="account-menu__sep" role="separator"></div>
+    <a class="account-menu__item account-menu__item--danger" href="#logout-confirm">Đăng xuất</a>
+  </div>
+</div>
+
+<!-- Xác nhận đăng xuất -->
+<div id="logout-confirm" class="overlay">
+  <a class="overlay__backdrop" href="#" aria-label="Đóng hộp thoại"></a>
+  <div class="modal modal--logout" role="dialog" aria-modal="true" aria-labelledby="logout-title">
+    <div class="modal__head">
+      <h2 id="logout-title" class="modal__title">Đăng xuất khỏi tài khoản?</h2>
+      <p class="modal__name">Nguyễn Minh An • Sinh viên</p>
+      <p class="modal__text">Hãy lưu bài đang làm trước khi đăng xuất.</p>
+    </div>
+    <div class="modal__actions modal__actions--column">
+      <a class="btn btn--primary w-full" href="login.html">Đăng xuất</a>
+      <a class="btn btn--secondary w-full" href="#">Ở lại</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

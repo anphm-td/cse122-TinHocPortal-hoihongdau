@@ -1,17 +1,15 @@
-TinHocPortal • Ocean Depth Edition (CSE122) – Figma Design Link
-================================================================
-Link chính thức (Đầy đủ 8 trang THP • 00 Start → THP • 07 Mobile, theme 5 Tầng Đại Dương):
-https://www.figma.com/design/bE93oOqqljnVJDKraiF8Tc/tinhoc--Copy---Copy-
+Figma: TinHocPortal (final)
+URL: https://www.figma.com/design/WfhwBY0ihyqa9XG7y4GZEz/TinHocPortal--final-
+File key: WfhwBY0ihyqa9XG7y4GZEz
+Cập nhật: 2026-12-02
 
-Danh sách các trang đã đồng bộ Ocean Depth Edition:
-- THP • 00 Start (Bìa dự án & Tổng quan)
-- THP • 01 Foundations (Màu sắc, Typography & Component kit)
-- THP • 02 Desktop • Shared (9 màn hình: index, login, register, forgot-password, profile, settings, notifications, 403, 404 – có ảnh đại dương & Glassmorphism)
-- THP • 03 Desktop • Guest (3 màn hình: course-overview, practice-preview, topic-feedback)
-- THP • 04 Desktop • Student (5 màn hình: dashboard, lesson-view, practice-do, quiz, submission-result)
-- THP • 05 Desktop • Teacher (5 màn hình: dashboard, practice-manage, lesson-manage, grading, analysis)
-- THP • 06 Desktop • Admin (3 màn hình: dashboard, user-management, curriculum-config)
-- THP • 07 Mobile (Bản Responsive Mobile đầy đủ)
+Canvas chính:
+- 12:31 THP • 01 Foundations — màu, typography, component (12:82, 12:128)
+- 12:32 THP • 02 Desktop • Shared — D01–D09 + D41–D43 + modal tài khoản
+- 12:33 THP • 03 Desktop • Guest — D10–D12
+- 12:34 THP • 04 Desktop • Student — D13–D17, D26–D35, D46
+- 12:35 THP • 05 Desktop • Teacher — D18–D22, D36–D40
+- 12:36 THP • 06 Desktop • Admin — D23–D25, D44–D45
+- 12:37 THP • 07 Mobile — M01–M07 (chuẩn responsive.css)
 
-Lưu ý trước khi nộp lên LMS:
-- Mở link Figma trên trình duyệt → Bấm nút Share → Đổi quyền thành "Anyone with the link can view".
+Bảng frame ↔ tệp pages/ xem docs/screen-list.md.

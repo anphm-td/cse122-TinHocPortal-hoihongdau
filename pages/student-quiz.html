@@ -1,191 +1,304 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Minigame Câu Cá Đánh Boss Chương 1 – TinHocPortal (CSE122)</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/student-quiz.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiểm tra cuối chương 1 • TinHocPortal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script src="../js/theme.js"></script>
+  <script src="../js/icons.js" defer></script>
+  <script src="../js/store.js" defer></script>
+  <script src="../js/deep-cs.js" defer></script>
+  <script src="../js/auth.js" defer></script>
+  <script src="../js/app-student.js" defer></script>
+  <script src="../js/app-portal.js" defer></script>
 </head>
-<body>
-  <div class="app-shell">
-    <!-- Sidebar Sinh viên -->
-    <aside class="sidebar" id="sidebar">
-      <div>
-        <a href="../index.html" class="brand">
-          <div class="brand-mark">TH</div>
-          <div class="brand-name">TinHocPortal</div>
-        </a>
-        <div class="role-badge">🎣 SINH VIÊN • ĐẤU BOSS</div>
+<body data-role="student" class="classroom-mode">
+<!-- SHELL:classroom — bố cục phòng học tập trung Udacity Classroom -->
+<div class="cr-shell">
+  <header class="cr-topbar">
+    <div class="cr-topbar__left">
+      <a class="logo logo--sm" href="../index.html">
+        <span class="logo__mark" aria-hidden="true">TH</span>
+        <span class="logo__name">TinHocPortal</span>
+      </a>
+      <button type="button" class="cr-toggle-btn cr-toggle-btn--icon" id="cr-drawer-toggle" aria-expanded="true" aria-controls="cr-drawer" aria-label="Ẩn hoặc hiện mục lục" title="Mục lục">
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="3.5" width="15" height="13" rx="2.5"/>
+          <line x1="7.5" y1="3.5" x2="7.5" y2="16.5"/>
+        </svg>
+      </button>
+    </div>
+    <nav class="cr-nav" aria-label="Điều hướng học tập">
+      <a class="cr-nav__link" href="student-dashboard.html">Tổng quan</a>
+      <a class="cr-nav__link" href="student-my-assignments.html">Bài tập</a>
+      <a class="cr-nav__link cr-nav__link--active" href="student-quiz-list.html" aria-current="page">Kiểm tra</a>
+      <a class="cr-nav__link" href="student-learning-results.html">Kết quả</a>
+    </nav>
+    <div class="cr-topbar__account">
+      <a class="topbar__user" href="#account-menu" aria-haspopup="true">
+        <span class="avatar">A</span>
+        <span class="topbar__name">Nguyễn Minh An</span>
+      </a>
+    </div>
+  </header>
 
-        <nav class="nav-list" aria-label="Điều hướng Sinh viên">
-          <a class="nav-item" href="student-dashboard.html"><span class="nav-dot"></span>Tổng quan</a>
-          <a class="nav-item active" href="student-quiz.html"><span class="nav-dot"></span>Đấu Boss Chương 1</a>
-          <a class="nav-item" href="../index.html"><span class="nav-dot"></span>Trang giới thiệu</a>
-        </nav>
+  <div class="cr-body">
+    <aside class="cr-drawer" id="cr-drawer" aria-label="Mục lục khóa học">
+      <div class="cr-drawer__head" id="cr-drawer-head">
+        <p class="cr-drawer__course">CSE122 • Tin học đại cương</p>
+        <div class="cr-drawer__prog">
+          <div class="cr-drawer__prog-track">
+            <span class="cr-drawer__prog-fill" id="cr-drawer-prog-fill" style="width: 26%;"></span>
+          </div>
+          <span class="cr-drawer__prog-label mono" id="cr-drawer-prog-label">22% • 8/37 bài</span>
+        </div>
       </div>
-
-      <div class="sidebar-footer">
-        <a class="util-link" href="student-dashboard.html">← Về bảng điều khiển</a>
+      <nav id="cr-curriculum-accordion" class="cr-accordion" aria-label="Danh sách 5 chương học"></nav>
+      <div class="cr-drawer__foot">
+        <a class="cr-drawer__back" href="student-quiz-list.html">Trung tâm kiểm tra</a>
       </div>
     </aside>
 
-    <!-- Main Area -->
-    <div class="main-area">
-      <header class="topbar">
-        <div style="display:flex; align-items:center; gap:12px;">
-          <button class="menu-toggle" id="menuToggle" type="button">☰ Menu</button>
-          <span style="font-size:0.86rem; color:var(--text-secondary);">CSE122 • Chương 1 • <strong style="color:#38bdf8;">Tầng Mặt Trời (0m – 200m)</strong></span>
-        </div>
-        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-          <span class="mono" id="timerBadge" style="font-size:0.84rem; color:#7dd3fc; background:var(--bg-card); border:1px solid var(--border); padding:7px 12px; border-radius:9px;">⏱️ 00:00</span>
-          <button class="btn btn-outline" id="soundToggleBtn" type="button">🔊 Âm thanh: Bật</button>
-          <button class="btn btn-outline" id="restartBtn" type="button">🔄 Câu lại</button>
-          <button class="btn btn-primary" id="finishEarlyBtn" type="button">Nộp bài &amp; Chấm bậc</button>
-        </div>
-      </header>
+    <main id="main" class="cr-main">
 
-      <main class="content">
-        <div class="page-head">
-          <div>
-            <div class="eyebrow">MINIGAME ĐÁNH BOSS CUỐI CHƯƠNG 1 • 20 CÂU TRẮC NGHIỆM</div>
-            <h1>🎣 Câu Cá Mập Trắng Lớn – Hệ điều hành &amp; Tin học cơ bản</h1>
-            <p>Mỗi câu trả lời đúng sẽ kéo <strong>Cá Mập Trắng Lớn</strong> lên gần mặt nước. Đạt <strong>trên 40% (&ge; 9/20 câu)</strong> để qua Chương 2!</p>
-          </div>
-        </div>
+      <!-- D32 • Trước khi kiểm tra -->
+      <div id="state-before" class="state">
+        <div class="cr-stage stack" style="gap: var(--sp-4);">
+          <p class="page-head__eyebrow">Kiểm tra cuối chương 1</p>
+          <h1 class="page-title">Bạn đã sẵn sàng kiểm tra?</h1>
+          <p class="page-sub">Tin học văn phòng • Kiểm tra đánh giá năng lực cuối chương</p>
 
-        <!-- FISHING MINIGAME ARENA -->
-        <section class="fishing-arena" id="fishingArena" aria-label="Khu vực minigame câu cá đánh Boss">
-          <div class="sky-strip">
-            <div class="boat-wrap">
-              <span class="boat-icon">⛵</span>
-              <div>
-                <div>Tàu Nghiên Cứu TinHocPortal</div>
-                <div class="mono" style="font-size:0.74rem; opacity:0.8;">Tầng 1 • Mặt Trời (0m – 200m)</div>
-              </div>
-            </div>
-            <div class="mono" style="font-size:0.8rem; font-weight:700;">Mục tiêu: Kéo Boss lên mặt nước (&gt; 40%)</div>
+          <div class="grid grid--3">
+            <article class="card stack" style="gap: var(--sp-1);">
+              <h2 class="shortcut-card__title" style="font-size: var(--fs-lg); line-height: var(--lh-lg);">10 câu trắc nghiệm</h2>
+              <p class="stat-card__meta">Mỗi câu có một đáp án đúng</p>
+            </article>
+            <article class="card stack" style="gap: var(--sp-1);">
+              <h2 class="shortcut-card__title" style="font-size: var(--fs-lg); line-height: var(--lh-lg);">15 phút mỗi lần làm</h2>
+              <p class="stat-card__meta">Hết giờ sẽ lưu các đáp án đã chọn</p>
+            </article>
+            <article class="card stack" style="gap: var(--sp-1);">
+              <h2 class="shortcut-card__title" style="font-size: var(--fs-lg); line-height: var(--lh-lg);">Đạt từ 7/10 điểm</h2>
+              <p class="stat-card__meta">Đủ điều kiện mở chương 2</p>
+            </article>
           </div>
 
-          <div class="water-surface"></div>
+          <section class="state-panel">
+            <h2 class="state-panel__title">Cách làm và cách tính điểm</h2>
+            <p class="state-panel__body">1. Chọn một đáp án cho mỗi câu; câu đúng được 1 điểm.
+2. Có thể xem lại các câu trước khi nộp. Câu bỏ trống được 0 điểm.
+3. Hết thời gian, hệ thống kết thúc lần làm và lưu đáp án.
+4. Chưa đạt? Ôn lại bài rồi làm lại; lịch sử các lần làm được giữ.</p>
+            <p class="state-panel__note">Lần làm tiếp theo: 02 • Không giới hạn số lần luyện tập.</p>
+          </section>
 
-          <div class="underwater-stage">
-            <div class="sun-rays"></div>
-            <div class="bubbles-layer" id="bubblesLayer"></div>
-            <span class="ambient-fish" style="top:32px; animation-delay:-2s;">🐠</span>
-            <span class="ambient-fish" style="top:138px; animation-delay:-9s; font-size:1rem;">🐟</span>
+          <section class="state-panel">
+            <h2 class="state-panel__title">Điều kiện mở khóa chương tiếp theo</h2>
+            <p class="state-panel__body">Đạt tối thiểu 7/10 điểm để hoàn thành Chương 1 và mở khóa Chương 2 • Hệ điều hành &amp; Máy tính. Nếu chưa đạt, bạn có thể xem giải thích chi tiết, ôn lại bài giảng rồi làm lại; các bài đã hoàn thành vẫn được giữ nguyên.</p>
+          </section>
 
-            <div class="depth-guides mono" style="position:relative; z-index:2;">
-              <span>0m • Mặt nước (Chinh phục)</span>
-              <span>100m • Vùng giằng co</span>
-              <span>200m • Đáy Tầng Mặt Trời</span>
-            </div>
-
-            <div class="fishing-lane" id="fishingLane">
-              <div class="fishing-line" id="fishingLine" style="height: 170px;"></div>
-              <div class="boss-fish" id="bossFish" style="top: 135px;">
-                <div class="boss-speech" id="bossSpeech">"Thử kéo ta lên xem nào!"</div>
-                <span class="boss-emoji">🦈</span>
-                <span class="boss-tag mono">Cá Mập Trắng • <span id="fishDepthText">200m</span></span>
-              </div>
-            </div>
-
-            <div class="arena-hud" style="position:relative; z-index:2;">
-              <div class="hud-box">
-                <div class="hud-label">Điểm kéo cần hiện tại</div>
-                <div class="hud-val mono" id="hudScoreText">0 / 20 (0%)</div>
-              </div>
-              <div class="hud-box">
-                <div class="hud-label">Chuỗi kéo liên tiếp</div>
-                <div class="hud-val mono" id="hudStreakText" style="color:#38bdf8;">0 câu liên tiếp</div>
-              </div>
-            </div>
+          <div class="state-panel__actions">
+            <a class="btn btn--secondary" href="student-lesson-view.html">Ôn lại bài trước</a>
+            <a class="btn btn--primary" href="#">Bắt đầu kiểm tra</a>
           </div>
-
-          <div class="meter-bar-strip">
-            <div class="meter-head">
-              <span id="meterStatusText">Cần &gt; 40% (từ 9/20 câu đúng) để kéo Cá Mập lên và qua Chương 2</span>
-              <span class="mono" style="color:#fde047;">Vạch vàng = 40%</span>
-            </div>
-            <div class="meter-track">
-              <div class="meter-fill" id="meterFill" style="width: 0%;"></div>
-              <div class="pass-marker"></div>
-              <span class="pass-marker-label mono">40%</span>
-            </div>
-          </div>
-        </section>
-
-        <!-- QUIZ & QUESTION NAV -->
-        <section class="quiz-grid">
-          <div class="card">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
-              <span class="q-badge mono" id="qBadge" style="margin-bottom:0;">CÂU 1 / 20 • TẦNG MẶT TRỜI</span>
-              <button class="btn skill-btn" id="sonar5050Btn" type="button" style="padding:6px 12px; font-size:0.78rem;">📡 Phao Sonar 50/50 (còn 2)</button>
-            </div>
-            <h2 class="q-title" id="qTitle">Đang tải câu hỏi...</h2>
-
-            <div class="options-list" id="optionsList"></div>
-            <div class="explain-box" id="explainBox"></div>
-
-            <div class="q-actions">
-              <button class="btn btn-outline" id="prevBtn" type="button">← Câu trước</button>
-              <button class="btn btn-primary" id="nextBtn" type="button">Câu tiếp theo →</button>
-            </div>
-          </div>
-
-          <aside class="card">
-            <h3 style="font-size:1rem;">Danh sách 20 câu hỏi</h3>
-            <p style="font-size:0.78rem; color:var(--text-secondary); margin-top:2px;">Xanh: kéo đúng • Đỏ: cần xem giải thích</p>
-
-            <div class="q-num-grid" id="qNumGrid"></div>
-
-            <h3 style="font-size:0.94rem; margin-top:6px;">Thang 4 bậc vượt Chương 1 (&gt; 40%)</h3>
-            <div class="tier-table">
-              <div class="tier-row" style="--t-col:#facc15;"><span>🏆 Xuất sắc</span><span class="mono">90% – 100% (18–20 câu)</span></div>
-              <div class="tier-row" style="--t-col:#38bdf8;"><span>🦈 Hoàn hảo</span><span class="mono">75% – 85% (15–17 câu)</span></div>
-              <div class="tier-row" style="--t-col:#10b981;"><span>🎖️ Tốt</span><span class="mono">60% – 70% (12–14 câu)</span></div>
-              <div class="tier-row" style="--t-col:#a78bfa;"><span>✅ Hoàn thành</span><span class="mono">45% – 55% (9–11 câu)</span></div>
-              <div class="tier-row" style="--t-col:#f43f5e;"><span>🌊 Chưa đạt</span><span class="mono">&le; 40% (0–8 câu)</span></div>
-            </div>
-          </aside>
-        </section>
-      </main>
-    </div>
-  </div>
-
-  <!-- RESULT MODAL -->
-  <div class="modal-backdrop" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="resTitle">
-    <div class="result-modal">
-      <div class="result-icon" id="resIcon">🏆</div>
-      <h2 id="resTitle">Kết quả trận Câu Boss Chương 1</h2>
-      <div class="rank-pill" id="resRankPill">Bậc: Xuất sắc</div>
-      <p id="resDesc" style="font-size:0.9rem; color:var(--text-secondary);"></p>
-
-      <div class="result-stats">
-        <div class="r-stat">
-          <strong class="mono" id="resCorrect">0/20</strong>
-          <span>Số câu đúng</span>
-        </div>
-        <div class="r-stat">
-          <strong class="mono" id="resPercent">0%</strong>
-          <span>Tỉ lệ đạt</span>
-        </div>
-        <div class="r-stat">
-          <strong id="resStatus">Qua Chương 2</strong>
-          <span>Trạng thái</span>
+          <p><a class="text-secondary" href="#">Về bài kiểm tra</a></p>
         </div>
       </div>
 
-      <div class="result-actions">
-        <button class="btn btn-outline" id="modalReviewBtn" type="button">Xem lại 20 câu</button>
-        <button class="btn btn-outline" id="modalRetryBtn" type="button">🔄 Câu lại</button>
-        <a class="btn btn-success" id="unlockNextBtn" href="student-dashboard.html">Mở khóa Chương 2 →</a>
+      <!-- D33 • Kết quả kiểm tra (chưa đạt) -->
+      <div id="state-result" class="state">
+        <div class="cr-stage stack" style="gap: var(--sp-4);">
+          <p class="page-head__eyebrow">Kết quả kiểm tra • Lần 02</p>
+          <h1 class="page-title">Bạn cần thêm một chút ôn tập</h1>
+          <p class="page-sub">Chương 1 • Tin học văn phòng • Chưa đạt mức 7/10</p>
+
+          <div class="grid grid--3">
+            <article class="card stack" style="gap: var(--sp-1);">
+              <h2 class="shortcut-card__title" style="font-size: var(--fs-lg); line-height: var(--lh-lg);">6/10 điểm</h2>
+              <p class="stat-card__meta">6 câu đúng • 4 câu chưa đúng</p>
+            </article>
+            <article class="card stack" style="gap: var(--sp-1);">
+              <h2 class="shortcut-card__title" style="font-size: var(--fs-lg); line-height: var(--lh-lg);">Mức đạt: 7/10</h2>
+              <p class="stat-card__meta">Còn thiếu 1 câu đúng để đạt</p>
+            </article>
+            <article class="card stack" style="gap: var(--sp-1);">
+              <h2 class="shortcut-card__title" style="font-size: var(--fs-lg); line-height: var(--lh-lg);">Chương 2: Chưa mở</h2>
+              <p class="stat-card__meta">Ôn lại rồi thử sức thêm lần nữa</p>
+            </article>
+          </div>
+
+          <section class="state-panel">
+            <h2 class="state-panel__title">Nội dung nên ôn lại</h2>
+            <p class="state-panel__body">Câu 10 • Trước khi hoàn tất Mail Merge, thao tác nào giúp kiểm tra dữ liệu?
+Bạn chọn A: Finish &amp; Merge ngay.
+Đáp án đúng B: Preview Results.</p>
+            <p class="state-panel__note">Preview Results giúp xem trước dữ liệu trên từng thư trước khi hoàn tất. Hãy kiểm tra tên người nhận và định dạng ở bước này.</p>
+            <div class="state-panel__actions">
+              <a class="btn btn--secondary" href="student-lesson-view.html">Ôn lại Mail Merge</a>
+              <a class="btn btn--primary" href="#">Làm lại kiểm tra</a>
+            </div>
+          </section>
+
+          <a class="btn btn--secondary" href="student-learning-results.html">Về kết quả học tập</a>
+          <p><a class="text-secondary" href="#">Về bài kiểm tra</a></p>
+        </div>
       </div>
+
+      <!-- D34 • Hết thời gian kiểm tra -->
+      <div id="state-timeup" class="state">
+        <div class="cr-stage state-hero">
+          <p class="page-head__eyebrow">Lần làm đã kết thúc</p>
+          <h1 class="page-title">Đã hết thời gian kiểm tra</h1>
+          <p class="page-sub">Các đáp án đã chọn được giữ lại; bạn không cần gửi lại.</p>
+          <div class="alert alert--error">
+            <p class="alert__title">Đã kết thúc sau 15 phút</p>
+            <p class="alert__text">Câu chưa trả lời được tính 0 điểm.</p>
+          </div>
+          <section class="state-panel">
+            <h2 class="state-panel__title">Không mất tiến độ học tập</h2>
+            <p class="state-panel__note">Kết quả của lần làm này được lưu trong lịch sử. Bạn có thể xem kết quả, đọc giải thích và ôn lại trước lần tiếp theo.</p>
+            <div class="state-panel__actions">
+              <a class="btn btn--primary" href="#state-result">Xem kết quả lần này</a>
+            </div>
+          </section>
+          <p><a class="text-secondary" href="#">Về bài kiểm tra</a></p>
+        </div>
+      </div>
+
+      <!-- D16 • student_quiz (Udacity Classroom Stage) -->
+      <div class="page-default cr-stage-wrap">
+        <div class="cr-stage stack" style="gap: var(--sp-5);">
+          <div class="stack" style="gap: var(--sp-2);">
+            <p class="page-head__eyebrow" data-only-mode="standard">Chương 1 • Tin học văn phòng</p>
+            <p class="page-head__eyebrow" data-only-mode="ocean">Tầng 1 • Mặt Trời (0–200m) • Thử thách cuối tầng</p>
+            <h1 class="page-title" data-only-mode="standard">Kiểm tra cuối chương 1</h1>
+            <h1 class="page-title" data-only-mode="ocean">Thử thách Tầng 1 • Cá Mập Trắng Lớn</h1>
+            <p class="page-sub">Câu 10/10 • Đã trả lời 10 câu • Kiểm tra lại trước khi nộp</p>
+          </div>
+
+          <div class="prog-row">
+            <div class="prog-row__head"><span>Tiến độ bài kiểm tra</span><span class="prog-row__value value--sky">100%</span></div>
+            <div class="prog-row__track"><span class="prog-row__fill prog-row__fill--sky" style="width: 100%;"></span></div>
+          </div>
+
+          <div class="quiz-layout">
+            <section class="quiz-card" aria-label="Câu hỏi kiểm tra">
+              <span class="badge badge--info">CÂU 10 • MỘT ĐÁP ÁN</span>
+              <h2 class="quiz-card__question">Trước khi hoàn tất Mail Merge, thao tác nào giúp kiểm tra dữ liệu trên từng thư?</h2>
+              <div class="answer-list">
+                <p class="answer answer--picked-wrong"><span class="answer__letter">A.</span> Chọn Finish &amp; Merge ngay</p>
+                <p class="answer"><span class="answer__letter">B.</span> Chọn Preview Results</p>
+                <p class="answer"><span class="answer__letter">C.</span> Đóng tệp dữ liệu Excel</p>
+                <p class="answer"><span class="answer__letter">D.</span> Xóa các Merge Field</p>
+              </div>
+              <div id="deepcs-quiz-calibration" class="calibration-bar" aria-label="Chọn mức độ tự tin cho câu trả lời"></div>
+              <div id="quiz-confirm-bar" class="row" style="justify-content: flex-end; gap: var(--sp-2);"></div>
+              <div class="alert alert--error" hidden>
+                <p class="alert__title">Chưa chính xác</p>
+                <p class="alert__text">Preview Results cho phép xem trước dữ liệu trên từng thư trước khi hoàn tất. Đáp án đúng là B.</p>
+              </div>
+              <div class="quiz-actions">
+                <a class="btn btn--secondary" href="student-lesson-view.html">Ôn lại bài</a>
+                <a class="btn btn--primary" href="#state-result">Nộp &amp; xem điểm</a>
+              </div>
+            </section>
+
+            <aside class="quiz-nav" aria-label="Theo dõi bài kiểm tra">
+              <div class="section-heading">
+                <h2 class="section-heading__title">Danh sách câu hỏi</h2>
+                <p class="qnum-legend">Xanh: đúng • Đỏ: cần xem lại</p>
+              </div>
+              <div class="qnum-grid" aria-label="Trạng thái từng câu">
+                <span class="qnum qnum--done">1</span>
+                <span class="qnum qnum--done">2</span>
+                <span class="qnum qnum--wrong">3</span>
+                <span class="qnum qnum--done">4</span>
+                <span class="qnum">5</span>
+                <span class="qnum">6</span>
+                <span class="qnum">7</span>
+                <span class="qnum">8</span>
+                <span class="qnum">9</span>
+                <span class="qnum qnum--current">10</span>
+              </div>
+              <div class="attempt-note">
+                <b>Lần làm: 02</b>
+                <span>Đã trả lời: 10/10 câu</span>
+                <span>Thời gian còn lại: <span class="mono-sky">12:48</span></span>
+                <a href="#state-before">Xem quy định kiểm tra</a>
+                <a href="#state-timeup">Mô phỏng hết giờ</a>
+              </div>
+              <section class="boss" data-only-mode="ocean" aria-label="Thử thách cuối tầng">
+                <p class="boss__eyebrow">THỬ THÁCH TẦNG 1 • MẶT TRỜI (0–200M)</p>
+                <div class="stack" style="gap: 4px;">
+                  <p class="boss__name">Cá Mập Trắng Lớn</p>
+                  <p class="boss__tier">Đạt ≥ 7/10 để mở khóa Tầng 2 • Chạng Vạng</p>
+                </div>
+                <div class="boss__hp-label"><span>ĐIỂM THỬ THÁCH</span><span><b>30</b> / 100</span></div>
+                <div class="prog-row__track"><span class="prog-row__fill prog-row__fill--sky" style="width: 30%;"></span></div>
+                <p class="boss__note">Mỗi câu trả lời đúng giảm 10 điểm thử thách. Hoàn thành ≥ 7/10 để mở khóa tầng tiếp theo; làm lại bất cứ lúc nào mà không mất tiến độ.</p>
+              </section>
+              <section id="standard-quiz-gate" class="card stack" style="gap: var(--sp-2);" data-only-mode="standard" aria-label="Tiêu chuẩn đạt chương">
+                <p class="page-head__eyebrow">TIÊU CHUẨN ĐẠT CHƯƠNG 1</p>
+                <p style="font-weight: 600;">Mức đạt: 7 / 10 điểm</p>
+                <p class="text-secondary" style="font-size: var(--fs-sm);">Hoàn thành ≥ 7/10 điểm để mở khóa Chương 2 • Hệ điều hành &amp; Máy tính. Không giới hạn số lần làm lại.</p>
+              </section>
+            </aside>
+          </div>
+        </div>
+
+        <footer class="cr-footer">
+          <a class="btn btn--secondary" id="cr-prev-btn" href="student-practice-do.html">Bài trước</a>
+          <span class="cr-footer__meta" id="cr-footer-meta">Kiểm tra đánh giá</span>
+          <a class="btn btn--primary" id="cr-next-btn" href="student-learning-results.html">Bài tiếp theo</a>
+        </footer>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- Menu tài khoản -->
+<div id="account-menu" class="overlay overlay--menu">
+  <a class="overlay__backdrop" href="#" aria-label="Đóng menu tài khoản"></a>
+  <div class="account-menu" role="dialog" aria-label="Menu tài khoản Nguyễn Minh An">
+    <div class="account-menu__head">
+      <div>
+        <p class="account-menu__name">Nguyễn Minh An</p>
+        <p class="account-menu__meta">Sinh viên • CSE122.01</p>
+        <p class="account-menu__meta">minhan@example.com</p>
+      </div>
+      <a class="account-menu__close" href="#" aria-label="Đóng menu tài khoản">×</a>
+    </div>
+    <div class="account-menu__sep" role="separator"></div>
+    <a class="account-menu__item" href="profile.html">Hồ sơ cá nhân</a>
+    <a class="account-menu__item" href="settings.html">Cài đặt trải nghiệm</a>
+    <a class="account-menu__item" href="student-account.html">Trợ giúp</a>
+    <div class="account-menu__sep" role="separator"></div>
+    <a class="account-menu__item account-menu__item--danger" href="#logout-confirm">Đăng xuất</a>
+  </div>
+</div>
+
+<!-- Xác nhận đăng xuất -->
+<div id="logout-confirm" class="overlay">
+  <a class="overlay__backdrop" href="#" aria-label="Đóng hộp thoại"></a>
+  <div class="modal modal--logout" role="dialog" aria-modal="true" aria-labelledby="logout-title">
+    <div class="modal__head">
+      <h2 id="logout-title" class="modal__title">Đăng xuất khỏi tài khoản?</h2>
+      <p class="modal__name">Nguyễn Minh An • Sinh viên</p>
+      <p class="modal__text">Hãy lưu bài đang làm trước khi đăng xuất.</p>
+    </div>
+    <div class="modal__actions modal__actions--column">
+      <a class="btn btn--primary w-full" href="login.html">Đăng xuất</a>
+      <a class="btn btn--secondary w-full" href="#">Ở lại</a>
     </div>
   </div>
+</div>
 
-  <script src="../js/modules/student-quiz.js"></script>
+<div id="deepcs-modal-host"></div>
 </body>
 </html>

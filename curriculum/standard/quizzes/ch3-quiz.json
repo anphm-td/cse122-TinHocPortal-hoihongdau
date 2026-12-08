@@ -1,0 +1,342 @@
+{
+  "id": "quiz-ch3",
+  "chapterId": "ch3",
+  "type": "chapter-gate",
+  "title": "Kiểm tra cuối chương 3 • Mạng máy tính & Internet",
+  "boss": null,
+  "rules": {
+    "questionCount": 10,
+    "bankSize": 18,
+    "timeLimitMinutes": 15,
+    "passScore": 7,
+    "maxScore": 10,
+    "unlocksChapterId": "ch4",
+    "unlimitedRetries": true
+  },
+  "questions": [
+    {
+      "id": "Q-CH3-01",
+      "chapterId": "ch3",
+      "lessonId": "ch3-01",
+      "topic": "Phân loại mạng LAN/WAN & Kiến trúc",
+      "difficulty": "easy",
+      "bloomLevel": "Nhớ",
+      "inDefaultExam": true,
+      "question": "Mạng máy tính kết nối các thiết bị trong phạm vi một phòng máy, một tòa nhà hoặc khuôn viên một trường học thuộc loại mạng nào?",
+      "options": {
+        "A": "LAN (Local Area Network)",
+        "B": "WAN (Wide Area Network)",
+        "C": "VPN toàn cầu",
+        "D": "Mạng vệ tinh liên lục địa"
+      },
+      "correct": "A",
+      "explanation": "LAN là mạng cục bộ trong phạm vi địa lý hẹp với tốc độ truyền cao và độ trễ rất thấp; WAN kết nối nhiều mạng LAN trên phạm vi rộng liên tỉnh/quốc gia."
+    },
+    {
+      "id": "Q-CH3-02",
+      "chapterId": "ch3",
+      "lessonId": "ch3-01",
+      "topic": "Thiết bị mạng Switch vs Router",
+      "difficulty": "easy",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": false,
+      "question": "Điểm khác biệt chính giữa kiến trúc Client–Server (Khách–Chủ) và Peer-to-Peer (P2P – Ngang hàng) là gì?",
+      "options": {
+        "A": "Client–Server có máy chủ trung tâm cung cấp dịch vụ cho các máy khách; P2P cho phép các nút mạng vừa tải xuống vừa chia sẻ tài nguyên trực tiếp cho nhau",
+        "B": "Client–Server không dùng giao thức IP",
+        "C": "P2P chỉ chạy được khi không có Internet",
+        "D": "Client–Server chỉ kết nối tối đa 2 máy tính"
+      },
+      "correct": "A",
+      "explanation": "Web, Email, LMS vận hành theo Client–Server tập trung dễ quản trị; P2P phân tán tải giữa các máy ngang hàng như chia sẻ tệp ngang hàng."
+    },
+    {
+      "id": "Q-CH3-03",
+      "chapterId": "ch3",
+      "lessonId": "ch3-02",
+      "topic": "Chuyển mạch gói & TCP/IP",
+      "difficulty": "medium",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": true,
+      "question": "Trong kỹ thuật chuyển mạch gói (Packet Switching) trên Internet, dữ liệu lớn (như một bức ảnh 5 MB) được truyền từ máy gửi sang máy nhận bằng cách nào?",
+      "options": {
+        "A": "Chiếm độc quyền một đường dây vật lý riêng suốt quá trình truyền",
+        "B": "Cắt thành nhiều gói tin nhỏ có gắn tiêu đề (IP nguồn/đích, số thứ tự), định tuyến linh hoạt qua mạng rồi lắp ráp lại đúng thứ tự ở đích",
+        "C": "Nén thành một bit duy nhất rồi gửi đi",
+        "D": "Chỉ gửi được khi không có người dùng nào khác truy cập mạng"
+      },
+      "correct": "B",
+      "explanation": "Chuyển mạch gói giúp nhiều người dùng chia sẻ chung hạ tầng mạng hiệu quả và tự động đi vòng nếu một tuyến trung gian gặp sự cố."
+    },
+    {
+      "id": "Q-CH3-04",
+      "chapterId": "ch3",
+      "lessonId": "ch3-02",
+      "topic": "Địa chỉ IPv4 Private, DHCP và NAT",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": true,
+      "question": "Địa chỉ IPv4 nào sau đây thuộc dải địa chỉ riêng (Private IP theo RFC 1918) chỉ dùng trong mạng nội bộ LAN?",
+      "options": {
+        "A": "8.8.8.8",
+        "B": "192.168.1.45",
+        "C": "1.1.1.1",
+        "D": "142.250.190.78"
+      },
+      "correct": "B",
+      "explanation": "Ba dải IPv4 Private chuẩn RFC 1918 gồm `10.0.0.0/8`, `172.16.0.0/12` và `192.168.0.0/16`. Các địa chỉ còn lại đều là IP Public trên Internet."
+    },
+    {
+      "id": "Q-CH3-05",
+      "chapterId": "ch3",
+      "lessonId": "ch3-02",
+      "topic": "DHCP và NAT",
+      "difficulty": "medium",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": false,
+      "question": "Vì sao 20 thiết bị trong một gia đình (điện thoại, laptop, TV) dùng các địa chỉ Private IP khác nhau vẫn có thể cùng truy cập Internet chỉ qua 1 địa chỉ Public IP do nhà mạng cấp?",
+      "options": {
+        "A": "Nhờ cơ chế NAT (Network Address Translation) trên Router dịch qua lại giữa các cặp Private IP:Port nội bộ và Public IP duy nhất",
+        "B": "Nhờ trình duyệt tự đổi địa chỉ MAC thành IPv6",
+        "C": "Nhờ dây cáp điện thoại tự nhân bản Public IP",
+        "D": "Vì chỉ có đúng 1 thiết bị được vào mạng tại mỗi phút"
+      },
+      "correct": "A",
+      "explanation": "NAT ánh xạ nhiều địa chỉ Private nội bộ ra chung một Public IP (kết hợp số cổng Port), giúp tiết kiệm không gian địa chỉ IPv4 đang cạn kiệt."
+    },
+    {
+      "id": "Q-CH3-06",
+      "chapterId": "ch3",
+      "lessonId": "ch3-02",
+      "topic": "MAC vs IP & IPv4 vs IPv6",
+      "difficulty": "easy",
+      "bloomLevel": "Nhớ",
+      "inDefaultExam": false,
+      "question": "IPv4 sử dụng 32 bit (khoảng 4,3 tỷ địa chỉ), còn IPv6 sử dụng bao nhiêu bit để giải quyết bài toán cạn kiệt địa chỉ Internet?",
+      "options": {
+        "A": "48 bit",
+        "B": "64 bit",
+        "C": "128 bit",
+        "D": "256 bit"
+      },
+      "correct": "C",
+      "explanation": "IPv6 dùng 128 bit (biểu diễn dạng 8 nhóm Hex cách nhau bởi dấu `:`), cung cấp không gian địa chỉ khổng lồ 2^128."
+    },
+    {
+      "id": "Q-CH3-07",
+      "chapterId": "ch3",
+      "lessonId": "ch3-03",
+      "topic": "Hệ thống phân giải tên miền DNS",
+      "difficulty": "easy",
+      "bloomLevel": "Nhớ",
+      "inDefaultExam": true,
+      "question": "Chức năng cốt lõi của hệ thống DNS (Domain Name System) trên Internet là gì?",
+      "options": {
+        "A": "Mã hóa nội dung mật khẩu khi đăng nhập ngân hàng",
+        "B": "Phân giải tên miền dễ nhớ cho con người (như wikipedia.org) thành địa chỉ IP tương ứng để máy tính kết nối",
+        "C": "Nén dung lượng hình ảnh trên trang web",
+        "D": "Cấp phát điện năng qua cáp mạng"
+      },
+      "correct": "B",
+      "explanation": "DNS hoạt động như danh bạ phân tán toàn cầu chuyển đổi tên miền sang IPv4/IPv6 (bản ghi A/AAAA) mà thiết bị mạng hiểu được."
+    },
+    {
+      "id": "Q-CH3-08",
+      "chapterId": "ch3",
+      "lessonId": "ch3-03",
+      "topic": "Giải phẫu URL",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": true,
+      "question": "Trong URL `https://docs.python.org/3/library/json.html?highlight=loads#json.loads`, thành phần `/3/library/json.html` được gọi là gì?",
+      "options": {
+        "A": "Scheme (Giao thức)",
+        "B": "Path (Đường dẫn tài nguyên trên máy chủ)",
+        "C": "Top-Level Domain (Tên miền cấp cao nhất)",
+        "D": "Port (Cổng kết nối)"
+      },
+      "correct": "B",
+      "explanation": "Trong cấu trúc URL: `https` là Scheme, `docs.python.org` là Hostname, `/3/library/json.html` là Path, `?highlight=loads` là Query String và `#json.loads` là Fragment."
+    },
+    {
+      "id": "Q-CH3-09",
+      "chapterId": "ch3",
+      "lessonId": "ch3-04",
+      "topic": "Giao thức HTTP/HTTPS & Cổng mặc định",
+      "difficulty": "easy",
+      "bloomLevel": "Nhớ",
+      "inDefaultExam": true,
+      "question": "Cặp số cổng (Port) mặc định tương ứng cho giao thức HTTP và HTTPS là gì?",
+      "options": {
+        "A": "HTTP: 21 và HTTPS: 22",
+        "B": "HTTP: 80 và HTTPS: 443",
+        "C": "HTTP: 53 và HTTPS: 8080",
+        "D": "HTTP: 25 và HTTPS: 110"
+      },
+      "correct": "B",
+      "explanation": "HTTP sử dụng cổng mặc định 80 (truyền văn bản rõ), còn HTTPS sử dụng cổng mặc định 443 (bọc thêm lớp mã hóa SSL/TLS)."
+    },
+    {
+      "id": "Q-CH3-10",
+      "chapterId": "ch3",
+      "lessonId": "ch3-04",
+      "topic": "Mã trạng thái HTTP & Method",
+      "difficulty": "medium",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": true,
+      "question": "Khi kiểm tra thẻ Network trong DevTools, các nhóm mã trạng thái HTTP `2xx`, `3xx`, `4xx`, `5xx` lần lượt biểu thị điều gì?",
+      "options": {
+        "A": "2xx Thành công • 3xx Chuyển hướng • 4xx Lỗi phía Client • 5xx Lỗi phía Server",
+        "B": "2xx Lỗi Server • 3xx Thành công • 4xx Chuyển hướng • 5xx Lỗi mạng LAN",
+        "C": "2xx Đang chờ • 3xx Bị chặn • 4xx Thành công • 5xx Hết dung lượng",
+        "D": "Tất cả mã khác 200 đều là lỗi do máy chủ bị sập"
+      },
+      "correct": "A",
+      "explanation": "Chuẩn HTTP phân nhóm: 2xx (ví dụ 200 OK) là thành công, 3xx (301/302/307) là chuyển hướng, 4xx (401/403/404) là lỗi yêu cầu từ phía khách, 5xx (500/502/503) là lỗi xử lý phía máy chủ."
+    },
+    {
+      "id": "Q-CH3-11",
+      "chapterId": "ch3",
+      "lessonId": "ch3-04",
+      "topic": "HTTP GET vs POST & Cookie",
+      "difficulty": "medium",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": false,
+      "question": "Vì sao biểu mẫu đăng nhập (username, password) phải gửi bằng phương thức HTTP `POST` qua `HTTPS` thay vì `GET`?",
+      "options": {
+        "A": "Vì `GET` gắn tham số thẳng lên thanh URL (lộ trong lịch sử trình duyệt và nhật ký server), còn `POST` đặt dữ liệu trong phần thân (Body) và HTTPS mã hóa toàn bộ đường truyền",
+        "B": "Vì `GET` không thể gửi ký tự chữ cái",
+        "C": "Vì `POST` không cần kết nối mạng vẫn gửi được",
+        "D": "Vì trình duyệt cấm dùng `GET` cho mọi trang web"
+      },
+      "correct": "A",
+      "explanation": "`GET` phù hợp truy vấn đọc dữ liệu (tìm kiếm, lọc), còn `POST` đưa dữ liệu nhạy cảm vào Request Body kết hợp mã hóa TLS của HTTPS."
+    },
+    {
+      "id": "Q-CH3-12",
+      "chapterId": "ch3",
+      "lessonId": "ch3-05",
+      "topic": "Công cụ chẩn đoán mạng",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": true,
+      "question": "Để xem chi tiết đường đi của gói tin qua từng trạm Router trung gian (Hop) cùng độ trễ ở từng chặng tới máy chủ `8.8.8.8` trên Windows, bạn dùng lệnh nào?",
+      "options": {
+        "A": "`ipconfig /release`",
+        "B": "`tracert -d 8.8.8.8`",
+        "C": "`mkdir 8.8.8.8`",
+        "D": "`cls 8.8.8.8`"
+      },
+      "correct": "B",
+      "explanation": "`tracert` (trên Windows) và `traceroute` (trên macOS/Linux) dò từng chặng Hop dọc đường truyền; cờ `-d` giúp bỏ qua phân giải tên ngược để hiển thị nhanh hơn."
+    },
+    {
+      "id": "Q-CH3-13",
+      "chapterId": "ch3",
+      "lessonId": "ch3-05",
+      "topic": "Bandwidth, Latency và Packet Loss",
+      "difficulty": "medium",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": false,
+      "question": "Gói cước mạng có băng thông tải xuống rất cao (300 Mbps) nhưng khi gọi video trực tuyến vẫn bị trễ tiếng 1–2 giây và giật hình liên tục. Thông số mạng nào nhiều khả năng đang ở mức xấu?",
+      "options": {
+        "A": "Latency (độ trễ), Jitter (biến thiên trễ) hoặc Packet Loss (mất gói tin) đang cao",
+        "B": "Độ phân giải màn hình quá thấp",
+        "C": "Dung lượng ổ cứng C còn quá nhiều",
+        "D": "Tên Wi-Fi quá ngắn"
+      },
+      "correct": "A",
+      "explanation": "Băng thông (Bandwidth) là độ rộng làn đường, còn tương tác thời gian thực (họp video, thoại) nhạy cảm nhất với độ trễ (Latency), dao động trễ (Jitter) và tỷ lệ mất gói (Packet Loss)."
+    },
+    {
+      "id": "Q-CH3-14",
+      "chapterId": "ch3",
+      "lessonId": "ch3-06",
+      "topic": "Điện toán đám mây & Phân quyền",
+      "difficulty": "easy",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": true,
+      "question": "Google Docs, Microsoft 365 Online và Canva (người dùng mở trình duyệt là sử dụng ngay phần mềm mà không cần quản trị máy chủ hay hệ điều hành bên dưới) thuộc mô hình dịch vụ đám mây nào?",
+      "options": {
+        "A": "IaaS (Infrastructure as a Service)",
+        "B": "PaaS (Platform as a Service)",
+        "C": "SaaS (Software as a Service)",
+        "D": "LAN nội bộ không cần Internet"
+      },
+      "correct": "C",
+      "explanation": "SaaS cung cấp ứng dụng hoàn chỉnh qua trình duyệt cho người dùng cuối; PaaS cung cấp nền tảng chạy mã cho lập trình viên; IaaS cho thuê hạ tầng máy chủ ảo, mạng và lưu trữ."
+    },
+    {
+      "id": "Q-CH3-15",
+      "chapterId": "ch3",
+      "lessonId": "ch3-06",
+      "topic": "Toán tử tìm kiếm học thuật",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": false,
+      "question": "Cú pháp tìm kiếm nào trên Google lọc chính xác các tệp PDF có chứa đúng cụm từ \"mô hình TCP/IP\" chỉ từ tên miền giáo dục Việt Nam?",
+      "options": {
+        "A": "`\"mô hình TCP/IP\" filetype:pdf site:edu.vn`",
+        "B": "`mô hình TCP/IP filetype: pdf site: edu.vn`",
+        "C": "`\"mô hình TCP/IP\" -pdf -edu.vn`",
+        "D": "`site=edu.vn & type=pdf mô hình TCP/IP`"
+      },
+      "correct": "A",
+      "explanation": "Dấu ngoặc kép `\"...\"` khớp chính xác cụm từ; `filetype:pdf` và `site:edu.vn` phải viết liền không có dấu cách sau dấu hai chấm."
+    },
+    {
+      "id": "Q-CH3-16",
+      "chapterId": "ch3",
+      "lessonId": "ch3-07",
+      "topic": "Email công sở chuẩn BLUF & Phòng rò rỉ BCC",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": true,
+      "question": "Khi cần gửi một email thông báo lịch hội thảo tới 60 khách mời từ nhiều doanh nghiệp khác nhau và muốn quản lý nhận rõ yêu cầu chính ngay trong 15 giây đầu, tổ hợp thực hành nào đúng chuẩn công sở nhất?",
+      "options": {
+        "A": "Đặt toàn bộ 60 địa chỉ khách mời vào mục `To` và kể dài dòng bối cảnh rồi mới ghi giờ hội thảo ở dòng cuối",
+        "B": "Điền địa chỉ Ban tổ chức vào mục `To`, đặt 60 khách mời vào mục `BCC` để tránh lộ địa chỉ và bão `Reply All`, đồng thời đặt tiêu đề rõ ràng và viết nội dung theo khung BLUF (đưa kết luận/thông tin cốt lõi lên đầu thư)",
+        "C": "Đặt 60 khách mời vào mục `CC` và gửi ngay lúc 23:45 đêm để thể hiện sự chăm chỉ",
+        "D": "Không ghi tiêu đề email và bỏ trống chữ ký để nội dung ngắn nhất có thể"
+      },
+      "correct": "B",
+      "explanation": "Trường `BCC` bảo vệ quyền riêng tư danh sách người nhận và ngăn sự cố bão `Reply All`. Khung BLUF (Bottom Line Up Front) kết hợp tiêu đề chuẩn và Schedule Send giúp người nhận nắm trọng tâm ngay lập tức."
+    },
+    {
+      "id": "Q-CH3-17",
+      "chapterId": "ch3",
+      "lessonId": "ch3-07",
+      "topic": "Họp trực tuyến an toàn, MoM & Văn hóa Teams/Slack",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": false,
+      "question": "Trong quy trình tổ chức họp trực tuyến và giao tiếp nhóm trên Microsoft Teams/Slack, hành động nào giúp đồng thời bảo vệ dữ liệu trên màn hình và đảm bảo công việc sau họp không bị bỏ sót?",
+      "options": {
+        "A": "Chia sẻ toàn bộ màn hình (`Entire Screen`) khi đang mở hộp thư nội bộ và ghi cột người phụ trách trong biên bản họp là 'Cả nhóm cùng làm'",
+        "B": "Gửi trước Agenda, bật `Do Not Disturb` và chỉ chia sẻ duy nhất 1 cửa sổ ứng dụng (`Single-Window`), sau họp xuất Biên bản (`MoM`) có bảng `Action Items` gán đúng 1 người phụ trách (`Owner`) cùng hạn chót cụ thể cho từng đầu việc",
+        "C": "Nhắn một chữ 'Hi' lên kênh chung rồi chờ đồng nghiệp trả lời trước khi gửi nội dung họp",
+        "D": "Không cần lập biên bản họp vì mọi thành viên đều tự nhớ phần việc của mình"
+      },
+      "correct": "B",
+      "explanation": "Chia sẻ 1 cửa sổ kèm `Do Not Disturb` ngăn lộ tin nhắn/tab nhạy cảm; còn Biên bản họp (`MoM`) gán đúng 1 cá nhân phụ trách (`Owner`) và thời hạn rõ ràng cho mỗi `Action Item` giúp truy xuất trách nhiệm minh bạch."
+    },
+    {
+      "id": "Q-CH3-18",
+      "chapterId": "ch3",
+      "lessonId": "ch3-07",
+      "topic": "Digital Workspace: Shared Drive, Kanban, Forms-to-Sheet & AI",
+      "difficulty": "hard",
+      "bloomLevel": "Phân tích",
+      "inDefaultExam": false,
+      "question": "Vì sao doanh nghiệp yêu cầu lưu tài liệu dự án trên `Shared Drive / SharePoint` thay vì `My Drive` cá nhân, và cần làm gì ngay sau khi dùng AI tóm tắt chuỗi email dự án thành biên bản công việc?",
+      "options": {
+        "A": "Vì `Shared Drive / SharePoint` gắn quyền sở hữu tài liệu với tổ chức nên không bị mất khi nhân sự nghỉ việc; còn bản tóm tắt của AI chỉ là bản nháp bắt buộc phải đối chiếu chéo số liệu, `Owner` và `Deadline` trên email gốc trước khi gửi",
+        "B": "Vì `My Drive` không lưu được tệp PDF và bản tóm tắt của AI luôn chính xác 100% không cần kiểm tra",
+        "C": "Vì `Shared Drive` tự động cấp quyền `Editor` công khai cho mọi người trên Internet",
+        "D": "Vì AI tự động sửa toàn bộ lỗi dữ liệu bẩn trong biểu mẫu mà không cần thiết lập Validation"
+      },
+      "correct": "A",
+      "explanation": "Lưu trên `Shared Drive / SharePoint` đảm bảo tính liên tục dữ liệu thuộc tổ chức thay vì cá nhân. Khi dùng AI tóm tắt chuỗi email/cuộc họp, luôn phải kiểm chứng lại trên nguồn gốc để bắt lỗi bỏ sót cập nhật mới nhất hoặc gán nhầm người phụ trách."
+    }
+  ]
+}

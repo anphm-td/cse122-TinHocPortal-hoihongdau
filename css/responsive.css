@@ -1,67 +1,826 @@
-/* ==================== TABLET (<= 1024px) ==================== */
+/* ============================================================
+   TinHocPortal — responsive.css
+   Breakpoint 390px khớp thiết kế mobile M01–M07
+   + quy tắc table→card phục vụ bảo vệ (đổi table thành card)
+   ============================================================ */
+
+/* ---------- ≤1024px: thu gọn app shell & các bố cục 2 cột ---------- */
 @media (max-width: 1024px) {
-  .chapters-layout {
+  .app-shell {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto minmax(0, 1fr);
+  }
+  .topbar {
+    grid-column: 1;
+    grid-row: 1;
+    height: auto;
+    min-height: var(--h-topbar);
+    padding: var(--sp-3) var(--sp-5);
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+  }
+  .topbar__brand {
+    min-width: 0;
+    padding-right: 0;
+  }
+  .sidebar {
+    grid-column: 1;
+    grid-row: 2;
+    position: static;
+    top: auto;
+    height: auto;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+    border-right: 0;
+    border-bottom: 1px solid var(--c-border);
+  }
+  .sidebar__brand { flex-direction: row; align-items: center; }
+  .sidebar__nav { flex-direction: row; flex-wrap: wrap; }
+  .nav-item { height: 36px; }
+  .sidebar__utilities {
+    margin-top: 0;
+    flex-direction: row;
+    flex-wrap: wrap;
+    border-top: 0;
+    padding-top: 0;
+    margin-left: auto;
+  }
+  .app-shell .page-content {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  .page-content,
+  body[data-role="admin"] .page-content {
+    max-width: none;
+    padding: var(--sp-5);
+  }
+
+  /* các bố cục 2 cột → 1 cột */
+  .hero { grid-template-columns: 1fr; gap: var(--sp-5); padding-block: var(--sp-6); }
+  .dash-overview,
+  .lesson-layout,
+  .practice-layout,
+  .quiz-layout,
+  .result-grid,
+  .preview-layout,
+  .feedback-layout,
+  .manage-layout,
+  .lesson-manage-layout,
+  .grading-layout,
+  .analysis-layout,
+  .dash-layout,
+  .profile-layout,
+  .admin-overview,
+  .curriculum-grid,
+  .kmap-grid {
     grid-template-columns: 1fr;
   }
 
-  .ocean-column-visual {
-    position: static;
+  /* các lưới 3–5 cột → 2 cột trên tablet */
+  .grid--4,
+  .shortcut-grid,
+  .hub-tabs,
+  .quick-nav,
+  .depth-map {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .depth-map__hub { grid-column: 1 / -1; }
+  .badge-shelf { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ---------- ≤640px: tablet lớn → mobile ---------- */
+@media (max-width: 640px) {
+  :root {
+    --pad-page: 20px;
+    --fs-h1: 32px;  --lh-h1: 40px;
+    --fs-h2: 24px;  --lh-h2: 32px;
+    --fs-h3: 20px;  --lh-h3: 28px;
+    --fs-greet: 26px; --lh-greet: 34px;
   }
 
-  .ocean-column-visual img {
-    height: 280px;
+  .container { padding-inline: var(--pad-page); }
+  .page-content,
+  body[data-role="admin"] .page-content {
+    padding: var(--sp-5) var(--pad-page);
+  }
+  .section,
+  .band { padding-block: var(--sp-6); }
+  .row { flex-wrap: wrap; }
+
+  /* marketing & auth header/footer */
+  .site-header { height: auto; padding-block: var(--sp-3); }
+  .site-header .container { flex-wrap: wrap; height: auto; gap: var(--sp-3); }
+  .site-nav { width: 100%; order: 3; gap: var(--sp-4); flex-wrap: wrap; }
+  .site-header__actions { margin-left: auto; }
+  .site-header__actions .btn { height: 40px; padding-inline: var(--sp-4); font-size: var(--fs-sm); }
+  .site-footer .container { flex-direction: column; align-items: flex-start; gap: var(--sp-3); }
+
+  .auth-main { padding-block: var(--sp-5); }
+  .auth-card { padding: var(--sp-5); }
+  .form-row { grid-template-columns: 1fr; }
+
+  .hero { padding-block: var(--sp-5); gap: var(--sp-5); }
+  .hero__sub { font-size: var(--fs-base); }
+  .hero__actions { width: 100%; flex-direction: column; }
+  .hero__actions .btn { width: 100%; }
+
+  .error-page { padding-block: var(--sp-6); }
+  .error-page__code { font-size: 64px; }
+  .error-page__actions { flex-direction: column; }
+  .error-page__actions .btn { width: 100%; }
+
+  /* grid dọc */
+  .grid--2,
+  .grid--3,
+  .grid--4,
+  .shortcut-grid,
+  .hub-tabs,
+  .quick-nav,
+  .qbank-quick-nav,
+  .depth-map,
+  .kmap-actions,
+  .assign-card__row,
+  .editor-grid2,
+  .class-form-grid,
+  .qbank-grid2,
+  .qbank-options,
+  .assign-grid {
+    grid-template-columns: 1fr;
+  }
+  .qbank-options {
+    grid-auto-flow: row;
+    grid-template-rows: none;
+  }
+  .filter-row { grid-template-columns: 1fr !important; }
+  .badge-shelf { grid-template-columns: repeat(2, 1fr); }
+
+  /* sidebar gọn trên mobile */
+  .sidebar { padding: var(--sp-3) var(--pad-page); gap: var(--sp-2) var(--sp-3); }
+  .sidebar__nav { width: 100%; gap: var(--sp-1); }
+  .sidebar__utilities { width: 100%; margin-left: 0; gap: var(--sp-1); }
+
+  /* topbar gọn (student, teacher, admin) */
+  .topbar { padding: var(--sp-2) var(--pad-page); min-height: 64px; gap: var(--sp-3); }
+  .topbar__context { flex: 1; min-width: 0; gap: var(--sp-2); }
+  .topbar__course { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .topbar__rail,
+  .topbar__rail-sep,
+  .topbar__context > :not(.topbar__course),
+  .topbar__name,
+  .topbar__badge,
+  .topbar__account .badge,
+  .topbar__account .row {
+    display: none;
+  }
+  .topbar__account { flex: none; gap: var(--sp-2); }
+
+  /* page-head & buttons */
+  .page-head { margin-bottom: var(--sp-4); }
+  .page-head__actions { width: 100%; flex-wrap: wrap; }
+  .page-head__actions .btn { flex: 1 1 auto; }
+  .quick-nav { gap: var(--sp-3); margin-bottom: var(--sp-4); }
+
+  /* table → card (yêu cầu bảo vệ: đổi table thành card) */
+  .table thead { display: none; }
+  .table tbody tr {
+    display: block;
+    background: var(--c-panel);
+    border: 1px solid var(--c-border);
+    border-radius: var(--r-control);
+    margin-bottom: var(--sp-3);
+    padding: var(--sp-3);
+  }
+  .table tbody tr:last-child { margin-bottom: 0; }
+  .table tbody tr:hover { background: var(--c-panel); }
+  .table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--sp-3);
+    border: 0;
+    padding: var(--sp-2) 0;
+    text-align: right;
+  }
+  .table td::before {
+    content: attr(data-label);
+    flex: none;
+    font-size: var(--fs-2xs);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--c-text-muted);
+    text-align: left;
   }
 
-  .methods-grid {
+  /* table--light mobile cards (teacher + admin) */
+  .table-wrap--light { padding: var(--sp-3); }
+  .table-wrap + .btn { margin-top: var(--sp-3); }
+  .table--light tbody tr,
+  body[data-role="admin"] .table--light tbody tr {
+    background: #ffffff;
+    border-color: #e2e8f0;
+  }
+  .table--light tbody tr:hover,
+  body[data-role="admin"] .table--light tbody tr:hover {
+    background: #f8fafc;
+  }
+  .table--light td {
+    border: 0;
+    padding: var(--sp-2) 0;
+    color: #0f172a;
+  }
+  .table--light td::before,
+  body[data-role="admin"] .table--light td::before {
+    color: #64748b;
+  }
+  .table--light .table-actions { justify-content: flex-end; }
+  .table--light .user-cell { text-align: right; }
+
+  /* class-table mobile cards (teacher-my-classes) */
+  .table.class-table td {
+    padding: var(--sp-2) 0;
+    font-size: var(--fs-sm);
+  }
+  .table.class-table th:last-child,
+  .table.class-table td:last-child {
+    width: auto;
+    padding-right: 0;
+  }
+  .class-table__btn { width: auto; min-width: 140px; height: 40px; }
+
+  /* student dashboard, lesson, practice, quiz, results */
+  .depth-map { padding: var(--sp-3); }
+  .depth-gauge__head,
+  .prog-row__head,
+  .dive-profile__marks {
+    flex-wrap: wrap;
+    gap: var(--sp-1) var(--sp-3);
+  }
+  .kmap-hub,
+  .kmap-branch,
+  .chapter-card,
+  .step-current,
+  .practice-panel,
+  .confirm-summary,
+  .state-panel,
+  .quiz-card,
+  .quiz-nav {
+    padding: var(--sp-4);
+  }
+  .lesson-title-row { flex-direction: column; gap: var(--sp-2); }
+  .video-player { min-height: 210px; padding: var(--sp-4); }
+  .reading-card { padding: var(--sp-4); }
+  .lesson-footer { flex-direction: column; }
+  .lesson-footer .btn { width: 100%; }
+  .lesson-row { flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); padding-block: var(--sp-2); }
+  .lesson-row__title { flex: 1 1 180px; }
+
+  /* office mockup co giãn */
+  .office__titlebar {
+    height: auto;
+    min-height: 36px;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+    padding: var(--sp-2) var(--sp-3);
+  }
+  .office__tabs {
+    margin-left: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+  .office__tabs span { white-space: nowrap; padding: 4px 8px; }
+  .office__menubar { overflow-x: auto; white-space: nowrap; }
+  .office__ribbon { flex-wrap: wrap; overflow-x: visible; gap: 6px; padding: var(--sp-2) var(--sp-3); }
+  .office__chip { flex: none; white-space: nowrap; }
+  .office__canvas { min-height: 200px; padding: var(--sp-3); }
+  .office__doc, .office__sheet, .office__slide { max-width: 100%; }
+  .office__doc { padding: var(--sp-4); }
+  .office__sheet { overflow-x: auto; }
+
+  .state-panel__actions,
+  .quiz-actions {
+    flex-direction: column;
+  }
+  .state-panel__actions .btn,
+  .quiz-actions .btn {
+    width: 100%;
+  }
+  .answer { padding: var(--sp-3) var(--sp-4); }
+
+  .result-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-3);
+    padding: var(--sp-4);
+  }
+  .result-hero__score { text-align: left; }
+  .result-hero__score-value { font-size: 40px; }
+  .assign-card {
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--sp-4);
+    gap: var(--sp-4);
+  }
+  .assign-card > .btn { width: 100%; min-width: 0; }
+  .result-row { flex-direction: column; align-items: stretch; gap: var(--sp-3); }
+  .result-row > .btn { width: 100%; }
+
+  /* visitor */
+  .overview-head { flex-direction: column; align-items: stretch; gap: var(--sp-4); }
+  .overview-head .btn { width: 100%; }
+  .title-xl { font-size: 30px; line-height: 38px; }
+  .tier-card { padding: var(--sp-4); }
+  .tier-card__head { flex-wrap: wrap; }
+  .tier-card__side { width: 100%; }
+  .tier-lessons { margin-left: 0; padding: var(--sp-3) var(--sp-4); }
+
+  /* teacher (sections 16 & 18) */
+  .editor-card,
+  .class-panel,
+  .qbank-card {
+    padding: var(--sp-4);
+    gap: var(--sp-4);
+  }
+  .editor-card__head { flex-wrap: wrap; gap: var(--sp-2); }
+  .editor-card__actions,
+  .class-actions,
+  .qbank-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .editor-card__actions .btn,
+  .class-action-btn,
+  .qbank-actions .btn {
+    width: 100%;
+    min-width: 0;
+  }
+  .step-tile { flex-wrap: wrap; gap: var(--sp-2); }
+  .step-tile__text { flex: 1 1 100%; }
+
+  .bars {
+    gap: var(--sp-3);
+    padding: var(--sp-4);
+    min-height: 220px;
+  }
+  .bars__fill { width: 100%; max-width: 44px; }
+  .bars__label { font-size: 11px; text-align: center; }
+
+  /* tài khoản dùng chung (section 17) */
+  .account-card,
+  .hub-card { padding: var(--sp-4); }
+  .profile-save-row .btn,
+  .hub-save-btn,
+  .hub-back-btn { width: 100%; }
+  .settings-actions { flex-direction: column; align-items: stretch; }
+  .settings-actions .btn { width: 100%; }
+  .notif-item { padding: var(--sp-4); gap: var(--sp-3); align-items: flex-start; flex-wrap: wrap; }
+
+  /* admin (section 19) */
+  .admin-editor-card { padding: var(--sp-4); }
+  .admin-editor-actions { flex-direction: column; align-items: stretch; }
+  .admin-editor-actions .btn { width: 100%; }
+  .activity-item { width: 100%; }
+  .chapter-item { flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); }
+
+  /* charts */
+  .chart__row { grid-template-columns: 96px 1fr 40px; }
+  .donut { width: 96px; height: 96px; }
+  .donut__hole { width: 68px; height: 68px; }
+
+  /* account menu, modals & toast */
+  .overlay { padding: var(--sp-4); }
+  .overlay--menu { padding: var(--sp-3) var(--sp-4); }
+  .account-menu {
+    width: min(336px, 100%);
+    margin: 68px 0 0;
+  }
+  .modal,
+  .modal--saved,
+  .modal--wide {
+    padding: var(--sp-5);
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+  }
+  .modal--saved .btn { width: 100%; min-width: 0; }
+  .toast {
+    left: var(--sp-4);
+    right: var(--sp-4);
+    bottom: var(--sp-4);
+    width: auto;
+  }
+  .toast .row { flex-wrap: nowrap; align-items: flex-start; }
+}
+
+/* ---------- ≤430px: khớp M01–M07 (target 390px) ---------- */
+@media (max-width: 430px) {
+  .hero__title { font-size: 32px; line-height: 40px; }
+  .hero__badge { align-self: flex-start; }
+
+  /* header 390px không bị tràn khi có 2 nút */
+  .site-header .container,
+  .auth-header .container { gap: var(--sp-2); }
+  .site-header .logo__mark,
+  .auth-header .logo__mark {
+    width: 34px;
+    height: 34px;
+    font-size: var(--fs-xs);
+  }
+  .site-header .logo__name,
+  .auth-header .logo__name { font-size: 17px; }
+  .site-header__actions { gap: var(--sp-2); }
+  .site-header__actions .btn,
+  .auth-header .btn {
+    height: 38px;
+    padding-inline: var(--sp-3);
+    font-size: var(--fs-xs);
+  }
+
+  .form-options { flex-wrap: wrap; gap: var(--sp-2); }
+  .setting-row { align-items: flex-start; gap: var(--sp-3); }
+  .suggest-item { flex-wrap: wrap; gap: var(--sp-2); }
+
+  .modal,
+  .modal--saved,
+  .modal--wide { padding: var(--sp-4); }
+  .modal__actions { flex-direction: column-reverse; align-items: stretch; }
+  .modal__actions .btn { width: 100%; }
+}
+
+/* ---------- Responsive cho các thành phần bổ sung (Roadmap, Kết quả, Danh sách sinh viên) ---------- */
+@media (max-width: 1024px) {
+  .roadmap-grid { grid-template-columns: repeat(2, 1fr); }
+  .toolbar-grid { grid-template-columns: 1fr 1fr; }
+  .toolbar-grid > :first-child { grid-column: 1 / -1; }
+  .results-tabs { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .auth-demo__grid,
+  .roadmap-grid,
+  .toolbar-grid,
+  .student-detail-grid {
+    grid-template-columns: 1fr;
+  }
+  .results-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--sp-5);
+  }
+  .res-item {
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--sp-4);
+  }
+  .res-item__side {
+    justify-content: space-between;
+    padding-top: var(--sp-3);
+    border-top: 1px solid var(--c-border);
+  }
+  .res-item__score-wrap {
+    align-items: flex-start;
+  }
+  .student-cell { justify-content: flex-end; }
+  .student-track { align-items: flex-end; }
+}
+
+@media (max-width: 640px) {
+  .qbank-list-header {
+    top: 64px;
+    margin: calc(var(--sp-4) * -1) calc(var(--sp-4) * -1) 0;
+    padding: var(--sp-3) var(--sp-4);
+  }
+  .qbank-list-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .qbank-list-actions .btn { width: 100%; }
+  .qbank-list-item__opts { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 1024px) {
+  .class-manager__controls {
+    grid-template-columns: 1fr 200px;
+  }
+}
+
+@media (max-width: 640px) {
+  .class-manager { padding: var(--sp-4); }
+  .class-manager__controls { grid-template-columns: 1fr; }
+  .class-grid-scroll { grid-template-columns: 1fr; max-height: 280px; }
+  .class-active-bar .btn { width: 100%; }
+}
+
+@media (max-width: 1120px) {
+  .sdash-layout { grid-template-columns: 1fr; }
+  .sdash-cards { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .sdash-cards { grid-template-columns: 1fr; }
+  .sdash-continue__bottom {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .sdash-resume-btn { width: 100%; }
+}
+
+/* ---------- Responsive cho Hệ thống 2 Chế độ & DEEP-CS v2.0 ---------- */
+@media (max-width: 1024px) {
+  .dag-chapter-grid,
+  .standard-chapter-map,
+  .ocean-tier-map {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .depth-ticker__zones {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .breakpoint-card__grid {
+    grid-template-columns: 1fr;
+  }
+  .cal-matrix {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .deepcs-beats__nav {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-/* ==================== MOBILE (<= 780px) ==================== */
-@media (max-width: 780px) {
-  .nav-links,
-  .nav-auth {
-    display: none;
-  }
-
-  .mobile-toggle {
+@media (max-width: 640px) {
+  /* Giữ nút chuyển chế độ luôn hiện gọn trên topbar mobile */
+  .topbar__account .mode-switcher {
     display: inline-flex;
   }
-
-  .navbar.mobile-open {
-    height: auto;
-    padding: 14px 0 20px;
+  .mode-switcher__btn,
+  .mode-switcher [data-mode] {
+    height: 28px;
+    padding: 0 9px;
+    font-size: 11px;
   }
-
-  .navbar.mobile-open .nav-inner {
-    flex-wrap: wrap;
-  }
-
-  .navbar.mobile-open .nav-links {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 14px 0;
-    border-top: 1px solid rgba(56, 189, 248, 0.16);
-  }
-
-  .navbar.mobile-open .nav-auth {
-    display: flex;
-    width: 100%;
-  }
-
-  .navbar.mobile-open .nav-auth .btn {
-    flex: 1;
-  }
-
-  .methods-grid {
+  .mode-choice-grid,
+  .dag-chapter-grid,
+  .standard-chapter-map,
+  .ocean-tier-map,
+  .depth-ticker__zones,
+  .deepcs-beats__nav,
+  .deepcs-predict-options,
+  .cal-matrix,
+  .mismatch-diff {
     grid-template-columns: 1fr;
   }
-
-  .hero-stats {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
+  .cal-scale {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .cal-pill {
+    padding: 6px 4px;
+    font-size: 10px;
+  }
+  .deepcs-beats,
+  .deepcs-beat-panel,
+  .route-builder,
+  .breakpoint-card,
+  .divelog-panel,
+  .exemption-modal,
+  .depth-ticker {
+    padding: var(--sp-4);
+  }
+  .route-node {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .route-node__actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  .recall-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .recall-retention {
+    min-width: 0;
+    width: 100%;
+  }
+  .reading-card table {
+    display: block;
+    overflow-x: auto;
   }
 }
+
+@media (max-width: 430px) {
+  .mode-switcher__btn,
+  .mode-switcher [data-mode] {
+    padding: 0 7px;
+    font-size: 10px;
+  }
+  button.mode-switcher,
+  .mode-switcher--toggle {
+    height: 30px;
+    padding: 0 9px;
+    font-size: 11px;
+  }
+}
+
+/* ---------- Responsive cho Udacity 3 Cột, Classroom & Labs ---------- */
+@media (max-width: 1120px) {
+  .udacity-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cr-misconception__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 960px) {
+  .cr-nav {
+    display: none;
+  }
+  .cr-drawer {
+    position: fixed;
+    top: 52px;
+    left: 0;
+    bottom: 0;
+    z-index: 45;
+    width: 288px;
+    transform: translateX(-100%);
+    transition: transform 0.22s ease;
+    box-shadow: 12px 0 32px rgba(2, 8, 23, 0.4);
+  }
+  body.cr-drawer-open .cr-drawer {
+    transform: translateX(0);
+  }
+  body.cr-drawer-collapsed .cr-drawer {
+    width: 288px;
+    flex-basis: auto;
+    transform: translateX(-100%);
+  }
+  .cr-stage {
+    padding: 24px 20px 36px;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-content:has(.sdash-layout) {
+    padding: var(--sp-5) var(--pad-page);
+  }
+  .udacity-grid {
+    grid-template-columns: 1fr;
+  }
+  .cr-topbar {
+    padding: 0 12px;
+    gap: 8px;
+  }
+  .cr-topbar .topbar__name {
+    display: none;
+  }
+  .cr-stage {
+    padding: 20px 16px 32px;
+  }
+  .cr-footer {
+    padding: 0 12px;
+    gap: 8px;
+  }
+  .cr-footer__meta {
+    display: none;
+  }
+  .cr-footer .btn {
+    padding-inline: 14px;
+    font-size: 13px;
+  }
+  .lab-box,
+  .cr-check-card,
+  .cr-misconception {
+    padding: 16px;
+  }
+  .lab-grid,
+  .lab-hash-grid {
+    grid-template-columns: 1fr;
+  }
+  .lab-bits-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .lab-readout-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lab-parity-grid {
+    grid-template-columns: repeat(5, 44px);
+    gap: 5px;
+  }
+  .lab-cell {
+    width: 44px;
+    height: 44px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .pdetail-grid {
+    grid-template-columns: 1fr;
+  }
+  .pdetail-aside {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .pdetail-shelf,
+  .pdetail-brief,
+  .pdetail-action-card,
+  .pdetail-rubric-card {
+    padding: var(--sp-4);
+  }
+  .pdetail-card {
+    width: 240px;
+  }
+  .assign-card__actions {
+    width: 100%;
+  }
+  .assign-card__actions .btn {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+/* ---------- Responsive cho Bản đồ Đại dương 2D, 4-Beat Strip, Socratic Drawer & Course Studio ---------- */
+@media (max-width: 1024px) {
+  .studio-stepper {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .studio-station-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .beat-strip__track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .omap-shell {
+    padding: var(--sp-4);
+  }
+  .omap-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .omap-toolbar__actions {
+    width: 100%;
+  }
+  .omap-ctrl-btn {
+    flex: 1 1 auto;
+    font-size: 12px;
+    padding: 0 10px;
+  }
+  .omap-buoy-line {
+    padding: 6px 10px;
+    gap: 6px;
+  }
+  .omap-buoy-line__depth {
+    width: 68px;
+    font-size: 10px;
+  }
+  .omap-buoy-btn {
+    font-size: 11px;
+    padding: 0 9px;
+  }
+  .omap-preview {
+    padding: var(--sp-4);
+  }
+  .omap-preview__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .omap-preview__actions .btn {
+    width: 100%;
+  }
+  .beat-strip,
+  .socratic-drawer,
+  .studio-modal {
+    padding: var(--sp-4);
+  }
+  .beat-strip__track,
+  .studio-stepper,
+  .studio-preset-grid,
+  .studio-station-grid,
+  .studio-schedule-controls,
+  .studio-schedule-weeks {
+    grid-template-columns: 1fr;
+  }
+  .studio-route-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .studio-route-item__btns {
+    justify-content: flex-end;
+  }
+  .studio-footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .studio-footer .btn {
+    width: 100%;
+  }
+}
+

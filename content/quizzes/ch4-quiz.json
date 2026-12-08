@@ -1,0 +1,295 @@
+{
+  "id": "quiz-ch4",
+  "chapterId": "ch4",
+  "type": "chapter-gate",
+  "title": "Kiểm tra cuối chương 4 • An toàn & Bảo mật",
+  "boss": {
+    "name": "Bạch Tuộc Dumbo",
+    "icon": "",
+    "tierLabel": "Trùm tầng Vực Sâu • 4.000–6.000m",
+    "maxHp": 100,
+    "damagePerCorrect": 10,
+    "oxygenTanks": 3
+  },
+  "rules": {
+    "questionCount": 10,
+    "bankSize": 15,
+    "timeLimitMinutes": 15,
+    "passScore": 7,
+    "maxScore": 10,
+    "unlocksChapterId": "ch5",
+    "unlimitedRetries": true
+  },
+  "questions": [
+    {
+      "id": "Q-CH4-01",
+      "chapterId": "ch4",
+      "lessonId": "ch4-01",
+      "topic": "Tam giác CIA",
+      "difficulty": "easy",
+      "bloomLevel": "Nhớ",
+      "inDefaultExam": true,
+      "question": "Một cuộc tấn công từ chối dịch vụ phân tán (DDoS) làm cổng đăng ký học phần của trường không thể truy cập trong 4 giờ, nhưng dữ liệu điểm sinh viên không bị đọc trộm hay chỉnh sửa. Trụ cột nào của Tam giác CIA bị vi phạm trực tiếp?",
+      "options": {
+        "A": "Confidentiality (Tính bảo mật)",
+        "B": "Availability (Tính sẵn sàng)",
+        "C": "Integrity (Tính toàn vẹn)",
+        "D": "Non-repudiation (Tính chống chối bỏ)"
+      },
+      "correct": "B",
+      "explanation": "Tính sẵn sàng (Availability) đảm bảo hệ thống và dữ liệu luôn hoạt động để người dùng hợp lệ truy cập đúng lúc cần. DDoS làm quá tải tài nguyên gây gián đoạn dịch vụ nên đánh trực tiếp vào Availability."
+    },
+    {
+      "id": "Q-CH4-02",
+      "chapterId": "ch4",
+      "lessonId": "ch4-01",
+      "topic": "Mô hình kiểm soát AAA",
+      "difficulty": "medium",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": true,
+      "question": "Sau khi sinh viên đăng nhập thành công vào TinHocPortal, hệ thống cho phép xem điểm cá nhân nhưng chặn quyền truy cập vào trang chỉnh sửa điểm của giảng viên. Cơ chế kiểm soát quyền này thuộc thành phần nào trong mô hình AAA?",
+      "options": {
+        "A": "Authentication (Xác thực)",
+        "B": "Accounting (Ghi nhật ký kiểm toán)",
+        "C": "Authorization (Phân quyền)",
+        "D": "Availability (Tính sẵn sàng)"
+      },
+      "correct": "C",
+      "explanation": "Authentication xác minh danh tính lúc đăng nhập ('Bạn là ai?'), còn Authorization quyết định tài nguyên và hành động mà tài khoản đó được phép thực hiện ('Bạn được làm gì?')."
+    },
+    {
+      "id": "Q-CH4-03",
+      "chapterId": "ch4",
+      "lessonId": "ch4-01",
+      "topic": "Tài sản, Lỗ hổng, Mối đe dọa và Rủi ro",
+      "difficulty": "medium",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": false,
+      "question": "Trong quản trị rủi ro an toàn thông tin, việc một máy tính phòng thực hành lâu ngày không cài đặt bản vá bảo mật Windows được xếp vào khái niệm nào sau đây?",
+      "options": {
+        "A": "Lỗ hổng (Vulnerability)",
+        "B": "Tài sản thông tin (Asset)",
+        "C": "Mối đe dọa (Threat)",
+        "D": "Chứng chỉ số (Digital Certificate)"
+      },
+      "correct": "A",
+      "explanation": "Lỗ hổng (Vulnerability) là điểm yếu kỹ thuật hoặc quy trình tồn tại trong hệ thống (như phần mềm chưa vá lỗi) mà mối đe dọa (tin tặc, mã độc) có thể khai thác."
+    },
+    {
+      "id": "Q-CH4-04",
+      "chapterId": "ch4",
+      "lessonId": "ch4-02",
+      "topic": "Ba nhân tố xác thực & 2FA",
+      "difficulty": "easy",
+      "bloomLevel": "Nhớ",
+      "inDefaultExam": true,
+      "question": "Tổ hợp phương thức đăng nhập nào sau đây KHÔNG được coi là Xác thực 2 lớp (2FA) đúng nghĩa?",
+      "options": {
+        "A": "Mật khẩu + Mã OTP sinh bởi ứng dụng Google Authenticator trên điện thoại",
+        "B": "Thẻ thông minh (Smart Card) + Mã PIN",
+        "C": "Mật khẩu + Quét vân tay trên khóa bảo mật phần cứng",
+        "D": "Mật khẩu + Câu hỏi bảo mật (tên trường tiểu học)"
+      },
+      "correct": "D",
+      "explanation": "2FA đòi hỏi ít nhất 2 nhân tố thuộc 2 nhóm khác nhau (Tri thức, Sở hữu, Sinh trắc học). Cả mật khẩu và câu hỏi bảo mật đều thuộc cùng nhóm Tri thức (Something you know) nên chỉ là xác thực 1 nhân tố."
+    },
+    {
+      "id": "Q-CH4-05",
+      "chapterId": "ch4",
+      "lessonId": "ch4-02",
+      "topic": "Mật khẩu mạnh & Credential Stuffing",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": true,
+      "question": "Giải pháp nào sau đây vừa đạt độ an toàn cao trước tấn công dò mật khẩu (Brute Force), vừa chống hiệu quả tấn công nhồi thông tin đăng nhập (Credential Stuffing)?",
+      "options": {
+        "A": "Đặt một mật khẩu 8 ký tự có chữ hoa, số, ký tự đặc biệt rồi dùng chung cho mọi tài khoản để dễ nhớ",
+        "B": "Dùng mật khẩu/cụm mật khẩu dài (≥ 14–16 ký tự), duy nhất cho từng dịch vụ và quản lý bằng Trình quản lý mật khẩu kết hợp 2FA",
+        "C": "Đặt mật khẩu theo cú pháp HoTen + NgaySinh rồi thay đổi số cuối mỗi tháng",
+        "D": "Lưu danh sách mật khẩu trong tệp passwords.txt đặt trên màn hình Desktop"
+      },
+      "correct": "B",
+      "explanation": "Độ dài lớn (passphrase/mật khẩu ngẫu nhiên dài) chống Brute Force vượt trội, còn việc dùng mật khẩu duy nhất cho mỗi dịch vụ (nhờ Password Manager) kết hợp 2FA chặn đứng Credential Stuffing khi một dịch vụ khác bị rò rỉ dữ liệu."
+    },
+    {
+      "id": "Q-CH4-06",
+      "chapterId": "ch4",
+      "lessonId": "ch4-02",
+      "topic": "So sánh 2FA và Passkey (FIDO2)",
+      "difficulty": "hard",
+      "bloomLevel": "Phân tích",
+      "inDefaultExam": false,
+      "question": "Vì sao Passkey (chuẩn FIDO2/WebAuthn) và khóa bảo mật phần cứng chống tấn công lừa đảo Phishing hiệu quả hơn cả SMS OTP và ứng dụng TOTP?",
+      "options": {
+        "A": "Vì giao thức ràng buộc cặp khóa mật mã trực tiếp với tên miền thật của website; trình duyệt sẽ không ký xác thực nếu người dùng đang ở tên miền giả mạo",
+        "B": "Vì Passkey gửi mã 6 chữ số qua kết nối Bluetooth nhanh hơn mạng di động",
+        "C": "Vì Passkey mã hóa toàn bộ ổ cứng máy tính trước khi mở trình duyệt",
+        "D": "Vì Passkey tự động đổi địa chỉ IP của máy tính sang quốc gia khác"
+      },
+      "correct": "A",
+      "explanation": "Với SMS OTP hay TOTP, nạn nhân vẫn có thể bị lừa gõ mã 6 số vào trang Phishing thời gian thực. Passkey/FIDO2 kiểm chứng mật mã theo đúng tên miền gốc (origin-bound) nên không thể bị đánh lừa bởi trang web giả mạo."
+    },
+    {
+      "id": "Q-CH4-07",
+      "chapterId": "ch4",
+      "lessonId": "ch4-02",
+      "topic": "Sao lưu mã khôi phục 2FA",
+      "difficulty": "easy",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": false,
+      "question": "Khi kích hoạt bảo mật 2 lớp (2FA) bằng ứng dụng xác thực TOTP trên điện thoại, hành động nào sau đây là bắt buộc phải làm ngay để tránh bị khóa vĩnh viễn tài khoản nếu mất hoặc hỏng điện thoại?",
+      "options": {
+        "A": "Chia sẻ ảnh chụp mã QR kích hoạt lên nhóm chat lớp để bạn bè giữ hộ",
+        "B": "Tắt hoàn toàn mật khẩu đăng nhập để chỉ dùng mã OTP",
+        "C": "Lưu trữ bộ Mã khôi phục dự phòng (Recovery / Backup Codes) ở nơi an toàn tách biệt với điện thoại",
+        "D": "Xóa ứng dụng xác thực ngay sau lần đăng nhập đầu tiên"
+      },
+      "correct": "C",
+      "explanation": "Mã khôi phục dự phòng (Backup Codes) giúp bạn lấy lại quyền truy cập tài khoản khi điện thoại cài TOTP bị mất, hỏng hoặc khôi phục cài đặt gốc."
+    },
+    {
+      "id": "Q-CH4-08",
+      "chapterId": "ch4",
+      "lessonId": "ch4-03",
+      "topic": "Phân biệt Mã hóa và Hàm băm SHA-256",
+      "difficulty": "easy",
+      "bloomLevel": "Nhớ",
+      "inDefaultExam": true,
+      "question": "Phát biểu nào sau đây là ĐÚNG về hàm băm mật mã SHA-256?",
+      "options": {
+        "A": "SHA-256 dùng cùng một khóa bí mật để mã hóa và giải mã tệp tin dung lượng lớn",
+        "B": "Có thể giải mã ngược chuỗi băm SHA-256 về đúng dữ liệu gốc nếu có Public Key",
+        "C": "Hai tệp khác nhau 1 ký tự sẽ tạo ra hai chuỗi SHA-256 gần giống hệt nhau",
+        "D": "SHA-256 là phép biến đổi một chiều tạo chuỗi có độ dài cố định, không thể giải mã ngược, thường dùng để kiểm tra tính toàn vẹn dữ liệu"
+      },
+      "correct": "D",
+      "explanation": "Hàm băm mật mã như SHA-256 không dùng khóa, biến đổi một chiều ra đầu ra cố định 256 bit (64 ký tự hex) và có hiệu ứng tuyết lở (chỉ cần thay đổi 1 bit là mã băm thay đổi hoàn toàn), phục vụ bảo vệ Tính toàn vẹn (Integrity)."
+    },
+    {
+      "id": "Q-CH4-09",
+      "chapterId": "ch4",
+      "lessonId": "ch4-03",
+      "topic": "Cơ chế HTTPS & SSL/TLS",
+      "difficulty": "medium",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": true,
+      "question": "Trong quá trình thiết lập kết nối HTTPS (TLS Handshake), vì sao giao thức TLS kết hợp cả mã hóa bất đối xứng và mã hóa đối xứng thay vì chỉ dùng duy nhất mã hóa bất đối xứng cho toàn bộ phiên làm việc?",
+      "options": {
+        "A": "Vì mã hóa bất đối xứng chỉ hoạt động trên mạng dây LAN, không chạy được trên Wi-Fi",
+        "B": "Vì mã hóa bất đối xứng giúp xác thực máy chủ và thỏa thuận khóa phiên an toàn, sau đó mã hóa đối xứng (như AES) đảm nhận mã hóa dữ liệu truyền tải với tốc độ rất nhanh",
+        "C": "Vì mã hóa đối xứng không cần khóa bí mật nên giúp giảm dung lượng gói tin",
+        "D": "Vì các trình duyệt hiện đại không còn hỗ trợ mã hóa bất đối xứng"
+      },
+      "correct": "B",
+      "explanation": "Mã hóa bất đối xứng (RSA/ECC) tốn nhiều tài nguyên tính toán nên chỉ dùng lúc bắt tay (Handshake) để xác thực chứng chỉ và trao đổi an toàn khóa phiên; sau đó toàn bộ lưu lượng được mã hóa tốc độ cao bằng mã hóa đối xứng (AES/ChaCha20)."
+    },
+    {
+      "id": "Q-CH4-10",
+      "chapterId": "ch4",
+      "lessonId": "ch4-03",
+      "topic": "Chứng chỉ số & Giới hạn của HTTPS",
+      "difficulty": "hard",
+      "bloomLevel": "Phân tích",
+      "inDefaultExam": false,
+      "question": "Bạn nhận được đường dẫn https://cong-sinhvien-xacminh.xyz và thấy trình duyệt hiển thị kết nối HTTPS hợp lệ. Kết luận nào sau đây là CHÍNH XÁC nhất?",
+      "options": {
+        "A": "Trang web chắc chắn thuộc về nhà trường vì đã được Tổ chức cấp chứng chỉ (CA) bảo đảm uy tín",
+        "B": "Mật khẩu nhập vào trang này không thể bị chủ trang web đọc được vì đã được HTTPS mã hóa",
+        "C": "HTTPS chỉ đảm bảo đường truyền giữa máy bạn và máy chủ cong-sinhvien-xacminh.xyz được mã hóa; trang web này vẫn hoàn toàn có thể là trang Phishing giả mạo",
+        "D": "Tệp tải về từ trang web có HTTPS chắc chắn không chứa mã độc"
+      },
+      "correct": "C",
+      "explanation": "Bất kỳ ai sở hữu một tên miền (kể cả kẻ tấn công lập tên miền giả) đều có thể xin cấp chứng chỉ TLS hợp lệ. HTTPS chỉ chống nghe lén trên đường truyền, không đảm bảo tính chính chủ hay độ an toàn của nội dung website."
+    },
+    {
+      "id": "Q-CH4-11",
+      "chapterId": "ch4",
+      "lessonId": "ch4-03",
+      "topic": "Kiểm tra toàn vẹn tệp bằng SHA-256",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": false,
+      "question": "Bạn tải bộ cài phần mềm từ một trang chia sẻ và chạy lệnh Get-FileHash trên PowerShell, nhận được mã SHA-256 khác 4 ký tự so với mã SHA-256 công bố trên trang chủ nhà phát hành. Bạn nên làm gì?",
+      "options": {
+        "A": "Không cài đặt tệp này, xóa bỏ và tải lại trực tiếp từ trang chính thức của nhà phát hành",
+        "B": "Vẫn cài đặt bình thường vì chỉ khác 4 ký tự trong tổng số 64 ký tự là sai số cho phép",
+        "C": "Đổi tên tệp cài đặt cho giống tên trên trang chủ rồi chạy lại lệnh kiểm tra",
+        "D": "Tắt Windows Defender tạm thời để tệp cài đặt chạy mượt hơn"
+      },
+      "correct": "A",
+      "explanation": "Mã SHA-256 phải khớp chính xác 100% (không phân biệt hoa/thường). Bất kỳ sai khác nào đều cho thấy tệp đã bị hỏng khi tải xuống hoặc đã bị kẻ xấu chỉnh sửa/chèn mã độc."
+    },
+    {
+      "id": "Q-CH4-12",
+      "chapterId": "ch4",
+      "lessonId": "ch4-04",
+      "topic": "Nhận diện URL Phishing",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": true,
+      "question": "Khi di chuột lên liên kết trong một email thông báo khóa tài khoản, bạn thấy địa chỉ đích là: https://portal.edu.vn.xacminh-sv.xyz/login. Tên miền gốc thực sự mà trình duyệt sẽ kết nối tới là gì?",
+      "options": {
+        "A": "portal.edu.vn",
+        "B": "edu.vn",
+        "C": "login.xacminh-sv.xyz",
+        "D": "xacminh-sv.xyz"
+      },
+      "correct": "D",
+      "explanation": "Phần tên miền đứng ngay trước dấu gạch chéo '/' đầu tiên sau 'https://' là 'portal.edu.vn.xacminh-sv.xyz'. Trong đó tên miền gốc là 'xacminh-sv.xyz', còn 'portal.edu.vn' chỉ là tên miền phụ (subdomain) do kẻ lừa đảo cố tình đặt để đánh lừa mắt người đọc."
+    },
+    {
+      "id": "Q-CH4-13",
+      "chapterId": "ch4",
+      "lessonId": "ch4-04",
+      "topic": "Phân loại Mã độc (Malware)",
+      "difficulty": "easy",
+      "bloomLevel": "Nhớ",
+      "inDefaultExam": true,
+      "question": "Loại mã độc nào có khả năng tự động phát tán qua lỗ hổng mạng máy tính mà KHÔNG cần người dùng bấm mở tệp đính kèm hay chương trình vật chủ?",
+      "options": {
+        "A": "Worm (Sâu máy tính)",
+        "B": "Virus truyền thống",
+        "C": "Trojan (Ngựa thành Troy)",
+        "D": "Adware (Phần mềm quảng cáo)"
+      },
+      "correct": "A",
+      "explanation": "Điểm khác biệt cốt lõi là Virus cần tệp vật chủ và thao tác kích hoạt của người dùng, Trojan ngụy trang thành phần mềm hợp lệ để lừa người dùng cài, còn Worm có thể tự nhân bản và lây lan tự động qua lỗ hổng mạng."
+    },
+    {
+      "id": "Q-CH4-14",
+      "chapterId": "ch4",
+      "lessonId": "ch4-04",
+      "topic": "Chiến lược sao lưu 3-2-1",
+      "difficulty": "hard",
+      "bloomLevel": "Phân tích",
+      "inDefaultExam": true,
+      "question": "Một sinh viên lưu khóa luận tốt nghiệp ở 3 nơi: ổ C:\\KhoaLuan, ổ D:\\Backup (hai phân vùng trên cùng một ổ SSD của laptop) và thư mục OneDrive đồng bộ tự động liên tục. Đánh giá nào sau đây là ĐÚNG NHẤT theo quy tắc sao lưu 3-2-1?",
+      "options": {
+        "A": "Đã đạt chuẩn 3-2-1 hoàn hảo vì có đủ 3 bản sao ở 3 thư mục khác nhau",
+        "B": "Chưa đạt tối ưu: ổ C và ổ D vẫn thuộc cùng 1 ổ cứng vật lý (chỉ có 1 phương tiện cục bộ) và đồng bộ tự động có thể đồng bộ luôn tệp bị Ransomware mã hóa; nên bổ sung 1 bản sao lưu ngoại tuyến (ổ rời rút khỏi máy) hoặc đám mây có lịch sử phiên bản",
+        "C": "Không cần OneDrive, chỉ cần lưu thêm 1 bản nữa sang ổ E trên cùng SSD là đạt chuẩn 3-2-1",
+        "D": "Quy tắc 3-2-1 yêu cầu phải lưu trên 3 tài khoản đám mây khác nhau và xóa bản gốc trên laptop"
+      },
+      "correct": "B",
+      "explanation": "Quy tắc 3-2-1 đòi hỏi 3 bản sao trên ít nhất 2 loại phương tiện vật lý khác nhau và ít nhất 1 bản tách biệt vị trí/ngoại tuyến (Offsite/Offline). Hai phân vùng C và D trên cùng một SSD sẽ mất sạch nếu SSD hỏng hoặc mất laptop, còn Cloud Sync không tự thay thế bản sao lưu ngoại tuyến trước Ransomware."
+    },
+    {
+      "id": "Q-CH4-15",
+      "chapterId": "ch4",
+      "lessonId": "ch4-05",
+      "topic": "Ứng phó sự cố Ransomware tổng hợp",
+      "difficulty": "hard",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": true,
+      "question": "Máy tính trong phòng thực hành bất ngờ bị mã độc Ransomware đổi đuôi toàn bộ tệp tài liệu và hiện cửa sổ đòi chuyển tiền chuộc trong 24 giờ. Quy trình ứng phó AN TOÀN và ĐÚNG CHUẨN nhất là gì?",
+      "options": {
+        "A": "Cắm ngay ổ cứng sao lưu dự phòng vào máy đang nhiễm để kiểm tra xem bản sao lưu có còn dùng được không",
+        "B": "Chuyển tiền chuộc càng sớm càng tốt để nhận khóa giải mã trước khi hết hạn",
+        "C": "Ngắt kết nối Wi-Fi/rút dây mạng LAN ngay lập tức để cô lập lây lan, báo bộ phận kỹ thuật, không trả tiền chuộc, cài lại hệ điều hành sạch rồi khôi phục dữ liệu từ bản sao lưu ngoại tuyến chuẩn 3-2-1",
+        "D": "Gửi tệp bị mã hóa qua email cho bạn bè nhờ mở thử trên máy khác xem có đọc được không"
+      },
+      "correct": "C",
+      "explanation": "Ưu tiên số 1 khi gặp Ransomware là cô lập mạng ngay để ngăn lây lan trong mạng LAN, tuyệt đối không cắm thêm ổ sao lưu vào máy đang nhiễm, không trả tiền chuộc, sau đó cài mới hệ thống sạch và khôi phục từ bản sao lưu ngoại tuyến."
+    }
+  ]
+}

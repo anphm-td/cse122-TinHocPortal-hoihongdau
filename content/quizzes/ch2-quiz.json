@@ -1,0 +1,295 @@
+{
+  "id": "quiz-ch2",
+  "chapterId": "ch2",
+  "type": "chapter-gate",
+  "title": "Kiểm tra cuối chương 2 • Hệ điều hành & Máy tính",
+  "boss": {
+    "name": "Mực Ma Cà Rồng",
+    "icon": "",
+    "tierLabel": "Trùm tầng Ánh Sáng Yếu • 200–1.000m",
+    "maxHp": 100,
+    "damagePerCorrect": 10,
+    "oxygenTanks": 3
+  },
+  "rules": {
+    "questionCount": 10,
+    "bankSize": 15,
+    "timeLimitMinutes": 15,
+    "passScore": 7,
+    "maxScore": 10,
+    "unlocksChapterId": "ch3",
+    "unlimitedRetries": true
+  },
+  "questions": [
+    {
+      "id": "Q-CH2-01",
+      "chapterId": "ch2",
+      "lessonId": "ch2-01",
+      "topic": "Kiến trúc Von Neumann",
+      "difficulty": "easy",
+      "bloomLevel": "Nhớ",
+      "inDefaultExam": true,
+      "question": "Đặc điểm cốt lõi của nguyên lý 'chương trình lưu trữ' (Stored-Program Concept) trong kiến trúc Von Neumann là gì?",
+      "options": {
+        "A": "Mỗi phần mềm mới bắt buộc phải đấu nối lại dây mạch phần cứng trong CPU.",
+        "B": "Cả lệnh chương trình và dữ liệu đều được biểu diễn nhị phân và lưu chung trong bộ nhớ chính.",
+        "C": "Lệnh chương trình chỉ được lưu trên ổ đĩa HDD và CPU đọc trực tiếp không cần RAM.",
+        "D": "CPU không cần khối điều khiển CU vì dữ liệu tự thực thi tuần tự."
+      },
+      "correct": "B",
+      "explanation": "Trong kiến trúc Von Neumann (1945), cả mã lệnh và dữ liệu đều mã hóa dưới dạng nhị phân và lưu chung trong cùng một bộ nhớ chính (RAM), giúp máy tính linh hoạt chạy nhiều chương trình khác nhau."
+    },
+    {
+      "id": "Q-CH2-02",
+      "chapterId": "ch2",
+      "lessonId": "ch2-01",
+      "topic": "Chu kỳ lệnh CPU",
+      "difficulty": "easy",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": true,
+      "question": "Trong chu kỳ thực thi lệnh của CPU, trình tự 3 giai đoạn cơ bản nào sau đây là chính xác và khối nào thực hiện phép toán số học – logic?",
+      "options": {
+        "A": "Decode → Fetch → Execute; khối CU thực hiện phép toán số học.",
+        "B": "Execute → Fetch → Decode; khối ROM thực hiện phép toán số học.",
+        "C": "Fetch → Decode → Execute; khối ALU thực hiện phép toán số học và logic.",
+        "D": "Fetch → Execute → Decode; thanh ghi PC thực hiện phép toán logic."
+      },
+      "correct": "C",
+      "explanation": "CPU luôn lặp theo thứ tự Fetch (nạp lệnh từ RAM vào IR) → Decode (CU giải mã lệnh) → Execute (ALU thực thi phép toán số học/logic) rồi ghi kết quả (Store)."
+    },
+    {
+      "id": "Q-CH2-03",
+      "chapterId": "ch2",
+      "lessonId": "ch2-01",
+      "topic": "Nút cổ chai Von Neumann & Bus",
+      "difficulty": "medium",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": false,
+      "question": "Giải pháp kiến trúc nào được tích hợp trực tiếp trong CPU hiện đại nhằm giảm thiểu hiện tượng 'nút cổ chai Von Neumann' (Von Neumann Bottleneck)?",
+      "options": {
+        "A": "Bổ sung hệ thống bộ nhớ đệm Cache tốc độ cao (L1, L2, L3) nằm ngay trong CPU.",
+        "B": "Thay thế hoàn toàn RAM bằng ổ đĩa cơ HDD dung lượng lớn hơn.",
+        "C": "Loại bỏ Bus địa chỉ để chỉ giữ lại duy nhất Bus điều khiển.",
+        "D": "Giảm tần số xung nhịp CPU xuống bằng tốc độ quay của ổ cứng."
+      },
+      "correct": "A",
+      "explanation": "Nút cổ chai Von Neumann xảy ra vì tốc độ CPU cao hơn nhiều so với băng thông truyền lệnh/dữ liệu từ RAM qua Bus chung. Bộ nhớ đệm Cache (L1/L2/L3) lưu dữ liệu hay dùng ngay cạnh nhân CPU giúp giảm mạnh độ trễ truy xuất RAM."
+    },
+    {
+      "id": "Q-CH2-04",
+      "chapterId": "ch2",
+      "lessonId": "ch2-02",
+      "topic": "Chuyển đổi hệ nhị phân",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": true,
+      "question": "Số thập phân 53₁₀ khi biểu diễn dưới dạng nhị phân 8-bit không dấu là chuỗi nào sau đây?",
+      "options": {
+        "A": "00110011₂",
+        "B": "00101101₂",
+        "C": "01010011₂",
+        "D": "00110101₂"
+      },
+      "correct": "D",
+      "explanation": "Ta tách 53 = 32 + 16 + 4 + 1 = 2⁵ + 2⁴ + 2² + 2⁰. Gán bit 1 tại các vị trí 32, 16, 4, 1 trong khung 8-bit (128, 64, 32, 16, 8, 4, 2, 1) ta thu được 00110101₂ (mã Hex là 0x35)."
+    },
+    {
+      "id": "Q-CH2-05",
+      "chapterId": "ch2",
+      "lessonId": "ch2-02",
+      "topic": "Phân cấp bộ nhớ",
+      "difficulty": "easy",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": true,
+      "question": "Nhận định nào sau đây ĐÚNG khi so sánh các loại bộ nhớ trong phân cấp bộ nhớ máy tính?",
+      "options": {
+        "A": "Thanh ghi và Cache có tốc độ nhanh hơn RAM nhưng dung lượng nhỏ hơn nhiều, và cả ba đều mất dữ liệu khi mất điện.",
+        "B": "RAM là bộ nhớ bất biến nên nội dung tài liệu chưa lưu vẫn còn nguyên sau khi cúp điện đột ngột.",
+        "C": "Ổ SSD có tốc độ truy xuất nhanh hơn cả thanh ghi bên trong CPU.",
+        "D": "ROM là bộ nhớ khả biến dùng để chứa tạm các tab trình duyệt web đang mở."
+      },
+      "correct": "A",
+      "explanation": "Theo kim tự tháp bộ nhớ: Thanh ghi > Cache > RAM > SSD > HDD về tốc độ, nhưng ngược lại về dung lượng. Thanh ghi, Cache và RAM đều là bộ nhớ khả biến (volatile), còn ROM và SSD/HDD là bộ nhớ bất biến (non-volatile)."
+    },
+    {
+      "id": "Q-CH2-06",
+      "chapterId": "ch2",
+      "lessonId": "ch2-02",
+      "topic": "Đơn vị bit, Byte & Tốc độ truyền",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": true,
+      "question": "Một đường truyền Internet đạt tốc độ ổn định 160 Mbps (Megabit/giây). Bỏ qua hao hụt giao thức, thời gian tối thiểu để tải xong một tệp cài đặt dung lượng 200 MB (Megabyte) là bao nhiêu?",
+      "options": {
+        "A": "1,25 giây",
+        "B": "5 giây",
+        "C": "10 giây",
+        "D": "80 giây"
+      },
+      "correct": "C",
+      "explanation": "Vì 1 Byte = 8 bit nên tốc độ 160 Mbps tương đương 160 / 8 = 20 MB/s. Thời gian tối thiểu để tải tệp 200 MB là 200 / 20 = 10 giây."
+    },
+    {
+      "id": "Q-CH2-07",
+      "chapterId": "ch2",
+      "lessonId": "ch2-02",
+      "topic": "Đơn vị SI và IEC",
+      "difficulty": "hard",
+      "bloomLevel": "Phân tích",
+      "inDefaultExam": false,
+      "question": "Một sinh viên mua ổ SSD mới ghi nhãn 1 TB (chuẩn SI) nhưng khi lắp vào máy tính Windows thì chỉ thấy hiển thị xấp xỉ 931 GB (thực chất là GiB). Nguyên nhân kỹ thuật chính xác là gì?",
+      "options": {
+        "A": "Ổ đĩa bị lỗi sản xuất mất gần 70 GB chip nhớ ngay từ nhà máy.",
+        "B": "Nhà sản xuất tính 1 TB = 10¹² Byte theo hệ thập phân (SI), còn Windows chia cho 1.024³ Byte theo hệ nhị phân (IEC).",
+        "C": "Hệ điều hành Windows tự động lấy 7% dung lượng của mọi ổ đĩa mới để cài đặt BIOS.",
+        "D": "Do chuẩn kết nối USB-C tự giới hạn dung lượng hiển thị tối đa ở mức 931 GB."
+      },
+      "correct": "B",
+      "explanation": "1 TB theo chuẩn SI bằng 1.000.000.000.000 Byte. Khi Windows tính theo cơ số 2 (1 GiB = 1.024³ = 1.073.741.824 Byte), ta có 10¹² / 1.073.741.824 ≈ 931,32 GiB."
+    },
+    {
+      "id": "Q-CH2-08",
+      "chapterId": "ch2",
+      "lessonId": "ch2-03",
+      "topic": "Vòng đời tiến trình",
+      "difficulty": "medium",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": true,
+      "question": "Trong mô hình 5 trạng thái tiến trình, khi một tiến trình đang ở trạng thái Waiting/Blocked (chờ đọc dữ liệu từ ổ đĩa) nhận được dữ liệu xong, nó sẽ chuyển sang trạng thái nào tiếp theo?",
+      "options": {
+        "A": "Chuyển thẳng về trạng thái Running và buộc tắt tiến trình đang chạy trên CPU.",
+        "B": "Chuyển sang trạng thái Ready để xếp hàng chờ bộ lập lịch cấp lượt CPU.",
+        "C": "Chuyển về trạng thái New để hệ điều hành cấp lại mã PID mới.",
+        "D": "Chuyển ngay sang trạng thái Terminated để giải phóng bộ nhớ."
+      },
+      "correct": "B",
+      "explanation": "Sau khi sự kiện I/O hoàn tất, tiến trình rời khỏi hàng đợi Waiting/Blocked và quay về hàng đợi Ready (Sẵn sàng) để bộ lập lịch CPU (Scheduler) quyết định thời điểm đưa vào Running."
+    },
+    {
+      "id": "Q-CH2-09",
+      "chapterId": "ch2",
+      "lessonId": "ch2-03",
+      "topic": "Bộ nhớ ảo & Thrashing",
+      "difficulty": "hard",
+      "bloomLevel": "Phân tích",
+      "inDefaultExam": true,
+      "question": "Một máy tính có 8 GB RAM đang mở 40 tab trình duyệt kèm phần mềm đồ họa. Quan sát Task Manager thấy Memory 98%, Disk liên tục 100%, CPU chỉ 22% nhưng chuột và ứng dụng giật lag nghiêm trọng. Hiện tượng này là gì và giải pháp hiệu quả nhất?",
+      "options": {
+        "A": "Lỗi thiếu Driver màn hình; cần xóa bộ nhớ đệm ROM để tăng tốc độ hiển thị.",
+        "B": "Lỗi phân mảnh CPU; cần chạy công cụ Defragment trên thanh RAM.",
+        "C": "Lỗi mất kết nối Internet; cần đổi địa chỉ IP của máy tính.",
+        "D": "Hiện tượng Thrashing (tráo đổi bộ nhớ ảo quá mức giữa RAM và Pagefile trên đĩa); cần đóng bớt ứng dụng/tab ngốn RAM hoặc nâng cấp thêm RAM."
+      },
+      "correct": "D",
+      "explanation": "Khi RAM gần cạn kiệt, hệ điều hành phải liên tục đẩy/nạp trang nhớ qua tệp hoán đổi (Pagefile/Swap) trên ổ đĩa khiến Disk đạt 100% và máy chậm hẳn (Thrashing). Đóng bớt tiến trình chiếm RAM hoặc nâng cấp RAM là giải pháp trực tiếp nhất."
+    },
+    {
+      "id": "Q-CH2-10",
+      "chapterId": "ch2",
+      "lessonId": "ch2-03",
+      "topic": "Tiến trình và Luồng",
+      "difficulty": "medium",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": false,
+      "question": "Phát biểu nào sau đây phân biệt ĐÚNG giữa Tiến trình (Process) và Luồng (Thread)?",
+      "options": {
+        "A": "Tiến trình chỉ tồn tại trên ổ đĩa khi chưa mở, còn luồng là tên gọi khác của tệp tin thực thi.",
+        "B": "Mỗi luồng luôn bắt buộc có một hệ điều hành riêng biệt để hoạt động.",
+        "C": "Các luồng trong cùng một tiến trình chia sẻ chung không gian bộ nhớ RAM của tiến trình đó, giúp trao đổi dữ liệu nhanh hơn so với giữa các tiến trình độc lập.",
+        "D": "Một tiến trình chỉ được phép chứa tối đa một luồng duy nhất trong suốt vòng đời."
+      },
+      "correct": "C",
+      "explanation": "Một tiến trình (Process) là thực thể chương trình đang chạy có không gian nhớ riêng; bên trong nó có thể có nhiều luồng (Thread) dùng chung vùng nhớ và tài nguyên của tiến trình để xử lý đồng thời nhiều tác vụ nhẹ."
+    },
+    {
+      "id": "Q-CH2-11",
+      "chapterId": "ch2",
+      "lessonId": "ch2-04",
+      "topic": "Đường dẫn tuyệt đối và tương đối",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": true,
+      "question": "Trên Windows, giả sử thư mục làm việc hiện tại của bạn là C:\\CSE122\\Chuong2\\ThucHanh. Đường dẫn tương đối..\\LyThuyet\\Bai04.md trỏ tới tệp nào sau đây?",
+      "options": {
+        "A": "C:\\CSE122\\Chuong2\\LyThuyet\\Bai04.md",
+        "B": "C:\\CSE122\\LyThuyet\\Bai04.md",
+        "C": "C:\\CSE122\\Chuong2\\ThucHanh\\LyThuyet\\Bai04.md",
+        "D": "C:\\LyThuyet\\Bai04.md"
+      },
+      "correct": "A",
+      "explanation": "Ký hiệu '..' lùi lên 1 cấp từ C:\\CSE122\\Chuong2\\ThucHanh về thư mục cha C:\\CSE122\\Chuong2, sau đó đi vào thư mục con LyThuyet và tới tệp Bai04.md."
+    },
+    {
+      "id": "Q-CH2-12",
+      "chapterId": "ch2",
+      "lessonId": "ch2-04",
+      "topic": "Hệ thống tệp (File System)",
+      "difficulty": "easy",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": true,
+      "question": "Bạn cần chép một tệp video thuyết trình nặng 5,5 GB vào USB 64 GB để mang sang trình chiếu và chỉnh sửa trên cả máy Windows lẫn macOS. Bạn nên định dạng USB theo hệ thống tệp nào?",
+      "options": {
+        "A": "FAT32 vì đây là chuẩn duy nhất hỗ trợ tệp trên 4 GB.",
+        "B": "ext4 vì Windows và macOS đều hỗ trợ đọc/ghi trực tiếp ext4 mặc định.",
+        "C": "exFAT vì vượt giới hạn tệp 4 GB của FAT32 và tương thích đọc/ghi trực tiếp trên cả Windows lẫn macOS.",
+        "D": "Không thể chép tệp trên 4 GB vào bất kỳ USB nào mà bắt buộc phải dùng đĩa CD."
+      },
+      "correct": "C",
+      "explanation": "FAT32 giới hạn kích thước mỗi tệp tối đa 4 GB nên báo lỗi với tệp 5,5 GB; NTFS mặc định chỉ hỗ trợ đọc trên macOS; ext4 là chuẩn Linux. Do đó exFAT là lựa chọn chuẩn nhất cho USB dung lượng lớn dùng chéo Windows và macOS."
+    },
+    {
+      "id": "Q-CH2-13",
+      "chapterId": "ch2",
+      "lessonId": "ch2-04",
+      "topic": "Phần mở rộng tệp & Đặt tên tệp",
+      "difficulty": "medium",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": false,
+      "question": "Thao tác nhấn F2 trong Windows File Explorer để đổi tên tệp BaoCao.docx thành BaoCao.pdf sẽ dẫn đến kết quả nào sau đây?",
+      "options": {
+        "A": "Hệ điều hành tự động chuyển đổi định dạng văn bản Word sang PDF chuẩn để nộp bài.",
+        "B": "Tệp tự động được nén lại giảm 50% dung lượng và đặt mật khẩu bảo vệ.",
+        "C": "Tệp bị xóa vĩnh viễn khỏi ổ đĩa ngay lập tức không qua Recycle Bin.",
+        "D": "Cấu trúc dữ liệu bên trong vẫn là tệp Word nên trình đọc PDF sẽ báo lỗi không mở được; muốn đổi định dạng phải dùng Export / Save As PDF."
+      },
+      "correct": "D",
+      "explanation": "Phần mở rộng chỉ báo cho hệ điều hành biết nên gọi ứng dụng nào để mở tệp, hoàn toàn không biến đổi cấu trúc nhị phân bên trong. Đổi đuôi thủ công từ.docx sang.pdf sẽ làm phần mềm PDF báo hỏng tệp."
+    },
+    {
+      "id": "Q-CH2-14",
+      "chapterId": "ch2",
+      "lessonId": "ch2-05",
+      "topic": "Quy trình khởi động & Driver",
+      "difficulty": "medium",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": true,
+      "question": "Khi nhấn nút nguồn bật máy tính, trình tự khởi động hệ thống đúng và vai trò của Driver là gì?",
+      "options": {
+        "A": "Nhân OS → POST → UEFI/BIOS → Bootloader; Driver dùng để tăng dung lượng ổ cứng SSD.",
+        "B": "Power On → POST → UEFI/BIOS → Bootloader → Nhân OS; Driver là phần mềm trung gian giúp hệ điều hành giao tiếp và điều khiển đúng phần cứng.",
+        "C": "Bootloader → Power On → POST → Nhân OS; Driver chỉ dùng cho phần mềm Word và Excel.",
+        "D": "POST → Nhân OS → Power On → UEFI/BIOS; Driver thay thế hoàn toàn hệ điều hành."
+      },
+      "correct": "B",
+      "explanation": "Sau khi cấp nguồn (Power On), máy chạy POST kiểm tra phần cứng cơ bản, firmware UEFI/BIOS tìm thiết bị khởi động, nạp Bootloader rồi mới tải Nhân hệ điều hành cùng các Driver vào RAM."
+    },
+    {
+      "id": "Q-CH2-15",
+      "chapterId": "ch2",
+      "lessonId": "ch2-06",
+      "topic": "Bảo trì & Tối ưu hệ thống",
+      "difficulty": "hard",
+      "bloomLevel": "Phân tích",
+      "inDefaultExam": false,
+      "question": "Trong quá trình bảo trì máy tính xách tay dùng ổ cứng thể rắn SSD NVMe chạy Windows 11, biện pháp nào sau đây là ĐÚNG về mặt kỹ thuật và an toàn cho tuổi thọ phần cứng?",
+      "options": {
+        "A": "Tắt bớt Startup apps không cần thiết trong Task Manager, giữ trống 15–20% ổ C:, để Windows chạy lệnh TRIM (Optimize) cho SSD thay vì chống phân mảnh kiểu HDD.",
+        "B": "Chạy chống phân mảnh cơ học (Defragment) mỗi ngày trên ổ SSD NVMe để đầu đọc cơ học tìm dữ liệu nhanh hơn.",
+        "C": "Cài đồng thời 3 phần mềm 'tăng tốc RAM 1 click' tải từ diễn đàn để dọn sạch các tiến trình hệ thống.",
+        "D": "Vô hiệu hóa hoàn toàn Windows Update và gỡ toàn bộ Driver trong Device Manager để máy nhẹ hơn."
+      },
+      "correct": "A",
+      "explanation": "SSD sử dụng chip nhớ flash không có đầu đọc cơ học nên chạy Defrag kiểu HDD chỉ gây mòn chu kỳ ghi/xóa vô ích; thay vào đó cần dùng lệnh TRIM kết hợp tối ưu Startup apps và giữ đủ dung lượng trống."
+    }
+  ]
+}

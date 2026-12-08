@@ -1,0 +1,295 @@
+{
+  "id": "quiz-ch2",
+  "chapterId": "ch2",
+  "type": "chapter-gate",
+  "title": "Kiểm tra cuối chương 2 • Hệ điều hành & Máy tính",
+  "boss": {
+    "name": "Mực Ma Cà Rồng",
+    "icon": "",
+    "tierLabel": "Trùm tầng Ánh Sáng Yếu • 200–1.000m",
+    "maxHp": 100,
+    "damagePerCorrect": 10,
+    "oxygenTanks": 3
+  },
+  "rules": {
+    "questionCount": 10,
+    "bankSize": 15,
+    "timeLimitMinutes": 15,
+    "passScore": 7,
+    "maxScore": 10,
+    "unlocksChapterId": "ch3",
+    "unlimitedRetries": true
+  },
+  "questions": [
+    {
+      "id": "Q-CH2-01",
+      "chapterId": "ch2",
+      "lessonId": "ch2-01",
+      "topic": "Kiến trúc Von Neumann & CPU",
+      "difficulty": "easy",
+      "bloomLevel": "Nhớ",
+      "inDefaultExam": true,
+      "question": "Trong khối xử lý trung tâm CPU, thành phần nào chịu trách nhiệm thực hiện các phép tính cộng, trừ, nhân, chia và so sánh logic (>, <, ==)?",
+      "options": {
+        "A": "ALU (Arithmetic Logic Unit)",
+        "B": "CU (Control Unit)",
+        "C": "Ổ cứng SSD NVMe",
+        "D": "Cổng kết nối I/O"
+      },
+      "correct": "A",
+      "explanation": "ALU (Đơn vị số học và logic) thực hiện toàn bộ phép toán số học và logic; CU điều phối giải mã lệnh, còn Thanh ghi (Register) lưu tạm toán hạng ngay trong CPU."
+    },
+    {
+      "id": "Q-CH2-02",
+      "chapterId": "ch2",
+      "lessonId": "ch2-01",
+      "topic": "Phân cấp bộ nhớ",
+      "difficulty": "easy",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": true,
+      "question": "Sắp xếp nào sau đây ĐÚNG theo thứ tự tốc độ truy xuất GIẢM DẦN (từ nhanh nhất đến chậm nhất) trong phân cấp bộ nhớ máy tính?",
+      "options": {
+        "A": "SSD → RAM → Cache → Thanh ghi (Register)",
+        "B": "Thanh ghi (Register) → Cache (L1/L2/L3) → RAM → Ổ đĩa SSD/HDD",
+        "C": "RAM → Thanh ghi (Register) → SSD → Cache",
+        "D": "Cache → RAM → Thanh ghi (Register) → Ổ đĩa HDD"
+      },
+      "correct": "B",
+      "explanation": "Thanh ghi nằm trực tiếp trong nhân CPU nhanh nhất (dung lượng nhỏ nhất), kế tiếp là Cache L1/L2/L3, sau đó đến RAM và cuối cùng là bộ nhớ lưu trữ lâu dài SSD/HDD."
+    },
+    {
+      "id": "Q-CH2-03",
+      "chapterId": "ch2",
+      "lessonId": "ch2-02",
+      "topic": "Chênh lệch GB và GiB",
+      "difficulty": "medium",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": true,
+      "question": "Bạn mua ổ cứng SSD ghi nhãn 512 GB nhưng khi gắn vào Windows chỉ hiển thị khoảng 476 GB. Nguyên nhân chính xác là gì?",
+      "options": {
+        "A": "Ổ cứng bị lỗi mất 36 GB vùng nhớ ngay từ nhà máy",
+        "B": "Nhà sản xuất tính theo hệ thập phân 1 GB = 10^9 byte, còn Windows tính theo hệ nhị phân 1 GiB = 2^30 byte (1.073.741.824 byte) nhưng vẫn gắn nhãn GB",
+        "C": "Windows tự động ẩn 36 GB để cài game mặc định",
+        "D": "Cáp kết nối SATA cắt bớt 7% dung lượng ổ cứng"
+      },
+      "correct": "B",
+      "explanation": "512 × 10^9 / 2^30 ≈ 476,84 GiB. Do quy ước thập phân (SI) của hãng sản xuất khác với quy ước nhị phân (IEC) của hệ điều hành nên số hiển thị nhỏ hơn dù số byte thực vẫn đủ."
+    },
+    {
+      "id": "Q-CH2-04",
+      "chapterId": "ch2",
+      "lessonId": "ch2-02",
+      "topic": "Hệ đếm nhị phân & thập lục phân",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": true,
+      "question": "Số thập phân 45 khi đổi sang hệ nhị phân 8-bit không dấu sẽ có biểu diễn nào sau đây?",
+      "options": {
+        "A": "00101101",
+        "B": "00110101",
+        "C": "00101011",
+        "D": "01000101"
+      },
+      "correct": "A",
+      "explanation": "45 = 32 + 8 + 4 + 1 = 2^5 + 2^3 + 2^2 + 2^0, nên biểu diễn 8-bit là 00101101."
+    },
+    {
+      "id": "Q-CH2-05",
+      "chapterId": "ch2",
+      "lessonId": "ch2-02",
+      "topic": "Biểu diễn dữ liệu đa phương tiện",
+      "difficulty": "easy",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": false,
+      "question": "Vì sao hệ thập lục phân (Hex, cơ số 16: 0–9 và A–F) thường được dùng để biểu diễn mã màu RGB (như #0EA5E9) và địa chỉ bộ nhớ?",
+      "options": {
+        "A": "Vì CPU chỉ hiểu trực tiếp chữ cái A–F chứ không hiểu số 0–1",
+        "B": "Vì mỗi chữ số Hex tương ứng chính xác với 4 bit nhị phân, giúp rút gọn chuỗi nhị phân dài mà đổi qua lại cực nhanh",
+        "C": "Vì hệ Hex giúp giảm 4 lần dung lượng tệp trên ổ cứng",
+        "D": "Vì màn hình chỉ hiển thị được tối đa 16 màu"
+      },
+      "correct": "B",
+      "explanation": "16 = 2^4 nên 1 ký tự Hex biểu diễn trọn 4 bit (1 nibble) và 2 ký tự Hex biểu diễn đúng 1 byte (8 bit), giúp con người đọc ngắn gọn hơn nhiều so với dãy bit dài."
+    },
+    {
+      "id": "Q-CH2-06",
+      "chapterId": "ch2",
+      "lessonId": "ch2-03",
+      "topic": "Kernel và Shell",
+      "difficulty": "easy",
+      "bloomLevel": "Nhớ",
+      "inDefaultExam": true,
+      "question": "Trong cấu trúc hệ điều hành, lớp lõi nằm sâu nhất giao tiếp trực tiếp với phần cứng (CPU, RAM, thiết bị I/O) được gọi là gì?",
+      "options": {
+        "A": "Kernel (Nhân hệ điều hành)",
+        "B": "Desktop Wallpaper",
+        "C": "Web Browser",
+        "D": "File Explorer Shortcut"
+      },
+      "correct": "A",
+      "explanation": "Kernel là nhân hệ điều hành quản lý phần cứng, lập lịch CPU và cấp phát bộ nhớ; Shell (GUI hoặc CLI) là lớp giao diện giúp người dùng gửi yêu cầu tới Kernel."
+    },
+    {
+      "id": "Q-CH2-07",
+      "chapterId": "ch2",
+      "lessonId": "ch2-03",
+      "topic": "Tiến trình & Task Manager",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": true,
+      "question": "Một ứng dụng soạn thảo bị treo (Not Responding) và không thể nhấn dấu X để đóng. Thao tác chuẩn nhất trên Windows để chấm dứt riêng tiến trình đó mà không phải rút nguồn máy là gì?",
+      "options": {
+        "A": "Giữ nút nguồn 10 giây tắt nóng toàn bộ máy tính",
+        "B": "Nhấn Ctrl + Shift + Esc mở Task Manager, chọn đúng tiến trình bị treo và bấm End Task",
+        "C": "Xóa tệp cài đặt của phần mềm trong ổ C:\\Program Files",
+        "D": "Rút dây mạng Ethernet khỏi máy tính"
+      },
+      "correct": "B",
+      "explanation": "Task Manager (Ctrl + Shift + Esc) cho phép chấm dứt an toàn riêng tiến trình đang treo bằng End Task mà không ảnh hưởng các tiến trình khác hay gây hỏng hệ thống tệp như tắt nóng."
+    },
+    {
+      "id": "Q-CH2-08",
+      "chapterId": "ch2",
+      "lessonId": "ch2-03",
+      "topic": "Program, Process và Thread",
+      "difficulty": "medium",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": false,
+      "question": "Điểm khác biệt cốt lõi giữa Chương trình (Program) và Tiến trình (Process) là gì?",
+      "options": {
+        "A": "Program là tệp mã lệnh nằm tĩnh trên ổ đĩa; Process là một thực thể của chương trình đang được nạp vào RAM và thực thi bởi CPU kèm mã PID",
+        "B": "Program chỉ chạy trên Windows còn Process chỉ chạy trên Linux",
+        "C": "Program chiếm RAM còn Process không bao giờ chiếm RAM",
+        "D": "Hai khái niệm hoàn toàn đồng nhất"
+      },
+      "correct": "A",
+      "explanation": "Một tệp chương trình tĩnh trên ổ cứng (như chrome.exe) khi chạy lên có thể tạo thành một hoặc nhiều tiến trình (Process) độc lập trong RAM với PID riêng."
+    },
+    {
+      "id": "Q-CH2-09",
+      "chapterId": "ch2",
+      "lessonId": "ch2-04",
+      "topic": "Hệ thống tệp NTFS vs FAT32 vs exFAT",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": true,
+      "question": "Bạn sao chép một tệp video bài giảng dung lượng 6,5 GB vào USB 64 GB còn trống hoàn toàn nhưng hệ thống báo lỗi 'The file is too large for the destination file system'. Nguyên nhân và cách khắc phục phù hợp nhất nếu cần dùng USB trên cả Windows lẫn macOS là gì?",
+      "options": {
+        "A": "USB bị hỏng hoàn toàn, bắt buộc vứt bỏ",
+        "B": "USB đang định dạng FAT32 (giới hạn tối đa 4 GB/tệp); cần sao lưu dữ liệu rồi định dạng lại sang exFAT",
+        "C": "Do tên tệp viết bằng chữ in hoa",
+        "D": "Do RAM máy tính nhỏ hơn 6,5 GB"
+      },
+      "correct": "B",
+      "explanation": "FAT32 chỉ hỗ trợ kích thước từng tệp tối đa 4 GB. Định dạng exFAT vượt giới hạn 4 GB và tương thích đọc/ghi mượt mà trên cả Windows và macOS."
+    },
+    {
+      "id": "Q-CH2-10",
+      "chapterId": "ch2",
+      "lessonId": "ch2-04",
+      "topic": "Phần mở rộng tệp & an toàn",
+      "difficulty": "easy",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": false,
+      "question": "Vì sao người dùng nên bật tùy chọn hiển thị phần mở rộng tệp (File name extensions) trong File Explorer?",
+      "options": {
+        "A": "Để tăng gấp đôi tốc độ đọc ghi ổ cứng",
+        "B": "Để nhìn thấy đuôi tệp thực sự, phát hiện tệp thực thi giả mạo đuôi kép như BaoCao.pdf.exe",
+        "C": "Để tự động chuyển mọi tệp Word sang PDF",
+        "D": "Để giảm dung lượng ổ C"
+      },
+      "correct": "B",
+      "explanation": "Khi ẩn đuôi tệp mặc định, tệp mã độc BaoCao.pdf.exe chỉ hiện là BaoCao.pdf, dễ đánh lừa người dùng nhấp đúp thực thi."
+    },
+    {
+      "id": "Q-CH2-11",
+      "chapterId": "ch2",
+      "lessonId": "ch2-05",
+      "topic": "Lệnh điều hướng CLI & Wildcard",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": true,
+      "question": "Trong PowerShell/Terminal, lệnh nào liệt kê TẤT CẢ các tệp có đuôi `.csv` trong thư mục hiện tại, và lệnh nào quay lùi ra thư mục cha liền kề?",
+      "options": {
+        "A": "`ls *.csv` và `cd..`",
+        "B": "`mkdir *.csv` và `pwd`",
+        "C": "`rm *.csv` và `cd.`",
+        "D": "`cat *.csv` và `cd /`"
+      },
+      "correct": "A",
+      "explanation": "Ký tự đại diện `*` khớp chuỗi bất kỳ nên `ls *.csv` (hoặc `dir *.csv`) lọc tất cả tệp.csv; `..` đại diện cho thư mục cha nên `cd..` di chuyển lên một cấp."
+    },
+    {
+      "id": "Q-CH2-12",
+      "chapterId": "ch2",
+      "lessonId": "ch2-05",
+      "topic": "Chuyển hướng đầu ra CLI",
+      "difficulty": "medium",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": true,
+      "question": "Trong dòng lệnh CLI (PowerShell/Bash), sự khác nhau giữa toán tử chuyển hướng `>` và `>>` khi ghi kết quả vào một tệp văn bản đã tồn tại là gì?",
+      "options": {
+        "A": "`>` ghi đè toàn bộ nội dung cũ của tệp; `>>` nối thêm nội dung mới vào cuối tệp mà không xóa dữ liệu cũ",
+        "B": "`>` chỉ chạy với tệp ảnh; `>>` chỉ chạy với tệp âm thanh",
+        "C": "`>` nối thêm vào cuối tệp; `>>` xóa luôn tệp gốc",
+        "D": "Hai toán tử có tác dụng giống hệt nhau"
+      },
+      "correct": "A",
+      "explanation": "Toán tử `>` (overwrite) tạo mới hoặc ghi đè sạch nội dung tệp đích, còn `>>` (append) giữ nguyên dữ liệu cũ và ghi tiếp vào cuối tệp."
+    },
+    {
+      "id": "Q-CH2-13",
+      "chapterId": "ch2",
+      "lessonId": "ch2-06",
+      "topic": "Driver & Thiết bị ngoại vi",
+      "difficulty": "easy",
+      "bloomLevel": "Nhớ",
+      "inDefaultExam": false,
+      "question": "Trình điều khiển thiết bị (Device Driver) đóng vai trò gì trong hệ thống máy tính?",
+      "options": {
+        "A": "Lưu trữ mật khẩu trình duyệt của người dùng",
+        "B": "Làm cầu nối phiên dịch giúp hệ điều hành giao tiếp và khai thác đúng tính năng của phần cứng (máy in, card đồ họa, card Wi-Fi)",
+        "C": "Tự động tăng dung lượng RAM vật lý",
+        "D": "Thay thế hoàn toàn hệ điều hành"
+      },
+      "correct": "B",
+      "explanation": "Mỗi linh kiện phần cứng có giao thức riêng; Driver giúp hệ điều hành hiểu và điều khiển chính xác phần cứng đó."
+    },
+    {
+      "id": "Q-CH2-14",
+      "chapterId": "ch2",
+      "lessonId": "ch2-06",
+      "topic": "Biến môi trường PATH",
+      "difficulty": "hard",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": true,
+      "question": "Khi bạn cài đặt Python nhưng gõ `python --version` trong Terminal lại báo lỗi 'not recognized as an internal or external command', nguyên nhân phổ biến nhất liên quan tới biến môi trường nào?",
+      "options": {
+        "A": "Thư mục chứa tệp `python.exe` chưa được thêm vào biến môi trường `PATH` của hệ thống",
+        "B": "Màn hình chưa đặt độ phân giải Full HD",
+        "C": "Ổ cứng chưa bật nén NTFS",
+        "D": "Bàn phím đang bật Caps Lock"
+      },
+      "correct": "A",
+      "explanation": "Biến môi trường `PATH` chứa danh sách các thư mục mà Shell tự động tìm kiếm tệp thực thi khi người dùng gõ tên lệnh ngắn không kèm đường dẫn đầy đủ."
+    },
+    {
+      "id": "Q-CH2-15",
+      "chapterId": "ch2",
+      "lessonId": "ch2-06",
+      "topic": "Phần mềm mã nguồn mở & Ảo hóa",
+      "difficulty": "medium",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": false,
+      "question": "Tình huống nào dưới đây phù hợp nhất để sử dụng Máy ảo (Virtual Machine — như VirtualBox/VMware)?",
+      "options": {
+        "A": "Muốn tăng tốc độ mạng Wi-Fi trong phòng trọ",
+        "B": "Muốn cài và chạy thử nghiệm trọn vẹn một hệ điều hành Linux (Ubuntu) tách biệt an toàn ngay bên trong máy tính Windows hiện có",
+        "C": "Muốn sửa lỗi gõ dấu tiếng Việt trong Word",
+        "D": "Muốn đổi hình nền màn hình khóa"
+      },
+      "correct": "B",
+      "explanation": "Máy ảo mô phỏng phần cứng độc lập qua Hypervisor, cho phép chạy đồng thời một hệ điều hành khách (Guest OS) cô lập an toàn trên máy chủ (Host OS)."
+    }
+  ]
+}

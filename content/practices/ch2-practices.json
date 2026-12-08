@@ -1,0 +1,170 @@
+[
+  {
+    "id": "TH-OS01",
+    "chapterId": "ch2",
+    "lessonId": "ch2-02",
+    "title": "Khảo sát cấu hình phần cứng (CPU, RAM, Ổ đĩa) & Quy đổi nhị phân–thập phân–byte",
+    "software": "Windows System Information (msinfo32), Task Manager, Calculator (Programmer) / Excel",
+    "status": "published",
+    "estimatedMinutes": 35,
+    "description": "Thu thập thông số phần cứng thực tế trên máy tính cá nhân hoặc máy phòng thực hành (CPU, bộ nhớ đệm Cache, RAM, loại ổ đĩa SSD/HDD, chế độ UEFI/BIOS), sau đó lập bảng quy đổi hệ đếm nhị phân–thập phân–thập lục phân và giải thích chênh lệch dung lượng ổ đĩa giữa chuẩn SI (GB) và chuẩn IEC (GiB).",
+    "steps": [
+      {
+        "order": 1,
+        "actionType": "observe",
+        "instruction": "Mở System Information (nhấn Win + R, gõ msinfo32) và Task Manager → tab Performance để ghi nhận: tên CPU, số nhân/luồng, xung nhịp cơ bản, dung lượng Cache L1/L2/L3, tổng dung lượng RAM và tốc độ (MHz/MT/s), chế độ BIOS Mode (UEFI hay Legacy)."
+      },
+      {
+        "order": 2,
+        "actionType": "inspect",
+        "instruction": "Mở Disk Management (Win + X → Disk Management) và Properties của ổ đĩa C: để ghi lại dung lượng danh định theo nhãn nhà sản xuất (GB chuẩn SI) và dung lượng hiển thị thực tế trong Windows (GiB chuẩn IEC), cùng loại ổ đĩa (SSD NVMe/SATA hay HDD) và hệ thống tệp đang dùng."
+      },
+      {
+        "order": 3,
+        "actionType": "calculate",
+        "instruction": "Trình bày tay (có bước trung gian) rồi kiểm chứng bằng Windows Calculator (chế độ Programmer): đổi 3 số thập phân (45, 118, 213) sang nhị phân 8-bit và thập lục phân (Hex); đổi 2 chuỗi nhị phân (10101100 và 01110101) sang thập phân và Hex."
+      },
+      {
+        "order": 4,
+        "actionType": "analyze",
+        "instruction": "Tính toán quy đổi dung lượng ổ đĩa của máy bạn (hoặc giả định ổ SSD 512 GB chuẩn SI) sang GiB chuẩn IEC theo công thức Byte / 1024^3, đồng thời tính thời gian tải lý thuyết của tệp 250 MB trên đường truyền 100 Mbps."
+      },
+      {
+        "order": 5,
+        "actionType": "export",
+        "instruction": "Tổng hợp bảng thông số phần cứng, ảnh chụp màn hình Task Manager (tab CPU & Memory) và toàn bộ bài giải quy đổi vào 1 tệp báo cáo duy nhất định dạng PDF theo quy ước đặt tên."
+      }
+    ],
+    "deliverable": "Tệp báo cáo PDF đặt tên MSSV_HoTen_TH-OS01.pdf gồm bảng khảo sát cấu hình máy, tối thiểu 2 ảnh chụp minh chứng (msinfo32/Task Manager) và bảng quy đổi nhị phân–thập phân–SI/IEC đầy đủ bước tính.",
+    "rubric": [
+      {
+        "criterion": "Khảo sát chính xác và đầy đủ thông số CPU, Cache, RAM, ổ đĩa và chế độ UEFI/BIOS kèm ảnh minh chứng rõ nét",
+        "points": 3
+      },
+      {
+        "criterion": "Chuyển đổi chính xác 100% giữa hệ thập phân, nhị phân 8-bit và thập lục phân có trình bày bước tính trung gian",
+        "points": 3
+      },
+      {
+        "criterion": "Giải thích đúng chênh lệch GB (SI) vs GiB (IEC) trên ổ đĩa thực tế và tính đúng bài toán tốc độ Mbps sang MB/s",
+        "points": 3
+      },
+      {
+        "criterion": "Trình bày báo cáo rõ ràng, đúng định dạng PDF và đúng quy ước đặt tên tệp không dấu",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "TH-OS02",
+    "chapterId": "ch2",
+    "lessonId": "ch2-03",
+    "title": "Theo dõi tiến trình, tài nguyên CPU/RAM bằng Task Manager & Chẩn đoán ứng dụng treo",
+    "software": "Windows Task Manager, Resource Monitor, Device Manager",
+    "status": "published",
+    "estimatedMinutes": 35,
+    "description": "Thực hành giám sát tiến trình và tài nguyên hệ thống theo thời gian thực, mô phỏng tình huống tiêu thụ tài nguyên cao và ứng dụng không phản hồi, sau đó chẩn đoán nút thắt cổ chai (CPU/RAM/Disk), kiểm soát Startup Apps và kiểm tra trạng thái Driver.",
+    "steps": [
+      {
+        "order": 1,
+        "actionType": "observe",
+        "instruction": "Mở Task Manager bằng phím tắt Ctrl + Shift + Esc, chuyển sang tab Processes và tab Details (bật cột PID). Ghi nhận 5 tiến trình tiêu thụ RAM cao nhất ở trạng thái máy bình thường kèm mã PID và mức dùng CPU/Memory."
+      },
+      {
+        "order": 2,
+        "actionType": "experiment",
+        "instruction": "Mở đồng thời trình duyệt web (5–8 tab có video), Notepad và 1 bảng tính Excel; theo dõi biến động trên tab Performance (CPU %, Memory In use/Committed, Disk Active time) và chụp lại biểu đồ."
+      },
+      {
+        "order": 3,
+        "actionType": "troubleshoot",
+        "instruction": "Thực hành xử lý ứng dụng giả lập treo: mở Notepad, nhập một dòng văn bản nháp, sau đó tìm tiến trình notepad.exe trong Task Manager theo tên và PID rồi dùng End task để đóng cưỡng bức; ghi nhận nhận xét về dữ liệu chưa lưu trong RAM."
+      },
+      {
+        "order": 4,
+        "actionType": "optimize",
+        "instruction": "Chuyển sang tab Startup apps, phân loại các ứng dụng khởi động theo mức tác động (Startup impact: High/Medium/Low) và đề xuất danh sách ứng dụng nên Disable để rút ngắn thời gian khởi động máy."
+      },
+      {
+        "order": 5,
+        "actionType": "inspect",
+        "instruction": "Mở Device Manager (Win + X → Device Manager), kiểm tra nhóm Display adapters, Network adapters và Disk drives để xác nhận không có thiết bị thiếu/lỗi Driver (biểu tượng tam giác vàng) và ghi lại tên, phiên bản Driver của card đồ họa."
+      }
+    ],
+    "deliverable": "Tệp báo cáo PDF đặt tên MSSV_HoTen_TH-OS02.pdf gồm bảng thống kê Top 5 tiến trình + PID, ảnh chụp biểu đồ Performance trước và trong tải nặng, phân tích ứng dụng Startup và kết quả kiểm tra Driver.",
+    "rubric": [
+      {
+        "criterion": "Ghi nhận chính xác Top 5 tiến trình, mã PID và so sánh hợp lý biểu đồ CPU/RAM/Disk trước và trong khi chạy đa nhiệm",
+        "points": 3
+      },
+      {
+        "criterion": "Thực hiện đúng thao tác End task an toàn (không tắt nhầm tiến trình hệ thống) và giải thích đúng hiện tượng mất dữ liệu chưa lưu trên RAM",
+        "points": 2
+      },
+      {
+        "criterion": "Phân tích hợp lý danh sách Startup apps cần tắt và kiểm tra đúng thông tin Driver trong Device Manager",
+        "points": 3
+      },
+      {
+        "criterion": "Đưa ra chẩn đoán và đề xuất tối ưu hiệu năng khả thi (tránh mẹo gây hại như Defrag trên SSD), trình bày báo cáo chuẩn",
+        "points": 2
+      }
+    ]
+  },
+  {
+    "id": "TH-OS03",
+    "chapterId": "ch2",
+    "lessonId": "ch2-04",
+    "title": "Tổ chức cây thư mục học tập, đường dẫn tuyệt đối/tương đối & Nén/giải nén tệp bằng lệnh/Explorer",
+    "software": "Windows File Explorer, PowerShell / Command Prompt",
+    "status": "published",
+    "estimatedMinutes": 40,
+    "description": "Xây dựng cây thư mục học tập chuẩn cho môn CSE122 bằng cả File Explorer và dòng lệnh PowerShell, bật hiển thị phần mở rộng tệp, thực hành viết và kiểm chứng đường dẫn tuyệt đối–tương đối, sau đó đóng gói nén.zip và giải nén kiểm tra toàn vẹn.",
+    "steps": [
+      {
+        "order": 1,
+        "actionType": "configure",
+        "instruction": "Mở File Explorer (Win + E), bật tùy chọn hiển thị phần mở rộng tệp (View → Show → File name extensions) và chụp ảnh minh chứng thanh Ribbon/Menu đã bật tính năng này."
+      },
+      {
+        "order": 2,
+        "actionType": "create",
+        "instruction": "Mở PowerShell tại ổ đĩa làm việc (ví dụ D:\\ hoặc C:\\Users\\<Ten>\\Documents\\) và dùng các lệnh mkdir, cd, New-Item tạo cây thư mục chuẩn: CSE122_MSSV gồm 3 nhánh LyThuyet, ThucHanh (chứa Ch1, Ch2) và TaiLieu; tạo sẵn 3 tệp mẫu (.txt,.md) bên trong đúng nhánh."
+      },
+      {
+        "order": 3,
+        "actionType": "navigate",
+        "instruction": "Đứng tại thư mục CSE122_MSSV\\ThucHanh\\Ch2, viết và chạy thử trong PowerShell cả đường dẫn tuyệt đối và đường dẫn tương đối (sử dụng. và..) để đọc tệp ở nhánh LyThuyet và sao chép 1 tệp sang nhánh TaiLieu; xuất sơ đồ cây bằng lệnh tree /f."
+      },
+      {
+        "order": 4,
+        "actionType": "archive",
+        "instruction": "Nén toàn bộ thư mục CSE122_MSSV thành tệp MSSV_HoTen_TH-OS03.zip bằng lệnh Compress-Archive (hoặc Compress to ZIP file trong Explorer), kiểm tra kích thước trước và sau khi nén."
+      },
+      {
+        "order": 5,
+        "actionType": "verify",
+        "instruction": "Giải nén tệp.zip vừa tạo sang một thư mục kiểm tra riêng (Test_Extract) bằng Expand-Archive hoặc Extract All để xác nhận 100% cấu trúc cây thư mục và nội dung tệp được bảo toàn không lỗi phông chữ hay thiếu tệp."
+      }
+    ],
+    "deliverable": "Gói nén MSSV_HoTen_TH-OS03.zip chứa trọn vẹn cây thư mục CSE122_MSSV và tệp KetQua_TH-OS03.txt (hoặc PDF) lưu kết quả lệnh tree /f, danh sách đường dẫn tuyệt đối/tương đối đã kiểm chứng và ảnh bật hiển thị đuôi tệp.",
+    "rubric": [
+      {
+        "criterion": "Tổ chức đúng 100% cấu trúc cây thư mục CSE122_MSSV, đặt tên tệp/thư mục không dấu, không chứa ký tự cấm và bật hiển thị phần mở rộng tệp",
+        "points": 3
+      },
+      {
+        "criterion": "Sử dụng đúng lệnh PowerShell/CMD cơ bản (mkdir, cd, copy/move, tree /f) kèm minh chứng đầu ra rõ ràng",
+        "points": 2
+      },
+      {
+        "criterion": "Viết và kiểm chứng chính xác cả đường dẫn tuyệt đối lẫn đường dẫn tương đối (dùng. và..) giữa các nhánh thư mục",
+        "points": 3
+      },
+      {
+        "criterion": "Nén tệp.zip đúng quy ước tên và giải nén kiểm chứng bảo toàn đầy đủ cấu trúc cây thư mục",
+        "points": 2
+      }
+    ]
+  }
+]

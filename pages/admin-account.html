@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tài khoản quản trị viên • TinHocPortal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script src="../js/theme.js"></script>
+  <script src="../js/icons.js" defer></script>
+  <script src="../js/store.js" defer></script>
+  <script src="../js/deep-cs.js" defer></script>
+  <script src="../js/auth.js" defer></script>
+  <script src="../js/app-portal.js" defer></script>
+</head>
+<body data-role="admin">
+<!-- SHELL:admin — sửa qua design/snippet-shells.html -->
+<div class="app-shell">
+  <aside class="sidebar">
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar">
+      <div class="topbar__brand">
+        <a class="logo logo--sm" href="../index.html">
+          <span class="logo__mark">TH</span>
+          <span class="logo__name">TinHocPortal</span>
+        </a>
+      </div>
+      <div class="topbar__context">
+        <span class="topbar__course">CSE122 • Tin học đại cương</span>
+        <span class="topbar__rail-sep" aria-hidden="true"></span>
+        <span class="mono">CHƯƠNG TRÌNH CSE122</span>
+        <span><b class="mono-sky">5 chương</b> • 31 bài học</span>
+        <span class="topbar__rail-sep" aria-hidden="true"></span>
+        <span class="row" style="gap: var(--sp-2);">
+          <span class="stat-dot stat-dot--teal" aria-hidden="true"></span>
+          <span class="topbar__course">Đang vận hành</span>
+        </span>
+      </div>
+      <div class="topbar__account">
+        <a class="topbar__user" href="#account-menu" aria-haspopup="true">
+          <span class="avatar">A</span>
+          <span class="topbar__name">Phạm Hoàng An</span>
+          <span class="topbar__chevron" aria-hidden="true">▼</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="main" class="page-content">
+      <!-- Tài khoản • Quản trị viên (4090:1223) -->
+      <div class="page-default stack" style="gap: var(--sp-5);">
+        <div class="stack" style="gap: var(--sp-2);">
+          <h1 class="hub-title">Tài khoản cá nhân</h1>
+          <p class="hub-sub">Quản lý hồ sơ, tùy chọn và cập nhật của bạn.</p>
+        </div>
+
+        <nav class="hub-tabs" aria-label="Các mục tài khoản">
+          <a class="btn btn--panel-border" href="profile.html">Hồ sơ cá nhân</a>
+          <a class="btn btn--panel-border" href="settings.html">Cài đặt trải nghiệm</a>
+          <a class="btn btn--panel-border" href="notifications.html">Thông báo (3)</a>
+          <a class="btn btn--panel-border" href="admin-account.html" aria-current="page">Trợ giúp</a>
+        </nav>
+
+        <form class="hub-card" action="#toast-hub-saved" method="get" aria-labelledby="admin-info-heading">
+          <h2 id="admin-info-heading" class="hub-card__title">Thông tin quản trị viên</h2>
+
+          <div class="editor-grid2">
+            <div class="field">
+              <label class="field__label" for="adm-fullname">Họ và tên</label>
+              <input class="field__input" type="text" id="adm-fullname" name="fullName" value="Phạm Hoàng An" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label class="field__label" for="adm-role">Vai trò tài khoản</label>
+              <input class="field__input" type="text" id="adm-role" name="role" value="Quản trị viên" readonly>
+            </div>
+          </div>
+
+          <div class="hub-meta">
+            <p>Quản trị viên • TinHocPortal</p>
+            <p>Thông tin tài khoản được quản lý theo phân quyền hệ thống.</p>
+          </div>
+
+          <button class="btn btn--primary hub-save-btn" type="submit">Lưu thông tin</button>
+        </form>
+
+        <div>
+          <a class="btn btn--panel-border hub-back-btn" href="admin-dashboard.html">Quay lại làm việc</a>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Menu tài khoản (quản trị) -->
+<div id="account-menu" class="overlay overlay--menu">
+  <a class="overlay__backdrop" href="#" aria-label="Đóng menu tài khoản"></a>
+  <div class="account-menu" role="dialog" aria-label="Menu tài khoản Phạm Hoàng An">
+    <div class="account-menu__head">
+      <div>
+        <p class="account-menu__name">Phạm Hoàng An</p>
+        <p class="account-menu__meta">Quản trị viên • Toàn hệ thống</p>
+        <p class="account-menu__meta">hoangan@example.com</p>
+      </div>
+      <a class="account-menu__close" href="#" aria-label="Đóng menu tài khoản">×</a>
+    </div>
+    <div class="account-menu__sep" role="separator"></div>
+    <a class="account-menu__item" href="profile.html">Hồ sơ cá nhân</a>
+    <a class="account-menu__item" href="settings.html">Cài đặt trải nghiệm</a>
+    <a class="account-menu__item" href="notifications.html">Thông báo (3)</a>
+    <a class="account-menu__item" href="admin-account.html">Trợ giúp</a>
+    <div class="account-menu__sep" role="separator"></div>
+    <a class="account-menu__item account-menu__item--danger" href="#logout-confirm">Đăng xuất</a>
+  </div>
+</div>
+
+<!-- Xác nhận đăng xuất (quản trị) -->
+<div id="logout-confirm" class="overlay">
+  <a class="overlay__backdrop" href="#" aria-label="Đóng hộp thoại"></a>
+  <div class="modal modal--logout" role="dialog" aria-modal="true" aria-labelledby="logout-title-a">
+    <div class="modal__head">
+      <h2 id="logout-title-a" class="modal__title">Đăng xuất khỏi tài khoản?</h2>
+      <p class="modal__name">Phạm Hoàng An • Quản trị viên</p>
+      <p class="modal__text">Các thay đổi chưa lưu sẽ bị hủy.</p>
+    </div>
+    <div class="modal__actions modal__actions--column">
+      <a class="btn btn--primary w-full" href="login.html">Đăng xuất</a>
+      <a class="btn btn--secondary w-full" href="#">Ở lại</a>
+    </div>
+  </div>
+</div>
+
+<!-- Thông báo lưu (trạng thái :target) -->
+<div id="toast-hub-saved" class="toast alert alert--success" role="status">
+  <div class="row" style="justify-content: space-between; width: 100%;">
+    <div>
+      <p class="alert__title">Đã lưu thông tin quản trị viên</p>
+      <p class="alert__desc">Thông tin tài khoản đã được cập nhật.</p>
+    </div>
+    <a class="toast__close" href="#" aria-label="Đóng thông báo">×</a>
+  </div>
+</div>
+</body>
+</html>

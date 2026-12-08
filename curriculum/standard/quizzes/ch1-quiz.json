@@ -1,0 +1,378 @@
+{
+  "id": "quiz-ch1",
+  "chapterId": "ch1",
+  "type": "chapter-gate",
+  "title": "Kiểm tra cuối chương 1 • Tin học văn phòng",
+  "boss": null,
+  "rules": {
+    "questionCount": 10,
+    "bankSize": 20,
+    "timeLimitMinutes": 15,
+    "passScore": 7,
+    "maxScore": 10,
+    "unlocksChapterId": "ch2",
+    "unlimitedRetries": true
+  },
+  "questions": [
+    {
+      "id": "Q-CH1-01",
+      "chapterId": "ch1",
+      "lessonId": "ch1-01",
+      "topic": "Tab Stops & Leader",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": true,
+      "question": "Trong phiếu đăng ký thành viên CLB Sinh viên, bạn muốn các dòng dấu chấm nối từ sau nhãn (Họ và tên:, Email liên hệ:) chạy thẳng tắp đến đúng mép lề phải ở mốc 16 cm. Cách làm chuẩn nhất trong Word là gì?",
+      "options": {
+        "A": "Giữ phím dấu chấm (.) rồi canh bằng mắt cho đến gần lề phải",
+        "B": "Đặt Tab stop 16 cm với Alignment Left và Leader None",
+        "C": "Đặt Tab stop 16 cm với Alignment Right và Leader 2 (......), nhấn Set → OK rồi nhấn phím Tab một lần sau mỗi nhãn",
+        "D": "Bật căn đều hai bên Justify (Ctrl+J) cho các dòng biểu mẫu"
+      },
+      "correct": "C",
+      "explanation": "Right Tab kèm Leader 2 chốt cứng điểm kết thúc của dải dấu chấm tại 16 cm cho mọi dòng, bất kể nhãn bên trái dài hay ngắn; gõ chấm thủ công hoặc Justify không cho đường chấm thẳng hàng."
+    },
+    {
+      "id": "Q-CH1-02",
+      "chapterId": "ch1",
+      "lessonId": "ch1-01",
+      "topic": "Ngắt đoạn và ngắt dòng",
+      "difficulty": "easy",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": false,
+      "question": "Khi bật Show/Hide ¶ và nhấn Shift+Enter ở cuối một dòng chữ trong Word, điều gì xảy ra?",
+      "options": {
+        "A": "Word ngắt sang một trang giấy mới hoàn toàn",
+        "B": "Word tạo ngắt dòng mềm (↵): con trỏ xuống hàng mới nhưng vẫn thuộc cùng một đoạn văn, không phát sinh thêm Spacing After hay First Line Indent",
+        "C": "Word xóa toàn bộ định dạng phông chữ của dòng hiện tại",
+        "D": "Word tự động lưu tệp văn bản"
+      },
+      "correct": "B",
+      "explanation": "Shift+Enter tạo Manual Line Break trong cùng một Paragraph; Enter mới kết thúc đoạn và Ctrl+Enter mới ngắt sang trang mới (Page Break)."
+    },
+    {
+      "id": "Q-CH1-03",
+      "chapterId": "ch1",
+      "lessonId": "ch1-02",
+      "topic": "Repeat Header Rows",
+      "difficulty": "easy",
+      "bloomLevel": "Nhớ",
+      "inDefaultExam": true,
+      "question": "Một bảng dữ liệu trong Word kéo dài qua 3 trang giấy. Lệnh nào giúp dòng tiêu đề đầu bảng tự động lặp lại ở đầu mỗi trang mới?",
+      "options": {
+        "A": "Table Design → Banded Rows",
+        "B": "Table Layout → Repeat Header Rows",
+        "C": "Table Layout → AutoFit Window",
+        "D": "Table Layout → Distribute Rows"
+      },
+      "correct": "B",
+      "explanation": "Chọn dòng tiêu đề đầu bảng rồi bật Table Layout → Repeat Header Rows; Word tự hiển thị lại hàng tiêu đề ở mỗi trang bảng tràn tới và tự cập nhật khi tiêu đề trang 1 thay đổi."
+    },
+    {
+      "id": "Q-CH1-04",
+      "chapterId": "ch1",
+      "lessonId": "ch1-02",
+      "topic": "Bảng ẩn viền No Border",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": false,
+      "question": "Để trình bày phần chữ ký cuối văn bản gồm 'NGƯỜI LẬP BIỂU' bên trái và 'TRƯỞNG KHOA' bên phải thẳng hàng, không bị xô lệch khi chỉnh sửa, phương pháp chuyên nghiệp nhất là gì?",
+      "options": {
+        "A": "Tạo bảng 2 cột × 1 dòng, căn giữa nội dung từng ô rồi chọn Borders → No Border",
+        "B": "Nhấn phím Space liên tục để đẩy cụm chữ bên phải sang sát lề",
+        "C": "Tạo hai Text Box nổi trên trang giấy và kéo thả bằng chuột",
+        "D": "Dùng căn đều hai bên Justify (Ctrl+J)"
+      },
+      "correct": "A",
+      "explanation": "Bảng 2 cột ẩn viền (No Border) giữ mỗi khối chữ ký căn giữa theo trục riêng của ô, không xô lệch khi đổi phông chữ hay xuất PDF; dùng Space hoặc Text Box dễ lệch."
+    },
+    {
+      "id": "Q-CH1-05",
+      "chapterId": "ch1",
+      "lessonId": "ch1-03",
+      "topic": "Heading Styles & Mục lục tự động",
+      "difficulty": "easy",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": true,
+      "question": "Lợi ích quan trọng nhất của việc định dạng các đề mục bằng bộ Styles (Heading 1, Heading 2) thay vì tự bôi đen và tô đậm thủ công là gì?",
+      "options": {
+        "A": "Đồng bộ định dạng toàn văn bản khi chỉnh sửa (Modify Style) và làm cơ sở để tạo Mục lục tự động",
+        "B": "Tự động kiểm tra lỗi chính tả tiếng Việt cho các tiêu đề",
+        "C": "Giảm một nửa dung lượng tệp Word khi xuất sang PDF",
+        "D": "Ngăn không cho người khác sao chép nội dung tài liệu"
+      },
+      "correct": "A",
+      "explanation": "Heading Styles cho phép cập nhật đồng loạt mọi tiêu đề cùng cấp qua Modify, điều hướng trong Navigation Pane và là nguồn để References → Table of Contents trích xuất mục lục tự động."
+    },
+    {
+      "id": "Q-CH1-06",
+      "chapterId": "ch1",
+      "lessonId": "ch1-03",
+      "topic": "Section Break & đánh số trang",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": false,
+      "question": "Để trang bìa không đánh số trang còn phần nội dung chính bắt đầu đánh số từ trang 1 trong Word, bạn cần thực hiện cặp thao tác nào?",
+      "options": {
+        "A": "Chèn Page Break (Ctrl+Enter) rồi xóa số trang ở trang bìa",
+        "B": "Nhấn Enter nhiều lần cho hết trang bìa rồi chèn Page Number",
+        "C": "Chèn Section Break (Next Page) nhưng giữ nguyên trạng thái bật Link to Previous",
+        "D": "Chèn Section Break (Next Page), mở Footer phần nội dung, tắt Link to Previous rồi Format Page Numbers → Start at: 1"
+      },
+      "correct": "D",
+      "explanation": "Section Break (Next Page) tạo phân vùng độc lập; tắt Link to Previous ngắt liên kết Header/Footer với Section trước và Start at: 1 đặt lại bộ đếm trang, nên trang bìa không bị ảnh hưởng."
+    },
+    {
+      "id": "Q-CH1-07",
+      "chapterId": "ch1",
+      "lessonId": "ch1-04",
+      "topic": "Quy trình Mail Merge - Preview Results",
+      "difficulty": "easy",
+      "bloomLevel": "Nhớ",
+      "inDefaultExam": false,
+      "question": "Trước khi hoàn tất Mail Merge, thao tác nào giúp kiểm tra dữ liệu thực tế trên từng thư?",
+      "options": {
+        "A": "Chọn Finish & Merge ngay",
+        "B": "Chọn Preview Results",
+        "C": "Đóng tệp dữ liệu Excel",
+        "D": "Xóa các Merge Field"
+      },
+      "correct": "B",
+      "explanation": "Preview Results hiển thị dữ liệu thật đã điền vào các Merge Field của từng thư để kiểm tra tên người nhận, khoảng trắng và định dạng trước khi bấm Finish & Merge."
+    },
+    {
+      "id": "Q-CH1-08",
+      "chapterId": "ch1",
+      "lessonId": "ch1-04",
+      "topic": "Formatting Switches Alt+F9",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": true,
+      "question": "Sau khi chèn trường ngày cấp, Word hiển thị ngược kiểu Mỹ 12/05/2026 thay vì 05/12/2026 (ngày 5 tháng 12). Khi bấm Alt+F9 để mở mã trường, bạn cần sửa thành cú pháp nào?",
+      "options": {
+        "A": "{ MERGEFIELD Ngay_Cap \\@ \"dd/mm/yyyy\" }",
+        "B": "{ MERGEFIELD Ngay_Cap \\@ \"dd/MM/yyyy\" }",
+        "C": "{ MERGEFIELD Ngay_Cap \\# \"dd/MM/yyyy\" }",
+        "D": "{ MERGEFIELD Ngay_Cap \\* \"dd/MM/yyyy\" }"
+      },
+      "correct": "B",
+      "explanation": "Công tắc định dạng ngày giờ bắt đầu bằng \\@ và MM viết HOA là tháng, còn mm thường là phút; \\# dùng cho số và \\* dùng cho kiểu chữ (ví dụ \\* Upper)."
+    },
+    {
+      "id": "Q-CH1-09",
+      "chapterId": "ch1",
+      "lessonId": "ch1-05",
+      "topic": "Địa chỉ tuyệt đối $A$1 và F4",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": true,
+      "question": "Tại ô F5 bạn tính Điểm tổng kết theo trọng số: C5 nhân hệ số ở ô C2, D5 nhân hệ số ở D2, E5 nhân hệ số ở E2, rồi kéo công thức xuống các dòng dưới. Công thức nào viết tại F5 là ĐÚNG?",
+      "options": {
+        "A": "=C5*C2 + D5*D2 + E5*E2",
+        "B": "=$C$5*C2 + $D$5*D2 + $E$5*E2",
+        "C": "=C5*$C$2 + D5*$D$2 + E5*$E$2",
+        "D": "=SUM(C5:E5)*C2:E2"
+      },
+      "correct": "C",
+      "explanation": "Điểm từng sinh viên (C5, D5, E5) để địa chỉ tương đối để tự trượt theo dòng, còn ô hệ số nằm cố định ở dòng 2 phải khóa tuyệt đối dạng $C$2 bằng phím F4 (hoặc Fn+F4 trên laptop)."
+    },
+    {
+      "id": "Q-CH1-10",
+      "chapterId": "ch1",
+      "lessonId": "ch1-08",
+      "topic": "Quy tắc 1-6-6",
+      "difficulty": "easy",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": false,
+      "question": "Khi soạn slide báo cáo đồ án, bạn dán nguyên đoạn văn 15 dòng từ báo cáo Word lên một slide. Theo quy tắc 1-6-6, cách chỉnh đúng nhất là gì?",
+      "options": {
+        "A": "Giảm cỡ chữ xuống 10 pt để vừa khung slide",
+        "B": "Đổi tỷ lệ slide sang 4:3 để có thêm không gian",
+        "C": "Giữ nguyên nội dung nhưng thêm hiệu ứng Animation cho từng dòng",
+        "D": "Mỗi slide chỉ một ý chính, tối đa 6 dòng, mỗi dòng khoảng 6 từ khóa; phần giải thích chi tiết đưa vào ô Notes"
+      },
+      "correct": "D",
+      "explanation": "Quy tắc 1-6-6 yêu cầu 1 thông điệp, tối đa 6 ý và khoảng 6 từ mỗi dòng; chữ nhỏ hơn 18 pt hay hiệu ứng thừa chỉ làm khán giả khó đọc và ngừng lắng nghe."
+    },
+    {
+      "id": "Q-CH1-11",
+      "chapterId": "ch1",
+      "lessonId": "ch1-06",
+      "topic": "VLOOKUP & khóa vùng tra cứu",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": true,
+      "question": "Công thức =VLOOKUP(A2, E2:F6, 2, FALSE) cho kết quả đúng tại dòng 2 nhưng khi kéo Fill Handle xuống các dòng dưới lại xuất hiện lỗi #N/A. Nguyên nhân chính xác là gì?",
+      "options": {
+        "A": "Đối số thứ 4 phải đổi từ FALSE sang TRUE",
+        "B": "Hàm VLOOKUP không hỗ trợ sao chép bằng Fill Handle",
+        "C": "Vùng bảng dò E2:F6 chưa được cố định bằng địa chỉ tuyệt đối ($E$2:$F$6) nên bị trượt dần xuống dưới",
+        "D": "Chỉ số cột trả về 2 vượt quá số cột của bảng E2:F6"
+      },
+      "correct": "C",
+      "explanation": "E2:F6 là địa chỉ tương đối nên khi kéo xuống nó trượt thành E3:F7, E4:F8... làm mất các dòng đầu của bảng tra cứu; bấm F4 để cố định $E$2:$F$6 sẽ khắc phục."
+    },
+    {
+      "id": "Q-CH1-12",
+      "chapterId": "ch1",
+      "lessonId": "ch1-06",
+      "topic": "Hàm IF kết hợp AND",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": false,
+      "question": "Để xét học bổng cho sinh viên có Điểm trung bình (F5) từ 8.0 trở lên VÀ Điểm rèn luyện (G5) từ 85 trở lên (đạt thì thưởng 1500000, ngược lại 0), công thức nào viết đúng để cột thưởng vẫn cộng tổng SUM được?",
+      "options": {
+        "A": "=IF(AND(F5>=8, G5>=85), 1500000, 0)",
+        "B": "=IF(F5>=8 AND G5>=85, 1500000, 0)",
+        "C": "=IF(AND(F5>=8, G5>=85), \"1500000\", \"0\")",
+        "D": "=IF(OR(F5>=8, G5>=85), 1500000, 0)"
+      },
+      "correct": "A",
+      "explanation": "AND là hàm độc lập dạng AND(đk1, đk2) và số tiền thưởng không được đặt trong ngoặc kép (nếu không kết quả thành chuỗi Text khiến SUM bằng 0); OR chỉ cần một điều kiện đúng nên sai yêu cầu."
+    },
+    {
+      "id": "Q-CH1-13",
+      "chapterId": "ch1",
+      "lessonId": "ch1-07",
+      "topic": "Combo Chart & Secondary Axis",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": true,
+      "question": "Bạn cần vẽ trên cùng một biểu đồ 'Tổng doanh thu' (150–900 triệu đồng) và 'Tỷ suất lợi nhuận' (12%–28%) qua 12 tháng. Nếu dùng chung một trục tung, đường tỷ suất bị ép sát đáy. Giải pháp đúng nhất là gì?",
+      "options": {
+        "A": "Nhân cột tỷ suất lợi nhuận lên 100 lần trong bảng số liệu gốc",
+        "B": "Dùng Combo Chart: doanh thu là Clustered Column, tỷ suất là Line và tích chọn Secondary Axis (trục tung phụ) cho tỷ suất",
+        "C": "Vẽ hai biểu đồ Pie Chart tách riêng cho từng tháng",
+        "D": "Dùng Conditional Formatting thay cho biểu đồ"
+      },
+      "correct": "B",
+      "explanation": "Hai chuỗi khác đơn vị và biên độ cần Combo Chart kèm Secondary Axis để doanh thu theo trục trái và tỷ suất theo trục phải cùng hiển thị rõ trên một khung hình."
+    },
+    {
+      "id": "Q-CH1-14",
+      "chapterId": "ch1",
+      "lessonId": "ch1-07",
+      "topic": "Pivot Table - Refresh",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": false,
+      "question": "Sau khi sửa một dòng nhập sai doanh thu ở bảng dữ liệu nguồn, bạn quay lại Sheet chứa Pivot Table nhưng con số tổng hợp vẫn chưa đổi. Thao tác nào cần thực hiện?",
+      "options": {
+        "A": "Nhấp chuột phải vào Pivot Table và chọn Refresh (hoặc Data → Refresh All)",
+        "B": "Nhấn Ctrl+S lưu tệp rồi khởi động lại máy tính",
+        "C": "Bật lại AutoFilter ở bảng dữ liệu gốc",
+        "D": "Đổi màu giao diện Pivot Table trong thẻ Design"
+      },
+      "correct": "A",
+      "explanation": "Pivot Table dùng bộ nhớ đệm (Pivot Cache) nên không tự cập nhật tức thì; thao tác Refresh đồng bộ lại số liệu cho cả Pivot Table và PivotChart đi kèm."
+    },
+    {
+      "id": "Q-CH1-15",
+      "chapterId": "ch1",
+      "lessonId": "ch1-08",
+      "topic": "Slide Master",
+      "difficulty": "easy",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": true,
+      "question": "Nhóm bạn cần chèn logo khoa vào cùng một vị trí góc trên bên phải và đồng bộ phông chữ cho toàn bộ 18 slide trong PowerPoint. Công cụ nào tối ưu nhất?",
+      "options": {
+        "A": "Sao chép và dán logo thủ công vào từng slide một",
+        "B": "Dùng lệnh Transitions → Apply To All",
+        "C": "Chỉnh sửa tại trang Slide Master gốc trong View → Slide Master",
+        "D": "Chèn logo bằng Insert → SmartArt ở trang bìa"
+      },
+      "correct": "C",
+      "explanation": "View → Slide Master cho phép đặt logo, phông chữ, màu nền và số trang một lần trên trang Master gốc để mọi bố cục và slide kế thừa đồng bộ."
+    },
+    {
+      "id": "Q-CH1-16",
+      "chapterId": "ch1",
+      "lessonId": "ch1-09",
+      "topic": "Track Changes, No Markup & Document Inspector",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": false,
+      "question": "Trước khi gửi tệp hợp đồng Word (.docx) đã qua nhiều vòng phản biện bằng Track Changes và Comments cho đối tác bên ngoài, thao tác nào đảm bảo không làm rò rỉ bình luận nội bộ và siêu dữ liệu ẩn?",
+      "options": {
+        "A": "Chỉ cần chuyển Display for Review sang chế độ No Markup rồi nhấn Ctrl+S lưu tệp",
+        "B": "Duyệt xong Accept/Reject, tắt Track Changes, xóa hết Comments rồi chạy File → Info → Check for Issues → Inspect Document để gỡ Revisions và Personal Information",
+        "C": "Thu nhỏ phông chữ của các khung Comments xuống 6 pt rồi đổi sang màu trắng",
+        "D": "Đổi tên tệp thêm hậu tố _FINAL.docx trước khi đính kèm email"
+      },
+      "correct": "B",
+      "explanation": "No Markup chỉ ẩn hiển thị tạm thời còn mọi bình luận và lịch sử chỉnh sửa vẫn nằm nguyên trong cấu trúc XML của tệp .docx; phải chốt Accept/Reject, tắt Track Changes, xóa Comments và chạy Document Inspector trước khi phát hành."
+    },
+    {
+      "id": "Q-CH1-17",
+      "chapterId": "ch1",
+      "lessonId": "ch1-10",
+      "topic": "Protect Sheet khóa vùng công thức",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": true,
+      "question": "Trên bảng tính đặt hàng Excel, bạn muốn nhân viên chỉ được nhập liệu vào vùng A2:G30 còn các cột công thức XLOOKUP và Thành tiền ở H2:J30 bị khóa không cho sửa đè. Quy trình thực hiện đúng là gì?",
+      "options": {
+        "A": "Bấm ngay Review → Protect Sheet vì Excel tự động chỉ khóa những ô có dấu bằng (=)",
+        "B": "Bôi đen H2:J30 mở Format Cells → Protection và bỏ tích Locked, sau đó bật Protect Sheet",
+        "C": "Bôi đen vùng nhập liệu A2:G30, nhấn Ctrl+1 → Protection bỏ tích Locked, sau đó vào Review → Protect Sheet để khóa các ô công thức còn lại",
+        "D": "Dùng Data Validation chọn Allow: List trên cột công thức H2:J30"
+      },
+      "correct": "C",
+      "explanation": "Mặc định mọi ô trong Excel đều đã bật thuộc tính Locked. Do đó phải mở khóa riêng vùng cho phép nhập liệu (A2:G30) trước khi kích hoạt Protect Sheet để bảo vệ an toàn vùng công thức."
+    },
+    {
+      "id": "Q-CH1-18",
+      "chapterId": "ch1",
+      "lessonId": "ch1-10",
+      "topic": "Dynamic Arrays & lỗi #SPILL!",
+      "difficulty": "medium",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": false,
+      "question": "Bạn gõ công thức mảng động =SORT(FILTER(tblDonHang, tblDonHang[Chi_Nhanh]=D2), 10, -1) tại ô D6 nhưng Excel trả về lỗi #SPILL!. Nguyên nhân trực tiếp của lỗi này là gì?",
+      "options": {
+        "A": "Hàm FILTER không tương thích với hàm SORT trong Excel hiện đại",
+        "B": "Trong vùng các ô mà mảng kết quả cần tràn ra đang bị cản bởi dữ liệu sẵn có, ô gộp (Merged Cells) hoặc công thức đang đặt bên trong một Excel Table",
+        "C": "Công thức chưa bấm phím F4 khóa tuyệt đối tên bảng tblDonHang",
+        "D": "Dữ liệu cột doanh thu đang có định dạng dấu phân cách hàng nghìn"
+      },
+      "correct": "B",
+      "explanation": "Lỗi #SPILL! xảy ra khi phạm vi tràn (Spill Range) của hàm mảng động bị chặn bởi giá trị sẵn có, ô gộp hoặc do đặt bên trong Excel Table; xóa vật cản và bỏ gộp ô sẽ giải quyết ngay."
+    },
+    {
+      "id": "Q-CH1-19",
+      "chapterId": "ch1",
+      "lessonId": "ch1-11",
+      "topic": "Power Query Unpivot & Dashboard Refresh",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": false,
+      "question": "Bảng kế hoạch doanh thu gửi về có cột Chi_Nhanh và 12 cột tháng trải ngang từ T1 đến T12 khiến bạn không thể kéo Pivot theo chuỗi thời gian. Thao tác chuẩn trong Power Query để chuyển bảng ngang thành dạng dọc tự động cập nhật khi bấm Refresh All là gì?",
+      "options": {
+        "A": "Chọn cột Chi_Nhanh rồi dùng Transform → Unpivot Columns → Unpivot Other Columns để xoay 12 cột tháng thành 2 cột dọc (Tháng và Giá trị)",
+        "B": "Sao chép từng cột tháng rồi dán thủ công nối đuôi nhau sang một Sheet mới",
+        "C": "Dùng lệnh Remove Duplicates trên toàn bộ 12 cột tháng",
+        "D": "Lưu tệp sang định dạng .xlsm để Excel tự chuyển đổi"
+      },
+      "correct": "A",
+      "explanation": "Unpivot Other Columns giữ nguyên cột định danh (Chi_Nhanh) và xoay toàn bộ các cột tháng thành cấu trúc bảng dọc chuẩn phân tích, đồng thời được ghi vào Applied Steps để tự chạy lại mỗi lần Refresh All."
+    },
+    {
+      "id": "Q-CH1-20",
+      "chapterId": "ch1",
+      "lessonId": "ch1-12",
+      "topic": "CGSE Prompting, PII Redaction & Kiểm chứng AI",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": true,
+      "question": "Bạn có bảng tính thưởng của 50 nhân viên chứa cột Ho_Ten, CCCD, So_DT, Luong_Co_Ban, Doanh_So và muốn nhờ một trợ lý AI công cộng viết công thức Excel tính mức thưởng theo bậc. Cách làm vừa an toàn dữ liệu vừa đảm bảo độ chính xác cao nhất là gì?",
+      "options": {
+        "A": "Tải toàn bộ tệp Excel chứa đầy đủ CCCD và lương thật lên AI để AI tự tính sẵn cột thưởng giúp",
+        "B": "Xóa/ẩn danh hoàn toàn thông tin cá nhân và số liệu thật (PII Redaction), viết lệnh theo khung CGSE chỉ mô tả tên cột và quy tắc bậc thưởng, sau đó đưa công thức về Excel tự chạy và kiểm thử mốc biên",
+        "C": "Chụp ảnh màn hình toàn bộ bảng lương nhân sự dán vào khung chat AI rồi hỏi lại AI xem kết quả đã chắc chắn đúng chưa",
+        "D": "Yêu cầu AI trả về công thức rồi sao chép vào báo cáo mà không cần kiểm tra dấu phẩy hay mốc biên"
+      },
+      "correct": "B",
+      "explanation": "Nguyên tắc an toàn AI công sở yêu cầu ẩn danh triệt để PII/dữ liệu mật trước khi gửi lên AI công cộng, viết lệnh đủ 4 phần CGSE và luôn để bộ máy Excel thực thi kèm kiểm thử mốc biên (Human-in-the-Loop)."
+    }
+  ]
+}

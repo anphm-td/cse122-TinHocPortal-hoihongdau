@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thông báo • TinHocPortal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script src="../js/theme.js"></script>
+  <script src="../js/icons.js" defer></script>
+  <script src="../js/store.js" defer></script>
+  <script src="../js/deep-cs.js" defer></script>
+  <script src="../js/auth.js" defer></script>
+  <script src="../js/app-portal.js" defer></script>
+</head>
+<body data-role="student">
+<!-- SHELL:student — sửa qua design/snippet-shells.html -->
+<div class="app-shell">
+  <aside class="sidebar">
+    <nav class="sidebar__nav" aria-label="Điều hướng sinh viên">
+      <a class="nav-item" href="student-dashboard.html"><span class="nav-item__dot"></span><span class="nav-item__label">Tổng quan</span></a>
+      <a class="nav-item" href="student-lesson-view.html#state-chapter-list"><span class="nav-item__dot"></span><span class="nav-item__label">Bài giảng</span></a>
+      <a class="nav-item" href="student-my-assignments.html"><span class="nav-item__dot"></span><span class="nav-item__label">Bài tập</span></a>
+      <a class="nav-item" href="student-quiz-list.html"><span class="nav-item__dot"></span><span class="nav-item__label">Kiểm tra</span></a>
+      <a class="nav-item" href="student-learning-results.html"><span class="nav-item__dot"></span><span class="nav-item__label">Kết quả</span></a>
+    </nav>
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar">
+      <div class="topbar__brand">
+        <a class="logo logo--sm" href="../index.html">
+          <span class="logo__mark">TH</span>
+          <span class="logo__name">TinHocPortal</span>
+        </a>
+      </div>
+      <div class="topbar__context">
+        <span class="topbar__course">CSE122 • Tin học đại cương</span>
+        <div class="topbar__rail">
+          <span class="mono">CHƯƠNG 1/5 • CHỜ KIỂM TRA</span>
+          <span class="topbar__rail-sep" aria-hidden="true"></span>
+          <span><b class="mono-sky">26%</b> • 8/31 bài</span>
+        </div>
+      </div>
+      <div class="topbar__account">
+        <a class="badge badge--info" href="notifications.html">3 thông báo</a>
+        <a class="topbar__user" href="#account-menu" aria-haspopup="true">
+          <span class="avatar">A</span>
+          <span class="topbar__name">Nguyễn Minh An</span>
+          <span class="topbar__chevron" aria-hidden="true">▼</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="main" class="page-content">
+      <!-- D07 • notifications -->
+      <div id="state-unread" class="state stack" style="gap: var(--sp-5);">
+        <div class="page-head__row">
+          <div class="stack" style="gap: var(--sp-2);">
+            <p class="page-head__eyebrow">Trung tâm cập nhật</p>
+            <h1 class="page-title">Thông báo</h1>
+            <p class="page-sub">Theo dõi điểm, nhận xét và nội dung mới.</p>
+          </div>
+          <div class="page-head__actions">
+            <a class="btn btn--panel-border" href="#state-all-read">Đánh dấu tất cả đã đọc</a>
+          </div>
+        </div>
+
+        <div class="filter-badges" role="navigation" aria-label="Lọc thông báo">
+          <a class="badge badge--neutral" href="#">Tất cả • 4</a>
+          <a class="badge badge--info" href="#state-unread" aria-current="page">Chưa đọc • 2</a>
+          <a class="badge badge--neutral" href="#state-read">Đã đọc • 2</a>
+        </div>
+
+        <div class="notif-list">
+          <article class="notif-item notif-item--unread">
+            <span class="notif-item__dot" aria-hidden="true"></span>
+            <div class="notif-item__copy">
+              <h2 class="notif-item__title">Điểm bài thực hành đã được cập nhật</h2>
+              <p class="notif-item__meta">TH-W02 • 9/10 • 18 phút trước</p>
+            </div>
+            <span class="badge badge--info">Chưa đọc</span>
+          </article>
+
+          <article class="notif-item notif-item--unread">
+            <span class="notif-item__dot" aria-hidden="true"></span>
+            <div class="notif-item__copy">
+              <h2 class="notif-item__title">Giảng viên đã nhận xét bài làm</h2>
+              <p class="notif-item__meta">“Kiểm tra lại định dạng tên người nhận.” • 18 phút trước</p>
+            </div>
+            <span class="badge badge--info">Chưa đọc</span>
+          </article>
+        </div>
+      </div>
+
+      <div id="state-read" class="state stack" style="gap: var(--sp-5);">
+        <div class="page-head__row">
+          <div class="stack" style="gap: var(--sp-2);">
+            <p class="page-head__eyebrow">Trung tâm cập nhật</p>
+            <h1 class="page-title">Thông báo</h1>
+            <p class="page-sub">Theo dõi điểm, nhận xét và nội dung mới.</p>
+          </div>
+          <div class="page-head__actions">
+            <a class="btn btn--panel-border" href="#state-all-read">Đánh dấu tất cả đã đọc</a>
+          </div>
+        </div>
+
+        <div class="filter-badges" role="navigation" aria-label="Lọc thông báo">
+          <a class="badge badge--neutral" href="#">Tất cả • 4</a>
+          <a class="badge badge--neutral" href="#state-unread">Chưa đọc • 2</a>
+          <a class="badge badge--info" href="#state-read" aria-current="page">Đã đọc • 2</a>
+        </div>
+
+        <div class="notif-list">
+          <article class="notif-item">
+            <span class="notif-item__dot" aria-hidden="true"></span>
+            <div class="notif-item__copy">
+              <h2 class="notif-item__title">Bài học mới trong chương Văn phòng</h2>
+              <p class="notif-item__meta">Hàm IF và xử lý điều kiện • Hôm qua</p>
+            </div>
+            <span class="badge badge--neutral">Đã đọc</span>
+          </article>
+
+          <article class="notif-item">
+            <span class="notif-item__dot" aria-hidden="true"></span>
+            <div class="notif-item__copy">
+              <h2 class="notif-item__title">Nhắc lịch nộp bài</h2>
+              <p class="notif-item__meta">TH-E03 đến hạn vào 25/11/2026 • Hôm qua</p>
+            </div>
+            <span class="badge badge--neutral">Đã đọc</span>
+          </article>
+        </div>
+      </div>
+
+      <div id="state-all-read" class="state stack" style="gap: var(--sp-5);">
+        <div class="page-head__row">
+          <div class="stack" style="gap: var(--sp-2);">
+            <p class="page-head__eyebrow">Trung tâm cập nhật</p>
+            <h1 class="page-title">Thông báo</h1>
+            <p class="page-sub">Theo dõi điểm, nhận xét và nội dung mới.</p>
+          </div>
+          <div class="page-head__actions">
+            <a class="btn btn--panel-border" href="#">Khôi phục trạng thái mẫu</a>
+          </div>
+        </div>
+
+        <div class="alert alert--success" role="status">
+          <p class="alert__title">Đã đánh dấu tất cả thông báo là đã đọc</p>
+          <p class="alert__desc">Không còn thông báo chưa đọc trong hộp thư của bạn.</p>
+        </div>
+
+        <div class="filter-badges" role="navigation" aria-label="Lọc thông báo">
+          <a class="badge badge--info" href="#state-all-read" aria-current="page">Tất cả • 4</a>
+          <span class="badge badge--neutral">Chưa đọc • 0</span>
+          <span class="badge badge--neutral">Đã đọc • 4</span>
+        </div>
+
+        <div class="notif-list">
+          <article class="notif-item">
+            <span class="notif-item__dot" aria-hidden="true"></span>
+            <div class="notif-item__copy">
+              <h2 class="notif-item__title">Điểm bài thực hành đã được cập nhật</h2>
+              <p class="notif-item__meta">TH-W02 • 9/10 • 18 phút trước</p>
+            </div>
+            <span class="badge badge--neutral">Đã đọc</span>
+          </article>
+
+          <article class="notif-item">
+            <span class="notif-item__dot" aria-hidden="true"></span>
+            <div class="notif-item__copy">
+              <h2 class="notif-item__title">Giảng viên đã nhận xét bài làm</h2>
+              <p class="notif-item__meta">“Kiểm tra lại định dạng tên người nhận.” • 18 phút trước</p>
+            </div>
+            <span class="badge badge--neutral">Đã đọc</span>
+          </article>
+
+          <article class="notif-item">
+            <span class="notif-item__dot" aria-hidden="true"></span>
+            <div class="notif-item__copy">
+              <h2 class="notif-item__title">Bài học mới trong chương Văn phòng</h2>
+              <p class="notif-item__meta">Hàm IF và xử lý điều kiện • Hôm qua</p>
+            </div>
+            <span class="badge badge--neutral">Đã đọc</span>
+          </article>
+
+          <article class="notif-item">
+            <span class="notif-item__dot" aria-hidden="true"></span>
+            <div class="notif-item__copy">
+              <h2 class="notif-item__title">Nhắc lịch nộp bài</h2>
+              <p class="notif-item__meta">TH-E03 đến hạn vào 25/11/2026 • Hôm qua</p>
+            </div>
+            <span class="badge badge--neutral">Đã đọc</span>
+          </article>
+        </div>
+      </div>
+
+      <div class="page-default stack" style="gap: var(--sp-5);">
+        <div class="page-head__row">
+          <div class="stack" style="gap: var(--sp-2);">
+            <p class="page-head__eyebrow">Trung tâm cập nhật</p>
+            <h1 class="page-title">Thông báo</h1>
+            <p class="page-sub">Theo dõi điểm, nhận xét và nội dung mới.</p>
+          </div>
+          <div class="page-head__actions">
+            <a class="btn btn--panel-border" href="#state-all-read">Đánh dấu tất cả đã đọc</a>
+          </div>
+        </div>
+
+        <div class="filter-badges" role="navigation" aria-label="Lọc thông báo">
+          <a class="badge badge--info" href="#" aria-current="page">Tất cả • 4</a>
+          <a class="badge badge--neutral" href="#state-unread">Chưa đọc • 2</a>
+          <a class="badge badge--neutral" href="#state-read">Đã đọc • 2</a>
+        </div>
+
+        <div class="notif-list">
+          <article class="notif-item notif-item--unread">
+            <span class="notif-item__dot" aria-hidden="true"></span>
+            <div class="notif-item__copy">
+              <h2 class="notif-item__title">Điểm bài thực hành đã được cập nhật</h2>
+              <p class="notif-item__meta">TH-W02 • 9/10 • 18 phút trước</p>
+            </div>
+            <span class="badge badge--info">Chưa đọc</span>
+          </article>
+
+          <article class="notif-item notif-item--unread">
+            <span class="notif-item__dot" aria-hidden="true"></span>
+            <div class="notif-item__copy">
+              <h2 class="notif-item__title">Giảng viên đã nhận xét bài làm</h2>
+              <p class="notif-item__meta">“Kiểm tra lại định dạng tên người nhận.” • 18 phút trước</p>
+            </div>
+            <span class="badge badge--info">Chưa đọc</span>
+          </article>
+
+          <article class="notif-item">
+            <span class="notif-item__dot" aria-hidden="true"></span>
+            <div class="notif-item__copy">
+              <h2 class="notif-item__title">Bài học mới trong chương Văn phòng</h2>
+              <p class="notif-item__meta">Hàm IF và xử lý điều kiện • Hôm qua</p>
+            </div>
+            <span class="badge badge--neutral">Đã đọc</span>
+          </article>
+
+          <article class="notif-item">
+            <span class="notif-item__dot" aria-hidden="true"></span>
+            <div class="notif-item__copy">
+              <h2 class="notif-item__title">Nhắc lịch nộp bài</h2>
+              <p class="notif-item__meta">TH-E03 đến hạn vào 25/11/2026 • Hôm qua</p>
+            </div>
+            <span class="badge badge--neutral">Đã đọc</span>
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Menu tài khoản -->
+<div id="account-menu" class="overlay overlay--menu">
+  <a class="overlay__backdrop" href="#" aria-label="Đóng menu tài khoản"></a>
+  <div class="account-menu" role="dialog" aria-label="Menu tài khoản Nguyễn Minh An">
+    <div class="account-menu__head">
+      <div>
+        <p class="account-menu__name">Nguyễn Minh An</p>
+        <p class="account-menu__meta">Sinh viên • CSE122.01</p>
+        <p class="account-menu__meta">minhan@example.com</p>
+      </div>
+      <a class="account-menu__close" href="#" aria-label="Đóng menu tài khoản">×</a>
+    </div>
+    <div class="account-menu__sep" role="separator"></div>
+    <a class="account-menu__item" href="profile.html">Hồ sơ cá nhân</a>
+    <a class="account-menu__item" href="settings.html">Cài đặt trải nghiệm</a>
+    <a class="account-menu__item" href="notifications.html">Thông báo (2 chưa đọc)</a>
+    <a class="account-menu__item" href="student-account.html">Trợ giúp</a>
+    <div class="account-menu__sep" role="separator"></div>
+    <a class="account-menu__item account-menu__item--danger" href="#logout-confirm">Đăng xuất</a>
+  </div>
+</div>
+
+<!-- Xác nhận đăng xuất -->
+<div id="logout-confirm" class="overlay">
+  <a class="overlay__backdrop" href="#" aria-label="Đóng hộp thoại"></a>
+  <div class="modal modal--logout" role="dialog" aria-modal="true" aria-labelledby="logout-title">
+    <div class="modal__head">
+      <h2 id="logout-title" class="modal__title">Đăng xuất khỏi tài khoản?</h2>
+      <p class="modal__name">Nguyễn Minh An • Sinh viên</p>
+      <p class="modal__text">Hãy lưu bài đang làm trước khi đăng xuất.</p>
+    </div>
+    <div class="modal__actions modal__actions--column">
+      <a class="btn btn--primary w-full" href="login.html">Đăng xuất</a>
+      <a class="btn btn--secondary w-full" href="#">Ở lại</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

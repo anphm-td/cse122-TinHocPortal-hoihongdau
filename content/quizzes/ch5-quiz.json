@@ -1,0 +1,295 @@
+{
+  "id": "quiz-ch5",
+  "chapterId": "ch5",
+  "type": "chapter-gate",
+  "title": "Kiểm tra cuối chương 5 • Tư duy thuật toán",
+  "boss": {
+    "name": "Cá Ốc Rãnh Mariana",
+    "icon": "",
+    "tierLabel": "Trùm tầng Rãnh Đại Dương • 6.000–11.000m",
+    "maxHp": 100,
+    "damagePerCorrect": 10,
+    "oxygenTanks": 3
+  },
+  "rules": {
+    "questionCount": 10,
+    "bankSize": 15,
+    "timeLimitMinutes": 15,
+    "passScore": 7,
+    "maxScore": 10,
+    "unlocksChapterId": "final-exam",
+    "unlimitedRetries": true
+  },
+  "questions": [
+    {
+      "id": "Q-CH5-01",
+      "chapterId": "ch5",
+      "lessonId": "ch5-01",
+      "topic": "4 trụ cột tư duy tính toán",
+      "difficulty": "easy",
+      "bloomLevel": "Nhớ",
+      "inDefaultExam": true,
+      "question": "Khi thiết kế thuật toán tính điểm trung bình học kỳ (GPA), sinh viên loại bỏ các thông tin không liên quan như sở thích, quê quán, màu áo yêu thích và chỉ giữ lại mã sinh viên, số tín chỉ và điểm từng môn. Hành động này thể hiện trụ cột nào của tư duy tính toán?",
+      "options": {
+        "A": "Phân rã bài toán (Decomposition)",
+        "B": "Trừu tượng hóa (Abstraction)",
+        "C": "Nhận dạng mẫu (Pattern Recognition)",
+        "D": "Thiết kế thuật toán (Algorithm Design)"
+      },
+      "correct": "B",
+      "explanation": "Trừu tượng hóa (Abstraction) là quá trình lược bỏ chi tiết thừa không liên quan đến mục tiêu giải bài toán và chỉ giữ lại các thuộc tính cốt lõi cần xử lý."
+    },
+    {
+      "id": "Q-CH5-02",
+      "chapterId": "ch5",
+      "lessonId": "ch5-01",
+      "topic": "Tính chất của thuật toán",
+      "difficulty": "medium",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": true,
+      "question": "Một quy trình mô tả bước xử lý như sau: \"Khởi tạo x <- 1; lặp lại thao tác x <- x + 1 cho đến khi x bằng 0\". Quy trình này vi phạm trực tiếp tính chất bắt buộc nào của một thuật toán?",
+      "options": {
+        "A": "Tính đầu vào (Input)",
+        "B": "Tính đầu ra (Output)",
+        "C": "Tính dừng (Finiteness)",
+        "D": "Tính đa dạng (Flexibility)"
+      },
+      "correct": "C",
+      "explanation": "Vì x bắt đầu từ 1 và luôn tăng thêm 1 nên x không bao giờ bằng 0, khiến quá trình lặp vô hạn và vi phạm tính dừng (Finiteness) của thuật toán."
+    },
+    {
+      "id": "Q-CH5-03",
+      "chapterId": "ch5",
+      "lessonId": "ch5-02",
+      "topic": "Ký hiệu lưu đồ chuẩn ISO",
+      "difficulty": "easy",
+      "bloomLevel": "Nhớ",
+      "inDefaultExam": true,
+      "question": "Trong lưu đồ thuật toán (Flowchart) theo chuẩn ISO, hình khối nào được dùng để biểu diễn thao tác Nhập dữ liệu đầu vào hoặc Xuất kết quả ra màn hình?",
+      "options": {
+        "A": "Hình bình hành",
+        "B": "Hình chữ nhật",
+        "C": "Hình thoi",
+        "D": "Hình bầu dục (Oval)"
+      },
+      "correct": "A",
+      "explanation": "Trong chuẩn lưu đồ: hình bầu dục biểu diễn Bắt đầu/Kết thúc, hình bình hành biểu diễn Nhập/Xuất (Input/Output), hình chữ nhật biểu diễn Xử lý tính toán, còn hình thoi biểu diễn Điều kiện rẽ nhánh."
+    },
+    {
+      "id": "Q-CH5-04",
+      "chapterId": "ch5",
+      "lessonId": "ch5-02",
+      "topic": "Quy ước nhánh rẽ trong lưu đồ",
+      "difficulty": "medium",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": false,
+      "question": "Phát biểu nào sau đây là ĐÚNG về khối hình thoi (Decision) trong lưu đồ thuật toán chuẩn?",
+      "options": {
+        "A": "Có thể có 3 hoặc 4 mũi tên đi ra không cần gắn nhãn để rút gọn hình vẽ",
+        "B": "Chỉ dùng để chứa phép gán giá trị mới cho biến",
+        "C": "Không cần có mũi tên đi vào vì là điểm khởi đầu của nhánh rẽ",
+        "D": "Có 1 mũi tên đi vào và 2 mũi tên đi ra được gắn nhãn rõ ràng (Đúng/Sai)"
+      },
+      "correct": "D",
+      "explanation": "Mỗi khối hình thoi kiểm tra một biểu thức logic nhị phân (Đúng/Sai), do đó theo chuẩn lưu đồ có 1 đường đi vào và 2 đường đi ra được gắn nhãn Đúng (True) và Sai (False)."
+    },
+    {
+      "id": "Q-CH5-05",
+      "chapterId": "ch5",
+      "lessonId": "ch5-03",
+      "topic": "Phép chia nguyên DIV và chia dư MOD",
+      "difficulty": "easy",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": true,
+      "question": "Cho hai biến số nguyên a = 23 và b = 5. Giá trị của biểu thức (a DIV b) và (a MOD b) lần lượt là bao nhiêu?",
+      "options": {
+        "A": "4.6 và 3",
+        "B": "4 và 3",
+        "C": "3 và 4",
+        "D": "5 và 2"
+      },
+      "correct": "B",
+      "explanation": "Vì 23 = 4 × 5 + 3, phép chia lấy phần nguyên 23 DIV 5 cho kết quả 4 và phép chia lấy phần dư 23 MOD 5 cho kết quả 3."
+    },
+    {
+      "id": "Q-CH5-06",
+      "chapterId": "ch5",
+      "lessonId": "ch5-03",
+      "topic": "Lỗi thứ tự ngưỡng trong rẽ nhánh bậc thang",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": true,
+      "question": "Một sinh viên viết mã giả xếp loại học lực như sau: \"NẾU diem >= 5.0 THÌ XUẤT 'Trung bình' NGƯỢC LẠI NẾU diem >= 8.0 THÌ XUẤT 'Giỏi' NGƯỢC LẠI XUẤT 'Yếu' KẾT THÚC NẾU\". Khi nhập diem = 8.5, chương trình sẽ xuất ra kết quả nào?",
+      "options": {
+        "A": "'Trung bình' vì điều kiện diem >= 5.0 đúng ngay ở nhánh đầu tiên",
+        "B": "'Giỏi' vì 8.5 gần ngưỡng 8.0 hơn ngưỡng 5.0",
+        "C": "Xuất cả hai chuỗi 'Trung bình' và 'Giỏi'",
+        "D": "Báo lỗi không xác định được nhánh"
+      },
+      "correct": "A",
+      "explanation": "Trong cấu trúc NẾU - NGƯỢC LẠI NẾU, máy tính kiểm tra từ trên xuống và thực thi nhánh Đúng đầu tiên rồi bỏ qua các nhánh còn lại. Vì 8.5 >= 5.0 là Đúng nên nhánh 'Trung bình' chạy và nhánh 'Giỏi' bị che khuất."
+    },
+    {
+      "id": "Q-CH5-07",
+      "chapterId": "ch5",
+      "lessonId": "ch5-03",
+      "topic": "Biểu thức logic VÀ / HOẶC",
+      "difficulty": "medium",
+      "bloomLevel": "Phân tích",
+      "inDefaultExam": false,
+      "question": "Cho chuyenCan = 7 và soBuoiVang = 4. Kết quả của hai biểu thức logic E1 = (chuyenCan >= 5) VÀ (soBuoiVang <= 3) và E2 = (chuyenCan >= 5) HOẶC (soBuoiVang <= 3) lần lượt là gì?",
+      "options": {
+        "A": "Đúng và Đúng",
+        "B": "Sai và Sai",
+        "C": "Sai và Đúng",
+        "D": "Đúng và Sai"
+      },
+      "correct": "C",
+      "explanation": "Ta có (7 >= 5) là Đúng và (4 <= 3) là Sai. Do đó E1 = Đúng VÀ Sai = Sai, còn E2 = Đúng HOẶC Sai = Đúng."
+    },
+    {
+      "id": "Q-CH5-08",
+      "chapterId": "ch5",
+      "lessonId": "ch5-04",
+      "topic": "Lựa chọn vòng lặp FOR và WHILE",
+      "difficulty": "easy",
+      "bloomLevel": "Nhớ",
+      "inDefaultExam": true,
+      "question": "Trong thiết kế thuật toán, trường hợp nào sau đây phù hợp nhất để sử dụng cấu trúc vòng lặp WHILE (kiểm tra điều kiện trước) thay vì vòng lặp FOR?",
+      "options": {
+        "A": "Tính tổng điểm của đúng 50 sinh viên trong một lớp học",
+        "B": "In ra bảng cửu chương từ 1 đến 9",
+        "C": "Truy cập phần tử thứ 3 của một danh sách có sẵn",
+        "D": "Yêu cầu người dùng nhập lại mật khẩu cho đến khi nhập đúng (chưa biết trước số lần thử)"
+      },
+      "correct": "D",
+      "explanation": "Vòng lặp WHILE dùng khi chưa xác định trước số lần lặp và việc tiếp tục phụ thuộc vào một điều kiện động tại thời điểm chạy (như chờ người dùng nhập dữ liệu hợp lệ)."
+    },
+    {
+      "id": "Q-CH5-09",
+      "chapterId": "ch5",
+      "lessonId": "ch5-04",
+      "topic": "Dò vết (Trace Table) vòng lặp kết hợp rẽ nhánh",
+      "difficulty": "hard",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": true,
+      "question": "Thực hiện dò vết đoạn mã giả sau: \"s <- 0; i <- 1; TRONG KHI i <= 5 THÌ: NẾU i MOD 2!= 0 THÌ s <- s + i; KẾT THÚC NẾU; i <- i + 1; KẾT THÚC TRONG KHI\". Sau khi vòng lặp kết thúc, giá trị của s và i lần lượt là bao nhiêu?",
+      "options": {
+        "A": "s = 15 và i = 5",
+        "B": "s = 6 và i = 6",
+        "C": "s = 9 và i = 6",
+        "D": "s = 9 và i = 5"
+      },
+      "correct": "C",
+      "explanation": "Các giá trị i lẻ trong đoạn [1..5] là 1, 3, 5 nên s = 0 + 1 + 3 + 5 = 9. Sau lượt i = 5, lệnh i <- i + 1 nâng i lên 6 làm điều kiện i <= 5 sai và vòng lặp dừng với i = 6."
+    },
+    {
+      "id": "Q-CH5-10",
+      "chapterId": "ch5",
+      "lessonId": "ch5-04",
+      "topic": "Khởi tạo biến tìm Max/Min trên danh sách",
+      "difficulty": "medium",
+      "bloomLevel": "Phân tích",
+      "inDefaultExam": false,
+      "question": "Để tìm nhiệt độ lớn nhất trong mảng đo ở vùng cực T = [-12, -5, -9, -3], một lập trình viên khởi tạo maxVal <- 0 rồi duyệt mảng cập nhật nếu T[i] > maxVal. Kết quả thuật toán trả về sẽ là gì?",
+      "options": {
+        "A": "0 — kết quả sai vì 0 không thuộc mảng T; đáng lẽ phải khởi tạo maxVal <- T[0]",
+        "B": "-3 — kết quả đúng vì -3 là số lớn nhất trong mảng",
+        "C": "-12 — kết quả sai vì khởi tạo bằng 0 làm đảo ngược dấu so sánh",
+        "D": "Thuật toán rơi vào vòng lặp vô hạn"
+      },
+      "correct": "A",
+      "explanation": "Mọi phần tử trong T đều nhỏ hơn 0 nên điều kiện T[i] > maxVal không bao giờ đúng, làm maxVal giữ nguyên giá trị 0 sai thực tế. Quy chuẩn luôn khởi tạo maxVal <- T[0] (với mảng khác rỗng)."
+    },
+    {
+      "id": "Q-CH5-11",
+      "chapterId": "ch5",
+      "lessonId": "ch5-05",
+      "topic": "Điều kiện áp dụng Tìm kiếm nhị phân",
+      "difficulty": "easy",
+      "bloomLevel": "Nhớ",
+      "inDefaultExam": true,
+      "question": "Điều kiện tiên quyết bắt buộc để thuật toán Tìm kiếm nhị phân (Binary Search) hoạt động chính xác trên một danh sách là gì?",
+      "options": {
+        "A": "Số lượng phần tử của danh sách phải là một lũy thừa của 2",
+        "B": "Danh sách phải đã được sắp xếp theo thứ tự tăng dần hoặc giảm dần",
+        "C": "Tất cả phần tử trong danh sách đều phải là số nguyên dương",
+        "D": "Danh sách không được vượt quá 1.000 phần tử"
+      },
+      "correct": "B",
+      "explanation": "Tìm kiếm nhị phân dựa trên việc so sánh với phần tử giữa để loại bỏ một nửa không gian tìm kiếm ở mỗi bước, nên điều kiện bắt buộc là danh sách phải đã được sắp xếp có thứ tự."
+    },
+    {
+      "id": "Q-CH5-12",
+      "chapterId": "ch5",
+      "lessonId": "ch5-05",
+      "topic": "Mô phỏng Tìm kiếm nhị phân",
+      "difficulty": "hard",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": true,
+      "question": "Cho danh sách đã sắp xếp tăng dần A = [5, 12, 18, 24, 31, 40, 52] (chỉ số 0..6). Thực hiện Tìm kiếm nhị phân giá trị x = 40 với công thức mid = (left + right) DIV 2. Các phần tử A[mid] được đem ra so sánh theo đúng thứ tự là gì?",
+      "options": {
+        "A": "5, 12, 18, 24, 31 rồi đến 40 (6 bước)",
+        "B": "24, 31 rồi đến 40 (3 bước)",
+        "C": "18, 31 rồi đến 40 (3 bước)",
+        "D": "24 rồi đến 40 (2 bước)"
+      },
+      "correct": "D",
+      "explanation": "Lượt 1: left = 0, right = 6 -> mid = (0 + 6) DIV 2 = 3, A[3] = 24 < 40 nên cập nhật left = 4. Lượt 2: left = 4, right = 6 -> mid = (4 + 6) DIV 2 = 5, A[5] = 40 == x -> tìm thấy ngay sau 2 bước."
+    },
+    {
+      "id": "Q-CH5-13",
+      "chapterId": "ch5",
+      "lessonId": "ch5-05",
+      "topic": "Mô phỏng Sắp xếp nổi bọt (Bubble Sort)",
+      "difficulty": "hard",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": false,
+      "question": "Cho dãy số B = [7, 2, 9, 4]. Sau khi hoàn thành đúng lượt đi đầu tiên (i = 0) của thuật toán Sắp xếp nổi bọt (Bubble Sort) theo thứ tự tăng dần, trạng thái của dãy B là gì?",
+      "options": {
+        "A": "[2, 4, 7, 9]",
+        "B": "[2, 7, 4, 9]",
+        "C": "[2, 7, 9, 4]",
+        "D": "[4, 2, 7, 9]"
+      },
+      "correct": "B",
+      "explanation": "Ở lượt i = 0: so sánh (7, 2) đổi thành [2, 7, 9, 4]; so sánh (7, 9) giữ nguyên [2, 7, 9, 4]; so sánh (9, 4) đổi thành [2, 7, 4, 9]. Phần tử lớn nhất (9) đã nổi về cuối dãy."
+    },
+    {
+      "id": "Q-CH5-14",
+      "chapterId": "ch5",
+      "lessonId": "ch5-05",
+      "topic": "So sánh độ phức tạp Big-O",
+      "difficulty": "medium",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": true,
+      "question": "Khi kích thước dữ liệu đầu vào n rất lớn, thứ tự sắp xếp các mức độ phức tạp thời gian theo Big-O từ NHANH NHẤT đến CHẬM NHẤT là phương án nào?",
+      "options": {
+        "A": "O(1) < O(log n) < O(n) < O(n²)",
+        "B": "O(1) < O(n) < O(log n) < O(n²)",
+        "C": "O(log n) < O(1) < O(n) < O(n²)",
+        "D": "O(n²) < O(n) < O(log n) < O(1)"
+      },
+      "correct": "A",
+      "explanation": "Độ phức tạp hằng số O(1) nhanh nhất, tiếp đến là logarit O(log n) (Binary Search), tuyến tính O(n) (Linear Search), và chậm nhất trong nhóm này là bậc hai O(n²) (Bubble Sort / Selection Sort)."
+    },
+    {
+      "id": "Q-CH5-15",
+      "chapterId": "ch5",
+      "lessonId": "ch5-06",
+      "topic": "Phân tích Big-O của vòng lặp nối tiếp",
+      "difficulty": "hard",
+      "bloomLevel": "Phân tích",
+      "inDefaultExam": false,
+      "question": "Một thuật toán xử lý bảng điểm của n sinh viên gồm hai vòng lặp FOR chạy từ 0 đến n - 1 đặt NỐI TIẾP nhau (vòng 1 tính điểm trung bình của lớp, vòng 2 đếm số sinh viên có điểm cao hơn mức trung bình đó). Độ phức tạp thời gian theo ký pháp Big-O của thuật toán này là bao nhiêu?",
+      "options": {
+        "A": "O(1)",
+        "B": "O(log n)",
+        "C": "O(n)",
+        "D": "O(n²)"
+      },
+      "correct": "C",
+      "explanation": "Hai vòng lặp chạy nối tiếp (không lồng nhau) thực hiện tổng số thao tác tỉ lệ với n + n = 2n. Trong ký pháp Big-O, ta bỏ qua hệ số hằng số nên độ phức tạp thời gian là O(n), khác với hai vòng lặp lồng nhau O(n²)."
+    }
+  ]
+}

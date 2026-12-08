@@ -1,0 +1,342 @@
+{
+  "id": "quiz-ch4",
+  "chapterId": "ch4",
+  "type": "chapter-gate",
+  "title": "Kiểm tra cuối chương 4 • An toàn & Bảo mật",
+  "boss": null,
+  "rules": {
+    "questionCount": 10,
+    "bankSize": 18,
+    "timeLimitMinutes": 15,
+    "passScore": 7,
+    "maxScore": 10,
+    "unlocksChapterId": "ch5",
+    "unlimitedRetries": true
+  },
+  "questions": [
+    {
+      "id": "Q-CH4-01",
+      "chapterId": "ch4",
+      "lessonId": "ch4-01",
+      "topic": "Tam giác bảo mật CIA",
+      "difficulty": "easy",
+      "bloomLevel": "Nhớ",
+      "inDefaultExam": true,
+      "question": "Ba trụ cột cốt lõi của mô hình bảo mật CIA Triad gồm những yếu tố nào?",
+      "options": {
+        "A": "Confidentiality (Bảo mật) – Integrity (Toàn vẹn) – Availability (Sẵn sàng)",
+        "B": "CPU – Internet – Application",
+        "C": "Cloud – Identity – Antivirus",
+        "D": "Coding – Indexing – Archiving"
+      },
+      "correct": "A",
+      "explanation": "Tam giác CIA gồm Tính bảo mật (chỉ người có quyền mới đọc được), Tính toàn vẹn (dữ liệu không bị sửa đổi trái phép) và Tính sẵn sàng (hệ thống hoạt động ổn định khi cần truy cập)."
+    },
+    {
+      "id": "Q-CH4-02",
+      "chapterId": "ch4",
+      "lessonId": "ch4-01",
+      "topic": "Phân loại mã độc Malware",
+      "difficulty": "easy",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": true,
+      "question": "Loại mã độc nào mã hóa toàn bộ tệp dữ liệu trên máy nạn nhân rồi hiển thị thông báo đòi chuyển tiền chuộc để lấy khóa giải mã?",
+      "options": {
+        "A": "Adware",
+        "B": "Ransomware",
+        "C": "Cookie trình duyệt",
+        "D": "Trình quản lý mật khẩu"
+      },
+      "correct": "B",
+      "explanation": "Ransomware (mã độc tống tiền) tấn công trực tiếp vào tính sẵn sàng của dữ liệu bằng cách mã hóa tệp và đòi tiền chuộc; biện pháp phòng vệ tốt nhất là sao lưu 3-2-1 và cập nhật vá lỗi."
+    },
+    {
+      "id": "Q-CH4-03",
+      "chapterId": "ch4",
+      "lessonId": "ch4-01",
+      "topic": "Virus, Worm và Trojan",
+      "difficulty": "medium",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": false,
+      "question": "Điểm khác biệt chính giữa Sâu máy tính (Worm) và Ngựa thành Troy (Trojan Horse) là gì?",
+      "options": {
+        "A": "Worm có khả năng tự nhân bản và lan truyền qua mạng mà không cần tệp vật chủ hay thao tác mở của người dùng; Trojan ngụy trang thành phần mềm hữu ích để dụ người dùng tự cài đặt",
+        "B": "Trojan tự lây lan qua cáp điện nguồn",
+        "C": "Worm chỉ xuất hiện trên điện thoại di động",
+        "D": "Trojan không bao giờ đánh cắp dữ liệu"
+      },
+      "correct": "A",
+      "explanation": "Worm khai thác lỗ hổng mạng để tự phát tán hàng loạt, trong khi Trojan đánh lừa tâm lý người dùng (ví dụ giả dạng phần mềm bẻ khóa crack miễn phí)."
+    },
+    {
+      "id": "Q-CH4-04",
+      "chapterId": "ch4",
+      "lessonId": "ch4-02",
+      "topic": "Nhận diện Phishing & Subdomain Spoofing",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": true,
+      "question": "Xét đường dẫn `https://vietcombank.com.vn.xacminh-baomat.info/dang-nhap`. Tên miền gốc thực sự (Registered Domain) mà trình duyệt sẽ gửi dữ liệu đăng nhập tới là gì?",
+      "options": {
+        "A": "`vietcombank.com.vn`",
+        "B": "`xacminh-baomat.info`",
+        "C": "`dang-nhap`",
+        "D": "`https://vietcombank`"
+      },
+      "correct": "B",
+      "explanation": "Đây là chiêu thức Subdomain Spoofing: phần tên miền thực nằm ngay trước dấu `/` đầu tiên là `xacminh-baomat.info`, còn `vietcombank.com.vn` chỉ là tên miền phụ do kẻ tấn công tự đặt để đánh lừa mắt nhìn."
+    },
+    {
+      "id": "Q-CH4-05",
+      "chapterId": "ch4",
+      "lessonId": "ch4-02",
+      "topic": "Phishing, Smishing, Quishing & Kỹ nghệ xã hội",
+      "difficulty": "easy",
+      "bloomLevel": "Nhớ",
+      "inDefaultExam": true,
+      "question": "Hình thức lừa đảo dán mã QR giả đè lên mã QR thật tại bãi gửi xe hoặc gửi mã QR qua email để dụ nạn nhân quét vào trang web đánh cắp tài khoản gọi là gì?",
+      "options": {
+        "A": "Quishing (QR Phishing)",
+        "B": "Caching",
+        "C": "Defragmentation",
+        "D": "Indexing"
+      },
+      "correct": "A",
+      "explanation": "Quishing lợi dụng việc mắt người không đọc trực tiếp được URL ẩn sau mã QR; cần luôn xem trước liên kết hiển thị và kiểm tra tên miền gốc trước khi mở."
+    },
+    {
+      "id": "Q-CH4-06",
+      "chapterId": "ch4",
+      "lessonId": "ch4-02",
+      "topic": "Kỹ nghệ xã hội (Social Engineering)",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": false,
+      "question": "Một tin nhắn tự xưng bộ phận kỹ thuật yêu cầu bạn cung cấp ngay mã OTP vừa gửi về điện thoại để 'hủy lệnh trừ học phí nhầm trong 5 phút'. Hành động đúng nhất là gì?",
+      "options": {
+        "A": "Đọc ngay mã OTP để kịp hủy lệnh trừ tiền",
+        "B": "Tuyệt đối không cung cấp OTP, chấm dứt liên lạc và chủ động xác minh qua kênh chính thức của nhà trường/ngân hàng",
+        "C": "Chuyển tiếp tin nhắn kèm mật khẩu tài khoản cho người gửi kiểm tra",
+        "D": "Tắt nguồn điện thoại rồi bật lại"
+      },
+      "correct": "B",
+      "explanation": "Tạo áp lực thời gian khẩn cấp kết hợp đòi mã OTP là dấu hiệu kinh điển của Social Engineering; không tổ chức chính thống nào yêu cầu người dùng đọc mã OTP."
+    },
+    {
+      "id": "Q-CH4-07",
+      "chapterId": "ch4",
+      "lessonId": "ch4-03",
+      "topic": "Credential Stuffing & Password Manager",
+      "difficulty": "medium",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": true,
+      "question": "Rủi ro lớn nhất của việc dùng chung MỘT mật khẩu mạnh duy nhất cho cả email, mạng xã hội, ngân hàng và tài khoản diễn đàn là gì?",
+      "options": {
+        "A": "Mật khẩu bị hết hạn nhanh hơn",
+        "B": "Tấn công nhồi thông tin đăng nhập (Credential Stuffing): chỉ cần 1 diễn đàn bảo mật yếu bị rò rỉ dữ liệu, kẻ xấu sẽ dùng chính email + mật khẩu đó chiếm đoạt toàn bộ các tài khoản còn lại",
+        "C": "Trình duyệt không lưu được lịch sử truy cập",
+        "D": "Tốc độ đăng nhập bị chậm đi"
+      },
+      "correct": "B",
+      "explanation": "Mỗi dịch vụ cần một mật khẩu ngẫu nhiên riêng biệt được quản lý bằng Trình quản lý mật khẩu (Bitwarden, KeePassXC...) để cô lập rủi ro nếu một trang web bị lộ dữ liệu."
+    },
+    {
+      "id": "Q-CH4-08",
+      "chapterId": "ch4",
+      "lessonId": "ch4-03",
+      "topic": "Xác thực đa yếu tố 2FA/TOTP/Passkeys",
+      "difficulty": "medium",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": true,
+      "question": "Vì sao ứng dụng tạo mã TOTP (như Google Authenticator, Aegis) hoặc Passkeys được đánh giá an toàn hơn so với nhận mã OTP qua tin nhắn SMS?",
+      "options": {
+        "A": "Vì mã TOTP/Passkeys không phụ thuộc sóng viễn thông, tránh được tấn công chiếm đoạt SIM (SIM Swapping) và nghe lén tin nhắn SMS; riêng Passkeys còn chống Phishing nhờ gắn chặt với tên miền thật",
+        "B": "Vì SMS OTP không dùng được trên điện thoại thông minh",
+        "C": "Vì TOTP không bao giờ hết hạn",
+        "D": "Vì Passkeys công khai mật khẩu trên Internet"
+      },
+      "correct": "A",
+      "explanation": "SMS dễ bị tấn công SIM Swapping hoặc chuyển tiếp tin nhắn; TOTP sinh mã ngoại tuyến theo chu kỳ 30 giây, còn Passkeys dùng mật mã khóa công khai xác thực theo đúng tên miền gốc."
+    },
+    {
+      "id": "Q-CH4-09",
+      "chapterId": "ch4",
+      "lessonId": "ch4-03",
+      "topic": "Thiết kế Passphrase",
+      "difficulty": "easy",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": false,
+      "question": "Mật khẩu chính (Master Password) nào dưới đây đạt tiêu chuẩn Passphrase an toàn tốt nhất?",
+      "options": {
+        "A": "`NguyenAn2006!`",
+        "B": "`P@ssw0rd123`",
+        "C": "`CamQuyt-BanhMi-74-MayBay!`",
+        "D": "`1234567890`"
+      },
+      "correct": "C",
+      "explanation": "Passphrase gồm 4+ từ ngẫu nhiên không liên quan đến thông tin cá nhân, dài trên 16 ký tự kết hợp chữ hoa/thường, số và ký tự đặc biệt có độ entropy rất cao nhưng vẫn dễ nhớ."
+    },
+    {
+      "id": "Q-CH4-10",
+      "chapterId": "ch4",
+      "lessonId": "ch4-04",
+      "topic": "Mã hóa đối xứng vs Bất đối xứng",
+      "difficulty": "medium",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": true,
+      "question": "Điểm khác biệt căn bản giữa Mã hóa đối xứng (Symmetric Encryption) và Mã hóa bất đối xứng (Asymmetric Encryption) là gì?",
+      "options": {
+        "A": "Đối xứng dùng chung 1 khóa bí mật cho cả mã hóa và giải mã (tốc độ rất nhanh); Bất đối xứng dùng cặp khóa Công khai (Public Key) và Bí mật (Private Key)",
+        "B": "Đối xứng không giải mã ngược lại được như hàm băm",
+        "C": "Bất đối xứng chỉ dùng để nén tệp ZIP",
+        "D": "Đối xứng chỉ hoạt động khi tắt Internet"
+      },
+      "correct": "A",
+      "explanation": "Trong thực tế (như TLS/HTTPS), hai hệ thống kết hợp nhau: dùng mã hóa bất đối xứng để trao đổi khóa phiên an toàn, sau đó dùng mã hóa đối xứng (AES) để mã hóa dữ liệu tốc độ cao."
+    },
+    {
+      "id": "Q-CH4-11",
+      "chapterId": "ch4",
+      "lessonId": "ch4-04",
+      "topic": "Hàm băm (Hashing)",
+      "difficulty": "medium",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": true,
+      "question": "Đặc tính nổi bật nhất phân biệt Hàm băm mật mã (như SHA-256) với Mã hóa dữ liệu (Encryption) là gì?",
+      "options": {
+        "A": "Hàm băm là phép biến đổi MỘT CHIỀU (không thể giải mã ngược từ chuỗi băm về dữ liệu gốc) và thay đổi 1 bit đầu vào sẽ làm đổi hoàn toàn chuỗi băm đầu ra",
+        "B": "Hàm băm luôn tạo chuỗi đầu ra dài hơn tệp gốc",
+        "C": "Hàm băm dùng khóa bí mật để giải nén tệp về ban đầu",
+        "D": "Hàm băm chỉ chạy được trên hệ điều hành Windows"
+      },
+      "correct": "A",
+      "explanation": "Nhờ tính một chiều và hiệu ứng tuyết lở, hàm băm được dùng để kiểm tra toàn vẹn tệp tải về và lưu mật khẩu an toàn trong cơ sở dữ liệu (kèm Salt)."
+    },
+    {
+      "id": "Q-CH4-12",
+      "chapterId": "ch4",
+      "lessonId": "ch4-04",
+      "topic": "Tường lửa (Firewall) và VPN",
+      "difficulty": "medium",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": false,
+      "question": "Tường lửa (Firewall) trên hệ điều hành có chức năng chính là gì?",
+      "options": {
+        "A": "Tự động sao lưu tài liệu lên Google Drive",
+        "B": "Kiểm soát và lọc các kết nối mạng đi vào/đi ra dựa trên bộ quy tắc bảo mật (IP, cổng, ứng dụng) để chặn truy cập trái phép",
+        "C": "Tăng tốc độ xung nhịp CPU khi chạy game",
+        "D": "Sửa lỗi chính tả trong văn bản Word"
+      },
+      "correct": "B",
+      "explanation": "Firewall đóng vai trò cổng gác lọc lưu lượng mạng vào/ra thiết bị; kết hợp với VPN tạo đường hầm mã hóa khi dùng Wi-Fi công cộng."
+    },
+    {
+      "id": "Q-CH4-13",
+      "chapterId": "ch4",
+      "lessonId": "ch4-05",
+      "topic": "Quy tắc sao lưu 3-2-1",
+      "difficulty": "easy",
+      "bloomLevel": "Nhớ",
+      "inDefaultExam": true,
+      "question": "Quy tắc sao lưu dữ liệu `3-2-1` tiêu chuẩn yêu cầu điều gì?",
+      "options": {
+        "A": "3 mật khẩu – 2 email – 1 điện thoại",
+        "B": "3 bản sao dữ liệu – lưu trên ít nhất 2 loại phương tiện khác nhau – trong đó có ít nhất 1 bản lưu ngoại vi (Offsite/Cloud)",
+        "C": "Sao lưu 3 lần/ngày – giữ trong 2 tuần – xóa sau 1 tháng",
+        "D": "Chia 1 tệp thành 3 phần rồi lưu vào cùng 1 ổ cứng"
+      },
+      "correct": "B",
+      "explanation": "Quy tắc 3-2-1 bảo vệ dữ liệu đồng thời trước sự cố hỏng ổ cứng, mất thiết bị, hỏa hoạn và mã độc Ransomware."
+    },
+    {
+      "id": "Q-CH4-14",
+      "chapterId": "ch4",
+      "lessonId": "ch4-05",
+      "topic": "Bản quyền số & Creative Commons",
+      "difficulty": "medium",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": false,
+      "question": "Một bức ảnh minh họa trên Internet gắn giấy phép Creative Commons `CC BY-NC` cho phép sinh viên sử dụng như thế nào trong bài thuyết trình học phần?",
+      "options": {
+        "A": "Được dùng miễn phí cho mục đích học tập phi thương mại (NC) nhưng bắt buộc phải ghi rõ nguồn tác giả (BY)",
+        "B": "Được dùng thoải mái mà không cần ghi tên tác giả và được in bán thu tiền",
+        "C": "Cấm tuyệt đối sử dụng trong giáo dục",
+        "D": "Chỉ được xem chứ không được tải về"
+      },
+      "correct": "A",
+      "explanation": "Trong Creative Commons: `BY` = Ghi công tác giả (Attribution), `NC` = Phi thương mại (NonCommercial), `SA` = Chia sẻ tương tự, `ND` = Không phái sinh."
+    },
+    {
+      "id": "Q-CH4-15",
+      "chapterId": "ch4",
+      "lessonId": "ch4-05",
+      "topic": "Quyền riêng tư & Dấu chân số",
+      "difficulty": "easy",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": false,
+      "question": "Thói quen nào sau đây giúp giảm thiểu rủi ro từ Dấu chân số (Digital Footprint) và rò rỉ dữ liệu cá nhân?",
+      "options": {
+        "A": "Đăng công khai ảnh thẻ căn cước, vé máy bay có mã vạch và lịch trình vắng nhà lên mạng xã hội",
+        "B": "Rà soát quyền truy cập ứng dụng định kỳ, hạn chế chia sẻ thông tin định danh nhạy cảm công khai và che mờ (Redact) thông tin mật trong ảnh chụp minh chứng",
+        "C": "Cấp quyền truy cập Vị trí, Danh bạ và Micro cho mọi ứng dụng tải về",
+        "D": "Tắt hoàn toàn mật khẩu khóa màn hình điện thoại"
+      },
+      "correct": "B",
+      "explanation": "Giữ nguyên tắc tối thiểu hóa dữ liệu chia sẻ công khai và kiểm soát quyền ứng dụng giúp giảm mạnh nguy cơ mạo danh và tấn công kỹ nghệ xã hội."
+    },
+    {
+      "id": "Q-CH4-16",
+      "chapterId": "ch4",
+      "lessonId": "ch4-06",
+      "topic": "Phân loại dữ liệu 4 cấp, PII Redaction & Nghị định 13/2023/NĐ-CP",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": true,
+      "question": "Tệp Excel bảng lương chứa Họ tên, số CCCD, số tài khoản ngân hàng và ghi chú bệnh nền của nhân sự thuộc cấp phân loại nào, và phải xử lý ra sao nếu cần nhờ công cụ AI tiêu dùng miễn phí gợi ý công thức phân tích?",
+      "options": {
+        "A": "Thuộc Cấp 1 (`Public`); có thể tải nguyên tệp lên chatbot miễn phí bình thường",
+        "B": "Thuộc Cấp 4 (`Restricted / PII`) có chứa dữ liệu cá nhân nhạy cảm theo Nghị định 13/2023/NĐ-CP; tuyệt đối không tải bản thật lên Consumer Free AI mà phải ẩn danh/giả danh hoàn toàn hoặc chỉ gửi tên cột kèm dữ liệu giả lập để lấy công thức về tự chạy cục bộ",
+        "C": "Thuộc Cấp 2 (`Internal`); chỉ cần đổi tên tệp thành `data.xlsx` là được phép tải lên AI công cộng",
+        "D": "Chỉ cần xóa cột Họ tên và giữ nguyên số CCCD, số tài khoản ngân hàng là đủ an toàn"
+      },
+      "correct": "B",
+      "explanation": "Thông tin tài khoản ngân hàng và tình trạng sức khỏe là dữ liệu cá nhân nhạy cảm (Cấp 4 `Restricted / PII`) theo Nghị định 13/2023/NĐ-CP. Với Consumer Free AI không có cam kết `Zero Data Retention`, bắt buộc ẩn danh triệt để hoặc chỉ gửi Schema + dữ liệu giả lập."
+    },
+    {
+      "id": "Q-CH4-17",
+      "chapterId": "ch4",
+      "lessonId": "ch4-06",
+      "topic": "Shadow AI, Prompt Injection & Rủi ro Macro .xlsm",
+      "difficulty": "hard",
+      "bloomLevel": "Phân tích",
+      "inDefaultExam": false,
+      "question": "Cặp rủi ro bảo mật công sở nào sau đây được nhận diện và xử lý ĐÚNG chuẩn nhất?",
+      "options": {
+        "A": "Tệp `.xlsm` tải từ email lạ hiện cảnh báo Macro nên bấm `Enable Content` ngay để xem dữ liệu; tiện ích mở rộng AI miễn phí nào cũng an toàn",
+        "B": "Tệp `.xlsm` có thể chứa mã VBA độc hại nên tuyệt đối không bấm `Enable Content` khi nhận từ nguồn chưa xác thực; đồng thời phải phòng ngừa Indirect Prompt Injection bằng cách coi tài liệu/CV/email bên ngoài là dữ liệu không tin cậy và không cho AI tự động gửi thư hay giao dịch khi chưa có người xác nhận",
+        "C": "Prompt Injection chỉ xảy ra khi mất điện lưới còn Shadow AI giúp giảm rủi ro rò rỉ dữ liệu",
+        "D": "Đổi đuôi `.xlsm` sang `.txt` rồi chạy lại bằng Macro sẽ tự động diệt sạch mã độc"
+      },
+      "correct": "B",
+      "explanation": "Tệp `.xlsm` từ Internet bị gắn cờ `Mark of the Web (MOTW)` nhằm chặn mã VBA thực thi ngầm; còn Indirect Prompt Injection nhúng lệnh ẩn trong CV/email/PDF để điều khiển trợ lý AI, đòi hỏi luôn có bước con người xác nhận hành động."
+    },
+    {
+      "id": "Q-CH4-18",
+      "chapterId": "ch4",
+      "lessonId": "ch4-06",
+      "topic": "Kiểm toán thiên kiến dữ liệu AI & Chốt an toàn OOD",
+      "difficulty": "hard",
+      "bloomLevel": "Phân tích",
+      "inDefaultExam": false,
+      "question": "Một hệ thống AI phân loại đạt độ chính xác 91,7% trên tập dữ liệu thử nghiệm hẹp nhưng khi triển khai thực tế ở môi trường mới (Out-of-Distribution) lại báo động giả (`FPR`) tới 66,7% và gán nhãn sai một trường hợp hiếm với độ tự tin rất cao. Biện pháp kiểm toán và thiết kế an toàn nào là cốt lõi nhất?",
+      "options": {
+        "A": "Chỉ công bố con số Accuracy 91,7% ban đầu và tắt cảnh báo sai số",
+        "B": "Kiểm toán Điểm mù lấy mẫu (`Sampling Blind Spot`) và Ma trận nhầm lẫn (`TP/FP/TN/FN`, đặc biệt `FPR`) theo từng phân nhóm, đồng thời bổ sung hai chốt chặn *Human-in-the-Loop* (chốt miền kiểm định OOD và chốt biên bất định chuyển trạng thái `review_required`) kèm `Model Card` minh bạch",
+        "C": "Tăng tốc độ CPU lên gấp đôi để mô hình tự hết thiên kiến dữ liệu",
+        "D": "Xóa toàn bộ các mẫu khó khỏi tập kiểm thử để nâng Accuracy lên 100%"
+      },
+      "correct": "B",
+      "explanation": "Độ tự tin cao của mô hình thống kê không bảo chứng độ đúng ngoài miền huấn luyện (OOD). Kiểm toán `FPR` riêng từng phân tầng kết hợp 2 chốt an toàn OOD/biên bất định chuyển con người duyệt (*Human-in-the-Loop*) là giải pháp phòng vệ thiết yếu."
+    }
+  ]
+}

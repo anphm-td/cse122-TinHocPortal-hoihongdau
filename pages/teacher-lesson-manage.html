@@ -1,281 +1,188 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Thiết kế Bài giảng dạng Block – Giảng viên TinHocPortal</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/teacher-common.css" />
-  <link rel="stylesheet" href="../css/teacher-lesson-manage.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soạn bài giảng theo chương • TinHocPortal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script src="../js/theme.js"></script>
+  <script src="../js/icons.js" defer></script>
+  <script src="../js/store.js" defer></script>
+  <script src="../js/deep-cs.js" defer></script>
+  <script src="../js/auth.js" defer></script>
+  <script src="../js/app-teacher.js" defer></script>
+  <script src="../js/app-portal.js" defer></script>
 </head>
-<body>
-  <div class="app-shell">
-    <!-- Teacher Sidebar (THP 05) -->
-    <aside class="sidebar" id="sidebar">
-      <a href="../index.html" class="brand">
-        <div class="brand-mark">TH</div>
-        <span class="brand-name">TinHocPortal</span>
-      </a>
+<body data-role="teacher">
+<!-- SHELL:teacher — sửa qua design/snippet-shells.html -->
+<div class="app-shell">
+  <aside class="sidebar">
+    <nav class="sidebar__nav" aria-label="Điều hướng giảng viên">
+      <a class="nav-item" href="teacher-dashboard.html"><span class="nav-item__dot"></span><span class="nav-item__label">Tổng quan</span></a>
+      <a class="nav-item" href="teacher-my-classes.html"><span class="nav-item__dot"></span><span class="nav-item__label">Sinh viên</span></a>
+      <a class="nav-item" href="teacher-practice-manage.html"><span class="nav-item__dot"></span><span class="nav-item__label">Bài thực hành</span></a>
+      <a class="nav-item nav-item--active" href="teacher-lesson-manage.html" aria-current="page"><span class="nav-item__dot"></span><span class="nav-item__label">Bài giảng</span></a>
+      <a class="nav-item" href="teacher-grading.html"><span class="nav-item__dot"></span><span class="nav-item__label">Chấm bài</span></a>
+      <a class="nav-item" href="teacher-analysis.html"><span class="nav-item__dot"></span><span class="nav-item__label">Phân tích</span></a>
+    </nav>
 
-      <div class="role-badge">GIẢNG VIÊN</div>
+  </aside>
 
-      <nav class="nav-list" aria-label="Điều hướng Giảng viên">
-        <a class="nav-link" href="teacher-dashboard.html"><span class="nav-dot"></span>Tổng quan</a>
-        <a class="nav-link" href="teacher-practice-manage.html"><span class="nav-dot"></span>Bài thực hành</a>
-        <a class="nav-link active" href="teacher-lesson-manage.html"><span class="nav-dot"></span>Bài giảng</a>
-        <a class="nav-link" href="teacher-grading.html">
-          <span class="nav-dot"></span>Chấm bài
-          <span class="nav-pill" id="navGradingCount">6</span>
+  <div class="main-area">
+    <header class="topbar">
+      <div class="topbar__brand">
+        <a class="logo logo--sm" href="../index.html">
+          <span class="logo__mark">TH</span>
+          <span class="logo__name">TinHocPortal</span>
         </a>
-        <a class="nav-link" href="teacher-analysis.html"><span class="nav-dot"></span>Phân tích</a>
-      </nav>
-
-      <div class="sidebar-utilities">
-        <button class="util-btn" type="button" data-open-notif>Thông báo <span class="badge b-info">3</span></button>
-        <a class="util-link" href="student-lesson-view.html">Xem như Sinh viên →</a>
-        <a class="util-link" href="../index.html">Đăng xuất</a>
       </div>
-    </aside>
+      <div class="topbar__context">
+        <span class="topbar__course">CSE122 • Tin học đại cương</span>
+        <span class="topbar__rail-sep" aria-hidden="true"></span>
+        <span class="mono">LỚP CSE122.01</span>
+        <span class="topbar__rail-sep" aria-hidden="true"></span>
+        <span><b class="mono-sky">12 bài</b> chờ chấm</span>
+      </div>
+      <div class="topbar__account">
+        <a class="topbar__user" href="#account-menu" aria-haspopup="true">
+          <span class="avatar">H</span>
+          <span class="topbar__name">Trần Thu Hà</span>
+          <span class="topbar__chevron" aria-hidden="true">▼</span>
+        </a>
+      </div>
+    </header>
 
-    <!-- Main Area -->
-    <div class="main-area">
-      <header class="topbar">
-        <div class="topbar-left">
-          <button class="menu-toggle" id="menuToggle" type="button">☰ Menu</button>
-          <span class="topbar-course"><strong>CSE122</strong> • Tin học đại cương</span>
+    <main id="main" class="page-content">
+      <!-- D20 • teacher_lesson_manage -->
+      <div class="stack">
+        <div class="quick-nav" role="navigation" aria-label="Đi tới nhanh">
+          <a class="btn btn--secondary" href="teacher-my-classes.html">Lớp của tôi</a>
+          <a class="btn btn--secondary" href="teacher-assign-practice.html">Giao bài cho lớp</a>
+          <a class="btn btn--secondary" href="teacher-question-bank.html">Ngân hàng câu hỏi</a>
         </div>
 
-        <div class="topbar-account">
-          <button class="notif-badge-btn" type="button" data-open-notif>🔔 3 thông báo</button>
-          <div class="avatar-circle" aria-hidden="true">H</div>
-          <span class="account-name">Trần Thu Hà</span>
+        <div class="page-head">
+          <p class="page-head__eyebrow">Học liệu bài giảng</p>
+          <div class="page-head__row">
+            <div class="stack" style="gap: var(--sp-2);">
+              <h1 class="page-head__title">Soạn bài giảng theo chương</h1>
+              <p class="page-head__desc">Nội dung có thể lưu nháp trước khi đăng cho sinh viên.</p>
+            </div>
+            <div class="page-head__actions">
+              <a class="btn btn--secondary" href="student-lesson-view.html">Xem trước</a>
+              <a class="btn btn--primary" href="#">Đăng bài</a>
+            </div>
+          </div>
         </div>
-      </header>
 
-      <main class="content">
-        <div class="content-inner">
-          <div class="page-head">
-            <div>
-              <div class="eyebrow">HỌC LIỆU BÀI GIẢNG • OCEAN BLOCK BUILDER</div>
-              <h1>Soạn bài giảng theo chương (dạng Block)</h1>
-              <p>Xây dựng bài giảng trực quan bằng các <strong>Block Tiêu đề</strong> và <strong>Block Nội dung</strong> với đầy đủ định dạng chữ, cỡ chữ, bảng biểu và đính kèm <strong>Ảnh hoặc Video minh họa</strong>.</p>
-            </div>
-            <div class="head-actions">
-              <a class="btn btn-outline" href="student-lesson-view.html">👁️ Xem trước bên Sinh viên →</a>
-            </div>
-          </div>
-
-        <!-- 0. CHAPTER MANAGER (RENAME / ADD / DELETE CHAPTERS) -->
-        <section class="card">
-          <div class="filter-bar" style="margin-bottom:12px;">
-            <div>
-              <h2 class="card-title" style="margin-bottom:2px;">Quản lý Chương học (Đặt tên / Thêm / Xóa chương)</h2>
-              <p style="font-size:12px; color:var(--text-secondary);">Mọi thay đổi tên chương hoặc xóa chương sẽ tự động đồng bộ sang trang Bài giảng của Sinh viên.</p>
-            </div>
-            <button class="btn btn-outline btn-sm" id="resetChaptersBtn" type="button">↺ Khôi phục 5 chương mặc định</button>
-          </div>
-
-          <div class="chapter-mgr-grid" id="chapterMgrList"></div>
-
-          <div class="chapter-add-bar">
-            <input id="newChapterTitle" type="text" placeholder="Tên chương mới (VD: Chương 6 • AI phổ thông)..." />
-            <input id="newChapterDepth" type="text" placeholder="Độ sâu (VD: 11.000m+)" />
-            <input id="newChapterBoss" type="text" placeholder="Trùm cuối (VD: Cá Voi Sát Thủ)" />
-            <select id="newChapterColor" aria-label="Màu tầng">
-              <option value="#0ea5e9">Xanh Sky</option>
-              <option value="#3b82f6">Xanh Blue</option>
-              <option value="#06b6d4">Xanh Cyan</option>
-              <option value="#14b8a6">Xanh Teal</option>
-              <option value="#8b5cf6">Tím Violet</option>
-              <option value="#f59e0b">Vàng Cam</option>
-            </select>
-            <button class="btn btn-primary btn-sm" id="addChapterBtn" type="button">+ Thêm chương</button>
-          </div>
-          <div class="status-banner" id="chapterBanner" aria-live="polite"></div>
-        </section>
-
-        <!-- 1. BLOCK EDITOR -->
-        <section class="card">
-          <div class="status-banner" id="importBanner" aria-live="polite" style="margin-top:0; margin-bottom:14px;"></div>
-          <form id="lessonForm" novalidate>
-            <div class="editor-grid">
-              <!-- Left: Metadata + Block List -->
-              <div>
-                <div class="form-row">
-                  <div class="field">
-                    <label for="chapterInput">Thuộc Chương / Tầng đại dương</label>
-                    <select id="chapterInput">
-                      <option value="1">Chương 1 • Tầng Mặt Trời (Tin văn phòng &amp; Ứng dụng)</option>
-                      <option value="2">Chương 2 • Tầng Chạng Vạng (Hệ điều hành)</option>
-                      <option value="3">Chương 3 • Tầng Nửa Đêm (Mạng &amp; Internet)</option>
-                      <option value="4">Chương 4 • Tầng Vực Thẳm (An toàn thông tin)</option>
-                      <option value="5">Chương 5 • Rãnh Mariana (Tư duy thuật toán)</option>
-                    </select>
-                  </div>
-                  <div class="field">
-                    <label for="statusInput">Trạng thái</label>
-                    <select id="statusInput">
-                      <option value="published">Đã xuất bản (Hiện ngay ở trang Sinh viên)</option>
-                      <option value="hidden">Đang ẩn (Tạm ẩn khỏi Sinh viên)</option>
-                      <option value="pending">Đang chờ duyệt</option>
-                      <option value="archived">Lưu trữ</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div class="form-row">
-                  <div class="field">
-                    <label for="lessonTitleInput">Tên bài giảng *</label>
-                    <input id="lessonTitleInput" type="text" placeholder="VD: Trộn thư Mail Merge trong Word" required />
-                  </div>
-                  <div class="field">
-                    <label for="durationInput">Thời lượng</label>
-                    <input id="durationInput" type="text" value="15 phút" />
-                  </div>
-                </div>
-
-                <!-- Block Adder Toolbar -->
-                <div class="blocks-toolbar">
-                  <span style="font-size:13px; font-weight:700; color:#7dd3fc;">Cấu trúc các Block bài giảng (<span id="blockCountLabel" class="mono">0</span> block)</span>
-                  <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                    <button class="btn btn-outline btn-sm" id="loadSampleBtn" type="button">✨ Nạp bài mẫu</button>
-                    <button class="btn btn-outline btn-sm" id="addHeadingBlockBtn" type="button">+ Block Tiêu đề</button>
-                    <button class="btn btn-primary btn-sm" id="addContentBlockBtn" type="button">+ Block Nội dung (Ảnh/Video)</button>
-                  </div>
-                </div>
-
-                <div class="blocks-list" id="blocksList"></div>
+        <div class="lesson-manage-layout">
+          <section class="card" aria-labelledby="chapter-title">
+            <h2 id="chapter-title" class="card__title">Chương 1 • Tin học văn phòng</h2>
+            <p class="card__desc">8 bài • 8 đã đăng • 0 nháp</p>
+            <div class="stack">
+              <div class="lesson-tile">
+                <span class="lesson-tile__title"><span class="mono" style="color: var(--c-text-muted);">01</span> • Styles và định dạng</span>
+                <span class="badge badge--success">Đã đăng</span>
               </div>
-
-              <!-- Right: Sonar Steps + Remember + Publish -->
-              <div>
-                <div class="field">
-                  <label>Hướng dẫn thao tác Menu — Sonar Ping &amp; Phím tắt</label>
-                  <div class="sonar-builder-list" id="sonarBuilderList"></div>
-                  <button class="btn btn-outline btn-sm" id="addSonarStepBtn" type="button">+ Thêm bước Sonar Ping</button>
-                </div>
-
-                <div class="field" style="margin-top:14px;">
-                  <label for="rememberInput">Hộp Ghi nhớ / Lỗi thường gặp</label>
-                  <textarea id="rememberInput" rows="3" placeholder="VD: Luôn dùng Preview Results trước khi Finish &amp; Merge..."></textarea>
-                </div>
-
-                <div style="display:flex; gap:10px; margin-top:16px; flex-wrap:wrap;">
-                  <button class="btn btn-primary" id="submitLessonBtn" type="submit" style="flex:1;">💾 Lưu &amp; Xuất bản bài giảng</button>
-                  <button class="btn btn-outline" id="resetEditorBtn" type="button">Làm mới</button>
-                </div>
+              <div class="lesson-tile">
+                <span class="lesson-tile__title"><span class="mono" style="color: var(--c-text-muted);">02</span> • Bảng biểu nâng cao</span>
+                <span class="badge badge--success">Đã đăng</span>
+              </div>
+              <div class="lesson-tile">
+                <span class="lesson-tile__title"><span class="mono" style="color: var(--c-text-muted);">03</span> • Mục lục tự động</span>
+                <span class="badge badge--success">Đã đăng</span>
+              </div>
+              <div class="lesson-tile lesson-tile--current">
+                <span class="lesson-tile__title"><span class="mono">04</span> • Mail Merge</span>
+                <span class="badge badge--success">Đã đăng</span>
+              </div>
+              <div class="lesson-tile">
+                <span class="lesson-tile__title"><span class="mono" style="color: var(--c-text-muted);">05</span> • Quản lý tài liệu dài</span>
+                <span class="badge badge--success">Đã đăng</span>
               </div>
             </div>
-          </form>
-        </section>
+          </section>
 
-        <!-- 3. SAVED LESSONS TABLE -->
-        <section class="card">
-          <div class="filter-bar">
-            <div>
-              <h2 class="card-title" style="margin-bottom:2px;">Danh sách bài giảng Giảng viên đã thiết kế</h2>
-              <p style="font-size:12px; color:var(--text-secondary);">Chỉnh sửa, tạm ẩn khỏi Sinh viên hoặc xóa vĩnh viễn bài giảng đã thiết kế.</p>
+          <section class="editor-card" aria-labelledby="edit-lesson-title">
+            <div class="field">
+              <label class="field__label" for="lesson-title">Tiêu đề bài học</label>
+              <input class="field__input" id="lesson-title" name="lesson-title" type="text" value="Tạo thư mời hàng loạt trong Word">
             </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <input id="searchSaved" type="search" placeholder="Tìm tên bài..." style="padding:7px 11px; border-radius:8px; border:1px solid var(--border); background:#071426; color:#fff; font-size:13px;" />
-              <select id="filterStatus" style="padding:7px 11px; border-radius:8px; border:1px solid var(--border); background:#071426; color:#fff; font-size:13px;">
-                <option value="all">Tất cả trạng thái</option>
-                <option value="published">Đã xuất bản</option>
-                <option value="hidden">Đang ẩn</option>
-                <option value="pending">Đang chờ</option>
-                <option value="archived">Lưu trữ</option>
-              </select>
+            <div class="field">
+              <label class="field__label" for="lesson-desc">Mô tả ngắn</label>
+              <textarea class="field__input" id="lesson-desc" name="lesson-desc">Tạo nhiều tài liệu cá nhân hóa từ một mẫu và danh sách dữ liệu.</textarea>
             </div>
-          </div>
 
-          <div class="status-banner" id="savedLessonsBanner" aria-live="polite" style="margin-bottom:12px;"></div>
-
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Tiêu đề bài giảng / Nguồn</th>
-                  <th>Chương</th>
-                  <th>Số Block</th>
-                  <th>Trạng thái</th>
-                  <th>Cập nhật</th>
-                  <th>Thao tác</th>
-                </tr>
-              </thead>
-              <tbody id="lessonsTableBody"></tbody>
-            </table>
-          </div>
-        </section>
-
-        <!-- 4. EXISTING BUILT-IN LESSONS VISIBILITY MANAGER -->
-        <section class="card">
-          <div class="filter-bar">
-            <div>
-              <h2 class="card-title" style="margin-bottom:2px;">Quản lý ẩn / hiện các bài giảng đang có (<span id="builtinHiddenCount" class="mono">0</span> đang ẩn)</h2>
-              <p style="font-size:12px; color:var(--text-secondary);">Tạm ẩn hoặc mở lại các bài giảng mặc định theo từng chương — tự động đồng bộ sang trang Sinh viên.</p>
+            <div class="editor-toolbar" role="group" aria-label="Công cụ soạn thảo">
+              <span class="editor-chip editor-chip--on">B</span>
+              <span class="editor-chip">I</span>
+              <span class="editor-chip">H2</span>
+              <span class="editor-chip">Danh sách</span>
+              <span class="editor-chip">Hình ảnh</span>
+              <span class="editor-chip">Đoạn mã</span>
             </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-              <input id="searchBuiltin" type="search" placeholder="Tìm bài giảng đang có..." style="padding:7px 11px; border-radius:8px; border:1px solid var(--border); background:#071426; color:#fff; font-size:13px;" />
-              <select id="filterBuiltinChapter" style="padding:7px 11px; border-radius:8px; border:1px solid var(--border); background:#071426; color:#fff; font-size:13px;">
-                <option value="all">Tất cả các chương</option>
-              </select>
-              <select id="filterBuiltinVis" style="padding:7px 11px; border-radius:8px; border:1px solid var(--border); background:#071426; color:#fff; font-size:13px;">
-                <option value="all">Tất cả</option>
-                <option value="visible">Đang hiện</option>
-                <option value="hidden">Đang ẩn</option>
-              </select>
-              <button class="btn btn-outline btn-sm" id="unhideAllBtn" type="button">👁️ Hiện lại tất cả</button>
+
+            <div class="doc-preview">
+              <h2>Mail Merge là gì?</h2>
+              <p>Mail Merge giúp tạo nhiều tài liệu cá nhân hóa từ một mẫu chung và một danh sách dữ liệu...</p>
+              <h2>Hướng dẫn thao tác</h2>
+              <ol>
+                <li>Mở Mailings và chọn Start Mail Merge.</li>
+                <li>Chọn Letters, sau đó mở Select Recipients.</li>
+                <li>Kết nối danh sách sinh viên từ tệp Excel.</li>
+              </ol>
             </div>
-          </div>
 
-          <div class="status-banner" id="builtinBanner" aria-live="polite" style="margin-bottom:12px;"></div>
-
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Mã bài</th>
-                  <th>Tên bài giảng</th>
-                  <th>Chương</th>
-                  <th>Thời lượng</th>
-                  <th>Hiển thị</th>
-                  <th>Thao tác</th>
-                </tr>
-              </thead>
-              <tbody id="builtinTableBody"></tbody>
-            </table>
-          </div>
-        </section>
+            <div class="editor-card__actions">
+              <a class="btn btn--secondary" href="#">Lưu nháp</a>
+              <a class="btn btn--primary" href="#">Lưu &amp; đăng</a>
+            </div>
+          </section>
         </div>
-      </main>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Menu tài khoản (giảng viên) -->
+<div id="account-menu" class="overlay overlay--menu">
+  <a class="overlay__backdrop" href="#" aria-label="Đóng menu tài khoản"></a>
+  <div class="account-menu" role="dialog" aria-label="Menu tài khoản Trần Thu Hà">
+    <div class="account-menu__head">
+      <div>
+        <p class="account-menu__name">Trần Thu Hà</p>
+        <p class="account-menu__meta">Giảng viên • Bộ môn Tin</p>
+        <p class="account-menu__meta">ha.tran@example.com</p>
+      </div>
+      <a class="account-menu__close" href="#" aria-label="Đóng menu tài khoản">×</a>
+    </div>
+    <div class="account-menu__sep" role="separator"></div>
+    <a class="account-menu__item" href="profile.html">Hồ sơ cá nhân</a>
+    <a class="account-menu__item" href="settings.html">Cài đặt trải nghiệm</a>
+    <a class="account-menu__item" href="teacher-account.html">Trợ giúp</a>
+    <div class="account-menu__sep" role="separator"></div>
+    <a class="account-menu__item account-menu__item--danger" href="#logout-confirm">Đăng xuất</a>
+  </div>
+</div>
+
+<!-- Xác nhận đăng xuất (giảng viên) -->
+<div id="logout-confirm" class="overlay">
+  <a class="overlay__backdrop" href="#" aria-label="Đóng hộp thoại"></a>
+  <div class="modal modal--logout" role="dialog" aria-modal="true" aria-labelledby="logout-title">
+    <div class="modal__head">
+      <h2 id="logout-title" class="modal__title">Đăng xuất khỏi tài khoản?</h2>
+      <p class="modal__name">Trần Thu Hà • Giảng viên</p>
+      <p class="modal__text">Hãy kiểm tra hàng chờ chấm bài trước khi đăng xuất.</p>
+    </div>
+    <div class="modal__actions modal__actions--column">
+      <a class="btn btn--primary w-full" href="login.html">Đăng xuất</a>
+      <a class="btn btn--secondary w-full" href="#">Ở lại</a>
     </div>
   </div>
-
-  <!-- Notifications Modal -->
-  <div class="modal-backdrop" id="notifModal" role="dialog" aria-modal="true" aria-labelledby="notifTitle">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h3 id="notifTitle">Thông báo Giảng viên (3)</h3>
-        <button class="modal-close" id="closeNotifModal" type="button" aria-label="Đóng">&times;</button>
-      </div>
-      <div class="notif-item">
-        <strong>Nguyễn Minh An</strong> vừa nộp bài <code>TH-W02</code> (5/5 bước hoàn thành).
-        <small>Hôm nay • 09:42 • CSE122.01</small>
-      </div>
-      <div class="notif-item">
-        <strong>Trần Đức Nam</strong> đã nộp lại bài <code>TH-P01</code> chờ duyệt lại.
-        <small>Hôm qua • 18:15 • CSE122.01</small>
-      </div>
-      <div class="notif-item">
-        Lớp <strong>CSE122.01</strong> có 5 sinh viên đạt điểm trung bình Excel dưới 6.0 cần hỗ trợ.
-        <small>Báo cáo tự động • Tuần 11</small>
-      </div>
-    </div>
-  </div>
-
-  <script src="../js/modules/teacher-store.js" defer></script>
-  <script src="../js/modules/teacher-lesson-manage.js" defer></script>
+</div>
 </body>
 </html>

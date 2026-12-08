@@ -1,0 +1,524 @@
+{
+  "id": "quiz-final",
+  "type": "final-exam",
+  "edition": "standard",
+  "title": "Bài thi tổng kết cuối kỳ • Học phần CSE122 Tin học đại cương",
+  "requiresChapters": [
+    "ch1",
+    "ch2",
+    "ch3",
+    "ch4",
+    "ch5"
+  ],
+  "rules": {
+    "questionCount": 25,
+    "timeLimitMinutes": 40,
+    "passScore": 18,
+    "maxScore": 25,
+    "passPercent": 72,
+    "practicalWeightPercent": 40,
+    "theoryWeightPercent": 60
+  },
+  "theoryQuestions": [
+    {
+      "id": "Q-FINAL-01",
+      "chapterId": "ch1",
+      "lessonId": "ch1-03",
+      "topic": "Heading Styles, Section Break & Mục lục tự động",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "question": "Một báo cáo tiểu luận dài 35 trang trong Word đã định dạng tiêu đề chương bằng cách bôi đậm thủ công cỡ 16pt và đặt chung một Section với trang bìa, khiến Automatic Table of Contents báo rỗng và số trang xuất hiện cả trên trang bìa. Cách xử lý đúng chuẩn nhất là gì?",
+      "options": {
+        "A": "Lưu tệp dưới định dạng.doc cũ để Word tự nhận diện cỡ chữ 16pt làm mục lục.",
+        "B": "Áp dụng Heading Styles (Heading 1, Heading 2...) cho tiêu đề rồi nhấn Update Table; đồng thời chèn Section Break (Next Page) sau trang bìa và tắt Link to Previous để đánh số trang riêng cho phần nội dung.",
+        "C": "Bật Track Changes và chèn Page Break trước mỗi đoạn văn bản.",
+        "D": "Gõ thủ công từng dòng mục lục và dùng phím dấu cách để căn số trang bên phải."
+      },
+      "correct": "B",
+      "explanation": "Automatic Table of Contents chỉ quét các đoạn có cấp độ Heading/Outline Level. Để đánh số trang độc lập giữa trang bìa và phần nội dung, cần tách phân đoạn bằng Section Break (Next Page) và ngắt liên kết đầu/chân trang (Link to Previous)."
+    },
+    {
+      "id": "Q-FINAL-02",
+      "chapterId": "ch1",
+      "lessonId": "ch1-10",
+      "topic": "Làm sạch dữ liệu, Data Validation & Hàm XLOOKUP hiện đại",
+      "difficulty": "hard",
+      "bloomLevel": "Phân tích",
+      "question": "Bạn nhận một tệp CSV xuất từ hệ thống bán hàng có mã khách hàng dính khoảng trắng thừa ở hai đầu khiến công thức tra cứu báo `#N/A`, có 6 dòng trùng lặp và cột Khu vực bị nhập lẫn lộn (`HN`, `Ha Noi`, `Hà Nội`). Quy trình xử lý hiện đại chuẩn công sở nhất trong Excel là gì?",
+      "options": {
+        "A": "Sửa thủ công từng ô trên 2.000 dòng rồi dùng `VLOOKUP` không khóa vùng bảng tra cứu.",
+        "B": "Dùng `TRIM`/`CLEAN` và `Remove Duplicates` để làm sạch bảng nguồn, thiết lập `Data Validation` dạng danh sách chọn (Dropdown) cho cột Khu vực nhằm ngăn nhập sai về sau, rồi dùng `XLOOKUP` (có đối số `[if_not_found]`) để tra cứu hai chiều linh hoạt.",
+        "C": "Chuyển toàn bộ bảng sang tệp ảnh PNG để loại bỏ lỗi `#N/A`.",
+        "D": "Đổi đuôi tệp sang `.xlsm` và tắt toàn bộ kiểm tra lỗi công thức."
+      },
+      "correct": "B",
+      "explanation": "Làm sạch bằng `TRIM`/`CLEAN` và `Remove Duplicates` xử lý gốc rễ lỗi `#N/A` do dữ liệu bẩn; `Data Validation` chuẩn hóa đầu vào ngay từ đầu; còn `XLOOKUP` khắc phục nhược điểm tra cứu một chiều của `VLOOKUP` và cho phép trả thông báo thân thiện khi không tìm thấy."
+    },
+    {
+      "id": "Q-FINAL-03",
+      "chapterId": "ch1",
+      "lessonId": "ch1-06",
+      "topic": "Excel Tham chiếu tuyệt đối & Hàm VLOOKUP",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "question": "Trong Excel, bảng quy đổi xếp loại học lực nằm cố định tại vùng G2:H6 (sắp xếp tăng dần theo ngưỡng điểm). Sinh viên nhập công thức =VLOOKUP(E2, G2:H6, 2, TRUE) tại ô F2 rồi sao chép xuống F50 khiến từ dòng 7 trở đi báo lỗi #N/A. Cần sửa công thức tại ô F2 thành biểu thức nào?",
+      "options": {
+        "A": "=VLOOKUP($E$2, G2:H6, 2, TRUE)",
+        "B": "=VLOOKUP(E2, $G$2:$H$6, 2, TRUE)",
+        "C": "=VLOOKUP(E2, G2:H6, 1, FALSE)",
+        "D": "=VLOOKUP($E2, G2:H6, 2, FALSE)"
+      },
+      "correct": "B",
+      "explanation": "Khi kéo công thức xuống dưới, vùng tham chiếu tương đối G2:H6 bị dịch chuyển thành G3:H7, G4:H8... làm lệch bảng tra cứu. Phải khóa bảng tra cứu bằng tham chiếu tuyệt đối $G$2:$H$6 trong khi giữ E2 tương đối theo từng dòng."
+    },
+    {
+      "id": "Q-FINAL-04",
+      "chapterId": "ch1",
+      "lessonId": "ch1-11",
+      "topic": "Power Query, KPI Dashboard & Slicer Report Connections",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "question": "Bạn xây dựng một KPI Dashboard gồm 2 PivotTable (Doanh thu theo Khu vực và Tỷ lệ hoàn thành theo Nhóm) lấy dữ liệu từ bảng Excel Table / Power Query. Khi bổ sung thêm 50 dòng giao dịch tháng mới và muốn 1 thanh lọc `Slicer` điều khiển đồng thời cả 2 PivotTable, thao tác chuẩn xác nhất là gì?",
+      "options": {
+        "A": "Xóa cả 2 PivotTable và tạo lại từ đầu mỗi tháng vì PivotTable không hỗ trợ cập nhật.",
+        "B": "Nhấn `Refresh All` để đồng bộ dữ liệu mới vào Pivot Cache/Power Query, đồng thời mở `Report Connections` của Slicer để tích chọn kết nối đồng thời cả 2 PivotTable.",
+        "C": "Chuyển tất cả cột số sang định dạng Text để Slicer tự liên kết.",
+        "D": "Chỉ cần đổi màu biểu đồ PivotChart thì toàn bộ dữ liệu mới sẽ tự động cập nhật."
+      },
+      "correct": "B",
+      "explanation": "Kết hợp Excel Table/Power Query với `Refresh All` giúp cập nhật 1 chạm khi có dữ liệu mới, còn tính năng `Report Connections` cho phép 1 Slicer (hoặc Timeline) lọc đồng bộ nhiều PivotTable và biểu đồ trên cùng trang KPI Dashboard."
+    },
+    {
+      "id": "Q-FINAL-05",
+      "chapterId": "ch1",
+      "lessonId": "ch1-12",
+      "topic": "Ứng dụng AI trong Văn phòng (CGSE), Action Title & PDF sạch siêu dữ liệu",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "question": "Khi dùng công cụ AI hỗ trợ chuyển báo cáo tổng kết thành dàn ý slide thuyết trình gửi đối tác và xuất báo cáo Word sang PDF chính thức, tổ hợp thực hành nào chuẩn mực công sở nhất?",
+      "options": {
+        "A": "Viết prompt theo khung CGSE (Bối cảnh – Mục tiêu – Nguồn – Kỳ vọng), đặt tiêu đề slide dạng Action Title nêu rõ thông điệp kết luận, đối chiếu từng con số với bảng gốc để tránh AI bịa số liệu, và chạy `Document Inspector` gỡ bỏ nhận xét/siêu dữ liệu ẩn trước khi xuất PDF.",
+        "B": "Dán thẳng văn bản AI tạo ra lên slide không cần kiểm tra số liệu và để nguyên các bình luận nội bộ (`Comments` / `Track Changes`) trong bản PDF gửi đối tác.",
+        "C": "Nhúng biểu đồ Excel dạng liên kết sống kèm toàn bộ bảng giá vốn ẩn bên trong để đối tác tự mở xem.",
+        "D": "Chép toàn bộ nội dung báo cáo cỡ chữ 10pt lên từng slide để người xem tự đọc."
+      },
+      "correct": "A",
+      "explanation": "Khung CGSE giúp đầu ra AI sát mục tiêu, Action Title truyền tải ngay kết luận cho người nghe, đối chiếu nguồn gốc ngăn lỗi ảo giác số liệu của AI, và `Document Inspector` loại bỏ bình luận/siêu dữ liệu nhạy cảm trước khi phát hành PDF."
+    },
+    {
+      "id": "Q-FINAL-06",
+      "chapterId": "ch2",
+      "lessonId": "ch2-01",
+      "topic": "Kiến trúc Von Neumann & Chu kỳ lệnh CPU",
+      "difficulty": "medium",
+      "bloomLevel": "Hiểu",
+      "question": "Trong kiến trúc máy tính Von Neumann, thứ tự chuẩn của một chu kỳ thực thi lệnh (Instruction Cycle) trong CPU và bộ phận đảm nhiệm việc giải mã lệnh, phát tín hiệu điều phối là gì?",
+      "options": {
+        "A": "Execute → Fetch → Decode; bộ phận giải mã là ALU.",
+        "B": "Fetch → Decode → Execute; bộ phận giải mã và điều phối tín hiệu là Control Unit (CU).",
+        "C": "Decode → Store → Fetch; bộ phận giải mã là ổ cứng SSD.",
+        "D": "Fetch → Execute → Compile; bộ phận giải mã là bộ nhớ ROM."
+      },
+      "correct": "B",
+      "explanation": "CPU vận hành theo chu kỳ Fetch (nạp lệnh từ RAM theo thanh ghi Program Counter) → Decode (Control Unit giải mã lệnh) → Execute (ALU hoặc đơn vị chức năng thực thi và ghi kết quả)."
+    },
+    {
+      "id": "Q-FINAL-07",
+      "chapterId": "ch2",
+      "lessonId": "ch2-02",
+      "topic": "Hệ nhị phân, đơn vị MiB/MB & Mã hóa UTF-8",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "question": "Giá trị thập phân của số nhị phân 8-bit không dấu 01011010₂ là bao nhiêu, và vì sao chuẩn UTF-8 được dùng phổ biến trên web để lưu tiếng Việt có dấu?",
+      "options": {
+        "A": "88; vì UTF-8 chỉ dùng cố định 1 byte cho mọi ký tự trên thế giới.",
+        "B": "90; vì UTF-8 tương thích ngược 1 byte với ASCII và dùng độ dài biến thiên (1–4 byte) để biểu diễn đầy đủ mọi ký tự Unicode kể cả tiếng Việt.",
+        "C": "92; vì UTF-8 tự động mã hóa bảo mật dữ liệu giống AES-256.",
+        "D": "90; vì UTF-8 chỉ lưu được các chữ số nhị phân 0 và 1."
+      },
+      "correct": "B",
+      "explanation": "01011010₂ = 64 + 16 + 8 + 2 = 90. UTF-8 mã hóa độ dài biến thiên từ 1 đến 4 byte: giữ nguyên 1 byte cho bảng mã ASCII cơ bản đồng thời biểu diễn trọn vẹn hệ thống ký tự đa ngôn ngữ Unicode."
+    },
+    {
+      "id": "Q-FINAL-08",
+      "chapterId": "ch2",
+      "lessonId": "ch2-03",
+      "topic": "Hệ điều hành, Bộ nhớ ảo & Hiện tượng Thrashing",
+      "difficulty": "hard",
+      "bloomLevel": "Phân tích",
+      "question": "Một máy tính 8 GB RAM mở đồng thời 35 tab trình duyệt, trình soạn thảo và phần mềm xử lý đồ họa khiến máy phản hồi rất chậm, đồng thời mục Disk trong Task Manager liên tục chạm mức 95–100%. Cơ chế nào của hệ điều hành đang xảy ra?",
+      "options": {
+        "A": "CPU mất điện tạm thời nên tự sao lưu thanh ghi vào BIOS.",
+        "B": "RAM vật lý cạn kiệt khiến hệ điều hành phải hoán đổi trang nhớ (paging/swapping) liên tục giữa RAM và bộ nhớ ảo trên ổ đĩa (hiện tượng thrashing).",
+        "C": "Hệ điều hành tự động chuyển định dạng phân vùng ổ đĩa từ NTFS sang exFAT.",
+        "D": "Trình quản lý tiến trình đang tự động biên dịch lại toàn bộ hệ điều hành."
+      },
+      "correct": "B",
+      "explanation": "Khi RAM đầy, hệ điều hành liên tục tráo đổi dữ liệu với pagefile/swap trên ổ đĩa. Vì tốc độ truy xuất ổ đĩa chậm hơn RAM nhiều lần, việc hoán đổi quá mức (thrashing) làm Disk bão hòa và hệ thống chậm rõ rệt."
+    },
+    {
+      "id": "Q-FINAL-09",
+      "chapterId": "ch2",
+      "lessonId": "ch2-05",
+      "topic": "Giao diện dòng lệnh CLI: đường dẫn, wildcard & pipe",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "question": "Trong PowerShell/Terminal, thư mục làm việc hiện tại là D:\\CSE122\\ThucHanh\\Tuan05. Ký hiệu đường dẫn tương đối nào truy cập tệp D:\\CSE122\\DuLieu\\mau.csv, và ký tự ống dẫn (pipe) `|` trong lệnh CLI có tác dụng gì?",
+      "options": {
+        "A": ".\\DuLieu\\mau.csv; ký tự `|` dùng để xóa vĩnh viễn tệp tin.",
+        "B": "..\\..\\DuLieu\\mau.csv; ký tự `|` chuyển đầu ra chuẩn (stdout) của lệnh phía trước làm đầu vào (stdin) cho lệnh phía sau.",
+        "C": "..\\DuLieu\\mau.csv; ký tự `|` dùng để nén thư mục thành định dạng.zip.",
+        "D": "\\DuLieu\\mau.csv; ký tự `|` chạy song song hai hệ điều hành cùng lúc."
+      },
+      "correct": "B",
+      "explanation": "Từ Tuan05 đi lên 2 cấp (..\\..) sẽ về D:\\CSE122, rồi vào DuLieu\\mau.csv. Toán tử pipe `|` nối luồng dữ liệu đầu ra của lệnh trước trực tiếp sang đầu vào của lệnh sau để lọc hoặc xử lý chuỗi lệnh."
+    },
+    {
+      "id": "Q-FINAL-10",
+      "chapterId": "ch2",
+      "lessonId": "ch2-06",
+      "topic": "Ảo hóa: Máy ảo (VM) vs Container",
+      "difficulty": "hard",
+      "bloomLevel": "Phân tích",
+      "question": "So với Máy ảo truyền thống (Virtual Machine chạy qua Hypervisor), vì sao Container (như Docker) thường khởi động nhanh hơn nhiều và tiêu tốn ít RAM/ổ đĩa hơn?",
+      "options": {
+        "A": "Vì Container chạy trực tiếp trên phần cứng mà không cần hệ điều hành máy chủ (Host OS).",
+        "B": "Vì mỗi VM phải đóng gói và khởi động một hệ điều hành khách (Guest OS) đầy đủ riêng biệt, trong khi các Container chia sẻ chung nhân (Kernel) của Host OS và chỉ đóng gói ứng dụng cùng thư viện phụ thuộc.",
+        "C": "Vì Container tự động tăng xung nhịp CPU lên gấp đôi.",
+        "D": "Vì Container chỉ chạy được các tệp văn bản thuần mà không chạy được mã thực thi."
+      },
+      "correct": "B",
+      "explanation": "VM ảo hóa ở mức phần cứng thông qua Hypervisor nên mỗi máy ảo cần toàn bộ Guest OS riêng (tốn GB dung lượng và thời gian boot). Container ảo hóa ở mức hệ điều hành, dùng chung nhân Host OS nên cực nhẹ và khởi động trong vài giây."
+    },
+    {
+      "id": "Q-FINAL-11",
+      "chapterId": "ch3",
+      "lessonId": "ch3-01",
+      "topic": "Thiết bị mạng Switch vs Router",
+      "difficulty": "easy",
+      "bloomLevel": "Hiểu",
+      "question": "Trong mạng phòng máy Khoa CNTT gồm 40 máy trạm kết nối chung và cần truy cập ra Internet qua nhà cung cấp dịch vụ (ISP), cặp thiết bị nào đảm nhiệm đúng chức năng chuyển mạch trong LAN và định tuyến ra mạng ngoài?",
+      "options": {
+        "A": "Switch chuyển tiếp khung dữ liệu trong mạng LAN dựa trên địa chỉ MAC (Layer 2); Router định tuyến gói tin giữa các mạng khác nhau dựa trên địa chỉ IP (Layer 3).",
+        "B": "Router hoạt động trong LAN theo địa chỉ MAC; Switch định tuyến ra Internet theo tên miền.",
+        "C": "Hub mã hóa gói tin HTTPS; Repeater tự động cấp phát tên miền DNS.",
+        "D": "Cả Switch và Router chỉ khuếch đại tín hiệu vật lý mà không đọc bất kỳ địa chỉ nào."
+      },
+      "correct": "A",
+      "explanation": "Switch (Layer 2) học bảng địa chỉ MAC để chuyển tiếp frame đúng cổng trong mạng LAN, còn Router (Layer 3) sử dụng bảng định tuyến và địa chỉ IP để chuyển gói tin giữa các mạng độc lập."
+    },
+    {
+      "id": "Q-FINAL-12",
+      "chapterId": "ch3",
+      "lessonId": "ch3-02",
+      "topic": "Mô hình TCP/IP: So sánh TCP vs UDP",
+      "difficulty": "medium",
+      "bloomLevel": "Phân tích",
+      "question": "Một hệ thống học trực tuyến vừa truyền luồng âm thanh/video thời gian thực (ưu tiên độ trễ thấp) vừa cho phép tải gói tài liệu bài tập 25 MB đòi hỏi không mất hay sai lệch bất kỳ byte nào. Hai dịch vụ này thường sử dụng cặp giao thức tầng Giao vận (Transport) nào?",
+      "options": {
+        "A": "Âm thanh/video trực tiếp dùng TCP; tải gói tài liệu dùng UDP.",
+        "B": "Âm thanh/video trực tiếp ưu tiên UDP để giảm độ trễ; tải gói tài liệu dùng TCP để kiểm soát thứ tự, xác nhận ACK và truyền lại gói mất.",
+        "C": "Cả hai đều bắt buộc dùng giao thức ICMP.",
+        "D": "Cả hai đều gửi trực tiếp bằng địa chỉ MAC mà không cần cổng (Port)."
+      },
+      "correct": "B",
+      "explanation": "UDP không thiết lập kết nối và không chờ truyền lại gói mất nên giảm tối đa độ trễ cho truyền phát thời gian thực. TCP có bắt tay 3 bước, đánh số thứ tự và cơ chế truyền lại nên bảo đảm toàn vẹn dữ liệu khi tải tệp."
+    },
+    {
+      "id": "Q-FINAL-13",
+      "chapterId": "ch3",
+      "lessonId": "ch3-03",
+      "topic": "Giải phẫu URL & Hệ thống phân giải tên miền DNS",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "question": "Xét địa chỉ URL sau: `https://lms.khoacntt.edu.vn:8443/courses/cse122?view=lab#bai03`. Thành phần nào lần lượt là Hostname (tên miền cần DNS phân giải), Query String và Fragment (neo nội bộ trên trang)?",
+      "options": {
+        "A": "Hostname: `https`; Query String: `/courses/cse122`; Fragment: `:8443`.",
+        "B": "Hostname: `lms.khoacntt.edu.vn`; Query String: `view=lab`; Fragment: `#bai03`.",
+        "C": "Hostname: `cse122`; Query String: `#bai03`; Fragment: `view=lab`.",
+        "D": "Hostname: `8443`; Query String: `lms.khoacntt.edu.vn`; Fragment: `/courses`."
+      },
+      "correct": "B",
+      "explanation": "Cấu trúc URL chuẩn là `scheme://hostname:port/path?query#fragment`: `https` là giao thức, `lms.khoacntt.edu.vn` là tên miền DNS phân giải thành IP, `8443` là cổng, `/courses/cse122` là đường dẫn tài nguyên, `view=lab` là tham số truy vấn và `#bai03` là điểm neo phía trình duyệt."
+    },
+    {
+      "id": "Q-FINAL-14",
+      "chapterId": "ch3",
+      "lessonId": "ch3-07",
+      "topic": "Email công sở BLUF, Phòng rò rỉ BCC & An toàn họp trực tuyến",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "question": "Nhân sự mới cần gửi thư mời sự kiện tới 80 đối tác bên ngoài và điều phối cuộc họp trực tuyến có trình chiếu tài liệu trên Microsoft Teams. Tổ hợp thao tác nào phòng ngừa đồng thời rủi ro lộ danh sách email và lộ tin nhắn nội bộ trên màn hình?",
+      "options": {
+        "A": "Điền cả 80 đối tác vào mục `CC` để minh bạch và chọn `Share Entire Screen` để dễ chuyển cửa sổ.",
+        "B": "Đặt 80 đối tác vào mục `BCC` (điền email Ban tổ chức ở `To`) kết hợp cấu trúc thư BLUF ngắn gọn; trong buổi họp bật `Do Not Disturb`, chỉ chia sẻ duy nhất 1 cửa sổ ứng dụng (`Single-Window`) và chốt Biên bản họp (`MoM`) gắn đúng 1 người phụ trách (`Owner`) cho mỗi đầu việc.",
+        "C": "Gửi thư lúc nửa đêm vào mục `To` và không cần gửi trước Agenda hay biên bản họp.",
+        "D": "Lưu tài liệu dự án trong `My Drive` cá nhân rồi cấp quyền `Editor` công khai cho bất kỳ ai có liên kết."
+      },
+      "correct": "B",
+      "explanation": "Dùng `BCC` ngăn lộ danh sách email đối tác và tránh bão `Reply All`; BLUF truyền đạt trọng tâm ngay đầu thư; bật `Do Not Disturb` + chia sẻ 1 cửa sổ tránh lộ thông báo nhạy cảm, còn MoM gắn 1 `Owner` duy nhất đảm bảo trách nhiệm thực thi rõ ràng."
+    },
+    {
+      "id": "Q-FINAL-15",
+      "chapterId": "ch3",
+      "lessonId": "ch3-05",
+      "topic": "Công cụ chẩn đoán mạng ipconfig, ping, nslookup",
+      "difficulty": "hard",
+      "bloomLevel": "Phân tích",
+      "question": "Máy tính sinh viên chạy `ipconfig` có IPv4 `192.168.10.25`, Default Gateway `192.168.10.1`. Sinh viên chạy `ping 192.168.10.1` và `ping 8.8.8.8` đều nhận phản hồi (0% loss), nhưng gõ bất kỳ tên miền nào trên trình duyệt đều báo không tìm thấy địa chỉ máy chủ. Lệnh kiểm chứng tiếp theo và nguyên nhân khả dĩ nhất là gì?",
+      "options": {
+        "A": "Cáp mạng LAN bị đứt hoàn toàn; cần thay card mạng mới.",
+        "B": "Kết nối tầng IP ra Internet vẫn thông, lỗi nằm ở cấu hình hoặc máy chủ phân giải tên miền DNS; nên dùng `nslookup` để kiểm tra phản hồi DNS Server.",
+        "C": "Địa chỉ `192.168.10.25` không phải IP Private nên bị chặn ra Internet.",
+        "D": "Cần xóa toàn bộ lịch sử trình duyệt để hệ điều hành cấp lại địa chỉ MAC."
+      },
+      "correct": "B",
+      "explanation": "Ping thành công đến Gateway và tới địa chỉ IP công cộng `8.8.8.8` chứng tỏ tầng vật lý, LAN và định tuyến Internet hoạt động bình thường. Không truy cập được bằng tên miền là dấu hiệu điển hình của sự cố DNS, cần kiểm tra bằng `nslookup`."
+    },
+    {
+      "id": "Q-FINAL-16",
+      "chapterId": "ch4",
+      "lessonId": "ch4-01",
+      "topic": "Tam giác bảo mật CIA trong sự cố thực tế",
+      "difficulty": "medium",
+      "bloomLevel": "Phân tích",
+      "question": "Kẻ tấn công phát động chiến dịch DDoS gửi hàng triệu yêu cầu giả mỗi giây làm cổng đăng ký tín chỉ tê liệt đúng ngày mở đăng ký, dù không đánh cắp hay sửa đổi bất kỳ dữ liệu điểm số nào. Trụ cột nào của Tam giác CIA bị xâm phạm trực tiếp nhất?",
+      "options": {
+        "A": "Confidentiality (Tính bí mật).",
+        "B": "Integrity (Tính toàn vẹn).",
+        "C": "Availability (Tính sẵn sàng).",
+        "D": "Authorization (Phân quyền)."
+      },
+      "correct": "C",
+      "explanation": "Tấn công từ chối dịch vụ phân tán (DDoS) làm cạn kiệt băng thông hoặc tài nguyên máy chủ khiến người dùng hợp pháp không thể truy cập dịch vụ khi cần, vi phạm trực tiếp tính sẵn sàng (Availability)."
+    },
+    {
+      "id": "Q-FINAL-17",
+      "chapterId": "ch4",
+      "lessonId": "ch4-02",
+      "topic": "Phishing, Typosquatting & Giới hạn của ổ khóa HTTPS",
+      "difficulty": "medium",
+      "bloomLevel": "Phân tích",
+      "question": "Sinh viên nhận email khẩn cấp yêu cầu xác minh học bổng trong 15 phút kèm liên kết `https://portal-daotao-verify.xyz/login` có biểu tượng ổ khóa HTTPS hợp lệ trên trình duyệt. Nhận định bảo mật nào chính xác nhất?",
+      "options": {
+        "A": "Có ổ khóa HTTPS chứng tỏ tên miền đó thuộc trường đại học và tuyệt đối an toàn để đăng nhập.",
+        "B": "Đây là dấu hiệu tấn công Phishing kết hợp tâm lý khẩn cấp; HTTPS chỉ mã hóa đường truyền tới máy chủ đích chứ không chứng minh chủ sở hữu tên miền là tổ chức uy tín.",
+        "C": "Biểu tượng ổ khóa HTTPS tự động ngăn chặn mọi hành vi đánh cắp mật khẩu.",
+        "D": "Chỉ cần đổi mật khẩu sau khi đăng nhập vào liên kết đó là hoàn toàn vô hại."
+      },
+      "correct": "B",
+      "explanation": "Kẻ tấn công dễ dàng cấp chứng chỉ TLS miễn phí cho tên miền giả mạo (typosquatting/lookalike). Ổ khóa HTTPS chỉ bảo vệ dữ liệu trên đường truyền, không xác thực độ tin cậy của trang web; cần kiểm tra kỹ tên miền gốc và bỏ qua áp lực khẩn cấp giả tạo."
+    },
+    {
+      "id": "Q-FINAL-18",
+      "chapterId": "ch4",
+      "lessonId": "ch4-03",
+      "topic": "Xác thực đa yếu tố (MFA/Passkeys) & Quản lý mật khẩu",
+      "difficulty": "easy",
+      "bloomLevel": "Hiểu",
+      "question": "Phương án nào dưới đây thực sự đạt chuẩn xác thực đa yếu tố (MFA) kết hợp hai nhóm nhân tố khác nhau và tối ưu an toàn khi đăng nhập nhiều tài khoản?",
+      "options": {
+        "A": "Dùng một mật khẩu phức tạp duy nhất cho tất cả tài khoản kèm câu hỏi bảo mật tên trường cũ.",
+        "B": "Dùng mật khẩu duy nhất cho từng dịch vụ lưu trong Trình quản lý mật khẩu (nhân tố Bạn biết) kết hợp mã TOTP từ ứng dụng Authenticator hoặc khóa Passkey/FIDO2 (nhân tố Bạn có / Sinh trắc học).",
+        "C": "Nhập hai mật khẩu khác nhau ở hai ô liên tiếp trên cùng biểu mẫu đăng nhập.",
+        "D": "Lưu toàn bộ mật khẩu vào tệp Word không đặt mật khẩu trên Desktop để dễ nhớ."
+      },
+      "correct": "B",
+      "explanation": "MFA chuẩn phải kết hợp ít nhất hai nhóm nhân tố độc lập (Thứ bạn biết – Thứ bạn có – Đặc điểm sinh học của bạn). Mật khẩu + câu hỏi bảo mật đều cùng nhóm 'Thứ bạn biết' nên không phải MFA thực thụ."
+    },
+    {
+      "id": "Q-FINAL-19",
+      "chapterId": "ch4",
+      "lessonId": "ch4-04",
+      "topic": "Mã hóa, Hàm băm SHA-256 & VPN trên mạng công cộng",
+      "difficulty": "hard",
+      "bloomLevel": "Phân tích",
+      "question": "Khi làm việc qua Wi-Fi công cộng không đặt mật khẩu và cần tải một bộ cài phần mềm học tập, việc bật VPN uy tín và đối chiếu mã băm `SHA-256` (`Get-FileHash`) của tệp tải về lần lượt giúp bảo vệ điều gì?",
+      "options": {
+        "A": "VPN làm tăng tốc độ mạng gấp đôi; SHA-256 nén tệp nhỏ hơn để tiết kiệm dung lượng ổ đĩa.",
+        "B": "VPN tạo đường hầm mã hóa lưu lượng giữa thiết bị và máy chủ VPN nhằm hạn chế nghe lén/tấn công xen giữa (MitM) trong mạng Wi-Fi công cộng; SHA-256 là hàm băm một chiều giúp xác minh tính toàn vẹn tệp không bị sửa đổi hay chèn mã độc.",
+        "C": "VPN thay thế hoàn toàn phần mềm diệt virus; SHA-256 dùng để giải mã ngược lại mã nguồn chương trình.",
+        "D": "Cả VPN và SHA-256 đều chỉ dùng để ẩn tên tệp trong File Explorer."
+      },
+      "correct": "B",
+      "explanation": "VPN mã hóa đường truyền qua mạng không tin cậy để chống đánh chặn cục bộ (MitM), còn hàm băm mật mã một chiều SHA-256 tạo 'dấu vân tay' duy nhất giúp kiểm tra tệp tải về có nguyên vẹn từng bit so với bản gốc hay không."
+    },
+    {
+      "id": "Q-FINAL-20",
+      "chapterId": "ch4",
+      "lessonId": "ch4-06",
+      "topic": "Bảo mật dữ liệu AI, PII Redaction, Nghị định 13/2023/NĐ-CP & Macro .xlsm",
+      "difficulty": "hard",
+      "bloomLevel": "Phân tích",
+      "question": "Tại doanh nghiệp áp dụng Nghị định 13/2023/NĐ-CP, nhân viên cần phân tích một tệp khách hàng chứa CCCD, số tài khoản ngân hàng và hồ sơ sức khỏe, đồng thời vừa nhận được tệp báo giá `.xlsm` từ email lạ yêu cầu bấm `Enable Content`. Phương án xử lý an toàn và đúng luật nhất là gì?",
+      "options": {
+        "A": "Tải nguyên tệp khách hàng lên chatbot cá nhân miễn phí để tóm tắt nhanh và nhấn `Enable Content` ngay để kịp xem báo giá.",
+        "B": "Xác định tệp khách hàng thuộc Cấp 4 (`Restricted / PII` nhạy cảm) nên cấm nạp nguyên bản vào Consumer Free AI (chỉ ẩn danh triệt để hoặc gửi cấu trúc cột + dữ liệu giả lập để lấy công thức chạy cục bộ, hoặc dùng Enterprise AI có `Zero Data Retention` được IT cấp phép); đồng thời KHÔNG bấm `Enable Content` trên tệp `.xlsm` lạ mà xác minh qua kênh độc lập.",
+        "C": "Đánh dấu sẵn ô đồng ý chia sẻ dữ liệu (*pre-ticked checkbox*) là đủ hợp lệ để tải dữ liệu cá nhân nhạy cảm lên bất kỳ công cụ AI công cộng nào.",
+        "D": "Tắt phần mềm diệt virus rồi sao lưu 3 bản trên cùng một ổ đĩa C:."
+      },
+      "correct": "B",
+      "explanation": "Dữ liệu tài chính và sức khỏe thuộc nhóm nhạy cảm (Cấp 4) theo Nghị định 13/2023/NĐ-CP (sự im lặng hoặc đánh dấu sẵn không phải là sự đồng ý hợp lệ). Tuyệt đối không đưa PII thật lên Consumer Free AI không có `Zero Data Retention`, và không bấm `Enable Content` cho tệp `.xlsm` chưa xác thực để phòng mã độc VBA."
+    },
+    {
+      "id": "Q-FINAL-21",
+      "chapterId": "ch5",
+      "lessonId": "ch5-02",
+      "topic": "Mô hình IPO & Ký hiệu lưu đồ thuật toán chuẩn",
+      "difficulty": "easy",
+      "bloomLevel": "Nhớ",
+      "question": "Trong lưu đồ thuật toán chuẩn (Flowchart), cặp hình khối nào biểu diễn đúng lần lượt cho bước 'Nhập điểm trung bình D' và bước 'Kiểm tra điều kiện D >= 5.0'?",
+      "options": {
+        "A": "Hình chữ nhật cho Nhập/Xuất; hình bầu dục cho Kiểm tra điều kiện.",
+        "B": "Hình bình hành (Parallelogram) cho Nhập/Xuất (Input/Output); hình thoi (Diamond) cho Quyết định/Rẽ nhánh (Decision).",
+        "C": "Hình thoi cho Nhập/Xuất; hình chữ nhật cho Kiểm tra điều kiện.",
+        "D": "Hình bầu dục cho cả Nhập/Xuất và Kiểm tra điều kiện."
+      },
+      "correct": "B",
+      "explanation": "Quy ước lưu đồ chuẩn: Hình bầu dục (Oval) là Bắt đầu/Kết thúc, Hình bình hành là Nhập/Xuất (Input/Output), Hình chữ nhật là Xử lý/Tính toán (Process), và Hình thoi là Rẽ nhánh kiểm tra điều kiện (Decision)."
+    },
+    {
+      "id": "Q-FINAL-22",
+      "chapterId": "ch5",
+      "lessonId": "ch5-03",
+      "topic": "Cấu trúc rẽ nhánh if–else if & Lỗi thứ tự điều kiện",
+      "difficulty": "medium",
+      "bloomLevel": "Phân tích",
+      "question": "Xét đoạn giả mã xếp loại học lực:\nNếu diem >= 5.0 thì in \"Trung bình\"\nNgược lại nếu diem >= 8.0 thì in \"Giỏi\"\nNgược lại in \"Chưa đạt\"\nVới đầu vào diem = 9.2, thuật toán in ra gì và cần sửa ra sao?",
+      "options": {
+        "A": "In \"Giỏi\" vì 9.2 >= 8.0, đoạn giả mã đã chính xác.",
+        "B": "In \"Trung bình\" vì điều kiện diem >= 5.0 đúng ngay nhánh đầu tiên khiến nhánh >= 8.0 không bao giờ được thực thi; cần kiểm tra ngưỡng chặt hơn (diem >= 8.0) trước.",
+        "C": "In đồng thời cả \"Trung bình\" và \"Giỏi\".",
+        "D": "Gây lỗi vòng lặp vô hạn."
+      },
+      "correct": "B",
+      "explanation": "Trong chuỗi `if – else if`, chương trình dừng ở nhánh đầu tiên thỏa mãn. Do `9.2 >= 5.0` đúng ngay từ đầu nên nhánh `>= 8.0` trở thành mã chết (unreachable code); phải kiểm tra điều kiện từ cao xuống thấp."
+    },
+    {
+      "id": "Q-FINAL-23",
+      "chapterId": "ch5",
+      "lessonId": "ch5-04",
+      "topic": "Dò vết vòng lặp (Trace Table) với điều kiện lọc",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "question": "Cho danh sách điểm A = [6, 9, 4, 8, 7] và đoạn giả mã:\n dem = 0; tong = 0\n Với mỗi x trong A:\n Nếu x >= 7 thì:\n dem = dem + 1\n tong = tong + x\nSau khi vòng lặp kết thúc, cặp giá trị (dem, tong) bằng bao nhiêu?",
+      "options": {
+        "A": "(3, 24)",
+        "B": "(4, 30)",
+        "C": "(2, 17)",
+        "D": "(3, 23)"
+      },
+      "correct": "A",
+      "explanation": "Lập bảng vết: x=6 (bỏ qua) → x=9 (dem=1, tong=9) → x=4 (bỏ qua) → x=8 (dem=2, tong=17) → x=7 (dem=3, tong=24). Kết quả cuối cùng là (3, 24)."
+    },
+    {
+      "id": "Q-FINAL-24",
+      "chapterId": "ch5",
+      "lessonId": "ch5-05",
+      "topic": "Tìm kiếm nhị phân vs Tuần tự & Độ phức tạp Big-O",
+      "difficulty": "hard",
+      "bloomLevel": "Phân tích",
+      "question": "Một danh sách gồm 1.024 mã sinh viên đã được sắp xếp tăng dần. Trong trường hợp xấu nhất, số bước so sánh tối đa của Tìm kiếm tuần tự (Linear Search) so với Tìm kiếm nhị phân (Binary Search) là bao nhiêu?",
+      "options": {
+        "A": "Tuần tự: 512 bước; Nhị phân: 512 bước.",
+        "B": "Tuần tự: 1.024 bước — O(n); Nhị phân: khoảng 10–11 bước — O(log₂ n).",
+        "C": "Tuần tự: 10 bước — O(log₂ n); Nhị phân: 1.024 bước — O(n).",
+        "D": "Cả hai đều tốn O(n²) bước."
+      },
+      "correct": "B",
+      "explanation": "Tìm kiếm tuần tự duyệt lần lượt tối đa n = 1.024 phần tử (O(n)). Khi dữ liệu đã sắp xếp, Tìm kiếm nhị phân loại bỏ một nửa không gian tìm kiếm sau mỗi phép so sánh (O(log₂ n)), với 2¹⁰ = 1.024 nên chỉ cần tối đa 10–11 bước."
+    },
+    {
+      "id": "Q-FINAL-25",
+      "chapterId": "ch5",
+      "lessonId": "ch5-06",
+      "topic": "Kiểm thử biên (Boundary/Edge Cases) & Lỗi Off-by-one",
+      "difficulty": "hard",
+      "bloomLevel": "Phân tích",
+      "question": "Một sinh viên viết hàm Python tìm điểm cao nhất của danh sách `ds` (chỉ số từ `0` đến `len(ds) - 1`) nhưng viết vòng lặp `for i in range(0, len(ds) - 1):` (lỗi Off-by-one). Ca kiểm thử biên (Boundary/Edge Test Case) nào dưới đây phát hiện được ngay lỗi logic này?",
+      "options": {
+        "A": "`ds = [10, 5, 3]` (giá trị lớn nhất nằm ở đầu danh sách).",
+        "B": "`ds = [2, 9, 4]` (giá trị lớn nhất nằm ở giữa danh sách).",
+        "C": "`ds = [3, 5, 12]` (giá trị lớn nhất nằm ở đúng phần tử cuối cùng của danh sách).",
+        "D": "`ds = [7, 7, 7]` (tất cả phần tử bằng nhau)."
+      },
+      "correct": "C",
+      "explanation": "`range(0, len(ds) - 1)` chỉ chạy từ `0` đến `len(ds) - 2`, bỏ sót đúng phần tử cuối cùng `ds[len(ds) - 1]` (lỗi Off-by-one điển hình). Ca kiểm thử biên đặt phần tử lớn nhất ở vị trí cuối `[3, 5, 12]` sẽ trả về sai (`5` thay vì `12`), làm lộ ngay lỗi logic."
+    }
+  ],
+  "practicalCapstone": {
+    "id": "TH-FINAL-01",
+    "title": "Dự án Capstone • Hồ sơ Năng lực Sẵn sàng Công sở Số (Day-1 Workplace Portfolio)",
+    "description": "Bài thực hành tổng hợp liên chương đánh giá toàn diện 5 chuẩn đầu ra (CLO1–CLO5) của học phần CSE122 dưới dạng Hồ sơ Năng lực Công sở Số: làm sạch dữ liệu Excel/XLOOKUP/KPI Dashboard, báo cáo Word chuẩn Styles/PDF sạch siêu dữ liệu và Slide Action Title (Chương 1); tự động hóa CLI, chẩn đoán mạng, SHA-256, sao lưu 3-2-1, Nhật ký ẩn danh AI PII và Email bàn giao chuẩn BLUF (Chương 2–3–4); thiết kế lưu đồ, mã giả/Python, Trace Table, Big-O và bộ 3 ca kiểm thử biên (Chương 5).",
+    "estimatedMinutes": 90,
+    "tasks": [
+      {
+        "order": 1,
+        "chapterIds": [
+          "ch1"
+        ],
+        "title": "Nhiệm vụ 1 • Excel Làm sạch/XLOOKUP/KPI Dashboard, Word Styles/PDF Sạch & Slide Action Title",
+        "instruction": "Tạo tệp Excel `bang-du-lieu-kpi.xlsx` (>= 15 bản ghi thuộc 3 Lớp/Phòng ban) làm sạch tối thiểu 3 lỗi dữ liệu bẩn (`TRIM`/`Remove Duplicates`), chuẩn hóa Excel Table (`Ctrl+T`) + `Data Validation`, tính tổng kết với tham chiếu tuyệt đối, tra cứu xếp loại bằng `XLOOKUP` + Conditional Formatting theo công thức, và dựng KPI Dashboard gồm 2 PivotTable nối chung 1 Slicer (`Report Connections`) kèm biểu đồ. Soạn báo cáo Word `bao-cao-tong-hop.docx` chuẩn Heading 1/2, Section Break tách trang bìa, Mục lục tự động, chạy `Document Inspector` gỡ siêu dữ liệu ẩn trước khi xuất `bao-cao-tong-hop-clean.pdf`. Thiết kế 03 slide `slide-bao-cao-kpi.pptx` chuẩn Slide Master, tiêu đề `Action Title` (SCQA), Highlight & De-emphasize và Alt Text."
+      },
+      {
+        "order": 2,
+        "chapterIds": [
+          "ch2",
+          "ch3",
+          "ch4"
+        ],
+        "title": "Nhiệm vụ 2 • CLI, Chẩn đoán mạng, SHA-256 / 3-2-1, Nhật ký Ẩn danh AI PII & Email BLUF",
+        "instruction": "Dùng CLI (`mkdir`, `cd`, `dir`/`ls`, `>`) tạo cây thư mục `CSE122_Portfolio_<MSSV>` gồm 3 nhánh (`01_Office`, `02_System_Net_Sec`, `03_Algorithm`) lưu vào `cli-log.txt` kèm ví dụ đường dẫn tuyệt đối và tương đối. Chạy `ipconfig`, `ping 8.8.8.8 -n 4`, `nslookup google.com`, `tracert -h 5 8.8.8.8` xuất `network-diagnostics.txt` kèm giải thích IP/Gateway/DNS. Nén hồ sơ thành `.zip`, tạo mã băm `SHA-256` (`Get-FileHash`) lưu `checksum-sha256.txt` và lập kế hoạch sao lưu `3-2-1` kháng Ransomware (`backup-plan-321.md`). Bổ sung `ai-redaction-and-email.md` gồm Nhật ký ẩn danh AI PII (`Redaction Log` + Prompt CGSE + đối chiếu nguồn tuân thủ Nghị định 13) và 01 Email bàn giao gửi Quản lý chuẩn BLUF, tiêu đề chuẩn và xử lý đúng `To/CC/BCC`."
+      },
+      {
+        "order": 3,
+        "chapterIds": [
+          "ch5"
+        ],
+        "title": "Nhiệm vụ 3 • Lưu đồ, Mã giả/Python, Trace Table, Big-O & Bộ Test Cases (bắt lỗi Off-by-one)",
+        "instruction": "Thiết kế lưu đồ (Flowchart) và viết giả mã kết hợp đoạn mã Python ngắn cho bài toán phân tích danh sách N điểm tổng kết: (a) tính điểm trung bình, (b) đếm số học viên Đạt (`>= 5.0`) và Giỏi (`>= 8.0`), (c) tìm điểm cao nhất bằng vòng lặp và (d) sắp xếp tăng dần bằng Selection Sort hoặc Bubble Sort. Lập bảng vết (`Trace Table`) kiểm chứng với `[6.5, 8.8, 4.2, 9.1, 7.0]`, phân tích đúng độ phức tạp Big-O (`O(n)` và `O(n^2)`) và thiết kế đủ 3 ca kiểm thử (Normal, Boundary, Edge) chứng minh không mắc lỗi `Off-by-one`."
+      }
+    ],
+    "deliverables": [
+      "CSE122_Portfolio_<MSSV>/01_Office/bang-du-lieu-kpi.xlsx",
+      "CSE122_Portfolio_<MSSV>/01_Office/bao-cao-tong-hop.docx và bao-cao-tong-hop-clean.pdf",
+      "CSE122_Portfolio_<MSSV>/01_Office/slide-bao-cao-kpi.pptx",
+      "CSE122_Portfolio_<MSSV>/02_System_Net_Sec/cli-log.txt",
+      "CSE122_Portfolio_<MSSV>/02_System_Net_Sec/network-diagnostics.txt",
+      "CSE122_Portfolio_<MSSV>/02_System_Net_Sec/backup-plan-321.md",
+      "CSE122_Portfolio_<MSSV>/02_System_Net_Sec/ai-redaction-and-email.md",
+      "CSE122_Portfolio_<MSSV>/03_Algorithm/thuat-toan-phan-tich.md (hoặc .pdf kèm lưu đồ, Python, Trace Table & Test Cases)",
+      "CSE122_Portfolio_<MSSV>.zip và tệp checksum-sha256.txt"
+    ],
+    "rubric": [
+      {
+        "criterion": "Excel làm sạch dữ liệu bẩn, Excel Table + Data Validation, tham chiếu tuyệt đối + XLOOKUP, KPI Dashboard 2 PivotTable + Slicer Report Connections và biểu đồ trực quan",
+        "points": 2.0
+      },
+      {
+        "criterion": "Báo cáo Word chuẩn Heading Styles, Section Break, Mục lục tự động, xuất PDF sạch siêu dữ liệu qua Document Inspector; bộ 3 Slide chuẩn Slide Master và Action Title (SCQA)",
+        "points": 2.0
+      },
+      {
+        "criterion": "Tạo đúng cây thư mục bằng CLI (đường dẫn tuyệt đối/tương đối, cli-log.txt) và chạy/giải thích đủ 4 lệnh chẩn đoán mạng (ipconfig, ping, nslookup, tracert)",
+        "points": 1.0
+      },
+      {
+        "criterion": "Tạo và đối chiếu đúng mã băm SHA-256 cho tệp .zip; lập kế hoạch sao lưu 3-2-1 kháng Ransomware rõ bản offline và Version History",
+        "points": 1.0
+      },
+      {
+        "criterion": "Có Nhật ký ẩn danh AI PII (Redaction Log + Prompt CGSE + đối chiếu nguồn tuân thủ Nghị định 13) và Email bàn giao gửi Quản lý chuẩn BLUF xử lý đúng To/CC/BCC",
+        "points": 1.5
+      },
+      {
+        "criterion": "Lưu đồ đúng chuẩn, giả mã/Python rõ ràng thực hiện đủ 4 yêu cầu thống kê và sắp xếp",
+        "points": 1.5
+      },
+      {
+        "criterion": "Bảng vết Trace Table chính xác từng bước, phân tích Big-O đúng và bộ 3 Test Cases (Normal/Boundary/Edge) bắt lỗi Off-by-one đầy đủ",
+        "points": 1.0
+      }
+    ]
+  }
+}

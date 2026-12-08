@@ -1,0 +1,165 @@
+[
+  {
+    "id": "TH-NET01",
+    "chapterId": "ch3",
+    "lessonId": "ch3-03",
+    "title": "Kiểm tra cấu hình mạng, địa chỉ IP, Gateway & Đo trễ đường truyền",
+    "software": "Windows Command Prompt (cmd) hoặc PowerShell (ipconfig, ping, tracert)",
+    "status": "published",
+    "estimatedMinutes": 30,
+    "description": "Sinh viên sử dụng bộ công cụ dòng lệnh tích hợp sẵn trên Windows để thu thập thông số cấu hình TCP/IP thực tế của máy tính, phân biệt địa chỉ Private IP/MAC/Default Gateway, đo độ trễ đường truyền (RTT) bằng giao thức ICMP và phân tích từng chặng định tuyến (hop) từ mạng nội bộ ra Internet.",
+    "steps": [
+      {
+        "order": 1,
+        "actionType": "command",
+        "instruction": "Mở Command Prompt (cmd) hoặc Windows PowerShell và chạy lệnh `ipconfig /all`. Xác định đúng card mạng đang kết nối Internet (Ethernet hoặc Wi-Fi) và ghi lại 6 thông số: Địa chỉ vật lý (Physical Address / MAC), IPv4 Address, Subnet Mask, Default Gateway, DHCP Server và DNS Servers."
+      },
+      {
+        "order": 2,
+        "actionType": "analysis",
+        "instruction": "Dựa trên IPv4 Address và Subnet Mask vừa thu thập, xác định địa chỉ máy bạn thuộc dải Private IP nào theo chuẩn RFC 1918 (10.0.0.0/8, 172.16.0.0/12 hay 192.168.0.0/16), quy đổi Subnet Mask sang ký pháp CIDR (/n) và tính số lượng host khả dụng tối đa trong mạng con hiện tại."
+      },
+      {
+        "order": 3,
+        "actionType": "command",
+        "instruction": "Kiểm tra kết nối phân tầng lần lượt bằng 3 lệnh ping: (a) `ping -n 4 127.0.0.1` (Loopback nội bộ), (b) `ping -n 4 <Default_Gateway>` (kết nối LAN tới Router), và (c) `ping -n 4 8.8.8.8` (kết nối ra Internet). Ghi lại độ trễ Minimum/Maximum/Average (ms), giá trị TTL và tỷ lệ mất gói (% loss) của từng phép đo."
+      },
+      {
+        "order": 4,
+        "actionType": "command",
+        "instruction": "Chạy lệnh `tracert -d -h 15 8.8.8.8` (hoặc `tracert -d -h 15 1.1.1.1`) để theo dõi danh sách các chặng Router (hop) gói tin đi qua. Nhận diện chặng 1 (Router nội bộ), chặng biên ISP và nhận xét nguyên nhân khi có chặng hiện dấu `* * * Request timed out`."
+      },
+      {
+        "order": 5,
+        "actionType": "report",
+        "instruction": "Tổng hợp ảnh chụp màn hình đầu ra của 3 lệnh (`ipconfig /all`, `ping`, `tracert`) kèm bảng phân tích thông số và trả lời câu hỏi ngắn: vì sao độ trễ ping tới Default Gateway luôn nhỏ hơn rất nhiều so với ping tới 8.8.8.8?"
+      }
+    ],
+    "deliverable": "01 tệp báo cáo PDF đặt tên `MSSV_HoTen_TH-NET01.pdf` (2–3 trang) gồm ảnh chụp màn hình rõ nét các lệnh `ipconfig /all`, `ping`, `tracert`, bảng trích xuất 6 thông số mạng, phép tính Subnet và đoạn nhận xét chặng định tuyến.",
+    "rubric": [
+      {
+        "criterion": "Trích xuất đầy đủ và chính xác 6 thông số từ lệnh ipconfig /all (MAC, IPv4, Subnet Mask, Default Gateway, DHCP, DNS)",
+        "points": 3
+      },
+      {
+        "criterion": "Phân loại đúng dải Private IP (RFC 1918), quy đổi đúng CIDR và tính chính xác số host khả dụng theo công thức 2^(32-n) - 2",
+        "points": 2
+      },
+      {
+        "criterion": "Thực hiện đủ 3 phép đo ping (Loopback, Gateway, 8.8.8.8), ghi nhận đúng RTT, TTL, % loss và so sánh hợp lý độ trễ LAN vs WAN",
+        "points": 3
+      },
+      {
+        "criterion": "Chạy thành công tracert, nhận diện đúng chặng Gateway đầu tiên và giải thích chính xác ý nghĩa của các chặng hop hoặc dấu `* * *`",
+        "points": 2
+      }
+    ]
+  },
+  {
+    "id": "TH-NET02",
+    "chapterId": "ch3",
+    "lessonId": "ch3-04",
+    "title": "Phân giải tên miền DNS & Quan sát yêu cầu/phản hồi HTTP/HTTPS bằng DevTools Network",
+    "software": "Command Prompt (nslookup, curl.exe) & Trình duyệt Chrome/Edge DevTools (Tab Network)",
+    "status": "published",
+    "estimatedMinutes": 35,
+    "description": "Sinh viên thực hành truy vấn hệ thống phân giải tên miền DNS bằng `nslookup` (bản ghi A, AAAA, MX), sau đó mở tab Network trong Chrome/Edge DevTools để quan sát trực tiếp luồng Request/Response HTTP/HTTPS, phương thức GET, mã trạng thái 200/301/404 và thông tin chứng chỉ bảo mật TLS.",
+    "steps": [
+      {
+        "order": 1,
+        "actionType": "command",
+        "instruction": "Mở Command Prompt và chạy lần lượt các lệnh: `nslookup wikipedia.org`, `nslookup -type=AAAA wikipedia.org 8.8.8.8` và `nslookup -type=MX gmail.com 8.8.8.8`. Ghi lại địa chỉ IP máy chủ DNS đang phục vụ, địa chỉ IPv4/IPv6 phân giải được và tên máy chủ Mail Exchange (MX) có độ ưu tiên cao nhất."
+      },
+      {
+        "order": 2,
+        "actionType": "inspect",
+        "instruction": "Mở trình duyệt Chrome hoặc Edge, nhấn `F12` → chọn tab **Network**, tích chọn ô **Disable cache** và **Preserve log**. Gõ `http://wikipedia.org` (cố ý dùng `http://`) vào thanh địa chỉ để quan sát trình duyệt tự động chuyển hướng sang `https://`."
+      },
+      {
+        "order": 3,
+        "actionType": "inspect",
+        "instruction": "Trong danh sách yêu cầu ở tab Network, nhấp vào yêu cầu chuyển hướng ban đầu (mã **301** hoặc **307**) và yêu cầu tải trang chính (mã **200**). Ghi lại các trường trong mục **Headers**: Request URL, Request Method, Status Code, Remote Address (IP:Port), `Content-Type` và `Location` (nếu có chuyển hướng)."
+      },
+      {
+        "order": 4,
+        "actionType": "experiment",
+        "instruction": "Thử truy cập một đường dẫn không tồn tại trên cùng trang web (ví dụ `https://www.wikipedia.org/khong-ton-tai-cse122`) trong khi vẫn mở tab Network để quan sát mã trạng thái **404 Not Found**. Sau đó nhấp biểu tượng ổ khóa/cài đặt trang web trên thanh địa chỉ để kiểm tra đơn vị cấp chứng chỉ TLS (Issuer / CA) và thời hạn hiệu lực."
+      },
+      {
+        "order": 5,
+        "actionType": "report",
+        "instruction": "Lập bảng so sánh 3 mã trạng thái đã trực tiếp quan sát (`301/307`, `200`, `404`), đính kèm ảnh chụp màn hình lệnh `nslookup`, ảnh tab Network (Headers) và thông tin chứng chỉ HTTPS."
+      }
+    ],
+    "deliverable": "01 tệp báo cáo PDF đặt tên `MSSV_HoTen_TH-NET02.pdf` chứa ảnh chụp kết quả `nslookup` (A/AAAA/MX), ảnh chụp tab Network thể hiện rõ mã trạng thái `301/307`, `200`, `404`, bảng giải thích Headers và thông tin chứng chỉ TLS.",
+    "rubric": [
+      {
+        "criterion": "Thực hiện đúng và đọc hiểu kết quả lệnh nslookup cho 3 loại bản ghi A, AAAA và MX",
+        "points": 3
+      },
+      {
+        "criterion": "Quan sát và giải thích chính xác luồng chuyển hướng HTTP (cổng 80) sang HTTPS (cổng 443) với mã 301/307 trên DevTools Network",
+        "points": 2
+      },
+      {
+        "criterion": "Trích xuất đúng Request Method, Status Code (200 và 404), Remote Address (IP:Port) và Content-Type từ Response Headers",
+        "points": 3
+      },
+      {
+        "criterion": "Kiểm tra được chứng chỉ số TLS (tên CA phát hành, ngày hết hạn) và phân biệt đúng lỗi Client (4xx) với lỗi Server (5xx)",
+        "points": 2
+      }
+    ]
+  },
+  {
+    "id": "TH-NET03",
+    "chapterId": "ch3",
+    "lessonId": "ch3-05",
+    "title": "Tìm kiếm học thuật nâng cao với toán tử tìm kiếm & Chia sẻ phân quyền tài liệu trên Cloud",
+    "software": "Google Search, Google Scholar & Google Drive (hoặc Microsoft OneDrive)",
+    "status": "published",
+    "estimatedMinutes": 30,
+    "description": "Sinh viên rèn luyện kỹ năng khai thác thông tin học thuật chính xác bằng cách kết hợp các toán tử tìm kiếm nâng cao và Google Scholar, thẩm định nguồn tài liệu theo tiêu chí CRAAP, sau đó tổ chức thư mục nhóm trên Cloud và áp dụng nguyên tắc đặc quyền tối thiểu khi chia sẻ phân quyền.",
+    "steps": [
+      {
+        "order": 1,
+        "actionType": "search",
+        "instruction": "Trên Google Search, viết và thực thi 3 chuỗi truy vấn cho chủ đề *Mạng máy tính & TCP/IP*: (a) tìm tệp PDF từ các trường đại học Việt Nam dùng kết hợp `site:edu.vn`, `filetype:pdf` và cụm từ trong dấu ngoặc kép `\"...\"`; (b) tìm tài liệu có từ khóa trong tiêu đề với `intitle:` kết hợp toán tử `OR`; (c) dùng dấu trừ `-` để loại bỏ các trang quảng cáo/bán hàng. Chụp ảnh màn hình kết quả lọc."
+      },
+      {
+        "order": 2,
+        "actionType": "research",
+        "instruction": "Truy cập **Google Scholar** (`scholar.google.com`), tìm kiếm 02 bài báo hoặc sách chuyên khảo uy tín liên quan đến *IPv6 transition* hoặc *HTTP/3 QUIC* xuất bản từ năm 2020 trở lại đây. Nhấn nút **Trích dẫn (Cite)** để lấy đúng trích dẫn chuẩn **APA** hoặc **IEEE** và đánh giá nhanh 1 nguồn theo 5 tiêu chí **CRAAP**."
+      },
+      {
+        "order": 3,
+        "actionType": "cloud-setup",
+        "instruction": "Tạo một thư mục trên Google Drive hoặc OneDrive theo cấu trúc `CSE122_Ch3_MSSV_HoTen` chứa 02 tệp: (1) tài liệu tổng hợp kết quả tìm kiếm ở Bước 1–2 (Google Docs/Word) và (2) 01 tệp PDF giáo trình chuẩn đã tải về từ truy vấn `site:edu.vn`."
+      },
+      {
+        "order": 4,
+        "actionType": "security",
+        "instruction": "Thiết lập phân quyền chia sẻ đúng nguyên tắc đặc quyền tối thiểu: cấp quyền **Người nhận xét (Commenter)** cho 01 bạn cùng nhóm (qua email cụ thể), đặt liên kết nộp bài cho giảng viên ở chế độ chỉ **Người xem (Viewer)** (tuyệt đối không để `Anyone with the link → Editor`), và chụp ảnh màn hình hộp thoại cấu hình chia sẻ (Manage Access)."
+      }
+    ],
+    "deliverable": "01 liên kết chia sẻ thư mục Cloud (quyền Viewer) kèm tệp báo cáo `MSSV_HoTen_TH-NET03.pdf` ghi lại 3 chuỗi truy vấn toán tử, 02 trích dẫn chuẩn từ Google Scholar, bảng đánh giá nguồn CRAAP và ảnh chụp màn hình thiết lập phân quyền Cloud.",
+    "rubric": [
+      {
+        "criterion": "Xây dựng đúng cú pháp 3 chuỗi truy vấn (không thừa dấu cách sau `:`) kết hợp hiệu quả site:, filetype:, dấu ngoặc kép, intitle:, OR và dấu trừ -",
+        "points": 3
+      },
+      {
+        "criterion": "Tìm được 02 tài liệu học thuật uy tín trên Google Scholar (từ 2020 trở lại đây) kèm trích dẫn chuẩn APA/IEEE",
+        "points": 2
+      },
+      {
+        "criterion": "Đánh giá nguồn thông tin đầy đủ 5 tiêu chí CRAAP với lập luận rõ ràng, có dẫn chứng cụ thể",
+        "points": 2
+      },
+      {
+        "criterion": "Tổ chức thư mục Cloud gọn gàng và cấu hình chính xác phân quyền đặc quyền tối thiểu (Viewer/Commenter, không bật công khai Editor)",
+        "points": 3
+      }
+    ]
+  }
+]

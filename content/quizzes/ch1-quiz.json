@@ -1,0 +1,295 @@
+{
+  "id": "quiz-ch1",
+  "chapterId": "ch1",
+  "type": "chapter-gate",
+  "title": "Kiểm tra cuối chương 1 • Tin học văn phòng",
+  "boss": {
+    "name": "Cá Mập Trắng Lớn",
+    "icon": "",
+    "tierLabel": "Trùm tầng Mặt Trời • 0–200m",
+    "maxHp": 100,
+    "damagePerCorrect": 10,
+    "oxygenTanks": 3
+  },
+  "rules": {
+    "questionCount": 10,
+    "bankSize": 15,
+    "timeLimitMinutes": 15,
+    "passScore": 7,
+    "maxScore": 10,
+    "unlocksChapterId": "ch2",
+    "unlimitedRetries": true
+  },
+  "questions": [
+    {
+      "id": "Q-CH1-01",
+      "chapterId": "ch1",
+      "lessonId": "ch1-01",
+      "topic": "Định dạng tệp Office & PDF",
+      "difficulty": "easy",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": true,
+      "question": "Khi nộp bài thực hành bảng điểm Excel có yêu cầu giảng viên chấm công thức bên trong ô, bạn nên nộp tệp định dạng nào?",
+      "options": {
+        "A": ".pdf vì tệp nhẹ và không bị lệch bố cục trên mọi máy",
+        "B": ".docx vì đây là định dạng chuẩn của bộ Microsoft Office",
+        "C": ".xlsx vì giữ nguyên toàn bộ công thức, hàm và cấu trúc trang tính",
+        "D": ".txt vì mọi hệ điều hành đều mở được mà không cần Office"
+      },
+      "correct": "C",
+      "explanation": "Định dạng.xlsx (OOXML của Excel) lưu đầy đủ công thức, hàm, địa chỉ ô và biểu đồ để giảng viên kiểm tra. Định dạng.pdf chỉ cố định hình ảnh hiển thị, không lưu công thức tính toán."
+    },
+    {
+      "id": "Q-CH1-02",
+      "chapterId": "ch1",
+      "lessonId": "ch1-02",
+      "topic": "Word Styles",
+      "difficulty": "easy",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": true,
+      "question": "Lợi ích quan trọng nhất của việc định dạng các đề mục bằng bộ Styles (Heading 1, Heading 2) thay vì tự bôi đen tô đậm thủ công là gì?",
+      "options": {
+        "A": "Đồng bộ định dạng toàn văn bản khi chỉnh sửa và làm cơ sở tạo Mục lục tự động",
+        "B": "Tự động kiểm tra lỗi chính tả tiếng Việt cho các tiêu đề",
+        "C": "Giảm một nửa dung lượng tệp Word khi xuất sang PDF",
+        "D": "Ngăn không cho người khác sao chép nội dung tài liệu"
+      },
+      "correct": "A",
+      "explanation": "Áp dụng Heading Styles cho phép cập nhật đồng loạt toàn bộ tiêu đề cùng cấp qua lệnh Modify, điều hướng nhanh trong Navigation Pane và tạo Mục lục tự động (Table of Contents)."
+    },
+    {
+      "id": "Q-CH1-03",
+      "chapterId": "ch1",
+      "lessonId": "ch1-03",
+      "topic": "Section Break & Đánh số trang",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": true,
+      "question": "Để trang bìa không đánh số trang còn phần nội dung chính bắt đầu đánh số từ trang 1 trong Word, bạn cần thực hiện cặp thao tác nào?",
+      "options": {
+        "A": "Chèn Page Break (Ctrl+Enter) và bấm Delete số trang ở trang bìa",
+        "B": "Nhấn Enter nhiều lần cho hết trang bìa rồi chèn Page Number",
+        "C": "Chèn Section Break (Next Page) nhưng giữ nguyên trạng thái bật Link to Previous",
+        "D": "Chèn Section Break (Next Page), mở Footer phần nội dung, tắt Link to Previous rồi định dạng Start at: 1"
+      },
+      "correct": "D",
+      "explanation": "Section Break (Next Page) tạo phân vùng độc lập, và tắt Link to Previous ngắt liên kết Header/Footer giữa Section 2 và Section 1 để trang bìa không bị ảnh hưởng khi chèn số trang."
+    },
+    {
+      "id": "Q-CH1-04",
+      "chapterId": "ch1",
+      "lessonId": "ch1-03",
+      "topic": "Bảng biểu nhiều trang trong Word",
+      "difficulty": "easy",
+      "bloomLevel": "Nhớ",
+      "inDefaultExam": true,
+      "question": "Khi một bảng dữ liệu trong Word kéo dài qua 3 trang giấy, lệnh nào giúp dòng tiêu đề đầu tiên của bảng tự động lặp lại ở đầu mỗi trang mới?",
+      "options": {
+        "A": "Table Design → Banded Rows",
+        "B": "Table Layout → Repeat Header Rows",
+        "C": "Table Layout → AutoFit Window",
+        "D": "Table Layout → Distribute Rows"
+      },
+      "correct": "B",
+      "explanation": "Chọn dòng tiêu đề đầu bảng rồi bật Layout → Repeat Header Rows giúp Word tự động hiển thị lại hàng tiêu đề ở mỗi trang mới khi bảng tràn trang."
+    },
+    {
+      "id": "Q-CH1-05",
+      "chapterId": "ch1",
+      "lessonId": "ch1-04",
+      "topic": "Chuẩn hóa nguồn dữ liệu Mail Merge",
+      "difficulty": "medium",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": true,
+      "question": "Yêu cầu nào sau đây là BẮT BUỘC đối với bảng danh sách Excel khi dùng làm nguồn dữ liệu (Data Source) cho Mail Merge trong Word?",
+      "options": {
+        "A": "Dòng đầu tiên chứa tên các cột trường dữ liệu, không gộp ô (Merge Cells) và không có dòng trống xen giữa",
+        "B": "Phải có dòng tiêu đề lớn gộp tất cả các cột ở dòng 1 để Word nhận diện tên danh sách",
+        "C": "Mọi cột đều phải được định dạng màu nền và viền đậm trước khi kết nối",
+        "D": "Phải mở song song tệp Excel trong suốt quá trình bấm Finish & Merge"
+      },
+      "correct": "A",
+      "explanation": "Mail Merge yêu cầu bảng nguồn phẳng: dòng 1 là tên cột duy nhất (HoTen, Lop...), không gộp ô và không để dòng trống để tránh sinh thư mời rỗng hoặc sai tên trường."
+    },
+    {
+      "id": "Q-CH1-06",
+      "chapterId": "ch1",
+      "lessonId": "ch1-05",
+      "topic": "Địa chỉ tuyệt đối & VLOOKUP",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": true,
+      "question": "Công thức =VLOOKUP(A2, E2:F6, 2, FALSE) cho kết quả đúng tại dòng 2 nhưng khi kéo Fill Handle xuống các dòng dưới lại xuất hiện lỗi #N/A. Nguyên nhân chính xác là gì?",
+      "options": {
+        "A": "Đối số thứ 4 phải đổi từ FALSE sang TRUE",
+        "B": "Hàm VLOOKUP không hỗ trợ sao chép bằng Fill Handle",
+        "C": "Vùng bảng dò E2:F6 chưa được cố định bằng địa chỉ tuyệt đối ($E$2:$F$6) nên bị trượt dần xuống dưới",
+        "D": "Chỉ số cột trả về 2 vượt quá số cột của bảng E2:F6"
+      },
+      "correct": "C",
+      "explanation": "Vì E2:F6 là địa chỉ tương đối, khi kéo xuống dòng 3, 4 nó trượt thành E3:F7, E4:F8 làm mất các dòng đầu bảng tra cứu. Bấm F4 để cố định thành $E$2:$F$6 sẽ khắc phục hoàn toàn."
+    },
+    {
+      "id": "Q-CH1-07",
+      "chapterId": "ch1",
+      "lessonId": "ch1-05",
+      "topic": "Lựa chọn loại biểu đồ Excel",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": true,
+      "question": "Để thể hiện XU HƯỚNG tăng giảm doanh thu qua 12 tháng liên tiếp và thể hiện TỶ TRỌNG phần trăm đóng góp của 4 nhóm sản phẩm trong tổng doanh thu năm, cặp biểu đồ phù hợp nhất lần lượt là:",
+      "options": {
+        "A": "Pie Chart (Tròn) và Line Chart (Đường)",
+        "B": "Pie Chart (Tròn) và Bar Chart (Thanh ngang)",
+        "C": "Column Chart (Cột) và Scatter Chart (Phân tán)",
+        "D": "Line Chart (Đường) và Pie Chart (Tròn)"
+      },
+      "correct": "D",
+      "explanation": "Biểu đồ đường (Line Chart) trực quan hóa tốt nhất sự biến động theo chuỗi thời gian, còn biểu đồ tròn (Pie Chart) thể hiện rõ tỷ trọng từng phần trong tổng thể 100% (với ít danh mục)."
+    },
+    {
+      "id": "Q-CH1-08",
+      "chapterId": "ch1",
+      "lessonId": "ch1-06",
+      "topic": "PowerPoint Slide Master",
+      "difficulty": "easy",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": true,
+      "question": "Nhóm bạn cần chèn logo khoa vào cùng một vị trí góc trên bên phải và đồng bộ phông chữ cho toàn bộ 18 slide trong PowerPoint. Công cụ nào tối ưu nhất?",
+      "options": {
+        "A": "Sao chép và dán logo thủ công vào từng slide một",
+        "B": "Dùng lệnh Transitions → Apply To All",
+        "C": "Chỉnh sửa trên slide gốc trong View → Slide Master",
+        "D": "Chèn logo bằng Insert → SmartArt ở trang bìa"
+      },
+      "correct": "C",
+      "explanation": "View → Slide Master cho phép đặt logo, phông chữ, màu nền và số trang một lần duy nhất trên slide mẫu gốc để tự động kế thừa đồng bộ cho toàn bộ bài trình chiếu."
+    },
+    {
+      "id": "Q-CH1-09",
+      "chapterId": "ch1",
+      "lessonId": "ch1-07",
+      "topic": "Lễ nghi Email (To/CC/BCC)",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": true,
+      "question": "Khi gửi email thông báo lịch thi cho 60 sinh viên trong lớp mà không muốn các sinh viên nhìn thấy địa chỉ email cá nhân của nhau, bạn nên đặt danh sách 60 địa chỉ đó vào trường nào?",
+      "options": {
+        "A": "BCC (Blind Carbon Copy)",
+        "B": "CC (Carbon Copy)",
+        "C": "To",
+        "D": "Subject"
+      },
+      "correct": "A",
+      "explanation": "Trường BCC (Blind Carbon Copy) gửi bản sao ẩn danh: những người nhận khác không thể thấy danh sách email nằm trong BCC, giúp bảo vệ quyền riêng tư khi gửi thư hàng loạt."
+    },
+    {
+      "id": "Q-CH1-10",
+      "chapterId": "ch1",
+      "lessonId": "ch1-08",
+      "topic": "Quy trình Mail Merge",
+      "difficulty": "easy",
+      "bloomLevel": "Nhớ",
+      "inDefaultExam": true,
+      "question": "Trước khi hoàn tất Mail Merge, thao tác nào giúp kiểm tra dữ liệu trên từng thư?",
+      "options": {
+        "A": "Chọn Finish & Merge ngay",
+        "B": "Chọn Preview Results",
+        "C": "Đóng tệp dữ liệu Excel",
+        "D": "Xóa các Merge Field"
+      },
+      "correct": "B",
+      "explanation": "Preview Results cho phép xem trước dữ liệu thực tế đã điền vào các Merge Field trên từng thư để kiểm tra tên người nhận, khoảng trắng và định dạng trước khi bấm Finish & Merge."
+    },
+    {
+      "id": "Q-CH1-11",
+      "chapterId": "ch1",
+      "lessonId": "ch1-01",
+      "topic": "Phím tắt lưu tệp trong Office",
+      "difficulty": "easy",
+      "bloomLevel": "Nhớ",
+      "inDefaultExam": false,
+      "question": "Bạn vừa mở tệp mẫu BaoCaoMau.docx của giảng viên và muốn lưu thành một tệp mới tên 2401001_BaoCao.docx mà không ghi đè lên tệp gốc. Phím tắt nào mở nhanh hộp thoại phù hợp nhất?",
+      "options": {
+        "A": "Ctrl + S",
+        "B": "F12",
+        "C": "Ctrl + Z",
+        "D": "Ctrl + P"
+      },
+      "correct": "B",
+      "explanation": "Phím F12 mở trực tiếp hộp thoại Save As trong Word, Excel và PowerPoint để đặt tên mới hoặc đổi thư mục/định dạng mà giữ nguyên tệp gốc ban đầu."
+    },
+    {
+      "id": "Q-CH1-12",
+      "chapterId": "ch1",
+      "lessonId": "ch1-02",
+      "topic": "Định dạng đoạn văn chuẩn trong Word",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": false,
+      "question": "Để tạo khoảng trống đều nhau giữa các đoạn văn và kiểm tra xem văn bản có bị lạm dụng phím Space/Enter thừa hay không, cách làm chuẩn là gì?",
+      "options": {
+        "A": "Nhấn Enter 2 lần giữa mỗi đoạn và phóng to màn hình 200% để nhìn bằng mắt",
+        "B": "Đổi màu chữ của các dòng trống sang màu trắng để che giấu",
+        "C": "Thiết lập Spacing Before/After trong hộp thoại Paragraph và bật công cụ Show/Hide ¶ (Ctrl+Shift+8)",
+        "D": "Tăng cỡ chữ của dấu chấm cuối mỗi đoạn lên 18 pt"
+      },
+      "correct": "C",
+      "explanation": "Spacing Before/After tạo khoảng cách đoạn chính xác theo đơn vị pt mà không sinh dòng trống rác, còn Show/Hide ¶ hiển thị rõ mọi ký tự dấu cách, Tab và ngắt đoạn ẩn."
+    },
+    {
+      "id": "Q-CH1-13",
+      "chapterId": "ch1",
+      "lessonId": "ch1-05",
+      "topic": "Chẩn đoán mã lỗi Excel",
+      "difficulty": "hard",
+      "bloomLevel": "Phân tích",
+      "inDefaultExam": false,
+      "question": "Ô B2 đang chứa chuỗi văn bản \"8 điểm\" thay vì số thuần 8. Khi bạn nhập công thức =B2*0.5 tại ô C2, Excel sẽ trả về mã lỗi nào?",
+      "options": {
+        "A": "#DIV/0!",
+        "B": "#NAME?",
+        "C": "#N/A",
+        "D": "#VALUE!"
+      },
+      "correct": "D",
+      "explanation": "Lỗi #VALUE! xảy ra khi thực hiện phép toán số học trên kiểu dữ liệu không hợp lệ (nhân chuỗi chữ với số). Cần nhập số thuần 8 và dùng Number Format nếu muốn hiển thị kèm đơn vị."
+    },
+    {
+      "id": "Q-CH1-14",
+      "chapterId": "ch1",
+      "lessonId": "ch1-06",
+      "topic": "Thiết kế & trình chiếu PowerPoint an toàn",
+      "difficulty": "medium",
+      "bloomLevel": "Phân tích",
+      "inDefaultExam": false,
+      "question": "Nhóm bạn thiết kế slide bằng một phông chữ tải từ Internet rất đẹp trên laptop cá nhân, nhưng lo ngại bị lỗi vỡ chữ tiếng Việt khi chiếu trên máy tính phòng học. Biện pháp phòng tránh tốt nhất là gì?",
+      "options": {
+        "A": "Bật tính năng Embed fonts in the file trong File → Options → Save và xuất thêm một bản dự phòng PDF",
+        "B": "Chuyển toàn bộ chữ trên mọi slide xuống cỡ 12 pt để không bị tràn khung",
+        "C": "Đổi đuôi tệp từ.pptx sang.docx trước khi mang đến lớp",
+        "D": "Tắt hết hình ảnh và xóa Slide Master trước khi sao chép sang USB"
+      },
+      "correct": "A",
+      "explanation": "Nhúng phông chữ (Embed fonts) đóng gói bộ phông đi kèm tệp.pptx để máy chiếu hiển thị đúng, đồng thời mang theo bản.pdf dự phòng đảm bảo không gián đoạn khi thuyết trình."
+    },
+    {
+      "id": "Q-CH1-15",
+      "chapterId": "ch1",
+      "lessonId": "ch1-07",
+      "topic": "Phân quyền Cloud & Toán tử tìm kiếm",
+      "difficulty": "hard",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": false,
+      "question": "Bạn muốn tìm tài liệu định dạng PDF về Nghị định 30/2020/NĐ-CP chỉ trên các cổng thông tin cơ quan nhà nước (.gov.vn), sau đó tải lên Drive chia sẻ cho cả lớp chỉ được đọc mà không thể sửa tệp gốc. Cặp lựa chọn đúng là gì?",
+      "options": {
+        "A": "Truy vấn \"Nghị định 30\" domain:gov.vn format:pdf và chia sẻ quyền Editor",
+        "B": "Truy vấn site:edu.vn filetype:docx \"Nghị định 30\" và chia sẻ quyền Commenter",
+        "C": "Truy vấn \"Nghị định 30\" site:gov.vn filetype:pdf và chia sẻ quyền Viewer",
+        "D": "Truy vấn -gov.vn filetype:pdf \"Nghị định 30\" và để chế độ Restricted"
+      },
+      "correct": "C",
+      "explanation": "Toán tử site:gov.vn giới hạn tìm kiếm trong tên miền cơ quan nhà nước, filetype:pdf lọc đúng tệp PDF, còn quyền Viewer trên Cloud cho phép người khác xem nhưng không sửa được tệp gốc."
+    }
+  ]
+}

@@ -1,169 +1,277 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bảng điều khiển Sinh viên – TinHocPortal (CSE122)</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/student-dashboard.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tổng quan sinh viên • TinHocPortal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script src="../js/theme.js"></script>
+  <script src="../js/icons.js" defer></script>
+  <script src="../js/store.js" defer></script>
+  <script src="../js/deep-cs.js" defer></script>
+  <script src="../js/ocean-map.js" defer></script>
+  <script src="../js/auth.js" defer></script>
+  <script src="../js/app-student.js" defer></script>
+  <script src="../js/app-portal.js" defer></script>
 </head>
-<body>
-  <div class="app-shell">
-    <!-- Sidebar Sinh viên -->
-    <aside class="sidebar" id="sidebar">
-      <div>
-        <a href="../index.html" class="brand">
-          <div class="brand-mark">TH</div>
-          <div class="brand-name">TinHocPortal</div>
+<body data-role="student">
+<!-- SHELL:student — sửa qua design/snippet-shells.html -->
+<div class="app-shell">
+  <aside class="sidebar">
+    <nav class="sidebar__nav" aria-label="Điều hướng sinh viên">
+      <a class="nav-item nav-item--active" href="student-dashboard.html" aria-current="page"><span class="nav-item__dot"></span><span class="nav-item__label">Tổng quan</span></a>
+      <a class="nav-item" href="student-lesson-view.html#state-chapter-list"><span class="nav-item__dot"></span><span class="nav-item__label">Bài giảng</span></a>
+      <a class="nav-item" href="student-my-assignments.html"><span class="nav-item__dot"></span><span class="nav-item__label">Bài tập</span></a>
+      <a class="nav-item" href="student-quiz-list.html"><span class="nav-item__dot"></span><span class="nav-item__label">Kiểm tra</span></a>
+      <a class="nav-item" href="student-learning-results.html"><span class="nav-item__dot"></span><span class="nav-item__label">Kết quả</span></a>
+    </nav>
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar">
+      <div class="topbar__brand">
+        <a class="logo logo--sm" href="../index.html">
+          <span class="logo__mark">TH</span>
+          <span class="logo__name">TinHocPortal</span>
         </a>
-        <div class="role-badge">🤿 SINH VIÊN • THÁM HIỂM</div>
+      </div>
+      <div class="topbar__context">
+        <span class="topbar__course">CSE122 • Tin học đại cương</span>
+      </div>
+      <div class="topbar__account">
+        <a class="topbar__user" href="#account-menu" aria-haspopup="true">
+          <span class="avatar">A</span>
+          <span class="topbar__name">Nguyễn Minh An</span>
+          <span class="topbar__chevron" aria-hidden="true">▼</span>
+        </a>
+      </div>
+    </header>
 
-        <nav class="nav-list" aria-label="Điều hướng Sinh viên">
-          <a class="nav-item active" href="student-dashboard.html"><span class="nav-dot"></span>Tổng quan</a>
-          <a class="nav-item" href="#bang-tien-do"><span class="nav-dot"></span>Tiến độ 5 tầng</a>
-          <a class="nav-item" href="#bang-dang-lam"><span class="nav-dot"></span>Việc đang làm dở</a>
-          <a class="nav-item" href="#bang-can-lam"><span class="nav-dot"></span>Việc cần làm</a>
-          <a class="nav-item" href="../index.html"><span class="nav-dot"></span>Trang giới thiệu</a>
-        </nav>
+    <main id="main" class="page-content">
+
+      <!-- D46 • Sơ đồ kiến thức chương 1 -->
+      <div id="state-kmap" class="state">
+        <article class="state-hero">
+          <h1 class="page-title">Sơ đồ kiến thức chương 1</h1>
+          <p class="page-sub">Ôn tập Tin học văn phòng theo ba nhóm kỹ năng và cách ứng dụng trong một bài làm.</p>
+          <div class="kmap-hub">
+            <h2 class="kmap-hub__title">TẠO TÀI LIỆU • XỬ LÝ DỮ LIỆU • TRÌNH BÀY</h2>
+            <p class="page-sub">Kết hợp Word, Excel và PowerPoint để hoàn thành công việc học tập.</p>
+          </div>
+          <div class="kmap-grid">
+            <section class="kmap-branch">
+              <h3 class="kmap-branch__title">WORD • Soạn thảo</h3>
+              <p class="kmap-branch__list">Styles và định dạng
+→ Thống nhất văn bản
+
+Bảng biểu và mục lục
+→ Tổ chức tài liệu
+
+Mail Merge
+→ Cá nhân hóa thư từ dữ liệu</p>
+            </section>
+            <section class="kmap-branch">
+              <h3 class="kmap-branch__title">EXCEL • Dữ liệu</h3>
+              <p class="kmap-branch__list">Hàm và công thức
+→ Tính toán chính xác
+
+Biểu đồ
+→ Nhìn ra xu hướng
+
+Danh sách dữ liệu
+→ Cung cấp nguồn cho Mail Merge</p>
+            </section>
+            <section class="kmap-branch">
+              <h3 class="kmap-branch__title">POWERPOINT • Trình bày</h3>
+              <p class="kmap-branch__list">Bố cục slide
+→ Làm rõ thông điệp
+
+Hình ảnh và kiểu chữ
+→ Dễ theo dõi
+
+Thuyết trình
+→ Trình bày kết quả học tập</p>
+            </section>
+          </div>
+          <p class="kmap-connect">Ví dụ kết nối: Danh sách sinh viên trong Excel → Trộn thư trong Word → Giới thiệu kết quả bằng PowerPoint.</p>
+          <div class="kmap-actions">
+            <a class="btn btn--primary" href="student-lesson-view.html">Ôn lại Mail Merge</a>
+            <a class="btn btn--primary" href="student-quiz.html?quiz=quiz-ch1">Làm kiểm tra chương 1</a>
+          </div>
+          <p><a class="text-secondary" href="#">← Về tổng quan</a></p>
+        </article>
       </div>
 
-      <div class="sidebar-footer">
-        <button class="util-btn" id="themeToggleBtn" type="button">🌓 Đổi Sáng / Tối</button>
-        <a class="util-btn" href="../index.html">← Đăng xuất</a>
+      <!-- D13 • student_dashboard (Bố cục 1 cột tối giản kiểu Udacity) -->
+      <div class="page-default stack" style="gap: var(--sp-5);">
+        <h1 class="sdash-welcome"><span class="greet sdash-greet">Chào Minh An</span></h1>
+
+        <div class="sdash-layout">
+          <div class="sdash-main stack" style="gap: var(--sp-6);">
+
+            <!-- Tiếp tục học -->
+            <section class="stack" style="gap: var(--sp-3);" aria-labelledby="continue-heading">
+              <div class="sdash-sec-head">
+                <h2 id="continue-heading" class="sdash-sec-title">Tiếp tục học</h2>
+                <a class="sdash-sec-link" id="sdash-all-lessons-link" href="student-lesson-view.html#state-chapter-list">Tất cả bài giảng (37)</a>
+              </div>
+
+              <article class="sdash-continue">
+                <div class="sdash-continue__top">
+                  <div class="sdash-thumb sdash-thumb--sky" aria-hidden="true">CH1</div>
+                  <div class="sdash-continue__info">
+                    <h3 class="sdash-continue__title">Ôn tập: Mail Merge trước kiểm tra</h3>
+                    <p class="sdash-continue__meta">CHƯƠNG 1 • TIN HỌC VĂN PHÒNG • 12 PHÚT</p>
+                  </div>
+                </div>
+                <div class="sdash-continue__bottom">
+                  <div class="sdash-continue__prog">
+                    <div class="prog-row__track">
+                      <span id="sdash-continue-fill" class="prog-row__fill prog-row__fill--sky" style="width: 26%;"></span>
+                    </div>
+                    <span id="sdash-continue-pct" class="mono sdash-continue__pct">26%</span>
+                  </div>
+                  <a class="btn btn--primary btn--sm sdash-resume-btn" href="student-lesson-view.html">Tiếp tục học</a>
+                </div>
+              </article>
+            </section>
+
+            <!-- Lộ trình cá nhân đang áp dụng -->
+            <section id="custom-route-banner" class="stack" style="gap: var(--sp-3);" hidden aria-label="Lộ trình cá nhân đang áp dụng"></section>
+
+            <!-- Nhắc ôn nhanh kiến thức cũ -->
+            <section id="sdash-haze-banner" class="stack" style="gap: var(--sp-3);" hidden aria-label="Ôn nhanh kiến thức cũ"></section>
+
+            <!-- Lộ trình 5 chương học (Hải đồ 2D ở Ocean / Thẻ 3 cột Udacity ở Standard) -->
+            <section class="stack" style="gap: var(--sp-4);" aria-labelledby="chapters-grid-title">
+              <div class="sdash-sec-head">
+                <h2 id="chapters-grid-title" class="sdash-sec-title">Lộ trình 5 chương học</h2>
+                <div class="row" style="gap: var(--sp-2); flex-wrap: wrap;">
+                  <button type="button" class="btn btn--secondary btn--sm" id="toggle-ocean-view-btn" hidden>Xem hải đồ 2D</button>
+                  <button type="button" class="btn btn--secondary btn--sm" id="open-route-builder-btn">Tạo lộ trình cá nhân</button>
+                </div>
+              </div>
+              <div id="ocean-map-host" hidden aria-label="Hải đồ Đại dương 2D"></div>
+              <div id="chapter-cards-grid" class="udacity-grid" aria-label="Danh sách 5 chương học"></div>
+            </section>
+          </div>
+
+          <!-- Cột phải: Tiến độ của bạn + Việc cần làm & Thông báo -->
+          <aside class="sdash-aside stack" style="gap: var(--sp-4);" aria-label="Tiến độ học tập và việc cần làm">
+            <section class="yp-card" aria-labelledby="yp-heading">
+              <div class="yp-card__head">
+                <h2 id="yp-heading" class="yp-card__title">Tiến độ của bạn</h2>
+                <span id="yp-scope-badge" class="yp-scope-text mono">CSE122</span>
+              </div>
+
+              <div class="yp-overall">
+                <div class="yp-overall__row">
+                  <span id="yp-overall-label" class="yp-overall__label">Hoàn thành học phần</span>
+                  <strong id="sdash-m-pct" class="yp-overall__pct mono">22%</strong>
+                </div>
+                <div class="prog-row__track">
+                  <span id="sdash-yp-fill" class="prog-row__fill prog-row__fill--sky" style="width: 22%;"></span>
+                </div>
+                <p id="yp-overall-sub" class="yp-overall__sub">8/37 bài giảng • Chương 1/5 đang mở</p>
+              </div>
+
+              <div class="yp-grid">
+                <div class="yp-tile">
+                  <span class="yp-tile__icon yp-tile__icon--blue" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                  </span>
+                  <strong id="sdash-m-lessons" class="yp-tile__val mono">8/37</strong>
+                  <span class="yp-tile__lbl">Bài giảng đã học</span>
+                </div>
+                <div class="yp-tile">
+                  <span class="yp-tile__icon yp-tile__icon--green" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                  </span>
+                  <strong id="sdash-yp-practices" class="yp-tile__val mono">0/24</strong>
+                  <span class="yp-tile__lbl">Thực hành đã nộp</span>
+                </div>
+                <div class="yp-tile">
+                  <span class="yp-tile__icon yp-tile__icon--amber" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  </span>
+                  <strong id="sdash-m-due" class="yp-tile__val mono">00</strong>
+                  <span class="yp-tile__lbl">Bài tập cần làm</span>
+                </div>
+                <div class="yp-tile">
+                  <span class="yp-tile__icon yp-tile__icon--purple" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                  </span>
+                  <strong id="sdash-m-gpa" class="yp-tile__val mono">8.6</strong>
+                  <span id="sdash-yp-fourth-lbl" class="yp-tile__lbl">Điểm trung bình</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Việc cần làm & Thông báo (chuyển vào ngay dưới Tiến độ của bạn) -->
+            <section id="sdash-todo-section" class="yp-todo-card" aria-labelledby="sdash-todo-title">
+              <div class="yp-card__head">
+                <h2 id="sdash-todo-title" class="yp-todo-card__heading">Việc cần làm &amp; Thông báo</h2>
+                <span id="sdash-todo-count" class="yp-scope-text mono">0 mục</span>
+              </div>
+              <div id="sdash-todo-track" class="yp-todo-list" role="region" aria-label="Danh sách việc cần làm và thông báo"></div>
+              <div class="yp-todo-card__foot">
+                <a class="yp-todo-card__link" href="student-my-assignments.html">Tất cả bài tập →</a>
+                <a class="yp-todo-card__link" href="notifications.html">Hộp thư →</a>
+              </div>
+            </section>
+
+            <section class="yp-quick-links" aria-label="Lối tắt hỗ trợ và cài đặt">
+              <a class="yp-quick-link" href="student-account.html">Trợ giúp</a>
+              <a class="yp-quick-link" href="settings.html">Cài đặt trải nghiệm</a>
+            </section>
+          </aside>
+        </div>
       </div>
-    </aside>
 
-    <!-- Main Area -->
-    <div class="main-area">
-      <header class="topbar">
-        <div class="topbar-left">
-          <button class="menu-toggle" id="menuToggle" type="button">☰ Menu</button>
-          <span class="course-crumb">CSE122 • Tin học đại cương • <strong id="topZoneLabel" style="color:var(--accent);">Tầng 2: Chạng Vạng</strong></span>
-        </div>
+    </main>
+  </div>
+</div>
 
-        <div class="topbar-right">
-          <div class="zone-switcher" role="group" aria-label="Đổi màu theo 5 tầng đại dương">
-            <button class="zone-pill" data-zone="1" type="button">T1</button>
-            <button class="zone-pill active" data-zone="2" type="button">T2</button>
-            <button class="zone-pill" data-zone="3" type="button">T3</button>
-            <button class="zone-pill" data-zone="4" type="button">T4</button>
-            <button class="zone-pill" data-zone="5" type="button">T5</button>
-          </div>
-          <div class="user-chip">
-            <div class="avatar">A</div>
-            <span>Nguyễn Minh An</span>
-          </div>
-        </div>
-      </header>
+<!-- Menu tài khoản -->
+<div id="account-menu" class="overlay overlay--menu">
+  <a class="overlay__backdrop" href="#" aria-label="Đóng menu tài khoản"></a>
+  <div class="account-menu" role="dialog" aria-label="Menu tài khoản Nguyễn Minh An">
+    <div class="account-menu__head">
+      <div>
+        <p class="account-menu__name">Nguyễn Minh An</p>
+        <p class="account-menu__meta">Sinh viên • CSE122.01</p>
+        <p class="account-menu__meta">minhan@example.com</p>
+      </div>
+      <a class="account-menu__close" href="#" aria-label="Đóng menu tài khoản">×</a>
+    </div>
+    <div class="account-menu__sep" role="separator"></div>
+    <a class="account-menu__item" href="profile.html">Hồ sơ cá nhân</a>
+    <a class="account-menu__item" href="settings.html">Cài đặt trải nghiệm</a>
+    <a class="account-menu__item" href="student-account.html">Trợ giúp</a>
+    <div class="account-menu__sep" role="separator"></div>
+    <a class="account-menu__item account-menu__item--danger" href="#logout-confirm">Đăng xuất</a>
+  </div>
+</div>
 
-      <main class="content">
-        <div class="page-head">
-          <div>
-            <div class="eyebrow">CHÀO MINH AN • TRANG CHỦ SINH VIÊN</div>
-            <h1>Nhật ký học tập &amp; Hành trình lặn biển</h1>
-            <p>Theo dõi tiến độ 5 tầng đại dương, quay lại ngay những bài đang làm dở và quản lý danh sách việc cần làm.</p>
-          </div>
-          <a class="btn btn-primary" href="#bang-dang-lam">Tiếp tục bài đang học dở ↓</a>
-        </div>
-
-        <!-- 4 KPI Cards -->
-        <section class="kpi-grid" aria-label="Chỉ số học tập nhanh">
-          <div class="kpi-card">
-            <div class="kpi-top"><span class="kpi-label">Độ sâu khám phá</span><span class="kpi-dot" style="background:var(--z1)"></span></div>
-            <div class="kpi-val mono">1.450m</div>
-            <div class="kpi-sub">14 / 31 bài học đã hoàn thành</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-top"><span class="kpi-label">Việc đang làm dở</span><span class="kpi-dot" style="background:var(--warning)"></span></div>
-            <div class="kpi-val mono" id="kpiInProgress">03</div>
-            <div class="kpi-sub">Bài giảng, thực hành &amp; đấu Trùm</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-top"><span class="kpi-label">Việc cần làm</span><span class="kpi-dot" style="background:var(--danger)"></span></div>
-            <div class="kpi-val mono" id="kpiTodoCount">03</div>
-            <div class="kpi-sub">Nhiệm vụ chưa hoàn thành</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-top"><span class="kpi-label">Trùm cuối đã hạ</span><span class="kpi-dot" style="background:var(--success)"></span></div>
-            <div class="kpi-val mono">1 / 5</div>
-            <div class="kpi-sub">Đã thắng Cá Mập Trắng Lớn</div>
-          </div>
-        </section>
-
-        <!-- BẢNG 1: TIẾN ĐỘ ĐANG HỌC -->
-        <section class="card" id="bang-tien-do">
-          <div class="card-head">
-            <div>
-              <h2>1. Bảng tiến độ đang học (5 Tầng Đại Dương)</h2>
-              <p class="card-sub">Theo dõi phần trăm hoàn thành từng chương và trạng thái Trùm cuối mỗi tầng.</p>
-            </div>
-            <div class="filter-chips" role="group" aria-label="Lọc tiến độ">
-              <button class="chip-btn active" type="button" data-progress-filter="all">Tất cả</button>
-              <button class="chip-btn" type="button" data-progress-filter="doing">Đang học</button>
-              <button class="chip-btn" type="button" data-progress-filter="done">Hoàn thành</button>
-              <button class="chip-btn" type="button" data-progress-filter="locked">Chưa mở</button>
-            </div>
-          </div>
-
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Chương / Tầng đại dương</th>
-                  <th>Số bài</th>
-                  <th>Tiến độ</th>
-                  <th>Trùm cuối tầng</th>
-                  <th>Trạng thái</th>
-                  <th>Thao tác</th>
-                </tr>
-              </thead>
-              <tbody id="progressTableBody"></tbody>
-            </table>
-          </div>
-        </section>
-
-        <!-- BẢNG 2 & BẢNG 3 -->
-        <div class="two-col-grid">
-          <!-- BẢNG 2: VIỆC ĐANG LÀM DỞ -->
-          <section class="card" id="bang-dang-lam">
-            <div class="card-head">
-              <div>
-                <h2>2. Việc đang làm dở</h2>
-                <p class="card-sub">Các bài giảng, bài thực hành và trận đấu Trùm bạn chưa hoàn tất.</p>
-              </div>
-            </div>
-            <div class="inprogress-list" id="inProgressList"></div>
-          </section>
-
-          <!-- BẢNG 3: VIỆC CẦN LÀM -->
-          <section class="card" id="bang-can-lam">
-            <div class="card-head">
-              <div>
-                <h2>3. Việc cần làm</h2>
-                <p class="card-sub">Lịch nộp bài, bài cần sửa lại và mục tiêu tự học (lưu LocalStorage).</p>
-              </div>
-              <div class="filter-chips" role="group" aria-label="Lọc việc cần làm">
-                <button class="chip-btn active" type="button" data-todo-filter="all">Tất cả</button>
-                <button class="chip-btn" type="button" data-todo-filter="pending">Chưa xong</button>
-                <button class="chip-btn" type="button" data-todo-filter="done">Đã xong</button>
-              </div>
-            </div>
-
-            <form class="todo-form" id="todoForm" novalidate>
-              <input id="todoInput" type="text" placeholder="Thêm việc cần làm (VD: Ôn hàm VLOOKUP)..." />
-              <button class="btn btn-primary btn-sm" type="submit">+ Thêm</button>
-            </form>
-            <div class="form-error" id="todoError">Vui lòng nhập nội dung việc cần làm (ít nhất 3 ký tự).</div>
-
-            <div class="todo-list" id="todoList"></div>
-          </section>
-        </div>
-      </main>
+<!-- Xác nhận đăng xuất -->
+<div id="logout-confirm" class="overlay">
+  <a class="overlay__backdrop" href="#" aria-label="Đóng hộp thoại"></a>
+  <div class="modal modal--logout" role="dialog" aria-modal="true" aria-labelledby="logout-title">
+    <div class="modal__head">
+      <h2 id="logout-title" class="modal__title">Đăng xuất khỏi tài khoản?</h2>
+      <p class="modal__name">Nguyễn Minh An • Sinh viên</p>
+      <p class="modal__text">Hãy lưu bài đang làm trước khi đăng xuất.</p>
+    </div>
+    <div class="modal__actions modal__actions--column">
+      <a class="btn btn--primary w-full" href="login.html">Đăng xuất</a>
+      <a class="btn btn--secondary w-full" href="#">Ở lại</a>
     </div>
   </div>
-
-  <script src="../js/modules/student-dashboard.js"></script>
+</div>
+<div id="deepcs-modal-host"></div>
 </body>
 </html>

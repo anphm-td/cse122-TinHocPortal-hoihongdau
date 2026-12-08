@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Chương trình Tin học đại cương CSE122: 5 chương học thuật chuẩn, 31 bài học và 18 bài thực hành.">
+  <title>Chương trình CSE122 • TinHocPortal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script src="../js/theme.js"></script>
+  <script src="../js/icons.js" defer></script>
+  <script src="../js/store.js" defer></script>
+  <script src="../js/deep-cs.js" defer></script>
+  <script src="../js/auth.js" defer></script>
+  <script src="../js/app-portal.js" defer></script>
+</head>
+<body data-role="guest" data-page="visitor-course">
+
+  <!-- SHELL:site-header — sửa qua design/snippet-shells.html -->
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="../index.html">
+        <span class="logo__mark" aria-hidden="true">TH</span>
+        <span class="logo__name">TinHocPortal</span>
+      </a>
+      <nav class="site-nav" aria-label="Điều hướng công khai">
+        <a href="visitor-course-overview.html" aria-current="page">Chương trình</a>
+        <a href="../index.html#cach-hoc">Cách học</a>
+        <a href="visitor-topic-feedback.html">Góp ý</a>
+      </nav>
+      <div class="site-header__actions">
+        <a class="btn btn--outline" href="login.html">Đăng nhập</a>
+        <a class="btn btn--primary" href="register.html">Đăng ký</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="container stack" style="gap: var(--sp-5); padding-block: var(--sp-7);">
+      <!-- D10 • visitor_course_overview -->
+      <div class="overview-head">
+        <div class="stack" style="gap: var(--sp-2);">
+          <p class="page-head__eyebrow" data-only-mode="standard">Chương trình CSE122 • Học thông thường</p>
+          <p class="page-head__eyebrow" data-only-mode="ocean">Hải trình CSE122 • 5 tầng đại dương (0–11.000m)</p>
+          <h1 class="title-xl" data-only-mode="standard">Tin học đại cương qua thực hành</h1>
+          <h1 class="title-xl" data-only-mode="ocean">Hành trình khám phá Tin học đại cương</h1>
+          <p class="page-sub" data-only-mode="standard">37 bài học · 24 bài thực hành · 5 chương học thuật chuẩn gắn liền với mô phỏng tương tác.</p>
+          <p class="page-sub" data-only-mode="ocean">37 bài học · 24 bài thực hành · 5 tầng biển sâu từ 0 đến 11.000m cùng 5 thử thách tổng kết cuối tầng.</p>
+        </div>
+        <a class="btn btn--primary" href="register.html">Đăng ký để bắt đầu</a>
+      </div>
+
+      <div id="visitor-chapter-grid" class="udacity-grid" aria-label="Danh sách 5 chương học CSE122">
+        <article class="udacity-card udacity-card--ch1">
+          <div class="udacity-card__cover udacity-card__cover--ch1">
+            <span class="udacity-card__badge" data-only-mode="standard">CHƯƠNG 01</span>
+            <span class="udacity-card__badge" data-only-mode="ocean">TẦNG 1 • 0–200M</span>
+          </div>
+          <div class="udacity-card__body">
+            <h2 class="udacity-card__title">Tin học văn phòng</h2>
+            <p class="udacity-card__desc">Soạn thảo Word chuẩn Styles, Mail Merge tự động, công thức Excel và trình bày PowerPoint.</p>
+            <p class="udacity-card__status udacity-card__status--ready">Mở học thử</p>
+          </div>
+          <div class="udacity-card__foot">
+            <span>8 bài • 7 thực hành</span>
+            <a class="udacity-card__cta" href="visitor-practice-preview.html">Học thử</a>
+          </div>
+        </article>
+
+        <article class="udacity-card udacity-card--ch2">
+          <div class="udacity-card__cover udacity-card__cover--ch2">
+            <span class="udacity-card__badge" data-only-mode="standard">CHƯƠNG 02</span>
+            <span class="udacity-card__badge" data-only-mode="ocean">TẦNG 2 • 200–1.000M</span>
+          </div>
+          <div class="udacity-card__body">
+            <h2 class="udacity-card__title">Hệ điều hành &amp; Máy tính</h2>
+            <p class="udacity-card__desc">Kiến trúc CPU, RAM, biểu diễn nhị phân 8-bit, quy đổi dung lượng và quản lý tiến trình.</p>
+            <p class="udacity-card__status">Cần đăng ký</p>
+          </div>
+          <div class="udacity-card__foot">
+            <span>6 bài • 3 thực hành</span>
+            <a class="udacity-card__cta" href="register.html">Đăng ký học</a>
+          </div>
+        </article>
+
+        <article class="udacity-card udacity-card--ch3">
+          <div class="udacity-card__cover udacity-card__cover--ch3">
+            <span class="udacity-card__badge" data-only-mode="standard">CHƯƠNG 03</span>
+            <span class="udacity-card__badge" data-only-mode="ocean">TẦNG 3 • 1.000–4.000M</span>
+          </div>
+          <div class="udacity-card__body">
+            <h2 class="udacity-card__title">Mạng máy tính &amp; Internet</h2>
+            <p class="udacity-card__desc">Mô hình mạng LAN/WAN, kiểm lỗi gói tin Parity 2D, địa chỉ IP, DNS và giải phẫu URL.</p>
+            <p class="udacity-card__status">Cần đăng ký</p>
+          </div>
+          <div class="udacity-card__foot">
+            <span>6 bài • 3 thực hành</span>
+            <a class="udacity-card__cta" href="register.html">Đăng ký học</a>
+          </div>
+        </article>
+
+        <article class="udacity-card udacity-card--ch4">
+          <div class="udacity-card__cover udacity-card__cover--ch4">
+            <span class="udacity-card__badge" data-only-mode="standard">CHƯƠNG 04</span>
+            <span class="udacity-card__badge" data-only-mode="ocean">TẦNG 4 • 4.000–6.000M</span>
+          </div>
+          <div class="udacity-card__body">
+            <h2 class="udacity-card__title">An toàn &amp; Bảo mật</h2>
+            <p class="udacity-card__desc">Nhận diện Phishing, xác thực đa yếu tố MFA, hàm băm SHA-256 và quy tắc sao lưu 3-2-1.</p>
+            <p class="udacity-card__status">Cần đăng ký</p>
+          </div>
+          <div class="udacity-card__foot">
+            <span>5 bài • 2 thực hành</span>
+            <a class="udacity-card__cta" href="register.html">Đăng ký học</a>
+          </div>
+        </article>
+
+        <article class="udacity-card udacity-card--ch5">
+          <div class="udacity-card__cover udacity-card__cover--ch5">
+            <span class="udacity-card__badge" data-only-mode="standard">CHƯƠNG 05</span>
+            <span class="udacity-card__badge" data-only-mode="ocean">TẦNG 5 • 6.000–11.000M</span>
+          </div>
+          <div class="udacity-card__body">
+            <h2 class="udacity-card__title">Tư duy thuật toán</h2>
+            <p class="udacity-card__desc">Lưu đồ, rẽ nhánh, vòng lặp, tìm kiếm nhị phân từng bước và lắp ghép thuật toán chuẩn.</p>
+            <p class="udacity-card__status">Cần đăng ký</p>
+          </div>
+          <div class="udacity-card__foot">
+            <span>6 bài • 3 thực hành</span>
+            <a class="udacity-card__cta" href="register.html">Đăng ký học</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- SHELL:site-footer — sửa qua design/snippet-shells.html -->
+  <footer class="site-footer">
+    <div class="container">
+      <a class="logo logo--sm" href="../index.html">
+        <span class="logo__mark" aria-hidden="true">TH</span>
+        <span class="logo__name">TinHocPortal</span>
+      </a>
+      <p class="site-footer__note">Học Tin học qua trải nghiệm thực hành • CSE122</p>
+    </div>
+  </footer>
+
+</body>
+</html>
