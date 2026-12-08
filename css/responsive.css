@@ -6,9 +6,28 @@
 
 /* ---------- ≤1024px: thu gọn app shell & các bố cục 2 cột ---------- */
 @media (max-width: 1024px) {
-  .app-shell { grid-template-columns: 1fr; }
+  .app-shell {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto minmax(0, 1fr);
+  }
+  .topbar {
+    grid-column: 1;
+    grid-row: 1;
+    height: auto;
+    min-height: var(--h-topbar);
+    padding: var(--sp-3) var(--sp-5);
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+  }
+  .topbar__brand {
+    min-width: 0;
+    padding-right: 0;
+  }
   .sidebar {
+    grid-column: 1;
+    grid-row: 2;
     position: static;
+    top: auto;
     height: auto;
     flex-direction: row;
     align-items: center;
@@ -28,17 +47,14 @@
     padding-top: 0;
     margin-left: auto;
   }
+  .app-shell .page-content {
+    grid-column: 1;
+    grid-row: 3;
+  }
   .page-content,
   body[data-role="admin"] .page-content {
     max-width: none;
     padding: var(--sp-5);
-  }
-  .topbar {
-    height: auto;
-    min-height: var(--h-topbar);
-    padding: var(--sp-3) var(--sp-5);
-    flex-wrap: wrap;
-    gap: var(--sp-3);
   }
 
   /* các bố cục 2 cột → 1 cột */
