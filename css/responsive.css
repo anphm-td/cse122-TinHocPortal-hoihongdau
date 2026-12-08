@@ -728,3 +728,83 @@
   }
 }
 
+/* ---------- Responsive cho Bản đồ Đại dương 2D, 4-Beat Strip, Socratic Drawer & Course Studio ---------- */
+@media (max-width: 1024px) {
+  .studio-stepper {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .studio-station-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .beat-strip__track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .omap-shell {
+    padding: var(--sp-4);
+  }
+  .omap-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .omap-toolbar__actions {
+    width: 100%;
+  }
+  .omap-ctrl-btn {
+    flex: 1 1 auto;
+    font-size: 12px;
+    padding: 0 10px;
+  }
+  .omap-buoy-line {
+    padding: 6px 10px;
+    gap: 6px;
+  }
+  .omap-buoy-line__depth {
+    width: 68px;
+    font-size: 10px;
+  }
+  .omap-buoy-btn {
+    font-size: 11px;
+    padding: 0 9px;
+  }
+  .omap-preview {
+    padding: var(--sp-4);
+  }
+  .omap-preview__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .omap-preview__actions .btn {
+    width: 100%;
+  }
+  .beat-strip,
+  .socratic-drawer,
+  .studio-modal {
+    padding: var(--sp-4);
+  }
+  .beat-strip__track,
+  .studio-stepper,
+  .studio-preset-grid,
+  .studio-station-grid,
+  .studio-schedule-controls,
+  .studio-schedule-weeks {
+    grid-template-columns: 1fr;
+  }
+  .studio-route-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .studio-route-item__btns {
+    justify-content: flex-end;
+  }
+  .studio-footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .studio-footer .btn {
+    width: 100%;
+  }
+}
+

@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
   <script src="../js/theme.js"></script>
+  <script src="../js/icons.js" defer></script>
   <script src="../js/store.js" defer></script>
   <script src="../js/deep-cs.js" defer></script>
   <script src="../js/auth.js" defer></script>
@@ -58,20 +59,14 @@
     <main id="main" class="page-content">
       <!-- D18 • teacher_dashboard -->
       <div class="stack">
-        <div class="quick-nav" role="navigation" aria-label="Đi tới nhanh">
-          <a class="btn btn--secondary" href="teacher-my-classes.html">Lớp của tôi</a>
-          <a class="btn btn--secondary" href="teacher-assign-practice.html">Giao bài cho lớp</a>
-          <a class="btn btn--secondary" href="teacher-question-bank.html">Ngân hàng câu hỏi</a>
-        </div>
-
         <div class="page-head">
-          <p class="page-head__eyebrow">Không gian giảng viên</p>
           <div class="page-head__row">
             <div class="stack" style="gap: var(--sp-2);">
               <h1 class="page-head__title">Chào cô Trần Thu Hà</h1>
-              <p class="page-head__desc">Tổng quan lớp CSE122.01 và các hoạt động cần xử lý hôm nay.</p>
+              <p class="page-head__desc">Tổng quan lớp CSE122.01 và các bài nộp cần xử lý hôm nay.</p>
             </div>
             <div class="page-head__actions">
+              <a class="btn btn--secondary" href="teacher-assign-practice.html">Giao bài cho lớp</a>
               <a class="btn btn--primary" href="teacher-practice-manage.html">Tạo bài thực hành</a>
             </div>
           </div>
@@ -150,21 +145,18 @@
             <a class="btn btn--primary" href="teacher-grading.html">Mở hàng đợi chấm bài</a>
           </section>
 
-          <section class="card" aria-labelledby="quick-actions-title">
-            <h2 id="quick-actions-title" class="card__title">Thao tác nhanh</h2>
-            <div class="stack">
-              <a class="action-tile" href="teacher-practice-manage.html">
-                <span class="action-tile__title">Soạn bài thực hành</span>
-                <span class="action-tile__desc">Tạo các bước thao tác trên Office</span>
-              </a>
-              <a class="action-tile" href="teacher-lesson-manage.html">
-                <span class="action-tile__title">Soạn bài giảng</span>
-                <span class="action-tile__desc">Soạn nội dung và lưu nháp</span>
-              </a>
+          <section class="card" aria-labelledby="support-students-title">
+            <h2 id="support-students-title" class="card__title">Sinh viên cần hỗ trợ</h2>
+            <p class="card__desc">Danh sách sinh viên có điểm trung bình thấp hoặc đang vướng bài thực hành.</p>
+            <div id="teacher-support-list" class="stack" style="gap: var(--sp-2); margin-top: var(--sp-3);">
               <a class="action-tile" href="teacher-analysis.html">
-                <span class="action-tile__title">Xem phân tích</span>
-                <span class="action-tile__desc">Theo dõi năng lực theo chủ đề</span>
+                <span class="action-tile__title">Xem phân tích chi tiết lớp</span>
+                <span class="action-tile__desc">Theo dõi năng lực theo từng chủ đề CSE122</span>
               </a>
+            </div>
+            <div class="teacher-side-links">
+              <a class="teacher-side-links__item" href="teacher-my-classes.html">Danh sách lớp →</a>
+              <a class="teacher-side-links__item" href="teacher-question-bank.html">Ngân hàng câu hỏi →</a>
             </div>
           </section>
         </div>

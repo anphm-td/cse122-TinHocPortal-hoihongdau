@@ -13,7 +13,7 @@
   },
   "rules": {
     "questionCount": 10,
-    "bankSize": 15,
+    "bankSize": 20,
     "timeLimitMinutes": 15,
     "passScore": 7,
     "maxScore": 10,
@@ -118,7 +118,7 @@
       "topic": "Section Break & đánh số trang",
       "difficulty": "medium",
       "bloomLevel": "Vận dụng",
-      "inDefaultExam": true,
+      "inDefaultExam": false,
       "question": "Để trang bìa không đánh số trang còn phần nội dung chính bắt đầu đánh số từ trang 1 trong Word, bạn cần thực hiện cặp thao tác nào?",
       "options": {
         "A": "Chèn Page Break (Ctrl+Enter) rồi xóa số trang ở trang bìa",
@@ -136,7 +136,7 @@
       "topic": "Quy trình Mail Merge - Preview Results",
       "difficulty": "easy",
       "bloomLevel": "Nhớ",
-      "inDefaultExam": true,
+      "inDefaultExam": false,
       "question": "Trước khi hoàn tất Mail Merge, thao tác nào giúp kiểm tra dữ liệu thực tế trên từng thư?",
       "options": {
         "A": "Chọn Finish & Merge ngay",
@@ -290,6 +290,96 @@
       },
       "correct": "C",
       "explanation": "View → Slide Master cho phép đặt logo, phông chữ, màu nền và số trang một lần trên trang Master gốc để mọi bố cục và slide kế thừa đồng bộ."
+    },
+    {
+      "id": "Q-CH1-16",
+      "chapterId": "ch1",
+      "lessonId": "ch1-09",
+      "topic": "Track Changes, No Markup & Document Inspector",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": false,
+      "question": "Trước khi gửi tệp hợp đồng Word (.docx) đã qua nhiều vòng phản biện bằng Track Changes và Comments cho đối tác bên ngoài, thao tác nào đảm bảo không làm rò rỉ bình luận nội bộ và siêu dữ liệu ẩn?",
+      "options": {
+        "A": "Chỉ cần chuyển Display for Review sang chế độ No Markup rồi nhấn Ctrl+S lưu tệp",
+        "B": "Duyệt xong Accept/Reject, tắt Track Changes, xóa hết Comments rồi chạy File → Info → Check for Issues → Inspect Document để gỡ Revisions và Personal Information",
+        "C": "Thu nhỏ phông chữ của các khung Comments xuống 6 pt rồi đổi sang màu trắng",
+        "D": "Đổi tên tệp thêm hậu tố _FINAL.docx trước khi đính kèm email"
+      },
+      "correct": "B",
+      "explanation": "No Markup chỉ ẩn hiển thị tạm thời còn mọi bình luận và lịch sử chỉnh sửa vẫn nằm nguyên trong cấu trúc XML của tệp .docx; phải chốt Accept/Reject, tắt Track Changes, xóa Comments và chạy Document Inspector trước khi phát hành."
+    },
+    {
+      "id": "Q-CH1-17",
+      "chapterId": "ch1",
+      "lessonId": "ch1-10",
+      "topic": "Protect Sheet khóa vùng công thức",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": true,
+      "question": "Trên bảng tính đặt hàng Excel, bạn muốn nhân viên chỉ được nhập liệu vào vùng A2:G30 còn các cột công thức XLOOKUP và Thành tiền ở H2:J30 bị khóa không cho sửa đè. Quy trình thực hiện đúng là gì?",
+      "options": {
+        "A": "Bấm ngay Review → Protect Sheet vì Excel tự động chỉ khóa những ô có dấu bằng (=)",
+        "B": "Bôi đen H2:J30 mở Format Cells → Protection và bỏ tích Locked, sau đó bật Protect Sheet",
+        "C": "Bôi đen vùng nhập liệu A2:G30, nhấn Ctrl+1 → Protection bỏ tích Locked, sau đó vào Review → Protect Sheet để khóa các ô công thức còn lại",
+        "D": "Dùng Data Validation chọn Allow: List trên cột công thức H2:J30"
+      },
+      "correct": "C",
+      "explanation": "Mặc định mọi ô trong Excel đều đã bật thuộc tính Locked. Do đó phải mở khóa riêng vùng cho phép nhập liệu (A2:G30) trước khi kích hoạt Protect Sheet để bảo vệ an toàn vùng công thức."
+    },
+    {
+      "id": "Q-CH1-18",
+      "chapterId": "ch1",
+      "lessonId": "ch1-10",
+      "topic": "Dynamic Arrays & lỗi #SPILL!",
+      "difficulty": "medium",
+      "bloomLevel": "Hiểu",
+      "inDefaultExam": false,
+      "question": "Bạn gõ công thức mảng động =SORT(FILTER(tblDonHang, tblDonHang[Tram_Bien]=D2), 10, -1) tại ô D6 nhưng Excel trả về lỗi #SPILL!. Nguyên nhân trực tiếp của lỗi này là gì?",
+      "options": {
+        "A": "Hàm FILTER không tương thích với hàm SORT trong Excel hiện đại",
+        "B": "Trong vùng các ô mà mảng kết quả cần tràn ra đang bị cản bởi dữ liệu sẵn có, ô gộp (Merged Cells) hoặc công thức đang đặt bên trong một Excel Table",
+        "C": "Công thức chưa bấm phím F4 khóa tuyệt đối tên bảng tblDonHang",
+        "D": "Dữ liệu cột kinh phí đang có định dạng dấu phân cách hàng nghìn"
+      },
+      "correct": "B",
+      "explanation": "Lỗi #SPILL! xảy ra khi phạm vi tràn (Spill Range) của hàm mảng động bị chặn bởi giá trị sẵn có, ô gộp hoặc do đặt bên trong Excel Table; xóa vật cản và bỏ gộp ô sẽ giải quyết ngay."
+    },
+    {
+      "id": "Q-CH1-19",
+      "chapterId": "ch1",
+      "lessonId": "ch1-11",
+      "topic": "Power Query Unpivot & Dashboard Refresh",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": false,
+      "question": "Bảng định mức kinh phí gửi về có cột Tram_Bien và 12 cột tháng trải ngang từ T1 đến T12 khiến bạn không thể kéo Pivot theo chuỗi thời gian. Thao tác chuẩn trong Power Query để chuyển bảng ngang thành dạng dọc tự động cập nhật khi bấm Refresh All là gì?",
+      "options": {
+        "A": "Chọn cột Tram_Bien rồi dùng Transform → Unpivot Columns → Unpivot Other Columns để xoay 12 cột tháng thành 2 cột dọc (Tháng và Giá trị)",
+        "B": "Sao chép từng cột tháng rồi dán thủ công nối đuôi nhau sang một Sheet mới",
+        "C": "Dùng lệnh Remove Duplicates trên toàn bộ 12 cột tháng",
+        "D": "Lưu tệp sang định dạng .xlsm để Excel tự chuyển đổi"
+      },
+      "correct": "A",
+      "explanation": "Unpivot Other Columns giữ nguyên cột định danh (Tram_Bien) và xoay toàn bộ các cột tháng thành cấu trúc bảng dọc chuẩn phân tích, đồng thời được ghi vào Applied Steps để tự chạy lại mỗi lần Refresh All."
+    },
+    {
+      "id": "Q-CH1-20",
+      "chapterId": "ch1",
+      "lessonId": "ch1-12",
+      "topic": "CGSE Prompting, PII Redaction & Kiểm chứng AI",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": true,
+      "question": "Bạn có bảng tính thưởng của 50 nhân sự chứa cột Ho_Ten, CCCD, So_DT, Luong_Co_Ban, Doanh_So và muốn nhờ một trợ lý AI công cộng viết công thức Excel tính mức thưởng theo bậc. Cách làm vừa an toàn dữ liệu vừa đảm bảo độ chính xác cao nhất là gì?",
+      "options": {
+        "A": "Tải toàn bộ tệp Excel chứa đầy đủ CCCD và lương thật lên AI để AI tự tính sẵn cột thưởng giúp",
+        "B": "Xóa/ẩn danh hoàn toàn thông tin cá nhân và số liệu thật (PII Redaction), viết lệnh theo khung CGSE chỉ mô tả tên cột và quy tắc bậc thưởng, sau đó đưa công thức về Excel tự chạy và kiểm thử mốc biên",
+        "C": "Chụp ảnh màn hình toàn bộ bảng lương nhân sự dán vào khung chat AI rồi hỏi lại AI xem kết quả đã chắc chắn đúng chưa",
+        "D": "Yêu cầu AI trả về công thức rồi sao chép vào báo cáo mà không cần kiểm tra dấu phẩy hay mốc biên"
+      },
+      "correct": "B",
+      "explanation": "Nguyên tắc an toàn AI công sở yêu cầu ẩn danh triệt để PII/dữ liệu mật trước khi gửi lên AI công cộng, viết lệnh đủ 4 phần CGSE và luôn để bộ máy Excel thực thi kèm kiểm thử mốc biên (Human-in-the-Loop)."
     }
   ]
 }

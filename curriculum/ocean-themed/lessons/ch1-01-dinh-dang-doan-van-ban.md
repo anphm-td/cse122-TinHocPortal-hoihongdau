@@ -142,12 +142,41 @@ flowchart LR
 
 ---
 
+## 1.5. Ứng dụng AI hỗ trợ nhanh và cách tự kiểm tra
+
+Ngay từ trạm lặn đầu tiên ở độ sâu **15m**, ngoài kỹ năng tự căn chỉnh văn bản trên Word, bạn nên tập thói quen tận dụng trợ lý AI (ChatGPT, Claude, Gemini hoặc Microsoft Copilot) để rà soát văn phong hành chính và lên khung biểu mẫu nhanh hơn bằng **khung đặt lệnh 4 thành phần CGSE** (*Context – Goal – Source – Expectations*):
+
+| Thành phần CGSE | Ý nghĩa | Cách áp dụng khi soạn thảo Word |
+| :--- | :--- | :--- |
+| **C – Context (Bối cảnh)** | Vai trò, tình huống công việc và công cụ đang dùng | Nêu rõ loại văn bản (phiếu đăng ký khảo sát tầng 0–200m, đơn đề nghị, biên bản họp) và chuẩn trình bày trên Microsoft Word theo NĐ 30/2020/NĐ-CP. |
+| **G – Goal (Mục tiêu)** | Đầu ra cụ thể cần AI thực hiện | Yêu cầu biên tập lại câu chữ trang trọng, tách đoạn mạch lạc và liệt kê rõ các dòng trường điền thông tin cho biểu mẫu dùng `Tab Stops`. |
+| **S – Source (Nguồn)** | Nội dung nháp hoặc gạch đầu dòng gốc bạn cung cấp | Dán văn bản thô đã **ẩn thông tin cá nhân nhạy cảm** (không dán CCCD, SĐT hay địa chỉ thật). |
+| **E – Expectations (Kỳ vọng)** | Ràng buộc văn phong, độ dài và định dạng đầu ra | Yêu cầu xuất dạng văn bản thuần dễ dán bằng *Keep Text Only*, không tự thêm điều khoản hoặc số liệu ngoài nguồn. |
+
+**Ví dụ Prompt mẫu theo khung CGSE (chuẩn hóa biểu mẫu & đoạn văn hành chính):**
+
+```text
+[Context] Tôi là thành viên đội khảo sát Tầng Mặt Trời (0-200m) đang soạn Phiếu đăng ký thiết bị và Đơn đề nghị cấp phép khảo sát bằng Microsoft Word theo chuẩn Nghị định 30/2020/NĐ-CP trên khổ A4.
+[Goal] Hãy biên tập lại nội dung nháp dưới đây thành văn phong hành chính ngắn gọn, tách đoạn hợp lý và liệt kê riêng các trường thông tin điền tay để tôi thiết lập Right Tab + Leader trên Word.
+[Source] <Dán 5-7 dòng ý chính nháp của bạn; dùng [Họ và tên], [Mã thẻ], [Trạm khảo sát] thay cho dữ liệu thật>
+[Expectations] Xuất dạng văn bản thuần (plain text), mỗi mục điền thông tin nằm trên 1 dòng kết thúc bằng dấu hai chấm (:), không gõ dấu chấm thủ công (......) và không tự bịa thêm thời gian hay tên đơn vị không có trong nguồn.
+```
+
+**Quy trình tự kiểm tra bắt buộc (mọi đầu ra AI chỉ là bản nháp):**
+
+1. **Dán sạch định dạng:** Luôn dán văn bản từ AI vào Word bằng **`Keep Text Only`** (`Ctrl + Shift + V` hoặc chuột phải → *Paste Options: Keep Text Only*) để không kéo theo nền xám, phông chữ lạ hay ký tự ngắt dòng mềm `↵` thừa.
+2. **Soi ký tự ẩn bằng `Show/Hide ¶` (`Ctrl + Shift + 8`):** Rà soát toàn bộ bản nháp để chắc chắn không còn `Enter` kép hay dấu cách `Space` thừa; thiết lập lại `Justify`, `First Line Indent (1.0 – 1.27 cm)` và `Spacing After: 6 pt`.
+3. **Đối chiếu nguồn gốc sơ cấp:** AI có thể nhầm lẫn thông số lề trang hoặc tên biểu mẫu quy định. Luôn kiểm tra lại trực tiếp với **Nghị định 30/2020/NĐ-CP** và quy chuẩn văn bản chính thức của cơ quan/nhà trường trước khi nộp hoặc in ấn.
+
+---
+
 ## Tóm tắt nhanh tại trạm lặn
 
 - **Thiết lập trang trước khi gõ:** Đổi khổ giấy sang **A4**, chỉnh lề chuẩn (`Trái 3.0 cm`, `Trên/Dưới/Phải 2.0 cm`) và bật `Show/Hide ¶` (`Ctrl + Shift + 8`) để kiểm soát cấu trúc ẩn.
 - **Không dùng phím cách hay Enter thừa:** Căn đều 2 bên bằng `Ctrl + J`, lùi đầu dòng tự động bằng `First line indent (1.0 – 1.27 cm)` và tạo độ thoáng giữa các đoạn bằng `Spacing After: 6 pt`.
 - **Phân biệt `Enter` và `Shift + Enter`:** `Enter` tạo đoạn văn mới độc lập; `Shift + Enter` chỉ xuống dòng hiển thị bên trong cùng một đoạn.
 - **Biểu mẫu chuyên nghiệp với `Tabs...`:** Kết hợp `Right Tab` ở sát mép lề phải (`16 cm`) và `Leader 2 (......)` để chỉ cần bấm phím `Tab` một lần là sinh ra đường chấm thẳng hàng tuyệt đối.
+- **Dùng AI có kiểm soát theo khung CGSE:** Coi mọi kết quả AI là bản nháp văn bản thuần, dán bằng `Keep Text Only`, kiểm tra lại bằng `Show/Hide ¶` và đối chiếu nguồn gốc NĐ 30/2020/NĐ-CP.
 
 ---
 

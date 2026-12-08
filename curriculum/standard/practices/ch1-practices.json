@@ -397,5 +397,233 @@
       }
     ],
     "sourceFile": "practices/TH-P01.md"
+  },
+  {
+    "id": "TH-W05",
+    "chapterId": "ch1",
+    "lessonId": "ch1-09",
+    "title": "Cộng tác rà soát hợp đồng, thiết kế biểu mẫu khóa và xuất PDF sạch",
+    "software": "Word & PDF",
+    "status": "published",
+    "estimatedMinutes": 45,
+    "description": "Dùng Review → Compare phát hiện 3 sửa đổi ngầm trong dự thảo thỏa thuận dịch vụ, phản biện bằng Track Changes & Comments, tẩy sạch dấu vết bằng Document Inspector, xuất PDF có Bookmarks từ Heading và thiết kế biểu mẫu điện tử Content Controls khóa bằng Restrict Editing (Filling in forms).",
+    "steps": [
+      {
+        "order": 1,
+        "actionType": "Truy vết Compare & Track Changes",
+        "instruction": "Review → Compare so sánh v1 và v2 để khoanh đỏ đủ 3 thay đổi ngầm; lưu bản phản biện nội bộ, bật Track Changes (Ctrl+Shift+E) & All Markup, thêm Comments và Accept/Reject đúng từng điều khoản."
+      },
+      {
+        "order": 2,
+        "actionType": "Chốt bản & Document Inspector",
+        "instruction": "Tạo bản phát hành: Accept All Changes and Stop Tracking, Delete All Comments, kiểm Reviewing Pane = 0 Revisions; chạy File → Info → Inspect Document xóa sạch Comments/Revisions và Personal Information."
+      },
+      {
+        "order": 3,
+        "actionType": "Xuất PDF chuẩn Bookmarks",
+        "instruction": "File → Export → Create PDF/XPS → Options: tích Create bookmarks using Headings và Document structure tags, bỏ tích Document properties; mở PDF kiểm tra mục lục 3 điều khoản."
+      },
+      {
+        "order": 4,
+        "actionType": "Biểu mẫu Content Controls & Restrict Editing",
+        "instruction": "Bật thẻ Developer, dựng bảng 2×6 chèn Plain Text, Drop-Down List, Date Picker (dd/MM/yyyy), Check Box và Rich Text; sửa placeholder tiếng Việt rồi khóa bằng Review → Restrict Editing → Filling in forms."
+      },
+      {
+        "order": 5,
+        "actionType": "Bảng kiểm an toàn PDF/PKI",
+        "instruction": "Hoàn thành 3 câu kiểm tra bảo mật PDF (tránh ghép PDF mật trực tuyến, phân biệt scan và OCR, phân biệt ảnh chữ ký và chữ ký số PKI) và nén gói nộp .zip đủ 4 tệp."
+      }
+    ],
+    "deliverable": "Gói CSE122_C1_TH-W05_MSSV_HoTen.zip gồm bản phản biện nội bộ, bản chốt sạch Metadata, tệp PDF có Bookmarks và biểu mẫu điện tử đã khóa Filling in forms.",
+    "rubric": [
+      {
+        "criterion": "Truy vết Compare đủ 3 sửa đổi ngầm và phản biện rõ ràng bằng Track Changes & Comments",
+        "points": 2.5
+      },
+      {
+        "criterion": "Chốt bản phát hành đạt 0 Revisions/0 Comments, tắt Track Changes và tẩy sạch Metadata bằng Document Inspector",
+        "points": 2.5
+      },
+      {
+        "criterion": "Biểu mẫu đủ 4 loại Content Controls chuẩn Properties/dd/MM/yyyy và khóa hoạt động đúng với Filling in forms",
+        "points": 3
+      },
+      {
+        "criterion": "PDF xuất từ Word đủ Bookmarks 3 điều khoản, sạch Document properties và hoàn thành đúng bảng kiểm PDF/PKI",
+        "points": 2
+      }
+    ],
+    "sourceFile": "practices/TH-W05.md"
+  },
+  {
+    "id": "TH-E03",
+    "chapterId": "ch1",
+    "lessonId": "ch1-10",
+    "title": "Làm sạch dữ liệu ERP, thiết lập Data Validation và lọc động XLOOKUP/FILTER",
+    "software": "Excel",
+    "status": "published",
+    "estimatedMinutes": 50,
+    "description": "Làm sạch 14 dòng đơn hàng bẩn từ ERP (xóa trùng lặp, tách cột Text to Columns, TRIM/CLEAN/PROPER/UPPER/SUBSTITUTE/VALUE), chuyển Excel Table, thiết lập Data Validation + Protect Sheet khóa công thức và xây dựng bảng tra cứu mảng động XLOOKUP, UNIQUE, FILTER, SORT.",
+    "steps": [
+      {
+        "order": 1,
+        "actionType": "Làm sạch dữ liệu bẩn",
+        "instruction": "Sao chép sang Sheet DuLieu_Sach, Remove Duplicates theo Ma_DH (còn 12 đơn), Text to Columns tách '|', chuẩn hóa bằng PROPER/TRIM/CLEAN/UPPER/VALUE/SUBSTITUTE rồi Paste Values và tạo Excel Table tblDonHang."
+      },
+      {
+        "order": 2,
+        "actionType": "Tra cứu XLOOKUP & Thành tiền",
+        "instruction": "Dùng XLOOKUP tra Ten_San_Pham và Don_Gia từ tblSanPham không lỗi #N/A; tính Thanh_Tien và kiểm chứng tổng 12 đơn đúng bằng 277,240,000 VNĐ."
+      },
+      {
+        "order": 3,
+        "actionType": "Data Validation",
+        "instruction": "Áp dụng cho dòng 2–30: Custom =COUNTIF($A$2:$A$30,A2)=1 chặn trùng Ma_DH (Stop), Dropdown List cho Chi_Nhanh và Ma_SP, Whole number 1–100 cho So_Luong kèm Input Message."
+      },
+      {
+        "order": 4,
+        "actionType": "Protect Sheet khóa công thức",
+        "instruction": "Bôi đen vùng nhập A2:G30 → Ctrl+1 → Protection bỏ tích Locked; giữ khóa H2:J30 rồi bật Review → Protect Sheet để bảo vệ toàn bộ công thức."
+      },
+      {
+        "order": 5,
+        "actionType": "Mảng động TraCuu_Dong",
+        "instruction": "Tạo Sheet TraCuu_Dong: =SORT(UNIQUE(tblDonHang[Chi_Nhanh])) nối Source =$A$2#, =SORT(FILTER(...),10,-1) không lỗi #SPILL! và XLOOKUP(...,0,-1) trả đúng ngày mua mới nhất 18/04/2026."
+      }
+    ],
+    "deliverable": "Tệp CSE122_C1_TH-E03_MSSV_HoTen.xlsx gồm 4 Sheet (DanhMuc_SP, DuLieu_Ban, DuLieu_Sach đã Protect Sheet, TraCuu_Dong chạy XLOOKUP & Dynamic Arrays).",
+    "rubric": [
+      {
+        "criterion": "Làm sạch đủ 12 đơn duy nhất, chuẩn hóa văn bản/số thực thụ và tạo bảng tblDonHang",
+        "points": 2.5
+      },
+      {
+        "criterion": "XLOOKUP tra cứu chính xác không #N/A và tổng Thành tiền đúng 277,240,000 VNĐ",
+        "points": 2
+      },
+      {
+        "criterion": "Đủ 4 luật Data Validation kèm cảnh báo; Protect Sheet chỉ mở khóa vùng nhập A2:G30 và khóa cứng công thức",
+        "points": 2.5
+      },
+      {
+        "criterion": "TraCuu_Dong chạy mượt SORT(UNIQUE), SORT(FILTER) không #SPILL! và XLOOKUP(-1) ra đúng 18/04/2026",
+        "points": 3
+      }
+    ],
+    "sourceFile": "practices/TH-E03.md"
+  },
+  {
+    "id": "TH-E04",
+    "chapterId": "ch1",
+    "lessonId": "ch1-11",
+    "title": "Gộp dữ liệu Power Query, dựng Dashboard KPI 1 trang và chuẩn hóa in ấn",
+    "software": "Excel",
+    "status": "published",
+    "estimatedMinutes": 55,
+    "description": "Xây dựng đường ống Power Query gộp tự động thư mục CSV tháng (Combine Files) và xoay bảng kế hoạch ngang (Unpivot), dựng Dashboard KPI 1 trang 3 tầng nối đồng bộ bằng Slicer + Timeline + Report Connections, kiểm thử 1-click Refresh All, thiết lập Print Titles và kiểm toán an toàn Macro (.xlsm).",
+    "steps": [
+      {
+        "order": 1,
+        "actionType": "Power Query Combine Files",
+        "instruction": "Data → Get Data → From Folder gộp 3 tệp CSV UTF-8 (2026_01..03), thêm Custom Column Loi_Nhuan_Tr, nạp ra Sheet Data_Clean và kiểm tổng Q1 = 1,900 tr doanh thu / 522 tr lợi nhuận."
+      },
+      {
+        "order": 2,
+        "actionType": "Power Query Unpivot",
+        "instruction": "Nạp bảng KeHoach_Ngang vào Power Query, chọn Chi_Nhanh → Transform → Unpivot Other Columns, đổi tên Thang & Muc_Tieu_Tr và xuất 12 dòng chuẩn ra Sheet KeHoach_Unpivot."
+      },
+      {
+        "order": 3,
+        "actionType": "Dashboard KPI 3 tầng & Report Connections",
+        "instruction": "Tạo 3 Pivot (Pivot_KPI có Calculated Field Ty_Suat_LN, Pivot_Branch, Pivot_Trend) trên Calc_Pivot; dựng Sheet Dashboard tắt Gridlines, 3 KPI Cards động, 2 PivotChart ẩn Field Buttons, Slicer + Timeline nối đủ 3 Pivot qua Report Connections."
+      },
+      {
+        "order": 4,
+        "actionType": "Kiểm thử 1-click Refresh All",
+        "instruction": "Thả tệp 2026_04.csv vào thư mục nguồn, bấm Data → Refresh All (Ctrl+Alt+F5) và xác nhận Dashboard tự nhảy lên 2,300 tr doanh thu, 632 tr lợi nhuận và 193 đơn."
+      },
+      {
+        "order": 5,
+        "actionType": "Print Titles & An toàn Macro",
+        "instruction": "Thiết lập Landscape 1×1 page cho Dashboard, Print Titles ($1:$1) + Width=1 page + Footer trang cho Data_Clean; lưu dạng .xlsx sạch và hoàn thành ghi chú an toàn Macro (.xlsm)."
+      }
+    ],
+    "deliverable": "Gói CSE122_C1_TH-E04_MSSV_HoTen.zip gồm tệp Excel .xlsx có Power Query, Dashboard KPI 1 trang đồng bộ và thư mục 4 tệp CSV nguồn.",
+    "rubric": [
+      {
+        "criterion": "Power Query Combine Files từ thư mục và Unpivot bảng kế hoạch ngang ra 12 dòng chuẩn xác",
+        "points": 2.5
+      },
+      {
+        "criterion": "Kiểm chứng 1-click Refresh All sau khi thêm 2026_04.csv đạt đúng 2,300 tr doanh thu / 632 tr lợi nhuận / 193 đơn",
+        "points": 2
+      },
+      {
+        "criterion": "Dashboard KPI 1 trang kiến trúc 3 tầng, 3 KPI Cards động, PivotCharts sạch và Slicer + Timeline nối đủ 3 Pivot qua Report Connections",
+        "points": 3.5
+      },
+      {
+        "criterion": "Chuẩn hóa in ấn (Dashboard 1 trang ngang, Data_Clean bật Print Titles), lưu .xlsx sạch và hoàn thành đúng ghi chú an toàn Macro",
+        "points": 2
+      }
+    ],
+    "sourceFile": "practices/TH-E04.md"
+  },
+  {
+    "id": "TH-AI01",
+    "chapterId": "ch1",
+    "lessonId": "ch1-12",
+    "title": "Ứng dụng AI trong Word, Excel, PowerPoint kèm Nhật ký kiểm chứng",
+    "software": "Word, Excel, PowerPoint & AI",
+    "status": "published",
+    "estimatedMinutes": 50,
+    "description": "Thực hiện 3 nhiệm vụ công sở có AI hỗ trợ theo khung CGSE và ẩn danh PII: gỡ lỗi công thức thưởng Excel + kiểm thử mốc biên, rút trích Biên bản họp (MoM) & Action Items không ảo giác, dựng dàn ý 6 Slide Action Title khớp 100% số liệu nguồn và lập Nhật ký kiểm chứng con người.",
+    "steps": [
+      {
+        "order": 1,
+        "actionType": "Ẩn danh PII & CGSE cho Excel",
+        "instruction": "Xóa sạch Ho_Ten, CCCD, So_DT trước khi hỏi AI; viết lệnh CGSE gỡ lỗi 2 công thức thưởng (dấu >=, kiểu Số, khóa $J$2:$K$4, tra khoảng liên tục)."
+      },
+      {
+        "order": 2,
+        "actionType": "Kiểm thử mốc biên trong Excel",
+        "instruction": "Chạy công thức đã sửa trên bảng 5 nhân viên trong TH-AI01_KiemChung_Excel.xlsx, kiểm chứng NV02=6, NV03=12 và SUM(G2:G6)=30 triệu."
+      },
+      {
+        "order": 3,
+        "actionType": "Biên bản họp MoM & Action Items",
+        "instruction": "Viết lệnh CGSE kèm luật cấm bịa hạn chót để rút trích bảng Action Items 4 cột vào Word, giữ nguyên trạng thái 'Chưa xác định' cho các đầu việc chưa chốt."
+      },
+      {
+        "order": 4,
+        "actionType": "Dàn ý 6 Slide Action Title",
+        "instruction": "Viết lệnh CGSE dựng dàn ý 6 slide quy tắc 1-6-6 từ bộ số liệu Quý 1/2026; đối chiếu 100% từng chỉ số (1,250 phiếu, +18%, 89.6% vs 90.0%, 9.4h → 6.2h) và cắt câu sáo rỗng."
+      },
+      {
+        "order": 5,
+        "actionType": "Nhật ký kiểm chứng Human-in-the-Loop",
+        "instruction": "Hoàn thiện bảng Nhật ký kiểm chứng 5 cột ghi rõ bước ẩn danh PII, lỗi AI phát hiện được và chỉnh sửa cuối cùng của con người; nén gói nộp .zip."
+      }
+    ],
+    "deliverable": "Gói CSE122_C1_TH-AI01_MSSV_HoTen.zip gồm TH-AI01_KiemChung_Excel.xlsx và TH-AI01_HoSo_AI_Va_KiemChung.docx có đủ 3 prompt CGSE, sản phẩm đã hiệu đính và Bảng Nhật ký kiểm chứng 5 cột.",
+    "rubric": [
+      {
+        "criterion": "Ẩn danh PII triệt để (0 rò rỉ CCCD/SĐT/tên thật) và cả 3 câu lệnh tuân thủ đầy đủ khung CGSE",
+        "points": 2.5
+      },
+      {
+        "criterion": "Gỡ đúng đủ lỗi công thức Excel, chạy kiểm thử mốc biên NV02/NV03 và tổng quỹ thưởng SUM = 30 triệu chính xác",
+        "points": 2.5
+      },
+      {
+        "criterion": "Biên bản họp Action Items 4 cột không bịa hạn chót và dàn ý 6 Slide Action Title khớp 100% số liệu gốc",
+        "points": 2.5
+      },
+      {
+        "criterion": "Nhật ký kiểm chứng Human-in-the-Loop đủ 5 cột, trung thực, nêu rõ lỗi phát hiện và hành động hiệu đính",
+        "points": 2.5
+      }
+    ],
+    "sourceFile": "practices/TH-AI01.md"
   }
 ]

@@ -69,6 +69,21 @@ Nhấn `Ctrl + Shift + L` để gắn mũi tên lọc lên dòng tiêu đề b�
 - **Number Filters:** *Top 10...* (lọc ra 5 hoặc 10 chi nhánh có doanh số cao nhất), *Above Average* (cao hơn mức trung bình chung), *Between...* (nằm trong khoảng điểm từ `7.0` đến `8.5`).
 - **Date Filters:** Lọc nhanh theo *This Month*, *Quarter 1*, *Last Year*.
 
+### 7.1.3. Chuẩn hóa bảng nguồn bằng Excel Table (`Ctrl + T`) và Tham chiếu có cấu trúc (Structured References)
+
+Trước khi viết công thức, vẽ biểu đồ hay dựng Pivot Table trong công việc thực tế, thao tác chuẩn mực đầu tiên là biến vùng dữ liệu thô thành **Excel Table** chuyên dụng:
+1. Đặt con trỏ vào 1 ô bất kỳ trong bảng dữ liệu → nhấn **`Ctrl + T`** → đảm bảo ô `My table has headers` được đánh dấu chọn → nhấn **OK**.
+2. Vào thẻ ngữ cảnh **Table Design** → góc ngoài cùng bên trái mục **Table Name**, đặt tên bảng ngắn gọn không dấu cách (ví dụ: `tblBanHang` thay vì `Table1`).
+
+**3 lợi ích vượt trội của Excel Table (`Ctrl + T`) tại nơi làm việc:**
+- **Tự động mở rộng vùng dữ liệu:** Khi bạn nhập thêm 50 dòng đơn hàng mới ở cuối bảng, toàn bộ công thức, biểu đồ và Pivot Table bám theo `tblBanHang` tự động bao gồm 50 dòng mới sau khi bấm `Refresh` (không còn cảnh phải đi sửa tay vùng `$A$2:$G$500` thành `$A$2:$G$550`!).
+- **Tham chiếu có cấu trúc (*Structured References*):** Thay vì viết công thức đầy tọa độ khó đọc như `=SUMIFS($F$2:$F$500, $C$2:$C$500, "Hà Nội")`, bạn viết trực tiếp bằng tên bảng và tên cột rõ nghĩa:
+  ```excel
+  =SUMIFS(tblBanHang[DoanhThu], tblBanHang[ChiNhanh], "Hà Nội")
+  ```
+  Còn ngay bên trong một cột mới của bảng, chỉ cần gõ `=[@SoLuong]*[@DonGia]` ở dòng đầu tiên, Excel tự động sao chép công thức xuống toàn bộ cột (*Calculated Column*).
+- **Dòng tổng thông minh (`Total Row`):** Nhấn `Ctrl + Shift + T` (hoặc tích *Total Row* trong `Table Design`) để bật dòng tổng cuối bảng dùng hàm `SUBTOTAL` — tự động tính lại đúng riêng các dòng đang hiện khi bạn bật `Filter`!
+
 ---
 
 ## 7.2. Định dạng có điều kiện (Conditional Formatting)
@@ -84,6 +99,26 @@ Nằm ngay tại thẻ **Home** → **Conditional Formatting**, tính năng này
 | **Icon Sets** | Gắn biểu tượng đèn giao thông (Xanh / Vàng / Đỏ) hoặc mũi tên xu hướng (Tăng / Ngang / Giảm). | Báo cáo KPI, trạng thái hoàn thành chỉ tiêu theo quý. |
 
 *(Khi muốn chỉnh sửa hoặc xóa bỏ luật tô màu đã tạo, hãy vào `Conditional Formatting → Manage Rules...` hoặc `Clear Rules`).*
+
+### 7.2.1. Định dạng có điều kiện bằng Công thức (Highlight cả dòng theo KPI / Hạn chót)
+
+Các luật có sẵn ở trên chỉ tô màu **một ô đơn lẻ**. Trong báo cáo theo dõi tiến độ dự án, công nợ hay KPI phòng ban, quản lý thường muốn **tô nổi bật toàn bộ cả hàng dữ liệu** (từ cột `A` đến cột `G`) khi một điều kiện về KPI hoặc hạn chót bị vi phạm. Hãy dùng luật công thức kết hợp **địa chỉ hỗn hợp khóa cột (`$`)**:
+
+1. Bôi đen toàn bộ vùng dữ liệu **không bao gồm dòng tiêu đề** (ví dụ `A2:G50`).
+2. Vào `Home → Conditional Formatting → New Rule...` → chọn dòng cuối cùng **`Use a formula to determine which cells to format`**.
+3. Nhập biểu thức logic trả về `TRUE`/`FALSE` với **cột điều kiện bị khóa bằng `$`**, còn **số dòng để mở tự do** (trùng với dòng đầu tiên của vùng bôi đen là dòng `2`):
+   - **Tô cả dòng các đầu việc quá hạn chưa hoàn thành** (cột `F` là Hạn chót, cột `G` là Trạng thái):
+     ```excel
+     =AND($F2<TODAY(), $G2<>"Hoàn thành")
+     ```
+   - **Tô cả dòng các nhân sự/chi nhánh đạt KPI dưới `80%`** (cột `E` là Tỷ lệ hoàn thành KPI):
+     ```excel
+     =$E2<0.8
+     ```
+4. Nhấn nút **Format...** chọn màu nền đỏ nhạt hoặc vàng nhạt (*Fill*) → nhấn **OK** hai lần.
+
+> [!TIP]
+> Vì sao phải viết `$E2` mà **không viết `$E$2`**? Vì khi Excel kiểm tra từng ô trên dòng `5` (từ `A5` đến `G5`), ký hiệu `$E` giữ cho mọi ô trên dòng `5` cùng soi vào đúng cột `E`, còn số dòng `2` không khóa sẽ tự nhảy thành `5` (`$E5`). Nếu bạn lỡ khóa cứng `$E$2`, cả 50 dòng dữ liệu sẽ đồng loạt đổi màu theo đúng giá trị của mỗi ô `E2`!
 
 ---
 
@@ -126,20 +161,47 @@ Thay vì viết hàng chục hàm `SUMIFS` và `COUNTIFS` phức tạp dễ nh�
 > [!TIP]
 > Khi kéo một cột số vào vùng **Values** nhưng Excel lại tự nhảy thành `Count of DoanhThu` (đếm số dòng) thay vì `Sum of DoanhThu` (tính tổng), hoặc khi bạn muốn tính **Trung bình (`Average`)** điểm hài lòng thay vì cộng tổng: hãy nhấp chuột vào trường đó trong ô **Values** → chọn **Value Field Settings...** → đổi sang **`Sum`** hoặc **`Average`** → nhấn thêm nút **Number Format** ở góc dưới để định dạng dấu phẩy hàng nghìn gọn đẹp cho cả bảng Pivot!
 
-**Tăng trải nghiệm tương tác với Slicer và PivotChart:**
-Từ bảng Pivot Table vừa tạo, bạn có thể vào thẻ **PivotTable Analyze** → chọn **Insert Slicer** (đánh dấu chọn trường *Chi nhánh* hoặc *Quý*) để tạo ra các nút bấm lọc tương tác nổi trên màn hình giống hệt một Dashboard điều hành hiện đại, đồng thời nhấn **PivotChart** để biểu đồ tự động biến đổi tức thì mỗi khi bạn bấm nút Slicer.
+**Tăng trải nghiệm tương tác với Slicer, PivotChart và `Report Connections`:**
+Từ bảng Pivot Table vừa tạo, bạn có thể vào thẻ **PivotTable Analyze** → chọn **Insert Slicer** (đánh dấu chọn trường *Chi nhánh* hoặc *Quý*) để tạo ra các nút bấm lọc tương tác nổi trên màn hình, đồng thời nhấn **PivotChart** để biểu đồ biến đổi tức thì theo bộ lọc.
+
+Đặc biệt, khi xây dựng **Dashboard điều hành gồm nhiều Pivot Table cùng lúc** trên một trang tính (ví dụ: Pivot 1 tổng hợp Doanh thu theo Chi nhánh, Pivot 2 theo Nhóm sản phẩm, Pivot 3 theo Tháng — tất cả đều trỏ về cùng một *Excel Table* `tblBanHang`), bạn không cần tạo 3 bộ Slicer riêng lẻ:
+1. Tạo 1 bộ Slicer duy nhất (ví dụ Slicer `Quý` và `Khu vực`) từ Pivot Table đầu tiên.
+2. Nhấp chọn khung Slicer → vào thẻ ngữ cảnh **Slicer** → nhấn **`Report Connections`** (hoặc nhấp chuột phải vào Slicer → *Report Connections...*).
+3. Đánh dấu tích chọn **tất cả các Pivot Table** có trong danh sách → nhấn **OK**. Từ thời điểm này, chỉ cần bấm 1 nút trên Slicer, toàn bộ bảng số và biểu đồ trên Dashboard đồng loạt cập nhật khớp nhau tuyệt đối!
 
 > [!IMPORTANT]
 > Khác với công thức hàm thông thường, khi bạn sửa hoặc thêm số liệu mới ở Sheet dữ liệu gốc, **Pivot Table không tự nhảy số ngay lập tức** nhằm tối ưu hiệu năng cho file lớn. Hãy luôn nhớ nhấp chuột phải vào bảng Pivot chọn **`Refresh`** (hoặc vào `Data → Refresh All` / `Ctrl + Alt + F5`) để đồng bộ số liệu mới nhất!
 
 ---
 
+## 7.5. Ứng dụng AI hỗ trợ nhanh và cách tự kiểm tra
+
+Khi phải phân tích nhanh một bảng số liệu kinh doanh hoặc kiểm tra xem biểu đồ/Dashboard đã làm nổi bật đúng xu hướng chưa, bạn có thể dùng AI theo **khung đặt lệnh 4 phần CGSE** để thực hiện **kiểm tra xu hướng & giá trị ngoại lai (*trend / outlier check*)**, chọn loại biểu đồ tối ưu hoặc viết công thức *Conditional Formatting* theo KPI.
+
+**Ví dụ Prompt mẫu theo khung CGSE (kiểm tra xu hướng, ngoại lai & gợi ý trực quan hóa):**
+
+```text
+[Context] Tôi đang xây dựng báo cáo tổng hợp doanh thu và tỷ suất lợi nhuận bán lẻ theo 12 tháng trên Microsoft Excel (đã chuyển dữ liệu nguồn thành Excel Table tên tblBanHang).
+[Goal] Dựa trên bảng tóm tắt ẩn danh dưới đây, hãy (1) chỉ ra xu hướng tăng/giảm chính và các điểm dữ liệu nghi ngờ là ngoại lai (outlier) cần tôi kiểm tra lại, (2) đề xuất loại biểu đồ phù hợp nhất kèm trục tung phụ nếu cần, và (3) viết công thức Conditional Formatting để tô đỏ cả dòng nào có Tỷ suất lợi nhuận dưới 12%.
+[Source] <Dán bảng tổng hợp 12 dòng ẩn danh theo tháng: Thang | DoanhThu_Trieu | TySuatLN_PhanTram (không gửi tên khách hàng, mã hợp đồng hay dữ liệu nhạy cảm)>
+[Expectations] Chia rõ 3 mục ngắn gọn; không tự suy diễn nguyên nhân kinh doanh ngoài dữ liệu; nêu rõ giả định địa chỉ cột cho công thức Conditional Formatting (dùng dấu phẩy "," ngăn cách đối số).
+```
+
+**Quy trình tự kiểm tra bắt buộc (mọi đầu ra AI chỉ là bản nháp):**
+
+1. **Không bao giờ lấy con số AI tự cộng để đưa thẳng vào báo cáo:** Các mô hình ngôn ngữ có thể tính nhầm tổng, tính lệch phần trăm tăng trưởng hoặc bỏ sót dòng khi đọc bảng dán dạng chữ. Mọi tổng số, trung bình và tỷ trọng bắt buộc phải do **Pivot Table** hoặc công thức Excel (`tblBanHang[...]`) tính trực tiếp sau khi nhấn **`Data → Refresh All`**.
+2. **Kiểm chứng từng giá trị ngoại lai (*outlier*) trên nguồn gốc sơ cấp:** Khi AI cảnh báo một tháng có doanh thu hoặc tỷ suất lợi nhuận bất thường, hãy quay lại bảng nguồn lọc `Filter` đúng tháng đó để kiểm tra xem là **lỗi nhập liệu** (gõ dư một số `0`, sai đơn vị) hay là **biến động thực tế** (chiến dịch khuyến mãi, hợp đồng lớn).
+3. **Kiểm tra trực quan biểu đồ và kết nối Dashboard:** Xác nhận trục tung biểu đồ cột bắt đầu từ `0`, kiểm tra `Value Field Settings` (`Sum` hay `Average`), thử bấm lần lượt các nút trên Slicer để chắc chắn `Report Connections` đã liên kết đủ mọi Pivot Table.
+
+---
+
 ## Tóm tắt trọng tâm bài học
 
-- **Sắp xếp an toàn:** Chỉ đặt con trỏ tại **1 ô đơn lẻ** trong bảng trước khi bấm `Data → Sort` để giữ trọn vẹn liên kết dữ liệu trên cùng một hàng.
-- **Trực quan hóa ngay trên ô bằng `Conditional Formatting`:** Kết hợp *Highlight Cells Rules* (cảnh báo ngưỡng / tìm mã trùng), *Data Bars* và *Color Scales* để đọc nhanh điểm nóng dữ liệu.
+- **Chuẩn hóa nguồn với Excel Table (`Ctrl + T`):** Đặt tên bảng rõ nghĩa để dùng *Structured References* dễ đọc, tự mở rộng vùng dữ liệu khi thêm dòng mới và luôn đặt chuột ở **1 ô đơn lẻ** khi `Sort`.
+- **Trực quan hóa ngay trên ô bằng `Conditional Formatting`:** Kết hợp *Highlight Cells Rules*, *Data Bars*, *Color Scales* và luật **công thức khóa cột (`$E2`)** để tô nổi bật cả dòng theo KPI hoặc hạn chót.
 - **Chọn đúng biểu đồ:** So sánh dùng **Column/Bar**, xu hướng thời gian dùng **Line**, tỷ trọng `100%` (ít nhóm) dùng **Pie**, và hai đại lượng khác đơn vị đo bắt buộc dùng **Combo Chart + Secondary Axis**.
-- **Sức mạnh của `Pivot Table`:** Kéo thả linh hoạt vào 4 ô `Rows`, `Columns`, `Values`, `Filters`, tùy chỉnh phép tính qua `Value Field Settings` và luôn nhấn **`Refresh`** khi dữ liệu gốc thay đổi.
+- **Dashboard đa chiều với `Pivot Table` & `Report Connections`:** Kéo thả vào 4 vùng `Rows`, `Columns`, `Values`, `Filters`, kết nối 1 Slicer tới nhiều Pivot Table qua `Report Connections` và luôn nhấn **`Refresh All`** khi dữ liệu gốc thay đổi.
+- **Kiểm tra xu hướng & ngoại lai với AI theo khung CGSE:** Coi phân tích của AI là bản nháp định hướng, luôn tính lại số liệu bằng Excel và đối chiếu mọi điểm ngoại lai với chứng từ/bảng nguồn gốc.
 
 ---
 

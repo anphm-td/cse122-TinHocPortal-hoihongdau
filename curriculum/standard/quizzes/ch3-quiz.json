@@ -6,7 +6,7 @@
   "boss": null,
   "rules": {
     "questionCount": 10,
-    "bankSize": 15,
+    "bankSize": 18,
     "timeLimitMinutes": 15,
     "passScore": 7,
     "maxScore": 10,
@@ -93,7 +93,7 @@
       "topic": "DHCP và NAT",
       "difficulty": "medium",
       "bloomLevel": "Hiểu",
-      "inDefaultExam": true,
+      "inDefaultExam": false,
       "question": "Vì sao 20 thiết bị trong một gia đình (điện thoại, laptop, TV) dùng các địa chỉ Private IP khác nhau vẫn có thể cùng truy cập Internet chỉ qua 1 địa chỉ Public IP do nhà mạng cấp?",
       "options": {
         "A": "Nhờ cơ chế NAT (Network Address Translation) trên Router dịch qua lại giữa các cặp Private IP:Port nội bộ và Public IP duy nhất",
@@ -283,6 +283,60 @@
       },
       "correct": "A",
       "explanation": "Dấu ngoặc kép `\"...\"` khớp chính xác cụm từ; `filetype:pdf` và `site:edu.vn` phải viết liền không có dấu cách sau dấu hai chấm."
+    },
+    {
+      "id": "Q-CH3-16",
+      "chapterId": "ch3",
+      "lessonId": "ch3-07",
+      "topic": "Email công sở chuẩn BLUF & Phòng rò rỉ BCC",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": true,
+      "question": "Khi cần gửi một email thông báo lịch hội thảo tới 60 khách mời từ nhiều doanh nghiệp khác nhau và muốn quản lý nhận rõ yêu cầu chính ngay trong 15 giây đầu, tổ hợp thực hành nào đúng chuẩn công sở nhất?",
+      "options": {
+        "A": "Đặt toàn bộ 60 địa chỉ khách mời vào mục `To` và kể dài dòng bối cảnh rồi mới ghi giờ hội thảo ở dòng cuối",
+        "B": "Điền địa chỉ Ban tổ chức vào mục `To`, đặt 60 khách mời vào mục `BCC` để tránh lộ địa chỉ và bão `Reply All`, đồng thời đặt tiêu đề rõ ràng và viết nội dung theo khung BLUF (đưa kết luận/thông tin cốt lõi lên đầu thư)",
+        "C": "Đặt 60 khách mời vào mục `CC` và gửi ngay lúc 23:45 đêm để thể hiện sự chăm chỉ",
+        "D": "Không ghi tiêu đề email và bỏ trống chữ ký để nội dung ngắn nhất có thể"
+      },
+      "correct": "B",
+      "explanation": "Trường `BCC` bảo vệ quyền riêng tư danh sách người nhận và ngăn sự cố bão `Reply All`. Khung BLUF (Bottom Line Up Front) kết hợp tiêu đề chuẩn và Schedule Send giúp người nhận nắm trọng tâm ngay lập tức."
+    },
+    {
+      "id": "Q-CH3-17",
+      "chapterId": "ch3",
+      "lessonId": "ch3-07",
+      "topic": "Họp trực tuyến an toàn, MoM & Văn hóa Teams/Slack",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": false,
+      "question": "Trong quy trình tổ chức họp trực tuyến và giao tiếp nhóm trên Microsoft Teams/Slack, hành động nào giúp đồng thời bảo vệ dữ liệu trên màn hình và đảm bảo công việc sau họp không bị bỏ sót?",
+      "options": {
+        "A": "Chia sẻ toàn bộ màn hình (`Entire Screen`) khi đang mở hộp thư nội bộ và ghi cột người phụ trách trong biên bản họp là 'Cả nhóm cùng làm'",
+        "B": "Gửi trước Agenda, bật `Do Not Disturb` và chỉ chia sẻ duy nhất 1 cửa sổ ứng dụng (`Single-Window`), sau họp xuất Biên bản (`MoM`) có bảng `Action Items` gán đúng 1 người phụ trách (`Owner`) cùng hạn chót cụ thể cho từng đầu việc",
+        "C": "Nhắn một chữ 'Hi' lên kênh chung rồi chờ đồng nghiệp trả lời trước khi gửi nội dung họp",
+        "D": "Không cần lập biên bản họp vì mọi thành viên đều tự nhớ phần việc của mình"
+      },
+      "correct": "B",
+      "explanation": "Chia sẻ 1 cửa sổ kèm `Do Not Disturb` ngăn lộ tin nhắn/tab nhạy cảm; còn Biên bản họp (`MoM`) gán đúng 1 cá nhân phụ trách (`Owner`) và thời hạn rõ ràng cho mỗi `Action Item` giúp truy xuất trách nhiệm minh bạch."
+    },
+    {
+      "id": "Q-CH3-18",
+      "chapterId": "ch3",
+      "lessonId": "ch3-07",
+      "topic": "Digital Workspace: Shared Drive, Kanban, Forms-to-Sheet & AI",
+      "difficulty": "hard",
+      "bloomLevel": "Phân tích",
+      "inDefaultExam": false,
+      "question": "Vì sao doanh nghiệp yêu cầu lưu tài liệu dự án trên `Shared Drive / SharePoint` thay vì `My Drive` cá nhân, và cần làm gì ngay sau khi dùng AI tóm tắt chuỗi email dự án thành biên bản công việc?",
+      "options": {
+        "A": "Vì `Shared Drive / SharePoint` gắn quyền sở hữu tài liệu với tổ chức nên không bị mất khi nhân sự nghỉ việc; còn bản tóm tắt của AI chỉ là bản nháp bắt buộc phải đối chiếu chéo số liệu, `Owner` và `Deadline` trên email gốc trước khi gửi",
+        "B": "Vì `My Drive` không lưu được tệp PDF và bản tóm tắt của AI luôn chính xác 100% không cần kiểm tra",
+        "C": "Vì `Shared Drive` tự động cấp quyền `Editor` công khai cho mọi người trên Internet",
+        "D": "Vì AI tự động sửa toàn bộ lỗi dữ liệu bẩn trong biểu mẫu mà không cần thiết lập Validation"
+      },
+      "correct": "A",
+      "explanation": "Lưu trên `Shared Drive / SharePoint` đảm bảo tính liên tục dữ liệu thuộc tổ chức thay vì cá nhân. Khi dùng AI tóm tắt chuỗi email/cuộc họp, luôn phải kiểm chứng lại trên nguồn gốc để bắt lỗi bỏ sót cập nhật mới nhất hoặc gán nhầm người phụ trách."
     }
   ]
 }

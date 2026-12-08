@@ -98,10 +98,10 @@ Khi bảng dữ liệu bán hàng có 500 giao dịch của 4 khu vực khác nh
 
 ---
 
-## 6.3. Tra cứu dữ liệu liên bảng với `VLOOKUP`, `HLOOKUP` và `XLOOKUP`
+## 6.3. Tra cứu dữ liệu liên bảng: `VLOOKUP`, `XLOOKUP` và `INDEX + MATCH`
 
-### 6.3.1. Giải phẫu 4 đối số của hàm `VLOOKUP` (Dò tìm theo cột dọc)
-Khi bảng danh mục phụ được trình bày theo **từng cột dọc** (*Vertical*), ta dùng `VLOOKUP`:
+### 6.3.1. Giải phẫu 4 đối số của hàm `VLOOKUP` (và `HLOOKUP`)
+Khi bảng danh mục phụ được trình bày theo **từng cột dọc** (*Vertical*), hàm tra cứu kinh điển là `VLOOKUP`:
 ```excel
 =VLOOKUP(lookup_value, table_array, col_index_num, [range_lookup])
 ```
@@ -113,29 +113,67 @@ Khi bảng danh mục phụ được trình bày theo **từng cột dọc** (*V
    - **`0` (hoặc `FALSE` — Dò chính xác 100%):** Dùng trong **95% bài toán thực tế** khi tra cứu Mã hàng, Mã chi nhánh, Mã sinh viên, Mã phòng ban. Nếu không tìm thấy mã khớp y hệt, hàm báo `#N/A` ngay để phát hiện sai sót.
    - **`1` (hoặc `TRUE` — Dò xấp xỉ theo ngưỡng cận dưới):** Dùng khi tra bảng bậc thuế thu nhập, bảng mức chiết khấu hoặc xếp loại theo thang điểm mà cột đầu tiên của bảng phụ **đã được sắp xếp tăng dần**.
 
-### 6.3.2. Khi nào dùng `HLOOKUP` và `XLOOKUP`?
-- **`HLOOKUP` (*Horizontal Lookup*):** Giống hệt `VLOOKUP`, chỉ khác khi bảng danh mục phụ xếp **nằm ngang theo từng dòng** (mã dò nằm ở dòng đầu tiên của `table_array`, kết quả cần lấy nằm ở dòng thứ `2, 3...` bên dưới):
-  ```excel
-  =HLOOKUP(C4, $B$15:$G$17, 2, 0)
-  ```
-- **`XLOOKUP` (Thế hệ mới trên Excel 2021 & Microsoft 365):** Khắc phục mọi nhược điểm của `VLOOKUP` (không cần đếm số thứ tự cột, tra ngược được từ phải sang trái, mặc định dò chính xác `0` và tích hợp sẵn giá trị thay thế khi không tìm thấy):
-  ```excel
-  =XLOOKUP(B4, $I$4:$I$10, $J$4:$J$10, "Mã chưa đăng ký")
-  ```
+Nếu bảng danh mục phụ xếp **nằm ngang theo từng dòng** (mã dò nằm ở dòng đầu tiên, kết quả nằm ở dòng `2, 3...`), ta dùng **`HLOOKUP` (*Horizontal Lookup*)** với cấu trúc tương tự: `=HLOOKUP(C4, $B$15:$G$17, 2, 0)`.
 
 > [!TIP]
-> Đôi khi mã ở bảng chính cần cắt lấy 2 ký tự đầu hoặc 2 ký tự cuối mới khớp với bảng phụ (ví dụ mã đơn hàng `HN-05` cần lấy `"HN"` để tra ra `"Chi nhánh Hà Nội"`). Hãy kết hợp các hàm cắt chuỗi **`LEFT(B4, 2)`** (lấy 2 ký tự trái), **`RIGHT(B4, 2)`** (lấy 2 ký tự phải) hoặc **`MID(B4, 2, 3)`** đặt ngay vào đối số đầu tiên của `VLOOKUP`: `=VLOOKUP(LEFT(B4, 2), $I$4:$K$8, 2, 0)`.
+> Đôi khi mã ở bảng chính cần cắt lấy 2 ký tự đầu hoặc 2 ký tự cuối mới khớp với bảng phụ (ví dụ mã đơn hàng `HN-05` cần lấy `"HN"` để tra ra `"Chi nhánh Hà Nội"`). Hãy kết hợp các hàm cắt chuỗi **`LEFT(B4, 2)`** (lấy 2 ký tự trái), **`RIGHT(B4, 2)`** (lấy 2 ký tự phải) hoặc **`MID(B4, 2, 3)`** đặt ngay vào đối số đầu tiên của `VLOOKUP` hoặc `XLOOKUP`: `=VLOOKUP(LEFT(B4, 2), $I$4:$K$8, 2, 0)`.
+
+### 6.3.2. Làm chủ hàm `XLOOKUP` — Chuẩn tra cứu hiện đại tại doanh nghiệp (Excel 2021 / Microsoft 365)
+
+Tại các doanh nghiệp hiện đại dùng **Excel 2021** hoặc **Microsoft 365**, **`XLOOKUP`** đã trở thành hàm tra cứu chủ lực thay thế cho cả `VLOOKUP` lẫn `HLOOKUP` vì giải quyết dứt điểm 4 nhược điểm lớn của `VLOOKUP` (không phải đếm cột, không sợ chèn thêm cột giữa bảng phụ, dò ngược được từ phải sang trái và mặc định dò chính xác an toàn):
+
+```excel
+=XLOOKUP(lookup_value, lookup_array, return_array, [if_not_found], [match_mode], [search_mode])
+```
+
+| Đối số của `XLOOKUP` | Bắt buộc? | Ý nghĩa & Giá trị thường dùng trong công việc |
+| :--- | :---: | :--- |
+| **1. `lookup_value`** | Có | Giá trị/mã cần đi dò (ví dụ `B4`). |
+| **2. `lookup_array`** | Có | Cột (hoặc dòng) **duy nhất** chứa danh sách mã tra cứu (ví dụ `$J$4:$J$50`). Nhớ khóa `F4`! |
+| **3. `return_array`** | Có | Cột (hoặc nhiều cột liền kề) chứa kết quả cần trả về (ví dụ `$I$4:$I$50` nằm bên trái, hoặc `$K$4:$L$50` để trả về liền 2 cột Tên hàng + Đơn giá!). |
+| **4. `[if_not_found]`** | Tùy chọn | Chuỗi hoặc số trả về khi không tìm thấy mã (ví dụ `"Mã chưa đăng ký"` hoặc `0`) — thay thế gọn cho việc phải bọc `IFERROR` ở bên ngoài! |
+| **5. `[match_mode]`** | Tùy chọn | Mặc định là **`0` (Dò chính xác)**. Dùng **`-1`** cho dò ngưỡng cận dưới (tra bậc thuế/chiết khấu mà không sợ quên sắp xếp bảng!), **`1`** cho cận trên, **`2`** khi dùng ký tự đại diện `*`, `?`. |
+| **6. `[search_mode]`** | Tùy chọn | Mặc định là **`1`** (tìm từ trên xuống). Dùng **`-1`** (tìm từ dưới lên) khi cần lấy **đơn giá hoặc giao dịch cập nhật gần nhất** trong nhật ký dữ liệu! |
+
+**4 kịch bản ứng dụng `XLOOKUP` thực tế ngay ngày đầu đi làm:**
+- **Tra cứu chuẩn + tự bẫy lỗi gọn gàng:** `=XLOOKUP(B4, $I$4:$I$20, $K$4:$K$20, "Chưa có mã")`
+- **Tra ngược từ phải sang trái (cột Mã ở `J`, lấy Tên nhân viên ở cột `I` bên trái):** `=XLOOKUP(B4, $J$4:$J$50, $I$4:$I$50, "Không tìm thấy")` *(điều `VLOOKUP` không thể làm trực tiếp!)*.
+- **Trả về đồng thời nhiều cột liên tiếp (Dynamic Array):** Đặt tại `C4` công thức `=XLOOKUP(B4, $I$4:$I$20, $J$4:$K$20, "")` sẽ tự tràn kết quả Tên sản phẩm sang `C4` và Đơn giá sang `D4`.
+- **Lấy mức giá mới nhất từ cuối bảng lịch sử giá lên:** `=XLOOKUP(B4, $I$4:$I$500, $K$4:$K$500, 0, 0, -1)` (nhờ `search_mode = -1`).
+
+### 6.3.3. Bộ đôi `INDEX + MATCH` cho môi trường doanh nghiệp dùng Excel phiên bản cũ
+
+Nhiều doanh nghiệp, ngân hàng hoặc cơ quan hành chính vẫn đang vận hành **Excel 2016 / 2019** chưa có hàm `XLOOKUP` (nếu mở file chứa `XLOOKUP` trên máy cũ, Excel sẽ báo lỗi `#NAME?`). Trong môi trường đó, bộ đôi **`INDEX + MATCH`** chính là kỹ năng sống còn giúp bạn vừa tra cứu linh hoạt như `XLOOKUP` vừa tương thích 100% mọi phiên bản Excel:
+
+- **`MATCH(lookup_value, lookup_array, 0)`:** Tìm xem mã ở `lookup_value` nằm ở **vị trí dòng thứ mấy** (trả về một số nguyên, ví dụ dòng số `7`) trong cột `lookup_array` (đối số `0` là dò chính xác).
+- **`INDEX(return_array, row_num)`:** Đi tới đúng dòng thứ `row_num` trong cột kết quả `return_array` và lấy ra giá trị tại đó.
+
+**Công thức kết hợp chuẩn (tra ngược từ cột Mã `$J$4:$J$50` sang cột Tên ở bên trái `$I$4:$I$50`):**
+```excel
+=INDEX($I$4:$I$50, MATCH(B4, $J$4:$J$50, 0))
+```
+Ngoài khả năng **tra ngược sang trái**, `INDEX + MATCH` còn **không bao giờ bị sai lệch khi đồng nghiệp chèn thêm cột mới ở giữa bảng phụ** vì bạn tham chiếu trực tiếp vào hai cột rời nhau thay vì gõ cứng số thứ tự cột (`col_index_num`) như `VLOOKUP`.
+
+**Bảng chọn nhanh công cụ tra cứu phù hợp môi trường làm việc:**
+
+| Tiêu chí so sánh | `VLOOKUP` | `INDEX + MATCH` | `XLOOKUP` |
+| :--- | :---: | :---: | :---: |
+| **Tra ngược từ phải sang trái** | Không | Có | Có |
+| **An toàn khi chèn thêm cột vào bảng phụ** | Dễ hỏng (`col_index_num` cố định) | An toàn | An toàn |
+| **Mặc định dò chính xác (`0`)** | Không (phải tự gõ `0`) | Phải tự gõ `0` trong `MATCH` | Có (mặc định `0`) |
+| **Tích hợp sẵn xử lý lỗi `#N/A`** | Không (phải bọc `IFERROR`) | Không (phải bọc `IFERROR`) | Có (đối số thứ 4) |
+| **Tương thích Excel 2016 / 2019** | Tương thích 100% | Tương thích 100% | Không (chỉ từ Excel 2021 / 365) |
 
 ---
 
 ## 6.4. Chẩn đoán lỗi `#N/A` và Bẫy lỗi thẩm mỹ bằng `IFERROR`
 
-Khi dùng `VLOOKUP` mà nhận về mã **`#N/A`** (*Not Available* — Không tìm thấy), đừng vội xóa công thức! Hãy kiểm tra ngay 4 nguyên nhân phổ biến nhất ngoài thực tế:
+Khi dùng `VLOOKUP` hoặc `INDEX + MATCH` mà nhận về mã **`#N/A`** (*Not Available* — Không tìm thấy), đừng vội xóa công thức! Hãy kiểm tra ngay 4 nguyên nhân phổ biến nhất ngoài thực tế:
 
-1. **Quên nhấn `F4` khóa `table_array`:** Dòng đầu tiên chạy đúng, nhưng từ dòng thứ 3 trở đi vùng bảng tra bị trượt tuột xuống vùng ô trống!
+1. **Quên nhấn `F4` khóa `table_array` / `lookup_array`:** Dòng đầu tiên chạy đúng, nhưng từ dòng thứ 3 trở đi vùng bảng tra bị trượt tuột xuống vùng ô trống!
 2. **Dư dấu cách thừa (*Trailing Space*):** Ô bảng chính gõ `"HN "` (có 1 dấu cách vô hình ở cuối) còn bảng phụ là `"HN"`. Dùng hàm `TRIM(B4)` để gọt sạch khoảng trắng thừa.
 3. **Lệch kiểu Số và Chuỗi (`Number` vs `Text`):** Một bên mã `101` là số (căn phải), bên kia `'101` là chuỗi (căn trái). Có thể ép kiểu nhanh bằng `VALUE(RIGHT(B4,2))` nếu bảng phụ lưu kiểu số.
-4. **Mã đó thực sự là mã mới chưa có trong danh mục:** Để bảng báo cáo không hiện chữ `#N/A` thô cứng (và không làm hỏng hàm `SUM` ở cuối cột), hãy bọc ngoài công thức bằng hàm **`IFERROR`**:
+4. **Mã đó thực sự là mã mới chưa có trong danh mục:** Để bảng báo cáo không hiện chữ `#N/A` thô cứng (và không làm hỏng hàm `SUM` ở cuối cột), hãy dùng đối số thứ 4 của `XLOOKUP` hoặc bọc ngoài `VLOOKUP` / `INDEX + MATCH` bằng hàm **`IFERROR`**:
 
 ```excel
 =IFERROR(VLOOKUP(B4, $I$4:$K$10, 2, 0), "Chưa cập nhật")
@@ -143,7 +181,28 @@ Khi dùng `VLOOKUP` mà nhận về mã **`#N/A`** (*Not Available* — Không t
 *(Nếu tra cứu thành công, Excel trả về kết quả bình thường; nếu vướng bất kỳ lỗi nào, Excel hiển thị dòng chữ `"Chưa cập nhật"` hoặc trả về số `0`).*
 
 > [!IMPORTANT]
-> Chỉ bọc `IFERROR` **sau khi** bạn đã kiểm tra chắc chắn công thức `VLOOKUP` viết đúng cú pháp và đã khóa địa chỉ tuyệt đối `$` đầy đủ! Nếu bọc `IFERROR` ngay từ đầu khi quên khóa `$I$4:$K$10`, `IFERROR` sẽ che giấu luôn lỗi trượt bảng thành `"Chưa cập nhật"` khiến bạn tưởng nhầm dữ liệu bị thiếu.
+> Chỉ bọc `IFERROR` (hoặc điền đối số `[if_not_found]` trong `XLOOKUP`) **sau khi** bạn đã kiểm tra chắc chắn công thức gốc viết đúng cú pháp và đã khóa địa chỉ tuyệt đối `$` đầy đủ! Nếu bọc `IFERROR` ngay từ đầu khi quên khóa `$I$4:$K$10`, `IFERROR` sẽ che giấu luôn lỗi trượt bảng thành `"Chưa cập nhật"` khiến bạn tưởng nhầm dữ liệu bị thiếu.
+
+---
+
+## 6.5. Ứng dụng AI hỗ trợ nhanh và cách tự kiểm tra
+
+Khi gặp một công thức lồng nhiều tầng `IF/AND/OR` từ đồng nghiệp hoặc cần chuyển đổi nhanh bảng tính từ `VLOOKUP` sang `XLOOKUP` (hoặc ngược lại sang `INDEX + MATCH` cho đối tác dùng Excel 2016), bạn hãy dùng kỹ thuật **`Explain this formula`** theo **khung đặt lệnh 4 phần CGSE**:
+
+**Ví dụ Prompt mẫu theo khung CGSE (`Explain this formula` & chuyển đổi hàm tra cứu):**
+
+```text
+[Context] Tôi đang kiểm tra file báo cáo doanh số trên Microsoft Excel 2019 (chưa có XLOOKUP, máy dùng dấu phẩy "," ngăn cách đối số). Công thức VLOOKUP cũ đang bị lỗi #N/A ở nhiều dòng và không tra ngược được sang cột bên trái.
+[Goal] Hãy thực hiện "Explain this formula" cho công thức dưới đây, giải thích nguyên nhân lỗi #N/A có thể xảy ra và viết lại thành 2 phiên bản: (1) dùng INDEX + MATCH chạy được trên Excel 2019 và (2) dùng XLOOKUP cho bản Microsoft 365.
+[Source] Cấu trúc bảng (đã ẩn dữ liệu thật): Sheet "GiaoDich" có B4 là Mã SP dạng "HN-102"; Sheet "DanhMuc" có cột C ($C$4:$C$50) là Mã SP 2 chữ cái đầu (ví dụ "HN"), cột A ($A$4:$A$50) là Tên chi nhánh. Công thức cũ: =VLOOKUP(LEFT(B4,2), DanhMuc!A4:C50, 1, 1).
+[Expectations] Chỉ rõ 3 lỗi trong công thức cũ, cung cấp công thức sạch kèm TRIM để lọc dấu cách thừa, và chỉ hướng dẫn bọc IFERROR ở bước kiểm tra cuối cùng. Không tự thêm cột không tồn tại trong nguồn.
+```
+
+**Quy trình tự kiểm tra bắt buộc (mọi đầu ra AI chỉ là bản nháp):**
+
+1. **Ẩn danh dữ liệu bảng tính trước khi hỏi AI:** Không tải nguyên file Excel chứa bảng lương, danh sách khách hàng hay dữ liệu kinh doanh mật lên AI công cộng; chỉ mô tả tên Sheet, địa chỉ cột và 1–2 ví dụ mã giả lập.
+2. **Kiểm thử đủ 3 kịch bản biên ngay trên Excel:** Sau khi dán công thức AI gợi ý, thử trực tiếp với: (a) một mã hợp lệ đầu bảng và cuối bảng, (b) một mã cố tình thêm dấu cách thừa ở cuối để kiểm tra `TRIM`, và (c) một mã không tồn tại để xác nhận cơ chế xử lý `#N/A` hoạt động đúng sau khi đã khóa đủ dấu `$`.
+3. **Xác minh tương thích phiên bản và đối chiếu nguồn gốc sơ cấp:** Kiểm tra lại xem người nhận file dùng Excel bản nào (`XLOOKUP` vs `INDEX + MATCH`) và đối chiếu kết quả xếp loại, học bổng hay đơn giá của ít nhất 3 dòng mẫu với bảng quy định/bảng giá gốc sơ cấp trước khi chốt báo cáo.
 
 ---
 
@@ -151,8 +210,9 @@ Khi dùng `VLOOKUP` mà nhận về mã **`#N/A`** (*Not Available* — Không t
 
 - **Kết hợp điều kiện chuẩn xác:** Dùng `AND(...)` khi cần thỏa đồng thời mọi điều kiện, `OR(...)` khi chỉ cần thỏa ít nhất 1 điều kiện; không đặt số trong ngoặc kép `" "` nếu còn dùng để tính toán tiếp.
 - **Thống kê chọn lọc với `COUNTIF` / `SUMIF`:** Nhớ cố định vùng dữ liệu bằng `F4` nếu bạn kéo công thức sang các dòng tiêu chí thống kê kế tiếp; điều kiện có dấu so sánh phải đặt trong ngoặc kép như `">=8.0"`.
-- **Công thức chuẩn cho `VLOOKUP`:** Luôn kiểm tra mã dò nằm ở cột đầu tiên bên trái của `table_array`, **nhấn `F4` khóa chặt `table_array`**, và chọn kiểu dò `0` cho mã định danh chính xác.
-- **Hoàn thiện báo cáo bằng `IFERROR`:** Bọc `=IFERROR(công_thức, giá_trị_thay_thế)` ở bước cuối để giao diện bảng tính sạch đẹp và không làm đứt gãy phép tính tổng hợp.
+- **Chọn đúng công cụ tra cứu theo môi trường làm việc:** Dùng **`XLOOKUP`** làm chuẩn hiện đại (Excel 2021/365) nhờ tra 2 chiều, mặc định dò chính xác và tích hợp `[if_not_found]`; dùng **`INDEX + MATCH`** cho doanh nghiệp dùng Excel cũ khi cần tra ngược hoặc chống vỡ khi chèn cột; luôn nhấn `F4` khóa vùng bảng tra với `VLOOKUP`.
+- **Hoàn thiện báo cáo bằng `IFERROR`:** Bọc `=IFERROR(công_thức, giá_trị_thay_thế)` ở bước cuối sau khi đã xác minh công thức chạy đúng.
+- **Giải mã & chuyển đổi công thức với AI theo khung CGSE:** Dùng `Explain this formula` trên cấu trúc cột ẩn danh, kiểm thử đủ 3 trường hợp biên và đối chiếu lại với bảng quy định gốc.
 
 ---
 

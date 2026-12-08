@@ -39,16 +39,62 @@
     var stats = document.querySelectorAll(".grid--4 .stat-card");
     if (stats[0]) {
       stats[0].querySelector(".stat-card__value").textContent = String(students.length);
-      stats[0].querySelector(".stat-card__meta").textContent = "2 lớp đang giảng dạy";
+      var classUnits = {};
+      students.forEach(function (st) { if (st.unit) classUnits[st.unit] = true; });
+      var unitCount = Object.keys(classUnits).length || 2;
+      stats[0].querySelector(".stat-card__meta").textContent = unitCount + " lớp đang giảng dạy";
     }
     if (stats[1]) {
       stats[1].querySelector(".stat-card__value").textContent = String(pendingSubs.length).padStart(2, "0");
+      var waitingCount = pendingSubs.filter(function (s) { return s.status === "waiting"; }).length;
+      var resubCount = pendingSubs.filter(function (s) { return s.status === "resubmitted"; }).length;
+      var meta1 = stats[1].querySelector(".stat-card__meta");
+      if (meta1) {
+        meta1.textContent = pendingSubs.length === 0
+          ? "Đã chấm hết bài nộp"
+          : (resubCount > 0 ? waitingCount + " chờ chấm · " + resubCount + " nộp lại" : waitingCount + " bài ưu tiên phản hồi");
+      }
     }
     if (stats[2]) {
       stats[2].querySelector(".stat-card__value").textContent = String(openPractices.length).padStart(2, "0");
+      var meta2 = stats[2].querySelector(".stat-card__meta");
+      if (meta2) meta2.textContent = "Đang mở cho sinh viên nộp";
     }
     if (stats[3]) {
       stats[3].querySelector(".stat-card__value").textContent = avgGpa;
+      var meta3 = stats[3].querySelector(".stat-card__meta");
+      if (meta3) meta3.textContent = "Tính trên " + gradedStudents.length + " sinh viên";
+    }
+
+    var topbarPending = document.querySelector(".topbar__context .mono-sky");
+    if (topbarPending) {
+      topbarPending.textContent = pendingSubs.length + " bài";
+    }
+
+    var supportWrap = document.getElementById("teacher-support-list");
+    if (supportWrap) {
+      var needSupport = students.filter(function (st) {
+        return st.trackingType === "support" || (Number(st.gpa) > 0 && Number(st.gpa) < 6.0);
+      }).slice(0, 4);
+      if (needSupport.length) {
+        supportWrap.innerHTML = needSupport.map(function (st) {
+          return (
+            '<a class="action-tile support-tile" href="teacher-analysis.html">' +
+              '<div class="row" style="justify-content:space-between;width:100%;">' +
+                '<span class="action-tile__title">' + S.esc(st.name) + "</span>" +
+                '<span class="badge badge--warning mono">GPA ' + S.esc(String(st.gpa)) + "</span>" +
+              "</div>" +
+              '<span class="action-tile__desc">' + S.esc(st.unit || "CSE122") + " · " + S.esc(st.tracking || "Cần theo dõi thêm") + "</span>" +
+            "</a>"
+          );
+        }).join("");
+      } else {
+        supportWrap.innerHTML =
+          '<div class="action-tile">' +
+            '<span class="action-tile__title">Không có cảnh báo học tập</span>' +
+            '<span class="action-tile__desc">Tất cả sinh viên đang đạt mức tiến độ ổn định.</span>' +
+          "</div>";
+      }
     }
 
     var tbody = document.querySelector(".table--light tbody");

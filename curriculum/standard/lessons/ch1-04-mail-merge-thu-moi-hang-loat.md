@@ -132,12 +132,37 @@ Sau khi hoàn thành trộn thư, bạn sẽ có **2 file Word khác nhau** cầ
 
 ---
 
+## 4.5. Ứng dụng AI hỗ trợ nhanh và cách tự kiểm tra
+
+Trong công việc thực tế, trợ lý AI rất mạnh ở việc giúp bạn điều chỉnh **văn phong phôi thư mời / email hàng loạt** (*Mail Merge tone* — trang trọng khi gửi đối tác, lãnh đạo; ấm áp và rõ ràng khi gửi sinh viên hoặc ứng viên) và gợi ý nhanh mã công tắc định dạng `Alt + F9`. Tuy nhiên, Mail Merge luôn đi kèm **dữ liệu định danh cá nhân (PII — Personally Identifiable Information)** nên bạn bắt buộc phải áp dụng quy tắc ẩn danh dữ liệu kết hợp **khung đặt lệnh CGSE**.
+
+> [!CAUTION]
+> **Cảnh báo bảo mật dữ liệu cá nhân (PII Redaction):** **TUYỆT ĐỐI KHÔNG** tải tệp Excel danh sách người nhận thật (chứa Họ tên, MSSV, số CCCD, SĐT, email, địa chỉ, điểm số hay mức lương/học bổng) lên các công cụ AI công cộng! Khi cần AI hỗ trợ viết phôi thư hoặc kiểm tra quy tắc `If...Then...Else`, chỉ cung cấp **tên các cột tiêu đề** và **1–2 dòng dữ liệu giả lập** (ví dụ `Nguyễn Văn A`, `Đơn vị X`).
+
+**Ví dụ Prompt mẫu theo khung CGSE (tinh chỉnh văn phong phôi Mail Merge an toàn dữ liệu):**
+
+```text
+[Context] Tôi là thư ký Ban Tổ chức Hội thảo Khoa học Sinh viên cần soạn 2 phiên bản phôi thư mời trên Microsoft Word để chạy Mail Merge từ danh sách Excel: (1) gửi giảng viên/đối tác doanh nghiệp và (2) gửi sinh viên tham dự.
+[Goal] Hãy soạn phôi thư mời ngắn gọn (tối đa 180 từ) với văn phong phù hợp từng nhóm đối tượng, chèn sẵn đúng vị trí các giữ chỗ tương ứng với tên cột Excel và gợi ý quy tắc xưng hô If...Then...Else theo cột GioiTinh.
+[Source] Danh sách tên cột Excel (không gửi dữ liệu thật): Ho_Ten, GioiTinh, Don_Vi, Vai_Tro, Ngay_Hop, Dia_Diem. Thông tin sự kiện: Hội thảo Chuyển đổi số trong Giáo dục, 08:30 ngày 15/10/2026 tại Hội trường A1.
+[Expectations] Đặt các trường động trong cặp ngoặc «Ten_Cot» để tôi dễ thay bằng Insert Merge Field trong Word; ghi rõ công tắc định dạng Alt + F9 cho trường Ngay_Hop theo chuẩn Việt Nam dd/MM/yyyy; không tự bịa thêm tên diễn giả hay lịch trình ngoài nguồn.
+```
+
+**Quy trình tự kiểm tra bắt buộc (mọi đầu ra AI chỉ là bản nháp):**
+
+1. **Thay mọi giữ chỗ chữ bằng trường trộn thật:** Ký tự `«Ho_Ten»` do AI sinh ra chỉ là **văn bản thường**, không thể tự trộn dữ liệu! Bạn bắt buộc phải xóa chuỗi giữ chỗ đó và chèn lại bằng nút **`Mailings → Insert Merge Field`** trên Word.
+2. **Kiểm tra công tắc `Alt + F9`:** Nếu dùng công tắc AI gợi ý cho ngày tháng hoặc số tiền, bấm `Alt + F9` kiểm tra kỹ chữ `MM` viết HOA cho Tháng (`\@ "dd/MM/yyyy"`), không bị nhầm thành `mm` thường (Phút).
+3. **Duyệt `Preview Results` và đối chiếu nguồn gốc sơ cấp:** Luôn bấm `Preview Results` kiểm tra tối thiểu 3 bản ghi (đầu danh sách, giữa danh sách và người có họ tên/tên đơn vị dài nhất), đối chiếu chính xác ngày giờ, địa điểm, chức danh và số tiền với công văn/danh sách Excel gốc trước khi nhấn `Finish & Merge → Edit Individual Documents...`.
+
+---
+
 ## Tóm tắt trọng tâm bài học
 
 - **Chuẩn bị Excel sạch là 80% thành công:** Tiêu đề cột phải nằm ngay ở **dòng 1**, không gộp ô, không có dòng tổng cộng thừa và nhớ lưu/đóng file Excel trước khi kết nối.
 - **Quy trình chuẩn trên thẻ `Mailings`:** `Start Mail Merge` → `Select Recipients` → `Insert Merge Field` → `Preview Results` → `Finish & Merge (Edit Individual Documents)`.
 - **Làm chủ công tắc `Alt + F9`:** Dùng `\@ "dd/MM/yyyy"` cho ngày tháng (nhớ `MM` hoa), `\# "#,##0"` cho tiền tệ và `\# "0.0"` cho điểm trung bình bị lẻ số thập phân.
 - **Phân biệt Phôi gốc và Bản xuất:** Luôn giữ lại file phôi 1 trang chứa `«MergeField»` để tái sử dụng, và xuất bản thành phẩm qua `Edit Individual Documents` sang file mới hoặc PDF.
+- **Dùng AI tinh chỉnh văn phong phôi thư an toàn theo khung CGSE:** Tuyệt đối ẩn danh PII (chỉ đưa tên cột, không tải danh sách thật lên AI), thay giữ chỗ bằng `Insert Merge Field` thật và kiểm chứng bằng `Preview Results`.
 
 ---
 

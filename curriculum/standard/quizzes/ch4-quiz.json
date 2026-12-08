@@ -6,7 +6,7 @@
   "boss": null,
   "rules": {
     "questionCount": 10,
-    "bankSize": 15,
+    "bankSize": 18,
     "timeLimitMinutes": 15,
     "passScore": 7,
     "maxScore": 10,
@@ -219,7 +219,7 @@
       "topic": "Tường lửa (Firewall) và VPN",
       "difficulty": "medium",
       "bloomLevel": "Hiểu",
-      "inDefaultExam": true,
+      "inDefaultExam": false,
       "question": "Tường lửa (Firewall) trên hệ điều hành có chức năng chính là gì?",
       "options": {
         "A": "Tự động sao lưu tài liệu lên Google Drive",
@@ -283,6 +283,60 @@
       },
       "correct": "B",
       "explanation": "Giữ nguyên tắc tối thiểu hóa dữ liệu chia sẻ công khai và kiểm soát quyền ứng dụng giúp giảm mạnh nguy cơ mạo danh và tấn công kỹ nghệ xã hội."
+    },
+    {
+      "id": "Q-CH4-16",
+      "chapterId": "ch4",
+      "lessonId": "ch4-06",
+      "topic": "Phân loại dữ liệu 4 cấp, PII Redaction & Nghị định 13/2023/NĐ-CP",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "inDefaultExam": true,
+      "question": "Tệp Excel bảng lương chứa Họ tên, số CCCD, số tài khoản ngân hàng và ghi chú bệnh nền của nhân sự thuộc cấp phân loại nào, và phải xử lý ra sao nếu cần nhờ công cụ AI tiêu dùng miễn phí gợi ý công thức phân tích?",
+      "options": {
+        "A": "Thuộc Cấp 1 (`Public`); có thể tải nguyên tệp lên chatbot miễn phí bình thường",
+        "B": "Thuộc Cấp 4 (`Restricted / PII`) có chứa dữ liệu cá nhân nhạy cảm theo Nghị định 13/2023/NĐ-CP; tuyệt đối không tải bản thật lên Consumer Free AI mà phải ẩn danh/giả danh hoàn toàn hoặc chỉ gửi tên cột kèm dữ liệu giả lập để lấy công thức về tự chạy cục bộ",
+        "C": "Thuộc Cấp 2 (`Internal`); chỉ cần đổi tên tệp thành `data.xlsx` là được phép tải lên AI công cộng",
+        "D": "Chỉ cần xóa cột Họ tên và giữ nguyên số CCCD, số tài khoản ngân hàng là đủ an toàn"
+      },
+      "correct": "B",
+      "explanation": "Thông tin tài khoản ngân hàng và tình trạng sức khỏe là dữ liệu cá nhân nhạy cảm (Cấp 4 `Restricted / PII`) theo Nghị định 13/2023/NĐ-CP. Với Consumer Free AI không có cam kết `Zero Data Retention`, bắt buộc ẩn danh triệt để hoặc chỉ gửi Schema + dữ liệu giả lập."
+    },
+    {
+      "id": "Q-CH4-17",
+      "chapterId": "ch4",
+      "lessonId": "ch4-06",
+      "topic": "Shadow AI, Prompt Injection & Rủi ro Macro .xlsm",
+      "difficulty": "hard",
+      "bloomLevel": "Phân tích",
+      "inDefaultExam": false,
+      "question": "Cặp rủi ro bảo mật công sở nào sau đây được nhận diện và xử lý ĐÚNG chuẩn nhất?",
+      "options": {
+        "A": "Tệp `.xlsm` tải từ email lạ hiện cảnh báo Macro nên bấm `Enable Content` ngay để xem dữ liệu; tiện ích mở rộng AI miễn phí nào cũng an toàn",
+        "B": "Tệp `.xlsm` có thể chứa mã VBA độc hại nên tuyệt đối không bấm `Enable Content` khi nhận từ nguồn chưa xác thực; đồng thời phải phòng ngừa Indirect Prompt Injection bằng cách coi tài liệu/CV/email bên ngoài là dữ liệu không tin cậy và không cho AI tự động gửi thư hay giao dịch khi chưa có người xác nhận",
+        "C": "Prompt Injection chỉ xảy ra khi mất điện lưới còn Shadow AI giúp giảm rủi ro rò rỉ dữ liệu",
+        "D": "Đổi đuôi `.xlsm` sang `.txt` rồi chạy lại bằng Macro sẽ tự động diệt sạch mã độc"
+      },
+      "correct": "B",
+      "explanation": "Tệp `.xlsm` từ Internet bị gắn cờ `Mark of the Web (MOTW)` nhằm chặn mã VBA thực thi ngầm; còn Indirect Prompt Injection nhúng lệnh ẩn trong CV/email/PDF để điều khiển trợ lý AI, đòi hỏi luôn có bước con người xác nhận hành động."
+    },
+    {
+      "id": "Q-CH4-18",
+      "chapterId": "ch4",
+      "lessonId": "ch4-06",
+      "topic": "Kiểm toán thiên kiến dữ liệu AI & Chốt an toàn OOD",
+      "difficulty": "hard",
+      "bloomLevel": "Phân tích",
+      "inDefaultExam": false,
+      "question": "Một hệ thống AI phân loại đạt độ chính xác 91,7% trên tập dữ liệu thử nghiệm hẹp nhưng khi triển khai thực tế ở môi trường mới (Out-of-Distribution) lại báo động giả (`FPR`) tới 66,7% và gán nhãn sai một trường hợp hiếm với độ tự tin rất cao. Biện pháp kiểm toán và thiết kế an toàn nào là cốt lõi nhất?",
+      "options": {
+        "A": "Chỉ công bố con số Accuracy 91,7% ban đầu và tắt cảnh báo sai số",
+        "B": "Kiểm toán Điểm mù lấy mẫu (`Sampling Blind Spot`) và Ma trận nhầm lẫn (`TP/FP/TN/FN`, đặc biệt `FPR`) theo từng phân nhóm, đồng thời bổ sung hai chốt chặn *Human-in-the-Loop* (chốt miền kiểm định OOD và chốt biên bất định chuyển trạng thái `review_required`) kèm `Model Card` minh bạch",
+        "C": "Tăng tốc độ CPU lên gấp đôi để mô hình tự hết thiên kiến dữ liệu",
+        "D": "Xóa toàn bộ các mẫu khó khỏi tập kiểm thử để nâng Accuracy lên 100%"
+      },
+      "correct": "B",
+      "explanation": "Độ tự tin cao của mô hình thống kê không bảo chứng độ đúng ngoài miền huấn luyện (OOD). Kiểm toán `FPR` riêng từng phân tầng kết hợp 2 chốt an toàn OOD/biên bất định chuyển con người duyệt (*Human-in-the-Loop*) là giải pháp phòng vệ thiết yếu."
     }
   ]
 }

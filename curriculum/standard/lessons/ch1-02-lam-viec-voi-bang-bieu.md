@@ -128,12 +128,34 @@ Hãy thực hiện quy trình chuẩn 2 bước sau cho mọi bảng dài:
 
 ---
 
+## 2.5. Ứng dụng AI hỗ trợ nhanh và cách tự kiểm tra
+
+Trong công việc văn phòng hằng ngày, đồng nghiệp thường gửi cho bạn một đoạn ghi chú họp dài lê thê hoặc email liệt kê thiết bị rời rạc và yêu cầu tổng hợp thành bảng biểu trong báo cáo Word. Thay vì gõ tay từng ô, bạn có thể áp dụng kỹ thuật **`Visualize as a Table`** (chuyển văn bản thô thành bảng có cấu trúc) trên AI theo **khung 4 phần CGSE**:
+
+**Ví dụ Prompt mẫu theo khung CGSE (`Visualize as a Table`):**
+
+```text
+[Context] Tôi đang tổng hợp báo cáo kiểm kê và lịch bảo trì thiết bị phòng máy của Khoa CNTT trong Microsoft Word.
+[Goal] Hãy áp dụng kỹ thuật Visualize as a Table: chuyển đoạn ghi chép thô dưới đây thành một bảng có cấu trúc rõ ràng, đồng thời xuất thêm phiên bản ngăn cách bằng dấu Tab để tôi có thể dùng Convert Text to Table trong Word.
+[Source] <Dán đoạn ghi chú họp gồm tên phòng, mã thiết bị, tình trạng hiện tại, hạn xử lý và đơn vị phụ trách (đã lược bỏ SĐT/email cá nhân)>
+[Expectations] Bảng gồm đúng 5 cột: STT | Mã thiết bị | Phòng máy | Tình trạng | Hạn xử lý. Nếu thông tin nào thiếu trong nguồn, ghi rõ "Chưa có dữ liệu" chứ tuyệt đối không tự suy diễn; giữ nguyên chính xác mọi mã số và ngày tháng.
+```
+
+**Quy trình tự kiểm tra bắt buộc (mọi đầu ra AI chỉ là bản nháp):**
+
+1. **Đối chiếu số dòng và số liệu với nguồn gốc sơ cấp:** Kiểm tra lại tổng số bản ghi, từng mã thiết bị, con số và mốc thời gian so với biên bản hoặc email gốc. AI thường có xu hướng gộp nhầm hai dòng giống nhau hoặc tự điền giá trị ước đoán vào các ô thiếu dữ liệu.
+2. **Chuẩn hóa ngay cấu trúc trên Word:** Sau khi dán bảng vào Word (hoặc chạy `Insert → Table → Convert Text to Table...`), luôn thực hiện 4 thao tác hoàn thiện: chọn `AutoFit Window` để vừa khung trang A4, căn chỉnh 9 hướng (`Align Center Left` cho chữ, `Align Center Right` cho số), thiết lập `Cell Margins`, và bật **`Repeat Header Rows`** kết hợp tắt **`Allow row to break across pages`** nếu bảng dài sang trang thứ hai.
+3. **Không dùng AI tạo bố cục Quốc hiệu bằng dấu cách:** Với Quốc hiệu – Tiêu ngữ và khu vực chữ ký, luôn tự dựng bảng `2 cột × 1 dòng` chế độ `No Border` ngay trong Word thay vì chép bố cục văn bản từ AI.
+
+---
+
 ## Tóm tắt trọng tâm bài học
 
 - **Quản lý cấu trúc tại `Table Layout`:** Dùng `Merge/Split Cells` để thiết kế đầu bảng nhiều tầng, `AutoFit Contents` rồi `AutoFit Window` để cân đối kích thước cột, và dùng phím `Backspace` khi cần xóa hẳn dòng/cột.
 - **Căn chỉnh 9 hướng & `Cell Margins`:** Không dùng `Enter` hay `Space` để căn giữa ô; hãy dùng ma trận 9 nút `Alignment` kết hợp đệm lề ô đồng bộ.
 - **Dàn trang thông minh bằng bảng `No Border`:** Luôn dùng bảng 2 cột ẩn viền cho phần Quốc hiệu – Tiêu ngữ và khu vực chữ ký cuối văn bản.
 - **Chuẩn hóa bảng nhiều trang:** Luôn bật `Repeat Header Rows` cho dòng tiêu đề đầu bảng và tắt `Allow row to break across pages` trong `Table Properties`.
+- **Ứng dụng AI `Visualize as a Table` theo khung CGSE:** Dùng AI cấu trúc hóa ghi chép thô thành bảng nháp, sau đó đối chiếu từng dòng với nguồn gốc và chuẩn hóa lại trên Word.
 
 ---
 

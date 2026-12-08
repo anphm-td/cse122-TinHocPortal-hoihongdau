@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
   <script src="../js/theme.js"></script>
+  <script src="../js/icons.js" defer></script>
   <script src="../js/store.js" defer></script>
   <script src="../js/deep-cs.js" defer></script>
   <script src="../js/auth.js" defer></script>
@@ -32,7 +33,6 @@
           <line x1="7.5" y1="3.5" x2="7.5" y2="16.5"/>
         </svg>
       </button>
-      <div id="deepcs-depth-ticker" class="cr-topbar-depth" data-only-mode="ocean" aria-label="Thước đo độ sâu hiện tại"></div>
     </div>
     <nav class="cr-nav" aria-label="Điều hướng học tập">
       <a class="cr-nav__link" href="student-dashboard.html">Tổng quan</a>
@@ -56,9 +56,10 @@
           <div class="cr-drawer__prog-track">
             <span class="cr-drawer__prog-fill" id="cr-drawer-prog-fill" style="width: 26%;"></span>
           </div>
-          <span class="cr-drawer__prog-label mono" id="cr-drawer-prog-label">26% • 8/31 bài</span>
+          <span class="cr-drawer__prog-label mono" id="cr-drawer-prog-label">22% • 8/37 bài</span>
         </div>
       </div>
+      <div id="deepcs-depth-ticker" class="cr-drawer-depth cr-topbar-depth--interactive" data-only-mode="ocean" aria-label="Thước đo độ sâu hiện tại"></div>
       <nav id="cr-curriculum-accordion" class="cr-accordion" aria-label="Danh sách 5 chương học"></nav>
       <div class="cr-drawer__foot">
         <a class="cr-drawer__back" href="student-dashboard.html">Tổng quan chương trình</a>
@@ -72,7 +73,7 @@
         <div class="cr-stage stack" style="gap: var(--sp-4);">
           <p class="page-head__eyebrow">Lộ trình học tập</p>
           <h1 class="page-title">Bạn muốn học bài nào?</h1>
-          <p class="page-sub">5 chương • 31 bài giảng • Chọn một bài để học tiếp hoặc ôn lại.</p>
+          <p class="page-sub" id="chapter-list-sub">5 chương • 37 bài giảng • Chọn một bài để học tiếp hoặc ôn lại.</p>
           <div class="field">
             <label class="field__label" for="lesson-search">Tìm bài học</label>
             <input class="field__input" id="lesson-search" type="search" placeholder="Nhập tên bài hoặc kỹ năng, ví dụ: Mail Merge">
@@ -163,6 +164,7 @@
       <div class="page-default cr-stage-wrap">
         <div class="cr-stage">
           <article class="lesson-stage">
+            <section id="lesson-beat-strip" class="beat-strip" aria-label="Tiến trình 4 bước của bài học"></section>
             <p class="lesson-breadcrumb">Chương 1 / Bài 8 / Ôn tập</p>
             <div class="lesson-head-block">
               <div class="lesson-title-row">
@@ -175,6 +177,7 @@
               <p class="video-player__caption">Video • Ôn tập Mail Merge trước kiểm tra</p>
               <p class="video-player__time">12:04</p>
             </div>
+            <section id="lesson-touch-card" class="card stack" style="gap: var(--sp-2);" hidden aria-label="Tình huống mở đầu"></section>
             <section class="reading-card" aria-label="Nội dung bài học">
               <h3>Mail Merge — tóm tắt 5 bước</h3>
               <p>Mail Merge tạo nhiều thư mời từ một mẫu văn bản và một danh sách dữ liệu trong Excel. Quy trình chuẩn gồm:</p>
@@ -187,11 +190,12 @@
               </ul>
             </section>
             <section id="lesson-interactive-lab" class="cr-lab-slot" aria-label="Thực hành tương tác"></section>
+            <section id="lesson-socratic-drawer" class="socratic-drawer" hidden aria-label="Gợi ý từng bước"></section>
             <section id="lesson-inline-check" class="cr-check-slot" aria-label="Kiểm tra nhanh và điểm dễ hiểu nhầm"></section>
-            <div class="alert alert--info">
-              <p class="alert__title">Ghi nhớ</p>
+            <section id="lesson-anchor-card" class="alert alert--info" aria-label="Chốt ý chính">
+              <p class="alert__title">Chốt ý chính</p>
               <p class="alert__text">Luôn chạy Preview Results trước khi Finish &amp; Merge — đây là thao tác thường ra trong kiểm tra cuối chương.</p>
-            </div>
+            </section>
           </article>
         </div>
 

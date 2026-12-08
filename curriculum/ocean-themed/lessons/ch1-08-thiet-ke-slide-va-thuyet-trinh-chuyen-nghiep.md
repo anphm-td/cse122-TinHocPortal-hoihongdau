@@ -67,6 +67,16 @@ Hãy chuyển đổi tư duy soạn Slide theo 3 nguyên tắc vàng:
 > [!TIP]
 > Khi cần biến một danh sách gạch đầu dòng khô khan thành sơ đồ quy trình 4 bước đẹp mắt trong 3 giây, hãy bôi đen khung văn bản → nhấp chuột phải chọn **Convert to SmartArt** (hoặc dùng nút `Align` và `Distribute Horizontally/Vertically` trong thẻ `Shape Format` để xếp các khối hộp thẳng hàng tuyệt đối).
 
+### 8.1.1. Tiêu đề hành động (`Action Title`) theo Nguyên lý Kim tự tháp `SCQA`
+
+Trong báo cáo khoa học và thuyết trình doanh nghiệp hiện đại, đừng đặt tiêu đề kiểu nhãn chung chung (*Topic Title*) như *"Số liệu khảo sát rạn san hô Quý 3"* — vì nó bắt hội đồng phải tự dò biểu đồ mới biết tình trạng tốt hay xấu. Thay vào đó, hãy viết **Tiêu đề hành động (*Action Title*)**: đúng **1 câu ngắn gọn nêu thẳng kết luận cốt lõi** của cả trang Slide (ví dụ: *"Tỷ lệ phục hồi san hô tại tầng 0–50m tăng 18% nhờ nhiệt độ nước mặt ổn định"*).
+
+Để dẫn dắt toàn bộ câu chuyện thuyết trình mạch lạc như một lộ trình sáng rõ ở mốc **200m**, hãy tổ chức dàn bài theo khung **SCQA** của **Nguyên lý Kim tự tháp (*Pyramid Principle*)**:
+- **S – Situation (Bối cảnh):** Nêu ngắn gọn hiện trạng nền tảng mà mọi người nghe đều nắm rõ.
+- **C – Complication (Vấn đề / Thách thức):** Chỉ ra biến động hoặc điểm nghẽn đang nảy sinh.
+- **Q – Question (Câu hỏi trọng tâm):** Câu hỏi quyết định cần trả lời (*"Giải pháp nào giúp nâng tỷ lệ phục hồi rạn san hô vượt 85%?"*).
+- **A – Answer (Kết luận / Giải pháp đặt lên đầu):** Đưa thẳng kết luận cốt lõi lên trước, sau đó dùng các trang Slide tiếp theo (mỗi trang mang 1 *Action Title* rõ ràng) để chứng minh bằng số liệu khảo sát!
+
 ---
 
 ## 8.2. Đồng bộ toàn bộ bài chiếu bằng Slide Master
@@ -106,6 +116,14 @@ Một trang chiếu dễ đọc ở khoảng cách 10 mét trong phòng họp c�
 > [!WARNING]
 > Tuyệt đối tránh 3 "cặp màu thảm họa" gây chói và mù chữ trên máy chiếu: (1) Chữ vàng nhạt đặt trên nền trắng, (2) Chữ đỏ tươi đặt trên nền xanh dương đậm hoặc xanh lá, và (3) Đặt chữ trực tiếp đè lên ảnh chụp rạn san hô nhiều chi tiết sặc sỡ mà không có lớp phủ tối mờ (*Semi-transparent Dark Overlay* độ trong suốt `40%–60%`) lót ở giữa!
 
+### 8.3.1. Tiêu chuẩn Khả năng tiếp cận (`IC3 GS6 Accessibility`)
+
+Một bài thuyết trình đạt chuẩn quốc tế (**IC3 GS6** và chuẩn tiếp cận số **WCAG**) cần đảm bảo mọi khán giả — bao gồm người thị lực yếu, người mù màu hoặc người ngồi cuối hội trường — đều tiếp nhận trọn vẹn nội dung:
+- **Tỷ lệ tương phản màu (*Contrast Ratio*):** Đạt tối thiểu **`4.5:1`** cho văn bản thường và **`3:1`** cho tiêu đề chữ lớn (`>= 18 pt` đậm). Không chỉ dựa vào màu đỏ/xanh lá để báo trạng thái an toàn hay cảnh báo; hãy kèm nhãn chữ hoặc ký hiệu hình dạng rõ ràng.
+- **Cỡ chữ & phông chữ dễ đọc:** Giữ nội dung chính từ **`20–24 pt`** (tuyệt đối không dưới `18 pt`) với phông không chân (*Sans-serif*) rõ nét.
+- **Văn bản thay thế (`Alt Text`):** Với mọi ảnh chụp mẫu vật, sơ đồ trạm đo và biểu đồ quan trọng, nhấp chuột phải chọn **`View Alt Text...`** rồi viết 1–2 câu mô tả nội dung cốt lõi cho trình đọc màn hình (*Screen Reader*); với họa tiết trang trí thuần túy thì tích chọn **`Mark as decorative`**.
+- **Kiểm tra tự động trước khi xuất bản:** Vào thẻ **`Review` → `Check Accessibility`** (*Accessibility Checker*) để PowerPoint tự phát hiện lỗi thiếu tiêu đề Slide, thiếu `Alt Text`, sai thứ tự đọc (*Reading Order*) hoặc độ tương phản chưa đạt.
+
 ---
 
 ## 8.4. Hiệu ứng Morph tiết chế & Làm chủ sân khấu với Presenter View
@@ -130,16 +148,60 @@ Khi cắm cáp HDMI vào máy chiếu, hãy vào thẻ **Slide Show** → đánh
 | **`Ctrl + P`** / **`Ctrl + L`** | Biến con trỏ chuột thành **Bút vẽ (`Pen`)** hoặc **Đèn chỉ Laser đỏ (`Laser Pointer`)** trực tiếp trên màn chiếu; nhấn `Ctrl + A` trả về mũi tên |
 
 > [!IMPORTANT]
-> Trước khi mang bài thuyết trình sang máy tính của hội trường (có thể thiếu phông chữ đặc biệt của máy bạn làm chữ tiếng Việt bị lỗi ô vuông!), hãy thực hiện 2 biện pháp bảo hiểm: (1) Vào `File → Options → Save` → tích chọn **`Embed fonts in the file`** (nhúng phông chữ theo file `.pptx`), và (2) luôn xuất sẵn 1 bản dự phòng **`.pdf`** phòng trường hợp máy hội trường dùng phiên bản Office quá cũ!
+> Trước khi mang bài thuyết trình sang máy tính của hội trường (có thể thiếu phông chữ đặc biệt của máy bạn làm chữ tiếng Việt bị lỗi ô vuông!) hoặc gửi qua email, hãy thực hiện đủ 3 biện pháp bảo hiểm:
+> 1. **Nhúng phông chữ (`Embed Fonts`):** Vào `File → Options → Save` → tích chọn **`Embed fonts in the file`**.
+> 2. **Nén ảnh tối ưu dung lượng (`Compress Pictures`):** Nếu bài chiếu chứa nhiều ảnh chụp khảo sát độ phân giải cao làm file nặng `50–150 MB` (không gửi được email và gây giật lag khi chạy `Morph`), hãy chọn 1 ảnh bất kỳ → thẻ **`Picture Format`** → **`Compress Pictures`** → **bỏ tích** *Apply only to this picture* (nén đồng loạt mọi ảnh trong bài), tích chọn *Delete cropped areas of pictures*, chọn độ phân giải **`HD (330 ppi)`** hoặc **`Web (150 ppi)`** → `OK` (giảm 70–85% dung lượng mà vẫn sắc nét trên máy chiếu Full HD!).
+> 3. **Xuất sẵn bản dự phòng `.pdf`:** Phòng trường hợp máy hội trường dùng phiên bản Office quá cũ hoặc lỗi phông hệ thống.
+
+---
+
+## 8.5. Kể chuyện dữ liệu (`Highlight & De-emphasize`) và Chèn biểu đồ Excel an toàn
+
+### 8.5.1. Kỹ thuật `Highlight & De-emphasize` khi đưa biểu đồ lên Slide
+Giống như luồng sáng ở độ sâu **200m** chiếu rọi đúng một chủ thể giữa phông nền tĩnh lặng, thay vì để biểu đồ 7 màu sặc sỡ tranh chấp điểm nhìn, hãy dẫn mắt khán giả trong 3 giây bằng kỹ thuật **Nhấn mạnh & Làm dịu (*Highlight & De-emphasize*)**:
+1. **Làm dịu (*De-emphasize*):** Đổi toàn bộ các cột hoặc đường nền không phải tâm điểm sang màu **xám trung tính nhạt** (`#CBD5E1` hoặc `#94A3B8`) và làm mờ đường lưới *Gridlines*.
+2. **Nhấn mạnh (*Highlight*):** Tô duy nhất **1 màu nhấn nổi bật** (`#0EA5E9` hoặc cam nhấn `#F97316`) cho đúng cột/chuỗi số liệu chứng minh trực tiếp cho **Action Title** ở đầu trang, kèm 1 hộp chú thích ngắn (*Callout*) ghi con số biến động ngay tại điểm nhấn.
+
+### 8.5.2. Chèn biểu đồ từ Excel: `Linked` vs. `Embedded` vs. `Picture` (Cảnh báo bảo mật!)
+
+Khi sao chép biểu đồ từ Excel sang PowerPoint (`Ctrl + C` → nhấp chuột phải chọn *Paste Options*), chọn sai chế độ dán không chỉ làm lệch trục mà còn có thể gây **rò rỉ dữ liệu nguồn nghiêm trọng**:
+
+| Chế độ dán (`Paste Options`) | Cơ chế hoạt động | Khi nào nên dùng & Cảnh báo rủi ro |
+| :--- | :--- | :--- |
+| **1. `Embed Workbook`** *(Nhúng tệp Excel)* | Đóng gói **TOÀN BỘ tệp Excel gốc** (kể cả **mọi Sheet ẩn**, bảng kinh phí nội bộ, danh sách nhân sự hay dữ liệu thô nhạy cảm!) vào bên trong file `.pptx`. | **RỦI RO BẢO MẬT CAO:** Người nhận chỉ cần nhấp chuột phải vào biểu đồ → *Edit Data in Excel* là mở xem được toàn bộ các Sheet khác trong workbook gốc! Đồng thời làm file `.pptx` nặng lên đáng kể. Tránh dùng khi gửi ra ngoài đơn vị. |
+| **2. `Link Data`** *(Liên kết dữ liệu)* | Biểu đồ đọc động từ tệp `.xlsx` gốc; sửa số bên Excel thì biểu đồ PowerPoint tự cập nhật theo. | Rất tiện cho **báo cáo định kỳ nội bộ** lưu cùng thư mục chia sẻ / SharePoint, nhưng sẽ **vỡ liên kết** nếu gửi file `.pptx` độc lập sang máy khác. |
+| **3. `Picture` (Ảnh PNG / SVG)** | Chuyển biểu đồ thành ảnh tĩnh sắc nét, tách hoàn toàn khỏi file Excel nguồn. | **AN TOÀN TUYỆT ĐỐI 100%** khi gửi đối tác, hội đồng bên ngoài hoặc nộp bài — không bao giờ rò rỉ dữ liệu nguồn và không bị lỗi phông/lệch trục. |
+
+---
+
+## 8.6. Ứng dụng AI hỗ trợ nhanh và cách tự kiểm tra
+
+Tại cột mốc **200m** khép lại **Tầng Mặt Trời**, bạn có thể kết hợp AI (ChatGPT, Claude, Gemini hoặc Microsoft Copilot) theo **khung đặt lệnh 4 phần CGSE** để chuyển báo cáo khảo sát thành **dàn ý Slide theo khung SCQA + Action Title**, tinh gọn chữ theo quy tắc `1 – 6 – 6`, viết *Speaker Notes* và chạy bước **đối chiếu con số (*number fact-check*)**.
+
+**Ví dụ Prompt mẫu theo khung CGSE (tạo dàn ý SCQA, Action Title & kiểm chứng số liệu):**
+
+```text
+[Context] Tôi cần xây dựng bài thuyết trình 8 trang PowerPoint (16:9, trình bày trong 7 phút) tổng kết kết quả khảo sát hệ sinh thái Tầng Mặt Trời (0-200m) tại Trạm Côn Đảo.
+[Goal] Dựa trên tóm tắt số liệu dưới đây, hãy (1) cấu trúc mạch 8 Slide theo khung SCQA, (2) viết sẵn Action Title 1 câu nêu thẳng kết luận cho từng trang kèm tối đa 4 ý ngắn (<= 8 từ/ý) theo quy tắc 1-6-6, (3) gợi ý điểm nhấn Highlight & De-emphasize cho Slide biểu đồ, và (4) lập bảng kiểm chứng (Fact-check Table) liệt kê mọi con số đã dùng kèm dòng nguồn tương ứng.
+[Source] <Dán 10-15 dòng số liệu tổng hợp đã ẩn danh từ báo cáo/Excel gốc, ghi rõ đơn vị đo và mốc thời gian>
+[Expectations] Không viết đoạn văn dài lên phần thân Slide (đưa phần diễn giải vào mục Speaker Notes riêng); giữ nguyên chính xác 100% mọi con số và tỷ lệ phần trăm từ nguồn, tuyệt đối không tự suy diễn hay nội suy số mới.
+```
+
+**Quy trình tự kiểm tra bắt buộc (mọi đầu ra AI chỉ là bản nháp):**
+
+1. **Fact-check từng con số với nguồn gốc sơ cấp:** Đối chiếu từng phần trăm, độ sâu, nhiệt độ, đơn vị tính và mốc thời gian trên cả *Action Title*, biểu đồ lẫn *Speaker Notes* với bảng Excel/báo cáo gốc. AI rất dễ làm tròn sai hoặc đảo nhãn giữa các trạm đo khi tóm tắt.
+2. **Kiểm tra thiết kế & khả năng tiếp cận (`Accessibility`):** Chạy `Review → Check Accessibility` để bổ sung `Alt Text` và khắc phục lỗi tương phản; đảm bảo mọi chữ thân bài `>= 18–20 pt` và đã áp dụng `Highlight & De-emphasize` trên biểu đồ.
+3. **Kiểm tra bảo mật & đóng gói trước giờ lên sân khấu:** Xác nhận các biểu đồ gửi ra ngoài đã dán dạng `Picture` (không dùng `Embed Workbook` làm lộ file Excel gốc), chạy **`Compress Pictures`**, bật **`Embed fonts in the file`** và xuất kèm 1 bản **`.pdf`** dự phòng.
 
 ---
 
 ## Tóm tắt nhanh tại trạm lặn
 
-- **Tinh gọn nội dung theo quy tắc `1 – 6 – 6`:** Khung hình `16:9`, mỗi trang 1 thông điệp, chữ không nhỏ hơn `18–20 pt`, biến câu văn dài thành từ khóa, sơ đồ `SmartArt` và con số lớn.
+- **Tinh gọn nội dung theo `1 – 6 – 6` & `SCQA Action Title`:** Khung hình `16:9`, mỗi trang 1 *Action Title* nêu thẳng kết luận, chữ không nhỏ hơn `18–20 pt`, biến câu dài thành từ khóa, sơ đồ và con số lớn.
 - **Thiết kế từ gốc với `Slide Master`:** Đặt logo, phông chữ, bảng màu và số trang trên bản Master trên cùng trước khi soạn nội dung để đồng bộ 100% các trang chiếu.
-- **Đảm bảo độ tương phản cao:** Luôn đặt chữ sáng trên nền tối hoặc chữ tối trên nền sáng; chèn lớp phủ mờ (*Overlay*) khi đặt chữ lên ảnh chụp thực tế.
-- **Tự tin làm chủ sân khấu:** Tận dụng chuyển cảnh `Morph` tinh tế, bật `Presenter View` để theo dõi thời gian & trang kế tiếp, nhớ nhúng Font (`Embed fonts`) trước khi đi bảo vệ.
+- **Độ tương phản, `IC3 GS6 Accessibility` & `Highlight & De-emphasize`:** Đảm bảo tỷ lệ tương phản cao (`>= 4.5:1`), bổ sung `Alt Text` qua `Check Accessibility`, làm dịu chuỗi nền màu xám và chỉ nhấn 1 màu chủ đạo cho dữ liệu trọng tâm.
+- **Bảo mật & đóng gói chuyên nghiệp:** Phân biệt `Linked` / `Embedded` / `Picture` để tránh lộ toàn bộ file Excel gốc khi nhúng biểu đồ; chạy `Compress Pictures`, nhúng phông (`Embed fonts`), tập bằng `Presenter View` và luôn xuất thêm bản PDF.
+- **Dùng AI dựng khung SCQA & kiểm chứng số liệu theo khung CGSE:** Coi dàn ý AI là bản nháp, bắt buộc *fact-check* lại 100% con số trên Slide và biểu đồ đối chiếu với nguồn gốc sơ cấp.
 
 ---
 

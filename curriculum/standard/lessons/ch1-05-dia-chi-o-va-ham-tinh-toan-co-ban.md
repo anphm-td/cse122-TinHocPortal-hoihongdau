@@ -119,12 +119,34 @@ Khi công thức gặp sự cố, Excel không trả kết quả sai âm thầm 
 
 ---
 
+## 5.5. Ứng dụng AI hỗ trợ nhanh và cách tự kiểm tra
+
+Khi tiếp quản một bảng tính Excel có sẵn từ đồng nghiệp hoặc gặp công thức báo lỗi `#VALUE!`, `#DIV/0!`, `#NAME?`, kỹ thuật **`Explain this formula`** (nhờ AI giải phẫu từng thành phần công thức) theo **khung đặt lệnh 4 phần CGSE** (*Context – Goal – Source – Expectations*) sẽ giúp bạn tìm ra gốc rễ lỗi trong vài chục giây thay vì đoán mò.
+
+**Ví dụ Prompt mẫu theo khung CGSE (`Explain this formula` & sửa lỗi trôi địa chỉ):**
+
+```text
+[Context] Tôi đang lập bảng tính học phí và điểm tổng kết trên Microsoft Excel (máy tôi ngăn cách đối số bằng dấu phẩy ","). Khi kéo công thức xuống các dòng dưới thì xuất hiện lỗi #VALUE! và #DIV/0!.
+[Goal] Hãy thực hiện "Explain this formula": giải thích từng thành phần trong công thức gốc, chỉ rõ nguyên nhân gây lỗi khi kéo Fill Handle và đề xuất công thức đã sửa kèm hàm ROUND làm tròn 1 chữ số thập phân.
+[Source] Cấu trúc bảng (không gửi tên/MSSV thật): Ô C2=0.2, D2=0.3, E2=0.5 (dòng hệ số); dòng 5 trở đi là dữ liệu sinh viên với C5=Điểm QT, D5=Điểm TH, E5=Điểm CK (một số ô ghi "Vắng"). Công thức lỗi hiện tại ở F5: =(C5*C2+D5*D2+E5*E2)/COUNT(C5:E5).
+[Expectations] Trình bày theo 3 phần: (1) Giải thích từng mảnh công thức, (2) Nguyên nhân gốc rễ lỗi địa chỉ và kiểu dữ liệu, (3) Công thức hoàn chỉnh đặt tại F5 để kéo xuống F35 an toàn. Dùng dấu phẩy "," ngăn cách đối số.
+```
+
+**Quy trình tự kiểm tra bắt buộc (mọi đầu ra AI chỉ là bản nháp):**
+
+1. **Kiểm tra dấu ngăn cách đối số theo vùng máy tính:** AI thường mặc định trả công thức dùng dấu phẩy `,`; nếu Excel trên máy bạn dùng chuẩn dấu chấm phẩy `;`, hãy đổi lại toàn bộ dấu ngăn cách trước khi nhấn `Enter`.
+2. **Kiểm tra địa chỉ ô và dấu khóa `$`:** Nhấp vào thanh công thức (*Formula Bar*) để nhìn các khung màu Excel tô trên bảng tính, xác nhận công thức trỏ đúng ô hệ số (`$C$2`, `$D$2`, `$E$2`) và kéo thử xuống 3 dòng để chắc chắn không bị trôi địa chỉ.
+3. **Tính tay kiểm chứng trên nguồn gốc sơ cấp:** Luôn bấm máy tính tay đối chiếu ít nhất 2 dòng (1 dòng bình thường và 1 dòng biên có giá trị `0`, ô trống hoặc chữ `"Vắng"`) với quy chế tính điểm/biểu phí gốc — tuyệt đối không tin kết quả AI nếu chưa kiểm thử thực tế ngay trong Excel.
+
+---
+
 ## Tóm tắt trọng tâm bài học
 
 - **Quan sát căn lề tự động trước khi tính:** Số và Ngày tháng mặc định căn phải; Văn bản mặc định căn trái.
 - **Khóa địa chỉ bằng phím `F4` (hoặc `Fn + F4`):** Dùng tương đối (`A2`) cho dữ liệu chạy theo dòng, tuyệt đối (`$E$1`) cho ô hằng số/vùng bảng cố định, và hỗn hợp (`$A2`, `B$1`) cho bảng tính ma trận 2 chiều.
 - **Chọn đúng hàm đếm và làm tròn:** `COUNT` chỉ đếm ô số, `COUNTA` đếm mọi ô có nội dung, và luôn dùng `ROUND(biểu_thức, n)` khi cần làm tròn giá trị thực cho điểm số và tiền tệ.
 - **Đọc vị nhanh mã lỗi:** `#####` là hẹp cột, `#VALUE!` là lẫn chữ vào phép tính, `#DIV/0!` là chia cho 0, còn `#NAME?` là sai tên hàm hoặc quên ngoặc kép.
+- **Giải mã công thức nhanh với AI (`Explain this formula` theo CGSE):** Coi công thức AI gợi ý là bản nháp, kiểm tra dấu `,`/`;`, soi khung màu địa chỉ trên *Formula Bar* và tính tay đối chiếu nguồn gốc trên ít nhất 2 dòng mẫu.
 
 ---
 

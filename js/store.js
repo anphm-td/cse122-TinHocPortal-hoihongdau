@@ -616,7 +616,23 @@
       el.textContent = unread > 0 ? unread + " thông báo" : "0 thông báo";
     });
     document.querySelectorAll('.account-menu a[href="notifications.html"], .hub-tabs a[href="notifications.html"]').forEach(function (el) {
-      el.textContent = "Thông báo (" + unread + " chưa đọc)";
+      var labelText = unread > 0 ? ("Thông báo (" + unread + " chưa đọc)") : "Thông báo";
+      var labelEl = el.querySelector(".account-menu__label");
+      if (labelEl) {
+        labelEl.textContent = labelText;
+        return;
+      }
+      var iconEl = el.querySelector(".account-menu__icon");
+      if (iconEl) {
+        el.innerHTML = "";
+        el.appendChild(iconEl);
+        var sp = document.createElement("span");
+        sp.className = "account-menu__label";
+        sp.textContent = labelText;
+        el.appendChild(sp);
+      } else {
+        el.textContent = labelText;
+      }
     });
   }
 

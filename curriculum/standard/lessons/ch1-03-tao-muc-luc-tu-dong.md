@@ -126,12 +126,58 @@ Mục lục trong Word không tự nhảy tức thời từng giây khi bạn g�
 
 ---
 
+## 3.5. Chú thích tự động (Caption), Tham chiếu chéo (Cross-reference), Danh mục Hình/Bảng và Xuất sang PowerPoint bằng AI
+
+Trong báo cáo thực tập, khóa luận tốt nghiệp hay hồ sơ đề xuất doanh nghiệp, ngoài Mục lục chính, người viết luôn phải đánh số và liệt kê hàng chục hình ảnh, sơ đồ và bảng số liệu. Nếu gõ tay *"Bảng 2.1"* hoặc *"như trình bày ở Hình 3.2"*, chỉ cần chèn thêm một bảng ở Chương 1 là toàn bộ số thứ tự phía sau bị sai dây chuyền.
+
+### 3.5.1. Gắn nhãn tự động (`Insert Caption`), Tham chiếu chéo (`Cross-reference`) và Danh mục Hình/Bảng
+
+| Công cụ tại thẻ `References` | Thao tác chuẩn trên Word | Lợi ích thực tế khi biên tập báo cáo dài |
+| :--- | :--- | :--- |
+| **1. `Insert Caption`** *(Chú thích tự động)* | Chọn hình hoặc bảng → `References → Insert Caption` → chọn nhãn (`New Label...` để tạo nhãn tiếng Việt **`Hình`** hoặc **`Bảng`**) → chọn vị trí (*Above selected item* cho **Bảng**, *Below selected item* cho **Hình**) → gõ tên mô tả → `OK`. Có thể bấm `Numbering...` và tích *Include chapter number* để tự sinh dạng `Hình 1.1`, `Bảng 2.3`. | Tự động đánh lại số thứ tự toàn bộ hình/bảng phía sau mỗi khi bạn chèn thêm hoặc xóa bớt một đối tượng ở giữa bài. |
+| **2. `Cross-reference`** *(Tham chiếu chéo động)* | Đặt con trỏ trong đoạn văn bản (ví dụ sau chữ *"như minh họa tại "*) → `References → Cross-reference` → chọn *Reference type* là `Hình` hoặc `Bảng`, mục *Insert reference to* chọn **`Only label and number`** → chọn đúng đối tượng → `Insert`. | Chèn tham chiếu động (`Hình 2.3`) liên kết trực tiếp tới nhãn gốc; không bao giờ bị lệch số giữa lời văn và hình minh họa. |
+| **3. `Insert Table of Figures`** *(Danh mục Hình ảnh / Bảng biểu)* | Đặt con trỏ tại trang trống sau Mục lục (Section 2) → `References → Insert Table of Figures` → tại *Caption label* chọn **`Hình`** (để tạo *Danh mục Hình ảnh*) hoặc **`Bảng`** (để tạo *Danh mục Bảng biểu*) → `OK`. | Khởi tạo tức thì Danh mục Hình ảnh và Danh mục Bảng biểu kèm đường chấm dẫn tới đúng số trang chỉ trong 5 giây. |
+
+> [!TIP]
+> Trước khi xuất PDF nộp báo cáo, hãy nhấn **`Ctrl + A`** (chọn toàn bộ tài liệu) rồi nhấn **`F9`** (trên laptop là `Fn + F9`) để buộc Word cập nhật đồng loạt **Mục lục**, **Danh mục Hình/Bảng**, toàn bộ số thứ tự **Caption** và mọi liên kết **Cross-reference** trong cùng một thao tác!
+
+### 3.5.2. Vì sao Heading Styles chuẩn giúp AI chuyển báo cáo Word thành dàn ý PowerPoint?
+
+Trong môi trường làm việc hiện đại, cấu trúc `Heading 1 / Heading 2 / Heading 3` không chỉ phục vụ Mục lục mà còn đóng vai trò là **siêu dữ liệu ngữ nghĩa (*semantic outline*)** để các công cụ AI đọc hiểu trực tiếp kiến trúc tài liệu:
+
+- **Microsoft 365 Copilot (`Create a presentation from file`) & Word for the Web (`File → Export → Export to PowerPoint presentation`):** Công cụ sẽ tự động ánh xạ `Heading 1` thành **Trang chuyển chương (Section Slide)**, `Heading 2` thành **Tiêu đề từng Slide nội dung**, và các mục `Heading 3` hoặc đoạn văn bên dưới thành **các ý tóm tắt chính trên Slide**.
+- **ChatGPT / Claude / Gemini:** Khi bạn tải file `.docx` có gắn Heading chuẩn (thay vì bôi đậm chữ thủ công ở style `Normal`), AI nhận diện chính xác ranh giới giữa từng chương, từng luận điểm và phần kết luận, nhờ đó chuyển đổi báo cáo 30 trang thành dàn ý thuyết trình 10–12 Slide mạch lạc mà không trộn lẫn số liệu giữa các mục.
+
+---
+
+## 3.6. Ứng dụng AI hỗ trợ nhanh và cách tự kiểm tra
+
+Bạn có thể tận dụng AI theo **khung đặt lệnh 4 thành phần CGSE** (*Context – Goal – Source – Expectations*) để kiểm tra tính nhất quán của hệ thống đề mục trước khi gắn Style, hoặc chuyển nhanh cấu trúc Heading của báo cáo Word sang dàn ý bài thuyết trình PowerPoint.
+
+**Ví dụ Prompt mẫu theo khung CGSE (kiểm tra cấu trúc Heading & chuyển sang dàn ý PowerPoint):**
+
+```text
+[Context] Tôi đã hoàn thiện báo cáo thực tập dài 25 trang trên Microsoft Word có gắn đầy đủ Heading 1, Heading 2 và Heading 3, chuẩn bị trình bày bảo vệ trong 10 phút trước hội đồng.
+[Goal] Dựa trên cây đề mục dưới đây, hãy (1) rà soát xem cấp phân mục nào bị trùng lặp hoặc không song song ngữ pháp, và (2) đề xuất dàn ý 10 Slide PowerPoint ánh xạ trực tiếp từ các Heading hiện có.
+[Source] <Dán danh sách đề mục trích từ Mục lục hoặc Navigation Pane (đã ẩn tên đơn vị/thông tin nội bộ nhạy cảm)>
+[Expectations] Chia rõ 2 phần: Bảng đề xuất chỉnh sửa Heading (tối đa 3 cấp) và Bảng ánh xạ Slide (Số Slide | Heading nguồn | Ý chính tối đa 3 gạch đầu dòng). Không tự sáng tác số liệu hoặc chương mục mới không có trong báo cáo gốc.
+```
+
+**Quy trình tự kiểm tra bắt buộc (mọi đầu ra AI chỉ là bản nháp):**
+
+1. **Kiểm tra cấu trúc trực tiếp trên `Navigation Pane`:** Mở `View → Navigation Pane → Headings` để xác nhận từng dòng tiêu đề đã được gắn đúng cấp `Heading 1 / 2 / 3` (không có đoạn văn thường nào lọt vào cây mục lục và dòng chữ `MỤC LỤC` không bị dính `Heading 1`).
+2. **Cập nhật toàn bộ trường tự động:** Nhấn **`Ctrl + A`** rồi **`F9`** (chọn *Update entire table* cho Mục lục và Danh mục Hình/Bảng), sau đó kiểm tra lại trực quan xem có lỗi `Error! Reference source not found.` ở bất kỳ `Cross-reference` nào hay không.
+3. **Đối chiếu nguồn gốc sơ cấp trước khi tạo Slide:** Rà soát từng đề mục và kết luận trong dàn ý AI gợi ý với báo cáo Word gốc; tuyệt đối không giữ lại các luận điểm hoặc con số mà AI tự tóm tắt sai lệch so với chương mục thực tế.
+
+---
+
 ## Tóm tắt trọng tâm bài học
 
-- **Heading Styles là nền móng bắt buộc:** Chỉ những dòng được gắn `Heading 1, 2, 3` (hoặc cấp Outline tương ứng) mới được Word tự động trích xuất vào bảng Mục lục và `Navigation Pane`.
+- **Heading Styles là nền móng bắt buộc:** Chỉ những dòng được gắn `Heading 1, 2, 3` (hoặc cấp Outline tương ứng) mới được Word tự động trích xuất vào bảng Mục lục, `Navigation Pane` và giúp công cụ AI nhận diện cấu trúc khi chuyển báo cáo sang PowerPoint.
 - **Tùy biến qua `Modify Style`:** Nhấp chuột phải vào Style trên thanh `Home` → `Modify` để đồng bộ phông chữ, màu sắc và khoảng cách cho toàn bộ tiêu đề cùng cấp trong cả cuốn báo cáo.
 - **`Page Break` khác hẳn `Section Break`:** Dùng `Ctrl + Enter` để sang trang bình thường; dùng `Layout → Breaks → Next Page` kết hợp tắt **`Link to Previous`** khi cần tách số trang hoặc xoay ngang 1 trang bảng biểu lẻ.
-- **Luôn nhấn `Update Table` trước khi xuất bản:** Kiểm tra lại toàn bộ mục lục bằng `Update entire table` ngay trước khi lưu file PDF nộp báo cáo.
+- **Quản trị hình/bảng chuyên nghiệp:** Dùng `Insert Caption`, `Cross-reference` và `Insert Table of Figures`, sau đó nhấn `Ctrl + A` rồi `F9` để cập nhật đồng bộ toàn bộ Mục lục, Danh mục và tham chiếu chéo trước khi xuất PDF.
+- **Dùng AI theo khung CGSE để rà soát đề mục và tạo dàn ý Slide:** Luôn coi kết quả AI là bản nháp cần kiểm chứng lại trên `Navigation Pane` và đối chiếu trực tiếp với báo cáo gốc.
 
 ---
 

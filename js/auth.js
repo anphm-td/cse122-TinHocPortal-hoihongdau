@@ -572,6 +572,9 @@
       nav.innerHTML = items.map(function (it) {
         return '<a class="nav-item" href="' + it.href + '"><span class="nav-item__dot"></span><span class="nav-item__label">' + it.label + "</span></a>";
       }).join("");
+      if (window.THPIcons && typeof window.THPIcons.applyShellIcons === "function") {
+        window.THPIcons.applyShellIcons(nav.parentElement || document);
+      }
     }
 
     var helpLink = document.querySelector('.account-menu a[href$="-account.html"]');
@@ -598,6 +601,38 @@
       var metas = accMenu.querySelectorAll(".account-menu__meta");
       if (metas[0]) metas[0].textContent = meta.label + " • " + (user.unit || "CSE122");
       if (metas[1]) metas[1].textContent = user.email;
+
+      if (!accMenu.querySelector('a[href="notifications.html"]')) {
+        var notifLink = document.createElement("a");
+        notifLink.className = "account-menu__item";
+        notifLink.href = "notifications.html";
+        if (window.THPIcons && typeof window.THPIcons.svg === "function") {
+          var iconSpan = document.createElement("span");
+          iconSpan.className = "account-menu__icon";
+          iconSpan.setAttribute("aria-hidden", "true");
+          iconSpan.innerHTML = window.THPIcons.svg("bell", { size: 18, strokeWidth: 1.5, className: "thp-icon--menu" });
+          notifLink.appendChild(iconSpan);
+        }
+        var labelSpan = document.createElement("span");
+        labelSpan.className = "account-menu__label";
+        labelSpan.textContent = "Thông báo";
+        notifLink.appendChild(labelSpan);
+
+        var settingsAnchor = accMenu.querySelector('a[href="settings.html"]');
+        if (settingsAnchor && settingsAnchor.nextSibling) {
+          accMenu.insertBefore(notifLink, settingsAnchor.nextSibling);
+        } else {
+          var helpAnchor = accMenu.querySelector('a[href$="-account.html"]');
+          if (helpAnchor) {
+            accMenu.insertBefore(notifLink, helpAnchor);
+          } else {
+            accMenu.appendChild(notifLink);
+          }
+        }
+      }
+      if (window.THPStore && typeof window.THPStore.syncUnreadBadges === "function") {
+        window.THPStore.syncUnreadBadges();
+      }
     }
 
     var logoutModal = document.querySelector("#logout-confirm");

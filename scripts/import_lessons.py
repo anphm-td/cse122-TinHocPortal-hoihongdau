@@ -35,13 +35,31 @@ DEEP_CS_META_PATH = CURRICULUM_ROOT / "deep-cs-metadata.json"
 
 EXPECTED_CHAPTER_IDS = ("ch1", "ch2", "ch3", "ch4", "ch5")
 EXPECTED_EXEMPTION_CHAPTER_IDS = ("ch2", "ch3", "ch4", "ch5")
-EXPECTED_LESSONS_PER_CHAPTER = {"ch1": 8, "ch2": 6, "ch3": 6, "ch4": 5, "ch5": 6}
-EXPECTED_PRACTICES_PER_CHAPTER = {"ch1": 7, "ch2": 3, "ch3": 3, "ch4": 2, "ch5": 3}
+EXPECTED_LESSONS_PER_CHAPTER = {"ch1": 12, "ch2": 6, "ch3": 7, "ch4": 6, "ch5": 6}
+EXPECTED_PRACTICES_PER_CHAPTER = {"ch1": 11, "ch2": 3, "ch3": 4, "ch4": 3, "ch5": 3}
+EXPECTED_STATION_COUNT = 17
 VALID_OPTION_KEYS = ("A", "B", "C", "D")
 VALID_DEPTH_ZONES = ("Z1", "Z2", "Z3", "Z4")
 VALID_SCHULTE_LEVELS = ("Atoms", "Blocks", "Relations", "Macro Structure")
 VALID_PRIMM_STAGES = ("Pre-code", "Predict-Run-Investigate", "Modify-Make", "System Transfer")
 EXPECTED_RECALL_DAYS = [1, 3, 7, 21]
+
+# Match Unicode emojis and icon symbols while preserving legitimate math symbols
+# (e.g. U+2308..U+230B ceiling/floor, U+2200..U+22FF math operators), arrows
+# (U+2190..U+21FF), circled beat digits (U+2460..U+2463), and box-drawing chars.
+ICON_EMOJI_PATTERN: re.Pattern[str] = re.compile(
+    "["
+    "\U0001F000-\U0001FAFF"  # Supplementary-plane emojis & pictographs
+    "\u2600-\u27BF"          # Misc Symbols & Dingbats
+    "\u231A-\u231B"          # Watch / Hourglass
+    "\u23E9-\u23FA"          # Media / clock / record icons (keeps U+2308..U+230B)
+    "\u25A0-\u25FF"          # Geometric icon shapes (e.g. U+25B6 play triangle)
+    "\u2B05-\u2B55"          # Misc icon arrows / stars / circles
+    "\uFE0E-\uFE0F"          # Variation selectors
+    "\u200D"                 # Zero Width Joiner
+    "\u20E3"                 # Combining enclosing keycap
+    "]"
+)
 
 OCEAN_ONLY_CHAPTER_KEYS = (
     "oceanZone",
@@ -117,14 +135,14 @@ DEFAULT_CHAPTERS: list[dict[str, Any]] = [
         "creature": "Cá Mập Trắng Lớn",
         "oceanZone": "TẦNG 0–200m • CÁ MẬP TRẮNG LỚN",
         "csLayer": "Tầng Ứng dụng (Application Layer)",
-        "pedagogicalBridge": "Nơi ánh sáng và người dùng gặp nhau trực tiếp: soạn thảo, bảng tính và thuyết trình ở tầng ứng dụng bề mặt.",
-        "keyConcepts": ["Word Styles, TOC & Mail Merge", "Excel Hàm, VLOOKUP & Pivot Table", "PowerPoint Slide Master"],
+        "pedagogicalBridge": "Nơi ánh sáng và người dùng gặp nhau trực tiếp: soạn thảo cộng tác & PDF, bảng tính hiện đại/Power Query/Dashboard, thuyết trình và ứng dụng AI văn phòng có kiểm chứng.",
+        "keyConcepts": ["Word Styles, Biểu mẫu & PDF", "Excel Làm sạch, XLOOKUP & Power Query", "PowerPoint Slide Master & AI Văn phòng"],
         "accent": "sky",
-        "practiceCount": 7,
+        "practiceCount": 11,
         "unlockedByDefault": True,
         "quizId": "quiz-ch1",
         "gatePassScore": 7,
-        "lessonCount": 0,
+        "lessonCount": 12,
         "publishedCount": 0,
     },
     {
@@ -147,7 +165,7 @@ DEFAULT_CHAPTERS: list[dict[str, Any]] = [
         "unlockedByDefault": False,
         "quizId": "quiz-ch2",
         "gatePassScore": 7,
-        "lessonCount": 0,
+        "lessonCount": 6,
         "publishedCount": 0,
     },
     {
@@ -163,14 +181,14 @@ DEFAULT_CHAPTERS: list[dict[str, Any]] = [
         "creature": "Cá Cần Câu Vực Sâu",
         "oceanZone": "TẦNG 1.000–4.000m • CÁ CẦN CÂU VỰC SÂU",
         "csLayer": "Tầng Mạng & Internet (Network Layer)",
-        "pedagogicalBridge": "Như hệ thống cáp quang ngầm xuyên đại dương: giải thích gói tin, địa chỉ IP, DNS, giải phẫu URL và giao thức web toàn cầu.",
-        "keyConcepts": ["TCP/IP, IPv4/IPv6 & Chẩn đoán mạng", "DNS, Giải phẫu URL & HTTP/HTTPS", "DevTools & Dịch vụ Đám mây"],
+        "pedagogicalBridge": "Như hệ thống cáp quang ngầm xuyên đại dương: giải thích gói tin, địa chỉ IP, DNS, giao thức web toàn cầu, đám mây và vận hành công sở số chuyên nghiệp.",
+        "keyConcepts": ["TCP/IP, IPv4/IPv6 & Chẩn đoán mạng", "DNS, Giải phẫu URL & HTTP/HTTPS", "Đám mây & Vận hành Công sở Số"],
         "accent": "cyan",
-        "practiceCount": 3,
+        "practiceCount": 4,
         "unlockedByDefault": False,
         "quizId": "quiz-ch3",
         "gatePassScore": 7,
-        "lessonCount": 0,
+        "lessonCount": 7,
         "publishedCount": 0,
     },
     {
@@ -186,14 +204,14 @@ DEFAULT_CHAPTERS: list[dict[str, Any]] = [
         "creature": "Bạch Tuộc Dumbo",
         "oceanZone": "TẦNG 4.000–6.000m • BẠCH TUỘC DUMBO",
         "csLayer": "Tầng An toàn & Bảo mật (Security Layer)",
-        "pedagogicalBridge": "Dưới áp suất lớn của rủi ro mạng, dữ liệu cần lớp giáp bảo vệ: xác thực đa yếu tố, mã hóa, VPN, sao lưu 3-2-1 và đạo đức số.",
-        "keyConcepts": ["Tam giác CIA & Phòng chống Phishing", "MFA, Passkeys & Password Manager", "Mã hóa, Firewall, VPN & Sao lưu 3-2-1"],
+        "pedagogicalBridge": "Dưới áp suất lớn của rủi ro mạng, dữ liệu cần lớp giáp bảo vệ: xác thực đa yếu tố, mã hóa, VPN, sao lưu 3-2-1 và an toàn dữ liệu/kiểm định thiên kiến AI.",
+        "keyConcepts": ["Tam giác CIA & Phòng chống Phishing", "MFA, Passkeys, Mã hóa & Sao lưu 3-2-1", "An toàn Dữ liệu AI & Đạo đức Doanh nghiệp"],
         "accent": "teal",
-        "practiceCount": 2,
+        "practiceCount": 3,
         "unlockedByDefault": False,
         "quizId": "quiz-ch4",
         "gatePassScore": 7,
-        "lessonCount": 0,
+        "lessonCount": 6,
         "publishedCount": 0,
     },
     {
@@ -216,7 +234,7 @@ DEFAULT_CHAPTERS: list[dict[str, Any]] = [
         "unlockedByDefault": False,
         "quizId": "quiz-ch5",
         "gatePassScore": 7,
-        "lessonCount": 0,
+        "lessonCount": 6,
         "publishedCount": 0,
     },
 ]
@@ -230,14 +248,14 @@ STANDARD_CHAPTERS: list[dict[str, Any]] = [
         "moduleLabel": "CHƯƠNG 1 • ỨNG DỤNG VĂN PHÒNG",
         "clo": "CLO1",
         "csLayer": "Tầng Ứng dụng (Application Layer)",
-        "pedagogicalGoal": "Thành thạo soạn thảo chuẩn hành chính, bảng biểu, mục lục tự động, trộn thư Mail Merge, xử lý bảng tính Excel/Pivot Table và thiết kế thuyết trình chuyên nghiệp.",
-        "keyConcepts": ["Word Styles, TOC & Mail Merge", "Excel Hàm, VLOOKUP & Pivot Table", "PowerPoint Slide Master"],
+        "pedagogicalGoal": "Thành thạo soạn thảo chuẩn hành chính, cộng tác & biểu mẫu PDF, xử lý & làm sạch dữ liệu Excel/XLOOKUP/Power Query/Dashboard KPI, thiết kế thuyết trình và ứng dụng AI văn phòng có kiểm chứng.",
+        "keyConcepts": ["Word Styles, Biểu mẫu & PDF", "Excel Làm sạch, XLOOKUP & Power Query", "PowerPoint Slide Master & AI Văn phòng"],
         "accent": "sky",
-        "practiceCount": 7,
+        "practiceCount": 11,
         "unlockedByDefault": True,
         "quizId": "quiz-ch1",
         "gatePassScore": 7,
-        "lessonCount": 0,
+        "lessonCount": 12,
         "publishedCount": 0,
     },
     {
@@ -255,7 +273,7 @@ STANDARD_CHAPTERS: list[dict[str, Any]] = [
         "unlockedByDefault": False,
         "quizId": "quiz-ch2",
         "gatePassScore": 7,
-        "lessonCount": 0,
+        "lessonCount": 6,
         "publishedCount": 0,
     },
     {
@@ -266,14 +284,14 @@ STANDARD_CHAPTERS: list[dict[str, Any]] = [
         "moduleLabel": "CHƯƠNG 3 • MẠNG & INTERNET",
         "clo": "CLO3",
         "csLayer": "Tầng Mạng & Internet (Network Layer)",
-        "pedagogicalGoal": "Phân tích kiến trúc LAN/WAN, mô hình TCP/IP, địa chỉ IP, DNS & giải phẫu URL, giao thức HTTP/HTTPS qua DevTools, chẩn đoán mạng và cộng tác trên nền tảng đám mây.",
-        "keyConcepts": ["TCP/IP, IPv4/IPv6 & Chẩn đoán mạng", "DNS, Giải phẫu URL & HTTP/HTTPS", "DevTools & Dịch vụ Đám mây"],
+        "pedagogicalGoal": "Phân tích kiến trúc LAN/WAN, mô hình TCP/IP, địa chỉ IP, DNS & giải phẫu URL, giao thức HTTP/HTTPS qua DevTools, chẩn đoán mạng, cộng tác đám mây và vận hành công sở số chuyên nghiệp.",
+        "keyConcepts": ["TCP/IP, IPv4/IPv6 & Chẩn đoán mạng", "DNS, Giải phẫu URL & HTTP/HTTPS", "Đám mây & Vận hành Công sở Số"],
         "accent": "cyan",
-        "practiceCount": 3,
+        "practiceCount": 4,
         "unlockedByDefault": False,
         "quizId": "quiz-ch3",
         "gatePassScore": 7,
-        "lessonCount": 0,
+        "lessonCount": 7,
         "publishedCount": 0,
     },
     {
@@ -284,14 +302,14 @@ STANDARD_CHAPTERS: list[dict[str, Any]] = [
         "moduleLabel": "CHƯƠNG 4 • AN TOÀN THÔNG TIN",
         "clo": "CLO4",
         "csLayer": "Tầng An toàn & Bảo mật (Security Layer)",
-        "pedagogicalGoal": "Vận dụng Tam giác CIA, phòng tránh Phishing & kỹ nghệ xã hội, xác thực đa yếu tố MFA/Passkeys, mã hóa, tường lửa, VPN, sao lưu 3-2-1 và chuẩn mực đạo đức số.",
-        "keyConcepts": ["Tam giác CIA & Phòng chống Phishing", "MFA, Passkeys & Password Manager", "Mã hóa, Firewall, VPN & Sao lưu 3-2-1"],
+        "pedagogicalGoal": "Vận dụng Tam giác CIA, phòng tránh Phishing & kỹ nghệ xã hội, xác thực đa yếu tố MFA/Passkeys, mã hóa, tường lửa, VPN, sao lưu 3-2-1 và an toàn dữ liệu AI, phòng ngừa thiên kiến trong doanh nghiệp.",
+        "keyConcepts": ["Tam giác CIA & Phòng chống Phishing", "MFA, Passkeys, Mã hóa & Sao lưu 3-2-1", "An toàn Dữ liệu AI & Đạo đức Doanh nghiệp"],
         "accent": "teal",
-        "practiceCount": 2,
+        "practiceCount": 3,
         "unlockedByDefault": False,
         "quizId": "quiz-ch4",
         "gatePassScore": 7,
-        "lessonCount": 0,
+        "lessonCount": 6,
         "publishedCount": 0,
     },
     {
@@ -309,7 +327,7 @@ STANDARD_CHAPTERS: list[dict[str, Any]] = [
         "unlockedByDefault": False,
         "quizId": "quiz-ch5",
         "gatePassScore": 7,
-        "lessonCount": 0,
+        "lessonCount": 6,
         "publishedCount": 0,
     },
 ]
@@ -1201,6 +1219,38 @@ def load_deepcs_metadata(meta_path: Path = DEEP_CS_META_PATH) -> dict[str, Any]:
     return parsed
 
 
+def _resolve_station_dag(raw_station_dag: Any, mode_key: str) -> dict[str, Any]:
+    """Resolve dual-mode fields in stationDag while keeping standard DB free of ocean terms."""
+    if not isinstance(raw_station_dag, dict):
+        return {}
+    resolved = _resolve_deepcs_mode(raw_station_dag, mode_key)
+    stations = resolved.get("stations")
+    if isinstance(stations, list):
+        clean_stations: list[dict[str, Any]] = []
+        for st in stations:
+            if not isinstance(st, dict):
+                continue
+            item = copy.deepcopy(st)
+            if mode_key == "standard":
+                item["title"] = item.get("titleStandard") or item.get("title") or item.get("id", "")
+                item["curiosityHook"] = item.get("curiosityHookStandard") or item.get("curiosityHook") or ""
+                item.pop("titleOcean", None)
+                item.pop("curiosityHookOcean", None)
+            else:
+                item["title"] = (
+                    item.get("titleOcean") or item.get("titleStandard") or item.get("title") or item.get("id", "")
+                )
+                item["curiosityHook"] = (
+                    item.get("curiosityHookOcean")
+                    or item.get("curiosityHookStandard")
+                    or item.get("curiosityHook")
+                    or ""
+                )
+            clean_stations.append(item)
+        resolved["stations"] = clean_stations
+    return resolved
+
+
 def apply_deepcs_metadata(
     data: dict[str, Any],
     edition: str,
@@ -1215,6 +1265,7 @@ def apply_deepcs_metadata(
     methodology = _resolve_deepcs_mode(raw_meta.get("methodology", {}), mode_key)
     dag_raw = _resolve_deepcs_mode(raw_meta.get("dag", {}), mode_key)
     recommended_routes = dag_raw.pop("recommendedRoutes", []) if isinstance(dag_raw, dict) else []
+    station_dag = _resolve_station_dag(raw_meta.get("stationDag", {}), mode_key)
     exemption_checks = _resolve_deepcs_mode(raw_meta.get("exemptionChecks", {}), mode_key)
     chapters_meta = _resolve_deepcs_mode(raw_meta.get("chapters", {}), mode_key)
     lessons_meta = _resolve_deepcs_mode(raw_meta.get("lessons", {}), mode_key)
@@ -1224,6 +1275,7 @@ def apply_deepcs_metadata(
         "mode": mode_key,
         "methodology": methodology,
         "dag": dag_raw,
+        "stationDag": station_dag,
         "recommendedRoutes": recommended_routes,
         "exemptionChecks": exemption_checks,
     }
@@ -1319,6 +1371,101 @@ def _validate_deepcs(
         nodes = dag.get("nodes")
         if not isinstance(nodes, list) or len(nodes) != len(EXPECTED_CHAPTER_IDS):
             errors.append("deepCs.dag.nodes must contain all 5 chapter nodes.")
+
+    # 2b. 17-station 2D branching stationDag
+    station_dag = deepcs.get("stationDag")
+    if not isinstance(station_dag, dict):
+        errors.append("deepCs.stationDag must be an object.")
+    else:
+        stations = station_dag.get("stations")
+        if not isinstance(stations, list) or len(stations) != EXPECTED_STATION_COUNT:
+            errors.append(
+                f"deepCs.stationDag.stations must contain {EXPECTED_STATION_COUNT} stations "
+                f"(got {len(stations) if isinstance(stations, list) else type(stations).__name__})."
+            )
+        else:
+            st_map: dict[str, dict[str, Any]] = {}
+            covered_lessons: list[str] = []
+            for s_idx, st in enumerate(stations):
+                if not isinstance(st, dict):
+                    errors.append(f"deepCs.stationDag.stations[{s_idx}] must be an object.")
+                    continue
+                sid = str(st.get("id") or "").strip()
+                if not sid:
+                    errors.append(f"deepCs.stationDag.stations[{s_idx}] missing 'id'.")
+                    continue
+                if sid in st_map:
+                    errors.append(f"deepCs.stationDag duplicate station id '{sid}'.")
+                st_map[sid] = st
+                if st.get("chapterId") not in chapter_ids:
+                    errors.append(f"deepCs.stationDag station '{sid}' has unknown chapterId '{st.get('chapterId')}'.")
+                if st.get("zone") not in VALID_DEPTH_ZONES:
+                    errors.append(f"deepCs.stationDag station '{sid}' has invalid zone '{st.get('zone')}'.")
+                for req_sf in ("region", "depthRange", "title", "curiosityHook"):
+                    if not str(st.get(req_sf) or "").strip():
+                        errors.append(f"deepCs.stationDag station '{sid}' missing '{req_sf}'.")
+                s_lessons = st.get("lessonIds")
+                if not isinstance(s_lessons, list) or not s_lessons:
+                    errors.append(f"deepCs.stationDag station '{sid}' must have a non-empty 'lessonIds' list.")
+                else:
+                    for lid in s_lessons:
+                        if lid not in lesson_chapter_map:
+                            errors.append(f"deepCs.stationDag station '{sid}' references unknown lessonId '{lid}'.")
+                        covered_lessons.append(lid)
+                s_prereqs = st.get("prereqs")
+                if not isinstance(s_prereqs, list):
+                    errors.append(f"deepCs.stationDag station '{sid}' must have a 'prereqs' list.")
+                elif len(s_prereqs) > 2:
+                    errors.append(f"deepCs.stationDag station '{sid}' exceeds max fan-in 2 (got {len(s_prereqs)}).")
+
+            for sid, st in st_map.items():
+                for p in st.get("prereqs") or []:
+                    if p not in st_map:
+                        errors.append(f"deepCs.stationDag station '{sid}' references unknown prereq '{p}'.")
+
+            # Verify entryStations
+            entries = station_dag.get("entryStations")
+            if not isinstance(entries, list) or len(entries) < 3:
+                errors.append("deepCs.stationDag.entryStations must list at least 3 parallel entry stations.")
+            else:
+                for eid in entries:
+                    if eid not in st_map:
+                        errors.append(f"deepCs.stationDag.entryStations references unknown station '{eid}'.")
+                    elif st_map[eid].get("prereqs"):
+                        errors.append(f"deepCs.stationDag entry station '{eid}' must have empty prereqs.")
+
+            # Verify softLinks
+            s_links = station_dag.get("softLinks")
+            if isinstance(s_links, list):
+                for sl_idx, pair in enumerate(s_links):
+                    if not isinstance(pair, list) or len(pair) != 2 or pair[0] not in st_map or pair[1] not in st_map:
+                        errors.append(f"deepCs.stationDag.softLinks[{sl_idx}] must be a valid [from, to] station pair.")
+
+            # Verify acyclic via Kahn's algorithm
+            in_deg = {sid: len(st.get("prereqs") or []) for sid, st in st_map.items()}
+            adj: dict[str, list[str]] = {sid: [] for sid in st_map}
+            for sid, st in st_map.items():
+                for p in st.get("prereqs") or []:
+                    if p in adj:
+                        adj[p].append(sid)
+            queue = [sid for sid, deg in in_deg.items() if deg == 0]
+            visited_cnt = 0
+            while queue:
+                cur = queue.pop(0)
+                visited_cnt += 1
+                for nxt in adj[cur]:
+                    in_deg[nxt] -= 1
+                    if in_deg[nxt] == 0:
+                        queue.append(nxt)
+            if visited_cnt != len(st_map):
+                errors.append("deepCs.stationDag contains a prerequisite cycle.")
+
+            # Verify exact partition of all lessons
+            if len(covered_lessons) != len(set(covered_lessons)):
+                errors.append("deepCs.stationDag assigns one or more lessons to multiple stations.")
+            missing_in_stations = sorted(set(lesson_chapter_map.keys()) - set(covered_lessons))
+            if missing_in_stations:
+                errors.append(f"deepCs.stationDag missing lessonIds: {', '.join(missing_in_stations)}.")
 
     routes = deepcs.get("recommendedRoutes")
     if not isinstance(routes, list) or len(routes) < 3:
@@ -1454,9 +1601,15 @@ def _validate_deepcs(
         if not isinstance(beats, dict):
             errors.append(f"Lesson '{lid}' deepCs.beats must be an object.")
         else:
-            for b_req in ("touch", "predictPrompt", "predictExplain", "doHintSocratic", "anchorSummary"):
+            for b_req in ("touch", "predictPrompt", "predictExplain", "anchorSummary"):
                 if not str(beats.get(b_req) or "").strip():
                     errors.append(f"Lesson '{lid}' deepCs.beats missing '{b_req}'.")
+            hint_val = beats.get("doHintSocratic")
+            if isinstance(hint_val, list):
+                if not hint_val or not all(isinstance(step, str) and step.strip() for step in hint_val):
+                    errors.append(f"Lesson '{lid}' deepCs.beats.doHintSocratic list must contain non-empty strings.")
+            elif not str(hint_val or "").strip():
+                errors.append(f"Lesson '{lid}' deepCs.beats missing 'doHintSocratic'.")
             p_opts = beats.get("predictOptions")
             if not isinstance(p_opts, dict):
                 errors.append(f"Lesson '{lid}' deepCs.beats.predictOptions must be an object A..D.")
@@ -1652,6 +1805,41 @@ def _validate_question(
         errors.append(f"{q_label}: invalid 'correct' value '{correct}' (must be A/B/C/D).")
 
 
+def lint_zero_icons(root_dir: Path) -> list[str]:
+    """Scan all .md and .json files under root_dir (or a single file) for any Unicode emoji/icon."""
+    violations: list[str] = []
+    if not root_dir.exists():
+        return [f"Zero-Icons Lint: missing path {root_dir}"]
+
+    if root_dir.is_file():
+        files = [root_dir] if root_dir.suffix.lower() in (".md", ".json") else []
+    else:
+        files = sorted(
+            p
+            for p in root_dir.rglob("*")
+            if p.is_file() and p.suffix.lower() in (".md", ".json")
+        )
+
+    for file_path in files:
+        try:
+            rel_path = file_path.resolve().relative_to(REPO_ROOT.resolve()).as_posix()
+        except ValueError:
+            rel_path = str(file_path)
+
+        text = file_path.read_text(encoding="utf-8-sig")
+        for line_no, line in enumerate(text.splitlines(), start=1):
+            matches = ICON_EMOJI_PATTERN.findall(line)
+            if matches:
+                codes = ", ".join(sorted({f"U+{ord(ch):04X}" for ch in matches}))
+                snippet = line.strip()
+                if len(snippet) > 120:
+                    snippet = snippet[:117] + "..."
+                violations.append(
+                    f"Zero-Icons Lint [{rel_path}:{line_no}]: disallowed icon/emoji ({codes}) in: {snippet}"
+                )
+    return violations
+
+
 def lint_standard_theme_purity(standard_root: Path = STANDARD_ROOT) -> list[str]:
     """Scan all .md and .json files under curriculum/standard/ for banned ocean/gamification terms."""
     violations: list[str] = []
@@ -1777,8 +1965,9 @@ def validate_db(db_path: Path, edition: str | None = None) -> list[str]:
                 if lesson.get(forbidden) not in (None, ""):
                     errors.append(f"Standard lesson '{lid}' must not contain '{forbidden}'.")
 
-    if is_dual and len(lessons) != 31:
-        errors.append(f"Expected 31 lessons in {detected_edition}, found {len(lessons)}.")
+    expected_total_lessons = sum(EXPECTED_LESSONS_PER_CHAPTER.values())
+    if is_dual and len(lessons) != expected_total_lessons:
+        errors.append(f"Expected {expected_total_lessons} lessons in {detected_edition}, found {len(lessons)}.")
 
     for ch in chapters:
         if not isinstance(ch, dict):
@@ -1809,8 +1998,11 @@ def validate_db(db_path: Path, edition: str | None = None) -> list[str]:
     if not isinstance(practices, list) or not practices:
         errors.append("'practices' must be a non-empty list.")
     else:
-        if is_dual and len(practices) != 18:
-            errors.append(f"Expected 18 practices in {detected_edition}, found {len(practices)}.")
+        expected_total_practices = sum(EXPECTED_PRACTICES_PER_CHAPTER.values())
+        if is_dual and len(practices) != expected_total_practices:
+            errors.append(
+                f"Expected {expected_total_practices} practices in {detected_edition}, found {len(practices)}."
+            )
 
         for idx, pr in enumerate(practices):
             if not isinstance(pr, dict):
@@ -1941,13 +2133,17 @@ def validate_db(db_path: Path, edition: str | None = None) -> list[str]:
                             errors.append(f"{qz_label}: boss missing '{b_field}'.")
 
             rules = qz.get("rules")
+            expected_bank_size = 15
             if not isinstance(rules, dict):
                 errors.append(f"{qz_label}: missing 'rules' object.")
             else:
                 if rules.get("questionCount") != 10:
                     errors.append(f"{qz_label}: rules.questionCount must be 10.")
-                if rules.get("bankSize") != 15:
-                    errors.append(f"{qz_label}: rules.bankSize must be 15.")
+                bank_size_val = rules.get("bankSize")
+                if not isinstance(bank_size_val, int) or isinstance(bank_size_val, bool) or bank_size_val < 15:
+                    errors.append(f"{qz_label}: rules.bankSize must be an integer >= 15 (got {bank_size_val!r}).")
+                else:
+                    expected_bank_size = bank_size_val
                 if rules.get("timeLimitMinutes") != 15:
                     errors.append(f"{qz_label}: rules.timeLimitMinutes must be 15.")
                 if rules.get("passScore") != 7:
@@ -1963,8 +2159,10 @@ def validate_db(db_path: Path, edition: str | None = None) -> list[str]:
             if not isinstance(questions, list):
                 errors.append(f"{qz_label}: 'questions' must be a list.")
                 continue
-            if len(questions) != 15:
-                errors.append(f"{qz_label}: expected 15 bank questions, found {len(questions)}.")
+            if len(questions) != expected_bank_size:
+                errors.append(
+                    f"{qz_label}: expected {expected_bank_size} bank questions (matching rules.bankSize), found {len(questions)}."
+                )
 
             default_exam_count = 0
             for q_idx, q in enumerate(questions):
@@ -2188,11 +2386,12 @@ def _print_validation_ok(db_path: Path, edition_label: str) -> None:
     dc_ch = sum(1 for c in data.get("chapters", []) if isinstance(c, dict) and isinstance(c.get("deepCs"), dict))
     dc_ls = sum(1 for l in data.get("lessons", []) if isinstance(l, dict) and isinstance(l.get("deepCs"), dict))
     dc_ex = len(dc.get("exemptionChecks") or {})
+    dc_st = len(((dc.get("stationDag") or {}).get("stations")) or [])
     print(
         f"OK [{edition_label}]: {len(data['chapters'])} chapters, {len(data['lessons'])} lessons, "
         f"{practices_cnt} practices, {len(quizzes_list)} chapter quizzes ({bank_cnt} bank questions), "
         f"1 final exam ({final_q_cnt} theory questions + capstone), "
-        f"DEEP-CS v2.0 ({dc.get('mode', '?')}: {dc_ch} ch, {dc_ls} lessons, {dc_ex} exemption checks) in {db_path}"
+        f"DEEP-CS v2.0 ({dc.get('mode', '?')}: {dc_ch} ch, {dc_st} stations, {dc_ls} lessons, {dc_ex} exemption checks) in {db_path}"
     )
 
 
@@ -2245,6 +2444,17 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 print(f"OK [Theme Purity Lint]: 0 banned ocean/gamification terms in {STANDARD_ROOT}")
 
+            for icon_label, icon_root in (
+                ("ocean-themed", OCEAN_ROOT),
+                ("standard", STANDARD_ROOT),
+                ("deep-cs-metadata", DEEP_CS_META_PATH),
+            ):
+                icon_errs = lint_zero_icons(icon_root)
+                if icon_errs:
+                    all_errors.extend(icon_errs)
+                else:
+                    print(f"OK [Zero-Icons Lint | {icon_label}]: 0 icons/emojis in {icon_root}")
+
             if all_errors:
                 for e in all_errors:
                     print(f"ERROR: {e}", file=sys.stderr)
@@ -2259,6 +2469,12 @@ def main(argv: list[str] | None = None) -> int:
                 errs.extend(purity_errs)
                 if not purity_errs:
                     print(f"OK [Theme Purity Lint]: 0 banned ocean/gamification terms in {STANDARD_ROOT}")
+            if args.edition in ("ocean-themed", "standard"):
+                ed_root = get_edition_paths(args.edition)["root"]
+                icon_errs = lint_zero_icons(ed_root) + lint_zero_icons(DEEP_CS_META_PATH)
+                errs.extend(icon_errs)
+                if not icon_errs:
+                    print(f"OK [Zero-Icons Lint | {args.edition}]: 0 icons/emojis in {ed_root}")
             if errs:
                 for e in errs:
                     print(f"ERROR: {e}", file=sys.stderr)
@@ -2269,6 +2485,8 @@ def main(argv: list[str] | None = None) -> int:
         # Backward-compatible --validate without --edition
         target_db = Path(args.db) if args.db else DEFAULT_DB_PATH
         errs = validate_db(target_db, edition=None)
+        if target_db.exists():
+            errs.extend(lint_zero_icons(target_db))
         if errs:
             for e in errs:
                 print(f"ERROR: {e}", file=sys.stderr)

@@ -10,8 +10,10 @@
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
   <script src="../js/theme.js"></script>
+  <script src="../js/icons.js" defer></script>
   <script src="../js/store.js" defer></script>
   <script src="../js/deep-cs.js" defer></script>
+  <script src="../js/ocean-map.js" defer></script>
   <script src="../js/auth.js" defer></script>
   <script src="../js/app-student.js" defer></script>
   <script src="../js/app-portal.js" defer></script>
@@ -43,7 +45,7 @@
           <span class="mono" data-only-mode="standard">CHƯƠNG 1/5 • TỔNG QUAN</span>
           <span class="mono" data-only-mode="ocean">TẦNG 1/5 • 200M / 11.000M</span>
           <span class="topbar__rail-sep" aria-hidden="true"></span>
-          <span><b class="mono-sky">26%</b> • 8/31 bài</span>
+          <span><b class="mono-sky">22%</b> • 8/37 bài</span>
         </div>
       </div>
       <div class="topbar__account">
@@ -121,7 +123,7 @@ Thuyết trình
             <section class="stack" style="gap: var(--sp-3);" aria-labelledby="continue-heading">
               <div class="sdash-sec-head">
                 <h2 id="continue-heading" class="sdash-sec-title">Tiếp tục học</h2>
-                <a class="sdash-sec-link" href="student-lesson-view.html#state-chapter-list">Tất cả bài giảng (31)</a>
+                <a class="sdash-sec-link" id="sdash-all-lessons-link" href="student-lesson-view.html#state-chapter-list">Tất cả bài giảng (37)</a>
               </div>
 
               <article class="sdash-continue">
@@ -144,12 +146,22 @@ Thuyết trình
               </article>
             </section>
 
-            <!-- Lộ trình 5 chương học (Thẻ 3 cột Udacity) -->
+            <!-- Lộ trình cá nhân đang áp dụng -->
+            <section id="custom-route-banner" class="stack" style="gap: var(--sp-3);" hidden aria-label="Lộ trình cá nhân đang áp dụng"></section>
+
+            <!-- Nhắc ôn nhanh kiến thức cũ -->
+            <section id="sdash-haze-banner" class="stack" style="gap: var(--sp-3);" hidden aria-label="Ôn nhanh kiến thức cũ"></section>
+
+            <!-- Lộ trình 5 chương học (Hải đồ 2D ở Ocean / Thẻ 3 cột Udacity ở Standard) -->
             <section class="stack" style="gap: var(--sp-4);" aria-labelledby="chapters-grid-title">
               <div class="sdash-sec-head">
                 <h2 id="chapters-grid-title" class="sdash-sec-title">Lộ trình 5 chương học</h2>
-                <button type="button" class="btn btn--secondary btn--sm" id="open-route-builder-btn">Tạo lộ trình cá nhân</button>
+                <div class="row" style="gap: var(--sp-2); flex-wrap: wrap;">
+                  <button type="button" class="btn btn--secondary btn--sm" id="toggle-ocean-view-btn" hidden>Xem hải đồ 2D</button>
+                  <button type="button" class="btn btn--secondary btn--sm" id="open-route-builder-btn">Tạo lộ trình cá nhân</button>
+                </div>
               </div>
+              <div id="ocean-map-host" hidden aria-label="Hải đồ Đại dương 2D"></div>
               <div id="chapter-cards-grid" class="udacity-grid" aria-label="Danh sách 5 chương học"></div>
             </section>
           </div>

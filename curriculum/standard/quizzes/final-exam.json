@@ -40,19 +40,19 @@
     {
       "id": "Q-FINAL-02",
       "chapterId": "ch1",
-      "lessonId": "ch1-04",
-      "topic": "Mail Merge, mã trường Alt+F9 & nguồn Excel",
+      "lessonId": "ch1-10",
+      "topic": "Làm sạch dữ liệu, Data Validation & Hàm XLOOKUP hiện đại",
       "difficulty": "hard",
       "bloomLevel": "Phân tích",
-      "question": "Khi dùng Mail Merge trộn 150 giấy chứng nhận sinh viên từ tệp Excel, cột Học phí hiển thị 1250000 thay vì 1,250,000, cột Ngày cấp hiển thị 12/04/2026 dạng tháng/ngày, và 4 bản ghi bị bỏ sót do có dòng trống xen giữa bảng Excel. Giải pháp kỹ thuật chuẩn xác nhất là gì?",
+      "question": "Bạn nhận một tệp CSV xuất từ hệ thống bán hàng có mã khách hàng dính khoảng trắng thừa ở hai đầu khiến công thức tra cứu báo `#N/A`, có 6 dòng trùng lặp và cột Khu vực bị nhập lẫn lộn (`HN`, `Ha Noi`, `Hà Nội`). Quy trình xử lý hiện đại chuẩn công sở nhất trong Excel là gì?",
       "options": {
-        "A": "Nhấn Finish & Merge rồi mở từng trang trong 150 trang để sửa thủ công.",
-        "B": "Xuất bảng Excel thành ảnh PNG rồi chèn vào Word làm nguồn trộn thư.",
-        "C": "Xóa dòng trống trong bảng Excel, nhấn Alt+F9 trong Word để thêm format switch (như \\# \"#,##0\" cho số và \\@ \"dd/MM/yyyy\" cho ngày) vào Merge Field, sau đó kiểm tra lại bằng Preview Results trước khi xuất.",
-        "D": "Tắt Preview Results và đổi phông chữ sang Times New Roman để Word tự thêm dấu phẩy hàng nghìn."
+        "A": "Sửa thủ công từng ô trên 2.000 dòng rồi dùng `VLOOKUP` không khóa vùng bảng tra cứu.",
+        "B": "Dùng `TRIM`/`CLEAN` và `Remove Duplicates` để làm sạch bảng nguồn, thiết lập `Data Validation` dạng danh sách chọn (Dropdown) cho cột Khu vực nhằm ngăn nhập sai về sau, rồi dùng `XLOOKUP` (có đối số `[if_not_found]`) để tra cứu hai chiều linh hoạt.",
+        "C": "Chuyển toàn bộ bảng sang tệp ảnh PNG để loại bỏ lỗi `#N/A`.",
+        "D": "Đổi đuôi tệp sang `.xlsm` và tắt toàn bộ kiểm tra lỗi công thức."
       },
-      "correct": "C",
-      "explanation": "Mail Merge đọc dữ liệu thô từ Excel nên không giữ nguyên định dạng hiển thị. Cần làm sạch bảng nguồn (không dòng trống xen giữa), dùng phím Alt+F9 hiển thị Field Code để chèn switch \\# và \\@, rồi đối chiếu kỹ qua Preview Results."
+      "correct": "B",
+      "explanation": "Làm sạch bằng `TRIM`/`CLEAN` và `Remove Duplicates` xử lý gốc rễ lỗi `#N/A` do dữ liệu bẩn; `Data Validation` chuẩn hóa đầu vào ngay từ đầu; còn `XLOOKUP` khắc phục nhược điểm tra cứu một chiều của `VLOOKUP` và cho phép trả thông báo thân thiện khi không tìm thấy."
     },
     {
       "id": "Q-FINAL-03",
@@ -74,36 +74,36 @@
     {
       "id": "Q-FINAL-04",
       "chapterId": "ch1",
-      "lessonId": "ch1-07",
-      "topic": "Excel Pivot Table & Biểu đồ trực quan",
+      "lessonId": "ch1-11",
+      "topic": "Power Query, KPI Dashboard & Slicer Report Connections",
       "difficulty": "medium",
       "bloomLevel": "Vận dụng",
-      "question": "Bạn vừa tạo một Pivot Table tổng hợp điểm trung bình theo Lớp (Rows) và Học kỳ (Columns) từ bảng 500 bản ghi kết quả học vụ. Sau khi cập nhật sửa lại điểm của 10 sinh viên trong bảng dữ liệu nguồn, Pivot Table vẫn hiển thị con số cũ. Nhận định và thao tác đúng là gì?",
+      "question": "Bạn xây dựng một KPI Dashboard gồm 2 PivotTable (Doanh thu theo Khu vực và Tỷ lệ hoàn thành theo Nhóm) lấy dữ liệu từ bảng Excel Table / Power Query. Khi bổ sung thêm 50 dòng giao dịch tháng mới và muốn 1 thanh lọc `Slicer` điều khiển đồng thời cả 2 PivotTable, thao tác chuẩn xác nhất là gì?",
       "options": {
-        "A": "Pivot Table không thể cập nhật lại; phải xóa toàn bộ và tạo Pivot Table mới từ đầu.",
-        "B": "Pivot Table lưu dữ liệu trong bộ nhớ đệm (Pivot Cache) nên không tự nhảy số ngay; cần chọn Pivot Table rồi nhấn Refresh (hoặc Refresh All trên thẻ PivotTable Analyze/Data).",
-        "C": "Cần chuyển toàn bộ dữ liệu số sang định dạng Text để Pivot Table tự tính lại.",
-        "D": "Chỉ cần đổi màu biểu đồ PivotChart thì số liệu trong Pivot Table sẽ tự đồng bộ."
+        "A": "Xóa cả 2 PivotTable và tạo lại từ đầu mỗi tháng vì PivotTable không hỗ trợ cập nhật.",
+        "B": "Nhấn `Refresh All` để đồng bộ dữ liệu mới vào Pivot Cache/Power Query, đồng thời mở `Report Connections` của Slicer để tích chọn kết nối đồng thời cả 2 PivotTable.",
+        "C": "Chuyển tất cả cột số sang định dạng Text để Slicer tự liên kết.",
+        "D": "Chỉ cần đổi màu biểu đồ PivotChart thì toàn bộ dữ liệu mới sẽ tự động cập nhật."
       },
       "correct": "B",
-      "explanation": "Khác với công thức thông thường, Pivot Table đọc từ Pivot Cache để tối ưu tốc độ trên tập dữ liệu lớn. Sau khi sửa dữ liệu nguồn, người dùng cần nhấn Refresh (Alt+F5) hoặc Refresh All để đồng bộ lại kết quả."
+      "explanation": "Kết hợp Excel Table/Power Query với `Refresh All` giúp cập nhật 1 chạm khi có dữ liệu mới, còn tính năng `Report Connections` cho phép 1 Slicer (hoặc Timeline) lọc đồng bộ nhiều PivotTable và biểu đồ trên cùng trang KPI Dashboard."
     },
     {
       "id": "Q-FINAL-05",
       "chapterId": "ch1",
-      "lessonId": "ch1-08",
-      "topic": "PowerPoint Slide Master & Thiết kế trình chiếu",
-      "difficulty": "easy",
-      "bloomLevel": "Hiểu",
-      "question": "Khi xây dựng bộ slide báo cáo đồ án 25 trang yêu cầu đồng bộ logo khoa, phông chữ tiêu đề, bảng màu nhận diện và tuân thủ nguyên tắc trình bày tinh gọn (1-6-6), cách triển khai chuyên nghiệp nhất trong PowerPoint là gì?",
+      "lessonId": "ch1-12",
+      "topic": "Ứng dụng AI trong Văn phòng (CGSE), Action Title & PDF sạch siêu dữ liệu",
+      "difficulty": "medium",
+      "bloomLevel": "Vận dụng",
+      "question": "Khi dùng công cụ AI hỗ trợ chuyển báo cáo tổng kết thành dàn ý slide thuyết trình gửi đối tác và xuất báo cáo Word sang PDF chính thức, tổ hợp thực hành nào chuẩn mực công sở nhất?",
       "options": {
-        "A": "Thiết lập logo, phông chữ và bố cục chung trong View → Slide Master; mỗi slide chỉ tập trung 1 ý chính, tối đa khoảng 6 gạch đầu dòng ngắn gọn thay vì dán nguyên đoạn văn bản dài.",
-        "B": "Sao chép thủ công logo lên từng slide và chép toàn bộ nội dung báo cáo Word cỡ chữ 10pt để hội đồng tự đọc.",
-        "C": "Dùng mỗi slide một phông chữ và một hiệu ứng chuyển cảnh 3D khác nhau để tăng sự chú ý.",
-        "D": "Chuyển tất cả slide sang tệp ảnh JPG trước khi chèn văn bản để chống lệch phông."
+        "A": "Viết prompt theo khung CGSE (Bối cảnh – Mục tiêu – Nguồn – Kỳ vọng), đặt tiêu đề slide dạng Action Title nêu rõ thông điệp kết luận, đối chiếu từng con số với bảng gốc để tránh AI bịa số liệu, và chạy `Document Inspector` gỡ bỏ nhận xét/siêu dữ liệu ẩn trước khi xuất PDF.",
+        "B": "Dán thẳng văn bản AI tạo ra lên slide không cần kiểm tra số liệu và để nguyên các bình luận nội bộ (`Comments` / `Track Changes`) trong bản PDF gửi đối tác.",
+        "C": "Nhúng biểu đồ Excel dạng liên kết sống kèm toàn bộ bảng giá vốn ẩn bên trong để đối tác tự mở xem.",
+        "D": "Chép toàn bộ nội dung báo cáo cỡ chữ 10pt lên từng slide để người xem tự đọc."
       },
       "correct": "A",
-      "explanation": "Slide Master đảm bảo tính nhất quán toàn bài chỉ bằng một lần chỉnh sửa ở slide chủ, còn nguyên tắc 1-6-6 giữ slide thoáng mắt, dễ theo dõi và hỗ trợ người thuyết trình thay vì thay thế bài đọc."
+      "explanation": "Khung CGSE giúp đầu ra AI sát mục tiêu, Action Title truyền tải ngay kết luận cho người nghe, đối chiếu nguồn gốc ngăn lỗi ảo giác số liệu của AI, và `Document Inspector` loại bỏ bình luận/siêu dữ liệu nhạy cảm trước khi phát hành PDF."
     },
     {
       "id": "Q-FINAL-06",
@@ -244,19 +244,19 @@
     {
       "id": "Q-FINAL-14",
       "chapterId": "ch3",
-      "lessonId": "ch3-04",
-      "topic": "HTTP/HTTPS & Phân tích bằng DevTools Network",
+      "lessonId": "ch3-07",
+      "topic": "Email công sở BLUF, Phòng rò rỉ BCC & An toàn họp trực tuyến",
       "difficulty": "medium",
       "bloomLevel": "Vận dụng",
-      "question": "Khi mở tab Network trong trình duyệt DevTools để kiểm tra một cổng thông tin đào tạo, bạn quan sát thấy một yêu cầu trả về mã trạng thái HTTP `404` và một yêu cầu API khác trả về `403`. Ý nghĩa chính xác của hai mã trạng thái này là gì?",
+      "question": "Nhân sự mới cần gửi thư mời sự kiện tới 80 đối tác bên ngoài và điều phối cuộc họp trực tuyến có trình chiếu tài liệu trên Microsoft Teams. Tổ hợp thao tác nào phòng ngừa đồng thời rủi ro lộ danh sách email và lộ tin nhắn nội bộ trên màn hình?",
       "options": {
-        "A": "`404`: Tải thành công từ bộ nhớ đệm; `403`: Máy chủ đang khởi động lại.",
-        "B": "`404` (Not Found): Không tìm thấy tài nguyên tại đường dẫn yêu cầu; `403` (Forbidden): Máy chủ hiểu yêu cầu nhưng từ chối cấp quyền truy cập.",
-        "C": "`404`: Mất kết nối Wi-Fi cục bộ; `403`: Trình duyệt hết dung lượng RAM.",
-        "D": "`404`: Tự động chuyển hướng sang HTTPS; `403`: Tên miền đã hết hạn."
+        "A": "Điền cả 80 đối tác vào mục `CC` để minh bạch và chọn `Share Entire Screen` để dễ chuyển cửa sổ.",
+        "B": "Đặt 80 đối tác vào mục `BCC` (điền email Ban tổ chức ở `To`) kết hợp cấu trúc thư BLUF ngắn gọn; trong buổi họp bật `Do Not Disturb`, chỉ chia sẻ duy nhất 1 cửa sổ ứng dụng (`Single-Window`) và chốt Biên bản họp (`MoM`) gắn đúng 1 người phụ trách (`Owner`) cho mỗi đầu việc.",
+        "C": "Gửi thư lúc nửa đêm vào mục `To` và không cần gửi trước Agenda hay biên bản họp.",
+        "D": "Lưu tài liệu dự án trong `My Drive` cá nhân rồi cấp quyền `Editor` công khai cho bất kỳ ai có liên kết."
       },
       "correct": "B",
-      "explanation": "Nhóm mã 4xx chỉ lỗi từ phía yêu cầu/quyền truy cập: `404 Not Found` nghĩa là tài nguyên không tồn tại tại URL đó, còn `403 Forbidden` nghĩa là tài khoản hoặc yêu cầu không đủ quyền truy cập tài nguyên."
+      "explanation": "Dùng `BCC` ngăn lộ danh sách email đối tác và tránh bão `Reply All`; BLUF truyền đạt trọng tâm ngay đầu thư; bật `Do Not Disturb` + chia sẻ 1 cửa sổ tránh lộ thông báo nhạy cảm, còn MoM gắn 1 `Owner` duy nhất đảm bảo trách nhiệm thực thi rõ ràng."
     },
     {
       "id": "Q-FINAL-15",
@@ -346,19 +346,19 @@
     {
       "id": "Q-FINAL-20",
       "chapterId": "ch4",
-      "lessonId": "ch4-05",
-      "topic": "Sao lưu 3-2-1 chống Ransomware & Đạo đức sử dụng AI",
-      "difficulty": "medium",
-      "bloomLevel": "Vận dụng",
-      "question": "Khi hoàn thiện báo cáo môn học bằng công cụ hỗ trợ AI tạo sinh và lưu trữ dài hạn, tổ hợp thực hành nào đáp ứng ĐÚNG cả quy tắc sao lưu 3-2-1 lẫn chuẩn mực đạo đức số học thuật?",
+      "lessonId": "ch4-06",
+      "topic": "Bảo mật dữ liệu AI, PII Redaction, Nghị định 13/2023/NĐ-CP & Macro .xlsm",
+      "difficulty": "hard",
+      "bloomLevel": "Phân tích",
+      "question": "Tại doanh nghiệp áp dụng Nghị định 13/2023/NĐ-CP, nhân viên cần phân tích một tệp khách hàng chứa CCCD, số tài khoản ngân hàng và hồ sơ sức khỏe, đồng thời vừa nhận được tệp báo giá `.xlsm` từ email lạ yêu cầu bấm `Enable Content`. Phương án xử lý an toàn và đúng luật nhất là gì?",
       "options": {
-        "A": "Lưu 3 bản sao ở 3 thư mục trên cùng ổ D: và sao chép nguyên văn bài viết do AI tạo ra mà không kiểm chứng hay trích dẫn.",
-        "B": "Giữ 3 bản dữ liệu trên ít nhất 2 loại phương tiện (laptop + ổ cứng ngoài rút kết nối sau sao lưu + Cloud có lịch sử phiên bản) để phòng Ransomware; chỉ dùng AI hỗ trợ gợi ý/rà soát, tự kiểm chứng nguồn gốc và minh bạch theo quy định học thuật.",
-        "C": "Nạp toàn bộ dữ liệu cá nhân nhạy cảm (CCCD, mật khẩu) của nhóm vào chatbot công cộng rồi chỉ lưu 1 bản duy nhất trên USB.",
-        "D": "Cắm ổ cứng sao lưu 24/7 vào laptop và tắt toàn bộ cập nhật bảo mật để tránh mất dữ liệu."
+        "A": "Tải nguyên tệp khách hàng lên chatbot cá nhân miễn phí để tóm tắt nhanh và nhấn `Enable Content` ngay để kịp xem báo giá.",
+        "B": "Xác định tệp khách hàng thuộc Cấp 4 (`Restricted / PII` nhạy cảm) nên cấm nạp nguyên bản vào Consumer Free AI (chỉ ẩn danh triệt để hoặc gửi cấu trúc cột + dữ liệu giả lập để lấy công thức chạy cục bộ, hoặc dùng Enterprise AI có `Zero Data Retention` được IT cấp phép); đồng thời KHÔNG bấm `Enable Content` trên tệp `.xlsm` lạ mà xác minh qua kênh độc lập.",
+        "C": "Đánh dấu sẵn ô đồng ý chia sẻ dữ liệu (*pre-ticked checkbox*) là đủ hợp lệ để tải dữ liệu cá nhân nhạy cảm lên bất kỳ công cụ AI công cộng nào.",
+        "D": "Tắt phần mềm diệt virus rồi sao lưu 3 bản trên cùng một ổ đĩa C:."
       },
       "correct": "B",
-      "explanation": "Quy tắc 3-2-1 (3 bản sao, 2 loại phương tiện, 1 bản ngoài site + có bản ngắt kết nối offline) giúp sống sót trước Ransomware/hỏng ổ đĩa. Về đạo đức số, không chia sẻ dữ liệu nhạy cảm lên AI công cộng, luôn kiểm chứng thông tin và tuân thủ trung thực học thuật."
+      "explanation": "Dữ liệu tài chính và sức khỏe thuộc nhóm nhạy cảm (Cấp 4) theo Nghị định 13/2023/NĐ-CP (sự im lặng hoặc đánh dấu sẵn không phải là sự đồng ý hợp lệ). Tuyệt đối không đưa PII thật lên Consumer Free AI không có `Zero Data Retention`, và không bấm `Enable Content` cho tệp `.xlsm` chưa xác thực để phòng mã độc VBA."
     },
     {
       "id": "Q-FINAL-21",
@@ -448,8 +448,8 @@
   ],
   "practicalCapstone": {
     "id": "TH-FINAL-01",
-    "title": "Dự án Capstone • Hệ thống Báo cáo & Phân tích Học vụ Khoa CNTT",
-    "description": "Bài thực hành tổng hợp liên chương đánh giá toàn diện 5 chuẩn đầu ra (CLO1–CLO5) của học phần CSE122: phân tích bảng điểm Excel/Pivot Table, soạn báo cáo Word & trộn phiếu điểm Mail Merge (Chương 1); tổ chức cây thư mục bằng CLI, chẩn đoán mạng và đảm bảo an toàn dữ liệu SHA-256/3-2-1 (Chương 2–3–4); thiết kế lưu đồ, mã giả/Python và kiểm thử thuật toán học vụ (Chương 5).",
+    "title": "Dự án Capstone • Hồ sơ Năng lực Sẵn sàng Công sở Số (Day-1 Workplace Portfolio)",
+    "description": "Bài thực hành tổng hợp liên chương đánh giá toàn diện 5 chuẩn đầu ra (CLO1–CLO5) của học phần CSE122 dưới dạng Hồ sơ Năng lực Công sở Số: làm sạch dữ liệu Excel/XLOOKUP/KPI Dashboard, báo cáo Word chuẩn Styles/PDF sạch siêu dữ liệu và Slide Action Title (Chương 1); tự động hóa CLI, chẩn đoán mạng, SHA-256, sao lưu 3-2-1, Nhật ký ẩn danh AI PII và Email bàn giao chuẩn BLUF (Chương 2–3–4); thiết kế lưu đồ, mã giả/Python, Trace Table, Big-O và bộ 3 ca kiểm thử biên (Chương 5).",
     "estimatedMinutes": 90,
     "tasks": [
       {
@@ -457,8 +457,8 @@
         "chapterIds": [
           "ch1"
         ],
-        "title": "Nhiệm vụ 1 • Phân tích dữ liệu Học vụ Excel/Pivot Table, Báo cáo Word & Mail Merge",
-        "instruction": "Tạo tệp Excel `bang-diem-hoc-vu-cntt.xlsx` cho ít nhất 12 sinh viên thuộc 3 lớp học phần gồm các cột: MSSV, Họ tên, Lớp, Điểm QT (30%), Điểm TH (30%), Điểm CK (40%), Điểm tổng kết (tham chiếu tuyệt đối ô trọng số), Xếp loại (hàm `IF`/`VLOOKUP`). Tạo thêm 1 Pivot Table thống kê số lượng sinh viên và điểm trung bình theo từng Lớp kèm 1 biểu đồ trực quan. Soạn báo cáo Word `bao-cao-hoc-vu-cntt.docx` áp dụng Heading 1/2, Section Break tách trang bìa, Mục lục tự động, nhúng bảng & biểu đồ từ Excel; sau đó dùng Mail Merge tạo `phieu-bao-ket-qua.docx` cá nhân hóa (dùng `Alt+F9` chuẩn hóa switch định dạng điểm/ngày và kiểm tra bằng `Preview Results`)."
+        "title": "Nhiệm vụ 1 • Excel Làm sạch/XLOOKUP/KPI Dashboard, Word Styles/PDF Sạch & Slide Action Title",
+        "instruction": "Tạo tệp Excel `bang-du-lieu-kpi.xlsx` (>= 15 bản ghi thuộc 3 Lớp/Phòng ban) làm sạch tối thiểu 3 lỗi dữ liệu bẩn (`TRIM`/`Remove Duplicates`), chuẩn hóa Excel Table (`Ctrl+T`) + `Data Validation`, tính tổng kết với tham chiếu tuyệt đối, tra cứu xếp loại bằng `XLOOKUP` + Conditional Formatting theo công thức, và dựng KPI Dashboard gồm 2 PivotTable nối chung 1 Slicer (`Report Connections`) kèm biểu đồ. Soạn báo cáo Word `bao-cao-tong-hop.docx` chuẩn Heading 1/2, Section Break tách trang bìa, Mục lục tự động, chạy `Document Inspector` gỡ siêu dữ liệu ẩn trước khi xuất `bao-cao-tong-hop-clean.pdf`. Thiết kế 03 slide `slide-bao-cao-kpi.pptx` chuẩn Slide Master, tiêu đề `Action Title` (SCQA), Highlight & De-emphasize và Alt Text."
       },
       {
         "order": 2,
@@ -467,51 +467,52 @@
           "ch3",
           "ch4"
         ],
-        "title": "Nhiệm vụ 2 • Tự động hóa cây thư mục CLI, Chẩn đoán mạng & Bảo mật SHA-256 / 3-2-1",
-        "instruction": "Dùng dòng lệnh PowerShell/Bash (`mkdir`, `cd`, `dir`/`ls`, chuyển hướng `>`) tạo cây thư mục `CSE122_Academic_<MSSV>` gồm 3 nhánh: `01_Office`, `02_System_Net_Sec`, `03_Algorithm` và lưu lịch sử lệnh vào `02_System_Net_Sec/cli-log.txt` (kèm ví dụ 1 đường dẫn tuyệt đối và 1 đường dẫn tương đối). Thực thi bộ lệnh chẩn đoán mạng `ipconfig`, `ping 8.8.8.8 -n 4`, `nslookup google.com`, `tracert -h 5 8.8.8.8` và xuất kết quả vào `02_System_Net_Sec/network-diagnostics.txt` kèm giải thích IP/Gateway/DNS. Nén toàn bộ gói hồ sơ thành `CSE122_Academic_<MSSV>.zip`, tạo mã băm `SHA-256` (`Get-FileHash`) lưu vào `checksum-sha256.txt` và lập bảng kế hoạch sao lưu dữ liệu học vụ theo quy tắc `3-2-1` trong `02_System_Net_Sec/backup-plan-321.md`."
+        "title": "Nhiệm vụ 2 • CLI, Chẩn đoán mạng, SHA-256 / 3-2-1, Nhật ký Ẩn danh AI PII & Email BLUF",
+        "instruction": "Dùng CLI (`mkdir`, `cd`, `dir`/`ls`, `>`) tạo cây thư mục `CSE122_Portfolio_<MSSV>` gồm 3 nhánh (`01_Office`, `02_System_Net_Sec`, `03_Algorithm`) lưu vào `cli-log.txt` kèm ví dụ đường dẫn tuyệt đối và tương đối. Chạy `ipconfig`, `ping 8.8.8.8 -n 4`, `nslookup google.com`, `tracert -h 5 8.8.8.8` xuất `network-diagnostics.txt` kèm giải thích IP/Gateway/DNS. Nén hồ sơ thành `.zip`, tạo mã băm `SHA-256` (`Get-FileHash`) lưu `checksum-sha256.txt` và lập kế hoạch sao lưu `3-2-1` kháng Ransomware (`backup-plan-321.md`). Bổ sung `ai-redaction-and-email.md` gồm Nhật ký ẩn danh AI PII (`Redaction Log` + Prompt CGSE + đối chiếu nguồn tuân thủ Nghị định 13) và 01 Email bàn giao gửi Quản lý chuẩn BLUF, tiêu đề chuẩn và xử lý đúng `To/CC/BCC`."
       },
       {
         "order": 3,
         "chapterIds": [
           "ch5"
         ],
-        "title": "Nhiệm vụ 3 • Lưu đồ, Mã giả/Python, Trace Table & Bộ Test Cases (bắt lỗi Off-by-one)",
-        "instruction": "Thiết kế lưu đồ (Flowchart) và viết giả mã kết hợp đoạn mã Python ngắn cho bài toán phân tích danh sách N điểm tổng kết sinh viên: (a) tính điểm trung bình cả lớp, (b) đếm số sinh viên đạt (`>= 5.0`) và đạt loại Giỏi (`>= 8.0`), (c) tìm điểm cao nhất và sắp xếp danh sách tăng dần bằng Selection Sort hoặc Bubble Sort. Lập bảng vết (`Trace Table`) kiểm chứng với bộ dữ liệu mẫu `[6.5, 8.8, 4.2, 9.1, 7.0]`, nêu độ phức tạp Big-O và thiết kế ít nhất 3 ca kiểm thử (Normal, Boundary, Edge) chứng minh thuật toán không mắc lỗi `Off-by-one`."
+        "title": "Nhiệm vụ 3 • Lưu đồ, Mã giả/Python, Trace Table, Big-O & Bộ Test Cases (bắt lỗi Off-by-one)",
+        "instruction": "Thiết kế lưu đồ (Flowchart) và viết giả mã kết hợp đoạn mã Python ngắn cho bài toán phân tích danh sách N điểm tổng kết: (a) tính điểm trung bình, (b) đếm số học viên Đạt (`>= 5.0`) và Giỏi (`>= 8.0`), (c) tìm điểm cao nhất bằng vòng lặp và (d) sắp xếp tăng dần bằng Selection Sort hoặc Bubble Sort. Lập bảng vết (`Trace Table`) kiểm chứng với `[6.5, 8.8, 4.2, 9.1, 7.0]`, phân tích đúng độ phức tạp Big-O (`O(n)` và `O(n^2)`) và thiết kế đủ 3 ca kiểm thử (Normal, Boundary, Edge) chứng minh không mắc lỗi `Off-by-one`."
       }
     ],
     "deliverables": [
-      "CSE122_Academic_<MSSV>/01_Office/bang-diem-hoc-vu-cntt.xlsx",
-      "CSE122_Academic_<MSSV>/01_Office/bao-cao-hoc-vu-cntt.docx",
-      "CSE122_Academic_<MSSV>/01_Office/phieu-bao-ket-qua.docx",
-      "CSE122_Academic_<MSSV>/02_System_Net_Sec/cli-log.txt",
-      "CSE122_Academic_<MSSV>/02_System_Net_Sec/network-diagnostics.txt",
-      "CSE122_Academic_<MSSV>/02_System_Net_Sec/backup-plan-321.md",
-      "CSE122_Academic_<MSSV>/03_Algorithm/thuat-toan-hoc-vu.md (hoặc.pdf kèm lưu đồ, Python, Trace Table & Test Cases)",
-      "CSE122_Academic_<MSSV>.zip và tệp checksum-sha256.txt"
+      "CSE122_Portfolio_<MSSV>/01_Office/bang-du-lieu-kpi.xlsx",
+      "CSE122_Portfolio_<MSSV>/01_Office/bao-cao-tong-hop.docx và bao-cao-tong-hop-clean.pdf",
+      "CSE122_Portfolio_<MSSV>/01_Office/slide-bao-cao-kpi.pptx",
+      "CSE122_Portfolio_<MSSV>/02_System_Net_Sec/cli-log.txt",
+      "CSE122_Portfolio_<MSSV>/02_System_Net_Sec/network-diagnostics.txt",
+      "CSE122_Portfolio_<MSSV>/02_System_Net_Sec/backup-plan-321.md",
+      "CSE122_Portfolio_<MSSV>/02_System_Net_Sec/ai-redaction-and-email.md",
+      "CSE122_Portfolio_<MSSV>/03_Algorithm/thuat-toan-phan-tich.md (hoặc .pdf kèm lưu đồ, Python, Trace Table & Test Cases)",
+      "CSE122_Portfolio_<MSSV>.zip và tệp checksum-sha256.txt"
     ],
     "rubric": [
       {
-        "criterion": "Bảng điểm Excel đúng công thức tham chiếu tuyệt đối, hàm IF/VLOOKUP, Pivot Table và biểu đồ trực quan rõ ràng",
+        "criterion": "Excel làm sạch dữ liệu bẩn, Excel Table + Data Validation, tham chiếu tuyệt đối + XLOOKUP, KPI Dashboard 2 PivotTable + Slicer Report Connections và biểu đồ trực quan",
         "points": 2.0
       },
       {
-        "criterion": "Báo cáo Word chuẩn Heading Styles, Section Break, Mục lục tự động và Mail Merge có format switch sạch lỗi",
+        "criterion": "Báo cáo Word chuẩn Heading Styles, Section Break, Mục lục tự động, xuất PDF sạch siêu dữ liệu qua Document Inspector; bộ 3 Slide chuẩn Slide Master và Action Title (SCQA)",
         "points": 2.0
       },
       {
-        "criterion": "Tạo đúng cây thư mục bằng CLI, phân biệt đúng đường dẫn tuyệt đối/tương đối và lưu đầy đủ cli-log.txt",
+        "criterion": "Tạo đúng cây thư mục bằng CLI (đường dẫn tuyệt đối/tương đối, cli-log.txt) và chạy/giải thích đủ 4 lệnh chẩn đoán mạng (ipconfig, ping, nslookup, tracert)",
         "points": 1.0
       },
       {
-        "criterion": "Log chẩn đoán mạng (ipconfig, ping, nslookup, tracert) đầy đủ kèm giải thích chính xác IP/Gateway/DNS",
+        "criterion": "Tạo và đối chiếu đúng mã băm SHA-256 cho tệp .zip; lập kế hoạch sao lưu 3-2-1 kháng Ransomware rõ bản offline và Version History",
         "points": 1.0
       },
       {
-        "criterion": "Tạo và đối chiếu đúng mã băm SHA-256 cho tệp.zip; kế hoạch sao lưu 3-2-1 đầy đủ, chống được Ransomware",
+        "criterion": "Có Nhật ký ẩn danh AI PII (Redaction Log + Prompt CGSE + đối chiếu nguồn tuân thủ Nghị định 13) và Email bàn giao gửi Quản lý chuẩn BLUF xử lý đúng To/CC/BCC",
         "points": 1.5
       },
       {
-        "criterion": "Lưu đồ đúng chuẩn, giả mã/Python rõ ràng thực hiện đủ yêu cầu thống kê và sắp xếp",
+        "criterion": "Lưu đồ đúng chuẩn, giả mã/Python rõ ràng thực hiện đủ 4 yêu cầu thống kê và sắp xếp",
         "points": 1.5
       },
       {

@@ -130,12 +130,34 @@ Hãy thực hiện quy trình chuẩn 2 bước sau cho mọi bảng dài:
 
 ---
 
+## 2.5. Ứng dụng AI hỗ trợ nhanh và cách tự kiểm tra
+
+Sau mỗi đợt khảo sát rạn san hô ở độ sâu **40m**, nhật ký ghi chép thường là các đoạn mô tả rời rạc cần chuyển thành bảng thống kê chuẩn mực trên Word. Thay vì gõ tay từng ô, bạn có thể áp dụng kỹ thuật **`Visualize as a Table`** (chuyển văn bản thô thành bảng có cấu trúc) trên trợ lý AI theo **khung 4 phần CGSE** (*Context – Goal – Source – Expectations*):
+
+**Ví dụ Prompt mẫu theo khung CGSE (`Visualize as a Table`):**
+
+```text
+[Context] Tôi đang lập bảng tổng hợp nhật ký mẫu vật và tình trạng thiết bị tại trạm khảo sát tầng 40m (Tầng Mặt Trời 0-200m) bằng Microsoft Word.
+[Goal] Hãy áp dụng kỹ thuật Visualize as a Table: chuyển đoạn ghi chép thô dưới đây thành một bảng có cấu trúc rõ ràng, đồng thời xuất thêm phiên bản ngăn cách bằng dấu Tab để tôi dùng Convert Text to Table trong Word.
+[Source] <Dán đoạn ghi chép gồm mã trạm, độ sâu đo, loại mẫu vật/thiết bị, tình trạng và ngày ghi nhận (đã lược bỏ thông tin cá nhân nhạy cảm)>
+[Expectations] Bảng gồm đúng 5 cột: STT | Mã trạm | Độ sâu (m) | Nội dung ghi nhận | Tình trạng. Nếu trường nào thiếu trong nguồn, ghi rõ "Chưa có dữ liệu" chứ không tự suy diễn; giữ nguyên chính xác mọi mã số và con số đo.
+```
+
+**Quy trình tự kiểm tra bắt buộc (mọi đầu ra AI chỉ là bản nháp):**
+
+1. **Đối chiếu số dòng và số liệu với nhật ký gốc:** Kiểm tra lại tổng số bản ghi, mã trạm, độ sâu và ngày tháng so với nguồn sơ cấp. AI rất dễ gộp nhầm hai bản ghi có tên tương tự hoặc tự ước đoán vào ô bị khuyết.
+2. **Chuẩn hóa cấu trúc trực tiếp trên Word:** Sau khi dán bảng vào Word (hoặc dùng `Insert → Table → Convert Text to Table...`), thực hiện đủ 4 bước hoàn thiện: chạy `AutoFit Window`, căn chỉnh 9 hướng (`Align Center Left` cho chữ, `Align Center Right` cho số liệu độ sâu), đặt `Cell Margins`, và bật **`Repeat Header Rows`** kèm tắt **`Allow row to break across pages`** cho bảng nhiều trang.
+3. **Không dùng AI dựng phần Quốc hiệu hay chữ ký bằng dấu cách:** Luôn tự tạo bảng `2 cột × 1 dòng` ẩn viền (`No Border`) ngay trong Word để đảm bảo hai khối chữ cân xứng tuyệt đối khi in ấn hoặc xuất PDF.
+
+---
+
 ## Tóm tắt nhanh tại trạm lặn
 
 - **Quản lý cấu trúc tại `Table Layout`:** Dùng `Merge/Split Cells` để thiết kế đầu bảng nhiều tầng, `AutoFit Contents` rồi `AutoFit Window` để cân đối kích thước cột, và dùng phím `Backspace` khi cần xóa hẳn dòng/cột.
 - **Căn chỉnh 9 hướng & `Cell Margins`:** Không dùng `Enter` hay `Space` để căn giữa ô; hãy dùng ma trận 9 nút `Alignment` kết hợp đệm lề ô đồng bộ.
 - **Dàn trang thông minh bằng bảng `No Border`:** Luôn dùng bảng 2 cột ẩn viền cho phần Quốc hiệu – Tiêu ngữ và khu vực chữ ký cuối văn bản.
 - **Chuẩn hóa bảng nhiều trang:** Luôn bật `Repeat Header Rows` cho dòng tiêu đề đầu bảng và tắt `Allow row to break across pages` trong `Table Properties`.
+- **Ứng dụng AI `Visualize as a Table` theo khung CGSE:** Dùng AI cấu trúc hóa ghi chép thô thành bảng nháp, sau đó kiểm chứng từng con số với nguồn gốc và chuẩn hóa lại trên Word.
 
 ---
 

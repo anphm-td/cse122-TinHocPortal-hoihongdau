@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng duyệt Bộ 48 Icon Nét Đơn • TinHocPortal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #1b202b;
+      --surface: #212735;
+      --surface-2: #2a3346;
+      --border: #364156;
+      --border-strong: #548af7;
+      --text: #eceff4;
+      --text-2: #adb7c7;
+      --text-muted: #828fa4;
+      --primary: #3574f0;
+      --primary-text: #548af7;
+      --primary-bg: rgba(53, 116, 240, 0.16);
+      --success: #52b36e;
+      --warning: #e0a84b;
+      --warning-bg: rgba(224, 168, 75, 0.15);
+      --icon-color: #54b8ae;
+      --grid-line: rgba(236, 239, 244, 0.12);
+      --safe-line: rgba(84, 138, 247, 0.5);
+      --font-sans: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      --font-code: "Roboto Mono", Consolas, monospace;
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #0284c7;
+      --text: #0f172a;
+      --text-2: #475569;
+      --text-muted: #64748b;
+      --primary: #0284c7;
+      --primary-text: #0284c7;
+      --primary-bg: #e0f2fe;
+      --success: #16a34a;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --icon-color: #0f766e;
+      --grid-line: rgba(15, 23, 42, 0.1);
+      --safe-line: rgba(2, 132, 199, 0.55);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+    button, input { font: inherit; color: inherit; }
+    button { cursor: pointer; border: 0; background: none; }
+
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+
+    .hero {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .hero__eyebrow {
+      margin: 0 0 6px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary-text);
+    }
+    .hero__title {
+      margin: 0 0 6px;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .hero__sub {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-2);
+    }
+    .hero__specs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .spec-pill {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+    }
+
+    /* Sticky toolbar */
+    .toolbar {
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+    }
+    [data-theme="light"] .toolbar {
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    .search-input {
+      flex: 1 1 220px;
+      min-width: 180px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13.5px;
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    .ctrl-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .ctrl-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 0 6px;
+      user-select: none;
+    }
+    .seg-btn {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-2);
+      white-space: nowrap;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .seg-btn:hover { color: var(--text); }
+    .seg-btn.is-on {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .action-btn {
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      white-space: nowrap;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .action-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-bg);
+    }
+    .action-btn--primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .action-btn--primary:hover {
+      opacity: 0.92;
+      background: var(--primary);
+    }
+
+    /* Group tabs */
+    .groups-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .group-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .group-pill {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-2);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+    }
+    .group-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+    .group-pill.is-on {
+      background: var(--primary-bg);
+      border-color: var(--border-strong);
+      color: var(--primary-text);
+      font-weight: 600;
+    }
+
+    /* Sections & Grid */
+    .icon-section {
+      margin-bottom: 30px;
+    }
+    .icon-section__head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .icon-section__title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .icon-section__count {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(138px, 1fr));
+      gap: 12px;
+    }
+
+    .icon-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      padding: 20px 12px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
+    }
+    .icon-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+      background: var(--surface-2);
+    }
+    .icon-card.is-flagged {
+      border-color: var(--warning);
+      background: var(--warning-bg);
+    }
+    .icon-card__flag {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: var(--warning);
+      color: #ffffff;
+    }
+    .icon-card__glyph {
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--icon-color);
+    }
+    .icon-card__name {
+      font-family: var(--font-code);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+    .icon-card__label {
+      font-size: 12px;
+      color: var(--text-2);
+      line-height: 1.35;
+      min-height: 32px;
+    }
+
+    .empty-msg {
+      padding: 40px 16px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+
+    /* Inspector Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(2, 6, 23, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop[hidden] { display: none; }
+    .modal {
+      width: 100%;
+      max-width: 680px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .modal__head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .modal__name {
+      margin: 0;
+      font-family: var(--font-code);
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .modal__sub {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--text-2);
+    }
+    .modal__grid {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .zoom-box {
+      position: relative;
+      width: 160px;
+      height: 160px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--icon-color);
+      overflow: hidden;
+    }
+    .zoom-box.has-grid::before {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 10.666px 10.666px;
+      pointer-events: none;
+    }
+    .zoom-box.has-grid::after {
+      content: "";
+      position: absolute;
+      inset: 26.666px;
+      border: 1px dashed var(--safe-line);
+      pointer-events: none;
+    }
+    .zoom-box svg {
+      position: relative;
+      z-index: 1;
+    }
+
+    .compare-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      justify-content: space-between;
+    }
+    .compare-strip {
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border: 1px solid var(--border);
+    }
+    .compare-strip--dark {
+      background: #1b202b;
+      color: #eceff4;
+    }
+    .compare-strip--light {
+      background: #ffffff;
+      color: #0f172a;
+    }
+    .compare-strip__tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      opacity: 0.72;
+    }
+    .compare-strip__sizes {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .size-pair {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      opacity: 0.8;
+    }
+
+    .code-block {
+      margin: 0;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-family: var(--font-code);
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: var(--text-2);
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    .modal__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal__actions-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 60;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+    }
+    .toast[hidden] { display: none; }
+
+    @media (max-width: 680px) {
+      .wrap { padding: 18px 14px 48px; }
+      .hero__title { font-size: 22px; }
+      .modal__grid { grid-template-columns: 1fr; justify-items: center; }
+      .compare-col { width: 100%; }
+      .icon-grid { grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <p class="hero__eyebrow">TinHocPortal • Design System</p>
+        <h1 class="hero__title">Bộ 48 Icon Nét Đơn Tối Giản</h1>
+        <p class="hero__sub">Bấm vào bất kỳ biểu tượng nào để soi trên lưới 24×24, so sánh nền Tối / Sáng và đánh dấu mục cần chỉnh.</p>
+      </div>
+      <div class="hero__specs">
+        <span class="spec-pill">Đã chốt: 20px • Nét 1.5px • Xanh ngọc</span>
+        <span class="spec-pill">Lưới 24×24 (an toàn 20×20)</span>
+        <span class="spec-pill">fill: none • currentColor</span>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="Công cụ xem duyệt">
+      <input class="search-input" id="icon-search" type="search" placeholder="Tìm icon theo tên tiếng Anh hoặc tiếng Việt (vd: độ sâu, quiz, khóa)...">
+
+      <div class="ctrl-group" role="group" aria-label="Chế độ nền">
+        <span class="ctrl-label">Nền</span>
+        <button type="button" class="seg-btn is-on" data-set-theme="dark">Tối</button>
+        <button type="button" class="seg-btn" data-set-theme="light">Sáng</button>
+      </div>
+
+      <div class="ctrl-group" role="group" aria-label="Kích thước">
+        <span class="ctrl-label">Cỡ</span>
+        <button type="button" class="seg-btn" data-set-size="16">16px</button>
+        <button type="button" class="seg-btn is-on" data-set-size="20">20px</button>
+        <button type="button" class="seg-btn" data-set-size="24">24px</button>
+        <button type="button" class="seg-btn" data-set-size="32">32px</button>
+      </div>
+
+      <div class="ctrl-group" role="group" aria-label="Độ dày nét">
+        <span class="ctrl-label">Nét</span>
+        <button type="button" class="seg-btn" data-set-stroke="1.25">1.25</button>
+        <button type="button" class="seg-btn is-on" data-set-stroke="1.5">1.5</button>
+        <button type="button" class="seg-btn" data-set-stroke="1.75">1.75</button>
+      </div>
+
+      <div class="ctrl-group" role="group" aria-label="Màu nét">
+        <span class="ctrl-label">Màu</span>
+        <button type="button" class="seg-btn" data-set-color="neutral">Trung tính</button>
+        <button type="button" class="seg-btn" data-set-color="#548af7">JetBrains Blue</button>
+        <button type="button" class="seg-btn is-on" data-set-color="default">Xanh ngọc</button>
+        <button type="button" class="seg-btn" data-set-color="#52b36e">Xanh lá</button>
+      </div>
+    </section>
+
+    <div class="groups-bar">
+      <div class="group-pills" id="group-pills"></div>
+      <button type="button" class="action-btn" id="copy-flagged-btn" hidden>Sao chép danh sách cần chỉnh (0)</button>
+    </div>
+
+    <main id="icon-sections"></main>
+  </div>
+
+  <!-- Inspector Modal -->
+  <div class="modal-backdrop" id="inspector-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ins-name">
+      <div class="modal__head">
+        <div>
+          <h2 class="modal__name" id="ins-name"></h2>
+          <p class="modal__sub" id="ins-sub"></p>
+        </div>
+        <button type="button" class="action-btn" id="ins-close">Đóng</button>
+      </div>
+
+      <div class="modal__grid">
+        <div class="zoom-box has-grid" id="ins-zoom"></div>
+        <div class="compare-col">
+          <div class="compare-strip compare-strip--dark">
+            <span class="compare-strip__tag">Nền Tối</span>
+            <div class="compare-strip__sizes" id="ins-dark-sizes"></div>
+          </div>
+          <div class="compare-strip compare-strip--light">
+            <span class="compare-strip__tag">Nền Sáng</span>
+            <div class="compare-strip__sizes" id="ins-light-sizes"></div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="action-btn" id="ins-grid-toggle">Ẩn lưới 24×24</button>
+            <button type="button" class="action-btn" id="ins-flag-btn">Đánh dấu cần chỉnh</button>
+          </div>
+        </div>
+      </div>
+
+      <pre class="code-block" id="ins-code"></pre>
+
+      <div class="modal__actions">
+        <div class="modal__actions-group">
+          <button type="button" class="action-btn action-btn--primary" id="ins-copy-svg">Sao chép SVG</button>
+          <button type="button" class="action-btn" id="ins-copy-attr">Sao chép data-icon</button>
+        </div>
+        <span style="font-size:12px; color:var(--text-muted);" id="ins-usage"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="../js/icons.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      var I = window.THPIcons;
+      if (!I) return;
+
+      var FLAG_KEY = "thp_icon_review_flags_v1";
+      var state = {
+        theme: "dark",
+        size: 20,
+        stroke: 1.5,
+        color: "default",
+        group: "all",
+        query: "",
+        showGrid: true,
+        activeName: null,
+        flagged: loadFlags()
+      };
+
+      function loadFlags() {
+        try {
+          var raw = localStorage.getItem(FLAG_KEY);
+          var arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveFlags() {
+        try {
+          localStorage.setItem(FLAG_KEY, JSON.stringify(state.flagged));
+        } catch (e) {}
+      }
+
+      var toastTimer = null;
+      function showToast(msg) {
+        var el = document.getElementById("toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.hidden = true; }, 2200);
+      }
+
+      function copyText(txt, msg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () {
+            showToast(msg);
+          }).catch(function () {
+            showToast("Không thể sao chép tự động");
+          });
+        } else {
+          showToast(msg);
+        }
+      }
+
+      function applyThemeAndColor() {
+        document.documentElement.setAttribute("data-theme", state.theme);
+        if (state.color === "default") {
+          document.documentElement.style.removeProperty("--icon-color");
+        } else if (state.color === "neutral") {
+          document.documentElement.style.setProperty("--icon-color", state.theme === "light" ? "#0f172a" : "#e2e8f0");
+        } else {
+          document.documentElement.style.setProperty("--icon-color", state.color);
+        }
+      }
+
+      function renderGroupPills() {
+        var wrap = document.getElementById("group-pills");
+        var html =
+          '<button type="button" class="group-pill' + (state.group === "all" ? " is-on" : "") + '" data-group="all">' +
+            "Tất cả (" + I.CATALOG.length + ")" +
+          "</button>";
+
+        I.GROUPS.forEach(function (g) {
+          var cnt = I.CATALOG.filter(function (ic) { return ic.group === g.id; }).length;
+          html +=
+            '<button type="button" class="group-pill' + (state.group === g.id ? " is-on" : "") + '" data-group="' + g.id + '">' +
+              g.label + " (" + cnt + ")" +
+            "</button>";
+        });
+
+        wrap.innerHTML = html;
+        wrap.querySelectorAll("[data-group]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            state.group = btn.getAttribute("data-group");
+            renderGroupPills();
+            renderSections();
+          });
+        });
+
+        var flagBtn = document.getElementById("copy-flagged-btn");
+        if (flagBtn) {
+          flagBtn.hidden = state.flagged.length === 0;
+          flagBtn.textContent = "Sao chép danh sách cần chỉnh (" + state.flagged.length + ")";
+        }
+      }
+
+      function renderSections() {
+        var main = document.getElementById("icon-sections");
+        var q = state.query.trim().toLowerCase();
+        var visibleGroups = state.group === "all"
+          ? I.GROUPS
+          : I.GROUPS.filter(function (g) { return g.id === state.group; });
+
+        var totalShown = 0;
+        var out = "";
+
+        visibleGroups.forEach(function (g) {
+          var items = I.CATALOG.filter(function (ic) {
+            if (ic.group !== g.id) return false;
+            if (!q) return true;
+            var hay = (ic.name + " " + ic.label + " " + ic.usage).toLowerCase();
+            return hay.indexOf(q) !== -1;
+          });
+          if (!items.length) return;
+          totalShown += items.length;
+
+          out +=
+            '<section class="icon-section">' +
+              '<div class="icon-section__head">' +
+                '<h2 class="icon-section__title">' + g.label + "</h2>" +
+                '<span class="icon-section__count">' + items.length + " biểu tượng</span>" +
+              "</div>" +
+              '<div class="icon-grid">' +
+                items.map(function (ic) {
+                  var flagged = state.flagged.indexOf(ic.name) !== -1;
+                  return (
+                    '<button type="button" class="icon-card' + (flagged ? " is-flagged" : "") + '" data-open-icon="' + ic.name + '">' +
+                      (flagged ? '<span class="icon-card__flag">Cần chỉnh</span>' : "") +
+                      '<span class="icon-card__glyph">' + I.svg(ic.name, { size: state.size, strokeWidth: state.stroke }) + "</span>" +
+                      '<span class="icon-card__name">' + ic.name + "</span>" +
+                      '<span class="icon-card__label">' + ic.label + "</span>" +
+                    "</button>"
+                  );
+                }).join("") +
+              "</div>" +
+            "</section>";
+        });
+
+        if (!totalShown) {
+          main.innerHTML = '<div class="empty-msg">Không tìm thấy icon khớp với từ khóa “' + state.query + '”.</div>';
+          return;
+        }
+
+        main.innerHTML = out;
+        main.querySelectorAll("[data-open-icon]").forEach(function (card) {
+          card.addEventListener("click", function () {
+            openInspector(card.getAttribute("data-open-icon"));
+          });
+        });
+      }
+
+      function renderSizeRow(name, containerId) {
+        var el = document.getElementById(containerId);
+        if (!el) return;
+        el.innerHTML = [16, 20, 24].map(function (sz) {
+          return (
+            '<span class="size-pair">' +
+              I.svg(name, { size: sz, strokeWidth: state.stroke }) +
+              "<span>" + sz + "px</span>" +
+            "</span>"
+          );
+        }).join("");
+      }
+
+      function openInspector(name) {
+        var ic = I.get(name);
+        if (!ic) return;
+        state.activeName = name;
+        var flagged = state.flagged.indexOf(name) !== -1;
+
+        document.getElementById("ins-name").textContent = ic.name;
+        document.getElementById("ins-sub").textContent = ic.label;
+        document.getElementById("ins-usage").textContent = "Ngữ cảnh: " + ic.usage;
+
+        var zoomBox = document.getElementById("ins-zoom");
+        zoomBox.classList.toggle("has-grid", state.showGrid);
+        zoomBox.innerHTML = I.svg(name, { size: 128, strokeWidth: state.stroke });
+
+        renderSizeRow(name, "ins-dark-sizes");
+        renderSizeRow(name, "ins-light-sizes");
+
+        document.getElementById("ins-code").textContent = I.svg(name, { size: state.size, strokeWidth: state.stroke });
+        document.getElementById("ins-grid-toggle").textContent = state.showGrid ? "Ẩn lưới 24×24" : "Hiện lưới 24×24";
+        document.getElementById("ins-flag-btn").textContent = flagged ? "Bỏ đánh dấu cần chỉnh" : "Đánh dấu cần chỉnh";
+
+        document.getElementById("inspector-backdrop").hidden = false;
+      }
+
+      function closeInspector() {
+        document.getElementById("inspector-backdrop").hidden = true;
+        state.activeName = null;
+      }
+
+      /* Event bindings */
+      document.getElementById("icon-search").addEventListener("input", function (e) {
+        state.query = e.target.value;
+        renderSections();
+      });
+
+      document.querySelectorAll("[data-set-theme]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.theme = btn.getAttribute("data-set-theme");
+          document.querySelectorAll("[data-set-theme]").forEach(function (b) {
+            b.classList.toggle("is-on", b === btn);
+          });
+          applyThemeAndColor();
+        });
+      });
+
+      document.querySelectorAll("[data-set-size]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.size = Number(btn.getAttribute("data-set-size")) || 24;
+          document.querySelectorAll("[data-set-size]").forEach(function (b) {
+            b.classList.toggle("is-on", b === btn);
+          });
+          renderSections();
+          if (state.activeName) openInspector(state.activeName);
+        });
+      });
+
+      document.querySelectorAll("[data-set-stroke]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.stroke = Number(btn.getAttribute("data-set-stroke")) || 1.5;
+          document.querySelectorAll("[data-set-stroke]").forEach(function (b) {
+            b.classList.toggle("is-on", b === btn);
+          });
+          renderSections();
+          if (state.activeName) openInspector(state.activeName);
+        });
+      });
+
+      document.querySelectorAll("[data-set-color]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.color = btn.getAttribute("data-set-color");
+          document.querySelectorAll("[data-set-color]").forEach(function (b) {
+            b.classList.toggle("is-on", b === btn);
+          });
+          applyThemeAndColor();
+        });
+      });
+
+      document.getElementById("ins-close").addEventListener("click", closeInspector);
+      document.getElementById("inspector-backdrop").addEventListener("click", function (e) {
+        if (e.target.id === "inspector-backdrop") closeInspector();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && state.activeName) closeInspector();
+      });
+
+      document.getElementById("ins-grid-toggle").addEventListener("click", function () {
+        state.showGrid = !state.showGrid;
+        if (state.activeName) openInspector(state.activeName);
+      });
+
+      document.getElementById("ins-flag-btn").addEventListener("click", function () {
+        if (!state.activeName) return;
+        var idx = state.flagged.indexOf(state.activeName);
+        if (idx === -1) state.flagged.push(state.activeName);
+        else state.flagged.splice(idx, 1);
+        saveFlags();
+        renderGroupPills();
+        renderSections();
+        openInspector(state.activeName);
+      });
+
+      document.getElementById("ins-copy-svg").addEventListener("click", function () {
+        if (!state.activeName) return;
+        copyText(I.svg(state.activeName, { size: state.size, strokeWidth: state.stroke }), "Đã sao chép mã SVG");
+      });
+
+      document.getElementById("ins-copy-attr").addEventListener("click", function () {
+        if (!state.activeName) return;
+        copyText('<span data-icon="' + state.activeName + '" data-size="' + state.size + '"></span>', "Đã sao chép thẻ data-icon");
+      });
+
+      document.getElementById("copy-flagged-btn").addEventListener("click", function () {
+        if (!state.flagged.length) return;
+        copyText("Icon cần chỉnh: " + state.flagged.join(", "), "Đã sao chép danh sách cần chỉnh");
+      });
+
+      applyThemeAndColor();
+      renderGroupPills();
+      renderSections();
+    })();
+  </script>
+</body>
+</html>

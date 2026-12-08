@@ -328,8 +328,190 @@
       .trim();
   }
 
+  function cleanLearnerText(str) {
+    return stripEmoji(str)
+      .replace(/\[(?:Predict|Quick-Fix|Trace|Make)\]\s*/gi, "")
+      .replace(/\bDEEP-CS\s*v?2\.0\b/gi, "hệ thống học tập")
+      .replace(/\bNotional\s+Machine\b/gi, "cơ chế hoạt động thật")
+      .replace(/\bHick-Hyman\b/gi, "tải lựa chọn")
+      .replace(/\bBrier\s+Score\b/gi, "độ chính xác tự đánh giá")
+      .replace(/\bSchulte\b/gi, "mức hiểu bài")
+      .replace(/\bPRIMM\b/gi, "4 bước học")
+      .replace(/\bSocratic\b/gi, "từng bước")
+      .replace(/\bDAG\b/g, "lộ trình")
+      .replace(/\s{2,}/g, " ")
+      .trim();
+  }
+
+  function pickModeText(val, mode) {
+    if (val === null || val === undefined) return "";
+    if (typeof val === "string") return val;
+    if (typeof val === "object") {
+      var m = mode || getMode();
+      return val[m] || val.standard || val.ocean || "";
+    }
+    return String(val);
+  }
+
   function cleanChapterTitle(title) {
-    return stripEmoji(String(title || "").replace(/^Chương\s*\d+\s*[•:\-–—]\s*/i, "").trim() || String(title || ""));
+    return cleanLearnerText(String(title || "").replace(/^Chương\s*\d+\s*[•:\-–—]\s*/i, "").trim() || String(title || ""));
+  }
+
+  function getRouteGoalStorageKey() {
+    return "thp_station_route_goal_v1";
+  }
+
+  function saveRouteGoalLabel(label) {
+    try {
+      if (label) localStorage.setItem(getRouteGoalStorageKey(), String(label));
+      else localStorage.removeItem(getRouteGoalStorageKey());
+    } catch (e) {}
+  }
+
+  function loadRouteGoalLabel() {
+    try {
+      return localStorage.getItem(getRouteGoalStorageKey()) || "";
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function getRecommendedRoutesList(curriculum, mode) {
+    var m = mode || getMode();
+    var raw = null;
+    if (curriculum && curriculum.deepCs) {
+      if (curriculum.deepCs.dag && Array.isArray(curriculum.deepCs.dag.recommendedRoutes) && curriculum.deepCs.dag.recommendedRoutes.length) {
+        raw = curriculum.deepCs.dag.recommendedRoutes;
+      } else if (Array.isArray(curriculum.deepCs.recommendedRoutes) && curriculum.deepCs.recommendedRoutes.length) {
+        raw = curriculum.deepCs.recommendedRoutes;
+      }
+    }
+    var defaults = [
+      {
+        id: "route-workplace-ready",
+        stationTargets: ["R1-Z4", "R3-Z3", "R4-Z3"],
+        badge: m === "ocean" ? "Hải lưu Công sở Số & AI" : "Thực chiến Doanh nghiệp & AI",
+        title: "Sẵn sàng đi làm: Văn phòng, Công sở Số & AI An toàn",
+        description: "Tập trung bộ năng lực đi làm: Word/PDF, Excel dữ liệu & Dashboard, vận hành công sở số và bảo mật dữ liệu AI.",
+        estimatedMinutes: 875
+      },
+      {
+        id: "route-complete",
+        stationTargets: ["R1-Z4", "R2-Z3", "R3-Z3", "R4-Z3", "R5-Z3"],
+        badge: m === "ocean" ? "Toàn hành trình 0–11.000m" : "Đầy đủ 5 chương",
+        title: m === "ocean" ? "Toàn hành trình 5 tầng biển sâu" : "Lộ trình Toàn khóa CSE122",
+        description: "Hoàn thành trọn vẹn cả 5 chương (37 bài giảng, 17 trạm kiến thức) từ ứng dụng văn phòng đến tư duy thuật toán.",
+        estimatedMinutes: 1175
+      },
+      {
+        id: "route-office-os",
+        stationTargets: ["R1-Z4", "R2-Z3"],
+        badge: m === "ocean" ? "Khởi động 0–1.000m" : "Nhanh • Nền tảng máy tính",
+        title: m === "ocean" ? "Văn phòng, AI & Hệ thống (0–1.000m)" : "Ứng dụng Văn phòng & Hệ điều hành",
+        description: "Làm chủ Word/Excel/PowerPoint hiện đại cùng AI văn phòng, kết hợp hiểu sâu phần cứng, hệ điều hành và dòng lệnh.",
+        estimatedMinutes: 580
+      },
+      {
+        id: "route-net-security",
+        stationTargets: ["R3-Z3", "R4-Z3"],
+        badge: m === "ocean" ? "Cáp ngầm & Lá chắn" : "Trọng tâm Mạng & Bảo mật",
+        title: m === "ocean" ? "Mạng Cáp ngầm & Bảo mật Vực sâu" : "Mạng Internet & An toàn Thông tin",
+        description: "Chẩn đoán mạng TCP/IP, HTTP/HTTPS, công sở số và bảo vệ tài khoản, dữ liệu AI an toàn.",
+        estimatedMinutes: 475
+      }
+    ];
+    if (!raw) return defaults;
+    return raw.map(function (r) {
+      var stTargets = Array.isArray(r.stationTargets) && r.stationTargets.length
+        ? r.stationTargets.slice()
+        : (Array.isArray(r.stations) && r.stations.length ? [r.stations[r.stations.length - 1]] : ["R1-Z4"]);
+      return {
+        id: r.id || "route-custom",
+        stationTargets: stTargets,
+        badge: cleanLearnerText(pickModeText(r.badge, m)),
+        title: cleanLearnerText(pickModeText(r.title, m)),
+        description: cleanLearnerText(pickModeText(r.description, m)),
+        estimatedMinutes: Number(r.estimatedMinutes) || 0
+      };
+    });
+  }
+
+  function getActiveStationRouteSafe() {
+    if (window.THPDeepCS && typeof window.THPDeepCS.getStationRoute === "function") {
+      var sr = window.THPDeepCS.getStationRoute();
+      if (sr && Array.isArray(sr.order) && sr.order.length) return sr;
+    }
+    return null;
+  }
+
+  function getStationsListSafe(curriculum) {
+    if (window.THPDeepCS && typeof window.THPDeepCS.getStations === "function") {
+      var sDagCfg = curriculum && curriculum.deepCs && curriculum.deepCs.stationDag ? curriculum.deepCs.stationDag : undefined;
+      return window.THPDeepCS.getStations(sDagCfg);
+    }
+    return [];
+  }
+
+  function getStationByIdSafe(stationId, curriculum) {
+    if (!stationId) return null;
+    var list = getStationsListSafe(curriculum);
+    return list.find(function (s) { return s.id === stationId; }) || null;
+  }
+
+  function getRouteOrderedLessons(curriculum) {
+    var sr = getActiveStationRouteSafe();
+    if (!sr || !curriculum || !Array.isArray(curriculum.lessons)) return [];
+    var stations = getStationsListSafe(curriculum);
+    var stMap = {};
+    stations.forEach(function (st) { stMap[st.id] = st; });
+    var lessonMap = {};
+    curriculum.lessons.forEach(function (l) { lessonMap[l.id] = l; });
+    var seen = {};
+    var ordered = [];
+    sr.order.forEach(function (sid) {
+      var st = stMap[sid];
+      if (!st || !Array.isArray(st.lessonIds)) return;
+      st.lessonIds.forEach(function (lid) {
+        if (!seen[lid] && lessonMap[lid]) {
+          seen[lid] = true;
+          ordered.push({ lesson: lessonMap[lid], station: st });
+        }
+      });
+    });
+    return ordered;
+  }
+
+  function getNextPrioritizedLesson(curriculum, doneIds) {
+    var lessons = (curriculum && Array.isArray(curriculum.lessons)) ? curriculum.lessons : [];
+    if (!lessons.length) return null;
+    var done = Array.isArray(doneIds) ? doneIds : [];
+    var routeEntries = getRouteOrderedLessons(curriculum);
+    if (routeEntries.length) {
+      var unlockedNext = routeEntries.find(function (entry) {
+        return done.indexOf(entry.lesson.id) === -1 && (entry.station.unlocked || getChapterStatusSafe(entry.lesson.chapterId).unlocked);
+      });
+      if (unlockedNext) return unlockedNext.lesson;
+      var anyRouteNext = routeEntries.find(function (entry) {
+        return done.indexOf(entry.lesson.id) === -1;
+      });
+      if (anyRouteNext) return anyRouteNext.lesson;
+    }
+    return lessons.find(function (l) {
+      return done.indexOf(l.id) === -1 && getChapterStatusSafe(l.chapterId).unlocked;
+    }) || lessons[Math.min(lessons.length - 1, Math.max(0, done.length - 1))];
+  }
+
+  function getLessonSchulteLevel(lessonId, curriculum) {
+    if (!lessonId) return "";
+    if (curriculum && Array.isArray(curriculum.lessons)) {
+      var found = curriculum.lessons.find(function (l) { return l && l.id === lessonId; });
+      if (found && found.deepCs && found.deepCs.schulteLevel) return String(found.deepCs.schulteLevel);
+    }
+    if (curriculum && curriculum.deepCs && curriculum.deepCs.lessons && curriculum.deepCs.lessons[lessonId]) {
+      var meta = curriculum.deepCs.lessons[lessonId];
+      if (meta && meta.schulteLevel) return String(meta.schulteLevel);
+    }
+    return "";
   }
 
   function currentStudent() {
@@ -357,7 +539,7 @@
     var done = S.load("completedLessons") || [];
     var totalLessons = (curriculum && Array.isArray(curriculum.lessons) && curriculum.lessons.length)
       ? curriculum.lessons.length
-      : 31;
+      : 37;
     var pct = Math.min(100, Math.round((done.length / totalLessons) * 100));
     var passedCh1 = S.hasPassedChapter1();
 
@@ -500,13 +682,13 @@
     if (ex) ex.remove();
   }
 
-  function createModalShell(ariaLabel) {
+  function createModalShell(ariaLabel, modalClass) {
     closeStudentModals();
     var overlay = document.createElement("div");
     overlay.id = "thp-student-modal-overlay";
     overlay.className = "thp-modal-overlay";
     var modal = document.createElement("div");
-    modal.className = "exemption-modal";
+    modal.className = modalClass || "exemption-modal";
     modal.setAttribute("role", "dialog");
     modal.setAttribute("aria-modal", "true");
     modal.setAttribute("aria-label", ariaLabel);
@@ -519,29 +701,57 @@
     return { overlay: overlay, modal: modal };
   }
 
-  function openLockedChapterModal(chapterId, curriculum, onStateChanged) {
+  function resolveTargetHref(targetId, curriculum) {
+    var st = getStationByIdSafe(targetId, curriculum);
+    if (st && Array.isArray(st.lessonIds) && st.lessonIds.length) {
+      var doneIds = window.THPStore ? (window.THPStore.load("completedLessons") || []) : [];
+      var firstTodo = st.lessonIds.find(function (lid) { return doneIds.indexOf(lid) === -1; }) || st.lessonIds[0];
+      return "student-lesson-view.html?lesson=" + encodeURIComponent(firstTodo);
+    }
+    return "student-lesson-view.html?chapter=" + encodeURIComponent(targetId || "ch1");
+  }
+
+  function resolveTargetLabel(targetId, curriculum) {
+    var st = getStationByIdSafe(targetId, curriculum);
+    if (st) return st.id + " • " + cleanLearnerText(st.title);
+    return CHAPTER_NAMES[targetId] || targetId;
+  }
+
+  function openLockedChapterModal(targetId, curriculum, onStateChanged, modalOpts) {
+    var opts = modalOpts || {};
     var mode = getMode();
     var isOcean = mode === "ocean";
-    var chTitle = CHAPTER_NAMES[chapterId] || chapterId;
+    var targetStation = getStationByIdSafe(targetId, curriculum);
+    var isStation = !!targetStation;
+    var chapterId = isStation ? targetStation.chapterId : targetId;
+    var targetTitle = isStation
+      ? (targetStation.id + " • " + cleanLearnerText(targetStation.title))
+      : (CHAPTER_NAMES[chapterId] || chapterId);
     var ocean = OCEAN_META[chapterId] || OCEAN_META.ch2;
-    var st = getChapterStatusSafe(chapterId);
-    var prereqIds = st.missingPrereqs && st.missingPrereqs.length ? st.missingPrereqs : ["ch1"];
-    var firstPrereq = prereqIds[0];
-    var prereqNames = prereqIds.map(function (pid) { return CHAPTER_NAMES[pid] || pid; }).join(", ");
-    var exam = getExemptionExamData(chapterId, curriculum);
-    var shell = createModalShell("Mở khóa " + chTitle);
+    var st = isStation
+      ? targetStation
+      : getChapterStatusSafe(chapterId);
+    var prereqIds = (st && st.missingPrereqs && st.missingPrereqs.length) ? st.missingPrereqs : (isStation ? ["R1-Z1"] : ["ch1"]);
+    var firstReadyPrereq = (window.THPDeepCS && typeof window.THPDeepCS.getFirstReadyPrereq === "function")
+      ? window.THPDeepCS.getFirstReadyPrereq(targetId)
+      : prereqIds[0];
+    if (!firstReadyPrereq) firstReadyPrereq = prereqIds[0];
+    var prereqNames = prereqIds.map(function (pid) { return resolveTargetLabel(pid, curriculum); }).join(", ");
+    var readyPrereqLabel = resolveTargetLabel(firstReadyPrereq, curriculum);
+    var exam = getExemptionExamData(targetId, curriculum);
+    var shell = createModalShell("Mở khóa " + targetTitle);
     var modal = shell.modal;
 
     function renderChoiceView() {
       var subCopy = isOcean
-        ? (ocean.tier + " (" + ocean.range + ") — Chọn cách mở tầng học tiếp theo")
-        : ("Chương này cần kiến thức nền từ " + prereqNames + ".");
+        ? ((isStation && targetStation.depthRange ? targetStation.depthRange + " • " : "") + ocean.tier + " — Chọn cách mở phần học này")
+        : ("Phần này cần kiến thức nền từ " + prereqNames + ".");
 
       modal.innerHTML =
         '<div class="exemption-modal__head">' +
           '<div class="stack" style="gap:4px;">' +
-            '<span class="badge badge--warning">CHƯƠNG CHƯA MỞ</span>' +
-            '<h2 style="font-size:var(--fs-lg); margin-top:4px;">' + esc(chTitle) + "</h2>" +
+            '<span class="badge badge--warning">' + (isStation ? "TRẠM CHƯA MỞ" : "CHƯƠNG CHƯA MỞ") + "</span>" +
+            '<h2 style="font-size:var(--fs-lg); margin-top:4px;">' + esc(targetTitle) + "</h2>" +
             '<p class="text-secondary" style="font-size:var(--fs-xs);">' + esc(subCopy) + "</p>" +
           "</div>" +
           '<button type="button" class="btn btn--secondary btn--sm" data-modal-close>Đóng</button>' +
@@ -549,25 +759,29 @@
         '<div class="grid grid--2" style="gap:var(--sp-3);">' +
           '<article class="card stack" style="gap:var(--sp-3);">' +
             '<span class="badge badge--info">LỰA CHỌN 1</span>' +
-            '<h3 style="font-size:var(--fs-base);">Bắt đầu từ chương nền</h3>' +
-            '<p class="text-secondary" style="font-size:var(--fs-xs); line-height:1.55;">Học theo đúng trình tự từ ' + esc(prereqNames) + " để xây nền vững trước khi bước sang chương này.</p>" +
-            '<button type="button" class="btn btn--secondary w-full" data-action="start-foundation">Bắt đầu từ chương nền</button>' +
+            '<h3 style="font-size:var(--fs-base);">Bắt đầu từ phần nền sẵn sàng</h3>' +
+            '<p class="text-secondary" style="font-size:var(--fs-xs); line-height:1.55;">Bắt đầu ngay từ <strong>' + esc(readyPrereqLabel) + "</strong> để xây nền vững theo đúng trình tự.</p>" +
+            '<button type="button" class="btn btn--secondary w-full" data-action="start-foundation">Học từ phần nền</button>' +
           "</article>" +
           '<article class="card stack" style="gap:var(--sp-3);">' +
             '<span class="badge badge--teal">LỰA CHỌN 2</span>' +
-            '<h3 style="font-size:var(--fs-base);">Làm bài miễn trừ 3 phút</h3>' +
-            '<p class="text-secondary" style="font-size:var(--fs-xs); line-height:1.55;">Nếu bạn đã có kiến thức nền, trả lời nhanh 3 câu trong 3 phút. Đạt 3/3 mở khóa ngay — không phạt điểm khi làm sai.</p>' +
-            '<button type="button" class="btn btn--primary w-full" data-action="start-exemption">Làm bài miễn trừ 3 phút</button>' +
+            '<h3 style="font-size:var(--fs-base);">Kiểm tra nhanh 3 phút</h3>' +
+            '<p class="text-secondary" style="font-size:var(--fs-xs); line-height:1.55;">Nếu bạn đã có kiến thức nền, trả lời nhanh ' + exam.questions.length + " câu trong 3 phút để mở khóa ngay — không phạt điểm khi làm sai.</p>" +
+            '<button type="button" class="btn btn--primary w-full" data-action="start-exemption">Làm kiểm tra 3 phút</button>' +
           "</article>" +
         "</div>";
 
       modal.querySelector("[data-modal-close]").addEventListener("click", closeStudentModals);
       modal.querySelector('[data-action="start-foundation"]').addEventListener("click", function () {
-        if (window.THPDeepCS && typeof window.THPDeepCS.saveCustomRoute === "function") {
-          window.THPDeepCS.saveCustomRoute([chapterId]);
+        if (window.THPDeepCS) {
+          if (isStation && typeof window.THPDeepCS.saveStationRoute === "function") {
+            window.THPDeepCS.saveStationRoute([targetId]);
+          } else if (typeof window.THPDeepCS.saveCustomRoute === "function") {
+            window.THPDeepCS.saveCustomRoute([chapterId]);
+          }
         }
         closeStudentModals();
-        window.location.href = "student-lesson-view.html?chapter=" + encodeURIComponent(firstPrereq);
+        window.location.href = resolveTargetHref(firstReadyPrereq, curriculum);
       });
       modal.querySelector('[data-action="start-exemption"]').addEventListener("click", renderExamView);
     }
@@ -582,7 +796,7 @@
 
       function renderQuestionsHtml() {
         return exam.questions.map(function (q, idx) {
-          var qTypeLabel = q.type === "quick-fix" ? "Xử lý nhanh" : "Dự đoán";
+          var qTypeLabel = q.type === "quick-fix" ? "Xử lý tình huống" : "Dự đoán kết quả";
           var picked = answers[q.id] || "";
           var optsHtml = ["A", "B", "C", "D"].map(function (letter) {
             if (!q.options || !q.options[letter]) return "";
@@ -590,7 +804,7 @@
             return (
               '<button type="button" class="exemption-opt' + sel + '" data-ex-q="' + esc(q.id) + '" data-ex-opt="' + letter + '">' +
                 '<strong class="mono">' + letter + ".</strong> " +
-                "<span>" + esc(stripEmoji(q.options[letter])) + "</span>" +
+                "<span>" + esc(cleanLearnerText(q.options[letter])) + "</span>" +
               "</button>"
             );
           }).join("");
@@ -599,9 +813,9 @@
             '<div class="exemption-q">' +
               '<div class="row" style="justify-content:space-between; gap:8px;">' +
                 '<span class="badge badge--info">CÂU ' + (idx + 1) + "/" + exam.questions.length + " • " + qTypeLabel + "</span>" +
-                (q.topic ? '<span class="mono text-muted">' + esc(q.topic) + "</span>" : "") +
+                (q.topic ? '<span class="mono text-muted">' + esc(cleanLearnerText(q.topic)) + "</span>" : "") +
               "</div>" +
-              '<p style="font-weight:600; font-size:var(--fs-sm); line-height:1.55;">' + esc(q.question) + "</p>" +
+              '<p style="font-weight:600; font-size:var(--fs-sm); line-height:1.55;">' + esc(cleanLearnerText(q.question)) + "</p>" +
               '<div class="exemption-opts">' + optsHtml + "</div>" +
             "</div>"
           );
@@ -613,9 +827,9 @@
         modal.innerHTML =
           '<div class="exemption-modal__head">' +
             '<div class="stack" style="gap:4px;">' +
-              '<span class="badge badge--teal">THI MIỄN TRỪ 3 PHÚT</span>' +
-              '<h2 style="font-size:var(--fs-lg);">' + esc(chTitle) + "</h2>" +
-              '<p class="text-secondary" style="font-size:var(--fs-xs);">Đạt 3/3 câu để mở khóa ngay • Không phạt điểm khi sai</p>' +
+              '<span class="badge badge--teal">KIỂM TRA NHANH 3 PHÚT</span>' +
+              '<h2 style="font-size:var(--fs-lg);">' + esc(targetTitle) + "</h2>" +
+              '<p class="text-secondary" style="font-size:var(--fs-xs);">Đạt yêu cầu để mở khóa ngay • Không phạt điểm khi sai</p>' +
             "</div>" +
             '<div class="row" style="gap:8px; align-items:center;">' +
               '<span id="ex-timer-pill" class="exemption-timer">' + fmt(secsLeft) + "</span>" +
@@ -627,7 +841,7 @@
             '<span class="text-secondary" style="font-size:var(--fs-xs);">Đã chọn ' + answeredCount + "/" + exam.questions.length + " câu</span>" +
             '<div class="row" style="gap:var(--sp-2);">' +
               '<button type="button" class="btn btn--secondary btn--sm" data-action="back-choice">Quay lại</button>' +
-              '<button type="button" class="btn btn--primary btn--sm" data-action="submit-exemption">Chấm điểm miễn trừ</button>' +
+              '<button type="button" class="btn btn--primary btn--sm" data-action="submit-exemption">Chấm điểm ngay</button>' +
             "</div>" +
           "</div>";
 
@@ -652,7 +866,7 @@
         }
         var result;
         if (window.THPDeepCS && typeof window.THPDeepCS.evaluateExemption === "function") {
-          result = window.THPDeepCS.evaluateExemption(chapterId, answers, exam);
+          result = window.THPDeepCS.evaluateExemption(targetId, answers, exam);
         } else {
           var score = exam.questions.filter(function (q) { return answers[q.id] === q.correct; }).length;
           var pct = Math.round((score / exam.questions.length) * 100);
@@ -661,18 +875,18 @@
             score: score,
             total: exam.questions.length,
             percent: pct,
-            message: pct >= 80 ? "Bạn đã vượt qua bài miễn trừ và mở khóa chương thành công." : "Chưa đạt mức miễn trừ — không phạt điểm.",
+            message: pct >= 80 ? "Bạn đã vượt qua kiểm tra nhanh và mở khóa thành công." : "Chưa đạt mức mở khóa — không phạt điểm.",
             gaps: []
           };
         }
 
         if (result.passed && window.THPStore) {
           window.THPStore.toast(
-            "Đã mở khóa " + chTitle,
-            "Đạt miễn trừ (" + result.score + "/" + result.total + " câu).",
+            "Đã mở khóa " + targetTitle,
+            "Đạt kiểm tra nhanh (" + result.score + "/" + result.total + " câu).",
             "success"
           );
-          if (typeof onStateChanged === "function") onStateChanged();
+          if (typeof onStateChanged === "function") onStateChanged(result);
         }
 
         var gapsHtml = (result.gaps || []).length
@@ -680,8 +894,8 @@
               result.gaps.map(function (g) {
                 return (
                   '<div class="exemption-gap-item">' +
-                    "<strong>Câu " + g.index + " • " + esc(stripEmoji(g.topic || "Kiến thức cần xem lại")) + "</strong>" +
-                    '<p style="margin-top:4px;">Đáp án đúng: <strong>' + esc(g.correctAnswer) + "</strong> — " + esc(stripEmoji(g.explanation)) + "</p>" +
+                    "<strong>Câu " + g.index + " • " + esc(cleanLearnerText(g.topic || "Kiến thức cần xem lại")) + "</strong>" +
+                    '<p style="margin-top:4px;">Đáp án đúng: <strong>' + esc(g.correctAnswer) + "</strong> — " + esc(cleanLearnerText(g.explanation)) + "</p>" +
                   "</div>"
                 );
               }).join("") +
@@ -692,27 +906,36 @@
           '<div class="exemption-modal__head">' +
             '<div class="stack" style="gap:4px;">' +
               '<span class="badge ' + (result.passed ? "badge--success" : "badge--warning") + '">' +
-                (result.passed ? "ĐÃ MỞ KHÓA • MIỄN TRỪ" : "CHƯA ĐẠT • KHÔNG PHẠT ĐIỂM") +
+                (result.passed ? "ĐÃ MỞ KHÓA" : "CHƯA ĐẠT • KHÔNG PHẠT ĐIỂM") +
               "</span>" +
               '<h2 style="font-size:var(--fs-lg); margin-top:4px;">Kết quả: ' + result.score + "/" + result.total + " (" + result.percent + "%)</h2>" +
             "</div>" +
             '<button type="button" class="btn btn--secondary btn--sm" data-modal-close>Đóng</button>' +
           "</div>" +
           '<div class="alert ' + (result.passed ? "alert--success" : "alert--info") + '">' +
-            '<p class="alert__title">' + (result.passed ? "Chương đã được mở khóa ngay!" : "Bạn có thể ôn nhanh chương nền hoặc thử lại") + "</p>" +
-            '<p class="alert__desc">' + esc(stripEmoji(result.message)) + "</p>" +
+            '<p class="alert__title">' + (result.passed ? "Phần học đã được mở khóa ngay!" : "Bạn có thể ôn nhanh phần nền hoặc thử lại") + "</p>" +
+            '<p class="alert__desc">' + esc(cleanLearnerText(result.message)) + "</p>" +
           "</div>" +
           gapsHtml +
           '<div class="row" style="justify-content:flex-end; gap:var(--sp-2); flex-wrap:wrap;">' +
             (result.passed
-              ? '<a class="btn btn--primary" href="student-lesson-view.html?chapter=' + encodeURIComponent(chapterId) + '">Vào học ' + esc(cleanChapterTitle(chTitle)) + "</a>"
+              ? (typeof opts.onPassReturn === "function"
+                  ? '<button type="button" class="btn btn--primary" data-action="return-after-pass">Quay lại sắp xếp lộ trình</button>'
+                  : '<a class="btn btn--primary" href="' + resolveTargetHref(targetId, curriculum) + '">Vào học ngay</a>')
               : '<button type="button" class="btn btn--secondary" data-action="retry-exemption">Thử lại ngay</button>' +
-                '<a class="btn btn--primary" href="student-lesson-view.html?chapter=' + encodeURIComponent(firstPrereq) + '">Học chương nền</a>') +
+                '<a class="btn btn--primary" href="' + resolveTargetHref(firstReadyPrereq, curriculum) + '">Học phần nền</a>') +
           "</div>";
 
         modal.querySelector("[data-modal-close]").addEventListener("click", closeStudentModals);
         var retryBtn = modal.querySelector('[data-action="retry-exemption"]');
         if (retryBtn) retryBtn.addEventListener("click", renderExamView);
+        var retBtn = modal.querySelector('[data-action="return-after-pass"]');
+        if (retBtn && typeof opts.onPassReturn === "function") {
+          retBtn.addEventListener("click", function () {
+            closeStudentModals();
+            opts.onPassReturn(result);
+          });
+        }
       }
 
       draw();
@@ -724,218 +947,835 @@
       }, 1000);
     }
 
-    renderChoiceView();
+    if (opts.startInExam) renderExamView();
+    else renderChoiceView();
   }
 
-  /* ---------- Modal Dùng Chung 2: Tạo lộ trình cá nhân ---------- */
-  function openRouteBuilderModal(curriculum, onSaved) {
-    var mode = getMode();
-    var isOcean = mode === "ocean";
-    var shell = createModalShell("Tạo lộ trình cá nhân");
-    var modal = shell.modal;
-    var selectedTargets = ["ch2"];
-    var customOrder = null;
+  /* ---------- Modal Dùng Chung 1B: Ôn nhanh 60 giây (Kiểm tra vận dụng tương tác) ---------- */
+  function buildTransferQuestionForRecallItem(item, curriculum, mode) {
+    var m = mode || getMode();
+    var lessonId = item.lessonId || "";
+    var chapterId = item.chapterId || (lessonId.split("-")[0] || "ch1");
+    var lessons = (curriculum && Array.isArray(curriculum.lessons)) ? curriculum.lessons : [];
+    var quizzes = (curriculum && Array.isArray(curriculum.quizzes)) ? curriculum.quizzes : [];
+    var lessonObj = lessons.find(function (l) { return l && l.id === lessonId; }) || null;
+    var schulteLevel = getLessonSchulteLevel(lessonId, curriculum);
+    var transferContext = cleanLearnerText(pickModeText(item.transferPrompt, m));
 
-    if (window.THPDeepCS && typeof window.THPDeepCS.getCustomRoute === "function") {
-      var saved = window.THPDeepCS.getCustomRoute();
-      if (saved && Array.isArray(saved.targets) && saved.targets.length) {
-        selectedTargets = saved.targets.slice();
-      }
-      if (saved && Array.isArray(saved.order) && saved.order.length) {
-        customOrder = saved.order.slice();
+    // 1. Ưu tiên câu hỏi khớp bài học từ ngân hàng trắc nghiệm
+    var matchedQuizQ = null;
+    for (var qi = 0; qi < quizzes.length; qi++) {
+      var qs = quizzes[qi] && Array.isArray(quizzes[qi].questions) ? quizzes[qi].questions : [];
+      var hit = qs.find(function (q) { return q && q.lessonId === lessonId && q.options && Object.keys(q.options).length >= 2; });
+      if (hit) { matchedQuizQ = hit; break; }
+    }
+    if (matchedQuizQ) {
+      return {
+        lessonId: lessonId,
+        chapterId: chapterId,
+        lessonTitle: cleanLearnerText(item.lessonTitle || (lessonObj ? lessonObj.title : lessonId)),
+        transferPrompt: transferContext,
+        question: cleanLearnerText(matchedQuizQ.question),
+        options: matchedQuizQ.options,
+        correct: String(matchedQuizQ.correct || "A").trim().toUpperCase(),
+        explain: cleanLearnerText(matchedQuizQ.explanation || matchedQuizQ.explain || ""),
+        schulteLevel: schulteLevel
+      };
+    }
+
+    // 2. Lấy tình huống dự đoán từ chính bài học
+    if (lessonObj) {
+      var checkData = resolveLessonCheckData(lessonObj, m);
+      return {
+        lessonId: lessonObj.id,
+        chapterId: lessonObj.chapterId || chapterId,
+        lessonTitle: cleanLearnerText(item.lessonTitle || lessonObj.title),
+        transferPrompt: transferContext || checkData.transferPrompt,
+        question: checkData.predictPrompt,
+        options: checkData.predictOptions,
+        correct: String(checkData.predictCorrect || "B").trim().toUpperCase(),
+        explain: checkData.predictExplain,
+        schulteLevel: schulteLevel
+      };
+    }
+
+    // 3. Fallback từ câu hỏi cùng chương
+    for (var qj = 0; qj < quizzes.length; qj++) {
+      var qList = quizzes[qj] && Array.isArray(quizzes[qj].questions) ? quizzes[qj].questions : [];
+      if (quizzes[qj].chapterId === chapterId && qList.length) {
+        var q0 = qList[0];
+        return {
+          lessonId: lessonId || q0.lessonId || (chapterId + "-01"),
+          chapterId: chapterId,
+          lessonTitle: cleanLearnerText(item.lessonTitle || CHAPTER_NAMES[chapterId] || chapterId),
+          transferPrompt: transferContext,
+          question: cleanLearnerText(q0.question),
+          options: q0.options || {},
+          correct: String(q0.correct || "A").trim().toUpperCase(),
+          explain: cleanLearnerText(q0.explanation || q0.explain || ""),
+          schulteLevel: schulteLevel
+        };
       }
     }
 
-    var presets = [
-      {
-        name: isOcean ? "Tầng 1 đến Tầng 2 (0–1.000m)" : "Nền tảng Văn phòng & Hệ thống",
-        targets: ["ch1", "ch2"]
-      },
-      {
-        name: isOcean ? "Lặn sâu Mạng & Bảo mật (đến 6.000m)" : "Mạng Internet & An toàn thông tin",
-        targets: ["ch3", "ch4"]
-      },
-      {
-        name: isOcean ? "Trọn hành trình 5 tầng (0–11.000m)" : "Trọn bộ 5 chương CSE122",
-        targets: ["ch5"]
-      }
-    ];
+    var fallbackExam = FALLBACK_EXEMPTION_CHECKS[chapterId] || FALLBACK_EXEMPTION_CHECKS.ch2;
+    var fq = fallbackExam.questions[0];
+    return {
+      lessonId: lessonId || fq.lessonId || "ch1-01",
+      chapterId: chapterId,
+      lessonTitle: cleanLearnerText(item.lessonTitle || fq.topic),
+      transferPrompt: transferContext,
+      question: cleanLearnerText(fq.question),
+      options: fq.options,
+      correct: fq.correct,
+      explain: cleanLearnerText(fq.explanation),
+      schulteLevel: schulteLevel
+    };
+  }
+
+  function openQuickRecallModal(payload, curriculum, onComplete) {
+    var mode = getMode();
+    var D = window.THPDeepCS;
+    var rawItems = (payload && Array.isArray(payload.items) && payload.items.length)
+      ? payload.items.slice()
+      : (D && typeof D.getHazeLessons === "function" ? D.getHazeLessons() : []);
+
+    if (!rawItems.length && D && typeof D.getRecallQueue === "function") {
+      rawItems = D.getRecallQueue({ onlyDue: true }).slice(0, 3);
+    }
+    if (!rawItems.length && payload && Array.isArray(payload.chapterIds) && payload.chapterIds.length) {
+      var lessons = (curriculum && Array.isArray(curriculum.lessons)) ? curriculum.lessons : [];
+      var sample = lessons.filter(function (l) { return payload.chapterIds.indexOf(l.chapterId) !== -1; }).slice(0, 2);
+      rawItems = sample.map(function (l) {
+        return { lessonId: l.id, chapterId: l.chapterId, lessonTitle: l.title, transferPrompt: "" };
+      });
+    }
+    if (!rawItems.length) {
+      rawItems = [{ lessonId: "ch1-04", chapterId: "ch1", lessonTitle: "Ôn nhanh kiến thức nền", transferPrompt: "" }];
+    }
+
+    var queue = rawItems.slice(0, 3).map(function (it) {
+      return buildTransferQuestionForRecallItem(it, curriculum, mode);
+    });
+
+    var shell = createModalShell("Ôn nhanh 60 giây");
+    var modal = shell.modal;
+    var idx = 0;
+    var picked = null;
+    var conf = null;
+    var graded = null;
+    var passedCount = 0;
 
     function render() {
-      if (!selectedTargets.length) selectedTargets = ["ch2"];
-      var built = window.THPDeepCS
-        ? window.THPDeepCS.buildCustomRoute(selectedTargets)
-        : { steps: [], estimatedMinutes: 0, route: [] };
-
-      var steps = built.steps ? built.steps.slice() : [];
-      if (customOrder && steps.length > 1) {
-        var stepMap = {};
-        steps.forEach(function (s) { stepMap[s.chapterId] = s; });
-        var validCustom = customOrder.filter(function (id) { return !!stepMap[id]; });
-        if (validCustom.length === steps.length && window.THPDeepCS && window.THPDeepCS.validateRouteOrder(validCustom).valid) {
-          steps = validCustom.map(function (id) { return stepMap[id]; });
-        }
+      var cur = queue[idx];
+      if (!cur) {
+        modal.innerHTML =
+          '<div class="exemption-modal__head">' +
+            '<div class="stack" style="gap:4px;">' +
+              '<span class="badge badge--success">HOÀN TẤT ÔN NHANH</span>' +
+              '<h2 style="font-size:var(--fs-lg);">Đã củng cố ' + queue.length + " kiến thức trọng tâm</h2>" +
+            "</div>" +
+            '<button type="button" class="btn btn--secondary btn--sm" data-modal-close>Đóng</button>' +
+          "</div>" +
+          '<div class="alert alert--success">' +
+            '<p class="alert__title">Trả lời đúng ' + passedCount + "/" + queue.length + " tình huống</p>" +
+            '<p class="alert__desc">Lịch ôn tập và trạng thái ghi nhớ đã được cập nhật tự động.</p>' +
+          "</div>" +
+          '<div class="row" style="justify-content:flex-end;">' +
+            '<button type="button" class="btn btn--primary btn--sm" data-modal-close>Quay lại tổng quan</button>' +
+          "</div>";
+        modal.querySelectorAll("[data-modal-close]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            closeStudentModals();
+            if (typeof onComplete === "function") onComplete();
+          });
+        });
+        return;
       }
 
-      var presetsHtml = presets.map(function (pr, idx) {
-        var isMatch = pr.targets.join(",") === selectedTargets.join(",");
+      var optsHtml = ["A", "B", "C", "D"].map(function (letter) {
+        if (!cur.options || !cur.options[letter]) return "";
+        var cls = "exemption-opt";
+        if (graded) {
+          if (letter === cur.correct) cls += " is-selected";
+        } else if (picked === letter) {
+          cls += " is-selected";
+        }
         return (
-          '<button type="button" class="route-preset-btn' + (isMatch ? " is-active" : "") + '" data-rb-preset="' + idx + '">' +
-            esc(pr.name) +
+          '<button type="button" class="' + cls + '" data-qr-opt="' + letter + '"' + (graded ? " disabled" : "") + ">" +
+            '<strong class="mono">' + letter + ".</strong> " +
+            "<span>" + esc(cleanLearnerText(cur.options[letter])) + "</span>" +
           "</button>"
         );
       }).join("");
 
-      var chipsHtml = ["ch1", "ch2", "ch3", "ch4", "ch5"].map(function (cid, idx) {
-        var sel = selectedTargets.indexOf(cid) !== -1;
-        var label = isOcean
-          ? ("Tầng " + (idx + 1) + ": " + cleanChapterTitle(CHAPTER_NAMES[cid]))
-          : ("Chương " + (idx + 1) + ": " + cleanChapterTitle(CHAPTER_NAMES[cid]));
-        return (
-          '<button type="button" class="route-target-chip' + (sel ? " is-selected" : "") + '" data-rb-target="' + cid + '">' +
-            esc(label) +
-          "</button>"
-        );
+      var confHtml = [1, 2, 3, 4, 5].map(function (c) {
+        return '<button type="button" class="cr-conf-btn' + (conf === c ? " is-selected" : "") + '" data-qr-conf="' + c + '"' + (graded ? " disabled" : "") + ">" + c + "</button>";
       }).join("");
 
-      var nodesHtml = steps.length
-        ? steps.map(function (step, i) {
-            var ocean = OCEAN_META[step.chapterId] || OCEAN_META.ch1;
-            var statusLabel = step.status === "completed"
-              ? "Đã hoàn thành"
-              : step.status === "exempted"
-                ? "Miễn trừ"
-                : step.unlocked
-                  ? "Đang mở"
-                  : "Chưa mở";
-            var badgeCls = step.status === "completed"
-              ? "badge--success"
-              : step.status === "exempted"
-                ? "badge--teal"
-                : step.unlocked
-                  ? "badge--info"
-                  : "badge--neutral";
-
-            var canMoveUp = i > 0 && window.THPDeepCS && typeof window.THPDeepCS.validateRouteOrder === "function" && (function () {
-              var cand = steps.map(function (x) { return x.chapterId; });
-              var t = cand[i - 1]; cand[i - 1] = cand[i]; cand[i] = t;
-              return window.THPDeepCS.validateRouteOrder(cand).valid;
-            })();
-            var canMoveDown = i < steps.length - 1 && window.THPDeepCS && typeof window.THPDeepCS.validateRouteOrder === "function" && (function () {
-              var cand = steps.map(function (x) { return x.chapterId; });
-              var t = cand[i + 1]; cand[i + 1] = cand[i]; cand[i] = t;
-              return window.THPDeepCS.validateRouteOrder(cand).valid;
-            })();
-
-            var reorderHtml = (canMoveUp || canMoveDown)
-              ? '<div class="row" style="gap:4px;">' +
-                  '<button type="button" class="btn btn--secondary btn--sm" data-rb-up="' + i + '"' + (canMoveUp ? "" : " disabled") + ">Lên</button>" +
-                  '<button type="button" class="btn btn--secondary btn--sm" data-rb-down="' + i + '"' + (canMoveDown ? "" : " disabled") + ">Xuống</button>" +
-                "</div>"
-              : "";
-
-            var actionHtml = step.unlocked
-              ? '<a class="btn btn--primary btn--sm" href="student-lesson-view.html?chapter=' + encodeURIComponent(step.chapterId) + '">Vào học</a>'
-              : '<button type="button" class="btn btn--secondary btn--sm" data-rb-exemption="' + esc(step.chapterId) + '">Miễn trừ 3 phút</button>';
-
-            return (
-              '<div class="route-node route-node--' + esc(step.status) + '">' +
-                '<div class="route-node__info">' +
-                  '<span class="route-node__step">' + (i + 1) + "</span>" +
-                  '<div class="stack" style="gap:2px;">' +
-                    '<strong style="font-size:var(--fs-sm);">' + esc(cleanChapterTitle(step.title)) + "</strong>" +
-                    '<span class="text-secondary" style="font-size:11px;">Ước tính ~' + step.mins + " phút" + (isOcean ? " • " + ocean.range : "") + "</span>" +
-                  "</div>" +
-                "</div>" +
-                '<div class="route-node__actions">' +
-                  '<span class="badge ' + badgeCls + '">' + statusLabel + "</span>" +
-                  reorderHtml +
-                  actionHtml +
-                "</div>" +
-              "</div>"
-            );
-          }).join("")
-        : '<div class="alert alert--success"><p class="alert__title">Bạn đã hoàn thành các chương mục tiêu đã chọn!</p><p class="alert__desc">Hãy chọn thêm chương tiếp theo hoặc làm Bài thi Tổng kết cuối kỳ.</p></div>';
+      var feedbackHtml = "";
+      if (graded) {
+        feedbackHtml =
+          '<div class="alert ' + (graded.isRight ? "alert--success" : "alert--error") + '">' +
+            '<p class="alert__title">' + (graded.isRight ? "Chính xác — Trí nhớ đã được làm mới!" : "Chưa chính xác — Đáp án đúng là " + cur.correct) + "</p>" +
+            '<p class="alert__desc">' + esc(cur.explain || "Hãy xem lại nguyên lý cốt lõi của bài học này.") + "</p>" +
+          "</div>";
+      }
 
       modal.innerHTML =
         '<div class="exemption-modal__head">' +
           '<div class="stack" style="gap:4px;">' +
-            '<span class="badge badge--info">LỘ TRÌNH CÁ NHÂN</span>' +
-            '<h2 style="font-size:var(--fs-lg);">' + (isOcean ? "Tạo hành trình cá nhân" : "Tạo lộ trình cá nhân") + "</h2>" +
-            '<p class="text-secondary" style="font-size:var(--fs-xs);">Chọn chương bạn muốn đạt tới — hệ thống tự sắp xếp thứ tự các chương nền hợp lệ (~' + built.estimatedMinutes + " phút).</p>" +
+            '<span class="badge badge--warning">ÔN NHANH 60 GIÂY • CÂU ' + (idx + 1) + "/" + queue.length + "</span>" +
+            '<h2 style="font-size:var(--fs-lg);">' + esc(cur.lessonTitle) + "</h2>" +
+            (cur.transferPrompt ? '<p class="text-secondary" style="font-size:var(--fs-xs);">Gợi nhớ: ' + esc(cur.transferPrompt) + "</p>" : "") +
           "</div>" +
           '<button type="button" class="btn btn--secondary btn--sm" data-modal-close>Đóng</button>' +
         "</div>" +
-        '<div class="stack" style="gap:8px;">' +
-          '<span class="mono text-muted">GỢI Ý NHANH</span>' +
-          '<div class="route-presets">' + presetsHtml + "</div>" +
+        '<div class="exemption-q">' +
+          '<p style="font-weight:600; font-size:var(--fs-sm); line-height:1.55;">' + esc(cur.question) + "</p>" +
+          '<div class="exemption-opts">' + optsHtml + "</div>" +
         "</div>" +
-        '<div class="stack" style="gap:8px;">' +
-          '<span class="mono text-muted">CHỌN CHƯƠNG MỤC TIÊU</span>' +
-          '<div class="route-targets">' + chipsHtml + "</div>" +
+        '<div class="cr-check-bar">' +
+          '<div class="cr-conf-group">' +
+            '<span class="cr-conf-group__label">Mức tự tin của bạn (1–5):</span>' +
+            '<div class="cr-conf-pills">' + confHtml + "</div>" +
+          "</div>" +
+          (!graded
+            ? '<button type="button" class="btn btn--primary btn--sm" data-qr-submit="1"' + (!picked || !conf ? " disabled" : "") + ">Kiểm tra câu trả lời</button>"
+            : '<button type="button" class="btn btn--primary btn--sm" data-qr-next="1">' + (idx + 1 < queue.length ? "Câu tiếp theo" : "Hoàn tất ôn nhanh") + "</button>") +
         "</div>" +
-        '<div class="route-timeline">' + nodesHtml + "</div>" +
-        '<div class="row" style="justify-content:flex-end; gap:var(--sp-2);">' +
-          '<button type="button" class="btn btn--secondary btn--sm" data-modal-close>Hủy</button>' +
-          '<button type="button" class="btn btn--primary btn--sm" data-rb-save="1">Lưu lộ trình</button>' +
+        feedbackHtml;
+
+      modal.querySelector("[data-modal-close]").addEventListener("click", function () {
+        closeStudentModals();
+        if (typeof onComplete === "function") onComplete();
+      });
+      modal.querySelectorAll("[data-qr-opt]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          if (graded) return;
+          picked = b.getAttribute("data-qr-opt");
+          render();
+        });
+      });
+      modal.querySelectorAll("[data-qr-conf]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          if (graded) return;
+          conf = Number(b.getAttribute("data-qr-conf"));
+          render();
+        });
+      });
+      var subBtn = modal.querySelector("[data-qr-submit]");
+      if (subBtn) {
+        subBtn.addEventListener("click", function () {
+          if (!picked || !conf) return;
+          var isRight = picked === cur.correct;
+          if (isRight) passedCount++;
+          graded = { isRight: isRight };
+          if (D && typeof D.completeRecallReview === "function") {
+            D.completeRecallReview(cur.lessonId, conf, isRight, {
+              chapterId: cur.chapterId,
+              lessonTitle: cur.lessonTitle,
+              transferPrompt: cur.transferPrompt,
+              predicted: picked + ". " + cleanLearnerText(cur.options[picked] || ""),
+              actual: cur.correct + ". " + cleanLearnerText(cur.options[cur.correct] || ""),
+              prompt: cur.question,
+              explain: cur.explain,
+              schulteLevel: cur.schulteLevel
+            });
+          }
+          if (isRight && D && typeof D.masterBreakpoint === "function") {
+            D.masterBreakpoint(cur.lessonId);
+          }
+          render();
+        });
+      }
+      var nextBtn = modal.querySelector("[data-qr-next]");
+      if (nextBtn) {
+        nextBtn.addEventListener("click", function () {
+          idx++;
+          picked = null;
+          conf = null;
+          graded = null;
+          render();
+        });
+      }
+    }
+
+    render();
+  }
+
+  /* ---------- Modal Dùng Chung 2: 4-Step Custom Course Studio ---------- */
+  function openRouteBuilderModal(curriculum, onSaved, studioOpts) {
+    var opts = studioOpts || {};
+    var mode = getMode();
+    var isOcean = mode === "ocean";
+    var D = window.THPDeepCS;
+    var shell = createModalShell("Tạo lộ trình cá nhân", "studio-modal");
+    var modal = shell.modal;
+    var sDagCfg = curriculum && curriculum.deepCs && curriculum.deepCs.stationDag ? curriculum.deepCs.stationDag : undefined;
+
+    var savedRoute = getActiveStationRouteSafe();
+    var recommended = getRecommendedRoutesList(curriculum, mode);
+
+    var currentStep = opts.initialStep || 1;
+    var selectedTargets = Array.isArray(opts.selectedTargets) && opts.selectedTargets.length
+      ? opts.selectedTargets.slice()
+      : (savedRoute && Array.isArray(savedRoute.targets) && savedRoute.targets.length
+          ? savedRoute.targets.slice()
+          : (recommended[0] ? recommended[0].stationTargets.slice() : ["R1-Z4", "R3-Z3", "R4-Z3"]));
+    var customOrder = Array.isArray(opts.customOrder) && opts.customOrder.length
+      ? opts.customOrder.slice()
+      : (savedRoute && Array.isArray(savedRoute.order) && savedRoute.order.length ? savedRoute.order.slice() : null);
+    var minutesPerSession = Number(opts.minutesPerSession || (savedRoute && savedRoute.minutesPerSession)) || 45;
+    var sessionsPerWeek = Number(opts.sessionsPerWeek || (savedRoute && savedRoute.sessionsPerWeek)) || 3;
+    var focusMode = opts.focusMode !== undefined ? !!opts.focusMode : !!(savedRoute && savedRoute.focusMode);
+    var goalTitle = opts.goalTitle || loadRouteGoalLabel() || (recommended[0] ? recommended[0].title : "Lộ trình cá nhân");
+
+    // Step 2 inline skill-exemption state
+    var knownStationIds = [];
+    var step2ExamActive = false;
+    var step2ExamData = null;
+    var step2Answers = {};
+    var step2Result = null;
+
+    // Step 4 reorder alert state
+    var reorderAlert = null;
+
+    function getAllStations() {
+      return getStationsListSafe(curriculum);
+    }
+
+    function getBuiltRoute() {
+      if (!selectedTargets.length) selectedTargets = ["R1-Z4"];
+      if (D && typeof D.buildStationRoute === "function") {
+        return D.buildStationRoute(selectedTargets, undefined, undefined, sDagCfg);
+      }
+      return { targets: selectedTargets, route: [], steps: [], missingPrereqs: [], estimatedMinutes: 0, valid: true };
+    }
+
+    function getResolvedOrder(built) {
+      var baseOrder = built && Array.isArray(built.route) ? built.route.slice() : [];
+      if (customOrder && customOrder.length === baseOrder.length) {
+        var baseSet = {};
+        baseOrder.forEach(function (id) { baseSet[id] = true; });
+        var filtered = customOrder.filter(function (id) { return !!baseSet[id]; });
+        if (filtered.length === baseOrder.length) {
+          if (!D || typeof D.validateStationOrder !== "function" || D.validateStationOrder(filtered, undefined, undefined, sDagCfg).ok) {
+            return filtered;
+          }
+        }
+      }
+      customOrder = baseOrder.slice();
+      return baseOrder;
+    }
+
+    function buildDynamicStep2Exam(checkedIds) {
+      var stations = getAllStations();
+      var stMap = {};
+      stations.forEach(function (s) { stMap[s.id] = s; });
+      var pool = [];
+      var seenIds = {};
+      checkedIds.forEach(function (sid) {
+        var st = stMap[sid];
+        if (!st) return;
+        var ex = getExemptionExamData(st.chapterId === "ch1" ? "ch2" : st.chapterId, curriculum);
+        (ex.questions || []).forEach(function (q) {
+          if (!seenIds[q.id]) {
+            seenIds[q.id] = true;
+            pool.push(Object.assign({}, q, { sourceStationId: sid }));
+          }
+        });
+      });
+      var selectedQs = pool.slice(0, 3);
+      if (!selectedQs.length) {
+        selectedQs = (FALLBACK_EXEMPTION_CHECKS.ch2.questions || []).slice(0, 3);
+      }
+      return {
+        timeLimitMinutes: 3,
+        passPercent: 80,
+        passCount: Math.max(1, Math.ceil(selectedQs.length * 0.8)),
+        questions: selectedQs
+      };
+    }
+
+    function renderStepper() {
+      var stepMeta = [
+        { num: 1, title: "Chọn mục tiêu" },
+        { num: 2, title: "Kiến thức có sẵn" },
+        { num: 3, title: "Lịch học" },
+        { num: 4, title: "Thứ tự học" }
+      ];
+      return (
+        '<div class="studio-stepper" role="tablist" aria-label="4 bước thiết lập lộ trình">' +
+          stepMeta.map(function (st) {
+            var cls = "studio-step-pill" + (currentStep === st.num ? " is-active" : (currentStep > st.num ? " is-done" : ""));
+            return (
+              '<button type="button" class="' + cls + '" data-studio-step="' + st.num + '" aria-selected="' + (currentStep === st.num ? "true" : "false") + '">' +
+                '<span class="studio-step-pill__num">' + st.num + "</span>" +
+                "<span>" + esc(st.title) + "</span>" +
+              "</button>"
+            );
+          }).join("") +
+        "</div>"
+      );
+    }
+
+    function renderStep1(built, stations) {
+      var presetsHtml = recommended.map(function (pr, idx) {
+        var isMatch = pr.stationTargets.slice().sort().join(",") === selectedTargets.slice().sort().join(",");
+        return (
+          '<button type="button" class="studio-preset-card' + (isMatch ? " is-active" : "") + '" data-studio-preset="' + idx + '">' +
+            (pr.badge ? '<span class="mono text-muted" style="font-size:10.5px;">' + esc(pr.badge) + "</span>" : "") +
+            '<span class="studio-preset-card__title">' + esc(pr.title) + "</span>" +
+            '<span class="studio-preset-card__desc">' + esc(pr.description) + "</span>" +
+          "</button>"
+        );
+      }).join("");
+
+      var chipsHtml = stations.map(function (st) {
+        var sel = selectedTargets.indexOf(st.id) !== -1;
+        var isDone = st.status === "completed" || st.status === "exempted";
+        return (
+          '<button type="button" class="studio-station-chip' + (sel ? " is-selected" : "") + (isDone ? " is-done" : "") + '" data-studio-station="' + esc(st.id) + '">' +
+            '<span class="studio-station-chip__code">' + esc(st.id) + (isDone ? " • Xong" : " • ~" + st.estimatedMinutes + "p") + "</span>" +
+            '<span class="studio-station-chip__title">' + esc(cleanLearnerText(st.title)) + "</span>" +
+          "</button>"
+        );
+      }).join("");
+
+      return (
+        '<div class="studio-step-body">' +
+          '<div class="stack" style="gap:8px;">' +
+            '<span class="mono text-muted">MỤC TIÊU GỢI Ý</span>' +
+            '<div class="studio-preset-grid">' + presetsHtml + "</div>" +
+          "</div>" +
+          '<div class="stack" style="gap:8px;">' +
+            '<span class="mono text-muted">HOẶC CHỌN TRỰC TIẾP TRONG 17 TRẠM KIẾN THỨC</span>' +
+            '<div class="studio-station-grid">' + chipsHtml + "</div>" +
+          "</div>" +
+          '<div class="studio-schedule-summary">Đã chọn ' + selectedTargets.length + " trạm đích • Cần học " + built.route.length + " trạm (bao gồm phần nền) • Ước tính ~" + built.estimatedMinutes + " phút.</div>" +
+        "</div>"
+      );
+    }
+
+    function renderStep2(built, stations) {
+      var stMap = {};
+      stations.forEach(function (s) { stMap[s.id] = s; });
+      var candidateIds = (built.missingPrereqs && built.missingPrereqs.length)
+        ? built.missingPrereqs.slice()
+        : built.route.filter(function (id) {
+            var s = stMap[id];
+            return s && s.status !== "completed" && s.status !== "exempted";
+          }).slice(0, 6);
+
+      if (step2ExamActive && step2ExamData) {
+        var qsHtml = step2ExamData.questions.map(function (q, i) {
+          var picked = step2Answers[q.id] || "";
+          return (
+            '<div class="exemption-q">' +
+              '<span class="badge badge--info">CÂU ' + (i + 1) + "/" + step2ExamData.questions.length + "</span>" +
+              '<p style="font-weight:600; font-size:var(--fs-sm); line-height:1.5;">' + esc(cleanLearnerText(q.question)) + "</p>" +
+              '<div class="exemption-opts">' +
+                ["A", "B", "C", "D"].map(function (letter) {
+                  if (!q.options || !q.options[letter]) return "";
+                  return (
+                    '<button type="button" class="exemption-opt' + (picked === letter ? " is-selected" : "") + '" data-s2-q="' + esc(q.id) + '" data-s2-opt="' + letter + '">' +
+                      '<strong class="mono">' + letter + ".</strong> <span>" + esc(cleanLearnerText(q.options[letter])) + "</span>" +
+                    "</button>"
+                  );
+                }).join("") +
+              "</div>" +
+            "</div>"
+          );
+        }).join("");
+
+        return (
+          '<div class="studio-step-body">' +
+            '<div class="alert alert--info"><p class="alert__title">Kiểm tra nhanh kiến thức có sẵn (3 phút)</p><p class="alert__desc">Hoàn thành các câu dưới đây để xác nhận miễn trừ phần bạn đã biết — không phạt điểm nếu chưa đạt.</p></div>' +
+            '<div class="stack" style="gap:10px;">' + qsHtml + "</div>" +
+            '<div class="row" style="justify-content:flex-end; gap:8px;">' +
+              '<button type="button" class="btn btn--secondary btn--sm" data-s2-cancel="1">Quay lại danh sách</button>' +
+              '<button type="button" class="btn btn--primary btn--sm" data-s2-submit="1">Chấm điểm miễn trừ</button>' +
+            "</div>" +
+          "</div>"
+        );
+      }
+
+      var resultBanner = "";
+      if (step2Result) {
+        resultBanner =
+          '<div class="alert ' + (step2Result.passed ? "alert--success" : "alert--info") + '">' +
+            '<p class="alert__title">' + (step2Result.passed ? ("Đạt " + step2Result.score + "/" + step2Result.total + " — Đã xác nhận miễn trừ!") : ("Đạt " + step2Result.score + "/" + step2Result.total + " — Giữ nguyên trạm nền để ôn lại")) + "</p>" +
+            '<p class="alert__desc">' + esc(cleanLearnerText(step2Result.message || "")) + "</p>" +
+          "</div>";
+      }
+
+      if (!candidateIds.length) {
+        return (
+          '<div class="studio-step-body">' +
+            resultBanner +
+            '<div class="alert alert--success"><p class="alert__title">Không có phần nền nào bị thiếu</p><p class="alert__desc">Bạn có thể chuyển thẳng sang Bước 3 để chọn lịch học phù hợp.</p></div>' +
+          "</div>"
+        );
+      }
+
+      var checklistHtml = candidateIds.map(function (sid) {
+        var st = stMap[sid];
+        if (!st) return "";
+        var checked = knownStationIds.indexOf(sid) !== -1;
+        return (
+          '<button type="button" class="studio-station-chip' + (checked ? " is-selected" : "") + '" data-s2-known="' + esc(sid) + '">' +
+            '<span class="studio-station-chip__code">' + esc(sid) + (checked ? " • Đã đánh dấu biết" : " • Chưa đánh dấu") + "</span>" +
+            '<span class="studio-station-chip__title">' + esc(cleanLearnerText(st.title)) + "</span>" +
+          "</button>"
+        );
+      }).join("");
+
+      return (
+        '<div class="studio-step-body">' +
+          resultBanner +
+          '<p class="text-secondary" style="font-size:var(--fs-sm); line-height:1.55;">Bước này hoàn toàn tùy chọn. Nếu bạn đã nắm vững phần kiến thức nền nào bên dưới, hãy đánh dấu để làm bài kiểm tra nhanh 3 phút và bỏ qua học lại:</p>' +
+          '<div class="studio-station-grid">' + checklistHtml + "</div>" +
+          (knownStationIds.length
+            ? '<div class="row" style="justify-content:flex-end;"><button type="button" class="btn btn--primary btn--sm" data-s2-start="1">Làm kiểm tra nhanh 3 phút (' + knownStationIds.length + " phần đã chọn)</button></div>"
+            : '<p class="text-muted" style="font-size:var(--fs-xs);">Chưa đánh dấu phần nào — bấm Tiếp tục để giữ đầy đủ các phần nền.</p>') +
+        "</div>"
+      );
+    }
+
+    function renderStep3(order) {
+      var schedule = (D && typeof D.buildStudySchedule === "function")
+        ? D.buildStudySchedule(order, minutesPerSession, sessionsPerWeek, { stationDagConfig: sDagCfg })
+        : { summaryText: "Chưa có lịch học.", weeks: [] };
+
+      var minsChoices = [15, 30, 45, 60].map(function (mVal) {
+        return '<button type="button" class="btn btn--sm ' + (minutesPerSession === mVal ? "btn--primary" : "btn--secondary") + '" data-s3-mins="' + mVal + '">' + mVal + " phút</button>";
+      }).join("");
+
+      var sessChoices = [2, 3, 4, 5, 6, 7].map(function (sVal) {
+        return '<button type="button" class="btn btn--sm ' + (sessionsPerWeek === sVal ? "btn--primary" : "btn--secondary") + '" data-s3-sess="' + sVal + '">' + sVal + " buổi</button>";
+      }).join("");
+
+      var weeksHtml = (schedule.weeks || []).slice(0, 6).map(function (wk) {
+        var rowsHtml = (wk.sessions || []).map(function (sess) {
+          var itemNames = (sess.items || []).map(function (it) {
+            return cleanLearnerText(it.title) + (it.partLabel ? " (" + it.partLabel + ")" : "");
+          }).join(" + ");
+          return (
+            '<div class="studio-session-row">' +
+              "<strong>Buổi " + sess.sessionNumber + "</strong> (" + sess.totalMinutes + "p): " + esc(itemNames) +
+            "</div>"
+          );
+        }).join("");
+        return (
+          '<article class="studio-week-card">' +
+            '<div class="studio-week-card__head">' +
+              "<span>Tuần " + wk.week + "</span>" +
+              '<span class="mono">~' + wk.totalMinutes + " phút</span>" +
+            "</div>" +
+            rowsHtml +
+          "</article>"
+        );
+      }).join("");
+
+      return (
+        '<div class="studio-step-body">' +
+          '<div class="studio-schedule-controls">' +
+            '<div class="stack" style="gap:6px;">' +
+              '<span class="mono text-muted">THỜI LƯỢNG MỖI BUỔI</span>' +
+              '<div class="row" style="gap:6px; flex-wrap:wrap;">' + minsChoices + "</div>" +
+            "</div>" +
+            '<div class="stack" style="gap:6px;">' +
+              '<span class="mono text-muted">SỐ BUỔI MỖI TUẦN</span>' +
+              '<div class="row" style="gap:6px; flex-wrap:wrap;">' + sessChoices + "</div>" +
+            "</div>" +
+          "</div>" +
+          '<div class="studio-schedule-summary">' + esc(cleanLearnerText(schedule.summaryText)) + "</div>" +
+          (weeksHtml ? '<div class="studio-schedule-weeks">' + weeksHtml + "</div>" : "") +
+        "</div>"
+      );
+    }
+
+    function renderStep4(order, stations) {
+      var stMap = {};
+      stations.forEach(function (s) { stMap[s.id] = s; });
+
+      var alertHtml = "";
+      if (reorderAlert) {
+        var blockedStationId = reorderAlert.blockedBy ? reorderAlert.blockedBy.stationId : "";
+        alertHtml =
+          '<div class="studio-route-alert stack" style="gap:8px;">' +
+            "<p>" + esc(cleanLearnerText(reorderAlert.reason)) + "</p>" +
+            (blockedStationId
+              ? '<div class="row" style="justify-content:flex-end;">' +
+                  '<button type="button" class="btn btn--primary btn--sm" data-s4-unlock="' + esc(blockedStationId) + '">Kiểm tra nhanh 3 phút để mở sớm</button>' +
+                "</div>"
+              : "") +
+          "</div>";
+      }
+
+      var listHtml = order.length
+        ? order.map(function (sid, i) {
+            var st = stMap[sid];
+            if (!st) return "";
+            var isBlockedRow = reorderAlert && reorderAlert.blockedBy && (reorderAlert.blockedBy.stationId === sid || reorderAlert.blockedBy.missingPrereq === sid);
+            var statusLbl = st.status === "completed"
+              ? "Đã xong"
+              : st.status === "exempted"
+                ? "Miễn trừ"
+                : st.unlocked
+                  ? "Sẵn sàng"
+                  : "Chưa mở";
+            return (
+              '<div class="studio-route-item' + (isBlockedRow ? " is-blocked" : "") + '">' +
+                '<div class="studio-route-item__info">' +
+                  '<span class="route-node__step">' + (i + 1) + "</span>" +
+                  '<div class="stack" style="gap:2px;">' +
+                    '<strong style="font-size:var(--fs-sm);">' + esc(cleanLearnerText(st.title)) + "</strong>" +
+                    '<span class="text-secondary" style="font-size:11px;">' + esc(st.id) + " • ~" + st.estimatedMinutes + " phút" + (isOcean && st.depthRange ? " • " + esc(st.depthRange) : "") + " • " + statusLbl + "</span>" +
+                  "</div>" +
+                "</div>" +
+                '<div class="studio-route-item__btns">' +
+                  '<button type="button" class="btn btn--secondary btn--sm" data-s4-move="' + i + '" data-dir="-1"' + (i === 0 ? " disabled" : "") + ">Lên</button>" +
+                  '<button type="button" class="btn btn--secondary btn--sm" data-s4-move="' + i + '" data-dir="1"' + (i === order.length - 1 ? " disabled" : "") + ">Xuống</button>" +
+                "</div>" +
+              "</div>"
+            );
+          }).join("")
+        : '<div class="alert alert--success"><p class="alert__title">Bạn đã hoàn thành toàn bộ các trạm mục tiêu!</p></div>';
+
+      return (
+        '<div class="studio-step-body">' +
+          '<p class="text-secondary" style="font-size:var(--fs-xs);">Bạn có thể đổi vị trí các nhánh học song song bằng nút Lên / Xuống. Hệ thống tự động bảo vệ các điều kiện tiên quyết cần học trước.</p>' +
+          alertHtml +
+          '<div class="studio-route-list">' + listHtml + "</div>" +
+        "</div>"
+      );
+    }
+
+    function render() {
+      var stations = getAllStations();
+      var built = getBuiltRoute();
+      var order = getResolvedOrder(built);
+
+      var stepContentHtml = "";
+      if (currentStep === 1) stepContentHtml = renderStep1(built, stations);
+      else if (currentStep === 2) stepContentHtml = renderStep2(built, stations);
+      else if (currentStep === 3) stepContentHtml = renderStep3(order);
+      else stepContentHtml = renderStep4(order, stations);
+
+      modal.innerHTML =
+        '<div class="exemption-modal__head">' +
+          '<div class="stack" style="gap:4px;">' +
+            '<span class="badge badge--info">THIẾT KẾ LỘ TRÌNH CÁ NHÂN</span>' +
+            '<h2 style="font-size:var(--fs-lg);">' + (isOcean ? "Thiết lập hành trình riêng của bạn" : "Thiết lập lộ trình học cá nhân") + "</h2>" +
+            '<p class="text-secondary" style="font-size:var(--fs-xs);">4 bước ngắn gọn: Chọn mục tiêu, xác nhận kiến thức có sẵn, chia lịch học và tùy chỉnh thứ tự.</p>' +
+          "</div>" +
+          '<button type="button" class="btn btn--secondary btn--sm" data-modal-close>Đóng</button>' +
+        "</div>" +
+        renderStepper() +
+        stepContentHtml +
+        '<div class="studio-footer">' +
+          '<div class="row" style="gap:8px;">' +
+            (currentStep > 1 ? '<button type="button" class="btn btn--secondary btn--sm" data-studio-prev="1">Quay lại</button>' : '<button type="button" class="btn btn--secondary btn--sm" data-modal-close>Hủy</button>') +
+          "</div>" +
+          '<div class="row" style="gap:8px;">' +
+            (currentStep < 4
+              ? '<button type="button" class="btn btn--primary btn--sm" data-studio-next="1">Tiếp tục</button>'
+              : '<button type="button" class="btn btn--primary btn--sm" data-studio-save="1">Lưu lộ trình cá nhân</button>') +
+          "</div>" +
         "</div>";
 
       modal.querySelectorAll("[data-modal-close]").forEach(function (btn) {
         btn.addEventListener("click", closeStudentModals);
       });
-      modal.querySelectorAll("[data-rb-preset]").forEach(function (btn) {
+      modal.querySelectorAll("[data-studio-step]").forEach(function (btn) {
         btn.addEventListener("click", function () {
-          var p = presets[Number(btn.getAttribute("data-rb-preset"))];
-          if (!p) return;
-          selectedTargets = p.targets.slice();
-          customOrder = null;
+          currentStep = Number(btn.getAttribute("data-studio-step")) || 1;
+          step2ExamActive = false;
           render();
         });
       });
-      modal.querySelectorAll("[data-rb-target]").forEach(function (btn) {
+      var prevStepBtn = modal.querySelector("[data-studio-prev]");
+      if (prevStepBtn) {
+        prevStepBtn.addEventListener("click", function () {
+          currentStep = Math.max(1, currentStep - 1);
+          step2ExamActive = false;
+          render();
+        });
+      }
+      var nextStepBtn = modal.querySelector("[data-studio-next]");
+      if (nextStepBtn) {
+        nextStepBtn.addEventListener("click", function () {
+          currentStep = Math.min(4, currentStep + 1);
+          step2ExamActive = false;
+          render();
+        });
+      }
+
+      // Step 1 bindings
+      modal.querySelectorAll("[data-studio-preset]").forEach(function (btn) {
         btn.addEventListener("click", function () {
-          var cid = btn.getAttribute("data-rb-target");
-          var idx = selectedTargets.indexOf(cid);
-          if (idx === -1) selectedTargets.push(cid);
+          var pr = recommended[Number(btn.getAttribute("data-studio-preset"))];
+          if (!pr) return;
+          selectedTargets = pr.stationTargets.slice();
+          goalTitle = pr.title;
+          customOrder = null;
+          reorderAlert = null;
+          knownStationIds = [];
+          render();
+        });
+      });
+      modal.querySelectorAll("[data-studio-station]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var sid = btn.getAttribute("data-studio-station");
+          var idx = selectedTargets.indexOf(sid);
+          if (idx === -1) selectedTargets.push(sid);
           else if (selectedTargets.length > 1) selectedTargets.splice(idx, 1);
+          goalTitle = "Lộ trình tùy chỉnh (" + selectedTargets.length + " trạm mục tiêu)";
           customOrder = null;
+          reorderAlert = null;
           render();
         });
       });
-      modal.querySelectorAll("[data-rb-up]").forEach(function (btn) {
+
+      // Step 2 bindings
+      modal.querySelectorAll("[data-s2-known]").forEach(function (btn) {
         btn.addEventListener("click", function () {
-          var i = Number(btn.getAttribute("data-rb-up"));
-          var ord = steps.map(function (x) { return x.chapterId; });
-          if (i > 0) {
-            var tmp = ord[i - 1]; ord[i - 1] = ord[i]; ord[i] = tmp;
-            customOrder = ord;
-            render();
+          var sid = btn.getAttribute("data-s2-known");
+          var idx = knownStationIds.indexOf(sid);
+          if (idx === -1) knownStationIds.push(sid);
+          else knownStationIds.splice(idx, 1);
+          render();
+        });
+      });
+      var s2Start = modal.querySelector("[data-s2-start]");
+      if (s2Start) {
+        s2Start.addEventListener("click", function () {
+          step2ExamData = buildDynamicStep2Exam(knownStationIds);
+          step2Answers = {};
+          step2ExamActive = true;
+          render();
+        });
+      }
+      modal.querySelectorAll("[data-s2-q]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          step2Answers[btn.getAttribute("data-s2-q")] = btn.getAttribute("data-s2-opt");
+          render();
+        });
+      });
+      var s2Cancel = modal.querySelector("[data-s2-cancel]");
+      if (s2Cancel) {
+        s2Cancel.addEventListener("click", function () {
+          step2ExamActive = false;
+          render();
+        });
+      }
+      var s2Submit = modal.querySelector("[data-s2-submit]");
+      if (s2Submit) {
+        s2Submit.addEventListener("click", function () {
+          var evalTarget = selectedTargets[0] || knownStationIds[0];
+          // Chọn trạm đích phụ thuộc vào các phần nền đã tích để evaluateExemption miễn trừ đúng chuỗi nền
+          var allSt = getAllStations();
+          var depMatch = allSt.find(function (st) {
+            return (st.prereqs || []).some(function (p) { return knownStationIds.indexOf(p) !== -1; });
+          });
+          if (depMatch) evalTarget = depMatch.id;
+
+          var res = (D && typeof D.evaluateExemption === "function")
+            ? D.evaluateExemption(evalTarget, step2Answers, step2ExamData)
+            : { passed: false, score: 0, total: step2ExamData.questions.length, message: "" };
+
+          if (res.passed && D && typeof D.markStationExempted === "function") {
+            knownStationIds.forEach(function (sid) {
+              D.markStationExempted(sid, { score: res.score, total: res.total, percent: res.percent });
+            });
+            knownStationIds = [];
+            customOrder = null;
           }
+          step2Result = res;
+          step2ExamActive = false;
+          render();
+        });
+      }
+
+      // Step 3 bindings
+      modal.querySelectorAll("[data-s3-mins]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          minutesPerSession = Number(btn.getAttribute("data-s3-mins")) || 45;
+          render();
         });
       });
-      modal.querySelectorAll("[data-rb-down]").forEach(function (btn) {
+      modal.querySelectorAll("[data-s3-sess]").forEach(function (btn) {
         btn.addEventListener("click", function () {
-          var i = Number(btn.getAttribute("data-rb-down"));
-          var ord = steps.map(function (x) { return x.chapterId; });
-          if (i < ord.length - 1) {
-            var tmp = ord[i + 1]; ord[i + 1] = ord[i]; ord[i] = tmp;
-            customOrder = ord;
-            render();
+          sessionsPerWeek = Number(btn.getAttribute("data-s3-sess")) || 3;
+          render();
+        });
+      });
+
+      // Step 4 bindings
+      modal.querySelectorAll("[data-s4-move]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var fromIdx = Number(btn.getAttribute("data-s4-move"));
+          var dir = Number(btn.getAttribute("data-dir"));
+          var toIdx = fromIdx + dir;
+          if (toIdx < 0 || toIdx >= order.length) return;
+          if (D && typeof D.reorderStationRoute === "function") {
+            var res = D.reorderStationRoute(order, fromIdx, toIdx, undefined, undefined, sDagCfg);
+            if (res.ok) {
+              customOrder = res.order;
+              reorderAlert = null;
+            } else {
+              reorderAlert = res;
+            }
+          } else {
+            var copy = order.slice();
+            var t = copy[fromIdx]; copy[fromIdx] = copy[toIdx]; copy[toIdx] = t;
+            customOrder = copy;
           }
+          render();
         });
       });
-      modal.querySelectorAll("[data-rb-exemption]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          openLockedChapterModal(btn.getAttribute("data-rb-exemption"), curriculum, onSaved);
+      var s4Unlock = modal.querySelector("[data-s4-unlock]");
+      if (s4Unlock) {
+        s4Unlock.addEventListener("click", function () {
+          var targetSid = s4Unlock.getAttribute("data-s4-unlock");
+          openLockedChapterModal(targetSid, curriculum, onSaved, {
+            startInExam: true,
+            onPassReturn: function () {
+              openRouteBuilderModal(curriculum, onSaved, {
+                initialStep: 4,
+                selectedTargets: selectedTargets,
+                customOrder: null,
+                minutesPerSession: minutesPerSession,
+                sessionsPerWeek: sessionsPerWeek,
+                focusMode: focusMode,
+                goalTitle: goalTitle
+              });
+            }
+          });
         });
-      });
-      var saveBtn = modal.querySelector("[data-rb-save]");
+      }
+
+      // Save route
+      var saveBtn = modal.querySelector("[data-studio-save]");
       if (saveBtn) {
         saveBtn.addEventListener("click", function () {
-          if (window.THPDeepCS && typeof window.THPDeepCS.saveCustomRoute === "function") {
-            var res = window.THPDeepCS.saveCustomRoute(selectedTargets, customOrder || undefined);
-            if (res && res.saved && window.THPStore) {
-              window.THPStore.toast("Đã lưu lộ trình cá nhân", "Thứ tự " + res.customRoute.order.length + " chương đã được cập nhật.", "success");
+          if (D && typeof D.saveStationRoute === "function") {
+            var saveRes = D.saveStationRoute(selectedTargets, order, {
+              minutesPerSession: minutesPerSession,
+              sessionsPerWeek: sessionsPerWeek,
+              focusMode: focusMode
+            }, sDagCfg);
+            if (saveRes && saveRes.saved) {
+              saveRouteGoalLabel(goalTitle);
+              if (window.THPStore) {
+                window.THPStore.toast(
+                  "Đã lưu lộ trình cá nhân",
+                  goalTitle + " (" + saveRes.stationRoute.order.length + " trạm • " + minutesPerSession + "p/buổi).",
+                  "success"
+                );
+              }
             }
           }
           closeStudentModals();
@@ -992,25 +1832,34 @@
     }
 
     function svgCheck(done) {
+      if (window.THPIcons && typeof window.THPIcons.svg === "function") {
+        return window.THPIcons.svg(done ? "check-circle" : "circle", {
+          size: 18,
+          strokeWidth: 1.5,
+          className: done ? "cr-lesson-icon cr-lesson-icon--done" : "cr-lesson-icon"
+        });
+      }
       if (done) {
         return (
-          '<svg class="cr-lesson-icon cr-lesson-icon--done" viewBox="0 0 18 18" aria-hidden="true">' +
-            '<circle cx="9" cy="9" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/>' +
-            '<path d="M5.5 9.2l2.3 2.3 4.7-4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<svg class="cr-lesson-icon cr-lesson-icon--done" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<circle cx="12" cy="12" r="9"/><path d="M8.2 12.2l2.6 2.6 5-5.2"/>' +
           "</svg>"
         );
       }
       return (
-        '<svg class="cr-lesson-icon" viewBox="0 0 18 18" aria-hidden="true">' +
-          '<circle cx="9" cy="9" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/>' +
+        '<svg class="cr-lesson-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">' +
+          '<circle cx="12" cy="12" r="9"/>' +
         "</svg>"
       );
     }
 
     function svgChevron() {
+      if (window.THPIcons && typeof window.THPIcons.svg === "function") {
+        return window.THPIcons.svg("chevron-down", { size: 16, strokeWidth: 1.5, className: "cr-acc-chev" });
+      }
       return (
-        '<svg class="cr-acc-chev" viewBox="0 0 16 16" aria-hidden="true">' +
-          '<path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<svg class="cr-acc-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<path d="M6 9l6 6 6-6"/>' +
         "</svg>"
       );
     }
@@ -1031,18 +1880,34 @@
       var activeLessonId = (activeState && activeState.lessonId) || "";
       var activePage = (activeState && activeState.page) || "lesson"; // lesson | practice | quiz
 
+      var stationRoute = getActiveStationRouteSafe();
+      var routeLessonSet = {};
+      var routeChapterSet = {};
+      var focusActive = !!(stationRoute && stationRoute.focusMode && stationRoute.order && stationRoute.order.length);
+      if (stationRoute && stationRoute.order.length) {
+        var routeEntries = getRouteOrderedLessons(curriculum);
+        routeEntries.forEach(function (entry) {
+          routeLessonSet[entry.lesson.id] = true;
+          routeChapterSet[entry.lesson.chapterId] = true;
+        });
+      }
+
       if (openChapters[activeChapterId] === undefined) {
         openChapters[activeChapterId] = true;
       }
 
       if (headEl) {
+        var routeNoteHtml = stationRoute
+          ? '<p class="text-secondary" style="font-size:11px; margin-top:4px;">Lộ trình cá nhân: ' + stationRoute.order.length + " trạm" + (focusActive ? " • Tập trung" : "") + "</p>"
+          : "";
         headEl.innerHTML =
           '<p class="cr-drawer__eyebrow">' + (isOcean ? "HÀNH TRÌNH BIỂN SÂU • CSE122" : "TIN HỌC ĐẠI CƯƠNG • CSE122") + "</p>" +
           '<h2 class="cr-drawer__course">' + (isOcean ? "Khám phá 5 tầng đại dương" : "Lộ trình 5 chương học") + "</h2>" +
           '<div class="cr-drawer__prog">' +
             '<div class="cr-drawer__prog-track"><span class="cr-drawer__prog-fill" style="width:' + m.pct + '%;"></span></div>' +
             '<span class="mono cr-drawer__prog-meta">' + m.doneCount + "/" + m.totalLessons + " bài (" + m.pct + "%)</span>" +
-          "</div>";
+          "</div>" +
+          routeNoteHtml;
       }
 
       accEl.innerHTML = chapters.map(function (ch, idx) {
@@ -1053,9 +1918,11 @@
         var chDone = chLessons.filter(function (l) { return doneIds.indexOf(l.id) !== -1; }).length;
         var isOpen = st.unlocked && !!openChapters[chId];
         var ocean = OCEAN_META[chId] || OCEAN_META.ch1;
+        var chInRoute = !!routeChapterSet[chId];
+        var chDimmed = focusActive && !chInRoute;
 
         var metaRight = st.unlocked
-          ? (chDone + "/" + chLessons.length)
+          ? (chDone + "/" + chLessons.length + (chInRoute ? " • Trong lộ trình" : ""))
           : "Chưa mở";
 
         var lessonsHtml = "";
@@ -1065,11 +1932,14 @@
               chLessons.map(function (l, lIdx) {
                 var isDone = doneIds.indexOf(l.id) !== -1;
                 var isCurrent = activePage === "lesson" && l.id === activeLessonId;
+                var isInRoute = !!routeLessonSet[l.id];
+                var lDimmed = focusActive && !isInRoute;
                 var lNum = String(l.order || (lIdx + 1)).padStart(2, "0");
                 var href = opts.onSelectLesson ? ("#lesson-" + encodeURIComponent(l.id)) : ("student-lesson-view.html?lesson=" + encodeURIComponent(l.id));
-                var checkTip = isDone ? "Đã đọc đủ yêu cầu hoàn thành bài" : "Cần đọc đủ thời gian và cuộn hết nội dung bài";
+                var checkTip = isDone ? "Đã hoàn thành bài học" : "Hoàn thành phần Thử đoán và Chốt ý chính trong bài";
+                var styleAttr = lDimmed ? ' style="opacity:0.45;"' : (isInRoute && !isCurrent ? ' style="border-left:2px solid var(--c-teal-hover);"' : "");
                 return (
-                  '<a class="cr-acc-lesson' + (isCurrent ? " is-current" : "") + (isDone ? " is-done" : "") + '" href="' + href + '" data-cr-lesson="' + esc(l.id) + '"' + (isCurrent ? ' aria-current="page"' : "") + ">" +
+                  '<a class="cr-acc-lesson' + (isCurrent ? " is-current" : "") + (isDone ? " is-done" : "") + '" href="' + href + '" data-cr-lesson="' + esc(l.id) + '"' + styleAttr + (isCurrent ? ' aria-current="page"' : "") + ">" +
                     '<span class="cr-acc-lesson__num">' + esc(lNum) + "</span>" +
                     '<span class="cr-acc-lesson__title">' + esc(l.title) + "</span>" +
                     '<span class="cr-acc-lesson__check" title="' + esc(checkTip) + '">' + svgCheck(isDone) + "</span>" +
@@ -1084,7 +1954,7 @@
         }
 
         return (
-          '<section class="cr-acc-item' + (isOpen ? " is-open" : "") + (st.unlocked ? "" : " is-locked") + '">' +
+          '<section class="cr-acc-item' + (isOpen ? " is-open" : "") + (st.unlocked ? "" : " is-locked") + '"' + (chDimmed ? ' style="opacity:0.48;"' : "") + ">" +
             '<button type="button" class="cr-acc-trigger" data-cr-ch="' + esc(chId) + '" aria-expanded="' + (isOpen ? "true" : "false") + '">' +
               '<span class="cr-acc-num">' + num + "</span>" +
               '<span class="cr-acc-copy">' +
@@ -1137,10 +2007,17 @@
   function initStudentDashboard() {
     var S = window.THPStore;
     var currentCurriculum = null;
+    var oceanViewMode = "map"; // "map" | "cards" (chỉ áp dụng ở chế độ ocean)
+    var oceanMapCtrl = null;
 
     function updateMetricsAndContinue(curriculum) {
       var m = computeStudentMetrics(curriculum);
       syncTopbarProgress(curriculum);
+
+      var allLessonsLink = document.getElementById("sdash-all-lessons-link") || document.querySelector(".sdash-sec-link");
+      if (allLessonsLink) {
+        allLessonsLink.textContent = "Tất cả bài giảng (" + m.totalLessons + ")";
+      }
 
       var fill = document.getElementById("sdash-continue-fill");
       var pctEl = document.getElementById("sdash-continue-pct");
@@ -1148,9 +2025,7 @@
       if (pctEl) pctEl.textContent = m.pct + "%";
 
       if (curriculum && Array.isArray(curriculum.lessons) && curriculum.lessons.length) {
-        var nextLesson = curriculum.lessons.find(function (l) {
-          return m.doneIds.indexOf(l.id) === -1 && getChapterStatusSafe(l.chapterId).unlocked;
-        }) || curriculum.lessons[Math.min(curriculum.lessons.length - 1, Math.max(0, m.doneCount - 1))];
+        var nextLesson = getNextPrioritizedLesson(curriculum, m.doneIds);
 
         if (nextLesson) {
           var cTitle = document.querySelector(".sdash-continue__title");
@@ -1160,13 +2035,15 @@
           var chObj = (curriculum.chapters || []).find(function (c) { return c.id === nextLesson.chapterId; });
           var isOcean = getMode() === "ocean";
           var ocean = OCEAN_META[nextLesson.chapterId] || OCEAN_META.ch1;
+          var hasRoute = !!getActiveStationRouteSafe();
 
           if (cTitle) cTitle.textContent = nextLesson.title;
           if (cThumb) cThumb.textContent = (nextLesson.chapterId || "ch1").toUpperCase();
           if (cMeta) {
+            var routeTag = hasRoute ? " • THEO LỘ TRÌNH CÁ NHÂN" : "";
             cMeta.textContent = isOcean
-              ? (ocean.tier.toUpperCase() + (nextLesson.depth ? " • " + nextLesson.depth.toUpperCase() : "") + " • " + (nextLesson.readingTime || "10 PHÚT").toUpperCase())
-              : ((chObj ? chObj.title : nextLesson.chapterId).toUpperCase() + " • " + (nextLesson.readingTime || "10 PHÚT").toUpperCase());
+              ? (ocean.tier.toUpperCase() + (nextLesson.depth ? " • " + nextLesson.depth.toUpperCase() : "") + " • " + (nextLesson.readingTime || "10 PHÚT").toUpperCase() + routeTag)
+              : ((chObj ? chObj.title : nextLesson.chapterId).toUpperCase() + " • " + (nextLesson.readingTime || "10 PHÚT").toUpperCase() + routeTag);
           }
           if (cBtn) {
             cBtn.setAttribute("href", "student-lesson-view.html?lesson=" + encodeURIComponent(nextLesson.id));
@@ -1192,6 +2069,139 @@
       }
     }
 
+    function renderCustomRouteBanner(curriculum) {
+      var banner = document.getElementById("custom-route-banner");
+      if (!banner) return;
+      var D = window.THPDeepCS;
+      var sr = getActiveStationRouteSafe();
+      if (!sr || !sr.order || !sr.order.length) {
+        banner.hidden = true;
+        banner.innerHTML = "";
+        return;
+      }
+
+      var stations = getStationsListSafe(curriculum);
+      var stMap = {};
+      stations.forEach(function (st) { stMap[st.id] = st; });
+      var doneStations = sr.order.filter(function (sid) {
+        var st = stMap[sid];
+        return st && (st.status === "completed" || st.status === "exempted");
+      }).length;
+      var remainingOrder = sr.order.filter(function (sid) {
+        var st = stMap[sid];
+        return !st || (st.status !== "completed" && st.status !== "exempted");
+      });
+
+      var sDagCfg = curriculum && curriculum.deepCs && curriculum.deepCs.stationDag ? curriculum.deepCs.stationDag : undefined;
+      var sched = (D && typeof D.buildStudySchedule === "function")
+        ? D.buildStudySchedule(remainingOrder.length ? remainingOrder : sr.order, sr.minutesPerSession || 45, sr.sessionsPerWeek || 3, { stationDagConfig: sDagCfg })
+        : null;
+
+      var nextSessionText = "";
+      if (sched && sched.sessions && sched.sessions.length) {
+        var firstSess = sched.sessions[0];
+        var sessTitles = (firstSess.items || []).map(function (it) { return cleanLearnerText(it.title); }).join(", ");
+        nextSessionText = "Buổi học hôm nay (~" + firstSess.totalMinutes + " phút): " + sessTitles + " • Dự kiến hoàn thành " + sched.estimatedCompletionLabel;
+      } else {
+        nextSessionText = "Bạn đã hoàn thành toàn bộ các trạm trong lộ trình này.";
+      }
+
+      var goalLabel = loadRouteGoalLabel();
+      if (!goalLabel) {
+        var recs = getRecommendedRoutesList(curriculum, getMode());
+        var targetSig = (sr.targets || []).slice().sort().join(",");
+        var matchRec = recs.find(function (r) { return r.stationTargets.slice().sort().join(",") === targetSig; });
+        goalLabel = matchRec ? matchRec.title : ("Lộ trình cá nhân (" + sr.order.length + " trạm)");
+      }
+
+      var focusOn = !!sr.focusMode;
+      banner.hidden = false;
+      banner.innerHTML =
+        '<article class="card stack" style="gap: var(--sp-3); border-color: var(--c-border-sky);">' +
+          '<div class="row" style="justify-content:space-between; align-items:flex-start; gap:var(--sp-3); flex-wrap:wrap;">' +
+            '<div class="stack" style="gap:4px; min-width:0; flex:1;">' +
+              '<div class="row" style="gap:8px; align-items:center; flex-wrap:wrap;">' +
+                '<span class="badge badge--teal">LỘ TRÌNH CÁ NHÂN ĐANG ÁP DỤNG</span>' +
+                '<span class="mono text-secondary" style="font-size:var(--fs-xs);">Tiến độ: ' + doneStations + "/" + sr.order.length + " trạm</span>" +
+              "</div>" +
+              '<h3 style="font-size:var(--fs-base);">' + esc(goalLabel) + "</h3>" +
+              '<p class="text-secondary" style="font-size:var(--fs-xs); line-height:1.5;">' + esc(nextSessionText) + "</p>" +
+            "</div>" +
+            '<div class="row" style="gap:var(--sp-2); flex-wrap:wrap;">' +
+              '<button type="button" class="btn btn--sm ' + (focusOn ? "btn--primary" : "btn--secondary") + '" data-crb-focus="1" aria-pressed="' + (focusOn ? "true" : "false") + '">' +
+                (focusOn ? "Chế độ tập trung: Bật" : "Bật chế độ tập trung") +
+              "</button>" +
+              '<button type="button" class="btn btn--secondary btn--sm" data-crb-edit="1">Chỉnh sửa</button>' +
+              '<button type="button" class="btn btn--secondary btn--sm" data-crb-clear="1">Xóa lộ trình</button>' +
+            "</div>" +
+          "</div>" +
+        "</article>";
+
+      var focusBtn = banner.querySelector("[data-crb-focus]");
+      if (focusBtn) {
+        focusBtn.addEventListener("click", function () {
+          if (D && typeof D.setStationFocusMode === "function") {
+            D.setStationFocusMode(!focusOn);
+            if (oceanMapCtrl && typeof oceanMapCtrl.setFocusMode === "function") {
+              oceanMapCtrl.setFocusMode(!focusOn);
+            }
+          }
+          renderDashboardViews(currentCurriculum);
+        });
+      }
+      var editBtn = banner.querySelector("[data-crb-edit]");
+      if (editBtn) {
+        editBtn.addEventListener("click", function () {
+          openRouteBuilderModal(currentCurriculum, refreshAll);
+        });
+      }
+      var clearBtn = banner.querySelector("[data-crb-clear]");
+      if (clearBtn) {
+        clearBtn.addEventListener("click", function () {
+          if (D && typeof D.clearStationRoute === "function") {
+            D.clearStationRoute();
+          }
+          saveRouteGoalLabel("");
+          if (S) S.toast("Đã xóa lộ trình cá nhân", "Hiển thị lại toàn bộ chương trình học chuẩn.", "info");
+          renderDashboardViews(currentCurriculum);
+        });
+      }
+    }
+
+    function renderHazeBanner(curriculum) {
+      var banner = document.getElementById("sdash-haze-banner");
+      if (!banner) return;
+      var D = window.THPDeepCS;
+      var hazeItems = (D && typeof D.getHazeLessons === "function") ? D.getHazeLessons() : [];
+      if (!hazeItems.length) {
+        banner.hidden = true;
+        banner.innerHTML = "";
+        return;
+      }
+
+      var isOcean = getMode() === "ocean";
+      var firstTitle = cleanLearnerText(hazeItems[0].lessonTitle || hazeItems[0].lessonId);
+      banner.hidden = false;
+      banner.innerHTML =
+        '<article class="card row" style="justify-content:space-between; align-items:center; gap:var(--sp-3); flex-wrap:wrap; border-color: rgba(245, 158, 11, 0.45);">' +
+          '<div class="stack" style="gap:3px; min-width:0; flex:1;">' +
+            '<span class="badge badge--warning">' + (isOcean ? "SƯƠNG MÙ PHÙ SA • ĐẾN HẠN ÔN TẬP" : "KIẾN THỨC CẦN CỦNG CỐ") + "</span>" +
+            '<p style="font-size:var(--fs-sm); font-weight:600; margin-top:2px;">Có ' + hazeItems.length + " bài học đã giảm độ ghi nhớ (ưu tiên: " + esc(firstTitle) + ")</p>" +
+            '<p class="text-secondary" style="font-size:var(--fs-xs);">Trả lời nhanh 1 câu tình huống thực tế để làm mới trí nhớ ngay tại đây.</p>' +
+          "</div>" +
+          '<button type="button" class="btn btn--primary btn--sm" data-dash-quick-recall="1">Ôn nhanh 60 giây</button>' +
+        "</article>";
+
+      var btn = banner.querySelector("[data-dash-quick-recall]");
+      if (btn) {
+        btn.addEventListener("click", function () {
+          openQuickRecallModal({ source: "dashboard-haze", items: hazeItems }, curriculum, function () {
+            renderDashboardViews(currentCurriculum);
+          });
+        });
+      }
+    }
+
     function renderChapterCards(curriculum) {
       var grid = document.getElementById("chapter-cards-grid");
       var titleHeading = document.getElementById("chapters-grid-title");
@@ -1209,6 +2219,15 @@
       var lessons = (curriculum && Array.isArray(curriculum.lessons)) ? curriculum.lessons : [];
       var doneIds = S.load("completedLessons") || [];
 
+      var sr = getActiveStationRouteSafe();
+      var focusActive = !!(sr && sr.focusMode && sr.order && sr.order.length);
+      var routeChapterSet = {};
+      if (sr && sr.order.length) {
+        getStationsListSafe(curriculum).forEach(function (st) {
+          if (sr.order.indexOf(st.id) !== -1) routeChapterSet[st.chapterId] = true;
+        });
+      }
+
       grid.className = "udacity-grid";
       grid.innerHTML = chapters.map(function (ch, idx) {
         var chId = ch.id || ("ch" + (idx + 1));
@@ -1219,11 +2238,13 @@
         var chDone = chLessons.filter(function (l) { return doneIds.indexOf(l.id) !== -1; }).length;
         var chTotal = chLessons.length || ch.lessonCount || 6;
         var practiceCount = ch.practiceCount || (idx === 0 ? 7 : 3);
+        var inRoute = !!routeChapterSet[chId];
+        var dimmedByFocus = focusActive && !inRoute;
 
         var coverCls = isOcean ? ("udacity-card__cover--ocean-" + num) : ("udacity-card__cover--std-" + num);
         var badgeText = isOcean ? ocean.badge : ("CHƯƠNG 0" + num);
         var titleText = cleanChapterTitle(ch.shortTitle || ch.title);
-        var descText = stripEmoji(
+        var descText = cleanLearnerText(
           isOcean
             ? (ch.pedagogicalBridge || ch.pedagogicalGoal || CHAPTER_FALLBACK_DESC[chId] || "")
             : (ch.pedagogicalGoal || CHAPTER_FALLBACK_DESC[chId] || "")
@@ -1236,6 +2257,8 @@
             : st.unlocked
               ? ("Đang học • " + chDone + "/" + chTotal + " bài")
               : "Chưa mở";
+        if (inRoute) statusLabel += " • Trong lộ trình";
+
         var dotCls = st.status === "completed"
           ? "udacity-card__dot--done"
           : st.status === "exempted"
@@ -1245,15 +2268,30 @@
               : "udacity-card__dot--muted";
 
         var footAction = st.unlocked ? "Vào học" : "Mở khóa 3 phút";
+        var chIconMap = { ch1: "file-text", ch2: "cpu", ch3: "globe", ch4: "shield-check", ch5: "git-branch" };
+        var coverIconName = st.unlocked ? (chIconMap[chId] || "book-open") : "lock";
+        var coverIconHtml = (window.THPIcons && typeof window.THPIcons.svg === "function")
+          ? '<span class="udacity-card__icon" aria-hidden="true">' + window.THPIcons.svg(coverIconName, { size: 20, strokeWidth: 1.5, className: "thp-icon--cover" }) + "</span>"
+          : "";
+
+        var previewTopics = chLessons.slice(0, 3).map(function (l) {
+          var isLessonDone = doneIds.indexOf(l.id) !== -1;
+          return '<li class="' + (isLessonDone ? "is-done" : "") + '">' + esc(cleanChapterTitle(l.shortTitle || l.title || "")) + "</li>";
+        }).join("");
+        var topicsHtml = previewTopics
+          ? '<ul class="udacity-card__topics" aria-label="Bài học tiêu biểu">' + previewTopics + "</ul>"
+          : "";
 
         return (
-          '<article class="udacity-card' + (st.unlocked ? "" : " udacity-card--locked") + '" tabindex="0" role="button" data-chapter-card="' + esc(chId) + '">' +
+          '<article class="udacity-card' + (st.unlocked ? "" : " udacity-card--locked") + '"' + (dimmedByFocus ? ' style="opacity:0.42; filter:saturate(0.45);"' : "") + ' tabindex="0" role="button" data-chapter-card="' + esc(chId) + '">' +
             '<div class="udacity-card__cover ' + coverCls + '">' +
               '<span class="udacity-card__badge">' + esc(badgeText) + "</span>" +
+              coverIconHtml +
             "</div>" +
             '<div class="udacity-card__body">' +
               '<h3 class="udacity-card__title">' + esc(titleText) + "</h3>" +
               '<p class="udacity-card__desc">' + esc(descText) + "</p>" +
+              topicsHtml +
               '<p class="udacity-card__status">' +
                 '<span class="udacity-card__dot ' + dotCls + '" aria-hidden="true"></span>' +
                 "<span>" + esc(statusLabel) + "</span>" +
@@ -1287,6 +2325,104 @@
       });
     }
 
+    function renderOceanMapOrCards(curriculum) {
+      var mapHost = document.getElementById("ocean-map-host");
+      var grid = document.getElementById("chapter-cards-grid");
+      var toggleBtn = document.getElementById("toggle-ocean-view-btn");
+      var isOcean = getMode() === "ocean";
+
+      // Standard mode: LUÔN giữ lưới thẻ 3 cột Udacity gọn gàng, ẩn hoàn toàn Ocean Map
+      if (!isOcean) {
+        if (oceanMapCtrl && typeof oceanMapCtrl.unmount === "function") {
+          oceanMapCtrl.unmount();
+          oceanMapCtrl = null;
+        }
+        if (mapHost) mapHost.hidden = true;
+        if (grid) grid.hidden = false;
+        if (toggleBtn) toggleBtn.hidden = true;
+        renderChapterCards(curriculum);
+        return;
+      }
+
+      // Ocean mode: mặc định hiển thị Hải đồ 2D (THPOceanMap), cho phép chuyển sang thẻ
+      var canMountMap = !!(mapHost && window.THPOceanMap && typeof window.THPOceanMap.mount === "function");
+      if (oceanViewMode === "map" && canMountMap) {
+        mapHost.hidden = false;
+        if (grid) grid.hidden = true;
+        if (toggleBtn) toggleBtn.hidden = true;
+
+        var sr = getActiveStationRouteSafe();
+        var mapOpts = {
+          curriculum: curriculum,
+          mode: "ocean",
+          focusMode: !!(sr && sr.focusMode),
+          onOpenLesson: function (lessonId) {
+            window.location.href = "student-lesson-view.html?lesson=" + encodeURIComponent(lessonId);
+          },
+          onOpenStation: function (station) {
+            window.location.href = resolveTargetHref(station.id, currentCurriculum);
+          },
+          onUnlockTarget: function (stationId) {
+            openLockedChapterModal(stationId, currentCurriculum, refreshAll);
+          },
+          onQuickReview: function (payload) {
+            openQuickRecallModal(payload, currentCurriculum, function () {
+              renderDashboardViews(currentCurriculum);
+            });
+          },
+          onAddToRoute: function (stationId, station) {
+            var D = window.THPDeepCS;
+            if (D && typeof D.saveStationRoute === "function") {
+              var existing = D.getStationRoute();
+              var targets = (existing && Array.isArray(existing.targets)) ? existing.targets.slice() : [];
+              if (targets.indexOf(stationId) === -1) targets.push(stationId);
+              D.saveStationRoute(targets);
+              if (S) S.toast("Đã thêm vào lộ trình", cleanLearnerText(station ? station.title : stationId) + " đã được thêm vào lộ trình cá nhân.", "success");
+              renderDashboardViews(currentCurriculum);
+            }
+          },
+          onToggleViewMode: function (nextView) {
+            oceanViewMode = nextView === "cards" ? "cards" : "map";
+            renderOceanMapOrCards(currentCurriculum);
+          }
+        };
+
+        if (oceanMapCtrl && typeof oceanMapCtrl.refresh === "function") {
+          oceanMapCtrl.refresh(mapOpts);
+        } else {
+          oceanMapCtrl = window.THPOceanMap.mount(mapHost, mapOpts);
+        }
+      } else {
+        if (oceanMapCtrl && typeof oceanMapCtrl.unmount === "function") {
+          oceanMapCtrl.unmount();
+          oceanMapCtrl = null;
+        }
+        if (mapHost) mapHost.hidden = true;
+        if (grid) grid.hidden = false;
+        if (toggleBtn) {
+          toggleBtn.hidden = !canMountMap;
+          toggleBtn.textContent = "Xem hải đồ 2D";
+        }
+        renderChapterCards(curriculum);
+      }
+    }
+
+    function renderDashboardViews(curriculum) {
+      if (!curriculum) return;
+      updateMetricsAndContinue(curriculum);
+      renderCustomRouteBanner(curriculum);
+      renderHazeBanner(curriculum);
+      renderOceanMapOrCards(curriculum);
+    }
+
+    var toggleOceanBtn = document.getElementById("toggle-ocean-view-btn");
+    if (toggleOceanBtn) {
+      toggleOceanBtn.addEventListener("click", function () {
+        oceanViewMode = "map";
+        if (currentCurriculum) renderOceanMapOrCards(currentCurriculum);
+      });
+    }
+
     var routeBtn = document.getElementById("open-route-builder-btn");
     if (routeBtn) {
       routeBtn.addEventListener("click", function () {
@@ -1297,19 +2433,61 @@
     function refreshAll() {
       loadStudentCurriculum(getMode()).then(function (curriculum) {
         currentCurriculum = curriculum;
-        updateMetricsAndContinue(curriculum);
-        renderChapterCards(curriculum);
+        renderDashboardViews(curriculum);
       });
     }
 
     refreshAll();
-    window.addEventListener("thp:modechange", refreshAll);
+    window.addEventListener("thp:modechange", function () {
+      oceanViewMode = "map";
+      refreshAll();
+    });
     window.addEventListener("thp:deepcschange", function () {
       if (currentCurriculum) {
         updateMetricsAndContinue(currentCurriculum);
-        renderChapterCards(currentCurriculum);
+        renderCustomRouteBanner(currentCurriculum);
+        renderHazeBanner(currentCurriculum);
+        if (getMode() !== "ocean" || oceanViewMode === "cards") {
+          renderChapterCards(currentCurriculum);
+        }
       }
     });
+  }
+
+  function buildSocraticSteps(rawHint, lessonTitle) {
+    if (Array.isArray(rawHint) && rawHint.length) {
+      var arrParts = rawHint
+        .map(function (item) { return cleanLearnerText(typeof item === "string" ? item : (item && (item.text || item.hint)) || ""); })
+        .filter(Boolean);
+      if (arrParts.length) {
+        return [
+          { title: "Gợi ý 1 • Quan sát điểm khởi đầu", text: arrParts[0] },
+          { title: "Gợi ý 2 • Khoanh vùng thao tác", text: arrParts[1] || "Tách thao tác thành từng bước nhỏ rồi thử thay đổi 1 thông số duy nhất để quan sát kết quả." },
+          { title: "Gợi ý 3 • Tự kiểm chứng kết quả", text: arrParts[2] || "Đối chiếu kết quả với tình huống mở đầu và kiểm tra xem có trường hợp ngoại lệ nào bị sót không." }
+        ];
+      }
+    }
+    var clean = cleanLearnerText(rawHint || "");
+    var parts = clean
+      .split(/[;.\n]+/)
+      .map(function (s) { return s.trim(); })
+      .filter(function (s) { return s.length >= 12; });
+
+    var step1 = parts[0]
+      ? (parts[0] + (/[?.!]$/.test(parts[0]) ? "" : "."))
+      : ("Bước đầu: đọc kỹ dữ liệu đầu vào và xác định công cụ chính trong bài “" + cleanLearnerText(lessonTitle) + "”.");
+    var step2 = parts[1]
+      ? (parts[1] + (/[?.!]$/.test(parts[1]) ? "" : "."))
+      : "Tách thao tác thành từng bước nhỏ rồi thử thay đổi 1 thông số duy nhất để quan sát kết quả thay đổi ra sao.";
+    var step3 = parts[2]
+      ? (parts[2] + (/[?.!]$/.test(parts[2]) ? "" : "."))
+      : "Đối chiếu lại kết quả bạn vừa làm với tình huống mở đầu và kiểm tra xem có trường hợp ngoại lệ nào bị sót không.";
+
+    return [
+      { title: "Gợi ý 1 • Quan sát điểm khởi đầu", text: step1 },
+      { title: "Gợi ý 2 • Khoanh vùng thao tác", text: step2 },
+      { title: "Gợi ý 3 • Tự kiểm chứng kết quả", text: step3 }
+    ];
   }
 
   /* ---------- Helper lấy dữ liệu kiểm tra nhanh & điểm dễ hiểu nhầm ---------- */
@@ -1325,7 +2503,7 @@
 
     var chId = lesson.chapterId || "ch1";
     var ocean = OCEAN_META[chId] || OCEAN_META.ch1;
-    var remember = stripEmoji((lesson.rememberNote && lesson.rememberNote.text) || lesson.note || "Thực hành cẩn thận và kiểm chứng kết quả ở mỗi bước.");
+    var remember = cleanLearnerText((lesson.rememberNote && lesson.rememberNote.text) || lesson.note || "Thực hành cẩn thận và kiểm chứng kết quả ở mỗi bước.");
 
     var defaultPredictPrompt = "Trước khi chuyển sang bài tiếp theo, đâu là nguyên tắc cốt lõi của “" + lesson.title + "”?";
     var defaultPredictOptions = {
@@ -1335,20 +2513,34 @@
       D: "Bỏ qua bước kiểm thử và sử dụng ngay kết quả đầu tiên"
     };
 
+    var touchRaw = pickModeText(rawBeats && rawBeats.touch, mode) || lesson.summary || ("Tình huống thực tế mở đầu cho bài “" + lesson.title + "”.");
+    var rawSocratic = rawBeats && rawBeats.doHintSocratic;
+    var doHintInput = Array.isArray(rawSocratic)
+      ? rawSocratic
+      : (rawSocratic && typeof rawSocratic === "object" && Array.isArray(rawSocratic[mode])
+          ? rawSocratic[mode]
+          : (pickModeText(rawSocratic, mode) || remember));
+    var doHintText = Array.isArray(doHintInput) ? doHintInput.join(" ") : doHintInput;
+    var transferRaw = pickModeText(rawRecall && rawRecall.transferPrompt, mode) || ("Áp dụng lại nguyên lý của “" + lesson.title + "” vào một tình huống mới mà không nhìn lại ghi chú.");
+
     return {
-      predictPrompt: stripEmoji((rawBeats && rawBeats.predictPrompt) || defaultPredictPrompt),
+      schulteLevel: (raw && raw.schulteLevel) ? String(raw.schulteLevel) : "",
+      touch: cleanLearnerText(touchRaw),
+      predictPrompt: cleanLearnerText(pickModeText(rawBeats && rawBeats.predictPrompt, mode) || defaultPredictPrompt),
       predictOptions: (rawBeats && rawBeats.predictOptions && Object.keys(rawBeats.predictOptions).length)
         ? rawBeats.predictOptions
         : defaultPredictOptions,
       predictCorrect: (rawBeats && rawBeats.predictCorrect) || "B",
-      predictExplain: stripEmoji((rawBeats && rawBeats.predictExplain) || remember),
-      anchorSummary: stripEmoji((rawBeats && rawBeats.anchorSummary) || remember),
-      surfaceMetaphor: stripEmoji((rawBp && rawBp.surfaceMetaphor) || (isOcean
+      predictExplain: cleanLearnerText(pickModeText(rawBeats && rawBeats.predictExplain, mode) || remember),
+      doHintSocratic: cleanLearnerText(doHintText),
+      socraticSteps: buildSocraticSteps(doHintInput, lesson.title),
+      anchorSummary: cleanLearnerText(pickModeText(rawBeats && rawBeats.anchorSummary, mode) || remember),
+      surfaceMetaphor: cleanLearnerText(pickModeText(rawBp && rawBp.surfaceMetaphor, mode) || (isOcean
         ? ("Hình dung ban đầu ở " + ocean.tier + ": tiếp cận “" + lesson.title + "” qua cách quan sát trực quan bên ngoài.")
         : ("Cách hiểu phổ biến cho “" + lesson.title + "”: dựa vào thao tác bề mặt quen thuộc hằng ngày."))),
-      breakpointScenario: stripEmoji((rawBp && rawBp.breakpointScenario) || "Khi dữ liệu lớn hơn hoặc gặp ngoại lệ, thao tác theo thói quen bề mặt sẽ dẫn tới sai lệch nếu không nắm cơ chế hoạt động."),
-      realMechanism: stripEmoji((rawBp && rawBp.notionalMachine) || remember).replace(/^Notional\s+Machine[^:]*:\s*/i, ""),
-      transferPrompt: stripEmoji((rawRecall && rawRecall.transferPrompt) || ("Áp dụng lại nguyên lý của “" + lesson.title + "” vào một tình huống mới mà không nhìn lại ghi chú."))
+      breakpointScenario: cleanLearnerText(pickModeText(rawBp && rawBp.breakpointScenario, mode) || "Khi dữ liệu lớn hơn hoặc gặp ngoại lệ, thao tác theo thói quen bề mặt sẽ dẫn tới sai lệch nếu không nắm cơ chế hoạt động."),
+      realMechanism: cleanLearnerText(pickModeText(rawBp && rawBp.notionalMachine, mode) || remember).replace(/^cơ chế hoạt động thật[^:]*:\s*/i, ""),
+      transferPrompt: cleanLearnerText(transferRaw)
     };
   }
 
@@ -1364,14 +2556,22 @@
     var currentLessonId = null;
 
     var predictPick = null;
-    var predictConf = 3;
+    var predictConf = null;
     var predictResult = null;
+    var lastMismatchId = null;
+    var reflectionText = "";
+    var reflectionSaved = false;
+    var socraticStepCount = 0;
     var bpOpened = false;
 
     var params = new URLSearchParams(window.location.search);
     var reqLessonId = params.get("lesson");
     var reqChapterId = params.get("chapter");
 
+    var beatStripEl = document.getElementById("lesson-beat-strip");
+    var touchCardEl = document.getElementById("lesson-touch-card");
+    var socraticDrawerEl = document.getElementById("lesson-socratic-drawer");
+    var anchorCardEl = document.getElementById("lesson-anchor-card");
     var breadcrumb = stage.querySelector(".lesson-breadcrumb");
     var titleEl = stage.querySelector(".page-title");
     var badgeEl = stage.querySelector(".lesson-title-row .badge");
@@ -1625,7 +2825,9 @@
       isPlaying = false;
       var playBtn = videoBox ? videoBox.querySelector(".video-player__play") : null;
       if (playBtn) {
-        playBtn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+        playBtn.innerHTML = (window.THPIcons && typeof window.THPIcons.svg === "function")
+          ? window.THPIcons.svg("play", { size: 22, strokeWidth: 1.5, className: "thp-icon--video" })
+          : '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 5.2l11 6.8-11 6.8V5.2z"/></svg>';
       }
     }
 
@@ -1648,28 +2850,358 @@
       syncTopbarProgress(curriculum);
     }
 
+    function completeLessonWithAnchor(lesson, silentToast) {
+      if (!lesson) return;
+      var data = resolveLessonCheckData(lesson, getMode());
+      markCompleted(lesson.id);
+      if (window.THPDeepCS) {
+        if (typeof window.THPDeepCS.unlockBreakpoint === "function") {
+          window.THPDeepCS.unlockBreakpoint(lesson.id, {
+            chapterId: lesson.chapterId,
+            lessonTitle: lesson.title,
+            surfaceMetaphor: data.surfaceMetaphor,
+            breakpointScenario: data.breakpointScenario,
+            notionalMachine: data.realMechanism
+          });
+        }
+        if (typeof window.THPDeepCS.markBeat === "function") {
+          window.THPDeepCS.markBeat(lesson.id, "anchor", true, {
+            chapterId: lesson.chapterId,
+            lessonTitle: lesson.title,
+            transferPrompt: data.transferPrompt
+          });
+        }
+        if (typeof window.THPDeepCS.scheduleRecall === "function") {
+          window.THPDeepCS.scheduleRecall(lesson.id, {
+            chapterId: lesson.chapterId,
+            lessonTitle: lesson.title,
+            transferPrompt: data.transferPrompt
+          });
+        }
+      }
+      if (!silentToast && S) {
+        S.toast("Đã hoàn thành bài học", "Bài “" + lesson.title + "” đã được lưu vào tiến độ và lịch ôn tập.", "success");
+      }
+      renderBeatStrip(lesson);
+      renderReadReqBar(lesson);
+      renderAnchorCard(lesson);
+      renderInlineCheck(lesson);
+      drawerCtrl.render(curriculum, { page: "lesson", chapterId: lesson.chapterId, lessonId: lesson.id });
+      renderChapterListState();
+    }
+
+    function renderBeatStrip(lesson) {
+      if (!beatStripEl || !lesson) return;
+      var D = window.THPDeepCS;
+      var beatsObj = (D && typeof D.getLessonBeats === "function")
+        ? D.getLessonBeats(lesson.id)
+        : { touch: true, predict: false, do: false, anchor: isLessonCompleted(lesson.id), completedCount: 1, pct: 25 };
+
+      var items = [
+        { key: "touch", num: 1, label: "1. Tình huống", target: "#lesson-touch-card" },
+        { key: "predict", num: 2, label: "2. Thử đoán", target: "#lesson-inline-check" },
+        { key: "do", num: 3, label: "3. Thử tay", target: "#lesson-interactive-lab" },
+        { key: "anchor", num: 4, label: "4. Chốt ý chính", target: "#lesson-anchor-card" }
+      ];
+      var firstPending = items.find(function (it) { return !beatsObj[it.key]; });
+      var activeKey = firstPending ? firstPending.key : "anchor";
+
+      beatStripEl.innerHTML =
+        '<div class="beat-strip__head">' +
+          '<span class="beat-strip__title">4 bước học chủ động</span>' +
+          '<span class="beat-strip__meta">' + (beatsObj.completedCount || 0) + "/4 bước • " + (beatsObj.pct || 0) + "%</span>" +
+        "</div>" +
+        '<div class="beat-strip__track">' +
+          items.map(function (it) {
+            var isDone = !!beatsObj[it.key];
+            var isAct = !isDone && activeKey === it.key;
+            return (
+              '<button type="button" class="beat-strip__step' + (isDone ? " is-done" : isAct ? " is-active" : "") + '" data-beat-jump="' + it.target + '">' +
+                '<span class="beat-strip__num">' + it.num + "</span>" +
+                '<span class="beat-strip__label">' + esc(it.label) + "</span>" +
+              "</button>"
+            );
+          }).join("") +
+        "</div>" +
+        '<div class="beat-strip__bar"><span class="beat-strip__fill" style="width:' + (beatsObj.pct || 0) + '%;"></span></div>';
+
+      beatStripEl.querySelectorAll("[data-beat-jump]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var sel = btn.getAttribute("data-beat-jump");
+          var targetEl = document.querySelector(sel);
+          if (sel === "#lesson-interactive-lab" && (!targetEl || targetEl.hidden)) {
+            targetEl = document.getElementById("lesson-socratic-drawer");
+          }
+          if (targetEl && typeof targetEl.scrollIntoView === "function") {
+            targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+    }
+
+    function renderTouchCard(lesson) {
+      if (!touchCardEl || !lesson) return;
+      var data = resolveLessonCheckData(lesson, getMode());
+      if (!data.touch) {
+        touchCardEl.hidden = true;
+        return;
+      }
+      touchCardEl.hidden = false;
+      touchCardEl.innerHTML =
+        '<div class="row" style="justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">' +
+          '<span class="badge badge--info">1. TÌNH HUỐNG MỞ ĐẦU</span>' +
+          '<span class="text-muted" style="font-size:var(--fs-2xs);">Đọc nhanh tình huống trước khi vào nội dung chính</span>' +
+        "</div>" +
+        '<p style="font-size:var(--fs-sm); line-height:1.65; margin:0;">' + esc(data.touch) + "</p>";
+
+      if (window.THPDeepCS && typeof window.THPDeepCS.markBeat === "function") {
+        window.THPDeepCS.markBeat(lesson.id, "touch", true, {
+          chapterId: lesson.chapterId,
+          lessonTitle: lesson.title
+        });
+      }
+    }
+
+    function renderSocraticDrawer(lesson) {
+      if (!socraticDrawerEl || !lesson) return;
+      var data = resolveLessonCheckData(lesson, getMode());
+      var steps = data.socraticSteps || [];
+      var D = window.THPDeepCS;
+      var beatsObj = (D && typeof D.getLessonBeats === "function") ? D.getLessonBeats(lesson.id) : { do: false };
+
+      socraticDrawerEl.hidden = false;
+      var stepsHtml = steps.map(function (st, idx) {
+        var revealed = idx < socraticStepCount;
+        return (
+          '<div class="socratic-step ' + (revealed ? "is-revealed" : "is-locked") + '">' +
+            '<span class="socratic-step__badge">' + esc(st.title) + "</span>" +
+            '<p class="socratic-step__text">' +
+              (revealed ? esc(st.text) : "Bấm “Cần gợi ý?” bên dưới để mở từng bước hướng dẫn mà không bị trừ điểm.") +
+            "</p>" +
+          "</div>"
+        );
+      }).join("");
+
+      var nextStepNum = socraticStepCount + 1;
+      var hintBtnLabel = socraticStepCount >= steps.length
+        ? "Đã mở đủ 3 bước gợi ý"
+        : (socraticStepCount === 0 ? "Cần gợi ý? (Bước 1/3)" : ("Xem tiếp gợi ý (Bước " + nextStepNum + "/3)"));
+
+      socraticDrawerEl.innerHTML =
+        '<div class="socratic-drawer__head">' +
+          '<div class="stack" style="gap:2px;">' +
+            '<h3 class="socratic-drawer__title">3. Thử tay &amp; Gợi ý từng bước</h3>' +
+            '<p class="socratic-drawer__sub">Không trừ điểm khi mở gợi ý — hệ thống gợi mở từng bước để bạn tự tìm cách giải.</p>' +
+          "</div>" +
+          '<span class="badge ' + (beatsObj.do ? "badge--success" : "badge--teal") + '">' + (beatsObj.do ? "Đã thực hành" : "Bước 3/4") + "</span>" +
+        "</div>" +
+        '<div class="socratic-drawer__list">' + stepsHtml + "</div>" +
+        '<div class="socratic-drawer__actions">' +
+          '<div class="row" style="gap:8px; flex-wrap:wrap;">' +
+            '<button type="button" class="btn btn--secondary btn--sm" data-socratic-reveal="1"' + (socraticStepCount >= steps.length ? " disabled" : "") + ">" + esc(hintBtnLabel) + "</button>" +
+            (socraticStepCount > 0 ? '<button type="button" class="btn btn--secondary btn--sm" data-socratic-reset="1">Thu gọn gợi ý</button>' : "") +
+          "</div>" +
+          (!beatsObj.do
+            ? '<button type="button" class="btn btn--primary btn--sm" data-socratic-done="1">Đánh dấu đã thử tay</button>'
+            : '<span class="text-secondary" style="font-size:var(--fs-xs);">Đã ghi nhận hoàn thành bước thử tay</span>') +
+        "</div>";
+
+      var revBtn = socraticDrawerEl.querySelector("[data-socratic-reveal]");
+      if (revBtn) {
+        revBtn.addEventListener("click", function () {
+          if (socraticStepCount < steps.length) {
+            socraticStepCount++;
+            renderSocraticDrawer(lesson);
+          }
+        });
+      }
+      var resBtn = socraticDrawerEl.querySelector("[data-socratic-reset]");
+      if (resBtn) {
+        resBtn.addEventListener("click", function () {
+          socraticStepCount = 0;
+          renderSocraticDrawer(lesson);
+        });
+      }
+      var doBtn = socraticDrawerEl.querySelector("[data-socratic-done]");
+      if (doBtn) {
+        doBtn.addEventListener("click", function () {
+          if (D && typeof D.markBeat === "function") {
+            D.markBeat(lesson.id, "do", true, {
+              chapterId: lesson.chapterId,
+              lessonTitle: lesson.title
+            });
+          }
+          renderBeatStrip(lesson);
+          renderSocraticDrawer(lesson);
+        });
+      }
+    }
+
+    function renderAnchorCard(lesson) {
+      if (!anchorCardEl || !lesson) return;
+      var data = resolveLessonCheckData(lesson, getMode());
+      var isDone = isLessonCompleted(lesson.id);
+      var D = window.THPDeepCS;
+      var beatsObj = (D && typeof D.getLessonBeats === "function") ? D.getLessonBeats(lesson.id) : { predict: false, anchor: isDone };
+      var readyNote = isDone
+        ? "Đã hoàn thành bài học và thêm vào lịch ôn tập 1–3–7–21 ngày."
+        : (beatsObj.predict
+            ? "Bạn đã hoàn thành bước Thử đoán — bấm nút bên cạnh để chốt ý chính và hoàn thành bài."
+            : "Đọc kỹ phần Chốt ý chính và làm câu Thử đoán ở trên, hoặc bấm hoàn thành khi đã nắm vững.");
+
+      anchorCardEl.className = "alert alert--info stack";
+      anchorCardEl.style.gap = "var(--sp-3)";
+      anchorCardEl.innerHTML =
+        '<div class="stack" style="gap:4px;">' +
+          '<p class="alert__title">4. Chốt ý chính</p>' +
+          '<p class="alert__text">' + esc(data.anchorSummary) + "</p>" +
+        "</div>" +
+        '<div class="row" style="justify-content:space-between; align-items:center; gap:var(--sp-3); flex-wrap:wrap;">' +
+          '<span class="text-secondary" style="font-size:var(--fs-xs);">' + esc(readyNote) + "</span>" +
+          '<button type="button" class="btn btn--sm ' + (isDone ? "btn--secondary" : "btn--primary") + '" data-anchor-complete="1"' + (isDone ? " disabled" : "") + ">" +
+            (isDone ? "Đã hoàn thành bài học" : "Chốt ý chính & Hoàn thành bài") +
+          "</button>" +
+        "</div>";
+
+      var btn = anchorCardEl.querySelector("[data-anchor-complete]");
+      if (btn) {
+        btn.addEventListener("click", function () {
+          completeLessonWithAnchor(lesson, false);
+        });
+      }
+    }
+
+    function openShallowReviewModal(shallowLesson, shallowStation) {
+      if (!shallowLesson) return;
+      var mode = getMode();
+      var data = resolveLessonCheckData(shallowLesson, mode);
+      var shell = createModalShell("Ôn nhanh kiến thức tầng nông hơn");
+      var modal = shell.modal;
+      modal.innerHTML =
+        '<div class="exemption-modal__head">' +
+          '<div class="stack" style="gap:4px;">' +
+            '<span class="badge badge--info">NỔI LÊN TẦNG NÔNG HƠN' + (shallowStation ? (" • " + esc(shallowStation.id)) : "") + "</span>" +
+            '<h2 style="font-size:var(--fs-lg);">' + esc(shallowLesson.title) + "</h2>" +
+          "</div>" +
+          '<button type="button" class="btn btn--secondary btn--sm" data-modal-close>Đóng</button>' +
+        "</div>" +
+        '<div class="card stack" style="gap:8px;">' +
+          '<span class="mono text-muted">Ý CHÍNH CẦN NHỚ</span>' +
+          '<p style="font-size:var(--fs-sm); line-height:1.6;">' + esc(data.anchorSummary) + "</p>" +
+        "</div>" +
+        '<div class="card stack" style="gap:8px;">' +
+          '<span class="mono text-muted">BẢN CHẤT THẬT</span>' +
+          '<p style="font-size:var(--fs-sm); line-height:1.6;">' + esc(data.realMechanism) + "</p>" +
+        "</div>" +
+        '<div class="row" style="justify-content:flex-end; gap:8px; flex-wrap:wrap;">' +
+          '<button type="button" class="btn btn--secondary btn--sm" data-modal-close>Quay lại bài đang học</button>' +
+          '<button type="button" class="btn btn--primary btn--sm" data-open-shallow-lesson="1">Chuyển hẳn sang bài này</button>' +
+        "</div>";
+
+      modal.querySelectorAll("[data-modal-close]").forEach(function (b) {
+        b.addEventListener("click", closeStudentModals);
+      });
+      var openBtn = modal.querySelector("[data-open-shallow-lesson]");
+      if (openBtn) {
+        openBtn.addEventListener("click", function () {
+          closeStudentModals();
+          renderLesson(shallowLesson.id, false);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+    }
+
     function renderDepthTicker(lesson) {
       var ticker = document.getElementById("deepcs-depth-ticker");
       if (!ticker || !lesson) return;
       var chId = lesson.chapterId || "ch1";
       var ocean = OCEAN_META[chId] || OCEAN_META.ch1;
+      var chLessons = allLessons.filter(function (l) { return l.chapterId === chId; });
+      var pos = Math.max(0, chLessons.findIndex(function (l) { return l.id === lesson.id; }));
       var depthVal = parseInt(String(lesson.depth || "").replace(/[^\d]/g, ""), 10);
       if (isNaN(depthVal)) {
-        var chLessons = allLessons.filter(function (l) { return l.chapterId === chId; });
-        var pos = Math.max(0, chLessons.findIndex(function (l) { return l.id === lesson.id; }));
         var ratio = chLessons.length > 1 ? (pos / (chLessons.length - 1)) : 0.5;
         depthVal = Math.round(ocean.depthMin + ratio * (ocean.depthMax - ocean.depthMin));
       }
       var pct = Math.min(100, Math.max(3, Math.round((depthVal / 11000) * 100)));
       var shortTier = String(ocean.tier || "Tầng 1").split("•")[0].trim();
 
+      // Tìm bài nông hơn (tiền đề cùng vùng) & trạm/bài sâu hơn
+      var stations = getStationsListSafe(curriculum);
+      var currentStation = stations.find(function (st) {
+        return Array.isArray(st.lessonIds) && st.lessonIds.indexOf(lesson.id) !== -1;
+      }) || null;
+
+      var shallowStation = null;
+      var shallowLesson = null;
+      if (currentStation && Array.isArray(currentStation.prereqs) && currentStation.prereqs.length) {
+        shallowStation = stations.find(function (st) {
+          return currentStation.prereqs.indexOf(st.id) !== -1 && st.region === currentStation.region;
+        }) || stations.find(function (st) { return st.id === currentStation.prereqs[0]; }) || null;
+        if (shallowStation && shallowStation.lessonIds && shallowStation.lessonIds.length) {
+          var sidLid = shallowStation.lessonIds[shallowStation.lessonIds.length - 1];
+          shallowLesson = allLessons.find(function (l) { return l.id === sidLid; }) || null;
+        }
+      }
+      if (!shallowLesson && pos > 0) {
+        shallowLesson = chLessons[pos - 1];
+      }
+
+      var deeperStation = null;
+      var deeperLesson = null;
+      if (currentStation) {
+        deeperStation = stations.find(function (st) {
+          return Array.isArray(st.prereqs) && st.prereqs.indexOf(currentStation.id) !== -1 && st.region === currentStation.region;
+        }) || stations.find(function (st) {
+          return Array.isArray(st.prereqs) && st.prereqs.indexOf(currentStation.id) !== -1;
+        }) || null;
+        if (deeperStation && deeperStation.lessonIds && deeperStation.lessonIds.length) {
+          deeperLesson = allLessons.find(function (l) { return l.id === deeperStation.lessonIds[0]; }) || null;
+        }
+      }
+      if (!deeperLesson && pos < chLessons.length - 1) {
+        deeperLesson = chLessons[pos + 1];
+      }
+
+      ticker.className = "cr-drawer-depth cr-topbar-depth--interactive";
       ticker.title = ocean.tier + " (" + ocean.range + ") — Độ sâu: " + formatMeters(depthVal) + " / 11.000m";
       ticker.innerHTML =
-        '<div class="cr-topbar-depth__row">' +
-          '<span class="cr-topbar-depth__tier">' + esc(shortTier) + "</span>" +
-          '<span class="cr-topbar-depth__meter">' + formatMeters(depthVal) + " / 11.000m</span>" +
+        '<div class="cr-topbar-depth__gauge">' +
+          '<div class="cr-topbar-depth__row">' +
+            '<span class="cr-topbar-depth__tier">' + esc(shortTier) + "</span>" +
+            '<span class="cr-topbar-depth__meter">' + formatMeters(depthVal) + " / 11.000m</span>" +
+          "</div>" +
+          '<div class="cr-topbar-depth__track"><span class="cr-topbar-depth__fill" style="width:' + pct + '%;"></span></div>' +
         "</div>" +
-        '<div class="cr-topbar-depth__track"><span class="cr-topbar-depth__fill" style="width:' + pct + '%;"></span></div>';
+        '<div class="cr-topbar-depth__controls">' +
+          '<button type="button" class="cr-depth-btn" data-depth-up="1"' + (!shallowLesson ? " disabled" : "") + '>Nổi lên tầng nông hơn</button>' +
+          '<button type="button" class="cr-depth-btn" data-depth-down="1">Lặn sâu hơn</button>' +
+        "</div>";
+
+      var upBtn = ticker.querySelector("[data-depth-up]");
+      if (upBtn && shallowLesson) {
+        upBtn.addEventListener("click", function () {
+          openShallowReviewModal(shallowLesson, shallowStation);
+        });
+      }
+      var downBtn = ticker.querySelector("[data-depth-down]");
+      if (downBtn) {
+        downBtn.addEventListener("click", function () {
+          if (deeperStation && !deeperStation.unlocked) {
+            openLockedChapterModal(deeperStation.id, curriculum, function () {
+              renderDepthTicker(lesson);
+              drawerCtrl.render(curriculum, { page: "lesson", chapterId: lesson.chapterId, lessonId: lesson.id });
+            });
+            return;
+          }
+          if (deeperLesson) {
+            renderLesson(deeperLesson.id, false);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            return;
+          }
+          window.location.href = "student-quiz.html?quiz=quiz-" + encodeURIComponent(chId);
+        });
+      }
     }
 
     function mountInteractiveLab(lesson) {
@@ -1694,6 +3226,8 @@
                     lessonTitle: lesson.title
                   });
                 }
+                renderBeatStrip(lesson);
+                renderSocraticDrawer(lesson);
                 drawerCtrl.render(curriculum, { page: "lesson", chapterId: lesson.chapterId, lessonId: lesson.id });
               }
             });
@@ -1724,16 +3258,16 @@
           cls += " is-selected";
         }
         return (
-          '<button type="button" class="' + cls + '" data-cr-opt="' + letter + '">' +
+          '<button type="button" class="' + cls + '" data-cr-opt="' + letter + '"' + (predictResult ? " disabled" : "") + ">" +
             '<span class="cr-check-opt__key mono">' + letter + "</span>" +
-            '<span class="cr-check-opt__txt">' + esc(stripEmoji(txt)) + "</span>" +
+            '<span class="cr-check-opt__txt">' + esc(cleanLearnerText(txt)) + "</span>" +
           "</button>"
         );
       }).join("");
 
       var confHtml = [1, 2, 3, 4, 5].map(function (c) {
         return (
-          '<button type="button" class="cr-conf-btn' + (predictConf === c ? " is-selected" : "") + '" data-cr-conf="' + c + '">' +
+          '<button type="button" class="cr-conf-btn' + (predictConf === c ? " is-selected" : "") + '" data-cr-conf="' + c + '"' + (predictResult ? " disabled" : "") + ">" +
             c +
           "</button>"
         );
@@ -1743,6 +3277,27 @@
       if (predictResult) {
         var isRight = !!predictResult.isCorrect;
         var highConfWrong = !isRight && predictConf >= 4;
+        var reflectionHtml = "";
+        if (highConfWrong) {
+          var chips = [
+            "Đọc lướt chi tiết quan trọng trong tình huống",
+            "Nhầm cách hệ thống hoạt động bên dưới"
+          ];
+          reflectionHtml =
+            '<div class="stack" style="gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--c-border);">' +
+              '<p style="font-size:var(--fs-xs); font-weight:600;">Mình vừa nhầm ở điểm nào? (Lưu nhanh vào Nhật ký ôn tập)</p>' +
+              '<div class="row" style="gap:6px; flex-wrap:wrap;">' +
+                chips.map(function (chTxt, ci) {
+                  return '<button type="button" class="btn btn--secondary btn--sm" data-refl-chip="' + ci + '">' + esc(chTxt) + "</button>";
+                }).join("") +
+              "</div>" +
+              '<div class="row" style="gap:6px; flex-wrap:wrap;">' +
+                '<input type="text" class="field__input" style="flex:1; min-width:200px; height:34px; font-size:var(--fs-xs);" id="cr-reflection-input" placeholder="Ghi nhanh 1 dòng lý do..." value="' + esc(reflectionText) + '">' +
+                '<button type="button" class="btn btn--primary btn--sm" data-refl-save="1">' + (reflectionSaved ? "Đã lưu ghi chú" : "Lưu ghi chú") + "</button>" +
+              "</div>" +
+            "</div>";
+        }
+
         feedbackHtml =
           '<div class="cr-check-feedback ' + (isRight ? "is-correct" : "is-wrong") + '">' +
             '<p class="cr-check-feedback__title">' +
@@ -1750,8 +3305,9 @@
             "</p>" +
             '<p class="cr-check-feedback__body">' + esc(data.predictExplain) + "</p>" +
             (highConfWrong
-              ? '<p class="cr-check-feedback__note">Câu này đã được tự động lưu vào Nhật ký ôn tập để bạn xem lại sau.</p>'
+              ? '<p class="cr-check-feedback__note">Đã tự động mở phần đối chiếu Điểm dễ hiểu nhầm bên dưới và lưu vào Nhật ký ôn tập.</p>'
               : "") +
+            reflectionHtml +
           "</div>";
       }
 
@@ -1759,13 +3315,13 @@
         ? ("student-practice-detail.html?id=" + encodeURIComponent(lesson.practiceId))
         : ("student-practice-detail.html?chapter=" + encodeURIComponent(lesson.chapterId || "ch1"));
 
-      var reqMet = isLessonDone || meetsReadingReq(lesson);
+      var canSubmitPredict = !!(predictPick && predictConf);
 
       inlineCheckMount.innerHTML =
-        '<section class="cr-check-card" aria-label="Kiểm tra nhanh">' +
+        '<section class="cr-check-card" aria-label="Thử đoán trước khi xem">' +
           '<div class="cr-check-card__head">' +
-            '<span class="badge badge--info">KIỂM TRA NHANH</span>' +
-            '<span class="text-muted" style="font-size:var(--fs-2xs);">Dự đoán trước khi xem giải thích</span>' +
+            '<span class="badge badge--info">2. THỬ ĐOÁN TRƯỚC KHI XEM</span>' +
+            '<span class="text-muted" style="font-size:var(--fs-2xs);">Chọn đáp án và mức tự tin (1–5) trước khi kiểm tra</span>' +
           "</div>" +
           '<p class="cr-check-card__prompt">' + esc(data.predictPrompt) + "</p>" +
           '<div class="cr-check-opts">' + optsHtml + "</div>" +
@@ -1777,7 +3333,7 @@
             '<div class="row" style="gap:8px;">' +
               (predictResult
                 ? '<button type="button" class="btn btn--secondary btn--sm" data-cr-retry="1">Thử lại</button>'
-                : '<button type="button" class="btn btn--primary btn--sm" data-cr-submit="1"' + (!predictPick ? " disabled" : "") + ">Kiểm tra</button>") +
+                : '<button type="button" class="btn btn--primary btn--sm" data-cr-submit="1"' + (!canSubmitPredict ? " disabled" : "") + ">Kiểm tra</button>") +
             "</div>" +
           "</div>" +
           feedbackHtml +
@@ -1804,8 +3360,8 @@
         "</details>" +
         '<div class="cr-lesson-actions">' +
           '<a class="btn btn--secondary btn--sm" href="' + practiceHref + '">Mở bài thực hành liên quan</a>' +
-          '<button type="button" class="btn btn--sm ' + (isLessonDone ? "btn--secondary" : "btn--primary") + '" data-cr-mark-done="1"' + (!reqMet || isLessonDone ? " disabled" : "") + ">" +
-            (isLessonDone ? "Đã hoàn thành bài học" : (reqMet ? "Đánh dấu hoàn thành bài" : "Đọc đủ yêu cầu để hoàn thành")) +
+          '<button type="button" class="btn btn--sm ' + (isLessonDone ? "btn--secondary" : "btn--primary") + '" data-cr-mark-done="1"' + (isLessonDone ? " disabled" : "") + ">" +
+            (isLessonDone ? "Đã hoàn thành bài học" : "Đánh dấu hoàn thành bài") +
           "</button>" +
         "</div>";
 
@@ -1820,7 +3376,7 @@
       inlineCheckMount.querySelectorAll("[data-cr-conf]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           if (predictResult) return;
-          predictConf = Number(btn.getAttribute("data-cr-conf")) || 3;
+          predictConf = Number(btn.getAttribute("data-cr-conf"));
           renderInlineCheck(lesson);
         });
       });
@@ -1828,27 +3384,85 @@
       var submitBtn = inlineCheckMount.querySelector("[data-cr-submit]");
       if (submitBtn) {
         submitBtn.addEventListener("click", function () {
-          if (!predictPick) return;
+          if (!predictPick || !predictConf) return;
           var isRight = predictPick === data.predictCorrect;
           predictResult = { isCorrect: isRight };
+          reflectionText = "";
+          reflectionSaved = false;
+          lastMismatchId = null;
+
           if (window.THPDeepCS && typeof window.THPDeepCS.recordCalibration === "function") {
-            window.THPDeepCS.recordCalibration(lesson.id, predictConf, isRight, {
+            var calRes = window.THPDeepCS.recordCalibration(lesson.id, predictConf, isRight, {
               chapterId: lesson.chapterId,
               lessonTitle: lesson.title,
-              predicted: predictPick + ". " + stripEmoji(data.predictOptions[predictPick] || ""),
-              actual: data.predictCorrect + ". " + stripEmoji(data.predictOptions[data.predictCorrect] || ""),
+              predicted: predictPick + ". " + cleanLearnerText(data.predictOptions[predictPick] || ""),
+              actual: data.predictCorrect + ". " + cleanLearnerText(data.predictOptions[data.predictCorrect] || ""),
               prompt: data.predictPrompt,
               explain: data.predictExplain,
+              schulteLevel: data.schulteLevel,
               source: "lesson-inline"
             });
+            if (calRes && calRes.mismatch && calRes.mismatch.id) {
+              lastMismatchId = calRes.mismatch.id;
+            }
+          }
+          if (predictConf >= 4 && !isRight) {
+            bpOpened = true;
+            if (window.THPDeepCS && typeof window.THPDeepCS.unlockBreakpoint === "function") {
+              window.THPDeepCS.unlockBreakpoint(lesson.id, {
+                chapterId: lesson.chapterId,
+                lessonTitle: lesson.title,
+                surfaceMetaphor: data.surfaceMetaphor,
+                breakpointScenario: data.breakpointScenario,
+                notionalMachine: data.realMechanism
+              });
+            }
           }
           if (window.THPDeepCS && typeof window.THPDeepCS.markBeat === "function") {
-            window.THPDeepCS.markBeat(lesson.id, "predict", true, {
+            var updatedBeats = window.THPDeepCS.markBeat(lesson.id, "predict", true, {
               chapterId: lesson.chapterId,
               lessonTitle: lesson.title
             });
+            if (updatedBeats && updatedBeats.anchor && !isLessonCompleted(lesson.id)) {
+              completeLessonWithAnchor(lesson, false);
+              return;
+            }
+          }
+          renderBeatStrip(lesson);
+          renderAnchorCard(lesson);
+          renderInlineCheck(lesson);
+        });
+      }
+
+      var chipTexts = [
+        "Đọc lướt chi tiết quan trọng trong tình huống",
+        "Nhầm cách hệ thống hoạt động bên dưới"
+      ];
+      inlineCheckMount.querySelectorAll("[data-refl-chip]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var txt = chipTexts[Number(btn.getAttribute("data-refl-chip"))] || "";
+          reflectionText = txt;
+          if (lastMismatchId && window.THPDeepCS && typeof window.THPDeepCS.updateMismatchReflection === "function") {
+            window.THPDeepCS.updateMismatchReflection(lastMismatchId, txt);
+            reflectionSaved = true;
+            if (S) S.toast("Đã lưu ghi chú", "Lý do nhầm lẫn đã được lưu vào Nhật ký ôn tập.", "success");
           }
           renderInlineCheck(lesson);
+        });
+      });
+
+      var reflSaveBtn = inlineCheckMount.querySelector("[data-refl-save]");
+      if (reflSaveBtn) {
+        reflSaveBtn.addEventListener("click", function () {
+          var inp = document.getElementById("cr-reflection-input");
+          var txt = inp ? inp.value.trim() : reflectionText.trim();
+          reflectionText = txt;
+          if (lastMismatchId && txt && window.THPDeepCS && typeof window.THPDeepCS.updateMismatchReflection === "function") {
+            window.THPDeepCS.updateMismatchReflection(lastMismatchId, txt);
+            reflectionSaved = true;
+            if (S) S.toast("Đã lưu ghi chú", "Ghi chú của bạn đã được lưu vào Nhật ký ôn tập.", "success");
+            renderInlineCheck(lesson);
+          }
         });
       }
 
@@ -1856,7 +3470,11 @@
       if (retryBtn) {
         retryBtn.addEventListener("click", function () {
           predictPick = null;
+          predictConf = null;
           predictResult = null;
+          lastMismatchId = null;
+          reflectionText = "";
+          reflectionSaved = false;
           renderInlineCheck(lesson);
         });
       }
@@ -1880,41 +3498,7 @@
       var doneBtn = inlineCheckMount.querySelector("[data-cr-mark-done]");
       if (doneBtn) {
         doneBtn.addEventListener("click", function () {
-          if (!isLessonCompleted(lesson.id) && !meetsReadingReq(lesson)) {
-            var req = getLessonReadingReq(lesson);
-            S.toast("Chưa đủ yêu cầu đọc bài", "Bạn cần đọc tối thiểu " + req.requiredMin + " phút và cuộn ít nhất " + req.requiredScrollPct + "% nội dung bài học.", "info");
-            return;
-          }
-          markCompleted(lesson.id);
-          if (window.THPDeepCS) {
-            if (typeof window.THPDeepCS.unlockBreakpoint === "function") {
-              window.THPDeepCS.unlockBreakpoint(lesson.id, {
-                chapterId: lesson.chapterId,
-                lessonTitle: lesson.title,
-                surfaceMetaphor: data.surfaceMetaphor,
-                breakpointScenario: data.breakpointScenario,
-                notionalMachine: data.realMechanism
-              });
-            }
-            if (typeof window.THPDeepCS.markBeat === "function") {
-              window.THPDeepCS.markBeat(lesson.id, "anchor", true, {
-                chapterId: lesson.chapterId,
-                lessonTitle: lesson.title,
-                transferPrompt: data.transferPrompt
-              });
-            }
-            if (typeof window.THPDeepCS.scheduleRecall === "function") {
-              window.THPDeepCS.scheduleRecall(lesson.id, {
-                chapterId: lesson.chapterId,
-                lessonTitle: lesson.title,
-                transferPrompt: data.transferPrompt
-              });
-            }
-          }
-          S.toast("Đã hoàn thành bài học", "Bài “" + lesson.title + "” đã được lưu vào tiến độ và lịch ôn tập.", "success");
-          drawerCtrl.render(curriculum, { page: "lesson", chapterId: lesson.chapterId, lessonId: lesson.id });
-          renderInlineCheck(lesson);
-          renderChapterListState();
+          completeLessonWithAnchor(lesson, false);
         });
       }
     }
@@ -1927,13 +3511,27 @@
       var idxGlobal = allLessons.findIndex(function (l) { return l.id === lesson.id; });
       var chNum = chId.replace(/\D/g, "") || "1";
       var isOcean = getMode() === "ocean";
+      var doneIds = S.load("completedLessons") || [];
+
+      var routeEntries = getRouteOrderedLessons(curriculum);
+      var routeIdx = routeEntries.findIndex(function (e) { return e.lesson.id === lesson.id; });
 
       if (footerMeta) {
-        footerMeta.textContent = (isOcean ? ("Tầng " + chNum) : ("Chương " + chNum)) + " • Bài " + (idxInCh + 1) + " / " + chLessons.length;
+        if (routeIdx !== -1 && routeEntries.length) {
+          footerMeta.textContent = "Lộ trình cá nhân • Bài " + (routeIdx + 1) + " / " + routeEntries.length;
+        } else {
+          footerMeta.textContent = (isOcean ? ("Tầng " + chNum) : ("Chương " + chNum)) + " • Bài " + (idxInCh + 1) + " / " + chLessons.length;
+        }
       }
 
       if (prevBtn) {
-        if (idxGlobal > 0) {
+        if (routeIdx > 0) {
+          var prevRouteL = routeEntries[routeIdx - 1].lesson;
+          prevBtn.textContent = "Bài trước";
+          prevBtn.setAttribute("data-nav-lesson", prevRouteL.id);
+          prevBtn.removeAttribute("data-nav-href");
+          prevBtn.title = prevRouteL.title;
+        } else if (idxGlobal > 0) {
           var prevL = allLessons[idxGlobal - 1];
           prevBtn.textContent = "Bài trước";
           prevBtn.setAttribute("data-nav-lesson", prevL.id);
@@ -1948,7 +3546,26 @@
       }
 
       if (nextBtn) {
-        if (idxInCh < chLessons.length - 1) {
+        // Ưu tiên bài chưa hoàn thành tiếp theo trong lộ trình cá nhân (nếu có)
+        var routeNextEntry = null;
+        if (routeEntries.length) {
+          for (var r = (routeIdx >= 0 ? routeIdx + 1 : 0); r < routeEntries.length; r++) {
+            if (routeEntries[r].lesson.id !== lesson.id && doneIds.indexOf(routeEntries[r].lesson.id) === -1) {
+              routeNextEntry = routeEntries[r];
+              break;
+            }
+          }
+          if (!routeNextEntry && routeIdx >= 0 && routeIdx < routeEntries.length - 1) {
+            routeNextEntry = routeEntries[routeIdx + 1];
+          }
+        }
+
+        if (routeNextEntry) {
+          nextBtn.textContent = "Bài tiếp theo";
+          nextBtn.setAttribute("data-nav-lesson", routeNextEntry.lesson.id);
+          nextBtn.removeAttribute("data-nav-href");
+          nextBtn.title = routeNextEntry.lesson.title;
+        } else if (idxInCh < chLessons.length - 1) {
           var nextL = chLessons[idxInCh + 1];
           nextBtn.textContent = "Bài tiếp theo";
           nextBtn.setAttribute("data-nav-lesson", nextL.id);
@@ -1963,23 +3580,32 @@
       }
     }
 
-    function renderLesson(lessonId, keepCheckState) {
+    function renderLesson(lessonId, keepCheckState, preserveHash) {
       stopVideo();
       elapsedSec = 0;
       var lesson = allLessons.find(function (l) { return l.id === lessonId; }) || allLessons[0];
       if (!lesson) return;
 
+      if (!preserveHash && window.location.hash && window.location.hash !== "#") {
+        try { window.location.hash = ""; } catch (e) {}
+      }
+
       var changedLesson = currentLessonId !== lesson.id;
       currentLessonId = lesson.id;
       if (changedLesson && !keepCheckState) {
         predictPick = null;
-        predictConf = 3;
+        predictConf = null;
         predictResult = null;
+        lastMismatchId = null;
+        reflectionText = "";
+        reflectionSaved = false;
+        socraticStepCount = 0;
         bpOpened = false;
       }
 
       try {
-        var nextUrl = window.location.pathname + "?lesson=" + encodeURIComponent(lesson.id) + (window.location.hash || "");
+        var hashPart = preserveHash ? (window.location.hash || "") : "";
+        var nextUrl = window.location.pathname + "?lesson=" + encodeURIComponent(lesson.id) + hashPart;
         if (window.history && typeof window.history.replaceState === "function") {
           window.history.replaceState(null, "", nextUrl);
         }
@@ -2024,13 +3650,18 @@
         }
       }
 
-      var rem = lesson.rememberNote || {};
-      if (noteTitle) noteTitle.textContent = rem.title || "Ghi nhớ";
-      if (noteText) noteText.textContent = stripEmoji(rem.text || lesson.note || "Ôn tập kỹ nội dung bài học trước khi chuyển sang phần thực hành.");
+      var chListSub = document.getElementById("chapter-list-sub");
+      if (chListSub) {
+        chListSub.textContent = allChapters.length + " chương • " + allLessons.length + " bài giảng • Chọn một bài để học tiếp hoặc ôn lại.";
+      }
 
+      renderTouchCard(lesson);
+      renderBeatStrip(lesson);
       renderDepthTicker(lesson);
       mountInteractiveLab(lesson);
+      renderSocraticDrawer(lesson);
       renderInlineCheck(lesson);
+      renderAnchorCard(lesson);
       updateFooterButtons(lesson);
       drawerCtrl.render(curriculum, { page: "lesson", chapterId: chId, lessonId: lesson.id });
       renderChapterListState();
@@ -2049,7 +3680,9 @@
         }
         isPlaying = true;
         if (playBtn) {
-          playBtn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>';
+          playBtn.innerHTML = (window.THPIcons && typeof window.THPIcons.svg === "function")
+            ? window.THPIcons.svg("pause", { size: 22, strokeWidth: 1.5, className: "thp-icon--video" })
+            : '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>';
         }
         var dur = (l.video && l.video.duration) || l.duration || "10:00";
         playTimer = setInterval(function () {
@@ -2226,7 +3859,7 @@
             currentLessonId = ch1Lessons.length ? ch1Lessons[ch1Lessons.length - 1].id : allLessons[0].id;
           }
         }
-        renderLesson(currentLessonId, isSwitch);
+        renderLesson(currentLessonId, isSwitch, true);
       });
     }
 
@@ -3078,7 +4711,10 @@
     var activeQuizMeta = null;
     var questions = [];
     var answers = {};
+    var pendingAnswers = {};
     var confidences = {};
+    var pendingConfidences = {};
+    var confirmedQuestions = {};
     var recordedCal = {};
     var currentIdx = 0;
     var secondsLeft = 15 * 60;
@@ -3097,6 +4733,7 @@
     var attemptNote = document.querySelector(".attempt-note");
     var selectorWrap = document.getElementById("quiz-selector");
     var calWrap = document.getElementById("deepcs-quiz-calibration");
+    var confirmBar = document.getElementById("quiz-confirm-bar");
     var bossSection = document.querySelector(".boss");
     var stdGateSection = document.getElementById("standard-quiz-gate");
     var prevBtn = document.getElementById("cr-prev-btn");
@@ -3307,30 +4944,45 @@
       var conf = confidences[idx];
       if (!q || !picked || !conf || recordedCal[idx]) return null;
       recordedCal[idx] = true;
+      var schulteLevel = getLessonSchulteLevel(q.lessonId, curriculum);
       if (window.THPDeepCS && typeof window.THPDeepCS.recordCalibration === "function") {
         return window.THPDeepCS.recordCalibration(q.lessonId || q.chapter, conf, picked === q.correct, {
           chapterId: q.chapter,
           lessonTitle: activeQuizMeta.titleStandard + " • Câu " + (idx + 1),
-          predicted: picked + ". " + stripEmoji(q.options[picked] || ""),
-          actual: q.correct + ". " + stripEmoji(q.options[q.correct] || ""),
-          prompt: q.question,
-          explain: q.explain,
+          predicted: picked + ". " + cleanLearnerText(q.options[picked] || ""),
+          actual: q.correct + ". " + cleanLearnerText(q.options[q.correct] || ""),
+          prompt: cleanLearnerText(q.question),
+          explain: cleanLearnerText(q.explain),
+          schulteLevel: schulteLevel,
           source: "quiz"
         });
       }
       return null;
     }
 
+    function confirmCurrentQuestion() {
+      if (confirmedQuestions[currentIdx]) return;
+      var pendPick = pendingAnswers[currentIdx];
+      var pendConf = pendingConfidences[currentIdx];
+      if (!pendPick || !pendConf) return;
+      confirmedQuestions[currentIdx] = true;
+      answers[currentIdx] = pendPick;
+      confidences[currentIdx] = pendConf;
+      maybeRecordQuestionCalibration(currentIdx);
+      renderQuestion();
+    }
+
     function renderCalibrationBar() {
       if (!calWrap || !questions[currentIdx]) return;
-      var conf = confidences[currentIdx] || null;
-      var picked = answers[currentIdx] || null;
+      var isConfirmed = !!confirmedQuestions[currentIdx];
+      var conf = isConfirmed ? confidences[currentIdx] : (pendingConfidences[currentIdx] || null);
+      var picked = isConfirmed ? answers[currentIdx] : (pendingAnswers[currentIdx] || null);
       var q = questions[currentIdx];
       var labels = ["", "Đoán", "Ít chắc", "Bình thường", "Khá chắc", "Rất chắc"];
 
       var pillsHtml = [1, 2, 3, 4, 5].map(function (c) {
         return (
-          '<button type="button" class="cal-pill' + (conf === c ? " is-selected" : "") + '" data-quiz-conf="' + c + '">' +
+          '<button type="button" class="cal-pill' + (conf === c ? " is-selected" : "") + '" data-quiz-conf="' + c + '"' + (isConfirmed ? " disabled" : "") + ">" +
             "<strong>" + c + "</strong>" +
             "<span>" + labels[c] + "</span>" +
           "</button>"
@@ -3338,7 +4990,7 @@
       }).join("");
 
       var statusHtml = "";
-      if (picked && conf && window.THPDeepCS) {
+      if (isConfirmed && picked && conf && window.THPDeepCS) {
         var calState = window.THPDeepCS.classifyCalibration(conf, picked === q.correct);
         var stateText = calState === "illusion-of-competence"
           ? "Câu sai khi tự tin cao (" + conf + "/5) — Đã tự động lưu vào Nhật ký ôn tập."
@@ -3352,16 +5004,27 @@
 
       calWrap.innerHTML =
         '<div class="calibration-bar__head">' +
-          '<span class="calibration-bar__label">Mức độ tự tin cho câu này (tùy chọn):</span>' +
+          '<span class="calibration-bar__label">' + (isConfirmed ? "Mức độ tự tin đã khóa:" : "Chọn mức độ tự tin trước khi xác nhận (bắt buộc):") + "</span>" +
           '<span class="mono text-muted">' + (conf ? ("Đã chọn: " + conf + "/5") : "Chưa chọn") + "</span>" +
         "</div>" +
         '<div class="cal-scale">' + pillsHtml + "</div>" +
         statusHtml;
+
+      if (confirmBar) {
+        if (isConfirmed) {
+          confirmBar.innerHTML = "";
+        } else {
+          var canConfirm = !!(pendingAnswers[currentIdx] && pendingConfidences[currentIdx]);
+          confirmBar.innerHTML =
+            '<button type="button" class="btn btn--primary btn--sm" data-quiz-confirm="1"' + (!canConfirm ? " disabled" : "") + ">Xác nhận câu trả lời</button>";
+        }
+      }
     }
 
     function renderGrid() {
       qGrid.innerHTML = questions.map(function (q, idx) {
-        var picked = answers[idx];
+        var isConf = !!confirmedQuestions[idx];
+        var picked = isConf ? answers[idx] : null;
         var cls = "qnum";
         if (picked) {
           cls += picked === q.correct ? " qnum--done" : " qnum--wrong";
@@ -3389,19 +5052,24 @@
     function renderQuestion() {
       if (!questions.length) return;
       var q = questions[currentIdx];
-      var picked = answers[currentIdx];
+      var isConfirmed = !!confirmedQuestions[currentIdx];
+      var picked = isConfirmed ? answers[currentIdx] : pendingAnswers[currentIdx];
       if (qBadge) qBadge.textContent = "CÂU " + (currentIdx + 1) + " / " + questions.length + " • MỘT ĐÁP ÁN";
-      if (qHeading) qHeading.textContent = q.question;
+      if (qHeading) qHeading.textContent = cleanLearnerText(q.question);
 
       ansList.innerHTML = ["A", "B", "C", "D"].map(function (letter) {
         var cls = "answer answer--btn";
-        if (picked) {
+        var inlineSel = "";
+        if (isConfirmed) {
           if (letter === q.correct) cls += " answer--correct";
           else if (letter === picked && picked !== q.correct) cls += " answer--picked-wrong";
+        } else if (letter === picked) {
+          cls += " is-selected";
+          inlineSel = ' style="border-color: var(--c-primary); background: var(--tint-sky);"';
         }
         return (
-          '<button type="button" class="' + cls + '" data-pick="' + letter + '">' +
-            '<span class="answer__letter">' + letter + ".</span> " + esc(stripEmoji(q.options[letter] || "")) +
+          '<button type="button" class="' + cls + '"' + inlineSel + ' data-pick="' + letter + '"' + (isConfirmed ? " disabled" : "") + ">" +
+            '<span class="answer__letter">' + letter + ".</span> " + esc(cleanLearnerText(q.options[letter] || "")) +
           "</button>"
         );
       }).join("");
@@ -3409,7 +5077,7 @@
       renderCalibrationBar();
 
       if (explainBox) {
-        if (!picked) {
+        if (!isConfirmed) {
           explainBox.hidden = true;
         } else {
           var isRight = picked === q.correct;
@@ -3417,7 +5085,7 @@
           explainBox.className = "alert " + (isRight ? "alert--success" : "alert--error");
           explainBox.innerHTML =
             '<p class="alert__title">' + (isRight ? "Chính xác!" : "Chưa chính xác (Đáp án đúng: " + q.correct + ")") + "</p>" +
-            '<p class="alert__desc">' + esc(q.explain) + "</p>";
+            '<p class="alert__desc">' + esc(cleanLearnerText(q.explain)) + "</p>";
         }
       }
 
@@ -3438,6 +5106,16 @@
 
     function finishQuiz(timedOut) {
       if (timerId) clearInterval(timerId);
+      questions.forEach(function (q, idx) {
+        if (!confirmedQuestions[idx] && pendingAnswers[idx]) {
+          confirmedQuestions[idx] = true;
+          answers[idx] = pendingAnswers[idx];
+          if (pendingConfidences[idx]) {
+            confidences[idx] = pendingConfidences[idx];
+            maybeRecordQuestionCalibration(idx);
+          }
+        }
+      });
       var correctCount = 0;
       var wrongs = [];
       questions.forEach(function (q, idx) {
@@ -3547,7 +5225,10 @@
       activeQuizMeta = buildQuizPackage(quizId, isRetry);
       questions = activeQuizMeta.questions;
       answers = {};
+      pendingAnswers = {};
       confidences = {};
+      pendingConfidences = {};
+      confirmedQuestions = {};
       recordedCal = {};
       currentIdx = 0;
       secondsLeft = (activeQuizMeta.timeLimitMinutes || 15) * 60;
@@ -3588,23 +5269,27 @@
 
     if (calWrap) {
       calWrap.addEventListener("click", function (e) {
+        if (confirmedQuestions[currentIdx]) return;
         var btn = e.target.closest("[data-quiz-conf]");
         if (!btn) return;
-        confidences[currentIdx] = Number(btn.getAttribute("data-quiz-conf")) || 3;
-        if (answers[currentIdx]) {
-          maybeRecordQuestionCalibration(currentIdx);
-        }
+        pendingConfidences[currentIdx] = Number(btn.getAttribute("data-quiz-conf"));
         renderCalibrationBar();
       });
     }
 
+    if (confirmBar) {
+      confirmBar.addEventListener("click", function (e) {
+        if (e.target.closest("[data-quiz-confirm]")) {
+          confirmCurrentQuestion();
+        }
+      });
+    }
+
     ansList.addEventListener("click", function (e) {
+      if (confirmedQuestions[currentIdx]) return;
       var btn = e.target.closest("[data-pick]");
       if (!btn) return;
-      answers[currentIdx] = btn.getAttribute("data-pick");
-      if (confidences[currentIdx]) {
-        maybeRecordQuestionCalibration(currentIdx);
-      }
+      pendingAnswers[currentIdx] = btn.getAttribute("data-pick");
       renderQuestion();
     });
 

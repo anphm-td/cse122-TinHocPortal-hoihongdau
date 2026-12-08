@@ -163,22 +163,35 @@
         var href = idx === 0 ? "visitor-practice-preview.html" : "register.html";
         var actionLabel = idx === 0 ? "Học thử" : "Đăng ký học";
 
+        var chIconMap = { ch1: "file-text", ch2: "cpu", ch3: "globe", ch4: "shield-check", ch5: "git-branch" };
+        var coverIconHtml = (window.THPIcons && typeof window.THPIcons.svg === "function")
+          ? '<span class="udacity-card__icon" aria-hidden="true">' + window.THPIcons.svg(chIconMap[chId] || "book-open", { size: 20, strokeWidth: 1.5, className: "thp-icon--cover" }) + "</span>"
+          : "";
+        var previewLessons = chLessons.slice(0, 3).map(function (l) {
+          return "<li>" + esc(cleanChapterTitle(l.shortTitle || l.title || "")) + "</li>";
+        }).join("");
+        var topicsHtml = previewLessons
+          ? '<ul class="udacity-card__topics" aria-label="Nội dung tiêu biểu">' + previewLessons + "</ul>"
+          : "";
+
         return (
-          '<a class="udacity-card" href="' + href + '" data-chapter-id="' + esc(chId) + '">' +
+          '<a class="udacity-card" id="' + esc(chId) + '" href="' + href + '" data-chapter-id="' + esc(chId) + '">' +
             '<div class="udacity-card__cover ' + coverCls + '">' +
               '<span class="udacity-card__badge">' + esc(coverBadge) + "</span>" +
+              coverIconHtml +
             "</div>" +
             '<div class="udacity-card__body">' +
               '<h2 class="udacity-card__title">' + esc(titleText) + "</h2>" +
               '<p class="udacity-card__desc">' + esc(descText) + "</p>" +
+              topicsHtml +
               '<p class="udacity-card__status">' +
                 '<span class="udacity-card__dot ' + statusDotCls + '" aria-hidden="true"></span>' +
                 "<span>" + esc(statusText) + "</span>" +
               "</p>" +
             "</div>" +
             '<div class="udacity-card__foot">' +
-              "<span>" + lessonCount + " bài • " + practiceCount + " thực hành</span>" +
-              '<span class="udacity-card__action">' + esc(actionLabel) + "</span>" +
+              "<span>" + lessonCount + " bài · " + practiceCount + " thực hành</span>" +
+              '<span class="udacity-card__action">' + esc(actionLabel) + " →</span>" +
             "</div>" +
           "</a>"
         );

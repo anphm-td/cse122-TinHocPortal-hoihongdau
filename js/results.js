@@ -2,8 +2,7 @@
    TinHocPortal — results.js
    Đồng bộ kết quả học tập trực tiếp từ THPStore (bài thực hành đã nộp/chấm
    + lịch sử bài kiểm tra 5 chương & cuối kỳ) và tích hợp
-   Nhật ký Học tập / Nhật ký Lặn DEEP-CS v2.0 (Hiệu chuẩn 2 trục,
-   Dự đoán sai đáng nhớ, Bản đồ Điểm gãy Ẩn dụ, Ôn tập 1–3–7–21 ngày).
+   Nhật ký Ôn tập (Tự đánh giá, Câu dễ nhầm, Điểm cốt lõi, Ôn nhanh 60 giây).
    ============================================================ */
 (function () {
   "use strict";
@@ -172,7 +171,33 @@
     return items;
   }
 
-  /* ---------- Nhật ký Học tập / Nhật ký Lặn DEEP-CS v2.0 ---------- */
+  /* ---------- Nhật ký Ôn tập & Chẩn đoán kỹ năng ---------- */
+  function cleanLearnerText(str) {
+    return String(str || "")
+      .replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, "")
+      .replace(/[\u25B6\u2600-\u27BF\uFE0F]/g, "")
+      .replace(/\[(?:Predict|Quick-Fix|Trace|Make)\]\s*/gi, "")
+      .replace(/\bDEEP-CS\s*v?2\.0\b/gi, "hệ thống học tập")
+      .replace(/\bNotional\s+Machine\b/gi, "cơ chế hoạt động thật")
+      .replace(/\bHick-Hyman\b/gi, "tải lựa chọn")
+      .replace(/\bBrier\s+Score\b/gi, "độ hiểu đúng bản thân")
+      .replace(/\bSchulte\b/gi, "mức kỹ năng")
+      .replace(/\bPRIMM\b/gi, "4 bước học")
+      .replace(/\bSocratic\b/gi, "từng bước")
+      .replace(/\bDAG\b/g, "lộ trình")
+      .replace(/\s{2,}/g, " ")
+      .trim();
+  }
+
+  function pickModeText(val, mode) {
+    if (val === null || val === undefined) return "";
+    if (typeof val === "string") return val;
+    if (typeof val === "object") {
+      return val[mode] || val.standard || val.ocean || "";
+    }
+    return String(val);
+  }
+
   function initDeepCsDiveLog() {
     var mount = document.getElementById("deepcs-divelog-panel");
     if (!mount) {
@@ -187,9 +212,108 @@
     }
     if (!mount) return;
 
-    var activeTab = "overview"; // overview | mismatches | breakpoints | recall
+    var activeTab = window.location.hash === "#recall" ? "recall" : "overview"; // overview | mismatches | breakpoints | recall
     var openRecallLessonId = null;
+    var recallPickMap = {};
     var recallConfMap = {};
+    var recallGradedMap = {};
+    var loadedCurriculum = null;
+
+    function loadCurriculumOnce() {
+      var S = window.THPStore;
+      if (S && typeof S.loadCurriculumForMode === "function") {
+        S.loadCurriculumForMode(getMode()).then(function (curr) {
+          loadedCurriculum = curr;
+          render();
+        });
+      }
+    }
+
+    function buildTransferMiniCheck(item) {
+      var mode = getMode();
+      var lid = item.lessonId || "";
+      var chId = item.chapterId || (lid.split("-")[0] || "ch1");
+      var curr = loadedCurriculum;
+      var lessons = (curr && Array.isArray(curr.lessons)) ? curr.lessons : [];
+      var quizzes = (curr && Array.isArray(curr.quizzes)) ? curr.quizzes : [];
+      var lessonObj = lessons.find(function (l) { return l && l.id === lid; }) || null;
+      var schulteLevel = (lessonObj && lessonObj.deepCs && lessonObj.deepCs.schulteLevel) ? String(lessonObj.deepCs.schulteLevel) : "";
+      var transferPrompt = cleanLearnerText(pickModeText(item.transferPrompt, mode));
+
+      // 1. Ưu tiên câu hỏi thực tế trong ngân hàng trắc nghiệm khớp đúng bài học
+      for (var qi = 0; qi < quizzes.length; qi++) {
+        var qs = quizzes[qi] && Array.isArray(quizzes[qi].questions) ? quizzes[qi].questions : [];
+        var hit = qs.find(function (q) { return q && q.lessonId === lid && q.options && Object.keys(q.options).length >= 2; });
+        if (hit) {
+          return {
+            question: cleanLearnerText(hit.question),
+            options: hit.options,
+            correct: String(hit.correct || "A").trim().toUpperCase(),
+            explain: cleanLearnerText(hit.explanation || hit.explain || ""),
+            transferPrompt: transferPrompt,
+            schulteLevel: schulteLevel
+          };
+        }
+      }
+
+      // 2. Lấy tình huống thử đoán từ bài học trong giáo trình
+      if (lessonObj && lessonObj.deepCs && lessonObj.deepCs.beats) {
+        var b = lessonObj.deepCs.beats[mode] || lessonObj.deepCs.beats;
+        if (b && b.predictPrompt && b.predictOptions && Object.keys(b.predictOptions).length >= 2) {
+          return {
+            question: cleanLearnerText(pickModeText(b.predictPrompt, mode)),
+            options: b.predictOptions,
+            correct: String(b.predictCorrect || "B").trim().toUpperCase(),
+            explain: cleanLearnerText(pickModeText(b.predictExplain, mode)),
+            transferPrompt: transferPrompt || cleanLearnerText(pickModeText(lessonObj.deepCs.spacedRecall && lessonObj.deepCs.spacedRecall.transferPrompt, mode)),
+            schulteLevel: schulteLevel
+          };
+        }
+      }
+
+      // 3. Fallback từ ngân hàng câu hỏi cùng chương hoặc THPStore
+      for (var qj = 0; qj < quizzes.length; qj++) {
+        var qList = quizzes[qj] && Array.isArray(quizzes[qj].questions) ? quizzes[qj].questions : [];
+        if (quizzes[qj].chapterId === chId && qList.length) {
+          var q0 = qList[0];
+          return {
+            question: cleanLearnerText(q0.question),
+            options: q0.options || {},
+            correct: String(q0.correct || "A").trim().toUpperCase(),
+            explain: cleanLearnerText(q0.explanation || q0.explain || ""),
+            transferPrompt: transferPrompt,
+            schulteLevel: schulteLevel
+          };
+        }
+      }
+
+      var storeQs = window.THPStore ? (window.THPStore.load("questions") || []) : [];
+      var chStoreQ = storeQs.find(function (q) { return (q.chapter || q.chapterId) === chId; }) || storeQs[0];
+      if (chStoreQ && chStoreQ.options) {
+        return {
+          question: cleanLearnerText(chStoreQ.question),
+          options: chStoreQ.options,
+          correct: String(chStoreQ.correct || "A").trim().toUpperCase(),
+          explain: cleanLearnerText(chStoreQ.explain || chStoreQ.explanation || ""),
+          transferPrompt: transferPrompt,
+          schulteLevel: schulteLevel
+        };
+      }
+
+      return {
+        question: "Trong bài “" + cleanLearnerText(item.lessonTitle || lid) + "”, cách tiếp cận nào giúp tránh sai sót khi áp dụng vào tình huống mới?",
+        options: {
+          A: "Sao chép máy móc thao tác cũ mà không kiểm tra dữ liệu đầu vào",
+          B: "Kiểm tra điều kiện đầu vào, áp dụng đúng nguyên lý cốt lõi và đối chiếu kết quả",
+          C: "Bỏ qua bước kiểm thử khi kết quả ban đầu trông hợp lý",
+          D: "Chỉnh sửa thủ công rời rạc từng phần tử một"
+        },
+        correct: "B",
+        explain: "Nắm chắc nguyên lý cốt lõi và luôn kiểm chứng kết quả đầu ra giúp vận dụng đúng trong tình huống mới.",
+        transferPrompt: transferPrompt,
+        schulteLevel: schulteLevel
+      };
+    }
 
     function formatShortDate(iso) {
       if (!iso) return "Gần đây";
@@ -232,6 +356,18 @@
             exemptedChapters: {}
           };
 
+      var diag = (D && typeof D.getLearnerDiagnostics === "function")
+        ? D.getLearnerDiagnostics()
+        : {
+            totalSamples: 0,
+            selfAwarenessPct: null,
+            selfAwarenessLabel: "Độ hiểu đúng bản thân: Chưa có dữ liệu",
+            calibrationAdvice: "Hãy thử trả lời vài câu kiểm tra nhanh kèm mức tự tin để xem nhận xét kỹ năng của bạn.",
+            weakestSkill: null,
+            skillBreakdown: [],
+            adviceList: []
+          };
+
       var cs = summary.calibrationStats;
       var counts = cs.counts || {};
       var mismatches = summary.mismatches || [];
@@ -240,8 +376,8 @@
 
       var panelTitle = "Nhật ký ôn tập";
       var panelSub = isOcean
-        ? "Theo dõi các câu dễ nhầm trong hành trình 5 tầng biển sâu, điểm cốt lõi đã hiểu và lịch ôn nhanh 60 giây."
-        : "Theo dõi các câu dễ nhầm cần xem lại, điểm cốt lõi đã nắm vững và lịch ôn tập ngắt quãng 60 giây.";
+        ? "Theo dõi mức độ hiểu đúng bản thân, câu dễ nhầm, điểm cốt lõi và bài ôn nhanh 60 giây."
+        : "Theo dõi mức độ hiểu đúng bản thân, câu dễ nhầm, điểm cốt lõi và bài ôn nhanh 60 giây.";
 
       var tabsHtml =
         '<div class="filter-row" role="group" aria-label="Mục Nhật ký ôn tập">' +
@@ -250,6 +386,43 @@
           '<button type="button" class="btn btn--secondary btn--sm' + (activeTab === "breakpoints" ? " is-on" : "") + '" data-dl-tab="breakpoints">Điểm cốt lõi (' + breakpoints.length + ")</button>" +
           '<button type="button" class="btn btn--secondary btn--sm' + (activeTab === "recall" ? " is-on" : "") + '" data-dl-tab="recall">Lịch ôn tập (' + recallQueue.length + ")</button>" +
         "</div>";
+
+      // 0) Gợi ý tự nhận thức & khoảng trống kỹ năng (tiếng Việt dễ hiểu, không thuật ngữ học thuật)
+      var skillRowsHtml = (diag.skillBreakdown || []).map(function (sk) {
+        var hasData = sk.total > 0;
+        var pctVal = hasData ? sk.accuracyPct : 0;
+        var statusTxt = hasData ? (sk.correct + "/" + sk.total + " câu đúng (" + pctVal + "%)") : "Chưa có dữ liệu";
+        return (
+          '<div class="stack" style="gap:4px;">' +
+            '<div class="row" style="justify-content:space-between; gap:8px; font-size:var(--fs-xs);">' +
+              "<strong>" + esc(cleanLearnerText(sk.label)) + "</strong>" +
+              '<span class="mono text-secondary">' + esc(statusTxt) + "</span>" +
+            "</div>" +
+            '<div class="prog-row__track"><span class="prog-row__fill ' + (sk.needsPractice ? "prog-row__fill--warning" : "prog-row__fill--sky") + '" style="width:' + pctVal + '%;"></span></div>' +
+          "</div>"
+        );
+      }).join("");
+
+      var diagnosticsHtml =
+        '<section class="card stack" style="gap:var(--sp-3);" aria-label="Đánh giá mức hiểu bài và gợi ý luyện tập">' +
+          '<div class="row" style="justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">' +
+            '<strong style="font-size:var(--fs-base);">' + esc(cleanLearnerText(diag.selfAwarenessLabel)) + "</strong>" +
+            (diag.totalSamples > 0
+              ? '<span class="badge ' + (diag.calibrationBias === "balanced" ? "badge--success" : "badge--info") + '">' +
+                  (diag.calibrationBias === "overconfident"
+                    ? "Cần kiểm tra kỹ hơn trước khi chốt"
+                    : diag.calibrationBias === "underconfident"
+                      ? "Làm tốt hơn mức tự đánh giá"
+                      : "Tự đánh giá sát thực tế") +
+                "</span>"
+              : '<span class="badge badge--neutral">Chưa đủ dữ liệu</span>') +
+          "</div>" +
+          '<p class="text-secondary" style="font-size:var(--fs-sm); line-height:1.55;">' + esc(cleanLearnerText(diag.calibrationAdvice)) + "</p>" +
+          (diag.weakestSkill
+            ? '<div class="alert alert--info"><p class="alert__title">Gợi ý ưu tiên luyện thêm</p><p class="alert__desc">' + esc(cleanLearnerText(diag.weakestSkill.advice)) + "</p></div>"
+            : "") +
+          (skillRowsHtml ? '<div class="grid grid--2" style="gap:var(--sp-3);">' + skillRowsHtml + "</div>" : "") +
+        "</section>";
 
       // 1) Tóm tắt 4 nhóm tự đánh giá
       var matrixHtml =
@@ -298,19 +471,19 @@
                       '<span class="badge ' + (isHigh ? "badge--error" : "badge--warning") + '">' +
                         (isHigh ? "Ưu tiên ôn lại • Tự tin " + m.confidence + "/5" : "Cần xem lại • Tự tin " + m.confidence + "/5") +
                       "</span>" +
-                      '<strong style="font-size:var(--fs-sm);">' + esc(m.lessonTitle || m.lessonId) + "</strong>" +
+                      '<strong style="font-size:var(--fs-sm);">' + esc(cleanLearnerText(m.lessonTitle || m.lessonId)) + "</strong>" +
                     "</div>" +
                     '<span class="mono text-muted">' + esc(formatShortDate(m.timestamp)) + "</span>" +
                   "</div>" +
-                  (m.prompt ? '<p style="font-size:var(--fs-sm);">' + esc(m.prompt) + "</p>" : "") +
+                  (m.prompt ? '<p style="font-size:var(--fs-sm);">' + esc(cleanLearnerText(m.prompt)) + "</p>" : "") +
                   '<div class="mismatch-diff">' +
-                    '<div class="mismatch-diff__box"><span class="mono text-muted">BẠN ĐÃ CHỌN</span><p style="margin-top:2px;">' + esc(m.predicted || "—") + "</p></div>" +
-                    '<div class="mismatch-diff__box"><span class="mono" style="color:var(--c-success);">ĐÁP ÁN ĐÚNG</span><p style="margin-top:2px;">' + esc(m.actual || "—") + "</p></div>" +
+                    '<div class="mismatch-diff__box"><span class="mono text-muted">BẠN ĐÃ CHỌN</span><p style="margin-top:2px;">' + esc(cleanLearnerText(m.predicted || "—")) + "</p></div>" +
+                    '<div class="mismatch-diff__box"><span class="mono" style="color:var(--c-success);">ĐÁP ÁN ĐÚNG</span><p style="margin-top:2px;">' + esc(cleanLearnerText(m.actual || "—")) + "</p></div>" +
                   "</div>" +
-                  (m.explain ? '<p class="text-secondary" style="font-size:var(--fs-xs);"><strong>Giải thích:</strong> ' + esc(m.explain) + "</p>" : "") +
+                  (m.explain ? '<p class="text-secondary" style="font-size:var(--fs-xs);"><strong>Giải thích:</strong> ' + esc(cleanLearnerText(m.explain)) + "</p>" : "") +
                   '<div class="row" style="justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-top:4px;">' +
                     '<div class="row" style="gap:6px; flex:1; min-width:220px;">' +
-                      '<input type="text" class="field__input" style="height:34px; font-size:var(--fs-xs);" placeholder="Ghi chú nhanh: Vì sao mình từng chọn vậy?" value="' + esc(m.selfExplanation || "") + '" data-mismatch-note="' + esc(m.id) + '">' +
+                      '<input type="text" class="field__input" style="height:34px; font-size:var(--fs-xs);" placeholder="Mình vừa nhầm ở điểm nào?" value="' + esc(m.selfExplanation || "") + '" data-mismatch-note="' + esc(m.id) + '">' +
                       '<button type="button" class="btn btn--secondary btn--sm" data-save-note="' + esc(m.id) + '">Lưu ghi chú</button>' +
                     "</div>" +
                     '<button type="button" class="btn btn--sm ' + (m.resolved ? "btn--secondary" : "btn--primary") + '" data-resolve-mismatch="' + esc(m.id) + '" data-resolved="' + (m.resolved ? "1" : "0") + '">' +
@@ -321,9 +494,9 @@
               );
             }).join("") +
           "</div>"
-        : '<div class="empty-state"><p class="empty-state__title">Chưa có câu dễ nhầm nào cần xem lại</p><p class="empty-state__desc">Khi bạn làm Kiểm tra nhanh trong bài giảng hoặc chọn mức tự tin (1–5) khi làm bài kiểm tra, các câu sai sẽ tự động được gom về đây để bạn ôn đúng trọng tâm.</p><a class="btn btn--primary btn--sm" href="student-lesson-view.html" style="margin-top:10px;">Vào bài giảng</a></div>';
+        : '<div class="empty-state"><p class="empty-state__title">Chưa có câu dễ nhầm nào cần xem lại</p><p class="empty-state__desc">Khi bạn làm Thử đoán trong bài giảng hoặc làm bài kiểm tra kèm mức tự tin (1–5), các câu sai sẽ tự động được gom về đây để bạn ôn đúng trọng tâm.</p><a class="btn btn--primary btn--sm" href="student-lesson-view.html" style="margin-top:10px;">Vào bài giảng</a></div>';
 
-      // 3) Điểm cốt lõi & bản chất thật đã mở
+      // 3) Điểm cốt lõi & bản chất thật đã mở (chỉ nâng lên "Đã nắm vững" khi vượt qua câu ôn nhanh 60 giây!)
       var breakpointsHtml = breakpoints.length
         ? '<div class="breakpoint-atlas">' +
             breakpoints.map(function (bp) {
@@ -333,25 +506,25 @@
                   '<div class="breakpoint-card__head">' +
                     '<div class="row" style="gap:8px; align-items:center; flex-wrap:wrap;">' +
                       '<span class="editor-chip mono">' + esc(bp.lessonId) + "</span>" +
-                      '<strong style="font-size:var(--fs-sm);">' + esc(bp.lessonTitle || bp.lessonId) + "</strong>" +
+                      '<strong style="font-size:var(--fs-sm);">' + esc(cleanLearnerText(bp.lessonTitle || bp.lessonId)) + "</strong>" +
                       '<span class="badge ' + (mastered ? "badge--success" : "badge--info") + '">' + (mastered ? "Đã nắm vững" : "Đã xem") + "</span>" +
                     "</div>" +
                     (!mastered
-                      ? '<button type="button" class="btn btn--secondary btn--sm" data-master-bp="' + esc(bp.lessonId) + '">Đánh dấu đã nắm vững</button>'
+                      ? '<button type="button" class="btn btn--secondary btn--sm" data-bp-verify="' + esc(bp.lessonId) + '" data-bp-ch="' + esc(bp.chapterId || "") + '" data-bp-title="' + esc(bp.lessonTitle || bp.lessonId) + '">Ôn nhanh để xác nhận nắm vững</button>'
                       : "") +
                   "</div>" +
                   '<div class="breakpoint-card__grid">' +
                     '<div class="breakpoint-stage breakpoint-stage--metaphor">' +
                       '<span class="breakpoint-stage__label">1. Cách hiểu phổ biến</span>' +
-                      '<p class="breakpoint-stage__text">' + esc(bp.surfaceMetaphor) + "</p>" +
+                      '<p class="breakpoint-stage__text">' + esc(cleanLearnerText(bp.surfaceMetaphor)) + "</p>" +
                     "</div>" +
                     '<div class="breakpoint-stage breakpoint-stage--break">' +
                       '<span class="breakpoint-stage__label">2. Điểm dễ hiểu nhầm</span>' +
-                      '<p class="breakpoint-stage__text">' + esc(bp.breakpointScenario) + "</p>" +
+                      '<p class="breakpoint-stage__text">' + esc(cleanLearnerText(bp.breakpointScenario)) + "</p>" +
                     "</div>" +
                     '<div class="breakpoint-stage breakpoint-stage--machine">' +
                       '<span class="breakpoint-stage__label">3. Bản chất thật</span>' +
-                      '<p class="breakpoint-stage__text">' + esc(bp.notionalMachine) + "</p>" +
+                      '<p class="breakpoint-stage__text">' + esc(cleanLearnerText(bp.notionalMachine)) + "</p>" +
                     "</div>" +
                   "</div>" +
                 "</article>"
@@ -360,34 +533,80 @@
           "</div>"
         : '<div class="empty-state"><p class="empty-state__title">Chưa có điểm cốt lõi nào được lưu</p><p class="empty-state__desc">Mở mục <strong>Điểm dễ hiểu nhầm &amp; Bản chất thật</strong> trong bất kỳ bài giảng nào để lưu lại các kiến thức cốt lõi tại đây.</p><a class="btn btn--primary btn--sm" href="student-lesson-view.html" style="margin-top:10px;">Mở bài giảng</a></div>';
 
-      // 4) Hàng đợi ôn nhanh 60 giây theo lịch 1–3–7–21 ngày
+      // 4) Hàng đợi ôn nhanh 60 giây (Câu hỏi tình huống vận dụng có chấm điểm thật)
       var recallHtml = recallQueue.length
         ? '<div class="recall-queue">' +
             recallQueue.map(function (item) {
               var isDueOrHaze = item.isDue || item.hazeActive;
               var retPct = typeof item.retentionPct === "number" ? item.retentionPct : Math.round((item.retention || 1) * 100);
               var isOpen = openRecallLessonId === item.lessonId;
-              var curConf = recallConfMap[item.lessonId] || 4;
               var stageBadge = "Mốc +" + (item.intervalDays || 1) + " ngày";
 
-              var microCheckHtml = isOpen
-                ? '<div class="deepcs-beat-panel" style="width:100%; margin-top:8px;">' +
-                    '<span class="deepcs-beat-panel__eyebrow">ÔN NHANH 60 GIÂY</span>' +
-                    '<p style="font-size:var(--fs-sm); line-height:1.55;"><strong>Tự kiểm tra nhanh:</strong> ' +
-                      esc(item.transferPrompt || ("Hãy tự nhắc lại nguyên lý cốt lõi của “" + (item.lessonTitle || item.lessonId) + "” trước khi xác nhận bên dưới.")) +
-                    "</p>" +
-                    '<div class="row" style="gap:6px; align-items:center; flex-wrap:wrap;">' +
-                      '<span class="text-secondary" style="font-size:var(--fs-xs);">Mức độ tự tin (1–5):</span>' +
-                      [1, 2, 3, 4, 5].map(function (c) {
-                        return '<button type="button" class="btn btn--sm ' + (curConf === c ? "btn--primary" : "btn--secondary") + '" data-rc-conf="' + esc(item.lessonId) + '" data-val="' + c + '" style="padding:3px 9px;">' + c + "</button>";
-                      }).join("") +
+              var microCheckHtml = "";
+              if (isOpen) {
+                var checkQ = buildTransferMiniCheck(item);
+                var pickedOpt = recallPickMap[item.lessonId] || null;
+                var curConf = recallConfMap[item.lessonId] || null;
+                var gradedInfo = recallGradedMap[item.lessonId] || null;
+
+                var optsHtml = ["A", "B", "C", "D"].map(function (letter) {
+                  if (!checkQ.options || !checkQ.options[letter]) return "";
+                  var cls = "cr-check-opt";
+                  if (gradedInfo) {
+                    if (letter === checkQ.correct) cls += " is-correct";
+                    else if (letter === pickedOpt && letter !== checkQ.correct) cls += " is-wrong";
+                  } else if (pickedOpt === letter) {
+                    cls += " is-selected";
+                  }
+                  return (
+                    '<button type="button" class="' + cls + '" data-rc-opt="' + esc(item.lessonId) + '" data-letter="' + letter + '"' + (gradedInfo ? " disabled" : "") + ">" +
+                      '<span class="cr-check-opt__key mono">' + letter + "</span>" +
+                      '<span class="cr-check-opt__txt">' + esc(cleanLearnerText(checkQ.options[letter])) + "</span>" +
+                    "</button>"
+                  );
+                }).join("");
+
+                var confBtnsHtml = [1, 2, 3, 4, 5].map(function (c) {
+                  return (
+                    '<button type="button" class="cr-conf-btn' + (curConf === c ? " is-selected" : "") + '" data-rc-conf="' + esc(item.lessonId) + '" data-val="' + c + '"' + (gradedInfo ? " disabled" : "") + ">" +
+                      c +
+                    "</button>"
+                  );
+                }).join("");
+
+                var resultHtml = "";
+                if (gradedInfo) {
+                  resultHtml =
+                    '<div class="cr-check-feedback ' + (gradedInfo.isRight ? "is-correct" : "is-wrong") + '">' +
+                      '<p class="cr-check-feedback__title">' +
+                        (gradedInfo.isRight
+                          ? ("Chính xác! Đã kéo dài chu kỳ ôn tập sang +" + gradedInfo.nextInterval + " ngày và xác nhận nắm vững điểm cốt lõi.")
+                          : ("Chưa chính xác (Đáp án đúng: " + checkQ.correct + ") — Đã đặt lịch ôn sớm sau 1 ngày.")) +
+                      "</p>" +
+                      '<p class="cr-check-feedback__body">' + esc(checkQ.explain) + "</p>" +
+                    "</div>";
+                }
+
+                microCheckHtml =
+                  '<div class="deepcs-beat-panel stack" style="width:100%; margin-top:8px; gap:10px;">' +
+                    '<span class="deepcs-beat-panel__eyebrow">ÔN NHANH 60 GIÂY • KIỂM TRA VẬN DỤNG</span>' +
+                    (checkQ.transferPrompt
+                      ? '<p class="text-secondary" style="font-size:var(--fs-xs); line-height:1.5;">Gợi nhớ tình huống: ' + esc(checkQ.transferPrompt) + "</p>"
+                      : "") +
+                    '<p style="font-size:var(--fs-sm); font-weight:600; line-height:1.55;">' + esc(checkQ.question) + "</p>" +
+                    '<div class="cr-check-opts">' + optsHtml + "</div>" +
+                    '<div class="cr-check-bar">' +
+                      '<div class="cr-conf-group">' +
+                        '<span class="cr-conf-group__label">Mức tự tin (1–5):</span>' +
+                        '<div class="cr-conf-pills">' + confBtnsHtml + "</div>" +
+                      "</div>" +
+                      (!gradedInfo
+                        ? '<button type="button" class="btn btn--primary btn--sm" data-rc-grade="' + esc(item.lessonId) + '"' + (!pickedOpt || !curConf ? " disabled" : "") + ">Kiểm tra câu trả lời</button>"
+                        : '<button type="button" class="btn btn--secondary btn--sm" data-rc-close="' + esc(item.lessonId) + '">Đóng thẻ ôn</button>') +
                     "</div>" +
-                    '<div class="row" style="gap:8px; flex-wrap:wrap; justify-content:flex-end;">' +
-                      '<button type="button" class="btn btn--secondary btn--sm" data-rc-submit="' + esc(item.lessonId) + '" data-ok="0">Chưa nhớ rõ (ôn lại sau 1 ngày)</button>' +
-                      '<button type="button" class="btn btn--primary btn--sm" data-rc-submit="' + esc(item.lessonId) + '" data-ok="1">Đã nhớ chính xác</button>' +
-                    "</div>" +
-                  "</div>"
-                : "";
+                    resultHtml +
+                  "</div>";
+              }
 
               return (
                 '<article class="recall-card' + (isDueOrHaze ? " recall-card--due" : "") + '">' +
@@ -399,7 +618,7 @@
                         ? '<span class="haze-badge">Đến hạn ôn tập</span>'
                         : "") +
                     "</div>" +
-                    '<strong style="font-size:var(--fs-sm);">' + esc(item.lessonTitle || item.lessonId) + "</strong>" +
+                    '<strong style="font-size:var(--fs-sm);">' + esc(cleanLearnerText(item.lessonTitle || item.lessonId)) + "</strong>" +
                     '<span class="text-secondary" style="font-size:11px;">Đã ôn ' + (item.reviewCount || 0) + " lần • Chu kỳ " + (item.stabilityS || 1) + " ngày</span>" +
                   "</div>" +
                   '<div class="recall-retention">' +
@@ -419,6 +638,7 @@
       var bodyHtml = "";
       if (activeTab === "overview") {
         bodyHtml =
+          diagnosticsHtml +
           matrixHtml +
           chipsSummaryHtml +
           (mismatches.length ? ('<div class="stack" style="gap:var(--sp-3);"><h3 style="font-size:var(--fs-base);">Câu dễ nhầm gần nhất</h3>' + mismatchesHtml + "</div>") : "") +
@@ -457,7 +677,7 @@
           var inp = mount.querySelector('[data-mismatch-note="' + id + '"]');
           if (D && inp) {
             D.updateMismatchReflection(id, inp.value);
-            if (window.THPStore) window.THPStore.toast("Đã lưu tự giải thích", "Ghi chú phản tư đã được lưu vào Nhật ký.");
+            if (window.THPStore) window.THPStore.toast("Đã lưu ghi chú", "Ghi chú của bạn đã được lưu vào Nhật ký ôn tập.");
           }
         });
       });
@@ -473,21 +693,50 @@
         });
       });
 
-      mount.querySelectorAll("[data-master-bp]").forEach(function (btn) {
+      mount.querySelectorAll("[data-bp-verify]").forEach(function (btn) {
         btn.addEventListener("click", function () {
-          var lid = btn.getAttribute("data-master-bp");
-          if (D) {
-            D.masterBreakpoint(lid);
-            if (window.THPStore) window.THPStore.toast("Đã đánh dấu nắm vững", "Kiến thức cốt lõi đã được lưu vào Nhật ký ôn tập.");
-            render();
+          var lid = btn.getAttribute("data-bp-verify");
+          var chId = btn.getAttribute("data-bp-ch");
+          var title = btn.getAttribute("data-bp-title");
+          if (D && typeof D.scheduleRecall === "function") {
+            D.scheduleRecall(lid, { chapterId: chId, lessonTitle: title });
           }
+          activeTab = "recall";
+          openRecallLessonId = lid;
+          delete recallPickMap[lid];
+          delete recallConfMap[lid];
+          delete recallGradedMap[lid];
+          render();
         });
       });
 
       mount.querySelectorAll("[data-rc-open]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           var lid = btn.getAttribute("data-rc-open");
-          openRecallLessonId = openRecallLessonId === lid ? null : lid;
+          if (openRecallLessonId === lid) {
+            openRecallLessonId = null;
+          } else {
+            openRecallLessonId = lid;
+            delete recallPickMap[lid];
+            delete recallConfMap[lid];
+            delete recallGradedMap[lid];
+          }
+          render();
+        });
+      });
+
+      mount.querySelectorAll("[data-rc-close]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          openRecallLessonId = null;
+          render();
+        });
+      });
+
+      mount.querySelectorAll("[data-rc-opt]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var lid = btn.getAttribute("data-rc-opt");
+          if (recallGradedMap[lid]) return;
+          recallPickMap[lid] = btn.getAttribute("data-letter");
           render();
         });
       });
@@ -495,32 +744,46 @@
       mount.querySelectorAll("[data-rc-conf]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           var lid = btn.getAttribute("data-rc-conf");
-          recallConfMap[lid] = Number(btn.getAttribute("data-val")) || 4;
+          if (recallGradedMap[lid]) return;
+          recallConfMap[lid] = Number(btn.getAttribute("data-val"));
           render();
         });
       });
 
-      mount.querySelectorAll("[data-rc-submit]").forEach(function (btn) {
+      mount.querySelectorAll("[data-rc-grade]").forEach(function (btn) {
         btn.addEventListener("click", function () {
-          var lid = btn.getAttribute("data-rc-submit");
-          var isOk = btn.getAttribute("data-ok") === "1";
-          var conf = recallConfMap[lid] || 4;
-          var item = recallQueue.find(function (x) { return x.lessonId === lid; }) || {};
+          var lid = btn.getAttribute("data-rc-grade");
+          var picked = recallPickMap[lid];
+          var conf = recallConfMap[lid];
+          if (!picked || !conf) return;
+          var item = recallQueue.find(function (x) { return x.lessonId === lid; }) || { lessonId: lid };
+          var checkQ = buildTransferMiniCheck(item);
+          var isRight = picked === checkQ.correct;
+
           if (D && typeof D.completeRecallReview === "function") {
-            var res = D.completeRecallReview(lid, conf, isOk, {
+            var res = D.completeRecallReview(lid, conf, isRight, {
               chapterId: item.chapterId,
               lessonTitle: item.lessonTitle,
-              transferPrompt: item.transferPrompt
+              transferPrompt: checkQ.transferPrompt || item.transferPrompt,
+              predicted: picked + ". " + cleanLearnerText(checkQ.options[picked] || ""),
+              actual: checkQ.correct + ". " + cleanLearnerText(checkQ.options[checkQ.correct] || ""),
+              prompt: checkQ.question,
+              explain: checkQ.explain,
+              schulteLevel: checkQ.schulteLevel
             });
-            openRecallLessonId = null;
+            // Chỉ tự động đánh dấu nắm vững Điểm cốt lõi khi trả lời đúng tình huống vận dụng
+            if (isRight && typeof D.masterBreakpoint === "function") {
+              D.masterBreakpoint(lid);
+            }
+            var nextInt = res && res.recall ? res.recall.intervalDays : (isRight ? 3 : 1);
+            recallGradedMap[lid] = { isRight: isRight, nextInterval: nextInt };
             if (window.THPStore) {
-              var nextInt = res && res.recall ? res.recall.intervalDays : 3;
               window.THPStore.toast(
                 "Đã cập nhật lịch ôn tập",
-                isOk
-                  ? ("Ghi nhận nhớ tốt “" + (item.lessonTitle || lid) + "” — hẹn ôn lại sau " + nextInt + " ngày.")
-                  : ("Đã đặt lịch ôn sớm sau 1 ngày để củng cố “" + (item.lessonTitle || lid) + "”."),
-                isOk ? "success" : "info"
+                isRight
+                  ? ("Trả lời đúng “" + cleanLearnerText(item.lessonTitle || lid) + "” — hẹn ôn lại sau " + nextInt + " ngày.")
+                  : ("Đã đặt lịch ôn sớm sau 1 ngày để củng cố “" + cleanLearnerText(item.lessonTitle || lid) + "”."),
+                isRight ? "success" : "info"
               );
             }
             render();
@@ -530,7 +793,11 @@
     }
 
     render();
-    window.addEventListener("thp:modechange", render);
+    loadCurriculumOnce();
+    window.addEventListener("thp:modechange", function () {
+      loadCurriculumOnce();
+      render();
+    });
     window.addEventListener("thp:deepcschange", render);
   }
 

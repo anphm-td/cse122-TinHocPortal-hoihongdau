@@ -71,6 +71,21 @@ Nhấn `Ctrl + Shift + L` để gắn mũi tên lọc lên dòng tiêu đề b�
 - **Number Filters:** *Top 10...* (lọc ra 5 hoặc 10 trạm có chỉ số cao nhất), *Above Average* (cao hơn mức trung bình chung), *Between...* (nằm trong khoảng độ sâu `50m` đến `150m`).
 - **Date Filters:** Lọc nhanh theo *This Month*, *Quarter 1*, *Last Year*.
 
+### 7.1.3. Chuẩn hóa bảng nguồn bằng Excel Table (`Ctrl + T`) và Tham chiếu có cấu trúc (Structured References)
+
+Trước khi đặt công thức, vẽ biểu đồ hay xoay Pivot Table ở trạm quan sát độ sâu **170m**, thao tác chuẩn nghề đầu tiên là chuyển vùng số liệu thô thành **Excel Table**:
+1. Đặt con trỏ vào 1 ô bất kỳ trong vùng dữ liệu → nhấn **`Ctrl + T`** → đảm bảo ô `My table has headers` đã được tích chọn → nhấn **OK**.
+2. Vào thẻ ngữ cảnh **Table Design** → góc ngoài cùng bên trái mục **Table Name**, đặt tên bảng gọn gàng không dấu cách (ví dụ: `tblKhaoSat` thay vì `Table1`).
+
+**3 lợi ích cốt lõi của Excel Table (`Ctrl + T`) trong báo cáo thực tế:**
+- **Tự động mở rộng vùng dữ liệu:** Khi đội khảo sát nhập thêm 50 dòng dữ liệu cảm biến mới ở cuối bảng, mọi công thức, biểu đồ và Pivot Table kết nối với `tblKhaoSat` tự động bao trùm 50 dòng mới sau khi bấm `Refresh` (không cần sửa tay vùng `$A$2:$G$500` thành `$A$2:$G$550`).
+- **Tham chiếu có cấu trúc (*Structured References*):** Thay vì viết công thức khó đọc như `=SUMIFS($F$2:$F$500, $C$2:$C$500, "Nha Trang")`, bạn viết tự nhiên bằng tên bảng và tên cột:
+  ```excel
+  =SUMIFS(tblKhaoSat[KinhPhi], tblKhaoSat[KhuVuc], "Nha Trang")
+  ```
+  Ngay trong một cột mới của bảng, gõ `=[@SoMau]*[@DonGia]` ở dòng đầu tiên là Excel tự động điền chuẩn xác xuống toàn bộ cột (*Calculated Column*).
+- **Dòng tổng tự thích ứng khi lọc (`Total Row`):** Nhấn `Ctrl + Shift + T` (hoặc tích *Total Row* trên `Table Design`) để bật dòng tổng cuối bảng chạy bằng hàm `SUBTOTAL` — tự tính đúng riêng các bản ghi đang hiển thị sau khi `Filter`!
+
 ---
 
 ## 7.2. Định dạng có điều kiện (Conditional Formatting)
@@ -86,6 +101,26 @@ Nằm ngay tại thẻ **Home** → **Conditional Formatting**, tính năng này
 | **Icon Sets** | Gắn biểu tượng đèn giao thông (Xanh / Vàng / Đỏ) hoặc mũi tên xu hướng (Tăng / Ngang / Giảm). | Báo cáo KPI, trạng thái an toàn thiết bị lặn. |
 
 *(Khi muốn chỉnh sửa hoặc xóa bỏ luật tô màu đã tạo, hãy vào `Conditional Formatting → Manage Rules...` hoặc `Clear Rules`).*
+
+### 7.2.1. Định dạng có điều kiện bằng Công thức (Highlight cả dòng theo KPI / Hạn chót)
+
+Các nhóm công cụ mặc định phía trên chỉ đổi màu **từng ô riêng lẻ**. Khi quản lý lịch bảo trì thiết bị lặn, tiến độ dự án hay chỉ tiêu KPI, bạn thường cần **tô nổi bật toàn bộ cả dòng bản ghi** (từ cột `A` đến cột `G`) ngay khi một dòng chạm ngưỡng cảnh báo hoặc quá hạn chót. Hãy dùng luật công thức kết hợp **địa chỉ hỗn hợp khóa cột (`$`)**:
+
+1. Bôi đen toàn bộ vùng dữ liệu **không gồm dòng tiêu đề** (ví dụ `A2:G50`).
+2. Vào `Home → Conditional Formatting → New Rule...` → chọn **`Use a formula to determine which cells to format`**.
+3. Nhập công thức trả về `TRUE`/`FALSE` sao cho **cột xét điều kiện được khóa bằng `$`**, còn **số dòng để mở tự do** (khớp dòng đầu vùng bôi đen là dòng `2`):
+   - **Tô cả dòng thiết bị quá hạn kiểm định chưa hoàn thành** (cột `F` là Hạn kiểm định, cột `G` là Trạng thái):
+     ```excel
+     =AND($F2<TODAY(), $G2<>"Hoàn thành")
+     ```
+   - **Tô cả dòng trạm đo có chỉ tiêu hoàn thành KPI dưới `80%`** (cột `E` là Tỷ lệ KPI):
+     ```excel
+     =$E2<0.8
+     ```
+4. Nhấn **Format...** chọn màu nền đỏ nhạt hoặc vàng nhạt (*Fill*) → nhấn **OK** hai lần.
+
+> [!TIP]
+> Vì sao bắt buộc viết `$E2` chứ **không khóa cứng `$E$2`**? Khi Excel quét từng ô trên dòng `5` (`A5` đến `G5`), ký hiệu `$E` giữ cho cả hàng đều đối chiếu vào cột `E`, còn số dòng `2` không khóa sẽ tự chạy thành `5` (`$E5`). Nếu bạn vô tình viết `$E$2`, toàn bộ 50 dòng dữ liệu sẽ đổi màu giống hệt nhau theo đúng một ô `E2`!
 
 ---
 
@@ -128,20 +163,47 @@ Thay vì viết hàng chục hàm `SUMIFS` và `COUNTIFS` phức tạp dễ nh�
 > [!TIP]
 > Khi kéo một cột số vào vùng **Values** nhưng Excel lại tự nhảy thành `Count of KinhPhi` (đếm số dòng) thay vì `Sum of KinhPhi` (tính tổng), hoặc khi bạn muốn tính **Trung bình (`Average`)** nhiệt độ thay vì cộng tổng nhiệt độ: hãy nhấp chuột vào trường đó trong ô **Values** → chọn **Value Field Settings...** → đổi sang **`Sum`** hoặc **`Average`** → nhấn thêm nút **Number Format** ở góc dưới để định dạng dấu phẩy hàng nghìn gọn đẹp cho cả bảng Pivot!
 
-**Tăng trải nghiệm tương tác với Slicer và PivotChart:**
-Từ bảng Pivot Table vừa tạo, bạn có thể vào thẻ **PivotTable Analyze** → chọn **Insert Slicer** (đánh dấu chọn trường *Khu vực* hoặc *Năm*) để tạo ra các nút bấm lọc tương tác nổi trên màn hình giống hệt một Dashboard điều hành hiện đại, đồng thời nhấn **PivotChart** để biểu đồ tự động biến đổi tức thì mỗi khi bạn bấm nút Slicer.
+**Tăng trải nghiệm tương tác với Slicer, PivotChart và `Report Connections`:**
+Từ bảng Pivot Table vừa tạo, bạn có thể vào thẻ **PivotTable Analyze** → chọn **Insert Slicer** (đánh dấu chọn trường *Khu vực* hoặc *Năm*) để tạo ra các nút bấm lọc tương tác nổi trên màn hình, đồng thời nhấn **PivotChart** để biểu đồ tự động biến đổi tức thì mỗi khi bạn bấm Slicer.
+
+Đặc biệt, khi xây dựng một **Dashboard quan trắc gồm nhiều Pivot Table** trên cùng một Sheet (ví dụ: Pivot 1 tổng hợp Kinh phí theo Khu vực, Pivot 2 theo Tháng, Pivot 3 theo Nhóm thiết bị — tất cả cùng nối về một *Excel Table* `tblKhaoSat`), bạn chỉ cần dùng 1 bộ Slicer điều khiển tất cả qua **`Report Connections`**:
+1. Tạo 1 bộ Slicer từ Pivot Table đầu tiên (ví dụ Slicer `Khu vực` và `Quý`).
+2. Nhấp chọn Slicer → mở thẻ ngữ cảnh **Slicer** → nhấn **`Report Connections`** (hoặc chuột phải vào Slicer → *Report Connections...*).
+3. Đánh dấu tích chọn **tất cả các Pivot Table** trong danh sách → nhấn **OK**. Từ nay chỉ cần bấm 1 nút lọc trên Slicer, toàn bộ các bảng tổng hợp và biểu đồ trên Dashboard đồng loạt cập nhật khớp nhau!
 
 > [!IMPORTANT]
 > Khác với công thức hàm thông thường, khi bạn sửa hoặc thêm số liệu mới ở Sheet dữ liệu gốc, **Pivot Table không tự nhảy số ngay lập tức** nhằm tối ưu hiệu năng cho file lớn. Hãy luôn nhớ nhấp chuột phải vào bảng Pivot chọn **`Refresh`** (hoặc vào `Data → Refresh All` / `Ctrl + Alt + F5`) để đồng bộ số liệu mới nhất!
 
 ---
 
+## 7.5. Ứng dụng AI hỗ trợ nhanh và cách tự kiểm tra
+
+Tại độ sâu **170m**, khi đối mặt với bảng dữ liệu nhiều chỉ số đo đạc hoặc KPI kinh doanh, bạn có thể dùng AI theo **khung đặt lệnh 4 phần CGSE** để thực hiện **kiểm tra xu hướng & giá trị ngoại lai (*trend / outlier check*)**, chọn loại biểu đồ chuẩn xác hoặc soạn nhanh công thức *Conditional Formatting* tô màu cả dòng.
+
+**Ví dụ Prompt mẫu theo khung CGSE (kiểm tra xu hướng, ngoại lai & gợi ý trực quan hóa):**
+
+```text
+[Context] Tôi đang tổng hợp báo cáo quan trắc nhiệt độ nước mặt và tổng kinh phí khảo sát Tầng Mặt Trời (0-200m) theo 12 tháng trên Microsoft Excel (dữ liệu nguồn là Excel Table tên tblKhaoSat).
+[Goal] Dựa trên bảng tóm tắt ẩn danh dưới đây, hãy (1) tóm tắt xu hướng biến động chính và đánh dấu các tháng có giá trị nghi ngờ là ngoại lai (outlier) cần kiểm tra lại, (2) đề xuất loại biểu đồ tối ưu kèm trục tung phụ nếu cần, và (3) viết công thức Conditional Formatting tô màu cả dòng có chỉ tiêu KPI dưới 80%.
+[Source] <Dán bảng tổng hợp 12 dòng ẩn danh theo tháng: Thang | KinhPhi_Trieu | NhietDoTB_C | TyLeKPI (không gửi tên nhân sự, tọa độ mật hay thông tin nhạy cảm)>
+[Expectations] Trình bày ngắn gọn theo 3 mục; không tự suy diễn nguyên nhân ngoài bảng số liệu; nêu rõ giả định cột cho công thức Conditional Formatting (dùng dấu phẩy "," ngăn cách đối số).
+```
+
+**Quy trình tự kiểm tra bắt buộc (mọi đầu ra AI chỉ là bản nháp):**
+
+1. **Không dùng con số AI tự cộng làm số liệu báo cáo chính thức:** Mô hình ngôn ngữ rất dễ tính nhầm tổng hoặc lệch tỷ lệ `%` khi đọc bảng văn bản. Mọi số tổng hợp bắt buộc phải trích xuất trực tiếp từ **Pivot Table** hoặc công thức *Structured References* (`tblKhaoSat[...]`) sau khi bấm **`Data → Refresh All`**.
+2. **Kiểm chứng từng điểm ngoại lai (*outlier*) với nhật ký gốc sơ cấp:** Khi AI cảnh báo một tháng có số liệu đột biến, hãy quay về bảng nguồn bật `Filter` đúng dòng đó để phân biệt giữa **lỗi gõ số** (thừa số `0`, sai dấu thập phân) với **biến động thực tế** của đợt khảo sát.
+3. **Rà soát hiển thị biểu đồ và liên kết Dashboard:** Đảm bảo trục tung biểu đồ cột bắt đầu từ `0`, kiểm tra `Value Field Settings` (`Sum` hay `Average`), và bấm thử các nút trên Slicer để xác nhận `Report Connections` điều khiển đồng bộ toàn bộ các Pivot Table.
+
+---
+
 ## Tóm tắt nhanh tại trạm lặn
 
-- **Sắp xếp an toàn:** Chỉ đặt con trỏ tại **1 ô đơn lẻ** trong bảng trước khi bấm `Data → Sort` để giữ trọn vẹn liên kết dữ liệu trên cùng một hàng.
-- **Trực quan hóa ngay trên ô bằng `Conditional Formatting`:** Kết hợp *Highlight Cells Rules* (cảnh báo ngưỡng / tìm mã trùng), *Data Bars* và *Color Scales* để đọc nhanh điểm nóng dữ liệu.
+- **Chuẩn hóa nguồn với Excel Table (`Ctrl + T`):** Đặt tên bảng rõ nghĩa để dùng *Structured References* dễ đọc, tự mở rộng vùng dữ liệu khi thêm dòng mới và luôn đặt chuột ở **1 ô đơn lẻ** khi `Sort`.
+- **Trực quan hóa ngay trên ô bằng `Conditional Formatting`:** Kết hợp *Highlight Cells Rules*, *Data Bars*, *Color Scales* và luật **công thức khóa cột (`$E2`)** để tô nổi bật cả dòng theo KPI hoặc hạn chót.
 - **Chọn đúng biểu đồ:** So sánh dùng **Column/Bar**, xu hướng thời gian dùng **Line**, tỷ trọng `100%` (ít nhóm) dùng **Pie**, và hai đại lượng khác đơn vị đo bắt buộc dùng **Combo Chart + Secondary Axis**.
-- **Sức mạnh của `Pivot Table`:** Kéo thả linh hoạt vào 4 ô `Rows`, `Columns`, `Values`, `Filters`, tùy chỉnh phép tính qua `Value Field Settings` và luôn nhấn **`Refresh`** khi dữ liệu gốc thay đổi.
+- **Dashboard đa chiều với `Pivot Table` & `Report Connections`:** Kéo thả vào 4 vùng `Rows`, `Columns`, `Values`, `Filters`, kết nối 1 Slicer tới nhiều Pivot Table qua `Report Connections` và luôn nhấn **`Refresh All`** khi dữ liệu gốc thay đổi.
+- **Kiểm tra xu hướng & ngoại lai với AI theo khung CGSE:** Coi phân tích của AI là bản nháp định hướng, luôn tính lại số liệu bằng Excel và đối chiếu mọi điểm ngoại lai với nhật ký gốc.
 
 ---
 

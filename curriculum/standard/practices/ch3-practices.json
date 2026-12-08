@@ -154,5 +154,57 @@
       }
     ],
     "sourceFile": "practices/TH-NET03.md"
+  },
+  {
+    "id": "TH-NET04",
+    "chapterId": "ch3",
+    "lessonId": "ch3-07",
+    "title": "Giao tiếp Email chuẩn BLUF, Điều phối họp trực tuyến và Vận hành không gian số",
+    "software": "Gmail / Outlook, Google Calendar / Microsoft Teams, Trello / Planner, Google Forms & Sheets",
+    "status": "published",
+    "estimatedMinutes": 40,
+    "description": "Sinh viên soạn 2 email công việc chuẩn BLUF có xử lý đúng To/CC/BCC cùng cấu hình Filter/Rule, Schedule Send và Out-of-Office; xây dựng Meeting Agenda 30 phút, checklist chia sẻ 1 cửa sổ an toàn và Biên bản họp MoM Action Items kèm kiểm chứng đầu ra AI; đồng thời dựng bảng Kanban 3 cột và luồng tự động hóa Forms-to-Sheet.",
+    "steps": [
+      {
+        "order": 1,
+        "actionType": "communication",
+        "instruction": "Soạn 2 email chuẩn BLUF (Email 1 đề xuất duyệt ngân sách dùng To/CC + chữ ký chuẩn + ghi chú Schedule Send; Email 2 thư mời 25 doanh nghiệp dùng BCC ngăn rò rỉ danh sách & bão Reply All), cấu hình 01 Filter/Rule tự động gắn nhãn và soạn mẫu Out-of-Office đủ 3 thông tin."
+      },
+      {
+        "order": 2,
+        "actionType": "meeting",
+        "instruction": "Lập Meeting Agenda 30 phút (kèm Scheduling Assistant), thiết kế Checklist 4 bước chia sẻ 1 cửa sổ an toàn, xuất Biên bản họp MoM có bảng Action Items đủ 4 cột gắn 1 Owner duy nhất, và bắt đúng 3 lỗi sai trong bản tóm tắt AI kèm Prompt chuẩn CGSE."
+      },
+      {
+        "order": 3,
+        "actionType": "workspace",
+        "instruction": "Tạo bảng Kanban 3 cột (To Do / Doing giới hạn WIP / Done) chứa 5 thẻ công việc từ MoM có động từ hành động, Owner, Deadline và Checklist."
+      },
+      {
+        "order": 4,
+        "actionType": "automation",
+        "instruction": "Xây dựng luồng Forms-to-Sheet có Response Validation & Dropdown chống dữ liệu bẩn, nhập thử 3 bản ghi tự đổ sang tab Raw_Responses, tách tab TongHop_Clean có công thức thống kê và phân quyền an toàn trên Shared Drive/SharePoint."
+      }
+    ],
+    "deliverable": "01 tệp báo cáo PDF đặt tên `CSE122_TH-NET04_<MSSV>_<HoTenKhongDau>.pdf` gồm đủ 3 phần (2 Email BLUF + OOO, Agenda + MoM + Kiểm chứng AI, Kanban + Forms-to-Sheet) kèm 3 ảnh chụp màn hình minh chứng.",
+    "rubric": [
+      {
+        "criterion": "Hai Email công việc chuẩn BLUF, tiêu đề đúng quy chuẩn, xử lý đúng To/CC và BCC phòng rò rỉ, có chữ ký chuẩn, Filter/Rule, Schedule Send và mẫu OOO",
+        "points": 3.5
+      },
+      {
+        "criterion": "Meeting Agenda 30 phút đầy đủ, Checklist 4 bước chia sẻ 1 cửa sổ an toàn, bảng MoM Action Items gắn 1 Owner duy nhất, bắt đúng 3 lỗi AI và viết chuẩn Prompt CGSE",
+        "points": 3.0
+      },
+      {
+        "criterion": "Bảng Kanban 3 cột (To Do / Doing / Done) đủ 5 thẻ công việc từ MoM kèm Owner, Deadline, Checklist và giới hạn WIP",
+        "points": 1.5
+      },
+      {
+        "criterion": "Luồng Forms-to-Sheet có Validation/Dropdown, tự đổ >= 3 bản ghi, tách Raw_Responses và TongHop_Clean có công thức thống kê kèm phân quyền an toàn",
+        "points": 2.0
+      }
+    ],
+    "sourceFile": "practices/TH-NET04.md"
   }
 ]

@@ -107,5 +107,53 @@
       }
     ],
     "sourceFile": "practices/TH-SEC02.md"
+  },
+  {
+    "id": "TH-SEC03",
+    "chapterId": "ch4",
+    "lessonId": "ch4-06",
+    "title": "Phân loại dữ liệu doanh nghiệp, Ẩn danh PII trước khi dùng AI và Kiểm tra an toàn Shadow AI / Macro",
+    "software": "Excel / Google Sheets, Trình soạn thảo Markdown/Word & Khung Nghị định 13/2023/NĐ-CP",
+    "status": "published",
+    "estimatedMinutes": 45,
+    "description": "Ở độ sâu 6.000m Tầng Vực Sâu, sinh viên đóng vai Chuyên viên Kiểm toán An toàn Dữ liệu AI phân loại 10 tài liệu doanh nghiệp vào 4 cấp độ nhạy cảm gắn với Nghị định 13/2023/NĐ-CP, ẩn danh hoàn toàn tập dữ liệu nhân sự/bảng lương trước khi viết Prompt CGSE phân tích, và xây dựng bộ Checklist 12 tiêu chí phòng vệ Shadow AI, Prompt Injection, Macro .xlsm và kiểm toán OOD ROV AURA-05.",
+    "steps": [
+      {
+        "order": 1,
+        "actionType": "Phân loại dữ liệu 4 cấp",
+        "instruction": "Phân loại 10 tài liệu doanh nghiệp (TL-01 đến TL-10) vào 4 cấp độ nhạy cảm, xác định nhóm dữ liệu cá nhân cơ bản/nhạy cảm theo Nghị định 13/2023/NĐ-CP và quy định sử dụng trên Consumer Free AI vs Enterprise AI."
+      },
+      {
+        "order": 2,
+        "actionType": "Ẩn danh PII & Redaction Log",
+        "instruction": "Lập bảng Redaction Log cho 10 cột dữ liệu nhân sự giả lập, áp dụng Suppress/Tokenize/Generalize xuất bảng 8 dòng sạch 100% PII & thông tin sức khỏe."
+      },
+      {
+        "order": 3,
+        "actionType": "Soạn Prompt CGSE an toàn",
+        "instruction": "Viết 01 Prompt chuẩn CGSE dựa trên bảng đã ẩn danh (hoặc Schema + dữ liệu giả lập) để nhờ AI gợi ý công thức Excel phát hiện giờ làm thêm bất thường chạy cục bộ."
+      },
+      {
+        "order": 4,
+        "actionType": "Checklist Shadow AI, .xlsm & OOD",
+        "instruction": "Xây dựng Checklist 12 tiêu chí (4 nhóm) chống Shadow AI, Indirect Prompt Injection, Macro .xlsm (MOTW) và kiểm toán thiên kiến dữ liệu / OOD Human-in-the-Loop (kết nối ROV AURA-05)."
+      }
+    ],
+    "deliverable": "01 tệp báo cáo PDF đặt tên `CSE122_TH-SEC03_<MSSV>_<HoTenKhongDau>.pdf` gồm Ma trận 10 tài liệu + giải đáp Nghị định 13, Redaction Log + bảng sạch PII + Prompt CGSE, và Checklist 12 tiêu chí an toàn AI & Macro.",
+    "rubric": [
+      {
+        "criterion": "Phân loại chính xác >= 9/10 tài liệu vào 4 cấp bảo mật, nhận diện đúng dữ liệu nhạy cảm và nguyên tắc đồng ý rõ ràng theo Nghị định 13/2023/NĐ-CP",
+        "points": 3.5
+      },
+      {
+        "criterion": "Lập Redaction Log đầy đủ 10 cột, bảng sau ẩn danh sạch 100% PII và ghi chú sức khỏe, kèm Prompt CGSE an toàn lấy công thức chạy cục bộ",
+        "points": 3.5
+      },
+      {
+        "criterion": "Bộ Checklist đủ 12 tiêu chí across 4 nhóm (Shadow AI/Zero Data Retention, Prompt Injection, Macro .xlsm/MOTW, AI Bias/FPR/OOD Human-in-the-Loop)",
+        "points": 3.0
+      }
+    ],
+    "sourceFile": "practices/TH-SEC03.md"
   }
 ]
