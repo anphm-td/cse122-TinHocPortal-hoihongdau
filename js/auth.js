@@ -849,14 +849,15 @@
 
       var nextPage = params.get("next");
       var target = getDashboardUrl(result.user.role);
-      if (nextPage && /^[a-z0-9\-]+\.html$/i.test(nextPage)) {
+      if (nextPage && /^[a-z0-9\-]+\.html(?:[?#][a-z0-9\-_=&%./#]*)?$/i.test(nextPage)) {
+        var nextBase = nextPage.split(/[?#]/)[0];
         var isAllowed =
-          (result.user.role === "student" && nextPage.indexOf("student-") === 0) ||
-          (result.user.role === "teacher" && nextPage.indexOf("teacher-") === 0) ||
-          (result.user.role === "admin" && nextPage.indexOf("admin-") === 0) ||
-          nextPage === "profile.html" ||
-          nextPage === "settings.html" ||
-          nextPage === "notifications.html";
+          (result.user.role === "student" && nextBase.indexOf("student-") === 0) ||
+          (result.user.role === "teacher" && nextBase.indexOf("teacher-") === 0) ||
+          (result.user.role === "admin" && nextBase.indexOf("admin-") === 0) ||
+          nextBase === "profile.html" ||
+          nextBase === "settings.html" ||
+          nextBase === "notifications.html";
         if (isAllowed) target = pageUrl(nextPage);
       }
 
@@ -1211,7 +1212,8 @@
 
     // Các trang yêu cầu đăng nhập thật
     if (!session) {
-      window.location.replace(pageUrl("login.html") + "?next=" + encodeURIComponent(file));
+      var nextTarget = file + (window.location.search || "") + (window.location.hash || "");
+      window.location.replace(pageUrl("login.html") + "?next=" + encodeURIComponent(nextTarget));
       return;
     }
 

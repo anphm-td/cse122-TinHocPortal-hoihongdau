@@ -145,7 +145,9 @@
         statusLabel: att.passed ? "Đạt yêu cầu" : "Cần cải thiện",
         dateLabel: att.date || "Gần đây",
         actionLabel: att.passed ? "Xem bài giảng" : "Làm lại kiểm tra",
-        actionHref: att.passed ? "student-lesson-view.html" : quizHref,
+        actionHref: att.passed
+          ? (isFinal ? "student-lesson-view.html#state-chapter-list" : ("student-lesson-view.html?chapter=" + encodeURIComponent(chId)))
+          : quizHref,
         actionVariant: att.passed ? "secondary" : "primary"
       });
     });

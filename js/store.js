@@ -789,6 +789,25 @@
         summary: l.shortDesc || ""
       });
     });
+    Object.keys(STATIC_CHAPTER_TOPICS).forEach(function (cid) {
+      (STATIC_CHAPTER_TOPICS[cid] || []).forEach(function (topic, idx) {
+        if (!lessons.some(function (l) { return l.id === topic.id; })) {
+          lessons.push({
+            id: topic.id,
+            chapterId: cid,
+            num: topic.num || String(idx + 1).padStart(2, "0"),
+            order: idx + 1,
+            title: topic.title,
+            shortTitle: topic.title,
+            duration: "10:00",
+            readingTime: "10 phút",
+            summary: topic.title,
+            shortDesc: topic.title,
+            status: "published"
+          });
+        }
+      });
+    });
     var practices = clone(DEFAULTS.practices);
     var qs = clone(DEFAULTS.questions);
     var byChapter = {};
