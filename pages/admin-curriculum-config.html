@@ -178,63 +178,79 @@
           </section>
         </div>
 
-        <section class="assign-card" aria-labelledby="assign-heading">
+        <section id="class-assign-section" class="assign-card stack" style="gap: var(--sp-5);" aria-labelledby="assign-heading">
           <div class="section-heading">
-            <h2 id="assign-heading" class="section-heading__title">Lớp học và phân công giảng viên</h2>
-            <p class="assign-card__desc">Chọn đúng lớp và giảng viên trước khi cấp quyền quản lý học liệu, giao bài và chấm bài.</p>
+            <h2 id="assign-heading" class="section-heading__title">Thêm lớp học &amp; phân quyền giảng viên</h2>
+            <p class="assign-card__desc">Tạo lớp học phần mới và cấp quyền quản lý lớp (học liệu, giao bài, chấm bài) cho tài khoản giảng viên.</p>
           </div>
 
-          <div class="assign-grid">
-            <div class="field">
-              <label class="field__label" for="assign-class">Lớp học</label>
-              <select class="field__input" id="assign-class" name="assign-class">
-                <option value="cse122-01" selected>CSE122.01 • Tin học đại cương</option>
-                <option value="cse122-02">CSE122.02 • Tin học đại cương</option>
-              </select>
-            </div>
-            <div class="field">
-              <label class="field__label" for="assign-teacher">Giảng viên phụ trách</label>
-              <select class="field__input" id="assign-teacher" name="assign-teacher">
-                <option value="ha-tran" selected>Trần Thu Hà • ha.tran@example.com</option>
-                <option value="minh-duc">Lê Minh Đức • duc.le@example.com</option>
-              </select>
-            </div>
+          <div id="admin-class-error" class="alert alert--error" role="alert" hidden>
+            <p class="alert__title">Không thể tạo lớp</p>
+            <p class="alert__desc"></p>
           </div>
 
-          <p class="assign-card__scope">Phạm vi: chỉ lớp CSE122.01. Điểm và bài nộp hiện có được giữ nguyên.</p>
-          <a class="btn btn--primary w-full" href="#modal-assign-confirm">Xem lại phân công</a>
+          <form id="admin-class-form" class="card stack" style="gap: var(--sp-4);" novalidate>
+            <div class="section-heading">
+              <h3 class="section-heading__title" style="font-size: 1rem;">Thêm lớp học phần mới</h3>
+              <p class="section-heading__desc">Có thể chọn ngay giảng viên được phân quyền quản lý lớp này khi tạo.</p>
+            </div>
+
+            <div class="grid grid--3" style="gap: var(--sp-3);">
+              <div class="field">
+                <label class="field__label" for="new-class-code">Mã lớp <span aria-hidden="true">*</span></label>
+                <input class="field__input" id="new-class-code" type="text" placeholder="Ví dụ: CSE122.05" required>
+              </div>
+              <div class="field">
+                <label class="field__label" for="new-class-name">Tên lớp học</label>
+                <input class="field__input" id="new-class-name" type="text" placeholder="Tin học đại cương">
+              </div>
+              <div class="field">
+                <label class="field__label" for="new-class-teacher">Phân quyền giảng viên</label>
+                <select class="field__input" id="new-class-teacher">
+                  <option value="">— Chưa phân quyền —</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field__label" for="new-class-schedule">Lịch học</label>
+                <input class="field__input" id="new-class-schedule" type="text" placeholder="Ví dụ: Thứ 3 • Tiết 1–3" value="Thứ 3 • Tiết 1–3">
+              </div>
+              <div class="field">
+                <label class="field__label" for="new-class-room">Phòng học</label>
+                <input class="field__input" id="new-class-room" type="text" placeholder="Ví dụ: P.305-C5" value="P.305-C5">
+              </div>
+              <div class="field">
+                <label class="field__label" for="new-class-term">Học kỳ</label>
+                <input class="field__input" id="new-class-term" type="text" value="HK1 2026–2027">
+              </div>
+            </div>
+
+            <div class="row" style="justify-content: flex-end; gap: var(--sp-3);">
+              <button type="reset" class="btn btn--secondary btn--bordered">Xóa trắng</button>
+              <button type="submit" class="btn btn--primary">Tạo lớp &amp; phân quyền</button>
+            </div>
+          </form>
+
+          <div class="table-wrap table-wrap--light">
+            <table class="table table--light" aria-label="Bảng phân quyền giảng viên theo lớp">
+              <thead>
+                <tr>
+                  <th scope="col">Mã lớp</th>
+                  <th scope="col">Thông tin lớp</th>
+                  <th scope="col">Giảng viên phụ trách</th>
+                  <th scope="col">Trạng thái</th>
+                  <th scope="col">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="admin-assignments-tbody">
+                <tr>
+                  <td colspan="5" style="text-align:center; padding: 16px;">Đang tải danh sách lớp...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </section>
       </div>
     </main>
-  </div>
-</div>
-
-<!-- D44 • Xác nhận phân công -->
-<div id="modal-assign-confirm" class="overlay">
-  <a class="overlay__backdrop" href="#" aria-label="Đóng hộp thoại"></a>
-  <div class="modal modal--wide" role="dialog" aria-modal="true" aria-labelledby="assign-confirm-title">
-    <div class="modal__head">
-      <h2 id="assign-confirm-title" class="modal__title modal__title--lg">Xác nhận phân công?</h2>
-      <p class="modal__text modal__text--lg">Trần Thu Hà sẽ quản lý lớp CSE122.01, bao gồm giao bài và chấm bài. Thay đổi không áp dụng cho các lớp khác.</p>
-    </div>
-    <div class="modal__actions modal__actions--column">
-      <a class="btn btn--primary w-full" href="#modal-assign-saved">Xác nhận phân công</a>
-      <a class="btn btn--secondary btn--bordered w-full" href="#">Hủy, giữ nguyên</a>
-    </div>
-  </div>
-</div>
-
-<!-- D45 • Đã lưu phân công -->
-<div id="modal-assign-saved" class="overlay">
-  <a class="overlay__backdrop" href="#" aria-label="Đóng hộp thoại"></a>
-  <div class="modal modal--wide" role="dialog" aria-modal="true" aria-labelledby="assign-saved-title">
-    <div class="modal__head">
-      <h2 id="assign-saved-title" class="modal__title modal__title--lg">Đã lưu phân công</h2>
-      <p class="modal__text modal__text--lg">Trần Thu Hà đã được phân công phụ trách lớp CSE122.01. Bài nộp và kết quả hiện có được giữ nguyên.</p>
-    </div>
-    <div class="modal__actions modal__actions--column">
-      <a class="btn btn--primary w-full" href="#">Về cấu hình chương trình</a>
-    </div>
   </div>
 </div>
 

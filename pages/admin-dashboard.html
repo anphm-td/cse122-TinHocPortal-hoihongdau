@@ -67,7 +67,7 @@
               <p class="page-head__desc">Theo dõi tài khoản, học liệu và hoạt động gần đây.</p>
             </div>
             <div class="page-head__actions">
-              <a class="btn btn--primary" href="admin-user-management.html#account-editor">Thêm tài khoản</a>
+              <a class="btn btn--primary" href="admin-curriculum-config.html#class-assign-section">Thêm lớp học</a>
             </div>
           </div>
         </div>
@@ -89,9 +89,9 @@
             <p class="stat-card__meta">15 đang mở • 3 lưu trữ</p>
           </div>
           <div class="stat-card stat-card--panel">
-            <span class="stat-card__label-row">Hoạt động hôm nay <span class="stat-dot stat-dot--success" aria-hidden="true"></span></span>
-            <p class="stat-card__value">86</p>
-            <p class="stat-card__meta">Đăng nhập và nộp bài</p>
+            <span class="stat-card__label-row">Góp ý &amp; lớp học <span class="stat-dot stat-dot--success" aria-hidden="true"></span></span>
+            <p class="stat-card__value">03</p>
+            <p class="stat-card__meta">Đang tải số liệu...</p>
           </div>
         </div>
 
@@ -125,12 +125,98 @@
             <h2 id="quick-manage-title" class="section-heading__title">Quản lý nhanh</h2>
             <a class="btn btn--primary w-full" href="admin-user-management.html">Quản lý tài khoản</a>
             <a class="btn btn--outline w-full" href="admin-curriculum-config.html">Cấu hình chương trình</a>
+            <button id="admin-export-btn" class="btn btn--secondary btn--bordered w-full" type="button">Sao lưu dữ liệu (JSON)</button>
+            <button id="admin-reset-btn" class="btn btn--secondary btn--bordered w-full" type="button" style="color: var(--danger, #ef4444);">Khôi phục dữ liệu mẫu</button>
             <div class="alert alert--info" role="note">
               <p class="alert__title">Dữ liệu dùng chung</p>
               <p class="alert__desc">Trong hệ thống chỉ có một danh mục phần mềm, mọi bộ lọc đều lấy từ đây.</p>
             </div>
           </section>
         </div>
+
+        <section id="admin-broadcast-section" class="card stack" style="gap: var(--sp-4);" aria-labelledby="admin-broadcast-title">
+          <div class="section-heading">
+            <h2 id="admin-broadcast-title" class="section-heading__title">Phát thông báo hệ thống</h2>
+            <p class="section-heading__desc">Gửi thông báo trực tiếp tới cá nhân, từng nhóm lớp, toàn bộ sinh viên hoặc giảng viên.</p>
+          </div>
+
+          <div id="admin-broadcast-error" class="alert alert--error" role="alert" hidden>
+            <p class="alert__title">Không thể phát thông báo</p>
+            <p class="alert__desc"></p>
+          </div>
+
+          <form id="admin-broadcast-form" class="stack" style="gap: var(--sp-3);" novalidate>
+            <div class="grid grid--2" style="gap: var(--sp-3);">
+              <div class="field">
+                <label class="field__label" for="broadcast-target-type">Đối tượng nhận</label>
+                <select class="field__input" id="broadcast-target-type">
+                  <option value="all" selected>Toàn hệ thống (SV &amp; GV)</option>
+                  <option value="student">Tất cả Sinh viên</option>
+                  <option value="teacher">Tất cả Giảng viên</option>
+                  <option value="class">Theo nhóm lớp cụ thể</option>
+                  <option value="user">Cá nhân cụ thể</option>
+                </select>
+              </div>
+
+              <div class="field" id="broadcast-class-wrap" hidden>
+                <label class="field__label" for="broadcast-class-select">Chọn lớp nhận thông báo</label>
+                <select class="field__input" id="broadcast-class-select"></select>
+              </div>
+
+              <div class="field" id="broadcast-user-wrap" hidden>
+                <label class="field__label" for="broadcast-user-select">Chọn cá nhân nhận thông báo</label>
+                <select class="field__input" id="broadcast-user-select"></select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="broadcast-title">Tiêu đề thông báo <span aria-hidden="true">*</span></label>
+              <input class="field__input" id="broadcast-title" type="text" placeholder="Ví dụ: Nhắc lịch thi giữa kỳ CSE122" required>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="broadcast-body">Nội dung chi tiết <span aria-hidden="true">*</span></label>
+              <textarea class="field__input" id="broadcast-body" rows="3" placeholder="Nhập nội dung thông báo gửi đến người nhận..." required></textarea>
+            </div>
+
+            <div class="row" style="justify-content: flex-end; gap: var(--sp-3);">
+              <button type="reset" class="btn btn--secondary btn--bordered">Xóa trắng</button>
+              <button type="submit" class="btn btn--primary">Phát thông báo</button>
+            </div>
+          </form>
+
+          <div class="stack" style="gap: var(--sp-2);">
+            <h3 class="section-heading__title" style="font-size: 0.95rem;">Thông báo quản trị đã phát gần đây</h3>
+            <ul id="admin-sent-notifs" class="activity-list"></ul>
+          </div>
+        </section>
+
+        <section class="card stack" style="gap: var(--sp-4);" aria-labelledby="admin-feedback-title">
+          <div class="row" style="justify-content: space-between; align-items: center; gap: var(--sp-3); flex-wrap: wrap;">
+            <div class="section-heading">
+              <h2 id="admin-feedback-title" class="section-heading__title">Góp ý &amp; phản hồi từ người dùng</h2>
+              <p class="section-heading__desc">Tiếp nhận đề xuất chủ đề từ trang Góp ý công khai và cập nhật trạng thái xử lý.</p>
+            </div>
+            <span id="admin-feedback-badge" class="badge badge--info">0 góp ý</span>
+          </div>
+          <div class="table-wrap table-wrap--light">
+            <table class="table table--light" aria-label="Danh sách góp ý người dùng">
+              <thead>
+                <tr>
+                  <th scope="col">Người gửi</th>
+                  <th scope="col">Chủ đề &amp; Nội dung</th>
+                  <th scope="col">Trạng thái</th>
+                  <th scope="col">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="admin-feedback-tbody">
+                <tr>
+                  <td colspan="4" style="text-align:center; padding: 20px;">Đang tải danh sách góp ý...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
       </div>
     </main>
   </div>

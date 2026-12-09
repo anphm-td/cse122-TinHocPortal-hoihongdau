@@ -541,10 +541,10 @@
     },
 
     classes: [
-      { id: "cls-01", code: "CSE122.01", name: "Tin học đại cương — Nhóm 01", schedule: "Thứ 2 • Tiết 1–3", room: "P.302-C5", term: "HK1 2026–2027", status: "active" },
-      { id: "cls-02", code: "CSE122.02", name: "Tin học đại cương — Nhóm 02", schedule: "Thứ 4 • Tiết 4–6", room: "P.205-C5", term: "HK1 2026–2027", status: "active" },
-      { id: "cls-03", code: "CSE122.03", name: "Tin học đại cương — Nhóm 03", schedule: "Thứ 5 • Tiết 7–9", room: "Lab 02-A2", term: "HK1 2026–2027", status: "active" },
-      { id: "cls-04", code: "CSE122.04", name: "Tin học đại cương — Nhóm 04", schedule: "Thứ 6 • Tiết 1–3", room: "Lab 04-A2", term: "HK2 2025–2026", status: "archived" }
+      { id: "cls-01", code: "CSE122.01", name: "Tin học đại cương", schedule: "Thứ 2 • Tiết 1–3", room: "P.302-C5", term: "HK1 2026–2027", status: "active" },
+      { id: "cls-02", code: "CSE122.02", name: "Tin học đại cương", schedule: "Thứ 4 • Tiết 4–6", room: "P.205-C5", term: "HK1 2026–2027", status: "active" },
+      { id: "cls-03", code: "CSE122.03", name: "Tin học đại cương", schedule: "Thứ 5 • Tiết 7–9", room: "Lab 02-A2", term: "HK1 2026–2027", status: "active" },
+      { id: "cls-04", code: "CSE122.04", name: "Tin học đại cương", schedule: "Thứ 6 • Tiết 1–3", room: "Lab 04-A2", term: "HK2 2025–2026", status: "archived" }
     ]
   };
 
@@ -587,16 +587,129 @@
     return day + "/" + mon + "/" + d.getFullYear() + " • " + nowTime();
   }
 
-  function pushNotification(title, meta, href) {
-    var list = load("notifications");
+  function getActiveSession() {
+    if (window.THPAuth && typeof window.THPAuth.getSession === "function") {
+      return window.THPAuth.getSession();
+    }
+    return null;
+  }
+
+  function sessionKey(session) {
+    if (!session) return "guest";
+    return String(session.id || session.email || session.role || "guest").toLowerCase();
+  }
+
+  function teacherManagesClass(session, classCode) {
+    if (!session || session.role !== "teacher" || !classCode) return false;
+    var map = load("classTeacherMap") || {};
+    var targetCode = String(classCode).trim().toUpperCase();
+    var emailLow = String(session.email || "").toLowerCase();
+    var nameLow = String(session.name || "").toLowerCase();
+    return Object.keys(map).some(function (k) {
+      var entry = map[k];
+      if (!entry) return false;
+      var entryCode = String(entry.className || k).trim().toUpperCase();
+      if (entryCode !== targetCode && k.toLowerCase() !== targetCode.toLowerCase().replace(/[^a-z0-9]+/g, "-")) {
+        return false;
+      }
+      return (entry.teacherId && entry.teacherId === session.id) ||
+        (entry.teacherEmail && String(entry.teacherEmail).toLowerCase() === emailLow) ||
+        (entry.teacherName && String(entry.teacherName).toLowerCase() === nameLow);
+    });
+  }
+
+  function isNotificationForSession(n, session) {
+    if (!n) return false;
+    var target = n.target;
+    if (!target || !target.type || target.type === "all") return true;
+    if (!session) return false;
+    if (target.type === "role") {
+      return session.role === target.value;
+    }
+    if (target.type === "class") {
+      var targetCode = String(target.value || "").trim().toUpperCase();
+      if (session.role === "student") {
+        return String(session.unit || "").trim().toUpperCase() === targetCode;
+      }
+      if (session.role === "teacher") {
+        return teacherManagesClass(session, targetCode);
+      }
+      return false;
+    }
+    if (target.type === "user") {
+      var matchId = target.value && session.id && String(target.value) === String(session.id);
+      var matchEmail = target.email && session.email && String(target.email).toLowerCase() === String(session.email).toLowerCase();
+      return !!(matchId || matchEmail);
+    }
+    return false;
+  }
+
+  function isNotificationRead(n, session) {
+    if (!n) return true;
+    if (Array.isArray(n.readBy)) {
+      var sk = sessionKey(session || getActiveSession());
+      return n.readBy.indexOf(sk) !== -1;
+    }
+    return !!n.read;
+  }
+
+  function getNotificationsForSession(session) {
+    var s = session || getActiveSession();
+    return (load("notifications") || []).filter(function (n) {
+      return isNotificationForSession(n, s);
+    });
+  }
+
+  function toggleNotificationRead(nid, session) {
+    var s = session || getActiveSession();
+    var sk = sessionKey(s);
+    var list = load("notifications") || [];
+    var item = list.find(function (n) { return n.id === nid; });
+    if (!item) return;
+    if (!Array.isArray(item.readBy)) {
+      item.readBy = item.read ? [sk] : [];
+    }
+    var idx = item.readBy.indexOf(sk);
+    if (idx === -1) {
+      item.readBy.push(sk);
+      item.read = true;
+    } else {
+      item.readBy.splice(idx, 1);
+      item.read = false;
+    }
+    save("notifications", list);
+    syncUnreadBadges();
+  }
+
+  function markAllNotificationsRead(session) {
+    var s = session || getActiveSession();
+    var sk = sessionKey(s);
+    var list = load("notifications") || [];
+    list.forEach(function (n) {
+      if (!isNotificationForSession(n, s)) return;
+      if (!Array.isArray(n.readBy)) n.readBy = [];
+      if (n.readBy.indexOf(sk) === -1) n.readBy.push(sk);
+      n.read = true;
+    });
+    save("notifications", list);
+    syncUnreadBadges();
+  }
+
+  function pushNotification(title, meta, href, target, source) {
+    var list = load("notifications") || [];
+    var normTarget = target && target.type ? target : { type: "all", label: "Toàn hệ thống" };
     list.unshift({
-      id: "n-" + Date.now(),
+      id: "n-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
       title: title,
       meta: meta || nowDateTime(),
       href: href || "notifications.html",
-      read: false
+      target: normTarget,
+      source: source || "system",
+      createdAt: nowDateTime(),
+      read: false,
+      readBy: []
     });
-    save("notifications", list.slice(0, 30));
+    save("notifications", list.slice(0, 60));
     syncUnreadBadges();
   }
 
@@ -607,7 +720,10 @@
   }
 
   function getUnreadCount() {
-    return load("notifications").filter(function (n) { return !n.read; }).length;
+    var s = getActiveSession();
+    return getNotificationsForSession(s).filter(function (n) {
+      return !isNotificationRead(n, s);
+    }).length;
   }
 
   function syncUnreadBadges() {
@@ -1011,6 +1127,10 @@
     nowTime: nowTime,
     nowDateTime: nowDateTime,
     pushNotification: pushNotification,
+    getNotificationsForSession: getNotificationsForSession,
+    isNotificationRead: isNotificationRead,
+    toggleNotificationRead: toggleNotificationRead,
+    markAllNotificationsRead: markAllNotificationsRead,
     pushActivity: pushActivity,
     getUnreadCount: getUnreadCount,
     syncUnreadBadges: syncUnreadBadges,

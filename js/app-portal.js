@@ -467,9 +467,15 @@
     var markAllBtn = main.querySelector(".page-head__actions a");
 
     function render() {
-      var all = S.load("notifications");
-      var unread = all.filter(function (n) { return !n.read; });
-      var read = all.filter(function (n) { return n.read; });
+      var session = window.THPAuth ? window.THPAuth.getSession() : null;
+      var all = typeof S.getNotificationsForSession === "function"
+        ? S.getNotificationsForSession(session)
+        : (S.load("notifications") || []);
+      var isRead = function (n) {
+        return typeof S.isNotificationRead === "function" ? S.isNotificationRead(n, session) : !!n.read;
+      };
+      var unread = all.filter(function (n) { return !isRead(n); });
+      var read = all.filter(function (n) { return isRead(n); });
       var shown = filter === "unread" ? unread : filter === "read" ? read : all;
 
       if (filterWrap) {
@@ -484,14 +490,18 @@
         listWrap.innerHTML = '<div class="empty-state"><p class="empty-state__title">Không có thông báo nào trong mục này</p><p class="empty-state__desc">Mọi cập nhật mới sẽ tự động xuất hiện tại đây.</p></div>';
       } else {
         listWrap.innerHTML = shown.map(function (n) {
+          var r = isRead(n);
+          var scopeTag = n.target && n.target.label
+            ? '<span class="badge badge--neutral" style="margin-right: 6px;">' + S.esc(n.target.label) + '</span>'
+            : "";
           return (
-            '<article class="notif-item ' + (n.read ? "" : "notif-item--unread") + '" data-nid="' + S.esc(n.id) + '" style="cursor:pointer;">' +
+            '<article class="notif-item ' + (r ? "" : "notif-item--unread") + '" data-nid="' + S.esc(n.id) + '" style="cursor:pointer;">' +
               '<span class="notif-item__dot" aria-hidden="true"></span>' +
               '<div class="notif-item__copy">' +
                 '<h2 class="notif-item__title">' + S.esc(n.title) + '</h2>' +
-                '<p class="notif-item__meta">' + S.esc(n.meta) + '</p>' +
+                '<p class="notif-item__meta">' + scopeTag + S.esc(n.meta) + '</p>' +
               '</div>' +
-              '<span class="badge ' + (n.read ? "badge--neutral" : "badge--info") + '">' + (n.read ? "Đã đọc" : "Chưa đọc") + '</span>' +
+              '<span class="badge ' + (r ? "badge--neutral" : "badge--info") + '">' + (r ? "Đã đọc" : "Chưa đọc") + '</span>' +
             '</article>'
           );
         }).join("");
@@ -514,22 +524,21 @@
         var card = e.target.closest("[data-nid]");
         if (!card) return;
         var nid = card.getAttribute("data-nid");
-        var list = S.load("notifications");
-        var item = list.find(function (n) { return n.id === nid; });
-        if (item) {
-          item.read = !item.read;
-          S.save("notifications", list);
-          render();
+        var session = window.THPAuth ? window.THPAuth.getSession() : null;
+        if (typeof S.toggleNotificationRead === "function") {
+          S.toggleNotificationRead(nid, session);
         }
+        render();
       });
     }
 
     if (markAllBtn) {
       markAllBtn.addEventListener("click", function (e) {
         e.preventDefault();
-        var list = S.load("notifications");
-        list.forEach(function (n) { n.read = true; });
-        S.save("notifications", list);
+        var session = window.THPAuth ? window.THPAuth.getSession() : null;
+        if (typeof S.markAllNotificationsRead === "function") {
+          S.markAllNotificationsRead(session);
+        }
         render();
         S.toast("Đã đánh dấu tất cả là đã đọc", "Hộp thư thông báo của bạn đã gọn gàng.");
       });
@@ -574,9 +583,11 @@
     var svCount = accounts.filter(function (a) { return a.role === "student"; }).length;
     var gvCount = accounts.filter(function (a) { return a.role === "teacher"; }).length;
     var admCount = accounts.filter(function (a) { return a.role === "admin"; }).length;
-    var chapters = S.load("chapters");
-    var practices = S.load("practices");
+    var chapters = S.load("chapters") || [];
+    var practices = S.load("practices") || [];
+    var classes = S.load("classes") || [];
     var openPractices = practices.filter(function (p) { return p.status !== "archived"; }).length;
+    var activeClasses = classes.filter(function (c) { return c.status !== "archived"; }).length;
 
     var stats = document.querySelectorAll(".grid--4 .stat-card");
     if (stats[0]) {
@@ -591,9 +602,10 @@
       stats[2].querySelector(".stat-card__meta").textContent = openPractices + " đang mở • " + (practices.length - openPractices) + " lưu trữ";
     }
 
-    var actList = document.querySelector(".activity-list");
-    if (actList) {
-      var acts = S.load("activities");
+    function updateActivityList() {
+      var actList = document.querySelector(".activity-list");
+      if (!actList) return;
+      var acts = S.load("activities") || [];
       actList.innerHTML = acts.slice(0, 6).map(function (a) {
         return (
           '<li class="activity-item">' +
@@ -603,6 +615,264 @@
         );
       }).join("");
     }
+
+    var fbTbody = document.getElementById("admin-feedback-tbody");
+    var fbBadge = document.getElementById("admin-feedback-badge");
+
+    function renderFeedbacks() {
+      var fbs = S.load("feedbacks") || [];
+      var pendingCount = fbs.filter(function (f) { return f.status !== "resolved"; }).length;
+      if (stats[3]) {
+        stats[3].querySelector(".stat-card__value").textContent = String(pendingCount).padStart(2, "0");
+        stats[3].querySelector(".stat-card__meta").textContent = pendingCount + " góp ý chờ • " + activeClasses + " lớp đang mở";
+      }
+      if (fbBadge) fbBadge.textContent = fbs.length + " góp ý (" + pendingCount + " chờ)";
+      if (!fbTbody) return;
+
+      if (!fbs.length) {
+        fbTbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding: 20px; color: #64748b;">Chưa có góp ý nào từ người dùng.</td></tr>';
+        return;
+      }
+
+      fbTbody.innerHTML = fbs.map(function (fb, idx) {
+        var isResolved = fb.status === "resolved";
+        var badgeClass = isResolved ? "badge--success" : fb.status === "reviewing" ? "badge--warning" : "badge--info";
+        var statusText = fb.statusLabel || (isResolved ? "Đã xử lý" : "Đang xem xét");
+        var nextLabel = isResolved ? "Mở lại" : "Đánh dấu đã xử lý";
+        return (
+          '<tr>' +
+            '<td data-label="Người gửi"><strong>' + S.esc(fb.name || "Ẩn danh") + '</strong>' + (fb.email ? '<br><span class="text-muted" style="font-size:0.85em;">' + S.esc(fb.email) + '</span>' : "") + '</td>' +
+            '<td data-label="Chủ đề &amp; Nội dung"><strong>' + S.esc(fb.topic) + '</strong><br><span class="text-muted" style="font-size:0.9em;">' + S.esc(fb.reason) + '</span></td>' +
+            '<td data-label="Trạng thái"><span class="badge ' + badgeClass + '">' + S.esc(statusText) + '</span></td>' +
+            '<td data-label="Thao tác"><span class="table-actions">' +
+              '<button type="button" class="table-action-link" data-fb-toggle="' + idx + '">' + nextLabel + '</button>' +
+              '<span aria-hidden="true">•</span>' +
+              '<button type="button" class="table-action-link" style="color: var(--danger, #ef4444);" data-fb-del="' + idx + '">Xóa</button>' +
+            '</span></td>' +
+          '</tr>'
+        );
+      }).join("");
+    }
+
+    if (fbTbody) {
+      fbTbody.addEventListener("click", function (e) {
+        var tg = e.target.closest("[data-fb-toggle]");
+        if (tg) {
+          var idx = Number(tg.getAttribute("data-fb-toggle"));
+          var fbs = S.load("feedbacks") || [];
+          if (!fbs[idx]) return;
+          if (fbs[idx].status === "resolved") {
+            fbs[idx].status = "reviewing";
+            fbs[idx].statusLabel = "Đang xem xét";
+          } else {
+            fbs[idx].status = "resolved";
+            fbs[idx].statusLabel = "Đã xử lý";
+          }
+          S.save("feedbacks", fbs);
+          S.pushActivity("Admin cập nhật góp ý \"" + fbs[idx].topic + "\" → " + fbs[idx].statusLabel);
+          if (fbs[idx].email) {
+            S.pushNotification(
+              "Góp ý của bạn đã được cập nhật: " + fbs[idx].topic,
+              "Trạng thái mới: " + fbs[idx].statusLabel + " • " + S.nowDateTime(),
+              "notifications.html",
+              { type: "user", email: fbs[idx].email, label: "Cá nhân: " + (fbs[idx].name || fbs[idx].email) },
+              "admin-action"
+            );
+          }
+          renderFeedbacks();
+          renderSentNotifs();
+          updateActivityList();
+          S.toast("Đã cập nhật góp ý", fbs[idx].topic + " → " + fbs[idx].statusLabel);
+          return;
+        }
+        var del = e.target.closest("[data-fb-del]");
+        if (del) {
+          var dIdx = Number(del.getAttribute("data-fb-del"));
+          var list = S.load("feedbacks") || [];
+          var target = list[dIdx];
+          if (!target || !window.confirm('Xóa góp ý "' + target.topic + '"?')) return;
+          list.splice(dIdx, 1);
+          S.save("feedbacks", list);
+          S.pushActivity("Admin xóa góp ý: " + target.topic);
+          renderFeedbacks();
+          updateActivityList();
+          S.toast("Đã xóa góp ý", target.topic, "warning");
+        }
+      });
+    }
+
+    var exportBtn = document.getElementById("admin-export-btn");
+    if (exportBtn) {
+      exportBtn.addEventListener("click", function () {
+        var snapshot = {
+          exportedAt: new Date().toISOString(),
+          accounts: window.THPAuth.getAccounts(),
+          chapters: S.load("chapters"),
+          software: S.load("software"),
+          classes: S.load("classes"),
+          classTeacherMap: S.load("classTeacherMap"),
+          feedbacks: S.load("feedbacks"),
+          activities: S.load("activities")
+        };
+        var blob = new Blob([JSON.stringify(snapshot, null, 2)], { type: "application/json" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "tinhocportal-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        S.pushActivity("Admin xuất bản sao lưu dữ liệu hệ thống (JSON)");
+        updateActivityList();
+        S.toast("Đã xuất bản sao lưu", "Tệp JSON đã được tải về máy.");
+      });
+    }
+
+    var resetBtn = document.getElementById("admin-reset-btn");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        if (!window.confirm("Khôi phục toàn bộ dữ liệu quản trị (chương, phần mềm, lớp học, phân công, góp ý) về trạng thái mặc định?")) return;
+        ["chapters", "software", "classes", "classTeacherMap", "feedbacks", "activities"].forEach(function (k) {
+          if (S.defaults && S.defaults[k] !== undefined) {
+            S.save(k, JSON.parse(JSON.stringify(S.defaults[k])));
+          }
+        });
+        S.pushActivity("Admin khôi phục dữ liệu quản trị về mặc định");
+        renderFeedbacks();
+        updateActivityList();
+        S.toast("Đã khôi phục dữ liệu mẫu", "Tải lại trang để đồng bộ toàn bộ bộ đếm.", "info");
+      });
+    }
+
+    var broadcastForm = document.getElementById("admin-broadcast-form");
+    var broadcastError = document.getElementById("admin-broadcast-error");
+    var broadcastType = document.getElementById("broadcast-target-type");
+    var broadcastClassWrap = document.getElementById("broadcast-class-wrap");
+    var broadcastClassSelect = document.getElementById("broadcast-class-select");
+    var broadcastUserWrap = document.getElementById("broadcast-user-wrap");
+    var broadcastUserSelect = document.getElementById("broadcast-user-select");
+    var broadcastTitle = document.getElementById("broadcast-title");
+    var broadcastBody = document.getElementById("broadcast-body");
+    var sentNotifsList = document.getElementById("admin-sent-notifs");
+
+    function populateBroadcastTargets() {
+      if (broadcastClassSelect) {
+        var clsList = S.load("classes") || [];
+        broadcastClassSelect.innerHTML = clsList.map(function (c) {
+          return '<option value="' + S.esc(c.code) + '">' + S.esc(c.code + (c.schedule ? " • " + c.schedule : "")) + '</option>';
+        }).join("");
+      }
+      if (broadcastUserSelect) {
+        var accs = window.THPAuth.getAccounts().filter(function (a) { return a.role !== "admin"; });
+        broadcastUserSelect.innerHTML = accs.map(function (a) {
+          var rl = a.role === "teacher" ? "GV" : "SV";
+          return '<option value="' + S.esc(a.id) + '" data-email="' + S.esc(a.email) + '" data-name="' + S.esc(a.name) + '">' +
+            S.esc("[" + rl + "] " + a.name + (a.code ? " (" + a.code + ")" : "") + (a.unit ? " • " + a.unit : "")) +
+          '</option>';
+        }).join("");
+      }
+    }
+
+    function syncBroadcastTargetUI() {
+      var t = broadcastType ? broadcastType.value : "all";
+      if (broadcastClassWrap) broadcastClassWrap.hidden = t !== "class";
+      if (broadcastUserWrap) broadcastUserWrap.hidden = t !== "user";
+    }
+
+    function renderSentNotifs() {
+      if (!sentNotifsList) return;
+      var sent = (S.load("notifications") || []).filter(function (n) {
+        return n.source === "admin" || n.source === "admin-action";
+      });
+      if (!sent.length) {
+        sentNotifsList.innerHTML = '<li class="activity-item"><span class="activity-item__text text-muted">Chưa có thông báo nào do Quản trị viên phát đi.</span></li>';
+        return;
+      }
+      sentNotifsList.innerHTML = sent.slice(0, 8).map(function (n) {
+        var scope = n.target && n.target.label ? n.target.label : "Toàn hệ thống";
+        return (
+          '<li class="activity-item" style="justify-content: space-between; gap: var(--sp-3); flex-wrap: wrap;">' +
+            '<div class="row" style="gap: var(--sp-2); flex-wrap: wrap;">' +
+              '<span class="badge badge--info">' + S.esc(scope) + '</span>' +
+              '<span class="activity-item__text"><strong>' + S.esc(n.title) + '</strong> — ' + S.esc(n.meta) + '</span>' +
+            '</div>' +
+            '<button type="button" class="table-action-link" style="color: var(--danger, #ef4444);" data-del-notif="' + S.esc(n.id) + '">Xóa</button>' +
+          '</li>'
+        );
+      }).join("");
+    }
+
+    if (broadcastType) {
+      broadcastType.addEventListener("change", syncBroadcastTargetUI);
+    }
+
+    if (broadcastForm) {
+      broadcastForm.addEventListener("reset", function () {
+        setTimeout(syncBroadcastTargetUI, 0);
+        if (broadcastError) broadcastError.hidden = true;
+      });
+      broadcastForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (broadcastError) broadcastError.hidden = true;
+        var title = (broadcastTitle ? broadcastTitle.value : "").trim();
+        var body = (broadcastBody ? broadcastBody.value : "").trim();
+        if (!title || !body) {
+          if (broadcastError) {
+            broadcastError.querySelector(".alert__desc").textContent = "Vui lòng nhập đầy đủ tiêu đề và nội dung thông báo.";
+            broadcastError.hidden = false;
+          }
+          return;
+        }
+        var t = broadcastType ? broadcastType.value : "all";
+        var target = { type: "all", label: "Toàn hệ thống" };
+        if (t === "student") {
+          target = { type: "role", value: "student", label: "Tất cả Sinh viên" };
+        } else if (t === "teacher") {
+          target = { type: "role", value: "teacher", label: "Tất cả Giảng viên" };
+        } else if (t === "class") {
+          var clsCode = broadcastClassSelect ? broadcastClassSelect.value : "";
+          if (!clsCode) return;
+          target = { type: "class", value: clsCode, label: "Lớp " + clsCode };
+        } else if (t === "user") {
+          var opt = broadcastUserSelect && broadcastUserSelect.options[broadcastUserSelect.selectedIndex];
+          if (!opt || !opt.value) return;
+          target = {
+            type: "user",
+            value: opt.value,
+            email: opt.getAttribute("data-email") || "",
+            label: "Cá nhân: " + (opt.getAttribute("data-name") || opt.text)
+          };
+        }
+
+        S.pushNotification(title, body + " • " + S.nowDateTime(), "notifications.html", target, "admin");
+        S.pushActivity("Admin phát thông báo tới " + target.label + ": " + title);
+        broadcastForm.reset();
+        syncBroadcastTargetUI();
+        renderSentNotifs();
+        updateActivityList();
+        S.toast("Đã phát thông báo", "Đã gửi tới " + target.label + ".");
+      });
+    }
+
+    if (sentNotifsList) {
+      sentNotifsList.addEventListener("click", function (e) {
+        var del = e.target.closest("[data-del-notif]");
+        if (!del) return;
+        var nid = del.getAttribute("data-del-notif");
+        var list = (S.load("notifications") || []).filter(function (n) { return n.id !== nid; });
+        S.save("notifications", list);
+        S.syncUnreadBadges();
+        renderSentNotifs();
+        S.toast("Đã xóa thông báo", "Thông báo đã được thu hồi khỏi hộp thư.", "warning");
+      });
+    }
+
+    populateBroadcastTargets();
+    syncBroadcastTargetUI();
+    renderSentNotifs();
+    updateActivityList();
+    renderFeedbacks();
   }
 
   /* ---------- 8. Admin: Cấu hình chương trình (admin-curriculum-config.html) ---------- */
@@ -629,6 +899,7 @@
           '<span class="chapter-item__order">' +
             '<button class="order-btn" type="button" data-ch-up="' + idx + '" aria-label="Đưa chương lên">↑</button>' +
             '<button class="order-btn" type="button" data-ch-down="' + idx + '" aria-label="Đưa chương xuống">↓</button>' +
+            '<button class="order-btn" type="button" data-ch-del="' + idx + '" aria-label="Xóa chương" title="Xóa chương" style="color: var(--danger, #ef4444);">×</button>' +
           '</span>';
         chapWrap.appendChild(row);
       });
@@ -647,7 +918,10 @@
         item.innerHTML =
           '<div class="software-item__head">' +
             '<span class="software-item__name">' + S.esc(sw.name) + '</span>' +
-            '<button type="button" class="badge ' + (isArchived ? "badge--neutral" : "badge--success") + '" data-sw-toggle="' + idx + '" title="Nhấp để đổi trạng thái">' + (isArchived ? "Lưu trữ" : "Đang dùng") + '</button>' +
+            '<span class="row" style="gap: var(--sp-2);">' +
+              '<button type="button" class="badge ' + (isArchived ? "badge--neutral" : "badge--success") + '" data-sw-toggle="' + idx + '" title="Nhấp để đổi trạng thái">' + (isArchived ? "Lưu trữ" : "Đang dùng") + '</button>' +
+              '<button type="button" class="order-btn" data-sw-del="' + idx + '" aria-label="Xóa phần mềm" title="Xóa phần mềm" style="color: var(--danger, #ef4444);">×</button>' +
+            '</span>' +
           '</div>' +
           '<p class="software-item__slug">Slug: ' + S.esc(sw.slug) + '</p>';
         swWrap.appendChild(item);
@@ -675,6 +949,7 @@
       var up = e.target.closest("[data-ch-up]");
       var dn = e.target.closest("[data-ch-down]");
       var tg = e.target.closest("[data-ch-toggle]");
+      var del = e.target.closest("[data-ch-del]");
       var chapters = S.load("chapters");
 
       if (up) {
@@ -705,18 +980,46 @@
         S.save("chapters", chapters);
         S.pushActivity("Admin đổi trạng thái " + chapters[k].title);
         renderChapters();
+      } else if (del) {
+        var dIdx = Number(del.getAttribute("data-ch-del"));
+        if (chapters.length <= 1) {
+          S.toast("Không thể xóa", "Chương trình cần có tối thiểu 1 chương học.", "warning");
+          return;
+        }
+        var targetCh = chapters[dIdx];
+        if (!targetCh || !window.confirm('Xóa "' + targetCh.title + '" khỏi cấu hình chương trình?')) return;
+        chapters.splice(dIdx, 1);
+        S.save("chapters", chapters);
+        S.pushActivity("Admin xóa chương: " + targetCh.title);
+        renderChapters();
+        S.toast("Đã xóa chương", targetCh.title + " đã được gỡ khỏi danh sách.", "warning");
       }
     });
 
     swWrap.addEventListener("click", function (e) {
       var tg = e.target.closest("[data-sw-toggle]");
-      if (!tg) return;
-      var i = Number(tg.getAttribute("data-sw-toggle"));
-      var sws = S.load("software");
-      sws[i].status = sws[i].status === "archived" ? "active" : "archived";
-      S.save("software", sws);
-      renderSoftware();
-      S.toast("Đã cập nhật danh mục phần mềm", sws[i].name + " → " + (sws[i].status === "archived" ? "Lưu trữ" : "Đang dùng"));
+      if (tg) {
+        var i = Number(tg.getAttribute("data-sw-toggle"));
+        var sws = S.load("software");
+        sws[i].status = sws[i].status === "archived" ? "active" : "archived";
+        S.save("software", sws);
+        S.pushActivity("Admin đổi trạng thái phần mềm " + sws[i].name);
+        renderSoftware();
+        S.toast("Đã cập nhật danh mục phần mềm", sws[i].name + " → " + (sws[i].status === "archived" ? "Lưu trữ" : "Đang dùng"));
+        return;
+      }
+      var delSw = e.target.closest("[data-sw-del]");
+      if (delSw) {
+        var sIdx = Number(delSw.getAttribute("data-sw-del"));
+        var swList = S.load("software");
+        var swTarget = swList[sIdx];
+        if (!swTarget || !window.confirm('Xóa phần mềm "' + swTarget.name + '" khỏi danh mục?')) return;
+        swList.splice(sIdx, 1);
+        S.save("software", swList);
+        S.pushActivity("Admin xóa phần mềm: " + swTarget.name);
+        renderSoftware();
+        S.toast("Đã xóa phần mềm", swTarget.name + " đã được gỡ khỏi danh mục.", "warning");
+      }
     });
 
     var headBtns = document.querySelectorAll(".page-head__actions button");
@@ -748,38 +1051,255 @@
       });
     }
 
-    var selClass = document.getElementById("assign-class");
-    var selTeacher = document.getElementById("assign-teacher");
-    var scopeEl = document.querySelector(".assign-card__scope");
-    var confirmText = document.querySelector("#modal-assign-confirm .modal__text");
-    var savedText = document.querySelector("#modal-assign-saved .modal__text");
-    var confirmBtn = document.querySelector('#modal-assign-confirm a[href="#modal-assign-saved"]');
+    var newClassForm = document.getElementById("admin-class-form");
+    var newClassError = document.getElementById("admin-class-error");
+    var newClassCode = document.getElementById("new-class-code");
+    var newClassName = document.getElementById("new-class-name");
+    var newClassTeacher = document.getElementById("new-class-teacher");
+    var newClassSchedule = document.getElementById("new-class-schedule");
+    var newClassRoom = document.getElementById("new-class-room");
+    var newClassTerm = document.getElementById("new-class-term");
+    var assignTbody = document.getElementById("admin-assignments-tbody");
 
-    function updateAssignCopy() {
-      var clsText = selClass ? selClass.options[selClass.selectedIndex].text.split("•")[0].trim() : "CSE122.01";
-      var gvText = selTeacher ? selTeacher.options[selTeacher.selectedIndex].text.split("•")[0].trim() : "Trần Thu Hà";
-      if (scopeEl) scopeEl.textContent = "Phạm vi: chỉ lớp " + clsText + ". Điểm và bài nộp hiện có được giữ nguyên.";
-      if (confirmText) confirmText.textContent = gvText + " sẽ quản lý lớp " + clsText + ", bao gồm giao bài và chấm bài. Thay đổi không áp dụng cho các lớp khác.";
-      if (savedText) savedText.textContent = gvText + " đã được phân công phụ trách lớp " + clsText + ". Bài nộp và kết quả hiện có được giữ nguyên.";
+    function classKeyFromCode(code) {
+      return String(code || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-");
     }
 
-    if (selClass) selClass.addEventListener("change", updateAssignCopy);
-    if (selTeacher) selTeacher.addEventListener("change", updateAssignCopy);
-    if (confirmBtn) {
-      confirmBtn.addEventListener("click", function () {
-        var clsKey = selClass ? selClass.value : "cse122-01";
-        var clsText = selClass ? selClass.options[selClass.selectedIndex].text.split("•")[0].trim() : "CSE122.01";
-        var gvText = selTeacher ? selTeacher.options[selTeacher.selectedIndex].text.split("•")[0].trim() : "Trần Thu Hà";
-        var map = S.load("classTeacherMap");
-        map[clsKey] = { className: clsText, teacherName: gvText };
+    function getActiveTeachers() {
+      if (window.THPAuth && typeof window.THPAuth.getAccounts === "function") {
+        return window.THPAuth.getAccounts().filter(function (a) {
+          return a.role === "teacher" && a.status !== "disabled";
+        });
+      }
+      return [];
+    }
+
+    function populateAssignControls() {
+      var teachers = getActiveTeachers();
+      if (newClassTeacher) {
+        var prevNewTeacher = newClassTeacher.value;
+        var teacherOpts = teachers.map(function (t) {
+          return '<option value="' + S.esc(t.id) + '" data-email="' + S.esc(t.email) + '" data-name="' + S.esc(t.name) + '">' + S.esc(t.name + " • " + t.email) + '</option>';
+        }).join("");
+        newClassTeacher.innerHTML = '<option value="">— Chưa phân quyền —</option>' + teacherOpts;
+        if (prevNewTeacher && newClassTeacher.querySelector('option[value="' + prevNewTeacher + '"]')) {
+          newClassTeacher.value = prevNewTeacher;
+        }
+      }
+    }
+
+    function renderAssignmentsTable() {
+      if (!assignTbody) return;
+      var classes = S.load("classes") || [];
+      var map = S.load("classTeacherMap") || {};
+      var teachers = getActiveTeachers();
+      if (!classes.length) {
+        assignTbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding: 16px;">Chưa có lớp học phần nào.</td></tr>';
+        return;
+      }
+      assignTbody.innerHTML = classes.map(function (c, idx) {
+        var key = classKeyFromCode(c.code);
+        var assigned = map[key];
+        var selectedId = "";
+        if (assigned) {
+          var matched = teachers.find(function (t) {
+            return (assigned.teacherId && t.id === assigned.teacherId) ||
+              (assigned.teacherEmail && t.email.toLowerCase() === String(assigned.teacherEmail).toLowerCase()) ||
+              (assigned.teacherName && t.name === assigned.teacherName);
+          });
+          if (matched) selectedId = matched.id;
+        }
+        var selectHtml =
+          '<select class="field__input" style="min-width: 200px; padding: 6px 10px; font-size: 0.9em;" data-cls-teacher-select="' + S.esc(key) + '" data-cls-code="' + S.esc(c.code) + '" aria-label="Chọn giảng viên phụ trách lớp ' + S.esc(c.code) + '">' +
+            '<option value="">— Chưa phân quyền —</option>' +
+            teachers.map(function (t) {
+              var sel = t.id === selectedId ? " selected" : "";
+              return '<option value="' + S.esc(t.id) + '"' + sel + '>' + S.esc(t.name) + '</option>';
+            }).join("") +
+          '</select>';
+        var isArchived = c.status === "archived";
+        var statusHtml = isArchived
+          ? '<span class="badge badge--neutral">Lưu trữ</span>'
+          : '<span class="badge badge--success">Đang mở</span>';
+        var displayName = String(c.name || "Tin học đại cương").replace(/\s*[—–-]\s*Nhóm\s*\d+/i, "").trim();
+        return (
+          '<tr>' +
+            '<td data-label="Mã lớp"><span class="mono">' + S.esc(c.code) + '</span></td>' +
+            '<td data-label="Thông tin lớp"><strong>' + S.esc(displayName) + '</strong><br><span class="text-muted" style="font-size:0.85em;">' + S.esc((c.schedule || "") + (c.room ? " • " + c.room : "") + (c.term ? " • " + c.term : "")) + '</span></td>' +
+            '<td data-label="Giảng viên phụ trách">' + selectHtml + '</td>' +
+            '<td data-label="Trạng thái">' + statusHtml + '</td>' +
+            '<td data-label="Thao tác"><span class="table-actions">' +
+              '<button type="button" class="table-action-link" data-cls-toggle="' + idx + '">' + (isArchived ? "Mở lại" : "Lưu trữ") + '</button>' +
+              '<span aria-hidden="true">•</span>' +
+              '<button type="button" class="table-action-link" style="color: var(--danger, #ef4444);" data-cls-del="' + idx + '">Xóa</button>' +
+            '</span></td>' +
+          '</tr>'
+        );
+      }).join("");
+    }
+
+    if (newClassForm) {
+      newClassForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (newClassError) newClassError.hidden = true;
+        var code = (newClassCode ? newClassCode.value : "").trim().toUpperCase();
+        if (!code) {
+          if (newClassError) {
+            newClassError.querySelector(".alert__desc").textContent = "Vui lòng nhập mã lớp học phần (ví dụ: CSE122.05).";
+            newClassError.hidden = false;
+          }
+          return;
+        }
+        var classes = S.load("classes") || [];
+        if (classes.some(function (c) { return String(c.code || "").toUpperCase() === code; })) {
+          if (newClassError) {
+            newClassError.querySelector(".alert__desc").textContent = "Mã lớp " + code + " đã tồn tại. Vui lòng chọn mã lớp khác.";
+            newClassError.hidden = false;
+          }
+          return;
+        }
+        var name = (newClassName ? newClassName.value : "").trim() || ("Tin học đại cương — " + code);
+        var schedule = (newClassSchedule ? newClassSchedule.value : "").trim() || "Chưa xếp lịch";
+        var room = (newClassRoom ? newClassRoom.value : "").trim() || "Chưa xếp phòng";
+        var term = (newClassTerm ? newClassTerm.value : "").trim() || "HK1 2026–2027";
+
+        classes.push({
+          id: "cls-" + Date.now(),
+          code: code,
+          name: name,
+          schedule: schedule,
+          room: room,
+          term: term,
+          status: "active"
+        });
+        S.save("classes", classes);
+
+        var assignedTeacherMsg = "";
+        var gvOpt = newClassTeacher && newClassTeacher.value ? newClassTeacher.options[newClassTeacher.selectedIndex] : null;
+        if (gvOpt && gvOpt.value) {
+          var clsKey = classKeyFromCode(code);
+          var gvName = gvOpt.getAttribute("data-name") || gvOpt.text.split("•")[0].trim();
+          var gvEmail = gvOpt.getAttribute("data-email") || (gvOpt.text.split("•")[1] || "").trim();
+          var map = S.load("classTeacherMap") || {};
+          map[clsKey] = { className: code, teacherId: gvOpt.value, teacherName: gvName, teacherEmail: gvEmail };
+          S.save("classTeacherMap", map);
+          S.pushNotification(
+            "Bạn được phân quyền quản lý lớp " + code,
+            "Lịch học: " + schedule + " • Phòng: " + room + " • " + S.nowDateTime(),
+            "teacher-my-classes.html",
+            { type: "user", value: gvOpt.value, email: gvEmail, label: "Cá nhân: " + gvName },
+            "admin-action"
+          );
+          assignedTeacherMsg = " và phân quyền cho " + gvName;
+        }
+
+        S.pushActivity("Admin thêm lớp " + code + assignedTeacherMsg);
+        newClassForm.reset();
+        if (newClassTerm) newClassTerm.value = term;
+        populateAssignControls();
+        renderAssignmentsTable();
+        S.toast("Đã tạo lớp học phần mới", code + assignedTeacherMsg + ".");
+      });
+    }
+
+    if (assignTbody) {
+      assignTbody.addEventListener("change", function (e) {
+        var sel = e.target.closest("[data-cls-teacher-select]");
+        if (!sel) return;
+        var clsKey = sel.getAttribute("data-cls-teacher-select");
+        var clsCode = sel.getAttribute("data-cls-code") || clsKey.toUpperCase();
+        var teacherId = sel.value;
+        var map = S.load("classTeacherMap") || {};
+        var prevAssigned = map[clsKey];
+        if (!teacherId) {
+          delete map[clsKey];
+          S.save("classTeacherMap", map);
+          S.pushActivity("Admin gỡ quyền quản lý lớp " + clsCode);
+          if (prevAssigned) {
+            S.pushNotification(
+              "Quản trị viên đã gỡ quyền quản lý lớp " + clsCode,
+              "Tài khoản của bạn không còn phụ trách lớp " + clsCode + " • " + S.nowDateTime(),
+              "teacher-my-classes.html",
+              { type: "user", value: prevAssigned.teacherId || "", email: prevAssigned.teacherEmail || "", label: "Cá nhân: " + prevAssigned.teacherName },
+              "admin-action"
+            );
+          }
+          S.toast("Đã gỡ phân quyền", clsCode + " hiện chưa có giảng viên phụ trách (Đã gửi thông báo).", "warning");
+          return;
+        }
+        var teacher = getActiveTeachers().find(function (t) { return t.id === teacherId; });
+        if (!teacher) return;
+        map[clsKey] = {
+          className: clsCode,
+          teacherId: teacher.id,
+          teacherName: teacher.name,
+          teacherEmail: teacher.email
+        };
         S.save("classTeacherMap", map);
-        S.pushActivity("Admin phân công " + gvText + " phụ trách lớp " + clsText);
+        S.pushActivity("Admin phân quyền " + teacher.name + " quản lý lớp " + clsCode);
+        S.pushNotification(
+          "Bạn được phân quyền quản lý lớp " + clsCode,
+          "Quản trị viên đã cấp quyền giảng dạy, giao bài và chấm bài cho lớp " + clsCode + " • " + S.nowDateTime(),
+          "teacher-my-classes.html",
+          { type: "user", value: teacher.id, email: teacher.email, label: "Cá nhân: " + teacher.name },
+          "admin-action"
+        );
+        if (prevAssigned && prevAssigned.teacherId !== teacher.id && prevAssigned.teacherEmail !== teacher.email) {
+          S.pushNotification(
+            "Quyền quản lý lớp " + clsCode + " đã được chuyển giao",
+            "Quản trị viên đã phân công giảng viên mới phụ trách lớp " + clsCode + " • " + S.nowDateTime(),
+            "teacher-my-classes.html",
+            { type: "user", value: prevAssigned.teacherId || "", email: prevAssigned.teacherEmail || "", label: "Cá nhân: " + prevAssigned.teacherName },
+            "admin-action"
+          );
+        }
+        S.toast("Đã cập nhật phân quyền", teacher.name + " phụ trách lớp " + clsCode + " (Đã gửi thông báo).");
+      });
+
+      assignTbody.addEventListener("click", function (e) {
+        var toggleBtn = e.target.closest("[data-cls-toggle]");
+        if (toggleBtn) {
+          var tIdx = Number(toggleBtn.getAttribute("data-cls-toggle"));
+          var classes = S.load("classes") || [];
+          if (!classes[tIdx]) return;
+          classes[tIdx].status = classes[tIdx].status === "archived" ? "active" : "archived";
+          S.save("classes", classes);
+          var stText = classes[tIdx].status === "archived" ? "Lưu trữ" : "Đang mở";
+          S.pushActivity("Admin đổi trạng thái lớp " + classes[tIdx].code + " → " + stText);
+          S.pushNotification(
+            "Trạng thái lớp " + classes[tIdx].code + " đã thay đổi",
+            "Quản trị viên đã chuyển lớp " + classes[tIdx].code + " sang trạng thái: " + stText + " • " + S.nowDateTime(),
+            "notifications.html",
+            { type: "class", value: classes[tIdx].code, label: "Lớp " + classes[tIdx].code },
+            "admin-action"
+          );
+          renderAssignmentsTable();
+          S.toast("Đã cập nhật trạng thái lớp", classes[tIdx].code + " (Đã gửi thông báo tới lớp)");
+          return;
+        }
+
+        var delBtn = e.target.closest("[data-cls-del]");
+        if (delBtn) {
+          var dIdx = Number(delBtn.getAttribute("data-cls-del"));
+          var clsList = S.load("classes") || [];
+          var target = clsList[dIdx];
+          if (!target || !window.confirm('Xóa lớp học phần "' + target.code + '"?')) return;
+          clsList.splice(dIdx, 1);
+          S.save("classes", clsList);
+          var mapDel = S.load("classTeacherMap") || {};
+          delete mapDel[classKeyFromCode(target.code)];
+          S.save("classTeacherMap", mapDel);
+          S.pushActivity("Admin xóa lớp học phần " + target.code);
+          renderAssignmentsTable();
+          S.toast("Đã xóa lớp học phần", target.code + " đã bị xóa.", "warning");
+        }
       });
     }
 
     renderChapters();
     renderSoftware();
-    updateAssignCopy();
+    populateAssignControls();
+    renderAssignmentsTable();
   }
 
   document.addEventListener("DOMContentLoaded", function () {
