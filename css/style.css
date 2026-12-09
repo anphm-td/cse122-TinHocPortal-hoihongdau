@@ -9014,3 +9014,444 @@ body.cr-drawer-collapsed .cr-drawer {
     top: auto;
   }
 }
+
+
+/* ============================================================
+   Chapter 1 Lesson 1 — Floating FAB & Sticky Notes (ch1-notes.js)
+   ============================================================ */
+.sn-stage-host {
+  position: relative;
+}
+
+.sn-float-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 80;
+}
+
+.sn-pinned-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 25;
+}
+
+/* Draggable Circular Floating Button (FAB) */
+.sn-fab {
+  position: fixed;
+  z-index: 92;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  background: var(--c-primary);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.36);
+  transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+.sn-fab:hover {
+  background: var(--c-primary-hover);
+  transform: scale(1.05);
+}
+.sn-fab.is-dragging {
+  cursor: grabbing;
+  transform: scale(1.08);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.45);
+  transition: none;
+}
+.sn-fab__badge {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #f59e0b;
+  color: #111827;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+  border: 2px solid var(--c-bg);
+}
+
+/* Toast feedback */
+.sn-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 72px;
+  transform: translateX(-50%);
+  z-index: 95;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: var(--c-panel);
+  border: 1px solid var(--c-border-sky);
+  color: var(--c-text);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+  max-width: min(92vw, 440px);
+  text-align: center;
+}
+
+/* Sticky Note Paper Card */
+.sn-note {
+  --sn-bg: #fef3c7;
+  --sn-head: #fde68a;
+  --sn-border: #eab308;
+  --sn-ink: #1f2430;
+  --sn-muted: #5b4d1d;
+
+  pointer-events: auto;
+  width: 248px;
+  border-radius: 12px;
+  background: var(--sn-bg);
+  border: 1px solid var(--sn-border);
+  color: var(--sn-ink);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.28);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: box-shadow 0.15s ease;
+}
+.sn-note.is-floating {
+  position: fixed;
+}
+.sn-note.is-pinned {
+  position: absolute;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+}
+.sn-note.is-dragging {
+  box-shadow: 0 18px 36px rgba(15, 23, 42, 0.38);
+  opacity: 0.96;
+}
+.sn-note.is-collapsed {
+  width: auto;
+  border-radius: 999px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+
+/* 5 Sticky Paper Colors */
+.sn-color--yellow {
+  --sn-bg: #fef3c7;
+  --sn-head: #fde68a;
+  --sn-border: #d9a406;
+  --sn-ink: #1f2430;
+  --sn-muted: #6b530e;
+}
+.sn-color--blue {
+  --sn-bg: #dbeafe;
+  --sn-head: #bfdbfe;
+  --sn-border: #60a5fa;
+  --sn-ink: #172554;
+  --sn-muted: #1e40af;
+}
+.sn-color--green {
+  --sn-bg: #dcfce7;
+  --sn-head: #bbf7d0;
+  --sn-border: #4ade80;
+  --sn-ink: #143321;
+  --sn-muted: #166534;
+}
+.sn-color--pink {
+  --sn-bg: #fce7f3;
+  --sn-head: #fbcfe8;
+  --sn-border: #f472b6;
+  --sn-ink: #3b1328;
+  --sn-muted: #9d174d;
+}
+.sn-color--purple {
+  --sn-bg: #ede9fe;
+  --sn-head: #ddd6fe;
+  --sn-border: #a78bfa;
+  --sn-ink: #27174d;
+  --sn-muted: #5b21b6;
+}
+
+/* Header (Drag Handle) */
+.sn-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 8px 6px 9px;
+  background: var(--sn-head);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.sn-note.is-dragging .sn-head {
+  cursor: grabbing;
+}
+.sn-head__left {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+.sn-grip {
+  display: inline-flex;
+  color: var(--sn-muted);
+  opacity: 0.75;
+}
+.sn-status {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--sn-muted);
+  white-space: nowrap;
+}
+.sn-head__btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.sn-hbtn {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--sn-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.sn-hbtn:hover {
+  background: rgba(15, 23, 42, 0.1);
+  color: var(--sn-ink);
+}
+.sn-hbtn--danger:hover {
+  background: rgba(220, 38, 38, 0.16);
+  color: #b91c1c;
+}
+
+/* Note Title & Body */
+.sn-title-wrap {
+  padding: 6px 10px 4px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  flex: none;
+}
+.sn-title-input {
+  width: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--sn-ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  padding: 0;
+}
+.sn-title-input::placeholder {
+  color: var(--sn-muted);
+  font-weight: 500;
+  opacity: 0.65;
+}
+
+.sn-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  padding: 7px 10px 6px;
+}
+.sn-textarea {
+  width: 100%;
+  height: 100%;
+  min-height: 54px;
+  resize: none;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--sn-ink);
+  font-family: inherit;
+  line-height: 1.48;
+  padding: 0;
+}
+.sn-textarea::placeholder {
+  color: var(--sn-muted);
+  opacity: 0.65;
+}
+
+/* Note Footer Controls */
+.sn-foot {
+  flex: none;
+  padding: 6px 22px 8px 8px;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* 2D Corner Resize Handle */
+.sn-resize-handle {
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--sn-muted);
+  opacity: 0.72;
+  cursor: nwse-resize;
+  touch-action: none;
+  user-select: none;
+  border-radius: 4px;
+}
+.sn-resize-handle:hover,
+.sn-note.is-resizing .sn-resize-handle {
+  opacity: 1;
+  background: rgba(15, 23, 42, 0.1);
+}
+.sn-note.is-resizing {
+  user-select: none;
+  box-shadow: 0 16px 34px rgba(15, 23, 42, 0.36);
+}
+.sn-palette {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sn-dot {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(15, 23, 42, 0.22);
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+.sn-dot:hover {
+  transform: scale(1.14);
+}
+.sn-dot.is-active {
+  box-shadow: 0 0 0 2px #1f2430;
+}
+.sn-dot--yellow { background: #fde047; }
+.sn-dot--blue { background: #93c5fd; }
+.sn-dot--green { background: #86efac; }
+.sn-dot--pink { background: #f9a8d4; }
+.sn-dot--purple { background: #c4b5fd; }
+
+.sn-foot__right {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.sn-font-ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: rgba(15, 23, 42, 0.07);
+  border-radius: 7px;
+  padding: 2px;
+}
+.sn-fbtn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--sn-ink);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 6px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.sn-fbtn:hover {
+  background: rgba(15, 23, 42, 0.12);
+}
+.sn-fval {
+  min-width: 20px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--sn-muted);
+}
+
+.sn-pin-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 7px;
+  border: 1px solid rgba(15, 23, 42, 0.18);
+  background: rgba(255, 255, 255, 0.62);
+  color: var(--sn-ink);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+.sn-pin-btn:hover {
+  background: #1f2430;
+  border-color: #1f2430;
+  color: #ffffff;
+}
+.sn-pin-btn.is-pinned {
+  background: #1f2430;
+  border-color: #1f2430;
+  color: #ffffff;
+}
+.sn-pin-btn.is-pinned:hover {
+  opacity: 0.88;
+}
+
+/* Collapsed mini pin chip */
+.sn-mini-chip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 210px;
+  height: 32px;
+  padding: 0 11px 0 9px;
+  border-radius: 999px;
+  border: 1.5px solid var(--sn-border);
+  background: var(--sn-head);
+  color: var(--sn-ink);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
+}
+.sn-mini-chip:hover {
+  filter: brightness(0.97);
+}
+.sn-mini-chip__icon {
+  display: inline-flex;
+  color: var(--sn-muted);
+  flex: none;
+}
+.sn-mini-chip__txt {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

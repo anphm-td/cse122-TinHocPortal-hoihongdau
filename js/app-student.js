@@ -3796,6 +3796,9 @@
       }
 
       renderTouchCard(lesson);
+      if (window.THPCh1Notes && typeof window.THPCh1Notes.sync === "function") {
+        window.THPCh1Notes.sync(lesson, { readingCard: readingCard });
+      }
       renderBeatStrip(lesson);
       renderDepthTicker(lesson);
       mountInteractiveLab(lesson);
