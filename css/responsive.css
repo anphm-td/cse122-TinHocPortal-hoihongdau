@@ -184,8 +184,10 @@
 
   /* table → card (yêu cầu bảo vệ: đổi table thành card) */
   .table thead { display: none; }
+  .table tbody { display: block; width: 100%; }
   .table tbody tr {
     display: block;
+    width: 100%;
     background: var(--c-panel);
     border: 1px solid var(--c-border);
     border-radius: var(--r-control);
@@ -197,42 +199,115 @@
   .table td {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    gap: var(--sp-3);
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 4px var(--sp-3);
     border: 0;
     padding: var(--sp-2) 0;
     text-align: right;
+    min-width: 0;
+    word-break: normal;
+    overflow-wrap: break-word;
   }
-  .table td::before {
+  .table td[data-label]::before {
     content: attr(data-label);
-    flex: none;
+    flex: 0 1 46%;
+    max-width: 46%;
     font-size: var(--fs-2xs);
     font-weight: 600;
-    letter-spacing: 0.06em;
+    line-height: 1.35;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
     color: var(--c-text-muted);
     text-align: left;
+    white-space: normal;
   }
 
-  /* table--light mobile cards (teacher + admin) */
+  /* Bảng nội dung bài giảng (.reading-card & #deepcs-practice-guide):
+     xếp dọc Nhãn trên → Nội dung dưới 100% chiều rộng, không ép chữ dọc từng ký tự */
+  .reading-card .table,
+  #deepcs-practice-guide .table {
+    display: block;
+    width: 100%;
+    overflow-x: visible;
+  }
+  .reading-card .table tbody tr,
+  #deepcs-practice-guide .table tbody tr {
+    background: var(--c-surface);
+    padding: 10px 14px;
+  }
+  .reading-card .table td,
+  #deepcs-practice-guide .table td {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 4px;
+    width: 100%;
+    text-align: left;
+    padding: 8px 0;
+    border: 0;
+    border-bottom: 1px solid var(--c-border);
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+  .reading-card .table td:last-child,
+  #deepcs-practice-guide .table td:last-child {
+    border-bottom: 0;
+    padding-bottom: 2px;
+  }
+  .reading-card .table td[data-label]::before,
+  #deepcs-practice-guide .table td[data-label]::before {
+    flex: none;
+    max-width: 100%;
+    width: 100%;
+    font-size: 11px;
+    line-height: 1.35;
+    letter-spacing: 0.04em;
+    white-space: normal;
+    color: var(--c-text-muted);
+  }
+  [data-theme="light"] .reading-card .table tbody tr,
+  [data-theme="light"] #deepcs-practice-guide .table tbody tr {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+  }
+
+  /* table--light mobile cards (teacher + admin, đồng bộ Dark & Light mode) */
   .table-wrap--light { padding: var(--sp-3); }
   .table-wrap + .btn { margin-top: var(--sp-3); }
   .table--light tbody tr,
   body[data-role="admin"] .table--light tbody tr {
-    background: #ffffff;
-    border-color: #e2e8f0;
+    background: var(--c-panel);
+    border-color: var(--c-border);
   }
   .table--light tbody tr:hover,
   body[data-role="admin"] .table--light tbody tr:hover {
-    background: #f8fafc;
+    background: var(--c-panel-2);
   }
   .table--light td {
     border: 0;
     padding: var(--sp-2) 0;
-    color: #0f172a;
+    color: var(--c-text);
   }
   .table--light td::before,
   body[data-role="admin"] .table--light td::before {
+    color: var(--c-text-muted);
+  }
+  [data-theme="light"] .table--light tbody tr,
+  [data-theme="light"] body[data-role="admin"] .table--light tbody tr {
+    background: #ffffff;
+    border-color: #e2e8f0;
+  }
+  [data-theme="light"] .table--light tbody tr:hover,
+  [data-theme="light"] body[data-role="admin"] .table--light tbody tr:hover {
+    background: #f8fafc;
+  }
+  [data-theme="light"] .table--light td {
+    color: #0f172a;
+  }
+  [data-theme="light"] .table--light td::before,
+  [data-theme="light"] body[data-role="admin"] .table--light td::before {
     color: #64748b;
   }
   .table--light .table-actions { justify-content: flex-end; }
