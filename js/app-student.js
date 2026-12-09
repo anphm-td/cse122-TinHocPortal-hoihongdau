@@ -299,7 +299,17 @@
 
   function fileName() {
     var p = window.location.pathname.replace(/\\/g, "/");
-    return p.split("/").pop() || "";
+    if (p.length > 1 && p.charAt(p.length - 1) === "/") {
+      var trimmed = p.replace(/\/+$/, "");
+      var seg = trimmed.split("/").pop() || "";
+      if (/\/pages\/[^/]+$/i.test(trimmed) && seg.indexOf(".") === -1) {
+        return seg + ".html";
+      }
+      return "index.html";
+    }
+    var name = p.split("/").pop() || "index.html";
+    if (name.indexOf(".") === -1) name += ".html";
+    return name;
   }
 
   function getMode() {
@@ -2056,17 +2066,157 @@
       var mGpa = document.getElementById("sdash-m-gpa");
       var mLessons = document.getElementById("sdash-m-lessons");
       var mDue = document.getElementById("sdash-m-due");
+      var mPractices = document.getElementById("sdash-yp-practices");
+      var ypFill = document.getElementById("sdash-yp-fill");
+      var ypScope = document.getElementById("yp-scope-badge");
+      var ypLabel = document.getElementById("yp-overall-label");
+      var ypSub = document.getElementById("yp-overall-sub");
+      var ypFourthLbl = document.getElementById("sdash-yp-fourth-lbl");
+      var isOceanMode = getMode() === "ocean";
+
+      var unlockedChCount = 1;
+      if (window.THPDeepCS && typeof window.THPDeepCS.isChapterUnlocked === "function") {
+        ["ch2", "ch3", "ch4", "ch5"].forEach(function (cid) {
+          if (window.THPDeepCS.isChapterUnlocked(cid)) unlockedChCount++;
+        });
+      }
+
       if (mPct) mPct.textContent = m.pct + "%";
-      if (mGpa) mGpa.textContent = m.avgGpa;
+      if (ypFill) ypFill.style.width = m.pct + "%";
       if (mLessons) mLessons.textContent = m.doneCount + "/" + m.totalLessons;
 
-      if (mDue && S) {
-        var openPractices = S.load("practices").filter(function (p) { return p.status !== "archived"; });
-        var todoCount = openPractices.filter(function (p) {
-          return !m.mySubs.some(function (sub) { return sub.practiceId === p.id && sub.status === "graded"; });
-        }).length;
-        mDue.textContent = String(todoCount).padStart(2, "0");
+      if (ypScope) {
+        ypScope.textContent = isOceanMode
+          ? ("TẦNG " + unlockedChCount + "/5")
+          : ("CHƯƠNG " + unlockedChCount + "/5");
       }
+      if (ypLabel) {
+        ypLabel.textContent = isOceanMode ? "Tiến độ hải trình" : "Hoàn thành học phần";
+      }
+      if (ypSub) {
+        ypSub.textContent = isOceanMode
+          ? (m.doneCount + "/" + m.totalLessons + " bài · " + formatMeters(m.depthMeters) + " / 11.000m")
+          : (m.doneCount + "/" + m.totalLessons + " bài giảng · " + unlockedChCount + "/5 chương đã mở");
+      }
+
+      if (mGpa) {
+        if (isOceanMode) {
+          mGpa.textContent = formatMeters(m.depthMeters);
+          if (ypFourthLbl) ypFourthLbl.textContent = "Độ sâu hiện tại";
+        } else {
+          mGpa.textContent = m.avgGpa;
+          if (ypFourthLbl) ypFourthLbl.textContent = "Điểm trung bình";
+        }
+      }
+
+      if (S) {
+        var curriculumPractices = (curriculum && Array.isArray(curriculum.practices) && curriculum.practices.length)
+          ? curriculum.practices
+          : S.load("practices");
+        var openPractices = curriculumPractices.filter(function (p) { return p.status !== "archived"; });
+        var submittedIds = {};
+        m.mySubs.forEach(function (sub) {
+          if (sub && sub.practiceId && sub.status !== "rejected") submittedIds[sub.practiceId] = true;
+        });
+        var submittedCount = Object.keys(submittedIds).length;
+        var todoCount = openPractices.filter(function (p) {
+          return !m.mySubs.some(function (sub) { return sub.practiceId === p.id && (sub.status === "graded" || sub.status === "waiting"); });
+        }).length;
+        if (mPractices) mPractices.textContent = submittedCount + "/" + openPractices.length;
+        if (mDue) mDue.textContent = String(todoCount).padStart(2, "0");
+      }
+
+      renderTodoCarousel(curriculum, m);
+    }
+
+    function renderTodoCarousel(curriculum, metrics) {
+      var track = document.getElementById("sdash-todo-track");
+      var countBadge = document.getElementById("sdash-todo-count");
+      if (!track || !S) return;
+
+      var items = [];
+      var notifs = (S.load("notifications") || []).filter(function (n) { return !n.read; });
+      notifs.slice(0, 3).forEach(function (n) {
+        items.push({
+          tag: "Thông báo mới",
+          tagCls: "badge--info",
+          title: n.title || "Cập nhật mới từ lớp CSE122",
+          meta: n.meta || "Chưa đọc",
+          href: n.href || "notifications.html",
+          cta: "Xem ngay →"
+        });
+      });
+
+      var mySubs = (metrics && metrics.mySubs) || [];
+      mySubs.filter(function (s) { return s.status === "rejected"; }).forEach(function (s) {
+        items.push({
+          tag: "Cần sửa lại",
+          tagCls: "badge--error",
+          title: s.practiceTitle || ("Bài thực hành " + s.practiceId),
+          meta: (s.practiceId || "") + " · Giảng viên yêu cầu chỉnh sửa",
+          href: "student-practice-do.html?id=" + encodeURIComponent(s.practiceId),
+          cta: "Sửa bài →"
+        });
+      });
+
+      var practices = (curriculum && Array.isArray(curriculum.practices) && curriculum.practices.length)
+        ? curriculum.practices
+        : (S.load("practices") || []);
+      var donePracticeIds = {};
+      mySubs.forEach(function (s) {
+        if (s && s.practiceId && (s.status === "graded" || s.status === "waiting")) {
+          donePracticeIds[s.practiceId] = true;
+        }
+      });
+      practices.filter(function (p) {
+        return p && p.status !== "archived" && !donePracticeIds[p.id];
+      }).slice(0, 6).forEach(function (p) {
+        items.push({
+          tag: "Bài tập cần làm",
+          tagCls: "badge--warning",
+          title: stripEmoji(p.title || p.id),
+          meta: p.id + (p.due ? (" · Hạn " + p.due) : ""),
+          href: "student-practice-do.html?id=" + encodeURIComponent(p.id),
+          cta: "Làm bài →"
+        });
+      });
+
+      if (!S.hasPassedChapter1()) {
+        items.push({
+          tag: "Kiểm tra chương",
+          tagCls: "badge--teal",
+          title: "Kiểm tra cuối Chương 1: Tin học văn phòng",
+          meta: "Đạt ≥ 70% để mở khóa chương tiếp theo",
+          href: "student-quiz.html?quiz=quiz-ch1",
+          cta: "Vào làm bài →"
+        });
+      }
+
+      if (countBadge) {
+        countBadge.textContent = items.length + " mục";
+      }
+
+      if (!items.length) {
+        track.innerHTML =
+          '<div class="yp-todo-empty">' +
+            '<span class="badge badge--success">Hoàn thành tốt</span>' +
+            '<p class="yp-todo-item__meta">Bạn đã xử lý xong tất cả thông báo và bài tập mở hiện tại.</p>' +
+          "</div>";
+        return;
+      }
+
+      track.innerHTML = items.map(function (it) {
+        return (
+          '<a class="yp-todo-item" href="' + esc(it.href) + '">' +
+            '<div class="yp-todo-item__top">' +
+              '<span class="badge ' + it.tagCls + '">' + esc(it.tag) + "</span>" +
+              '<span class="yp-todo-item__cta">' + esc(it.cta) + "</span>" +
+            "</div>" +
+            '<p class="yp-todo-item__title">' + esc(it.title) + "</p>" +
+            '<p class="yp-todo-item__meta">' + esc(it.meta) + "</p>" +
+          "</a>"
+        );
+      }).join("");
     }
 
     function renderCustomRouteBanner(curriculum) {
@@ -3656,6 +3806,9 @@
       }
 
       renderTouchCard(lesson);
+      if (window.THPCh1Notes && typeof window.THPCh1Notes.sync === "function") {
+        window.THPCh1Notes.sync(lesson, { readingCard: readingCard });
+      }
       renderBeatStrip(lesson);
       renderDepthTicker(lesson);
       mountInteractiveLab(lesson);

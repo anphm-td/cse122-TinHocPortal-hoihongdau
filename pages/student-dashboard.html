@@ -22,12 +22,6 @@
 <!-- SHELL:student — sửa qua design/snippet-shells.html -->
 <div class="app-shell">
   <aside class="sidebar">
-    <div class="sidebar__brand">
-      <a class="logo logo--sm" href="../index.html">
-        <span class="logo__mark">TH</span>
-        <span class="logo__name">TinHocPortal</span>
-      </a>
-    </div>
     <nav class="sidebar__nav" aria-label="Điều hướng sinh viên">
       <a class="nav-item nav-item--active" href="student-dashboard.html" aria-current="page"><span class="nav-item__dot"></span><span class="nav-item__label">Tổng quan</span></a>
       <a class="nav-item" href="student-lesson-view.html#state-chapter-list"><span class="nav-item__dot"></span><span class="nav-item__label">Bài giảng</span></a>
@@ -39,14 +33,14 @@
 
   <div class="main-area">
     <header class="topbar">
+      <div class="topbar__brand">
+        <a class="logo logo--sm" href="../index.html">
+          <span class="logo__mark">TH</span>
+          <span class="logo__name">TinHocPortal</span>
+        </a>
+      </div>
       <div class="topbar__context">
         <span class="topbar__course">CSE122 • Tin học đại cương</span>
-        <div class="topbar__rail">
-          <span class="mono" data-only-mode="standard">CHƯƠNG 1/5 • TỔNG QUAN</span>
-          <span class="mono" data-only-mode="ocean">TẦNG 1/5 • 200M / 11.000M</span>
-          <span class="topbar__rail-sep" aria-hidden="true"></span>
-          <span><b class="mono-sky">22%</b> • 8/37 bài</span>
-        </div>
       </div>
       <div class="topbar__account">
         <a class="topbar__user" href="#account-menu" aria-haspopup="true">
@@ -165,6 +159,76 @@ Thuyết trình
               <div id="chapter-cards-grid" class="udacity-grid" aria-label="Danh sách 5 chương học"></div>
             </section>
           </div>
+
+          <!-- Cột phải: Tiến độ của bạn + Việc cần làm & Thông báo -->
+          <aside class="sdash-aside stack" style="gap: var(--sp-4);" aria-label="Tiến độ học tập và việc cần làm">
+            <section class="yp-card" aria-labelledby="yp-heading">
+              <div class="yp-card__head">
+                <h2 id="yp-heading" class="yp-card__title">Tiến độ của bạn</h2>
+                <span id="yp-scope-badge" class="yp-scope-text mono">CSE122</span>
+              </div>
+
+              <div class="yp-overall">
+                <div class="yp-overall__row">
+                  <span id="yp-overall-label" class="yp-overall__label">Hoàn thành học phần</span>
+                  <strong id="sdash-m-pct" class="yp-overall__pct mono">22%</strong>
+                </div>
+                <div class="prog-row__track">
+                  <span id="sdash-yp-fill" class="prog-row__fill prog-row__fill--sky" style="width: 22%;"></span>
+                </div>
+                <p id="yp-overall-sub" class="yp-overall__sub">8/37 bài giảng • Chương 1/5 đang mở</p>
+              </div>
+
+              <div class="yp-grid">
+                <div class="yp-tile">
+                  <span class="yp-tile__icon yp-tile__icon--blue" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                  </span>
+                  <strong id="sdash-m-lessons" class="yp-tile__val mono">8/37</strong>
+                  <span class="yp-tile__lbl">Bài giảng đã học</span>
+                </div>
+                <div class="yp-tile">
+                  <span class="yp-tile__icon yp-tile__icon--green" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                  </span>
+                  <strong id="sdash-yp-practices" class="yp-tile__val mono">0/24</strong>
+                  <span class="yp-tile__lbl">Thực hành đã nộp</span>
+                </div>
+                <div class="yp-tile">
+                  <span class="yp-tile__icon yp-tile__icon--amber" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  </span>
+                  <strong id="sdash-m-due" class="yp-tile__val mono">00</strong>
+                  <span class="yp-tile__lbl">Bài tập cần làm</span>
+                </div>
+                <div class="yp-tile">
+                  <span class="yp-tile__icon yp-tile__icon--purple" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                  </span>
+                  <strong id="sdash-m-gpa" class="yp-tile__val mono">8.6</strong>
+                  <span id="sdash-yp-fourth-lbl" class="yp-tile__lbl">Điểm trung bình</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Việc cần làm & Thông báo (chuyển vào ngay dưới Tiến độ của bạn) -->
+            <section id="sdash-todo-section" class="yp-todo-card" aria-labelledby="sdash-todo-title">
+              <div class="yp-card__head">
+                <h2 id="sdash-todo-title" class="yp-todo-card__heading">Việc cần làm &amp; Thông báo</h2>
+                <span id="sdash-todo-count" class="yp-scope-text mono">0 mục</span>
+              </div>
+              <div id="sdash-todo-track" class="yp-todo-list" role="region" aria-label="Danh sách việc cần làm và thông báo"></div>
+              <div class="yp-todo-card__foot">
+                <a class="yp-todo-card__link" href="student-my-assignments.html">Tất cả bài tập →</a>
+                <a class="yp-todo-card__link" href="notifications.html">Hộp thư →</a>
+              </div>
+            </section>
+
+            <section class="yp-quick-links" aria-label="Lối tắt hỗ trợ và cài đặt">
+              <a class="yp-quick-link" href="student-account.html">Trợ giúp</a>
+              <a class="yp-quick-link" href="settings.html">Cài đặt trải nghiệm</a>
+            </section>
+          </aside>
         </div>
       </div>
 
