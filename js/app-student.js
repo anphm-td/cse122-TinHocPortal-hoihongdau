@@ -299,7 +299,17 @@
 
   function fileName() {
     var p = window.location.pathname.replace(/\\/g, "/");
-    return p.split("/").pop() || "";
+    if (p.length > 1 && p.charAt(p.length - 1) === "/") {
+      var trimmed = p.replace(/\/+$/, "");
+      var seg = trimmed.split("/").pop() || "";
+      if (/\/pages\/[^/]+$/i.test(trimmed) && seg.indexOf(".") === -1) {
+        return seg + ".html";
+      }
+      return "index.html";
+    }
+    var name = p.split("/").pop() || "index.html";
+    if (name.indexOf(".") === -1) name += ".html";
+    return name;
   }
 
   function getMode() {

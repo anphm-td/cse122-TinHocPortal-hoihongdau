@@ -201,8 +201,18 @@
 
   function currentFilename() {
     var path = window.location.pathname.replace(/\\/g, "/");
+    if (path.length > 1 && path.charAt(path.length - 1) === "/") {
+      var trimmed = path.replace(/\/+$/, "");
+      var seg = trimmed.split("/").pop() || "";
+      if (/\/pages\/[^/]+$/i.test(trimmed) && seg.indexOf(".") === -1) {
+        return seg + ".html";
+      }
+      return "index.html";
+    }
     var parts = path.split("/");
-    return parts[parts.length - 1] || "index.html";
+    var name = parts[parts.length - 1] || "index.html";
+    if (name.indexOf(".") === -1) name += ".html";
+    return name;
   }
 
   function getInitial(name) {
