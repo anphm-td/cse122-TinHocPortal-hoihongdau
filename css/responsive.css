@@ -224,32 +224,58 @@
   }
 
   /* Bảng nội dung bài giảng (.reading-card & #deepcs-practice-guide):
-     xếp dọc Nhãn trên → Nội dung dưới 100% chiều rộng, không ép chữ dọc từng ký tự */
+     dùng display: block (KHÔNG dùng flex để giữ <b>, <code>, <i> chạy ngang tự nhiên),
+     nhãn cột xếp 100% chiều rộng phía trên, nội dung 100% chiều rộng phía dưới */
+  .reading-card {
+    padding: 18px 16px;
+  }
   .reading-card .table,
-  #deepcs-practice-guide .table {
+  .reading-card table,
+  #deepcs-practice-guide .table,
+  #deepcs-practice-guide table {
     display: block;
     width: 100%;
+    max-width: 100%;
     overflow-x: visible;
+    border: 0;
+  }
+  .reading-card .table thead,
+  #deepcs-practice-guide .table thead {
+    display: none;
+  }
+  .reading-card .table tbody,
+  #deepcs-practice-guide .table tbody {
+    display: block;
+    width: 100%;
   }
   .reading-card .table tbody tr,
   #deepcs-practice-guide .table tbody tr {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
     background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: 10px;
     padding: 10px 14px;
+    margin-bottom: 12px;
+  }
+  .reading-card .table tbody tr:last-child,
+  #deepcs-practice-guide .table tbody tr:last-child {
+    margin-bottom: 0;
   }
   .reading-card .table td,
   #deepcs-practice-guide .table td {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start;
-    gap: 4px;
+    display: block;
     width: 100%;
+    box-sizing: border-box;
     text-align: left;
     padding: 8px 0;
     border: 0;
     border-bottom: 1px solid var(--c-border);
+    white-space: normal;
     word-break: normal;
     overflow-wrap: break-word;
+    line-height: 1.55;
   }
   .reading-card .table td:last-child,
   #deepcs-practice-guide .table td:last-child {
@@ -258,14 +284,19 @@
   }
   .reading-card .table td[data-label]::before,
   #deepcs-practice-guide .table td[data-label]::before {
-    flex: none;
-    max-width: 100%;
+    content: attr(data-label);
+    display: block;
     width: 100%;
+    max-width: 100%;
+    margin-bottom: 4px;
     font-size: 11px;
+    font-weight: 600;
     line-height: 1.35;
     letter-spacing: 0.04em;
-    white-space: normal;
+    text-transform: uppercase;
     color: var(--c-text-muted);
+    white-space: normal;
+    text-align: left;
   }
   [data-theme="light"] .reading-card .table tbody tr,
   [data-theme="light"] #deepcs-practice-guide .table tbody tr {
@@ -679,7 +710,7 @@
     min-width: 0;
     width: 100%;
   }
-  .reading-card table {
+  .reading-card table:not(.table) {
     display: block;
     overflow-x: auto;
   }
