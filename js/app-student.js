@@ -3040,26 +3040,41 @@
       renderChapterListState();
     }
 
+    function isCh1Lesson(lesson) {
+      if (!lesson) return false;
+      var ch = String(lesson.chapterId || "").toLowerCase();
+      var lid = String(lesson.id || "").toLowerCase();
+      return ch === "ch1" || lid.indexOf("ch1-") === 0;
+    }
+
     function renderBeatStrip(lesson) {
       if (!beatStripEl || !lesson) return;
       var D = window.THPDeepCS;
+      var isCh1 = isCh1Lesson(lesson);
       var beatsObj = (D && typeof D.getLessonBeats === "function")
         ? D.getLessonBeats(lesson.id)
         : { touch: true, predict: false, do: false, anchor: isLessonCompleted(lesson.id), completedCount: 1, pct: 25 };
 
-      var items = [
-        { key: "touch", num: 1, label: "1. Tình huống", target: "#lesson-touch-card" },
-        { key: "predict", num: 2, label: "2. Thử đoán", target: "#lesson-inline-check" },
-        { key: "do", num: 3, label: "3. Thử tay", target: "#lesson-interactive-lab" },
-        { key: "anchor", num: 4, label: "4. Chốt ý chính", target: "#lesson-anchor-card" }
-      ];
+      var items = isCh1
+        ? [
+            { key: "touch", num: 1, label: "1. Tình huống", target: "#lesson-touch-card" },
+            { key: "anchor", num: 2, label: "2. Chốt ý chính", target: "#lesson-anchor-card" }
+          ]
+        : [
+            { key: "touch", num: 1, label: "1. Tình huống", target: "#lesson-touch-card" },
+            { key: "predict", num: 2, label: "2. Thử đoán", target: "#lesson-inline-check" },
+            { key: "do", num: 3, label: "3. Thử tay", target: "#lesson-interactive-lab" },
+            { key: "anchor", num: 4, label: "4. Chốt ý chính", target: "#lesson-anchor-card" }
+          ];
+      var doneCount = items.filter(function (it) { return !!beatsObj[it.key]; }).length;
+      var stripPct = Math.round((doneCount / items.length) * 100);
       var firstPending = items.find(function (it) { return !beatsObj[it.key]; });
       var activeKey = firstPending ? firstPending.key : "anchor";
 
       beatStripEl.innerHTML =
         '<div class="beat-strip__head">' +
-          '<span class="beat-strip__title">4 bước học chủ động</span>' +
-          '<span class="beat-strip__meta">' + (beatsObj.completedCount || 0) + "/4 bước • " + (beatsObj.pct || 0) + "%</span>" +
+          '<span class="beat-strip__title">' + (isCh1 ? "Tiến trình bài học" : "4 bước học chủ động") + "</span>" +
+          '<span class="beat-strip__meta">' + doneCount + "/" + items.length + " bước • " + stripPct + "%</span>" +
         "</div>" +
         '<div class="beat-strip__track">' +
           items.map(function (it) {
@@ -3073,7 +3088,7 @@
             );
           }).join("") +
         "</div>" +
-        '<div class="beat-strip__bar"><span class="beat-strip__fill" style="width:' + (beatsObj.pct || 0) + '%;"></span></div>';
+        '<div class="beat-strip__bar"><span class="beat-strip__fill" style="width:' + stripPct + '%;"></span></div>';
 
       beatStripEl.querySelectorAll("[data-beat-jump]").forEach(function (btn) {
         btn.addEventListener("click", function () {
@@ -3114,6 +3129,11 @@
 
     function renderSocraticDrawer(lesson) {
       if (!socraticDrawerEl || !lesson) return;
+      if (isCh1Lesson(lesson)) {
+        socraticDrawerEl.hidden = true;
+        socraticDrawerEl.innerHTML = "";
+        return;
+      }
       var data = resolveLessonCheckData(lesson, getMode());
       var steps = data.socraticSteps || [];
       var D = window.THPDeepCS;
@@ -3189,21 +3209,24 @@
 
     function renderAnchorCard(lesson) {
       if (!anchorCardEl || !lesson) return;
+      var isCh1 = isCh1Lesson(lesson);
       var data = resolveLessonCheckData(lesson, getMode());
       var isDone = isLessonCompleted(lesson.id);
       var D = window.THPDeepCS;
       var beatsObj = (D && typeof D.getLessonBeats === "function") ? D.getLessonBeats(lesson.id) : { predict: false, anchor: isDone };
       var readyNote = isDone
         ? "Đã hoàn thành bài học và thêm vào lịch ôn tập 1–3–7–21 ngày."
-        : (beatsObj.predict
-            ? "Bạn đã hoàn thành bước Thử đoán — bấm nút bên cạnh để chốt ý chính và hoàn thành bài."
-            : "Đọc kỹ phần Chốt ý chính và làm câu Thử đoán ở trên, hoặc bấm hoàn thành khi đã nắm vững.");
+        : (isCh1
+            ? "Đọc kỹ phần Chốt ý chính và bấm hoàn thành khi đã nắm vững bài học."
+            : (beatsObj.predict
+                ? "Bạn đã hoàn thành bước Thử đoán — bấm nút bên cạnh để chốt ý chính và hoàn thành bài."
+                : "Đọc kỹ phần Chốt ý chính và làm câu Thử đoán ở trên, hoặc bấm hoàn thành khi đã nắm vững."));
 
       anchorCardEl.className = "alert alert--info stack";
       anchorCardEl.style.gap = "var(--sp-3)";
       anchorCardEl.innerHTML =
         '<div class="stack" style="gap:4px;">' +
-          '<p class="alert__title">4. Chốt ý chính</p>' +
+          '<p class="alert__title">' + (isCh1 ? "Chốt ý chính" : "4. Chốt ý chính") + "</p>" +
           '<p class="alert__text">' + esc(data.anchorSummary) + "</p>" +
         "</div>" +
         '<div class="row" style="justify-content:space-between; align-items:center; gap:var(--sp-3); flex-wrap:wrap;">' +
@@ -3392,6 +3415,12 @@
 
     function renderInlineCheck(lesson) {
       if (!inlineCheckMount || !lesson) return;
+      if (isCh1Lesson(lesson)) {
+        inlineCheckMount.hidden = true;
+        inlineCheckMount.innerHTML = "";
+        return;
+      }
+      inlineCheckMount.hidden = false;
       var mode = getMode();
       var data = resolveLessonCheckData(lesson, mode);
       var doneIds = S.load("completedLessons") || [];
@@ -3730,6 +3759,253 @@
       }
     }
 
+    function enhanceLessonSelfCheckQuiz(container, lesson) {
+      if (!container || !lesson) return;
+      var headings = Array.prototype.slice.call(container.querySelectorAll("h3"));
+      var targetH3 = null;
+      var removeNodes = [];
+      var questions = [];
+
+      function isMcqList(el) {
+        if (!el || (el.tagName !== "UL" && el.tagName !== "OL")) return false;
+        var lis = Array.prototype.slice.call(el.querySelectorAll(":scope > li"));
+        if (lis.length < 2) return false;
+        var matched = lis.filter(function (li) {
+          return /^(?:<(?:b|strong)>)?[A-D](?:<\/(?:b|strong)>)?\s*[\.\)]/i.test(li.innerHTML.trim());
+        });
+        return matched.length >= 2;
+      }
+
+      function extractExplanation(det) {
+        var result = { correct: "A", explainHtml: "" };
+        if (!det) return result;
+        var detClone = det.cloneNode(true);
+        var sum = detClone.querySelector("summary");
+        if (sum) sum.remove();
+
+        var fullText = detClone.textContent || "";
+        var ansMatch = fullText.match(/Đáp án(?:\s*đúng)?\s*[:\-]\s*([A-D])/i);
+        if (ansMatch) result.correct = ansMatch[1].toUpperCase();
+
+        var explainLis = detClone.querySelectorAll("li");
+        if (explainLis.length) {
+          result.explainHtml = Array.prototype.slice.call(explainLis).map(function (li) {
+            return li.innerHTML.trim();
+          }).join(" ");
+          return result;
+        }
+
+        var ps = Array.prototype.slice.call(detClone.querySelectorAll("p"));
+        if (ps.length > 1) {
+          var restPs = ps.filter(function (p, idx) {
+            if (idx === 0 && /^\s*Đáp án(?:\s*đúng)?\s*[:\-]/i.test((p.textContent || "").trim())) {
+              return false;
+            }
+            return true;
+          });
+          if (restPs.length) {
+            result.explainHtml = restPs.map(function (p) { return p.innerHTML.trim(); }).join("<br>");
+            return result;
+          }
+        }
+
+        var raw = detClone.innerHTML.trim();
+        raw = raw.replace(/^\s*<p>\s*<(?:b|strong)>Đáp án(?:\s*đúng)?\s*[:\-]\s*[A-D]\.?<\/(?:b|strong)>\s*/i, "<p>");
+        raw = raw.replace(/^\s*<(?:b|strong)>Đáp án(?:\s*đúng)?\s*[:\-]\s*[A-D]\.?<\/(?:b|strong)>\s*/i, "");
+        result.explainHtml = raw;
+        return result;
+      }
+
+      for (var hi = 0; hi < headings.length; hi++) {
+        var hText = (headings[hi].textContent || "").trim();
+        if (!/^Tự kiểm tra/i.test(hText) && !/Tự kiểm tra\s*&/i.test(hText)) continue;
+
+        var candNodes = [];
+        var cur = headings[hi].nextElementSibling;
+        while (cur && cur.tagName !== "H3") {
+          candNodes.push(cur);
+          cur = cur.nextElementSibling;
+        }
+
+        var candQuestions = [];
+        var pendingPrompt = [];
+        var lastConsumedIdx = -1;
+
+        for (var i = 0; i < candNodes.length; i++) {
+          var el = candNodes[i];
+          if (isMcqList(el)) {
+            var det = candNodes[i + 1] && candNodes[i + 1].tagName === "DETAILS" ? candNodes[i + 1] : null;
+            var promptEls = pendingPrompt.filter(function (n) { return n.tagName !== "HR"; });
+            // Nếu mở đầu có câu dẫn chung (trước H4 câu 1) thì bỏ câu dẫn thừa ra khỏi prompt
+            if (promptEls.length > 1 && promptEls[0].tagName === "P" && promptEls[1].tagName === "H4") {
+              promptEls = promptEls.slice(1);
+            }
+            var titleHtml = "";
+            var bodyHtml = "";
+            if (promptEls.length) {
+              titleHtml = promptEls[0].innerHTML.trim();
+              if (promptEls.length > 1) {
+                bodyHtml = promptEls.slice(1).map(function (n) { return n.outerHTML; }).join("");
+              }
+            } else {
+              titleHtml = "Câu " + (candQuestions.length + 1);
+            }
+
+            var opts = Array.prototype.slice.call(el.querySelectorAll(":scope > li")).map(function (li, idx) {
+              var rawHtml = li.innerHTML.trim();
+              var m = rawHtml.match(/^(?:<(?:b|strong)>)?([A-D])\.?(?:<\/(?:b|strong)>)?\s*[\.\)]?\s*([\s\S]*)$/i);
+              var key = m ? m[1].toUpperCase() : String.fromCharCode(65 + idx);
+              var textHtml = m ? m[2].trim() : rawHtml;
+              return { key: key, html: textHtml };
+            });
+
+            var parsedAns = extractExplanation(det);
+            candQuestions.push({
+              titleHtml: titleHtml,
+              bodyHtml: bodyHtml,
+              options: opts,
+              correct: parsedAns.correct,
+              explainHtml: parsedAns.explainHtml
+            });
+
+            pendingPrompt = [];
+            lastConsumedIdx = det ? (i + 1) : i;
+            if (det) i++;
+          } else {
+            pendingPrompt.push(el);
+          }
+        }
+
+        if (candQuestions.length && lastConsumedIdx >= 0) {
+          targetH3 = headings[hi];
+          removeNodes = candNodes.slice(0, lastConsumedIdx + 1);
+          questions = candQuestions;
+          break;
+        }
+      }
+
+      if (!targetH3 || !questions.length) return;
+
+      var wrap = document.createElement("div");
+      wrap.className = "lesson-selfcheck stack";
+      wrap.style.gap = "var(--sp-4)";
+      wrap.style.marginTop = "var(--sp-3)";
+
+      var picks = {};
+      var celebrated = false;
+      var lessonLabel = lesson.title ? ("bài \"" + lesson.title + "\"") : "bài học này";
+
+      function renderQuiz() {
+        var answeredCount = Object.keys(picks).length;
+        var correctCount = 0;
+        questions.forEach(function (q, idx) {
+          if (picks[idx] && picks[idx] === q.correct) correctCount++;
+        });
+
+        var allAnswered = answeredCount === questions.length;
+        var allRight = allAnswered && correctCount === questions.length;
+
+        var badgeClass = !answeredCount
+          ? "badge--info"
+          : (allRight ? "badge--success" : "badge--warning");
+        var badgeText = !answeredCount
+          ? ("0/" + questions.length + " câu đã làm")
+          : ("Đúng " + correctCount + "/" + questions.length + " câu");
+
+        var summaryBanner = allRight
+          ? '<div class="cr-check-feedback is-correct" role="status">' +
+              '<p class="cr-check-feedback__title">Hoàn thành xuất sắc ' + questions.length + "/" + questions.length + ' câu tự kiểm tra!</p>' +
+              '<p class="cr-check-feedback__body">Bạn đã nắm vững kiến thức trọng tâm của ' + esc(lessonLabel) + '.</p>' +
+            '</div>'
+          : "";
+
+        wrap.innerHTML =
+          '<div class="row" style="justify-content: space-between; align-items: center; gap: var(--sp-3); flex-wrap: wrap;">' +
+            '<span class="text-secondary" style="font-size: 0.92rem;">Bấm chọn đáp án <strong>A / B / C / D</strong> từng câu để chấm đúng/sai và xem giải thích ngay.</span>' +
+            '<div class="row" style="gap: var(--sp-2); align-items: center;">' +
+              '<span class="badge ' + badgeClass + '">' + badgeText + '</span>' +
+              (answeredCount > 0
+                ? '<button type="button" class="btn btn--secondary btn--sm" data-sc-reset-all>Làm lại tất cả</button>'
+                : "") +
+            '</div>' +
+          '</div>' +
+          summaryBanner +
+          questions.map(function (q, qIdx) {
+            var picked = picks[qIdx] || "";
+            var answered = !!picked;
+            var isRight = answered && picked === q.correct;
+
+            var optsHtml = q.options.map(function (opt) {
+              var cls = "cr-check-opt";
+              if (answered) {
+                if (opt.key === q.correct) cls += " is-correct";
+                else if (picked === opt.key && opt.key !== q.correct) cls += " is-wrong";
+              }
+              return (
+                '<button type="button" class="' + cls + '" data-sc-q="' + qIdx + '" data-sc-opt="' + opt.key + '"' + (answered ? ' disabled' : '') + ' style="cursor:' + (answered ? 'default' : 'pointer') + ';">' +
+                  '<span class="cr-check-opt__key">' + opt.key + '</span>' +
+                  '<span>' + opt.html + '</span>' +
+                '</button>'
+              );
+            }).join("");
+
+            var feedbackBox = answered
+              ? '<div class="cr-check-feedback ' + (isRight ? "is-correct" : "is-wrong") + '" role="status">' +
+                  '<div class="row" style="justify-content: space-between; align-items: center; gap: var(--sp-2); flex-wrap: wrap;">' +
+                    '<p class="cr-check-feedback__title">' + (isRight ? "Chính xác! Đáp án đúng: " + q.correct : "Chưa chính xác — Đáp án đúng là " + q.correct) + '</p>' +
+                    '<button type="button" class="btn btn--secondary btn--sm" data-sc-retry="' + qIdx + '">Thử lại câu này</button>' +
+                  '</div>' +
+                  (q.explainHtml ? '<div class="cr-check-feedback__body">' + q.explainHtml + '</div>' : "") +
+                '</div>'
+              : "";
+
+            return (
+              '<section class="cr-check-card" aria-label="Câu hỏi tự kiểm tra ' + (qIdx + 1) + '">' +
+                '<p class="cr-check-card__prompt" style="margin: 0;">' + q.titleHtml + '</p>' +
+                (q.bodyHtml ? '<div class="text-secondary" style="font-size: 0.94rem; line-height: 1.6;">' + q.bodyHtml + '</div>' : "") +
+                '<div class="cr-check-opts">' + optsHtml + '</div>' +
+                feedbackBox +
+              '</section>'
+            );
+          }).join("");
+      }
+
+      wrap.addEventListener("click", function (e) {
+        var optBtn = e.target.closest("[data-sc-opt]");
+        if (optBtn) {
+          var qIdx = Number(optBtn.getAttribute("data-sc-q"));
+          if (picks[qIdx]) return;
+          picks[qIdx] = optBtn.getAttribute("data-sc-opt");
+          renderQuiz();
+          var rightCount = questions.filter(function (q, idx) { return picks[idx] === q.correct; }).length;
+          if (rightCount === questions.length && !celebrated) {
+            celebrated = true;
+            if (S && typeof S.toast === "function") {
+              S.toast("Chính xác " + questions.length + "/" + questions.length + "!", "Bạn đã hoàn thành phần tự kiểm tra " + lessonLabel + ".");
+            }
+          }
+          return;
+        }
+        var retryBtn = e.target.closest("[data-sc-retry]");
+        if (retryBtn) {
+          var rIdx = Number(retryBtn.getAttribute("data-sc-retry"));
+          delete picks[rIdx];
+          celebrated = false;
+          renderQuiz();
+          return;
+        }
+        if (e.target.closest("[data-sc-reset-all]")) {
+          picks = {};
+          celebrated = false;
+          renderQuiz();
+        }
+      });
+
+      removeNodes.forEach(function (n) { n.remove(); });
+      targetH3.insertAdjacentElement("afterend", wrap);
+      renderQuiz();
+    }
+
     function renderLesson(lessonId, keepCheckState, preserveHash) {
       stopVideo();
       elapsedSec = 0;
@@ -3790,6 +4066,7 @@
       if (readingCard) {
         if (lesson.contentHtml) {
           readingCard.innerHTML = lesson.contentHtml;
+          enhanceLessonSelfCheckQuiz(readingCard, lesson);
         } else {
           readingCard.innerHTML =
             "<h3>" + esc(lesson.heading || lesson.title) + "</h3>" +
@@ -4236,16 +4513,25 @@
 
       updateFooterButtons();
       if (practiceLabMount && window.THPLabs && typeof window.THPLabs.mount === "function") {
-        practiceLabMount.hidden = false;
-        practiceLabMount.innerHTML = "";
-        try {
-          window.THPLabs.mount(practiceLabMount, {
-            lessonId: practice.chapterId + "-01",
-            chapterId: practice.chapterId,
-            mode: getMode()
-          });
-        } catch (err) {
+        var pracLid = practice.chapterId + "-01";
+        var hasPracLab = typeof window.THPLabs.hasLabForLesson === "function"
+          ? window.THPLabs.hasLabForLesson(pracLid, practice.chapterId)
+          : true;
+        if (!hasPracLab) {
           practiceLabMount.hidden = true;
+          practiceLabMount.innerHTML = "";
+        } else {
+          practiceLabMount.hidden = false;
+          practiceLabMount.innerHTML = "";
+          try {
+            window.THPLabs.mount(practiceLabMount, {
+              lessonId: pracLid,
+              chapterId: practice.chapterId,
+              mode: getMode()
+            });
+          } catch (err) {
+            practiceLabMount.hidden = true;
+          }
         }
       }
       if (curriculumData) {
