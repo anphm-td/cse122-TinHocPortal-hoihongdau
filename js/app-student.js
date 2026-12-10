@@ -4006,6 +4006,444 @@
       renderQuiz();
     }
 
+    function enhanceCh1InteractiveWidgets(container, lesson) {
+      if (!container || !lesson || lesson.id !== "ch1-01") return;
+      var h3s = Array.prototype.slice.call(container.querySelectorAll("h3"));
+      var h3_14 = h3s.find(function (h) { return /^1\.4\./.test((h.textContent || "").trim()); });
+      var h3_15 = h3s.find(function (h) { return /^1\.5\./.test((h.textContent || "").trim()); });
+
+      /* --- WIDGET 2: Bấm & chỉnh giá trị trực tiếp đoạn văn mẫu (cuối mục 1.2 – 1.3) --- */
+      if (h3_14) {
+        var st = {
+          marks: true,
+          cleanSpaces: false,
+          align: "left",
+          special: "none",
+          indentCm: 0,
+          lineSpacing: 1.0,
+          beforePt: 0,
+          afterPt: 0
+        };
+        var celebrated2 = false;
+
+        var w2 = document.createElement("section");
+        w2.className = "l1-widget";
+        w2.setAttribute("aria-label", "Thực hành chỉnh thông số đoạn văn trực tiếp mục 1.2 - 1.3");
+
+        w2.innerHTML =
+          '<div class="l1-widget__head">' +
+            '<div>' +
+              '<p class="l1-widget__eyebrow">Thực hành tương tác • Mục 1.2 &amp; 1.3</p>' +
+              '<h4 class="l1-widget__title">Chỉnh trực tiếp thông số đoạn văn để thấy sự khác biệt</h4>' +
+              '<p class="l1-widget__sub">Thay đổi căn lề, kiểu thụt lề (First line / Hanging), độ thụt (cm), giãn dòng và Spacing Before/After — tờ văn bản thay đổi ngay lập tức.</p>' +
+            '</div>' +
+            '<div class="l1-widget__head-right">' +
+              '<span class="badge badge--info" data-w2-badge>0/4 tiêu chuẩn</span>' +
+              '<button type="button" class="btn btn--secondary btn--sm" data-w2-nd30>Áp chuẩn NĐ 30</button>' +
+              '<button type="button" class="btn btn--secondary btn--sm" data-w2-reset>Đặt lại</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="l1-live-bar">' +
+            '<button type="button" class="l1-tool-btn is-on" data-w2-toggle="marks">¶ Show/Hide ¶</button>' +
+            '<button type="button" class="l1-tool-btn" data-w2-toggle="cleanSpaces">Xóa 5 dấu Space thừa</button>' +
+            '<button type="button" class="l1-tool-btn is-on" data-w2-align="left">Trái (Ctrl+L)</button>' +
+            '<button type="button" class="l1-tool-btn" data-w2-align="center">Giữa (Ctrl+E)</button>' +
+            '<button type="button" class="l1-tool-btn" data-w2-align="right">Phải (Ctrl+R)</button>' +
+            '<button type="button" class="l1-tool-btn" data-w2-align="justify">Đều (Ctrl+J)</button>' +
+          '</div>' +
+          '<div class="l1-controls-grid">' +
+            '<div class="l1-ctrl">' +
+              '<div class="l1-ctrl__head"><span>Kiểu thụt lề (Special)</span><span class="l1-ctrl__val" data-val="special">None</span></div>' +
+              '<select data-w2-input="special">' +
+                '<option value="none">(none) Không thụt</option>' +
+                '<option value="first-line">First line (Dòng đầu)</option>' +
+                '<option value="hanging">Hanging (Lề treo APA)</option>' +
+              '</select>' +
+            '</div>' +
+            '<div class="l1-ctrl">' +
+              '<div class="l1-ctrl__head"><span>Độ thụt (By)</span><span class="l1-ctrl__val" data-val="indentCm">0.00 cm</span></div>' +
+              '<input type="range" min="0" max="3" step="0.05" value="0" data-w2-input="indentCm">' +
+            '</div>' +
+            '<div class="l1-ctrl">' +
+              '<div class="l1-ctrl__head"><span>Giãn dòng (Line Spacing)</span><span class="l1-ctrl__val" data-val="lineSpacing">1.00</span></div>' +
+              '<input type="range" min="1" max="2.2" step="0.05" value="1" data-w2-input="lineSpacing">' +
+            '</div>' +
+            '<div class="l1-ctrl">' +
+              '<div class="l1-ctrl__head"><span>Spacing Before</span><span class="l1-ctrl__val" data-val="beforePt">0 pt</span></div>' +
+              '<input type="range" min="0" max="24" step="1" value="0" data-w2-input="beforePt">' +
+            '</div>' +
+            '<div class="l1-ctrl">' +
+              '<div class="l1-ctrl__head"><span>Spacing After</span><span class="l1-ctrl__val" data-val="afterPt">0 pt</span></div>' +
+              '<input type="range" min="0" max="24" step="1" value="0" data-w2-input="afterPt">' +
+            '</div>' +
+          '</div>' +
+          '<div class="l1-paper is-marks" data-w2-paper>' +
+            '<p><span class="l1-bad-sp">·····</span>Trong môi trường đại học và doanh nghiệp, văn bản điện tử là kênh giao tiếp chính thức phản ánh tính chuyên nghiệp của người soạn thảo. Hãy thử kéo thanh trượt First line / Hanging, Giãn dòng và Spacing After để quan sát đoạn văn thay đổi ngay lập tức.<span class="l1-mark"> ¶</span></p>' +
+            '<p>Thay vì gõ phím cách thủ công hay nhấn Enter hai lần liên tiếp để tạo dòng trống, bạn hãy kiểm soát toàn bộ độ thoáng và lùi đầu dòng ngay trong hộp thoại Paragraph để văn bản luôn đồng nhất trên mọi máy tính.<span class="l1-mark"> ¶</span></p>' +
+          '</div>' +
+          '<div class="l1-goals" data-w2-goals></div>' +
+          '<p class="l1-dd-hint l1-dd-hint--ok" data-w2-ok role="status" hidden>Hoàn hảo! Các thông số bạn vừa chỉnh đã đạt chuẩn trình bày báo cáo &amp; công văn NĐ 30/2020/NĐ-CP.</p>';
+
+        function syncW2() {
+          var paper = w2.querySelector("[data-w2-paper]");
+          if (paper) {
+            paper.classList.toggle("is-marks", st.marks);
+            paper.classList.toggle("is-clean-sp", st.cleanSpaces);
+            var pxPerCm = 28;
+            var indentPx = Math.round(st.indentCm * pxPerCm);
+            var beforePx = Math.round(st.beforePt * 1.33);
+            var afterPx = Math.round(st.afterPt * 1.33);
+            paper.querySelectorAll("p").forEach(function (p, idx) {
+              p.style.textAlign = st.align;
+              p.style.lineHeight = String(st.lineSpacing);
+              p.style.marginTop = beforePx + "px";
+              p.style.marginBottom = (idx === 0 ? afterPx : 0) + "px";
+              if (st.special === "first-line") {
+                p.style.paddingLeft = "0px";
+                p.style.textIndent = indentPx + "px";
+              } else if (st.special === "hanging") {
+                p.style.paddingLeft = indentPx + "px";
+                p.style.textIndent = (-indentPx) + "px";
+              } else {
+                p.style.paddingLeft = "0px";
+                p.style.textIndent = "0px";
+              }
+            });
+          }
+
+          var spLabel = st.special === "first-line" ? "First line" : st.special === "hanging" ? "Hanging" : "None";
+          var vSp = w2.querySelector('[data-val="special"]'); if (vSp) vSp.textContent = spLabel;
+          var vIn = w2.querySelector('[data-val="indentCm"]'); if (vIn) vIn.textContent = st.indentCm.toFixed(2) + " cm";
+          var vLs = w2.querySelector('[data-val="lineSpacing"]'); if (vLs) vLs.textContent = st.lineSpacing.toFixed(2) + " lines";
+          var vBf = w2.querySelector('[data-val="beforePt"]'); if (vBf) vBf.textContent = st.beforePt + " pt";
+          var vAf = w2.querySelector('[data-val="afterPt"]'); if (vAf) vAf.textContent = st.afterPt + " pt";
+
+          var inpSp = w2.querySelector('[data-w2-input="special"]'); if (inpSp) inpSp.value = st.special;
+          var inpIn = w2.querySelector('[data-w2-input="indentCm"]'); if (inpIn) inpIn.value = String(st.indentCm);
+          var inpLs = w2.querySelector('[data-w2-input="lineSpacing"]'); if (inpLs) inpLs.value = String(st.lineSpacing);
+          var inpBf = w2.querySelector('[data-w2-input="beforePt"]'); if (inpBf) inpBf.value = String(st.beforePt);
+          var inpAf = w2.querySelector('[data-w2-input="afterPt"]'); if (inpAf) inpAf.value = String(st.afterPt);
+
+          w2.querySelectorAll("[data-w2-toggle]").forEach(function (b) {
+            b.classList.toggle("is-on", !!st[b.getAttribute("data-w2-toggle")]);
+          });
+          w2.querySelectorAll("[data-w2-align]").forEach(function (b) {
+            b.classList.toggle("is-on", b.getAttribute("data-w2-align") === st.align);
+          });
+
+          var okSp = st.cleanSpaces;
+          var okJustify = st.align === "justify";
+          var okIndent = st.special === "first-line" && st.indentCm >= 0.95 && st.indentCm <= 1.5;
+          var okSpacing = st.lineSpacing >= 1.15 && st.lineSpacing <= 1.55 && st.afterPt >= 6;
+          var score = (okSp ? 1 : 0) + (okJustify ? 1 : 0) + (okIndent ? 1 : 0) + (okSpacing ? 1 : 0);
+          var allOk = score === 4;
+
+          var badge = w2.querySelector("[data-w2-badge]");
+          if (badge) {
+            badge.textContent = score + "/4 tiêu chuẩn";
+            badge.className = "badge " + (allOk ? "badge--success" : "badge--info");
+          }
+          var goalsEl = w2.querySelector("[data-w2-goals]");
+          if (goalsEl) {
+            goalsEl.innerHTML =
+              '<span class="l1-goal' + (okSp ? " is-done" : "") + '">' + (okSp ? "✓" : "○") + ' Xóa Space thừa</span>' +
+              '<span class="l1-goal' + (okJustify ? " is-done" : "") + '">' + (okJustify ? "✓" : "○") + ' Căn đều (Justify)</span>' +
+              '<span class="l1-goal' + (okIndent ? " is-done" : "") + '">' + (okIndent ? "✓" : "○") + ' First line (1.0–1.5 cm)</span>' +
+              '<span class="l1-goal' + (okSpacing ? " is-done" : "") + '">' + (okSpacing ? "✓" : "○") + ' Giãn 1.15–1.5 &amp; After ≥ 6pt</span>';
+          }
+          var okBanner = w2.querySelector("[data-w2-ok]");
+          if (okBanner) okBanner.hidden = !allOk;
+
+          if (allOk && !celebrated2) {
+            celebrated2 = true;
+            if (S && typeof S.toast === "function") S.toast("Đạt chuẩn 4/4!", "Đoạn văn mẫu đã được định dạng chuẩn NĐ 30/2020.");
+          }
+        }
+
+        w2.addEventListener("click", function (e) {
+          if (e.target.closest("[data-w2-reset]")) {
+            st = { marks: true, cleanSpaces: false, align: "left", special: "none", indentCm: 0, lineSpacing: 1.0, beforePt: 0, afterPt: 0 };
+            celebrated2 = false;
+            syncW2();
+            return;
+          }
+          if (e.target.closest("[data-w2-nd30]")) {
+            st = { marks: st.marks, cleanSpaces: true, align: "justify", special: "first-line", indentCm: 1.27, lineSpacing: 1.3, beforePt: 0, afterPt: 6 };
+            syncW2();
+            return;
+          }
+          var tg = e.target.closest("[data-w2-toggle]");
+          if (tg) {
+            var k = tg.getAttribute("data-w2-toggle");
+            st[k] = !st[k];
+            syncW2();
+            return;
+          }
+          var al = e.target.closest("[data-w2-align]");
+          if (al) {
+            st.align = al.getAttribute("data-w2-align");
+            syncW2();
+          }
+        });
+
+        w2.addEventListener("input", function (e) {
+          var inp = e.target.closest("[data-w2-input]");
+          if (!inp) return;
+          var key = inp.getAttribute("data-w2-input");
+          if (key === "special") {
+            st.special = inp.value;
+            if (st.special !== "none" && st.indentCm === 0) st.indentCm = 1.27;
+          } else {
+            st[key] = parseFloat(inp.value) || 0;
+            if (key === "indentCm" && st.indentCm > 0 && st.special === "none") {
+              st.special = "first-line";
+            }
+          }
+          syncW2();
+        });
+
+        var prevHr2 = h3_14.previousElementSibling && h3_14.previousElementSibling.tagName === "HR" ? h3_14.previousElementSibling : h3_14;
+        prevHr2.insertAdjacentElement("beforebegin", w2);
+        syncW2();
+      }
+
+      /* --- WIDGET 3: Kéo – thả sắp xếp 4 bước Tab Stops + Kéo mốc Right Tab trên thước mini (cuối mục 1.4) --- */
+      if (h3_15) {
+        var correctSteps = [
+          { id: 1, text: "Bôi đen tất cả các dòng biểu mẫu cần tạo đường dẫn dấu chấm" },
+          { id: 2, text: "Mở hộp thoại Paragraph → nhấn nút Tabs... ở góc dưới bên trái" },
+          { id: 3, text: "Nhập vị trí dừng (VD: 16 cm), chọn Alignment: Right và Leader: 2 (......)" },
+          { id: 4, text: "Nhấn Set → OK, sau đó đặt con trỏ cuối mỗi nhãn và nhấn phím Tab 1 lần" }
+        ];
+        var order = [3, 1, 4, 2];
+        var checkedOrder = false;
+        var dragIdx = null;
+        var tabCm = 14.0; // 8.0 -> 16.0 cm
+        var tabLeader = "dots";
+        var tabMarks = false;
+
+        var w3 = document.createElement("section");
+        w3.className = "l1-widget";
+        w3.setAttribute("aria-label", "Thực hành sắp xếp 4 bước Tab Stops và kéo mốc Right Tab trên thước mini");
+
+        w3.innerHTML =
+          '<div class="l1-widget__head">' +
+            '<div>' +
+              '<p class="l1-widget__eyebrow">Thực hành tương tác • Mục 1.4</p>' +
+              '<h4 class="l1-widget__title">Kéo – thả sắp xếp 4 bước Tab Stops &amp; kéo mốc Right Tab trên thước</h4>' +
+              '<p class="l1-widget__sub">Kéo thả các thẻ bước (hoặc bấm ↑ / ↓) vào đúng thứ tự 1 → 4, sau đó thử kéo mốc <strong>┘</strong> trên thanh thước bên dưới.</p>' +
+            '</div>' +
+            '<div class="l1-widget__head-right">' +
+              '<span class="badge badge--info" data-w3-badge>Chưa kiểm tra</span>' +
+              '<button type="button" class="btn btn--primary btn--sm" data-w3-check>Kiểm tra thứ tự</button>' +
+              '<button type="button" class="btn btn--secondary btn--sm" data-w3-shuffle>Trộn lại</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="l1-sort-list" data-w3-sort></div>' +
+          '<p class="l1-dd-hint" data-w3-msg role="status" hidden></p>' +
+          '<div class="l1-tab-lab">' +
+            '<div class="l1-live-bar" style="align-items:center; justify-content:space-between;">' +
+              '<div class="l1-live-bar">' +
+                '<button type="button" class="l1-tool-btn is-on" data-w3-leader="dots">Leader 2 (......)</button>' +
+                '<button type="button" class="l1-tool-btn" data-w3-leader="dashes">Leader 3 (------)</button>' +
+                '<button type="button" class="l1-tool-btn" data-w3-leader="underline">Leader 4 (______)</button>' +
+                '<button type="button" class="l1-tool-btn" data-w3-leader="none">None</button>' +
+                '<button type="button" class="l1-tool-btn" data-w3-marks>¶ Hiện dấu Tab (→)</button>' +
+              '</div>' +
+              '<span class="l1-ctrl__val" data-w3-cm>Right Tab: 14.0 cm</span>' +
+            '</div>' +
+            '<div class="l1-ruler-box">' +
+              '<div class="l1-mini-ruler" data-w3-ruler title="Nhấn giữ và kéo mốc Right Tab ┘ sang trái hoặc phải">' +
+                '<div class="l1-mini-ruler__nums"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span><span>12</span><span>14</span><span>16 cm</span></div>' +
+                '<div class="l1-mini-ruler__stop" data-w3-stop title="Kéo mốc Right Tab (┘)">┘</div>' +
+              '</div>' +
+              '<div class="l1-tab-sheet" data-w3-sheet>' +
+                '<div class="l1-tab-guide-line" data-w3-guide></div>' +
+                '<div class="l1-tab-row"><div class="l1-tab-row__inner" data-w3-inner><span class="l1-tab-row__label">Họ và tên sinh viên:</span><span class="l1-tab-row__leader" data-leader="dots"></span></div></div>' +
+                '<div class="l1-tab-row"><div class="l1-tab-row__inner" data-w3-inner><span class="l1-tab-row__label">Địa chỉ thường trú:</span><span class="l1-tab-row__leader" data-leader="dots"></span></div></div>' +
+                '<div class="l1-tab-row"><div class="l1-tab-row__inner" data-w3-inner><span class="l1-tab-row__label">Email liên hệ:</span><span class="l1-tab-row__leader" data-leader="dots"></span></div></div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="l1-ctrl">' +
+              '<div class="l1-ctrl__head"><span>Vị trí mốc Right Tab trên thước (8.0 → 16.0 cm)</span><span class="l1-ctrl__val" data-w3-cm2>14.0 cm</span></div>' +
+              '<input type="range" min="8" max="16" step="0.2" value="14" data-w3-range>' +
+            '</div>' +
+          '</div>';
+
+        function renderSortList() {
+          var listEl = w3.querySelector("[data-w3-sort]");
+          if (!listEl) return;
+          listEl.innerHTML = order.map(function (stepId, idx) {
+            var item = correctSteps.find(function (s) { return s.id === stepId; });
+            var stateCls = "";
+            if (checkedOrder) stateCls = (stepId === idx + 1) ? " is-right" : " is-wrong";
+            return (
+              '<div class="l1-sort-item' + stateCls + '" draggable="true" data-sort-idx="' + idx + '">' +
+                '<span class="l1-sort-num">' + (idx + 1) + '</span>' +
+                '<span class="l1-sort-text">' + esc(item ? item.text : "") + '</span>' +
+                '<span class="l1-sort-arrows">' +
+                  '<button type="button" class="l1-sort-arrow" data-move-up="' + idx + '"' + (idx === 0 ? " disabled" : "") + ' aria-label="Đưa lên">↑</button>' +
+                  '<button type="button" class="l1-sort-arrow" data-move-dn="' + idx + '"' + (idx === order.length - 1 ? " disabled" : "") + ' aria-label="Đưa xuống">↓</button>' +
+                '</span>' +
+              '</div>'
+            );
+          }).join("");
+
+          var badge = w3.querySelector("[data-w3-badge]");
+          var msg = w3.querySelector("[data-w3-msg]");
+          if (!checkedOrder) {
+            if (badge) { badge.textContent = "Chưa kiểm tra"; badge.className = "badge badge--info"; }
+            if (msg) msg.hidden = true;
+          } else {
+            var rightCount = order.filter(function (id, idx) { return id === idx + 1; }).length;
+            var allRight = rightCount === order.length;
+            if (badge) {
+              badge.textContent = allRight ? "Chính xác 4/4!" : ("Đúng " + rightCount + "/4 bước");
+              badge.className = "badge " + (allRight ? "badge--success" : "badge--warning");
+            }
+            if (msg) {
+              msg.hidden = false;
+              msg.className = "l1-dd-hint " + (allRight ? "l1-dd-hint--ok" : "l1-dd-hint--err");
+              msg.textContent = allRight
+                ? "Chuẩn xác! Luôn nhớ bôi đen đủ các dòng trước rồi mới mở Paragraph → Tabs... → Set → OK và bấm Tab."
+                : "Một số bước đang bị đảo vị trí (tô đỏ). Hãy kéo sắp xếp lại rồi bấm Kiểm tra thứ tự nhé!";
+            }
+          }
+        }
+
+        function syncRulerTab() {
+          var pct = Math.max(50, Math.min(100, (tabCm / 16) * 100));
+          var stopEl = w3.querySelector("[data-w3-stop]");
+          var guideEl = w3.querySelector("[data-w3-guide]");
+          var sheet = w3.querySelector("[data-w3-sheet]");
+          if (stopEl) stopEl.style.left = pct + "%";
+          if (guideEl) guideEl.style.left = pct + "%";
+          w3.querySelectorAll("[data-w3-inner]").forEach(function (el) { el.style.width = pct + "%"; });
+          w3.querySelectorAll(".l1-tab-row__leader").forEach(function (el) { el.setAttribute("data-leader", tabLeader); });
+          if (sheet) sheet.classList.toggle("is-marks", tabMarks);
+
+          var cmTxt = tabCm.toFixed(1) + " cm";
+          var c1 = w3.querySelector("[data-w3-cm]"); if (c1) c1.textContent = "Right Tab: " + cmTxt;
+          var c2 = w3.querySelector("[data-w3-cm2]"); if (c2) c2.textContent = cmTxt;
+          var rng = w3.querySelector("[data-w3-range]"); if (rng) rng.value = String(tabCm);
+
+          w3.querySelectorAll("[data-w3-leader]").forEach(function (b) {
+            b.classList.toggle("is-on", b.getAttribute("data-w3-leader") === tabLeader);
+          });
+          var mkBtn = w3.querySelector("[data-w3-marks]");
+          if (mkBtn) mkBtn.classList.toggle("is-on", tabMarks);
+        }
+
+        // Drag-and-drop reorder
+        w3.addEventListener("dragstart", function (e) {
+          var row = e.target.closest("[data-sort-idx]");
+          if (!row) return;
+          dragIdx = Number(row.getAttribute("data-sort-idx"));
+          row.classList.add("is-dragging");
+          if (e.dataTransfer) { e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", String(dragIdx)); }
+        });
+        w3.addEventListener("dragend", function () {
+          dragIdx = null;
+          w3.querySelectorAll(".l1-sort-item").forEach(function (el) { el.classList.remove("is-dragging", "is-over"); });
+        });
+        w3.addEventListener("dragover", function (e) {
+          var row = e.target.closest("[data-sort-idx]");
+          if (!row) return;
+          e.preventDefault();
+          row.classList.add("is-over");
+        });
+        w3.addEventListener("dragleave", function (e) {
+          var row = e.target.closest("[data-sort-idx]");
+          if (row) row.classList.remove("is-over");
+        });
+        w3.addEventListener("drop", function (e) {
+          var row = e.target.closest("[data-sort-idx]");
+          if (!row || dragIdx === null) return;
+          e.preventDefault();
+          var targetIdx = Number(row.getAttribute("data-sort-idx"));
+          if (targetIdx !== dragIdx) {
+            var moved = order.splice(dragIdx, 1)[0];
+            order.splice(targetIdx, 0, moved);
+            checkedOrder = false;
+            renderSortList();
+          }
+        });
+
+        // Pointer drag on mini ruler Tab Stop marker
+        var rulerEl3 = w3.querySelector("[data-w3-ruler]");
+        var draggingTab = false;
+        function updateTabFromClientX(clientX) {
+          if (!rulerEl3) return;
+          var rect = rulerEl3.getBoundingClientRect();
+          var ratio = Math.max(0.5, Math.min(1, (clientX - rect.left) / Math.max(1, rect.width)));
+          tabCm = Math.round(ratio * 16 * 5) / 5; // bước 0.2 cm
+          syncRulerTab();
+        }
+        if (rulerEl3) {
+          rulerEl3.addEventListener("pointerdown", function (e) {
+            draggingTab = true;
+            updateTabFromClientX(e.clientX);
+          });
+          window.addEventListener("pointermove", function (e) {
+            if (!draggingTab) return;
+            updateTabFromClientX(e.clientX);
+          });
+          window.addEventListener("pointerup", function () { draggingTab = false; });
+        }
+
+        w3.addEventListener("input", function (e) {
+          if (e.target.matches("[data-w3-range]")) {
+            tabCm = parseFloat(e.target.value) || 14;
+            syncRulerTab();
+          }
+        });
+
+        w3.addEventListener("click", function (e) {
+          var up = e.target.closest("[data-move-up]");
+          if (up) {
+            var i = Number(up.getAttribute("data-move-up"));
+            if (i > 0) { var t = order[i - 1]; order[i - 1] = order[i]; order[i] = t; checkedOrder = false; renderSortList(); }
+            return;
+          }
+          var dn = e.target.closest("[data-move-dn]");
+          if (dn) {
+            var j = Number(dn.getAttribute("data-move-dn"));
+            if (j < order.length - 1) { var t2 = order[j + 1]; order[j + 1] = order[j]; order[j] = t2; checkedOrder = false; renderSortList(); }
+            return;
+          }
+          if (e.target.closest("[data-w3-check]")) {
+            checkedOrder = true;
+            renderSortList();
+            if (order.every(function (id, idx) { return id === idx + 1; }) && S && typeof S.toast === "function") {
+              S.toast("Chính xác 4/4 bước!", "Bạn đã nắm vững quy trình tạo Tab Stops + Leader.");
+            }
+            return;
+          }
+          if (e.target.closest("[data-w3-shuffle]")) {
+            order = [3, 1, 4, 2];
+            checkedOrder = false;
+            renderSortList();
+            return;
+          }
+          var ld = e.target.closest("[data-w3-leader]");
+          if (ld) {
+            tabLeader = ld.getAttribute("data-w3-leader");
+            syncRulerTab();
+            return;
+          }
+          if (e.target.closest("[data-w3-marks]")) {
+            tabMarks = !tabMarks;
+            syncRulerTab();
+          }
+        });
+
+        var prevHr3 = h3_15.previousElementSibling && h3_15.previousElementSibling.tagName === "HR" ? h3_15.previousElementSibling : h3_15;
+        prevHr3.insertAdjacentElement("beforebegin", w3);
+        renderSortList();
+        syncRulerTab();
+      }
+    }
+
     function renderLesson(lessonId, keepCheckState, preserveHash) {
       stopVideo();
       elapsedSec = 0;
@@ -4067,6 +4505,10 @@
         if (lesson.contentHtml) {
           readingCard.innerHTML = lesson.contentHtml;
           enhanceLessonSelfCheckQuiz(readingCard, lesson);
+          enhanceCh1InteractiveWidgets(readingCard, lesson);
+          if (window.THPCh1Widgets && typeof window.THPCh1Widgets.mount === "function") {
+            window.THPCh1Widgets.mount(readingCard, lesson);
+          }
         } else {
           readingCard.innerHTML =
             "<h3>" + esc(lesson.heading || lesson.title) + "</h3>" +
