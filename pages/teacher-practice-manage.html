@@ -9,13 +9,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
-  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../vendor/bootstrap/5.3.9/bootstrap.scoped.min.css">
+  <link rel="stylesheet" href="../css/bs-bridge.css">
+  <script src="../js/theme.js?v=20261211"></script>
   <script src="../js/icons.js" defer></script>
   <script src="../js/store.js" defer></script>
   <script src="../js/deep-cs.js" defer></script>
-  <script src="../js/auth.js" defer></script>
-  <script src="../js/app-teacher.js" defer></script>
-  <script src="../js/app-portal.js" defer></script>
+  <script src="../vendor/bootstrap/5.3.9/bootstrap.bundle.min.js" defer></script>
+  <script src="../js/auth.js?v=20261211" defer></script>
+  <script src="../js/app-teacher.js?v=20261211" defer></script>
+  <script src="../js/app-portal.js?v=20261211" defer></script>
 </head>
 <body data-role="teacher">
 <!-- SHELL:teacher — sửa qua design/snippet-shells.html -->
@@ -56,147 +59,90 @@
       </div>
     </header>
 
-    <main id="main" class="page-content">
-      <!-- D19 • teacher_practice_manage -->
-      <div class="stack">
-        <div class="quick-nav" role="navigation" aria-label="Đi tới nhanh">
-          <a class="btn btn--secondary" href="teacher-my-classes.html">Lớp của tôi</a>
-          <a class="btn btn--secondary" href="teacher-assign-practice.html">Giao bài cho lớp</a>
-          <a class="btn btn--secondary" href="teacher-question-bank.html">Ngân hàng câu hỏi</a>
+    <main id="main" class="page-content bs">
+      <!-- D19 • teacher_practice_manage — vùng Bootstrap (.bs) -->
+      <div class="d-flex flex-column gap-4">
+        <div class="d-flex flex-wrap gap-2" role="navigation" aria-label="Đi tới nhanh">
+          <a class="btn btn-secondary btn-sm" href="teacher-my-classes.html">Lớp của tôi</a>
+          <a class="btn btn-secondary btn-sm" href="teacher-assign-practice.html">Giao bài cho lớp</a>
+          <a class="btn btn-secondary btn-sm" href="teacher-question-bank.html">Ngân hàng câu hỏi</a>
         </div>
 
-        <div class="page-head">
-          <p class="page-head__eyebrow">Học liệu thực hành</p>
-          <div class="page-head__row">
-            <div class="stack" style="gap: var(--sp-2);">
-              <h1 class="page-head__title">Quản lý bài thực hành</h1>
-              <p class="page-head__desc">Tạo, chỉnh sửa và lưu trữ bài. Mỗi bài cần ít nhất một bước thao tác.</p>
-            </div>
-            <div class="page-head__actions">
-              <a class="btn btn--secondary" href="teacher-assigned-list.html">Xem danh sách</a>
-              <a class="btn btn--primary" href="#">Thêm bài mới</a>
-            </div>
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+          <div>
+            <p class="page-head__eyebrow mb-2">Học liệu thực hành</p>
+            <h1 class="h2 mb-1">Quản lý bài thực hành</h1>
+            <p class="text-body-secondary small mb-0">Tạo, chỉnh sửa và lưu trữ bài. Mỗi bài cần ít nhất một bước thao tác.</p>
+          </div>
+          <div class="page-head__actions d-flex flex-wrap gap-2">
+            <a class="btn btn-secondary" href="teacher-assigned-list.html">Xem danh sách</a>
+            <a class="btn btn-primary" href="#">Thêm bài mới</a>
           </div>
         </div>
 
-        <div class="filter-badges" role="group" aria-label="Lọc theo phần mềm">
-          <span class="badge badge--info">Tất cả</span>
-          <span class="badge badge--neutral">Word</span>
-          <span class="badge badge--neutral">Excel</span>
-          <span class="badge badge--neutral">PowerPoint</span>
+        <div class="filter-badges d-flex flex-wrap gap-2" role="group" aria-label="Lọc theo phần mềm">
+          <span class="badge badge-info">Tất cả</span>
+          <span class="badge badge-neutral">Word</span>
+          <span class="badge badge-neutral">Excel</span>
+          <span class="badge badge-neutral">PowerPoint</span>
         </div>
 
-        <div class="manage-layout">
-          <div class="stack">
-            <div class="stack" style="gap: var(--sp-1);">
-              <h2 class="card__title">8 bài thực hành</h2>
-              <p class="card__desc">Đang chọn bài để chỉnh sửa.</p>
+        <div class="manage-layout row g-4 align-items-start">
+          <div class="col-12 col-lg-4 d-flex flex-column gap-3">
+            <div>
+              <h2 id="pm-count-heading" class="card__title h4 mb-1">8 bài thực hành</h2>
+              <p class="text-body-secondary small mb-0">Đang chọn bài để chỉnh sửa.</p>
             </div>
-            <div class="plist">
-              <article class="plist-card plist-card--selected">
-                <div class="plist-card__badges">
-                  <span class="editor-chip mono">TH-W02</span>
-                  <span class="badge badge--info">Word</span>
-                </div>
-                <h3 class="plist-card__title">Tạo thư mời hàng loạt trong Word</h3>
-                <p class="plist-card__meta">5 bước • CSE122.01</p>
-              </article>
-              <article class="plist-card">
-                <div class="plist-card__badges">
-                  <span class="editor-chip mono">TH-E03</span>
-                  <span class="badge badge--info">Excel</span>
-                </div>
-                <h3 class="plist-card__title">Tạo biểu đồ doanh số</h3>
-                <p class="plist-card__meta">5 bước • CSE122.01</p>
-              </article>
-              <article class="plist-card">
-                <div class="plist-card__badges">
-                  <span class="editor-chip mono">TH-P01</span>
-                  <span class="badge badge--info">PowerPoint</span>
-                </div>
-                <h3 class="plist-card__title">Thiết kế slide giới thiệu nhóm</h3>
-                <p class="plist-card__meta">5 bước • CSE122.01</p>
-              </article>
-              <article class="plist-card">
-                <div class="plist-card__badges">
-                  <span class="editor-chip mono">TH-W01</span>
-                  <span class="badge badge--warning">Lưu trữ</span>
-                </div>
-                <h3 class="plist-card__title">Định dạng đơn xin việc</h3>
-                <p class="plist-card__meta">Đã lưu trữ • Không hiển thị với sinh viên</p>
-              </article>
-            </div>
+            <div class="plist"></div>
           </div>
 
-          <section class="editor-card" aria-labelledby="edit-practice-title">
-            <div class="editor-card__head">
-              <div class="stack" style="gap: var(--sp-1);">
-                <h2 id="edit-practice-title">Chỉnh sửa TH-W02</h2>
-                <p class="editor-card__sub">Trạng thái: Đang mở cho sinh viên</p>
-              </div>
-              <span class="badge badge--success">Đã lưu</span>
-            </div>
+          <div class="col-12 col-lg-8">
+            <section class="editor-card card" aria-labelledby="edit-practice-title">
+              <div class="card-body d-flex flex-column gap-3">
+                <div class="editor-card__head d-flex flex-wrap justify-content-between align-items-center gap-2">
+                  <div>
+                    <h2 id="edit-practice-title" class="h4 mb-1">Chỉnh sửa TH-W02</h2>
+                    <p class="editor-card__sub text-body-secondary small mb-0">Trạng thái: Đang mở cho sinh viên</p>
+                  </div>
+                  <span class="badge badge-success">Đã lưu</span>
+                </div>
 
-            <div class="editor-grid2">
-              <div class="field">
-                <label class="field__label" for="practice-name">Tên bài thực hành</label>
-                <input class="field__input" id="practice-name" name="practice-name" type="text" value="Tạo thư mời hàng loạt trong Word">
-              </div>
-              <div class="field">
-                <label class="field__label" for="practice-software">Phần mềm</label>
-                <input class="field__input" id="practice-software" name="practice-software" type="text" value="Word">
-              </div>
-            </div>
-            <div class="field">
-              <label class="field__label" for="practice-chapter">Chương học</label>
-              <input class="field__input" id="practice-chapter" name="practice-chapter" type="text" value="Chương 1 • Tin học văn phòng">
-            </div>
-            <div class="field">
-              <label class="field__label" for="practice-desc">Mô tả</label>
-              <textarea class="field__input" id="practice-desc" name="practice-desc">Sử dụng Mail Merge để tạo thư mời cá nhân hóa từ danh sách lớp.</textarea>
-            </div>
+                <div class="row g-3">
+                  <div class="col-12 col-md-6">
+                    <label class="form-label" for="practice-name">Tên bài thực hành</label>
+                    <input class="form-control" id="practice-name" name="practice-name" type="text" value="Tạo thư mời hàng loạt trong Word">
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <label class="form-label" for="practice-software">Phần mềm</label>
+                    <input class="form-control" id="practice-software" name="practice-software" type="text" value="Word">
+                  </div>
+                </div>
+                <div>
+                  <label class="form-label" for="practice-chapter">Chương học</label>
+                  <input class="form-control" id="practice-chapter" name="practice-chapter" type="text" value="Chương 1 • Tin học văn phòng">
+                </div>
+                <div>
+                  <label class="form-label" for="practice-desc">Mô tả</label>
+                  <textarea class="form-control" id="practice-desc" name="practice-desc" rows="3">Sử dụng Mail Merge để tạo thư mời cá nhân hóa từ danh sách lớp.</textarea>
+                </div>
 
-            <div class="stack" style="gap: var(--sp-3);">
-              <div class="stack" style="gap: var(--sp-1);">
-                <h3 class="card__title">Các bước thao tác</h3>
-                <p class="card__desc">Kéo để sắp xếp. Chọn loại thao tác để hệ thống tự kiểm tra khi sinh viên thực hành.</p>
-              </div>
-              <div class="step-tiles">
-                <div class="step-tile">
-                  <span class="step-tile__num">BƯỚC 1</span>
-                  <span class="step-tile__label">Mở menu</span>
-                  <span class="step-tile__text">Mở Mailings và chọn Start Mail Merge.</span>
+                <div class="d-flex flex-column gap-2">
+                  <div>
+                    <h3 class="h5 mb-1">Các bước thao tác</h3>
+                    <p class="text-body-secondary small mb-0">Chỉnh sửa nội dung từng bước để hệ thống tự kiểm tra khi sinh viên thực hành.</p>
+                  </div>
+                  <div class="step-tiles"></div>
+                  <button class="btn btn-secondary w-100 mt-1" type="button">+ Thêm bước thao tác</button>
                 </div>
-                <div class="step-tile">
-                  <span class="step-tile__num">BƯỚC 2</span>
-                  <span class="step-tile__label">Chọn mục</span>
-                  <span class="step-tile__text">Chọn Letters, sau đó mở Select Recipients.</span>
-                </div>
-                <div class="step-tile step-tile--current">
-                  <span class="step-tile__num">BƯỚC 3</span>
-                  <span class="step-tile__label">Mở tệp</span>
-                  <span class="step-tile__text">Kết nối danh sách sinh viên từ tệp Excel.</span>
-                </div>
-                <div class="step-tile">
-                  <span class="step-tile__num">BƯỚC 4</span>
-                  <span class="step-tile__label">Chèn trường</span>
-                  <span class="step-tile__text">Chèn Merge Field cho Họ tên và Lớp.</span>
-                </div>
-                <div class="step-tile">
-                  <span class="step-tile__num">BƯỚC 5</span>
-                  <span class="step-tile__label">Hoàn tất trộn thư</span>
-                  <span class="step-tile__text">Xem Preview Results rồi chọn Finish &amp; Merge.</span>
-                </div>
-              </div>
-              <button class="btn btn--secondary w-full" type="button">+ Thêm bước thao tác</button>
-            </div>
 
-            <div class="editor-card__actions">
-              <a class="btn btn--danger" href="#">Lưu trữ</a>
-              <a class="btn btn--secondary" href="#">Lưu nháp</a>
-              <a class="btn btn--primary" href="student-practice-do.html">Lưu &amp; mở bài</a>
-            </div>
-          </section>
+                <div class="editor-card__actions d-flex flex-wrap justify-content-end gap-2 mt-2">
+                  <a class="btn btn-danger" href="#">Lưu trữ</a>
+                  <a class="btn btn-secondary" href="#">Lưu nháp</a>
+                  <a class="btn btn-primary" href="student-practice-do.html">Lưu &amp; mở bài</a>
+                </div>
+              </div>
+            </section>
+          </div>
         </div>
       </div>
     </main>

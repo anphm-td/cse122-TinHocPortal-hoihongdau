@@ -9,7 +9,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../vendor/bootstrap/5.3.9/bootstrap.scoped.min.css">
+  <link rel="stylesheet" href="../css/bs-bridge.css">
   <script src="../js/theme.js"></script>
+  <script src="../vendor/bootstrap/5.3.9/bootstrap.bundle.min.js" defer></script>
   <script src="../js/icons.js" defer></script>
   <script src="../js/store.js" defer></script>
   <script src="../js/deep-cs.js" defer></script>
@@ -55,7 +58,7 @@
       </div>
     </header>
 
-    <main id="main" class="page-content">
+    <main id="main" class="page-content bs">
       <!-- D27 • student_my_assignments -->
       <div class="page-default stack">
         <div class="stack" style="gap: var(--sp-2);">
@@ -65,10 +68,10 @@
         </div>
 
         <div class="filter-row" style="grid-template-columns: repeat(4, 1fr);" role="group" aria-label="Lọc bài tập theo trạng thái">
-          <button class="btn btn--secondary is-on" type="button" aria-pressed="true">Cần làm • 2</button>
-          <button class="btn btn--secondary" type="button" aria-pressed="false">Chờ chấm</button>
-          <button class="btn btn--secondary" type="button" aria-pressed="false">Cần sửa</button>
-          <button class="btn btn--secondary" type="button" aria-pressed="false">Đã có điểm</button>
+          <button class="btn btn-secondary is-on" type="button" aria-pressed="true">Cần làm • 2</button>
+          <button class="btn btn-secondary" type="button" aria-pressed="false">Chờ chấm</button>
+          <button class="btn btn-secondary" type="button" aria-pressed="false">Cần sửa</button>
+          <button class="btn btn-secondary" type="button" aria-pressed="false">Đã có điểm</button>
         </div>
 
         <section class="assign-card" aria-label="TH-W02 • Tạo thư mời hàng loạt trong Word">
@@ -77,7 +80,7 @@
             <h2 class="assign-card__title">Tạo thư mời hàng loạt trong Word</h2>
             <p class="assign-card__desc">Đã làm xong 5/5 bước • Chưa nộp • Hạn 25/11/2026</p>
           </div>
-          <a class="btn btn--primary" href="student-practice-do.html">Làm tiếp</a>
+          <a class="btn btn-primary" href="student-practice-do.html">Làm tiếp</a>
         </section>
 
         <section class="assign-card" aria-label="TH-E03 • Tạo biểu đồ doanh số">
@@ -86,7 +89,7 @@
             <h2 class="assign-card__title">Tạo biểu đồ doanh số</h2>
             <p class="assign-card__desc">Chưa bắt đầu • Hạn 28/11/2026</p>
           </div>
-          <a class="btn btn--primary" href="student-lesson-view.html">Hướng dẫn từ giảng viên</a>
+          <a class="btn btn-primary" href="student-lesson-view.html">Hướng dẫn từ giảng viên</a>
         </section>
 
         <section class="assign-card assign-card--column" aria-labelledby="flow-title">
@@ -95,8 +98,8 @@
             <p class="assign-card__desc">Đang làm → Đã nộp, chờ chấm → Có điểm và nhận xét. Nếu cần sửa, bạn sẽ thấy yêu cầu cụ thể và hạn nộp lại.</p>
           </div>
           <div class="assign-card__row">
-            <a class="btn btn--secondary" href="student-submission-result.html#state-waiting">Bài đang chờ chấm</a>
-            <a class="btn btn--secondary" href="student-submission-result.html#state-rejected">Bài cần sửa</a>
+            <a class="btn btn-secondary" href="student-submission-result.html#state-waiting">Bài đang chờ chấm</a>
+            <a class="btn btn-secondary" href="student-submission-result.html#state-rejected">Bài cần sửa</a>
           </div>
         </section>
       </div>

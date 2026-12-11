@@ -9,7 +9,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../vendor/bootstrap/5.3.9/bootstrap.scoped.min.css">
+  <link rel="stylesheet" href="../css/bs-bridge.css">
   <script src="../js/theme.js"></script>
+  <script src="../vendor/bootstrap/5.3.9/bootstrap.bundle.min.js" defer></script>
   <script src="../js/icons.js" defer></script>
   <script src="../js/store.js" defer></script>
   <script src="../js/deep-cs.js" defer></script>
@@ -55,11 +58,11 @@
       </div>
     </header>
 
-    <main id="main" class="page-content">
+    <main id="main" class="page-content bs">
       <!-- Đề bài thực hành & Thẻ trượt theo chương -->
       <div class="page-default stack" style="gap: var(--sp-5);">
         <div class="pdetail-topbar">
-          <a class="btn btn--secondary btn--sm" href="student-my-assignments.html">Về danh sách bài tập</a>
+          <a class="btn btn-secondary btn-sm" href="student-my-assignments.html">Về danh sách bài tập</a>
           <span id="pdetail-mode-badge" class="badge badge--info">Học thông thường</span>
         </div>
 
@@ -71,8 +74,8 @@
               <h2 id="pdetail-shelf-title" class="pdetail-shelf__title">Chương 1 • Tin học văn phòng</h2>
             </div>
             <div class="pdetail-shelf__nav">
-              <button id="pdetail-scroll-prev" class="btn btn--secondary btn--sm" type="button" aria-label="Trượt sang trái">Trước</button>
-              <button id="pdetail-scroll-next" class="btn btn--secondary btn--sm" type="button" aria-label="Trượt sang phải">Sau</button>
+              <button id="pdetail-scroll-prev" class="btn btn-secondary btn-sm" type="button" aria-label="Trượt sang trái">Trước</button>
+              <button id="pdetail-scroll-next" class="btn btn-secondary btn-sm" type="button" aria-label="Trượt sang phải">Sau</button>
             </div>
           </div>
 
@@ -114,9 +117,9 @@
                 </div>
               </div>
 
-              <div class="stack" style="gap: var(--sp-2);">
-                <a id="pdetail-start-btn" class="btn btn--primary w-full" href="student-practice-do.html?id=TH-W02">Bắt đầu làm bài</a>
-                <a class="btn btn--secondary w-full" href="student-my-assignments.html">Quay lại Bài tập của tôi</a>
+              <div class="d-grid gap-2">
+                <a id="pdetail-start-btn" class="btn btn-primary w-100" href="student-practice-do.html?id=TH-W02">Bắt đầu làm bài</a>
+                <a class="btn btn-secondary w-100" href="student-my-assignments.html">Quay lại Bài tập của tôi</a>
               </div>
             </section>
 

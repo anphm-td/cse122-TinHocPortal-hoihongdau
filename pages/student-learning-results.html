@@ -9,7 +9,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../vendor/bootstrap/5.3.9/bootstrap.scoped.min.css">
+  <link rel="stylesheet" href="../css/bs-bridge.css">
   <script src="../js/theme.js"></script>
+  <script src="../vendor/bootstrap/5.3.9/bootstrap.bundle.min.js" defer></script>
   <script src="../js/icons.js" defer></script>
   <script src="../js/store.js" defer></script>
   <script src="../js/deep-cs.js" defer></script>
@@ -57,7 +60,7 @@
       </div>
     </header>
 
-    <main id="main" class="page-content">
+    <main id="main" class="page-content bs">
       <!-- D28 • student_learning_results (Thiết kế mới) -->
       <div class="page-default stack" style="gap: var(--sp-5);">
         <div class="page-head__row">
@@ -67,8 +70,8 @@
             <p class="page-sub">Theo dõi điểm từng bài thực hành, bài kiểm tra, nhận xét giảng viên và mục tiêu cần hoàn thành.</p>
           </div>
           <div class="page-head__actions">
-            <a class="btn btn--secondary" href="student-my-assignments.html">Bài tập của tôi</a>
-            <a class="btn btn--primary" href="student-quiz-list.html">Trung tâm kiểm tra</a>
+            <a class="btn btn-secondary" href="student-my-assignments.html">Bài tập của tôi</a>
+            <a class="btn btn-primary" href="student-quiz-list.html">Trung tâm kiểm tra</a>
           </div>
         </div>
 
@@ -97,27 +100,35 @@
         </section>
 
         <!-- 4 chỉ số chính -->
-        <section class="grid grid--4" aria-label="Tóm tắt số liệu kết quả">
-          <article class="stat-card stat-card--panel">
-            <div class="stat-card__label-row"><span>Điểm trung bình</span><span class="stat-dot stat-dot--teal" aria-hidden="true"></span></div>
-            <p class="stat-card__value">8.6</p>
-            <p class="stat-card__meta">Tăng 0.4 so với tuần trước</p>
-          </article>
-          <article class="stat-card stat-card--panel">
-            <div class="stat-card__label-row"><span>Bài đã có điểm</span><span class="stat-dot stat-dot--success" aria-hidden="true"></span></div>
-            <p class="stat-card__value">04</p>
-            <p class="stat-card__meta">3 thực hành • 1 trắc nghiệm</p>
-          </article>
-          <article class="stat-card stat-card--panel">
-            <div class="stat-card__label-row"><span>Cần hoàn thành</span><span class="stat-dot stat-dot--warning" aria-hidden="true"></span></div>
-            <p class="stat-card__value">02</p>
-            <p class="stat-card__meta">TH-E03 và Kiểm tra Ch.1</p>
-          </article>
-          <article class="stat-card stat-card--panel">
-            <div class="stat-card__label-row"><span>Tiến độ bài giảng</span><span class="stat-dot stat-dot--sky" aria-hidden="true"></span></div>
-            <p class="stat-card__value">26%</p>
-            <p class="stat-card__meta">8/31 bài đã hoàn thành</p>
-          </article>
+        <section class="row g-3" aria-label="Tóm tắt số liệu kết quả">
+          <div class="col-12 col-sm-6 col-xl-3">
+            <article class="stat-card stat-card--panel h-100">
+              <div class="stat-card__label-row"><span>Điểm trung bình</span><span class="stat-dot stat-dot--teal" aria-hidden="true"></span></div>
+              <p class="stat-card__value">8.6</p>
+              <p class="stat-card__meta">Tăng 0.4 so với tuần trước</p>
+            </article>
+          </div>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <article class="stat-card stat-card--panel h-100">
+              <div class="stat-card__label-row"><span>Bài đã có điểm</span><span class="stat-dot stat-dot--success" aria-hidden="true"></span></div>
+              <p class="stat-card__value">04</p>
+              <p class="stat-card__meta">3 thực hành • 1 trắc nghiệm</p>
+            </article>
+          </div>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <article class="stat-card stat-card--panel h-100">
+              <div class="stat-card__label-row"><span>Cần hoàn thành</span><span class="stat-dot stat-dot--warning" aria-hidden="true"></span></div>
+              <p class="stat-card__value">02</p>
+              <p class="stat-card__meta">TH-E03 và Kiểm tra Ch.1</p>
+            </article>
+          </div>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <article class="stat-card stat-card--panel h-100">
+              <div class="stat-card__label-row"><span>Tiến độ bài giảng</span><span class="stat-dot stat-dot--sky" aria-hidden="true"></span></div>
+              <p class="stat-card__value">26%</p>
+              <p class="stat-card__meta">8/31 bài đã hoàn thành</p>
+            </article>
+          </div>
         </section>
 
         <!-- Nhật ký ôn tập và các chủ đề cần củng cố -->
@@ -132,15 +143,15 @@
             </div>
             <div class="field results-toolbar__search">
               <label class="sr-only" for="results-search">Tìm kiếm bài làm</label>
-              <input class="field__input" id="results-search" type="search" placeholder="Tìm mã bài, tên bài hoặc phần mềm...">
+              <input class="form-control" id="results-search" type="search" placeholder="Tìm mã bài, tên bài hoặc phần mềm...">
             </div>
           </div>
 
           <div class="filter-row results-tabs" role="group" aria-label="Lọc kết quả theo nhóm">
-            <button class="btn btn--secondary btn--sm is-on" type="button" data-result-filter="all" aria-pressed="true">Tất cả (6)</button>
-            <button class="btn btn--secondary btn--sm" type="button" data-result-filter="practice" aria-pressed="false">Thực hành (4)</button>
-            <button class="btn btn--secondary btn--sm" type="button" data-result-filter="quiz" aria-pressed="false">Kiểm tra (2)</button>
-            <button class="btn btn--secondary btn--sm" type="button" data-result-filter="todo" aria-pressed="false">Cần hoàn thành (2)</button>
+            <button class="btn btn-secondary btn-sm is-on" type="button" data-result-filter="all" aria-pressed="true">Tất cả (6)</button>
+            <button class="btn btn-secondary btn-sm" type="button" data-result-filter="practice" aria-pressed="false">Thực hành (4)</button>
+            <button class="btn btn-secondary btn-sm" type="button" data-result-filter="quiz" aria-pressed="false">Kiểm tra (2)</button>
+            <button class="btn btn-secondary btn-sm" type="button" data-result-filter="todo" aria-pressed="false">Cần hoàn thành (2)</button>
           </div>
 
           <div id="results-list-body" class="results-list"></div>
@@ -217,7 +228,7 @@
                 </div>
               </div>
             </div>
-            <a class="btn btn--secondary w-full" href="student-submission-result.html">Xem chi tiết bài nộp TH-W02</a>
+            <a class="btn btn-secondary w-100" href="student-submission-result.html">Xem chi tiết bài nộp TH-W02</a>
           </aside>
         </div>
       </div>

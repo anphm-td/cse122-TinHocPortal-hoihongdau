@@ -9,12 +9,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
-  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../vendor/bootstrap/5.3.9/bootstrap.scoped.min.css">
+  <link rel="stylesheet" href="../css/bs-bridge.css">
+  <script src="../js/theme.js?v=20261211"></script>
   <script src="../js/icons.js" defer></script>
   <script src="../js/store.js" defer></script>
   <script src="../js/deep-cs.js" defer></script>
-  <script src="../js/auth.js" defer></script>
-  <script src="../js/app-portal.js" defer></script>
+  <script src="../vendor/bootstrap/5.3.9/bootstrap.bundle.min.js" defer></script>
+  <script src="../js/auth.js?v=20261211" defer></script>
+  <script src="../js/app-portal.js?v=20261211" defer></script>
 </head>
 <body data-role="student">
 <!-- SHELL:student — sửa qua design/snippet-shells.html -->
@@ -54,79 +57,87 @@
       </div>
     </header>
 
-    <main id="main" class="page-content">
-      <!-- D05 • profile -->
-      <div class="page-default stack" style="gap: var(--sp-5);">
-        <div class="stack" style="gap: var(--sp-2);">
-          <p class="page-head__eyebrow">Tài khoản</p>
-          <h1 class="page-title">Hồ sơ cá nhân</h1>
-          <p class="page-sub">Cập nhật thông tin cá nhân và bảo mật tài khoản.</p>
+    <main id="main" class="page-content bs">
+      <!-- D05 • profile — vùng Bootstrap (.bs) -->
+      <div class="page-default d-flex flex-column gap-4">
+        <div>
+          <p class="page-head__eyebrow mb-2">Tài khoản</p>
+          <h1 class="h2 mb-1">Hồ sơ cá nhân</h1>
+          <p class="text-body-secondary small mb-0">Cập nhật thông tin cá nhân và bảo mật tài khoản.</p>
         </div>
 
-        <div class="profile-layout">
-          <form class="account-card" action="#toast-profile-saved" method="get" aria-labelledby="personal-heading">
-            <div class="section-heading">
-              <h2 id="personal-heading" class="section-heading__title">Thông tin cá nhân</h2>
-              <p class="section-heading__desc">Email đăng nhập không thể tự thay đổi.</p>
-            </div>
+        <div class="row g-4">
+          <div class="col-12 col-lg-7">
+            <div class="card h-100">
+              <form class="card-body d-flex flex-column gap-3" action="#toast-profile-saved" method="get" aria-labelledby="personal-heading">
+                <div>
+                  <h2 id="personal-heading" class="h4 mb-1">Thông tin cá nhân</h2>
+                  <p class="text-body-secondary small mb-0">Email đăng nhập không thể tự thay đổi.</p>
+                </div>
 
-            <div class="profile-identity">
-              <span class="profile-avatar" aria-hidden="true">A</span>
-              <div class="profile-identity__copy">
-                <p class="profile-identity__name">Nguyễn Minh An</p>
-                <span class="badge badge--info">Sinh viên • CSE122.01</span>
-              </div>
-            </div>
+                <div class="profile-identity">
+                  <span class="profile-avatar" aria-hidden="true">A</span>
+                  <div class="profile-identity__copy">
+                    <p class="profile-identity__name mb-1">Nguyễn Minh An</p>
+                    <span class="badge badge-info">Sinh viên • CSE122.01</span>
+                  </div>
+                </div>
 
-            <div class="editor-grid2">
-              <div class="field">
-                <label class="field__label" for="profile-fullname">Họ và tên</label>
-                <input class="field__input" type="text" id="profile-fullname" name="fullName" value="Nguyễn Minh An" autocomplete="name" required>
-              </div>
-              <div class="field">
-                <label class="field__label" for="profile-student-id">Mã sinh viên</label>
-                <input class="field__input" type="text" id="profile-student-id" name="studentId" value="CSE12201" readonly>
-              </div>
-            </div>
+                <div class="row g-3">
+                  <div class="col-12 col-md-6">
+                    <label class="form-label" for="profile-fullname">Họ và tên</label>
+                    <input class="form-control" type="text" id="profile-fullname" name="fullName" value="Nguyễn Minh An" autocomplete="name" required>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <label class="form-label" for="profile-student-id">Mã sinh viên</label>
+                    <input class="form-control" type="text" id="profile-student-id" name="studentId" value="CSE12201" readonly>
+                  </div>
+                </div>
 
-            <div class="field">
-              <label class="field__label" for="profile-email">Email</label>
-              <input class="field__input" type="email" id="profile-email" name="email" value="minhan@example.com" autocomplete="email" readonly>
-            </div>
+                <div>
+                  <label class="form-label" for="profile-email">Email</label>
+                  <input class="form-control" type="email" id="profile-email" name="email" value="minhan@example.com" autocomplete="email" readonly>
+                </div>
 
-            <div class="field">
-              <label class="field__label" for="profile-phone">Số điện thoại</label>
-              <input class="field__input" type="tel" id="profile-phone" name="phone" value="0901 234 567" autocomplete="tel">
-            </div>
+                <div>
+                  <label class="form-label" for="profile-phone">Số điện thoại</label>
+                  <input class="form-control" type="tel" id="profile-phone" name="phone" value="0901 234 567" autocomplete="tel">
+                </div>
 
-            <div class="profile-save-row">
-              <button class="btn btn--primary" type="submit">Lưu thay đổi</button>
+                <div class="d-flex justify-content-end mt-1">
+                  <button class="btn btn-primary" type="submit">Lưu thay đổi</button>
+                </div>
+              </form>
             </div>
-          </form>
+          </div>
 
-          <form class="account-card" action="#toast-password-saved" method="get" aria-labelledby="password-heading">
-            <div class="section-heading">
-              <h2 id="password-heading" class="section-heading__title">Đổi mật khẩu</h2>
-              <p class="section-heading__desc">Sử dụng mật khẩu khác với các tài khoản bên ngoài.</p>
+          <div class="col-12 col-lg-5">
+            <div class="card h-100">
+              <form class="card-body d-flex flex-column gap-3" action="#toast-password-saved" method="get" aria-labelledby="password-heading">
+                <div>
+                  <h2 id="password-heading" class="h4 mb-1">Đổi mật khẩu</h2>
+                  <p class="text-body-secondary small mb-0">Sử dụng mật khẩu khác với các tài khoản bên ngoài.</p>
+                </div>
+
+                <div>
+                  <label class="form-label" for="pw-current">Mật khẩu hiện tại</label>
+                  <input class="form-control" type="password" id="pw-current" name="currentPassword" value="••••••••" autocomplete="current-password" required>
+                </div>
+
+                <div>
+                  <label class="form-label" for="pw-new">Mật khẩu mới</label>
+                  <input class="form-control" type="password" id="pw-new" name="newPassword" value="••••••••" autocomplete="new-password" required>
+                </div>
+
+                <div>
+                  <label class="form-label" for="pw-confirm">Xác nhận mật khẩu</label>
+                  <input class="form-control" type="password" id="pw-confirm" name="confirmPassword" value="••••••••" autocomplete="new-password" required>
+                </div>
+
+                <button class="btn btn-secondary w-100 mt-auto" type="submit">Cập nhật mật khẩu</button>
+              </form>
             </div>
-
-            <div class="field">
-              <label class="field__label" for="pw-current">Mật khẩu hiện tại</label>
-              <input class="field__input" type="password" id="pw-current" name="currentPassword" value="••••••••" autocomplete="current-password" required>
-            </div>
-
-            <div class="field">
-              <label class="field__label" for="pw-new">Mật khẩu mới</label>
-              <input class="field__input" type="password" id="pw-new" name="newPassword" value="••••••••" autocomplete="new-password" required>
-            </div>
-
-            <div class="field">
-              <label class="field__label" for="pw-confirm">Xác nhận mật khẩu</label>
-              <input class="field__input" type="password" id="pw-confirm" name="confirmPassword" value="••••••••" autocomplete="new-password" required>
-            </div>
-
-            <button class="btn btn--panel-border w-full" type="submit">Cập nhật mật khẩu</button>
-          </form>
+          </div>
         </div>
       </div>
     </main>

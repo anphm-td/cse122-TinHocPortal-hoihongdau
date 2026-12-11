@@ -9,12 +9,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
-  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../vendor/bootstrap/5.3.9/bootstrap.scoped.min.css">
+  <link rel="stylesheet" href="../css/bs-bridge.css">
+  <script src="../js/theme.js?v=20261211"></script>
   <script src="../js/icons.js" defer></script>
   <script src="../js/store.js" defer></script>
   <script src="../js/deep-cs.js" defer></script>
-  <script src="../js/auth.js" defer></script>
-  <script src="../js/app-portal.js" defer></script>
+  <script src="../vendor/bootstrap/5.3.9/bootstrap.bundle.min.js" defer></script>
+  <script src="../js/auth.js?v=20261211" defer></script>
+  <script src="../js/app-portal.js?v=20261211" defer></script>
 </head>
 <body data-role="admin">
 <!-- SHELL:admin — sửa qua design/snippet-shells.html -->
@@ -50,45 +53,49 @@
       </div>
     </header>
 
-    <main id="main" class="page-content">
+    <main id="main" class="page-content bs">
       <!-- Tài khoản • Quản trị viên (4090:1223) -->
-      <div class="page-default stack" style="gap: var(--sp-5);">
-        <div class="stack" style="gap: var(--sp-2);">
-          <h1 class="hub-title">Tài khoản cá nhân</h1>
-          <p class="hub-sub">Quản lý hồ sơ, tùy chọn và cập nhật của bạn.</p>
+      <div class="page-default d-flex flex-column gap-4">
+        <div>
+          <h1 class="h2 mb-1">Tài khoản cá nhân</h1>
+          <p class="text-body-secondary small mb-0">Quản lý hồ sơ, tùy chọn và cập nhật của bạn.</p>
         </div>
 
-        <nav class="hub-tabs" aria-label="Các mục tài khoản">
-          <a class="btn btn--panel-border" href="profile.html">Hồ sơ cá nhân</a>
-          <a class="btn btn--panel-border" href="settings.html">Cài đặt trải nghiệm</a>
-          <a class="btn btn--panel-border" href="notifications.html">Thông báo (3)</a>
-          <a class="btn btn--panel-border" href="admin-account.html" aria-current="page">Trợ giúp</a>
+        <nav class="row g-2" aria-label="Các mục tài khoản">
+          <div class="col-6 col-md-3"><a class="btn btn-secondary w-100" href="profile.html">Hồ sơ cá nhân</a></div>
+          <div class="col-6 col-md-3"><a class="btn btn-secondary w-100" href="settings.html">Cài đặt trải nghiệm</a></div>
+          <div class="col-6 col-md-3"><a class="btn btn-secondary w-100" href="notifications.html">Thông báo (3)</a></div>
+          <div class="col-6 col-md-3"><a class="btn btn-outline-primary w-100" href="admin-account.html" aria-current="page">Trợ giúp</a></div>
         </nav>
 
-        <form class="hub-card" action="#toast-hub-saved" method="get" aria-labelledby="admin-info-heading">
-          <h2 id="admin-info-heading" class="hub-card__title">Thông tin quản trị viên</h2>
+        <div class="card">
+          <form class="card-body hub-card d-flex flex-column gap-3" action="#toast-hub-saved" method="get" aria-labelledby="admin-info-heading" style="border:0; background:transparent;">
+            <h2 id="admin-info-heading" class="h4 mb-0">Thông tin quản trị viên</h2>
 
-          <div class="editor-grid2">
-            <div class="field">
-              <label class="field__label" for="adm-fullname">Họ và tên</label>
-              <input class="field__input" type="text" id="adm-fullname" name="fullName" value="Phạm Hoàng An" autocomplete="name" required>
+            <div class="row g-3">
+              <div class="col-12 col-md-6">
+                <label class="form-label" for="adm-fullname">Họ và tên</label>
+                <input class="form-control" type="text" id="adm-fullname" name="fullName" value="Phạm Hoàng An" autocomplete="name" required>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label" for="adm-role">Vai trò tài khoản</label>
+                <input class="form-control" type="text" id="adm-role" name="role" value="Quản trị viên" readonly>
+              </div>
             </div>
-            <div class="field">
-              <label class="field__label" for="adm-role">Vai trò tài khoản</label>
-              <input class="field__input" type="text" id="adm-role" name="role" value="Quản trị viên" readonly>
+
+            <div class="hub-meta text-body-secondary small">
+              <p class="mb-1">Quản trị viên • TinHocPortal</p>
+              <p class="mb-0">Thông tin tài khoản được quản lý theo phân quyền hệ thống.</p>
             </div>
-          </div>
 
-          <div class="hub-meta">
-            <p>Quản trị viên • TinHocPortal</p>
-            <p>Thông tin tài khoản được quản lý theo phân quyền hệ thống.</p>
-          </div>
-
-          <button class="btn btn--primary hub-save-btn" type="submit">Lưu thông tin</button>
-        </form>
+            <div>
+              <button class="btn btn-primary" type="submit">Lưu thông tin</button>
+            </div>
+          </form>
+        </div>
 
         <div>
-          <a class="btn btn--panel-border hub-back-btn" href="admin-dashboard.html">Quay lại làm việc</a>
+          <a class="btn btn-secondary" href="admin-dashboard.html">Quay lại làm việc</a>
         </div>
       </div>
     </main>

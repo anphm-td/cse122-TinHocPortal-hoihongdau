@@ -10,12 +10,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
-  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../vendor/bootstrap/5.3.9/bootstrap.scoped.min.css">
+  <link rel="stylesheet" href="../css/bs-bridge.css">
+  <script src="../js/theme.js?v=20261211"></script>
   <script src="../js/icons.js" defer></script>
   <script src="../js/store.js" defer></script>
   <script src="../js/deep-cs.js" defer></script>
-  <script src="../js/auth.js" defer></script>
-  <script src="../js/app-portal.js" defer></script>
+  <script src="../vendor/bootstrap/5.3.9/bootstrap.bundle.min.js" defer></script>
+  <script src="../js/auth.js?v=20261211" defer></script>
+  <script src="../js/app-portal.js?v=20261211" defer></script>
 </head>
 <body data-role="guest" data-page="register">
 
@@ -30,59 +33,54 @@
     </div>
   </header>
 
-  <main class="auth-main container">
+  <main class="auth-main container bs">
     <div class="auth-heading">
       <h1 class="auth-heading__title">Tạo tài khoản sinh viên</h1>
       <p class="auth-heading__desc">Đăng ký tài khoản mới để tham gia lớp học phần CSE122 và lưu tiến độ thực hành.</p>
     </div>
 
     <form class="auth-card" action="#" method="post" novalidate>
-      <div class="form-row">
-        <div class="field">
-          <label class="field__label" for="reg-name">Họ và tên</label>
-          <input class="field__input" type="text" id="reg-name" name="fullName" placeholder="Ví dụ: Nguyễn Văn Bình" autocomplete="name" required>
+      <div class="row g-3">
+        <div class="col-12 col-sm-6">
+          <label class="form-label" for="reg-name">Họ và tên</label>
+          <input class="form-control" type="text" id="reg-name" name="fullName" placeholder="Ví dụ: Nguyễn Văn Bình" autocomplete="name" required>
         </div>
-        <div class="field">
-          <label class="field__label" for="reg-id">Mã sinh viên</label>
-          <input class="field__input" type="text" id="reg-id" name="studentId" placeholder="Ví dụ: CSE12250" required>
+        <div class="col-12 col-sm-6">
+          <label class="form-label" for="reg-id">Mã sinh viên</label>
+          <input class="form-control" type="text" id="reg-id" name="studentId" placeholder="Ví dụ: CSE12250" required>
         </div>
-      </div>
-
-      <div class="form-row">
-        <div class="field">
-          <label class="field__label" for="reg-email">Email sinh viên</label>
-          <input class="field__input" type="email" id="reg-email" name="email" placeholder="ten.sv@example.com" autocomplete="email" required>
+        <div class="col-12 col-sm-6">
+          <label class="form-label" for="reg-email">Email sinh viên</label>
+          <input class="form-control" type="email" id="reg-email" name="email" placeholder="ten.sv@example.com" autocomplete="email" required>
         </div>
-        <div class="field">
-          <label class="field__label" for="reg-class">Lớp học phần</label>
-          <div class="select-field">
-            <select class="field__input" id="reg-class" name="unit">
-              <option value="CSE122.01" selected>CSE122.01</option>
-              <option value="CSE122.02">CSE122.02</option>
-            </select>
-          </div>
+        <div class="col-12 col-sm-6">
+          <label class="form-label" for="reg-class">Lớp học phần</label>
+          <select class="form-select" id="reg-class" name="unit">
+            <option value="CSE122.01" selected>CSE122.01</option>
+            <option value="CSE122.02">CSE122.02</option>
+          </select>
         </div>
       </div>
 
-      <div class="field">
-        <label class="field__label" for="reg-password">Mật khẩu</label>
-        <input class="field__input" type="password" id="reg-password" name="password" placeholder="Tối thiểu 8 ký tự gồm chữ và số" autocomplete="new-password" minlength="8" required>
-        <p class="field__hint">Tối thiểu 8 ký tự, gồm cả chữ cái và chữ số.</p>
+      <div>
+        <label class="form-label" for="reg-password">Mật khẩu</label>
+        <input class="form-control" type="password" id="reg-password" name="password" placeholder="Tối thiểu 8 ký tự gồm chữ và số" autocomplete="new-password" minlength="8" required>
+        <p class="form-text text-body-tertiary mt-1 mb-0">Tối thiểu 8 ký tự, gồm cả chữ cái và chữ số.</p>
       </div>
 
-      <div class="field">
-        <label class="field__label" for="reg-confirm">Xác nhận mật khẩu</label>
-        <input class="field__input" type="password" id="reg-confirm" name="confirmPassword" placeholder="Nhập lại mật khẩu" autocomplete="new-password" required>
+      <div>
+        <label class="form-label" for="reg-confirm">Xác nhận mật khẩu</label>
+        <input class="form-control" type="password" id="reg-confirm" name="confirmPassword" placeholder="Nhập lại mật khẩu" autocomplete="new-password" required>
       </div>
 
-      <label class="checkbox">
-        <input type="checkbox" name="agree" required checked>
-        Tôi đồng ý với điều khoản sử dụng.
+      <label class="form-check d-flex align-items-center gap-2 mb-0 small">
+        <input class="form-check-input mt-0" type="checkbox" name="agree" required checked>
+        <span>Tôi đồng ý với điều khoản sử dụng.</span>
       </label>
 
-      <button class="btn btn--primary w-full" type="submit">Đăng ký tài khoản</button>
+      <button class="btn btn-primary w-100" type="submit">Đăng ký tài khoản</button>
 
-      <p class="auth-card__footer">Đã có tài khoản? <a href="login.html">Đăng nhập</a></p>
+      <p class="auth-card__footer mb-0">Đã có tài khoản? <a href="login.html">Đăng nhập</a></p>
     </form>
   </main>
 

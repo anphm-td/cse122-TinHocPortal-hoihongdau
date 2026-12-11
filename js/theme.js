@@ -63,6 +63,8 @@
     } else {
       root.removeAttribute("data-theme");
     }
+    // Bootstrap (vùng .bs) đổi biến thể theo data-bs-theme; dự án dùng "tối = không có data-theme"
+    root.setAttribute("data-bs-theme", next);
     if (persist) {
       try { localStorage.setItem(STORAGE_KEY, next); } catch (e) {}
     }

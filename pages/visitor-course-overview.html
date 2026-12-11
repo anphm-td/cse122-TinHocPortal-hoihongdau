@@ -10,12 +10,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
-  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../vendor/bootstrap/5.3.9/bootstrap.scoped.min.css">
+  <link rel="stylesheet" href="../css/bs-bridge.css">
+  <script src="../js/theme.js?v=20261211"></script>
   <script src="../js/icons.js" defer></script>
   <script src="../js/store.js" defer></script>
   <script src="../js/deep-cs.js" defer></script>
-  <script src="../js/auth.js" defer></script>
-  <script src="../js/app-portal.js" defer></script>
+  <script src="../vendor/bootstrap/5.3.9/bootstrap.bundle.min.js" defer></script>
+  <script src="../js/auth.js?v=20261211" defer></script>
+  <script src="../js/app-portal.js?v=20261211" defer></script>
 </head>
 <body data-role="guest" data-page="visitor-course">
 
@@ -38,19 +41,19 @@
     </div>
   </header>
 
-  <main>
-    <section class="container stack" style="gap: var(--sp-5); padding-block: var(--sp-7);">
-      <!-- D10 • visitor_course_overview -->
-      <div class="overview-head">
-        <div class="stack" style="gap: var(--sp-2);">
-          <p class="page-head__eyebrow" data-only-mode="standard">Chương trình CSE122 • Học thông thường</p>
-          <p class="page-head__eyebrow" data-only-mode="ocean">Hải trình CSE122 • 5 tầng đại dương (0–11.000m)</p>
-          <h1 class="title-xl" data-only-mode="standard">Tin học đại cương qua thực hành</h1>
-          <h1 class="title-xl" data-only-mode="ocean">Hành trình khám phá Tin học đại cương</h1>
-          <p class="page-sub" data-only-mode="standard">37 bài học · 24 bài thực hành · 5 chương học thuật chuẩn gắn liền với mô phỏng tương tác.</p>
-          <p class="page-sub" data-only-mode="ocean">37 bài học · 24 bài thực hành · 5 tầng biển sâu từ 0 đến 11.000m cùng 5 thử thách tổng kết cuối tầng.</p>
+  <main class="bs">
+    <section class="container d-flex flex-column gap-4 py-5">
+      <!-- D10 • visitor_course_overview — vùng Bootstrap (.bs) -->
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+        <div>
+          <p class="page-head__eyebrow mb-2" data-only-mode="standard">Chương trình CSE122 • Học thông thường</p>
+          <p class="page-head__eyebrow mb-2" data-only-mode="ocean">Hải trình CSE122 • 5 tầng đại dương (0–11.000m)</p>
+          <h1 class="h1 mb-2" data-only-mode="standard">Tin học đại cương qua thực hành</h1>
+          <h1 class="h1 mb-2" data-only-mode="ocean">Hành trình khám phá Tin học đại cương</h1>
+          <p class="text-body-secondary mb-0" data-only-mode="standard">37 bài học · 24 bài thực hành · 5 chương học thuật chuẩn gắn liền với mô phỏng tương tác.</p>
+          <p class="text-body-secondary mb-0" data-only-mode="ocean">37 bài học · 24 bài thực hành · 5 tầng biển sâu từ 0 đến 11.000m cùng 5 thử thách tổng kết cuối tầng.</p>
         </div>
-        <a class="btn btn--primary" href="register.html">Đăng ký để bắt đầu</a>
+        <a class="btn btn-primary" href="register.html">Đăng ký để bắt đầu</a>
       </div>
 
       <div id="visitor-chapter-grid" class="udacity-grid" aria-label="Danh sách 5 chương học CSE122">

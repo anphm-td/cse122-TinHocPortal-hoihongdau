@@ -9,12 +9,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
-  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../vendor/bootstrap/5.3.9/bootstrap.scoped.min.css">
+  <link rel="stylesheet" href="../css/bs-bridge.css">
+  <script src="../js/theme.js?v=20261211"></script>
   <script src="../js/icons.js" defer></script>
   <script src="../js/store.js" defer></script>
   <script src="../js/deep-cs.js" defer></script>
-  <script src="../js/auth.js" defer></script>
-  <script src="../js/app-portal.js" defer></script>
+  <script src="../vendor/bootstrap/5.3.9/bootstrap.bundle.min.js" defer></script>
+  <script src="../js/auth.js?v=20261211" defer></script>
+  <script src="../js/app-portal.js?v=20261211" defer></script>
 </head>
 <body data-role="admin">
 <!-- SHELL:admin — sửa qua design/snippet-shells.html -->
@@ -55,184 +58,191 @@
       </div>
     </header>
 
-    <main id="main" class="page-content">
-      <!-- D25 • admin_curriculum_config -->
-      <div class="stack" style="gap: var(--sp-5);">
-        <div class="page-head" style="margin-bottom: 0;">
-          <p class="page-head__eyebrow">DỮ LIỆU DÙNG CHUNG</p>
-          <div class="page-head__row">
-            <div class="stack" style="gap: var(--sp-2);">
-              <h1 class="page-title">Cấu hình chương trình</h1>
-              <p class="page-head__desc">Quản lý chương, danh mục phần mềm và thứ tự hiển thị.</p>
-            </div>
-            <div class="page-head__actions">
-              <button class="btn btn--secondary btn--bordered" type="button">Xem lịch sử</button>
-              <button class="btn btn--primary" type="button">Thêm chương</button>
-            </div>
+    <main id="main" class="page-content bs">
+      <!-- D25 • admin_curriculum_config — vùng Bootstrap (.bs): dùng class Bootstrap, không dùng modifier cũ -->
+      <div class="d-flex flex-column gap-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+          <div>
+            <p class="page-head__eyebrow mb-2">DỮ LIỆU DÙNG CHUNG</p>
+            <h1 class="h2 mb-1">Cấu hình chương trình</h1>
+            <p class="text-body-secondary small mb-0">Quản lý chương, danh mục phần mềm và thứ tự hiển thị.</p>
+          </div>
+          <div class="d-flex flex-wrap gap-3">
+            <button class="btn btn-secondary" id="btn-curriculum-history" type="button">Xem lịch sử</button>
+            <button class="btn btn-primary" id="btn-add-chapter" type="button">Thêm chương</button>
           </div>
         </div>
 
-        <div class="alert alert--info alert--bordered" role="note">
-          <p class="alert__title">Thay đổi áp dụng cho toàn hệ thống</p>
-          <p class="alert__desc">Sửa danh mục phần mềm sẽ cập nhật ngay bộ lọc ở màn hình Khách, Sinh viên và Giảng viên.</p>
+        <div class="alert alert-info" role="note">
+          <p class="alert-heading">Thay đổi áp dụng cho toàn hệ thống</p>
+          <p class="alert-text">Sửa danh mục phần mềm sẽ cập nhật ngay bộ lọc ở màn hình Khách, Sinh viên và Giảng viên.</p>
         </div>
 
-        <div class="curriculum-grid">
-          <section class="card chapter-list" aria-labelledby="chapters-heading">
-            <div class="section-heading">
-              <h2 id="chapters-heading" class="section-heading__title">Thứ tự chương học</h2>
-              <p class="section-heading__desc">Dùng ↑ ↓ để sắp xếp. Chương lưu trữ không hiển thị cho sinh viên.</p>
-            </div>
-
-            <div class="chapter-item">
-              <span class="chapter-item__num">01</span>
-              <span class="chapter-item__title">Chương 1 • Tin học văn phòng</span>
-              <span class="badge badge--success">Đang dùng</span>
-              <span class="chapter-item__order">
-                <button class="order-btn" type="button" aria-label="Đưa chương 1 lên">↑</button>
-                <button class="order-btn" type="button" aria-label="Đưa chương 1 xuống">↓</button>
-              </span>
-            </div>
-
-            <div class="chapter-item">
-              <span class="chapter-item__num">02</span>
-              <span class="chapter-item__title">Chương 2 • Hệ điều hành &amp; Máy tính</span>
-              <span class="badge badge--success">Đang dùng</span>
-              <span class="chapter-item__order">
-                <button class="order-btn" type="button" aria-label="Đưa chương 2 lên">↑</button>
-                <button class="order-btn" type="button" aria-label="Đưa chương 2 xuống">↓</button>
-              </span>
-            </div>
-
-            <div class="chapter-item">
-              <span class="chapter-item__num">03</span>
-              <span class="chapter-item__title">Chương 3 • Mạng máy tính &amp; Internet</span>
-              <span class="badge badge--success">Đang dùng</span>
-              <span class="chapter-item__order">
-                <button class="order-btn" type="button" aria-label="Đưa chương 3 lên">↑</button>
-                <button class="order-btn" type="button" aria-label="Đưa chương 3 xuống">↓</button>
-              </span>
-            </div>
-
-            <div class="chapter-item">
-              <span class="chapter-item__num">04</span>
-              <span class="chapter-item__title">Chương 4 • An toàn &amp; Bảo mật</span>
-              <span class="badge badge--success">Đang dùng</span>
-              <span class="chapter-item__order">
-                <button class="order-btn" type="button" aria-label="Đưa chương 4 lên">↑</button>
-                <button class="order-btn" type="button" aria-label="Đưa chương 4 xuống">↓</button>
-              </span>
-            </div>
-
-            <div class="chapter-item">
-              <span class="chapter-item__num">05</span>
-              <span class="chapter-item__title">Chương 5 • Tư duy thuật toán</span>
-              <span class="badge badge--success">Đang dùng</span>
-              <span class="chapter-item__order">
-                <button class="order-btn" type="button" aria-label="Đưa chương 5 lên">↑</button>
-                <button class="order-btn" type="button" aria-label="Đưa chương 5 xuống">↓</button>
-              </span>
-            </div>
-          </section>
-
-          <section class="card software-list" aria-labelledby="software-heading">
-            <div class="section-heading">
-              <h2 id="software-heading" class="section-heading__title">Danh mục phần mềm</h2>
-              <p class="section-heading__desc">Tên hiển thị, đường dẫn và trạng thái của từng phần mềm.</p>
-            </div>
-
-            <div class="software-item">
-              <div class="software-item__head">
-                <span class="software-item__name">Word</span>
-                <span class="badge badge--success">Đang dùng</span>
+        <div class="row g-4">
+          <div class="col-12 col-lg-7">
+            <section class="card h-100 chapter-list" aria-labelledby="chapters-heading">
+              <div class="card-body">
+              <div class="d-flex flex-column gap-2">
+                <h2 id="chapters-heading" class="h3 mb-0">Thứ tự chương học</h2>
+                <p class="text-body-secondary small mb-0">Dùng ↑ ↓ để sắp xếp. Chương lưu trữ không hiển thị cho sinh viên.</p>
               </div>
-              <p class="software-item__slug">Slug: soan-thao</p>
-            </div>
 
-            <div class="software-item">
-              <div class="software-item__head">
-                <span class="software-item__name">Excel</span>
-                <span class="badge badge--success">Đang dùng</span>
+              <div class="chapter-list__items list-group list-group-flush mt-3">
+                <div class="list-group-item d-flex flex-wrap align-items-center gap-3 py-3">
+                  <span class="text-body-tertiary font-monospace">01</span>
+                  <span class="flex-grow-1">Chương 1 • Tin học văn phòng</span>
+                  <button class="badge badge-button badge-success" type="button" data-ch-toggle="0" title="Nhấp để đổi trạng thái">Đang dùng</button>
+                  <span class="d-flex gap-1">
+                    <button class="btn btn-sm btn-secondary" type="button" data-ch-up="0" aria-label="Đưa chương lên">↑</button>
+                    <button class="btn btn-sm btn-secondary" type="button" data-ch-down="0" aria-label="Đưa chương xuống">↓</button>
+                  </span>
+                </div>
+                <div class="list-group-item d-flex flex-wrap align-items-center gap-3 py-3">
+                  <span class="text-body-tertiary font-monospace">02</span>
+                  <span class="flex-grow-1">Chương 2 • Hệ điều hành &amp; Máy tính</span>
+                  <button class="badge badge-button badge-success" type="button" data-ch-toggle="1" title="Nhấp để đổi trạng thái">Đang dùng</button>
+                  <span class="d-flex gap-1">
+                    <button class="btn btn-sm btn-secondary" type="button" data-ch-up="1" aria-label="Đưa chương lên">↑</button>
+                    <button class="btn btn-sm btn-secondary" type="button" data-ch-down="1" aria-label="Đưa chương xuống">↓</button>
+                  </span>
+                </div>
+                <div class="list-group-item d-flex flex-wrap align-items-center gap-3 py-3">
+                  <span class="text-body-tertiary font-monospace">03</span>
+                  <span class="flex-grow-1">Chương 3 • Mạng máy tính &amp; Internet</span>
+                  <button class="badge badge-button badge-success" type="button" data-ch-toggle="2" title="Nhấp để đổi trạng thái">Đang dùng</button>
+                  <span class="d-flex gap-1">
+                    <button class="btn btn-sm btn-secondary" type="button" data-ch-up="2" aria-label="Đưa chương lên">↑</button>
+                    <button class="btn btn-sm btn-secondary" type="button" data-ch-down="2" aria-label="Đưa chương xuống">↓</button>
+                  </span>
+                </div>
+                <div class="list-group-item d-flex flex-wrap align-items-center gap-3 py-3">
+                  <span class="text-body-tertiary font-monospace">04</span>
+                  <span class="flex-grow-1">Chương 4 • An toàn &amp; Bảo mật</span>
+                  <button class="badge badge-button badge-success" type="button" data-ch-toggle="3" title="Nhấp để đổi trạng thái">Đang dùng</button>
+                  <span class="d-flex gap-1">
+                    <button class="btn btn-sm btn-secondary" type="button" data-ch-up="3" aria-label="Đưa chương lên">↑</button>
+                    <button class="btn btn-sm btn-secondary" type="button" data-ch-down="3" aria-label="Đưa chương xuống">↓</button>
+                  </span>
+                </div>
+                <div class="list-group-item d-flex flex-wrap align-items-center gap-3 py-3">
+                  <span class="text-body-tertiary font-monospace">05</span>
+                  <span class="flex-grow-1">Chương 5 • Tư duy thuật toán</span>
+                  <button class="badge badge-button badge-success" type="button" data-ch-toggle="4" title="Nhấp để đổi trạng thái">Đang dùng</button>
+                  <span class="d-flex gap-1">
+                    <button class="btn btn-sm btn-secondary" type="button" data-ch-up="4" aria-label="Đưa chương lên">↑</button>
+                    <button class="btn btn-sm btn-secondary" type="button" data-ch-down="4" aria-label="Đưa chương xuống">↓</button>
+                  </span>
+                </div>
               </div>
-              <p class="software-item__slug">Slug: bang-tinh</p>
-            </div>
-
-            <div class="software-item">
-              <div class="software-item__head">
-                <span class="software-item__name">PowerPoint</span>
-                <span class="badge badge--success">Đang dùng</span>
               </div>
-              <p class="software-item__slug">Slug: thuyet-trinh</p>
-            </div>
+            </section>
+          </div>
 
-            <div class="software-item">
-              <div class="software-item__head">
-                <span class="software-item__name">Google Workspace</span>
-                <span class="badge badge--neutral">Lưu trữ</span>
+          <div class="col-12 col-lg-5">
+            <section class="card h-100 software-list" aria-labelledby="software-heading">
+              <div class="card-body">
+              <div class="d-flex flex-column gap-2">
+                <h2 id="software-heading" class="h3 mb-0">Danh mục phần mềm</h2>
+                <p class="text-body-secondary small mb-0">Tên hiển thị, đường dẫn và trạng thái của từng phần mềm.</p>
               </div>
-              <p class="software-item__slug">Slug: google-workspace</p>
-            </div>
 
-            <button class="btn btn--secondary btn--bordered w-full" type="button">+ Thêm phần mềm</button>
-          </section>
+              <div class="software-list__items list-group list-group-flush mt-3">
+                <div class="list-group-item py-3">
+                  <div class="d-flex align-items-center justify-content-between gap-3">
+                    <span class="fw-medium">Word</span>
+                    <button class="badge badge-button badge-success" type="button" data-sw-toggle="0" title="Nhấp để đổi trạng thái">Đang dùng</button>
+                  </div>
+                  <p class="text-body-tertiary small mt-1 mb-0">Slug: soan-thao</p>
+                </div>
+                <div class="list-group-item py-3">
+                  <div class="d-flex align-items-center justify-content-between gap-3">
+                    <span class="fw-medium">Excel</span>
+                    <button class="badge badge-button badge-success" type="button" data-sw-toggle="1" title="Nhấp để đổi trạng thái">Đang dùng</button>
+                  </div>
+                  <p class="text-body-tertiary small mt-1 mb-0">Slug: bang-tinh</p>
+                </div>
+                <div class="list-group-item py-3">
+                  <div class="d-flex align-items-center justify-content-between gap-3">
+                    <span class="fw-medium">PowerPoint</span>
+                    <button class="badge badge-button badge-success" type="button" data-sw-toggle="2" title="Nhấp để đổi trạng thái">Đang dùng</button>
+                  </div>
+                  <p class="text-body-tertiary small mt-1 mb-0">Slug: thuyet-trinh</p>
+                </div>
+                <div class="list-group-item py-3">
+                  <div class="d-flex align-items-center justify-content-between gap-3">
+                    <span class="fw-medium">Google Workspace</span>
+                    <button class="badge badge-button badge-neutral" type="button" data-sw-toggle="3" title="Nhấp để đổi trạng thái">Lưu trữ</button>
+                  </div>
+                  <p class="text-body-tertiary small mt-1 mb-0">Slug: google-workspace</p>
+                </div>
+              </div>
+
+              <button class="btn btn-secondary w-100 mt-3" id="btn-add-software" type="button">+ Thêm phần mềm</button>
+              </div>
+            </section>
+          </div>
         </div>
 
-        <section class="assign-card" aria-labelledby="assign-heading">
-          <div class="section-heading">
-            <h2 id="assign-heading" class="section-heading__title">Lớp học và phân công giảng viên</h2>
-            <p class="assign-card__desc">Chọn đúng lớp và giảng viên trước khi cấp quyền quản lý học liệu, giao bài và chấm bài.</p>
-          </div>
-
-          <div class="assign-grid">
-            <div class="field">
-              <label class="field__label" for="assign-class">Lớp học</label>
-              <select class="field__input" id="assign-class" name="assign-class">
-                <option value="cse122-01" selected>CSE122.01 • Tin học đại cương</option>
-                <option value="cse122-02">CSE122.02 • Tin học đại cương</option>
-              </select>
+        <section class="card" aria-labelledby="assign-heading">
+          <div class="card-body">
+            <div class="d-flex flex-column gap-2">
+              <h2 id="assign-heading" class="h3 mb-0">Lớp học và phân công giảng viên</h2>
+              <p class="text-body-secondary small mb-0">Chọn đúng lớp và giảng viên trước khi cấp quyền quản lý học liệu, giao bài và chấm bài.</p>
             </div>
-            <div class="field">
-              <label class="field__label" for="assign-teacher">Giảng viên phụ trách</label>
-              <select class="field__input" id="assign-teacher" name="assign-teacher">
-                <option value="ha-tran" selected>Trần Thu Hà • ha.tran@example.com</option>
-                <option value="minh-duc">Lê Minh Đức • duc.le@example.com</option>
-              </select>
-            </div>
-          </div>
 
-          <p class="assign-card__scope">Phạm vi: chỉ lớp CSE122.01. Điểm và bài nộp hiện có được giữ nguyên.</p>
-          <a class="btn btn--primary w-full" href="#modal-assign-confirm">Xem lại phân công</a>
+            <div class="row g-3 mt-1">
+              <div class="col-12 col-md-6">
+                <label class="form-label" for="assign-class">Lớp học</label>
+                <select class="form-select" id="assign-class" name="assign-class">
+                  <option value="cse122-01" selected>CSE122.01 • Tin học đại cương</option>
+                  <option value="cse122-02">CSE122.02 • Tin học đại cương</option>
+                </select>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label" for="assign-teacher">Giảng viên phụ trách</label>
+                <select class="form-select" id="assign-teacher" name="assign-teacher">
+                  <option value="ha-tran" selected>Trần Thu Hà • ha.tran@example.com</option>
+                  <option value="minh-duc">Lê Minh Đức • duc.le@example.com</option>
+                </select>
+              </div>
+            </div>
+
+            <p class="text-body-secondary small mt-3 mb-4" id="assign-scope">Phạm vi: chỉ lớp CSE122.01. Điểm và bài nộp hiện có được giữ nguyên.</p>
+            <button class="btn btn-primary w-100" id="btn-assign-review" type="button" data-bs-toggle="modal" data-bs-target="#modal-assign-confirm">Xem lại phân công</button>
+          </div>
         </section>
       </div>
     </main>
   </div>
 </div>
 
-<!-- D44 • Xác nhận phân công -->
-<div id="modal-assign-confirm" class="overlay">
-  <a class="overlay__backdrop" href="#" aria-label="Đóng hộp thoại"></a>
-  <div class="modal modal--wide" role="dialog" aria-modal="true" aria-labelledby="assign-confirm-title">
-    <div class="modal__head">
-      <h2 id="assign-confirm-title" class="modal__title modal__title--lg">Xác nhận phân công?</h2>
-      <p class="modal__text modal__text--lg">Trần Thu Hà sẽ quản lý lớp CSE122.01, bao gồm giao bài và chấm bài. Thay đổi không áp dụng cho các lớp khác.</p>
-    </div>
-    <div class="modal__actions modal__actions--column">
-      <a class="btn btn--primary w-full" href="#modal-assign-saved">Xác nhận phân công</a>
-      <a class="btn btn--secondary btn--bordered w-full" href="#">Hủy, giữ nguyên</a>
+<div class="bs">
+  <!-- D44 • Xác nhận phân công (Bootstrap Modal) -->
+  <div class="modal fade" id="modal-assign-confirm" tabindex="-1" aria-labelledby="assign-confirm-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-body p-4 text-center">
+          <h2 class="modal-title h3" id="assign-confirm-title">Xác nhận phân công?</h2>
+          <p class="text-body-secondary small mt-2 mb-4" id="assign-confirm-text">Trần Thu Hà sẽ quản lý lớp CSE122.01, bao gồm giao bài và chấm bài. Thay đổi không áp dụng cho các lớp khác.</p>
+          <div class="d-grid gap-2">
+            <button class="btn btn-primary" id="assign-confirm-ok" type="button">Xác nhận phân công</button>
+            <button class="btn btn-secondary" type="button" data-bs-dismiss="modal">Hủy, giữ nguyên</button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
-</div>
 
-<!-- D45 • Đã lưu phân công -->
-<div id="modal-assign-saved" class="overlay">
-  <a class="overlay__backdrop" href="#" aria-label="Đóng hộp thoại"></a>
-  <div class="modal modal--wide" role="dialog" aria-modal="true" aria-labelledby="assign-saved-title">
-    <div class="modal__head">
-      <h2 id="assign-saved-title" class="modal__title modal__title--lg">Đã lưu phân công</h2>
-      <p class="modal__text modal__text--lg">Trần Thu Hà đã được phân công phụ trách lớp CSE122.01. Bài nộp và kết quả hiện có được giữ nguyên.</p>
-    </div>
-    <div class="modal__actions modal__actions--column">
-      <a class="btn btn--primary w-full" href="#">Về cấu hình chương trình</a>
+  <!-- D45 • Đã lưu phân công (Bootstrap Modal) -->
+  <div class="modal fade" id="modal-assign-saved" tabindex="-1" aria-labelledby="assign-saved-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-body p-4 text-center">
+          <h2 class="modal-title h3" id="assign-saved-title">Đã lưu phân công</h2>
+          <p class="text-body-secondary small mt-2 mb-4" id="assign-saved-text">Trần Thu Hà đã được phân công phụ trách lớp CSE122.01. Bài nộp và kết quả hiện có được giữ nguyên.</p>
+          <button class="btn btn-primary w-100" type="button" data-bs-dismiss="modal">Về cấu hình chương trình</button>
+        </div>
+      </div>
     </div>
   </div>
 </div>

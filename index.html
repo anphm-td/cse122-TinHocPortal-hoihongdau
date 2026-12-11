@@ -10,12 +10,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
-  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="vendor/bootstrap/5.3.9/bootstrap.scoped.min.css">
+  <link rel="stylesheet" href="css/bs-bridge.css">
+  <script src="js/theme.js?v=20261211"></script>
   <script src="js/icons.js" defer></script>
   <script src="js/store.js" defer></script>
   <script src="js/deep-cs.js" defer></script>
-  <script src="js/auth.js" defer></script>
-  <script src="js/app-portal.js" defer></script>
+  <script src="vendor/bootstrap/5.3.9/bootstrap.bundle.min.js" defer></script>
+  <script src="js/auth.js?v=20261211" defer></script>
+  <script src="js/app-portal.js?v=20261211" defer></script>
 </head>
 <body data-role="guest" data-page="index">
 
@@ -38,19 +41,19 @@
     </div>
   </header>
 
-  <main>
+  <main class="bs">
     <!-- Hero -->
     <section class="hero hero--portal container">
       <div class="hero__copy">
-        <span class="badge badge--teal hero__badge" data-only-mode="standard">HỌC PHẦN CSE122 · TIN HỌC ĐẠI CƯƠNG</span>
-        <span class="badge badge--teal hero__badge" data-only-mode="ocean">CSE122 · HẢI TRÌNH BIỂN SÂU 0–11.000M</span>
+        <span class="badge badge-teal hero__badge" data-only-mode="standard">HỌC PHẦN CSE122 · TIN HỌC ĐẠI CƯƠNG</span>
+        <span class="badge badge-teal hero__badge" data-only-mode="ocean">CSE122 · HẢI TRÌNH BIỂN SÂU 0–11.000M</span>
         <h1 class="hero__title" data-only-mode="standard">Nắm chắc nền tảng Tin học qua thực hành từng bước.</h1>
         <h1 class="hero__title" data-only-mode="ocean">Lặn sâu qua 5 tầng kiến thức Tin học đại cương.</h1>
         <p class="hero__sub" data-only-mode="standard">Học đủ 5 chương cốt lõi của CSE122 — từ Word Styles, công thức Excel đến Hệ điều hành, Mạng máy tính, An toàn thông tin và Tư duy thuật toán — kèm mô phỏng thao tác và chấm bài trực tiếp.</p>
         <p class="hero__sub" data-only-mode="ocean">Chinh phục 37 bài giảng và 24 bài thực hành CSE122 theo trục độ sâu đại dương từ 0m đến 11.000m, giữ nguyên chuẩn đầu ra học thuật cùng nhật ký ôn tập đồng bộ.</p>
         <div class="hero__actions">
-          <a class="btn btn--primary" href="pages/visitor-practice-preview.html">Học thử bài Mail Merge</a>
-          <a class="btn btn--secondary" href="pages/visitor-course-overview.html">Xem đề cương 5 chương</a>
+          <a class="btn btn-primary" href="pages/visitor-practice-preview.html">Học thử bài Mail Merge</a>
+          <a class="btn btn-secondary" href="pages/visitor-course-overview.html">Xem đề cương 5 chương</a>
         </div>
         <div class="hero-mode-bar" aria-label="Chuyển nhanh chế độ hiển thị">
           <span class="hero-mode-bar__label">Xem trước chế độ:</span>
@@ -62,20 +65,20 @@
       </div>
 
       <!-- Standard Mode Hero Preview -->
-      <aside class="learning-preview card" data-only-mode="standard" aria-label="Xem trước cấu trúc học phần CSE122">
-        <div class="row" style="justify-content: space-between;">
-          <h2 class="learning-preview__title">Lộ trình mở đầu CSE122</h2>
-          <span class="badge badge--info">Học kỳ 1</span>
+      <aside class="learning-preview card p-4" data-only-mode="standard" aria-label="Xem trước cấu trúc học phần CSE122">
+        <div class="d-flex justify-content-between align-items-center gap-2">
+          <h2 class="learning-preview__title mb-0">Lộ trình mở đầu CSE122</h2>
+          <span class="badge badge-info">Học kỳ 1</span>
         </div>
-        <div class="progress">
-          <p class="progress__label">
+        <div class="d-flex flex-column gap-2">
+          <p class="progress__label mb-0">
             <span>Chương 1 · Tin học văn phòng</span>
             <strong>Mở học thử</strong>
           </p>
           <div class="progress__track"><span class="progress__bar" style="width: 100%;"></span></div>
         </div>
-        <div class="progress">
-          <p class="progress__label">
+        <div class="d-flex flex-column gap-2">
+          <p class="progress__label mb-0">
             <span>Chương 2–5 · Hệ thống &amp; Thuật toán</span>
             <strong>25 bài</strong>
           </p>
@@ -89,31 +92,31 @@
       </aside>
 
       <!-- Ocean Mode Hero Preview: Real 5-Zone Depth Ladder -->
-      <aside class="learning-preview ocean-depth-card card" data-only-mode="ocean" aria-label="Thước đo độ sâu 5 tầng biển sâu CSE122">
-        <div class="row" style="justify-content: space-between;">
-          <h2 class="learning-preview__title">Thước đo độ sâu đại dương</h2>
-          <span class="badge badge--teal mono">0 → 11.000M</span>
+      <aside class="learning-preview ocean-depth-card card p-4" data-only-mode="ocean" aria-label="Thước đo độ sâu 5 tầng biển sâu CSE122">
+        <div class="d-flex justify-content-between align-items-center gap-2">
+          <h2 class="learning-preview__title mb-0">Thước đo độ sâu đại dương</h2>
+          <span class="badge badge-teal font-monospace">0 → 11.000M</span>
         </div>
-        <ol class="ocean-ladder">
+        <ol class="ocean-ladder list-unstyled mb-0">
           <li class="ocean-ladder__item ocean-ladder__item--active">
-            <span class="ocean-ladder__depth mono">0–200m</span>
+            <span class="ocean-ladder__depth font-monospace">0–200m</span>
             <span class="ocean-ladder__name">Tầng Mặt Trời · Tin học văn phòng</span>
             <span class="ocean-ladder__tag">Mở thử</span>
           </li>
           <li class="ocean-ladder__item">
-            <span class="ocean-ladder__depth mono">200–1.000m</span>
+            <span class="ocean-ladder__depth font-monospace">200–1.000m</span>
             <span class="ocean-ladder__name">Tầng Chạng Vạng · Hệ điều hành &amp; Máy tính</span>
           </li>
           <li class="ocean-ladder__item">
-            <span class="ocean-ladder__depth mono">1.000–4.000m</span>
+            <span class="ocean-ladder__depth font-monospace">1.000–4.000m</span>
             <span class="ocean-ladder__name">Tầng Vực Tối · Mạng &amp; Internet</span>
           </li>
           <li class="ocean-ladder__item">
-            <span class="ocean-ladder__depth mono">4.000–6.000m</span>
+            <span class="ocean-ladder__depth font-monospace">4.000–6.000m</span>
             <span class="ocean-ladder__name">Tầng Đáy Sâu · An toàn &amp; Bảo mật</span>
           </li>
           <li class="ocean-ladder__item">
-            <span class="ocean-ladder__depth mono">6.000–11.000m</span>
+            <span class="ocean-ladder__depth font-monospace">6.000–11.000m</span>
             <span class="ocean-ladder__name">Rãnh Mariana · Tư duy thuật toán</span>
           </li>
         </ol>
@@ -127,11 +130,13 @@
 
     <!-- Program stats -->
     <section class="stats-band" aria-label="Thông số chương trình CSE122">
-      <div class="container grid grid--4">
-        <div class="stat-card"><span class="stat-card__value">5</span><span class="stat-card__label">chương học chuẩn</span></div>
-        <div class="stat-card"><span class="stat-card__value">37</span><span class="stat-card__label">bài giảng có tóm tắt</span></div>
-        <div class="stat-card"><span class="stat-card__value">24</span><span class="stat-card__label">bài thực hành mô phỏng</span></div>
-        <div class="stat-card"><span class="stat-card__value">2</span><span class="stat-card__label">chế độ học đồng bộ</span></div>
+      <div class="container">
+        <div class="row g-3">
+          <div class="col-6 col-lg-3"><div class="stat-card h-100"><span class="stat-card__value">5</span><span class="stat-card__label">chương học chuẩn</span></div></div>
+          <div class="col-6 col-lg-3"><div class="stat-card h-100"><span class="stat-card__value">37</span><span class="stat-card__label">bài giảng có tóm tắt</span></div></div>
+          <div class="col-6 col-lg-3"><div class="stat-card h-100"><span class="stat-card__value">24</span><span class="stat-card__label">bài thực hành mô phỏng</span></div></div>
+          <div class="col-6 col-lg-3"><div class="stat-card h-100"><span class="stat-card__value">2</span><span class="stat-card__label">chế độ học đồng bộ</span></div></div>
+        </div>
       </div>
     </section>
 
@@ -267,60 +272,72 @@
 
     <!-- Hai chế độ học tập (clickable live switches) -->
     <section class="container section" id="che-do-hoc" aria-labelledby="dual-mode-title">
-      <div class="section-heading mb-6">
+      <div class="section-heading mb-4">
         <h2 id="dual-mode-title" class="section-heading__title">Chọn phong cách học phù hợp với bạn</h2>
         <p class="section-heading__desc">Nhấn trực tiếp vào một trong hai thẻ bên dưới hoặc thay đổi bất cứ lúc nào trong <a href="pages/settings.html">Cài đặt trải nghiệm</a>. Toàn bộ tiến độ 37 bài học và 24 bài thực hành được giữ nguyên khi chuyển đổi.</p>
       </div>
-      <div class="grid grid--2">
-        <button type="button" class="card mode-select-card stack" data-learning-mode-switch data-mode="standard" style="gap: var(--sp-3);">
-          <div class="row" style="justify-content: space-between; width: 100%;">
-            <span class="badge badge--neutral">HỌC THUẬT CHUẨN</span>
-            <span class="mono text-muted">STANDARD</span>
-          </div>
-          <h3 class="course-card__title">Học thông thường</h3>
-          <p class="course-card__desc">Giao diện gọn gàng theo đề cương 5 chương truyền thống, tập trung vào bài giảng, mô phỏng thao tác từng bước và kiểm tra cuối chương.</p>
-          <span class="mode-select-card__state">Nhấn để dùng chế độ này</span>
-        </button>
-        <button type="button" class="card mode-select-card mode-select-card--ocean stack" data-learning-mode-switch data-mode="ocean" style="gap: var(--sp-3);">
-          <div class="row" style="justify-content: space-between; width: 100%;">
-            <span class="badge badge--teal">CHỦ ĐỀ TRỰC QUAN</span>
-            <span class="mono text-muted">0–11.000M</span>
-          </div>
-          <h3 class="course-card__title">Chủ đề Biển sâu</h3>
-          <p class="course-card__desc">Gắn 5 chương học vào 5 tầng đại dương từ 0 đến 11.000m, đi kèm thước đo độ sâu, ẩn dụ trực quan cho từng khái niệm và nhật ký ôn tập định kỳ.</p>
-          <span class="mode-select-card__state">Nhấn để trải nghiệm Biển sâu</span>
-        </button>
+      <div class="row g-4">
+        <div class="col-12 col-md-6">
+          <button type="button" class="card mode-select-card p-4 h-100 w-100 d-flex flex-column gap-3" data-learning-mode-switch data-mode="standard">
+            <div class="d-flex justify-content-between align-items-center w-100">
+              <span class="badge badge-neutral">HỌC THUẬT CHUẨN</span>
+              <span class="font-monospace text-body-tertiary small">STANDARD</span>
+            </div>
+            <h3 class="course-card__title mb-0">Học thông thường</h3>
+            <p class="course-card__desc mb-0">Giao diện gọn gàng theo đề cương 5 chương truyền thống, tập trung vào bài giảng, mô phỏng thao tác từng bước và kiểm tra cuối chương.</p>
+            <span class="mode-select-card__state mt-auto">Nhấn để dùng chế độ này</span>
+          </button>
+        </div>
+        <div class="col-12 col-md-6">
+          <button type="button" class="card mode-select-card mode-select-card--ocean p-4 h-100 w-100 d-flex flex-column gap-3" data-learning-mode-switch data-mode="ocean">
+            <div class="d-flex justify-content-between align-items-center w-100">
+              <span class="badge badge-teal">CHỦ ĐỀ TRỰC QUAN</span>
+              <span class="font-monospace text-body-tertiary small">0–11.000M</span>
+            </div>
+            <h3 class="course-card__title mb-0">Chủ đề Biển sâu</h3>
+            <p class="course-card__desc mb-0">Gắn 5 chương học vào 5 tầng đại dương từ 0 đến 11.000m, đi kèm thước đo độ sâu, ẩn dụ trực quan cho từng khái niệm và nhật ký ôn tập định kỳ.</p>
+            <span class="mode-select-card__state mt-auto">Nhấn để trải nghiệm Biển sâu</span>
+          </button>
+        </div>
       </div>
     </section>
 
     <!-- Learning flow -->
     <section class="band" id="cach-hoc">
       <div class="container section">
-        <div class="section-heading mb-6">
+        <div class="section-heading mb-4">
           <h2 class="section-heading__title">Quy trình học trong từng chương</h2>
           <p class="section-heading__desc">Mỗi bài học được thiết kế để sinh viên đọc nhanh trọng tâm, tự kiểm tra hiểu sai và áp dụng ngay trên mô phỏng.</p>
         </div>
-        <div class="grid grid--4">
-          <a class="method-card card method-card--link" href="pages/visitor-practice-preview.html">
-            <span class="method-card__num mono">01</span>
-            <h3 class="method-card__title">Thực hành mô phỏng</h3>
-            <p class="method-card__desc">Thao tác trực tiếp trên mô phỏng Word, Excel, nhị phân và gói tin theo từng bước kiểm tra.</p>
-          </a>
-          <a class="method-card card method-card--link" href="pages/visitor-course-overview.html">
-            <span class="method-card__num mono">02</span>
-            <h3 class="method-card__title">Đọc bài có trọng tâm</h3>
-            <p class="method-card__desc">Mục tiêu bài học, bảng đối chiếu nhanh và phần chỉ ra lỗi sinh viên hay nhầm nhất.</p>
-          </a>
-          <a class="method-card card method-card--link" href="pages/login.html">
-            <span class="method-card__num mono">03</span>
-            <h3 class="method-card__title">Tự kiểm tra &amp; hiệu chuẩn</h3>
-            <p class="method-card__desc">Chọn mức độ tự tin trước khi xem đáp án và giải thích chi tiết ngay tại bài học.</p>
-          </a>
-          <a class="method-card card method-card--link" href="pages/login.html">
-            <span class="method-card__num mono">04</span>
-            <h3 class="method-card__title">Ôn tập &amp; nộp giảng viên</h3>
-            <p class="method-card__desc">Nộp bài thực hành vào hệ thống lớp CSE122 để giảng viên chấm điểm và phản hồi.</p>
-          </a>
+        <div class="row g-3">
+          <div class="col-12 col-sm-6 col-lg-3">
+            <a class="method-card card p-4 h-100 method-card--link" href="pages/visitor-practice-preview.html">
+              <span class="method-card__num font-monospace">01</span>
+              <h3 class="method-card__title">Thực hành mô phỏng</h3>
+              <p class="method-card__desc mb-0">Thao tác trực tiếp trên mô phỏng Word, Excel, nhị phân và gói tin theo từng bước kiểm tra.</p>
+            </a>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <a class="method-card card p-4 h-100 method-card--link" href="pages/visitor-course-overview.html">
+              <span class="method-card__num font-monospace">02</span>
+              <h3 class="method-card__title">Đọc bài có trọng tâm</h3>
+              <p class="method-card__desc mb-0">Mục tiêu bài học, bảng đối chiếu nhanh và phần chỉ ra lỗi sinh viên hay nhầm nhất.</p>
+            </a>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <a class="method-card card p-4 h-100 method-card--link" href="pages/login.html">
+              <span class="method-card__num font-monospace">03</span>
+              <h3 class="method-card__title">Tự kiểm tra &amp; hiệu chuẩn</h3>
+              <p class="method-card__desc mb-0">Chọn mức độ tự tin trước khi xem đáp án và giải thích chi tiết ngay tại bài học.</p>
+            </a>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <a class="method-card card p-4 h-100 method-card--link" href="pages/login.html">
+              <span class="method-card__num font-monospace">04</span>
+              <h3 class="method-card__title">Ôn tập &amp; nộp giảng viên</h3>
+              <p class="method-card__desc mb-0">Nộp bài thực hành vào hệ thống lớp CSE122 để giảng viên chấm điểm và phản hồi.</p>
+            </a>
+          </div>
         </div>
       </div>
     </section>

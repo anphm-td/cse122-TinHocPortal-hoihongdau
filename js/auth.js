@@ -1052,30 +1052,31 @@
       if (countBadge) countBadge.textContent = list.length + " tài khoản";
 
       if (list.length === 0) {
-        tableBody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding: 28px; color: #64748b;">Không tìm thấy tài khoản phù hợp.</td></tr>';
+        tableBody.innerHTML = '<tr><td colspan="5" class="text-center text-body-tertiary py-4">Không tìm thấy tài khoản phù hợp.</td></tr>';
         return;
       }
 
+      // Trang dùng vùng Bootstrap (.bs): template hàng viết bằng class Bootstrap
       tableBody.innerHTML = list.map(function (u) {
         var isActive = u.status !== "disabled";
         var statusHtml = isActive
-          ? '<span class="badge badge--success">Hoạt động</span>'
-          : '<span class="badge badge--error">Vô hiệu hóa</span>';
+          ? '<span class="badge badge-success">Hoạt động</span>'
+          : '<span class="badge badge-danger">Vô hiệu hóa</span>';
         var toggleText = isActive ? "Vô hiệu hóa" : "Kích hoạt";
         return (
           '<tr>' +
-            '<td data-label="Tài khoản"><div class="user-cell">' +
-              '<span class="user-cell__name">' + escapeHtml(u.name) + (u.code ? ' <span class="mono" style="color:#64748b;">(' + escapeHtml(u.code) + ')</span>' : "") + '</span>' +
-              '<span class="user-cell__email">' + escapeHtml(u.email) + '</span>' +
-            '</div></td>' +
-            '<td data-label="Vai trò">' + roleLabel(u.role) + '</td>' +
-            '<td data-label="Lớp/Đơn vị">' + escapeHtml(u.unit || "—") + '</td>' +
-            '<td data-label="Trạng thái">' + statusHtml + '</td>' +
-            '<td data-label="Thao tác"><span class="table-actions">' +
-              '<button type="button" class="table-action-link" data-edit-user="' + escapeHtml(u.id) + '">Sửa</button>' +
-              '<span aria-hidden="true">•</span>' +
-              '<button type="button" class="table-action-link" data-toggle-user="' + escapeHtml(u.id) + '">' + toggleText + '</button>' +
-            '</span></td>' +
+            '<td><div class="fw-medium">' +
+              escapeHtml(u.name) + (u.code ? ' <span class="text-body-tertiary">(' + escapeHtml(u.code) + ')</span>' : "") +
+            '</div>' +
+            '<div class="text-body-tertiary small">' + escapeHtml(u.email) + '</div></td>' +
+            '<td class="text-nowrap">' + roleLabel(u.role) + '</td>' +
+            '<td class="text-nowrap">' + escapeHtml(u.unit || "—") + '</td>' +
+            '<td>' + statusHtml + '</td>' +
+            '<td class="text-nowrap">' +
+              '<button type="button" class="btn btn-sm btn-link" data-edit-user="' + escapeHtml(u.id) + '">Sửa</button>' +
+              '<span class="text-body-tertiary" aria-hidden="true">•</span>' +
+              '<button type="button" class="btn btn-sm btn-link" data-toggle-user="' + escapeHtml(u.id) + '">' + toggleText + '</button>' +
+            '</td>' +
           '</tr>'
         );
       }).join("");
@@ -1157,7 +1158,7 @@
         var res = editId ? updateAccount(editId, payload) : addAccount(payload);
         if (!res.ok) {
           if (formError) {
-            formError.querySelector(".alert__desc").textContent = res.message;
+            formError.querySelector(".alert-message").textContent = res.message;
             formError.hidden = false;
           }
           return;

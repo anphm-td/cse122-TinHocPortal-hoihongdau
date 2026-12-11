@@ -9,13 +9,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
-  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../vendor/bootstrap/5.3.9/bootstrap.scoped.min.css">
+  <link rel="stylesheet" href="../css/bs-bridge.css">
+  <script src="../js/theme.js?v=20261211"></script>
   <script src="../js/icons.js" defer></script>
   <script src="../js/store.js" defer></script>
   <script src="../js/deep-cs.js" defer></script>
-  <script src="../js/auth.js" defer></script>
-  <script src="../js/app-teacher.js" defer></script>
-  <script src="../js/app-portal.js" defer></script>
+  <script src="../vendor/bootstrap/5.3.9/bootstrap.bundle.min.js" defer></script>
+  <script src="../js/auth.js?v=20261211" defer></script>
+  <script src="../js/app-teacher.js?v=20261211" defer></script>
+  <script src="../js/app-portal.js?v=20261211" defer></script>
 </head>
 <body data-role="teacher">
 <!-- SHELL:teacher — sửa qua design/snippet-shells.html -->
@@ -56,109 +59,80 @@
       </div>
     </header>
 
-    <main id="main" class="page-content">
-      <!-- D21 • teacher_grading -->
-      <div class="stack">
-        <div class="quick-nav" role="navigation" aria-label="Đi tới nhanh">
-          <a class="btn btn--secondary" href="teacher-my-classes.html">Lớp của tôi</a>
-          <a class="btn btn--secondary" href="teacher-assign-practice.html">Giao bài cho lớp</a>
-          <a class="btn btn--secondary" href="teacher-question-bank.html">Ngân hàng câu hỏi</a>
+    <main id="main" class="page-content bs">
+      <!-- D21 • teacher_grading — vùng Bootstrap (.bs) -->
+      <div class="d-flex flex-column gap-4">
+        <div class="d-flex flex-wrap gap-2" role="navigation" aria-label="Đi tới nhanh">
+          <a class="btn btn-secondary btn-sm" href="teacher-my-classes.html">Lớp của tôi</a>
+          <a class="btn btn-secondary btn-sm" href="teacher-assign-practice.html">Giao bài cho lớp</a>
+          <a class="btn btn-secondary btn-sm" href="teacher-question-bank.html">Ngân hàng câu hỏi</a>
         </div>
 
-        <div class="page-head">
-          <p class="page-head__eyebrow">Hàng đợi chấm bài</p>
-          <div class="stack" style="gap: var(--sp-2);">
-            <h1 class="page-head__title">Chấm bài thực hành</h1>
-            <p class="page-head__desc">12 bài chờ chấm • CSE122.01 • Phản hồi trong 48 giờ.</p>
-          </div>
+        <div>
+          <p class="page-head__eyebrow mb-2">Hàng đợi chấm bài</p>
+          <h1 class="h2 mb-1">Chấm bài thực hành</h1>
+          <p class="page-head__desc text-body-secondary small mb-0">12 bài chờ chấm • CSE122.01 • Phản hồi trong 48 giờ.</p>
         </div>
 
-        <div class="filter-badges" role="group" aria-label="Bộ lọc hàng đợi">
-          <span class="badge badge--info">CSE122.01</span>
-          <span class="badge badge--neutral">Chờ chấm</span>
-          <span class="badge badge--neutral">Tất cả phần mềm</span>
+        <div class="filter-badges d-flex flex-wrap gap-2" role="group" aria-label="Bộ lọc hàng đợi">
+          <span class="badge badge-info">CSE122.01</span>
+          <span class="badge badge-neutral">Chờ chấm</span>
+          <span class="badge badge-neutral">Tất cả phần mềm</span>
         </div>
 
-        <div class="grading-layout">
-          <div class="plist" aria-label="Danh sách bài nộp">
-            <article class="plist-card plist-card--selected">
-              <div class="plist-card__badges">
-                <span class="editor-chip mono">TH-W02</span>
-                <span class="badge badge--info">Đang chấm</span>
-              </div>
-              <h3 class="plist-card__title">Nguyễn Minh An</h3>
-              <p class="plist-card__meta">23/11/2026 • 5/5 bước</p>
-            </article>
-            <article class="plist-card">
-              <div class="plist-card__badges">
-                <span class="editor-chip mono">TH-E03</span>
-                <span class="badge badge--warning">Chờ chấm</span>
-              </div>
-              <h3 class="plist-card__title">Lê Gia Bảo</h3>
-              <p class="plist-card__meta">23/11/2026 • 5/5 bước</p>
-            </article>
-            <article class="plist-card">
-              <div class="plist-card__badges">
-                <span class="editor-chip mono">TH-W02</span>
-                <span class="badge badge--warning">Chờ chấm</span>
-              </div>
-              <h3 class="plist-card__title">Phạm Khánh Linh</h3>
-              <p class="plist-card__meta">23/11/2026 • 5/5 bước</p>
-            </article>
-            <article class="plist-card">
-              <div class="plist-card__badges">
-                <span class="editor-chip mono">TH-P01</span>
-                <span class="badge badge--warning">Đã nộp lại</span>
-              </div>
-              <h3 class="plist-card__title">Trần Đức Nam</h3>
-              <p class="plist-card__meta">23/11/2026 • 5/5 bước</p>
-            </article>
+        <div class="grading-layout row g-4 align-items-start">
+          <div class="col-12 col-lg-4">
+            <div class="plist" aria-label="Danh sách bài nộp"></div>
           </div>
 
-          <section class="editor-card" aria-labelledby="grading-detail-title">
-            <div class="stack" style="gap: var(--sp-2);">
-              <span class="editor-chip mono" style="align-self: flex-start;">SUB-023</span>
-              <div class="editor-card__head">
-                <h2 id="grading-detail-title">Nguyễn Minh An</h2>
-                <span class="badge badge--warning">Chờ chấm</span>
-              </div>
-              <p class="editor-card__sub">TH-W02 • Nộp 23/11/2026 • 09:42</p>
-            </div>
+          <div class="col-12 col-lg-8">
+            <section class="editor-card card" aria-labelledby="grading-detail-title">
+              <div class="card-body d-flex flex-column gap-3">
+                <div class="d-flex flex-column gap-1">
+                  <span class="editor-chip font-monospace align-self-start">SUB-023</span>
+                  <div class="editor-card__head d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <h2 id="grading-detail-title" class="h4 mb-0">Nguyễn Minh An</h2>
+                    <span class="badge badge-warning">Chờ chấm</span>
+                  </div>
+                  <p class="editor-card__sub text-body-secondary small mb-0">TH-W02 • Nộp 23/11/2026 • 09:42</p>
+                </div>
 
-            <div class="subm-steps">
-              <p class="subm-steps__title">Bài làm của sinh viên • 5/5 bước đã nộp</p>
-              <p class="subm-step"><span class="subm-step__check" aria-hidden="true">✓</span> 1. Mở Mailings và chọn Start Mail Merge.</p>
-              <p class="subm-step"><span class="subm-step__check" aria-hidden="true">✓</span> 2. Chọn Letters, sau đó mở Select Recipients.</p>
-              <p class="subm-step"><span class="subm-step__check" aria-hidden="true">✓</span> 3. Kết nối danh sách sinh viên từ tệp Excel.</p>
-              <p class="subm-step"><span class="subm-step__check" aria-hidden="true">✓</span> 4. Chèn Merge Field cho Họ tên và Lớp.</p>
-              <p class="subm-step"><span class="subm-step__check" aria-hidden="true">✓</span> 5. Xem Preview Results rồi chọn Finish &amp; Merge.</p>
-            </div>
+                <div class="subm-steps">
+                  <p class="subm-steps__title">Bài làm của sinh viên • 5/5 bước đã nộp</p>
+                  <p class="subm-step"><span class="subm-step__check" aria-hidden="true">✓</span> 1. Mở Mailings và chọn Start Mail Merge.</p>
+                  <p class="subm-step"><span class="subm-step__check" aria-hidden="true">✓</span> 2. Chọn Letters, sau đó mở Select Recipients.</p>
+                  <p class="subm-step"><span class="subm-step__check" aria-hidden="true">✓</span> 3. Kết nối danh sách sinh viên từ tệp Excel.</p>
+                  <p class="subm-step"><span class="subm-step__check" aria-hidden="true">✓</span> 4. Chèn Merge Field cho Họ tên và Lớp.</p>
+                  <p class="subm-step"><span class="subm-step__check" aria-hidden="true">✓</span> 5. Xem Preview Results rồi chọn Finish &amp; Merge.</p>
+                </div>
 
-            <div class="editor-grid2">
-              <div class="field">
-                <label class="field__label" for="grade-score">Điểm (0–10)</label>
-                <input class="field__input" id="grade-score" name="grade-score" type="text" inputmode="decimal" value="9">
-                <p class="field__hint">Điểm hợp lệ từ 0 đến 10.</p>
-              </div>
-              <div class="field">
-                <label class="field__label" for="grade-status">Trạng thái</label>
-                <select class="field__input" id="grade-status" name="grade-status">
-                  <option selected>Hoàn thành</option>
-                  <option>Yêu cầu nộp lại</option>
-                </select>
-              </div>
-            </div>
-            <div class="field">
-              <label class="field__label" for="grade-feedback">Nhận xét cho sinh viên</label>
-              <textarea class="field__input" id="grade-feedback" name="grade-feedback">Thao tác đúng quy trình, thư mời hiển thị đủ dữ liệu. Cần kiểm tra định dạng tên người nhận trước khi hoàn tất Mail Merge.</textarea>
-              <p class="field__hint">Nêu rõ điểm tốt và nội dung cần cải thiện.</p>
-            </div>
+                <div class="row g-3">
+                  <div class="col-12 col-md-6">
+                    <label class="form-label" for="grade-score">Điểm (0–10)</label>
+                    <input class="form-control" id="grade-score" name="grade-score" type="text" inputmode="decimal" value="9">
+                    <p class="form-text text-body-tertiary mt-1 mb-0">Điểm hợp lệ từ 0 đến 10.</p>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <label class="form-label" for="grade-status">Trạng thái</label>
+                    <select class="form-select" id="grade-status" name="grade-status">
+                      <option selected>Hoàn thành</option>
+                      <option>Yêu cầu nộp lại</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label class="form-label" for="grade-feedback">Nhận xét cho sinh viên</label>
+                  <textarea class="form-control" id="grade-feedback" name="grade-feedback" rows="3">Thao tác đúng quy trình, thư mời hiển thị đủ dữ liệu. Cần kiểm tra định dạng tên người nhận trước khi hoàn tất Mail Merge.</textarea>
+                  <p class="form-text text-body-tertiary mt-1 mb-0">Nêu rõ điểm tốt và nội dung cần cải thiện.</p>
+                </div>
 
-            <div class="editor-card__actions">
-              <a class="btn btn--danger" href="student-submission-result.html#state-rejected">Từ chối &amp; yêu cầu nộp lại</a>
-              <a class="btn btn--primary" href="student-submission-result.html">Lưu điểm &amp; hoàn thành</a>
-            </div>
-          </section>
+                <div class="editor-card__actions d-flex flex-wrap justify-content-end gap-2 mt-1">
+                  <a class="btn btn-danger" href="student-submission-result.html#state-rejected">Từ chối &amp; yêu cầu nộp lại</a>
+                  <a class="btn btn-primary" href="student-submission-result.html">Lưu điểm &amp; hoàn thành</a>
+                </div>
+              </div>
+            </section>
+          </div>
         </div>
       </div>
     </main>

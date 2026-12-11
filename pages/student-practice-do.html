@@ -9,7 +9,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../vendor/bootstrap/5.3.9/bootstrap.scoped.min.css">
+  <link rel="stylesheet" href="../css/bs-bridge.css">
   <script src="../js/theme.js"></script>
+  <script src="../vendor/bootstrap/5.3.9/bootstrap.bundle.min.js" defer></script>
   <script src="../js/icons.js" defer></script>
   <script src="../js/store.js" defer></script>
   <script src="../js/deep-cs.js" defer></script>
@@ -65,7 +68,7 @@
       </div>
     </aside>
 
-    <main id="main" class="cr-main">
+    <main id="main" class="cr-main bs">
 
       <!-- D29 • Xác nhận nộp bài -->
       <div id="state-confirm" class="state">
@@ -81,12 +84,12 @@
 3. Đã xem trước từng thư và hoàn tất trộn thư</p>
             <p class="confirm-summary__note">Bài làm và tiến độ hiện tại sẽ được gửi cho giảng viên. Bạn chỉ nộp lại khi được yêu cầu hoặc khi giảng viên cho phép.</p>
             <div class="state-panel__actions">
-              <a class="btn btn--secondary" href="#">Quay lại xem bài</a>
-              <a class="btn btn--primary" href="student-submission-result.html#state-waiting">Xác nhận nộp bài</a>
+              <a class="btn btn-secondary" href="#">Quay lại xem bài</a>
+              <a class="btn btn-primary" href="student-submission-result.html#state-waiting">Xác nhận nộp bài</a>
             </div>
           </section>
 
-          <a class="btn btn--secondary" href="#state-fail">Gặp lỗi khi gửi?</a>
+          <a class="btn btn-secondary" href="#state-fail">Gặp lỗi khi gửi?</a>
         </div>
       </div>
 
@@ -104,8 +107,8 @@
             <h2 class="state-panel__title">Tiến độ 5/5 bước đã được giữ lại</h2>
             <p class="state-panel__note">Bài chưa được tính là đã nộp. Không cần làm lại các bước; hãy thử gửi lại khi có kết nối.</p>
             <div class="state-panel__actions">
-              <a class="btn btn--secondary" href="#">Quay lại bài làm</a>
-              <a class="btn btn--primary" href="student-submission-result.html#state-waiting">Thử gửi lại</a>
+              <a class="btn btn-secondary" href="#">Quay lại bài làm</a>
+              <a class="btn btn-primary" href="student-submission-result.html#state-waiting">Thử gửi lại</a>
             </div>
           </section>
         </div>
@@ -120,7 +123,7 @@
               <h1 class="page-title">Tạo thư mời hàng loạt trong Word</h1>
               <p class="page-sub">Chương 1 • Mô phỏng Word • 5/5 bước • Chưa nộp bài</p>
             </div>
-            <a id="practice-view-brief-link" class="btn btn--secondary btn--sm" href="student-practice-detail.html?id=TH-W02">Xem đề bài &amp; tiêu chí</a>
+            <a id="practice-view-brief-link" class="btn btn-secondary btn-sm" href="student-practice-detail.html?id=TH-W02">Xem đề bài &amp; tiêu chí</a>
           </div>
 
           <div class="prog-row">
@@ -177,8 +180,8 @@
                 <p class="alert__text">Bạn có thể rời trang và quay lại sau.</p>
               </div>
               <div class="practice-actions">
-                <a class="btn btn--secondary" href="#">Lưu &amp; làm tiếp sau</a>
-                <a class="btn btn--primary" href="#state-confirm">Kiểm tra &amp; nộp bài</a>
+                <a class="btn btn-secondary" href="#">Lưu &amp; làm tiếp sau</a>
+                <a class="btn btn-primary" href="#state-confirm">Kiểm tra &amp; nộp bài</a>
               </div>
             </aside>
           </div>
@@ -187,9 +190,9 @@
         </div>
 
         <footer class="cr-footer">
-          <a class="btn btn--secondary" id="cr-prev-btn" href="student-lesson-view.html">Bài trước</a>
+          <a class="btn btn-secondary" id="cr-prev-btn" href="student-lesson-view.html">Bài trước</a>
           <span class="cr-footer__meta" id="cr-footer-meta">Thực hành • TH-W02</span>
-          <a class="btn btn--primary" id="cr-next-btn" href="student-quiz.html">Bài tiếp theo</a>
+          <a class="btn btn-primary" id="cr-next-btn" href="student-quiz.html">Bài tiếp theo</a>
         </footer>
       </div>
 

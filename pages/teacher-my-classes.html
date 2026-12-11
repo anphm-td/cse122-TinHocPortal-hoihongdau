@@ -9,13 +9,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
-  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../vendor/bootstrap/5.3.9/bootstrap.scoped.min.css">
+  <link rel="stylesheet" href="../css/bs-bridge.css">
+  <script src="../js/theme.js?v=20261211"></script>
   <script src="../js/icons.js" defer></script>
   <script src="../js/store.js" defer></script>
   <script src="../js/deep-cs.js" defer></script>
-  <script src="../js/auth.js" defer></script>
-  <script src="../js/app-teacher.js" defer></script>
-  <script src="../js/app-portal.js" defer></script>
+  <script src="../vendor/bootstrap/5.3.9/bootstrap.bundle.min.js" defer></script>
+  <script src="../js/auth.js?v=20261211" defer></script>
+  <script src="../js/app-teacher.js?v=20261211" defer></script>
+  <script src="../js/app-portal.js?v=20261211" defer></script>
   <script src="../js/students.js" defer></script>
 </head>
 <body data-role="teacher">
@@ -57,49 +60,47 @@
       </div>
     </header>
 
-    <main id="main" class="page-content">
-      <!-- D36 • teacher_my_classes (Quản lý nhiều lớp gọn gàng + Danh sách sinh viên đầy đủ) -->
-      <div class="page-default stack" style="gap: var(--sp-5);">
-        <div class="quick-nav" role="navigation" aria-label="Đi tới nhanh">
-          <a class="btn btn--secondary is-on" href="teacher-my-classes.html" aria-current="page">Lớp &amp; Sinh viên</a>
-          <a class="btn btn--secondary" href="teacher-assign-practice.html">Giao bài cho lớp</a>
-          <a class="btn btn--secondary" href="teacher-question-bank.html">Ngân hàng câu hỏi</a>
+    <main id="main" class="page-content bs">
+      <!-- D36 • teacher_my_classes — vùng Bootstrap (.bs) -->
+      <div class="page-default d-flex flex-column gap-4">
+        <div class="d-flex flex-wrap gap-2" role="navigation" aria-label="Đi tới nhanh">
+          <a class="btn btn-secondary btn-sm is-on" href="teacher-my-classes.html" aria-current="page">Lớp &amp; Sinh viên</a>
+          <a class="btn btn-secondary btn-sm" href="teacher-assign-practice.html">Giao bài cho lớp</a>
+          <a class="btn btn-secondary btn-sm" href="teacher-question-bank.html">Ngân hàng câu hỏi</a>
         </div>
 
-        <div class="page-head__row">
-          <div class="stack" style="gap: var(--sp-2);">
-            <p class="page-head__eyebrow">Quản lý giảng dạy</p>
-            <h1 class="page-title">Lớp của tôi &amp; Danh sách sinh viên</h1>
-            <p class="page-sub">Chọn nhanh, tìm kiếm và quản lý nhiều lớp học phần cùng danh sách sinh viên đồng bộ hệ thống.</p>
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+          <div>
+            <p class="page-head__eyebrow mb-2">Quản lý giảng dạy</p>
+            <h1 class="h2 mb-1">Lớp của tôi &amp; Danh sách sinh viên</h1>
+            <p class="text-body-secondary small mb-0">Chọn nhanh, tìm kiếm và quản lý nhiều lớp học phần cùng danh sách sinh viên đồng bộ hệ thống.</p>
           </div>
-          <div class="page-head__actions">
-            <button id="btn-open-add-class" class="btn btn--secondary" type="button">+ Tạo lớp mới</button>
-            <button id="btn-open-add-student" class="btn btn--primary" type="button">+ Thêm sinh viên</button>
-            <a class="btn btn--secondary" href="teacher-assign-practice.html">Giao bài cho lớp</a>
+          <div class="d-flex flex-wrap gap-2">
+            <button id="btn-open-add-class" class="btn btn-secondary" type="button">+ Tạo lớp mới</button>
+            <button id="btn-open-add-student" class="btn btn-primary" type="button">+ Thêm sinh viên</button>
+            <a class="btn btn-secondary" href="teacher-assign-practice.html">Giao bài cho lớp</a>
           </div>
         </div>
 
         <!-- Khối quản lý nhiều lớp học phần -->
-        <section class="class-manager" aria-labelledby="class-manager-title">
-          <div class="class-manager__head">
-            <div class="row" style="gap: var(--sp-3); flex-wrap: wrap;">
-              <h2 id="class-manager-title" class="section-heading__title">Danh mục lớp phụ trách</h2>
-              <span id="class-manager-badge" class="badge badge--info">4 lớp • 20 sinh viên</span>
-            </div>
-            <button id="btn-toggle-class-grid" class="btn btn--ghost btn--sm" type="button" aria-expanded="true">Thu gọn thẻ lớp</button>
-          </div>
-
-          <div class="class-manager__controls" role="search" aria-label="Chọn và lọc lớp học phần">
-            <div class="field">
-              <label class="field__label sr-only" for="class-select">Chuyển nhanh lớp học phần</label>
-              <div class="select-field">
-                <select class="field__input" id="class-select"></select>
+        <section class="card" aria-labelledby="class-manager-title">
+          <div class="card-body d-flex flex-column gap-3">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+              <div class="d-flex align-items-center gap-3 flex-wrap">
+                <h2 id="class-manager-title" class="h4 mb-0">Danh mục lớp phụ trách</h2>
+                <span id="class-manager-badge" class="badge badge-info">4 lớp • 20 sinh viên</span>
               </div>
+              <button id="btn-toggle-class-grid" class="btn btn-secondary btn-sm" type="button" aria-expanded="true">Thu gọn thẻ lớp</button>
             </div>
-            <div class="field">
-              <label class="field__label sr-only" for="class-filter">Lọc lớp theo trạng thái</label>
-              <div class="select-field">
-                <select class="field__input" id="class-filter">
+
+            <div class="row g-3" role="search" aria-label="Chọn và lọc lớp học phần">
+              <div class="col-12 col-md-6">
+                <label class="visually-hidden" for="class-select">Chuyển nhanh lớp học phần</label>
+                <select class="form-select" id="class-select"></select>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="visually-hidden" for="class-filter">Lọc lớp theo trạng thái</label>
+                <select class="form-select" id="class-filter">
                   <option value="all" selected>Tất cả trạng thái</option>
                   <option value="active">Đang giảng dạy</option>
                   <option value="pending">Có bài chờ chấm</option>
@@ -107,82 +108,92 @@
                 </select>
               </div>
             </div>
-          </div>
 
-          <div id="class-grid-wrap" class="class-grid-scroll" role="listbox" aria-label="Danh sách các lớp học phần"></div>
+            <div id="class-grid-wrap" class="class-grid-scroll" role="listbox" aria-label="Danh sách các lớp học phần"></div>
 
-          <div id="class-active-bar" class="class-active-bar" hidden>
-            <div id="class-active-info" class="class-active-bar__info"></div>
-            <div class="row" style="gap: var(--sp-2); flex-wrap: wrap;">
-              <button id="btn-add-sv-to-active-class" class="btn btn--primary btn--sm" type="button">+ Thêm SV vào lớp</button>
-              <button id="btn-edit-active-class" class="btn btn--secondary btn--sm" type="button">Sửa thông tin lớp</button>
-              <button id="btn-delete-active-class" class="btn btn--danger btn--sm" type="button">Xóa lớp</button>
+            <div id="class-active-bar" class="class-active-bar" hidden>
+              <div id="class-active-info" class="class-active-bar__info"></div>
+              <div class="d-flex align-items-center gap-2 flex-wrap">
+                <button id="btn-add-sv-to-active-class" class="btn btn-primary btn-sm" type="button">+ Thêm SV vào lớp</button>
+                <button id="btn-edit-active-class" class="btn btn-secondary btn-sm" type="button">Sửa thông tin lớp</button>
+                <button id="btn-delete-active-class" class="btn btn-danger btn-sm" type="button">Xóa lớp</button>
+              </div>
             </div>
           </div>
         </section>
 
         <!-- 4 Thống kê lớp đang chọn -->
-        <div class="grid grid--4" aria-label="Thống kê lớp đang chọn">
-          <div class="stat-card stat-card--panel class-stat">
-            <span class="stat-card__label-row">Sĩ số lớp <span class="stat-dot stat-dot--sky" aria-hidden="true"></span></span>
-            <h2 id="stat-total-students" class="stat-card__heading">12 sinh viên</h2>
-            <p id="stat-total-desc" class="card__desc">Lớp CSE122.01 • Tin học đại cương</p>
+        <div class="row g-3" aria-label="Thống kê lớp đang chọn">
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card stat-card--panel class-stat h-100">
+              <span class="stat-card__label-row">Sĩ số lớp <span class="stat-dot stat-dot--sky" aria-hidden="true"></span></span>
+              <h2 id="stat-total-students" class="stat-card__heading">12 sinh viên</h2>
+              <p id="stat-total-desc" class="card__desc mb-0">Lớp CSE122.01 • Tin học đại cương</p>
+            </div>
           </div>
-          <div class="stat-card stat-card--panel class-stat">
-            <span class="stat-card__label-row">Hàng đợi chấm <span class="stat-dot stat-dot--warning" aria-hidden="true"></span></span>
-            <h2 id="stat-pending-count" class="stat-card__heading">3 bài chờ chấm</h2>
-            <p class="card__desc">Mở hàng đợi để phản hồi đúng hạn</p>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card stat-card--panel class-stat h-100">
+              <span class="stat-card__label-row">Hàng đợi chấm <span class="stat-dot stat-dot--warning" aria-hidden="true"></span></span>
+              <h2 id="stat-pending-count" class="stat-card__heading">3 bài chờ chấm</h2>
+              <p class="card__desc mb-0">Mở hàng đợi để phản hồi đúng hạn</p>
+            </div>
           </div>
-          <div class="stat-card stat-card--panel class-stat">
-            <span class="stat-card__label-row">Cần hỗ trợ <span class="stat-dot stat-dot--warning" aria-hidden="true"></span></span>
-            <h2 id="stat-support-count" class="stat-card__heading">4 cần hỗ trợ</h2>
-            <p class="card__desc">Điểm TB dưới 6.0 hoặc cần nhắc tiến độ</p>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card stat-card--panel class-stat h-100">
+              <span class="stat-card__label-row">Cần hỗ trợ <span class="stat-dot stat-dot--warning" aria-hidden="true"></span></span>
+              <h2 id="stat-support-count" class="stat-card__heading">4 cần hỗ trợ</h2>
+              <p class="card__desc mb-0">Điểm TB dưới 6.0 hoặc cần nhắc tiến độ</p>
+            </div>
           </div>
-          <div class="stat-card stat-card--panel class-stat">
-            <span class="stat-card__label-row">Điểm TB lớp <span class="stat-dot stat-dot--teal" aria-hidden="true"></span></span>
-            <h2 id="stat-avg-gpa" class="stat-card__heading">7.4 / 10</h2>
-            <p class="card__desc">Cập nhật tự động từ bảng điểm</p>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card stat-card--panel class-stat h-100">
+              <span class="stat-card__label-row">Điểm TB lớp <span class="stat-dot stat-dot--teal" aria-hidden="true"></span></span>
+              <h2 id="stat-avg-gpa" class="stat-card__heading">7.4 / 10</h2>
+              <p class="card__desc mb-0">Cập nhật tự động từ bảng điểm</p>
+            </div>
           </div>
         </div>
 
         <!-- Bảng danh sách sinh viên đầy đủ -->
-        <section class="class-panel" aria-labelledby="class-students-title">
-          <div class="page-head__row">
-            <div class="stack" style="gap: 4px;">
-              <h2 id="class-students-title" class="section-heading__title">Danh sách sinh viên lớp CSE122.01</h2>
-              <p class="card__desc">Nhấp “Hồ sơ” để xem chi tiết thông tin liên hệ, tiến độ và nhận xét.</p>
+        <section class="card overflow-hidden" aria-labelledby="class-students-title">
+          <div class="card-body d-flex flex-column gap-3 pb-3">
+            <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+              <div>
+                <h2 id="class-students-title" class="h4 mb-1">Danh sách sinh viên lớp CSE122.01</h2>
+                <p class="text-body-secondary small mb-0">Nhấp “Hồ sơ” để xem chi tiết thông tin liên hệ, tiến độ và nhận xét.</p>
+              </div>
+              <a class="btn btn-secondary btn-sm" href="teacher-analysis.html">Xem phân tích lớp</a>
             </div>
-            <a class="btn btn--secondary btn--sm" href="teacher-analysis.html">Xem phân tích lớp</a>
+
+            <div class="row g-3" role="search" aria-label="Tìm kiếm và lọc sinh viên">
+              <div class="col-12 col-lg-6">
+                <label class="visually-hidden" for="student-search">Tìm sinh viên</label>
+                <input class="form-control" id="student-search" name="student-search" type="search" placeholder="Tìm họ tên, mã sinh viên (CSE12201), email...">
+              </div>
+              <div class="col-6 col-lg-3">
+                <label class="visually-hidden" for="student-status-filter">Lọc trạng thái học tập</label>
+                <select class="form-select" id="student-status-filter">
+                  <option value="all" selected>Tất cả trạng thái</option>
+                  <option value="pending">Chờ chấm bài</option>
+                  <option value="support">Cần hỗ trợ</option>
+                  <option value="done">Đạt tiến độ / Đã nộp</option>
+                  <option value="disabled">Tài khoản bị khóa</option>
+                </select>
+              </div>
+              <div class="col-6 col-lg-3">
+                <label class="visually-hidden" for="student-sort">Sắp xếp danh sách</label>
+                <select class="form-select" id="student-sort">
+                  <option value="code" selected>Sắp xếp: Mã SV</option>
+                  <option value="name">Sắp xếp: Họ tên (A–Z)</option>
+                  <option value="gpa-desc">Điểm TB: Cao → Thấp</option>
+                  <option value="gpa-asc">Điểm TB: Thấp → Cao</option>
+                </select>
+              </div>
+            </div>
           </div>
 
-          <div class="toolbar-grid" role="search" aria-label="Tìm kiếm và lọc sinh viên">
-            <div class="field">
-              <label class="field__label sr-only" for="student-search">Tìm sinh viên</label>
-              <input class="field__input" id="student-search" name="student-search" type="search" placeholder="Tìm họ tên, mã sinh viên (CSE12201), email...">
-            </div>
-            <div class="select-field">
-              <label class="sr-only" for="student-status-filter">Lọc trạng thái học tập</label>
-              <select class="field__input" id="student-status-filter">
-                <option value="all" selected>Tất cả trạng thái</option>
-                <option value="pending">Chờ chấm bài</option>
-                <option value="support">Cần hỗ trợ</option>
-                <option value="done">Đạt tiến độ / Đã nộp</option>
-                <option value="disabled">Tài khoản bị khóa</option>
-              </select>
-            </div>
-            <div class="select-field">
-              <label class="sr-only" for="student-sort">Sắp xếp danh sách</label>
-              <select class="field__input" id="student-sort">
-                <option value="code" selected>Sắp xếp: Mã SV</option>
-                <option value="name">Sắp xếp: Họ tên (A–Z)</option>
-                <option value="gpa-desc">Điểm TB: Cao → Thấp</option>
-                <option value="gpa-asc">Điểm TB: Thấp → Cao</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="table-wrap table-wrap--light">
-            <table class="table table--light">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
               <thead>
                 <tr>
                   <th scope="col">Mã SV</th>
@@ -196,15 +207,17 @@
               </thead>
               <tbody id="students-tbody">
                 <tr>
-                  <td colspan="7" style="text-align:center; padding: 24px;">Đang tải danh sách sinh viên...</td>
+                  <td colspan="7" class="text-center text-body-tertiary py-4">Đang tải danh sách sinh viên...</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <div class="roster-footer">
-            <p id="class-students-note" class="class-panel__note">Đang tải...</p>
-            <div id="students-pagination" class="pagination" aria-label="Phân trang danh sách sinh viên"></div>
+          <div class="card-body pt-3">
+            <div class="roster-footer">
+              <p id="class-students-note" class="class-panel__note mb-0">Đang tải...</p>
+              <div id="students-pagination" class="pagination mb-0" aria-label="Phân trang danh sách sinh viên"></div>
+            </div>
           </div>
         </section>
       </div>

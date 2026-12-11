@@ -9,13 +9,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
-  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../vendor/bootstrap/5.3.9/bootstrap.scoped.min.css">
+  <link rel="stylesheet" href="../css/bs-bridge.css">
+  <script src="../js/theme.js?v=20261211"></script>
   <script src="../js/icons.js" defer></script>
   <script src="../js/store.js" defer></script>
   <script src="../js/deep-cs.js" defer></script>
-  <script src="../js/auth.js" defer></script>
-  <script src="../js/app-teacher.js" defer></script>
-  <script src="../js/app-portal.js" defer></script>
+  <script src="../vendor/bootstrap/5.3.9/bootstrap.bundle.min.js" defer></script>
+  <script src="../js/auth.js?v=20261211" defer></script>
+  <script src="../js/app-teacher.js?v=20261211" defer></script>
+  <script src="../js/app-portal.js?v=20261211" defer></script>
 </head>
 <body data-role="teacher">
 <!-- SHELL:teacher — sửa qua design/snippet-shells.html -->
@@ -56,68 +59,72 @@
       </div>
     </header>
 
-    <main id="main" class="page-content">
-      <!-- D37 • teacher_assign_practice -->
-      <div class="page-default stack">
-        <div class="quick-nav" role="navigation" aria-label="Đi tới nhanh">
-          <a class="btn btn--secondary" href="teacher-my-classes.html">Lớp của tôi</a>
-          <a class="btn btn--secondary" href="teacher-assign-practice.html" aria-current="page">Giao bài cho lớp</a>
-          <a class="btn btn--secondary" href="teacher-question-bank.html">Ngân hàng câu hỏi</a>
+    <main id="main" class="page-content bs">
+      <!-- D37 • teacher_assign_practice — vùng Bootstrap (.bs) -->
+      <div class="page-default d-flex flex-column gap-4">
+        <div class="d-flex flex-wrap gap-2" role="navigation" aria-label="Đi tới nhanh">
+          <a class="btn btn-secondary btn-sm" href="teacher-my-classes.html">Lớp của tôi</a>
+          <a class="btn btn-secondary btn-sm is-on" href="teacher-assign-practice.html" aria-current="page">Giao bài cho lớp</a>
+          <a class="btn btn-secondary btn-sm" href="teacher-question-bank.html">Ngân hàng câu hỏi</a>
         </div>
 
-        <div class="stack" style="gap: var(--sp-2);">
-          <p class="page-head__eyebrow">Giao bài thực hành</p>
-          <h1 class="page-title">Chọn lớp và hạn nộp rõ ràng</h1>
-          <p class="page-sub">TH-W02 • Tạo thư mời hàng loạt trong Word</p>
+        <div>
+          <p class="page-head__eyebrow mb-2">Giao bài thực hành</p>
+          <h1 class="h2 mb-1">Chọn lớp và hạn nộp rõ ràng</h1>
+          <p class="text-body-secondary small mb-0">TH-W02 • Tạo thư mời hàng loạt trong Word</p>
         </div>
 
-        <section class="class-panel" aria-labelledby="assign-info-title">
-          <h2 id="assign-info-title" class="section-heading__title">Thông tin giao bài</h2>
+        <section class="card" aria-labelledby="assign-info-title">
+          <div class="card-body d-flex flex-column gap-3">
+            <h2 id="assign-info-title" class="h4 mb-0">Thông tin giao bài</h2>
 
-          <div class="class-form-grid">
-            <div class="field">
-              <label class="field__label" for="assign-class">Lớp nhận bài</label>
-              <select class="field__input" id="assign-class" name="assign-class">
-                <option selected>CSE122.01 • 36 sinh viên</option>
-                <option>CSE122.02 • 32 sinh viên</option>
+            <div class="row g-3">
+              <div class="col-12 col-md-6">
+                <label class="form-label" for="assign-class">Lớp nhận bài</label>
+                <select class="form-select" id="assign-class" name="assign-class">
+                  <option selected>CSE122.01 • 36 sinh viên</option>
+                  <option>CSE122.02 • 32 sinh viên</option>
+                </select>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label" for="assign-due">Hạn nộp</label>
+                <input class="form-control" id="assign-due" name="assign-due" type="text" value="25/11/2026 • 23:59 (GMT+7)">
+              </div>
+            </div>
+
+            <div>
+              <label class="form-label" for="assign-material">Học liệu được giao</label>
+              <select class="form-select" id="assign-material" name="assign-material">
+                <option value="TH-W02" selected>TH-W02 • Tạo thư mời hàng loạt (Word) • Chương 1 • Tin học văn phòng</option>
+                <option value="TH-E03">TH-E03 • Biểu đồ doanh số (Excel) • Chương 1 • Tin học văn phòng</option>
+                <option value="TH-P01">TH-P01 • Thiết kế slide thuyết trình (PowerPoint) • Chương 1 • Tin học văn phòng</option>
+                <option value="TH-OS01">TH-OS01 • Quản lý tệp tin &amp; hệ thống • Chương 2 • Hệ điều hành &amp; Máy tính</option>
+                <option value="TH-NET01">TH-NET01 • Chẩn đoán mạng &amp; IP • Chương 3 • Mạng máy tính &amp; Internet</option>
+                <option value="TH-SEC01">TH-SEC01 • An toàn mật khẩu &amp; Phishing • Chương 4 • An toàn &amp; Bảo mật</option>
+                <option value="TH-ALG01">TH-ALG01 • Thiết kế lưu đồ thuật toán • Chương 5 • Tư duy thuật toán</option>
               </select>
             </div>
-            <div class="field">
-              <label class="field__label" for="assign-due">Hạn nộp</label>
-              <input class="field__input" id="assign-due" name="assign-due" type="text" value="25/11/2026 • 23:59 (GMT+7)">
+
+            <div>
+              <label class="form-label" for="assign-note">Hướng dẫn cho sinh viên</label>
+              <input class="form-control" id="assign-note" name="assign-note" type="text" value="Kiểm tra dữ liệu và định dạng trước khi nộp.">
             </div>
-          </div>
 
-          <div class="field">
-            <label class="field__label" for="assign-material">Học liệu được giao</label>
-            <select class="field__input" id="assign-material" name="assign-material">
-              <option value="TH-W02" selected>TH-W02 • Tạo thư mời hàng loạt (Word) • Chương 1 • Tin học văn phòng</option>
-              <option value="TH-E03">TH-E03 • Biểu đồ doanh số (Excel) • Chương 1 • Tin học văn phòng</option>
-              <option value="TH-P01">TH-P01 • Thiết kế slide thuyết trình (PowerPoint) • Chương 1 • Tin học văn phòng</option>
-              <option value="TH-OS01">TH-OS01 • Quản lý tệp tin &amp; hệ thống • Chương 2 • Hệ điều hành &amp; Máy tính</option>
-              <option value="TH-NET01">TH-NET01 • Chẩn đoán mạng &amp; IP • Chương 3 • Mạng máy tính &amp; Internet</option>
-              <option value="TH-SEC01">TH-SEC01 • An toàn mật khẩu &amp; Phishing • Chương 4 • An toàn &amp; Bảo mật</option>
-              <option value="TH-ALG01">TH-ALG01 • Thiết kế lưu đồ thuật toán • Chương 5 • Tư duy thuật toán</option>
-            </select>
-          </div>
+            <div>
+              <h3 class="h5 mb-2">Quy định nộp bài</h3>
+              <ul class="text-body-secondary small mb-2 ps-3">
+                <li>Bài xuất hiện trong mục Bài tập của lớp sau khi giao.</li>
+                <li>Sinh viên được lưu và làm tiếp trước hạn.</li>
+                <li>Bài nộp muộn được gắn nhãn “Nộp muộn”.</li>
+                <li>Chỉ mở nộp lại khi giảng viên yêu cầu.</li>
+              </ul>
+              <p class="text-body-secondary small mb-0">Sau khi giao, lớp sẽ nhận thông báo và lời nhắc trước hạn 24 giờ.</p>
+            </div>
 
-          <div class="field">
-            <label class="field__label" for="assign-note">Hướng dẫn cho sinh viên</label>
-            <input class="field__input" id="assign-note" name="assign-note" type="text" value="Kiểm tra dữ liệu và định dạng trước khi nộp.">
-          </div>
-
-          <h3 class="section-heading__title">Quy định nộp bài</h3>
-          <ul class="class-rules">
-            <li>Bài xuất hiện trong mục Bài tập của lớp sau khi giao.</li>
-            <li>Sinh viên được lưu và làm tiếp trước hạn.</li>
-            <li>Bài nộp muộn được gắn nhãn “Nộp muộn”.</li>
-            <li>Chỉ mở nộp lại khi giảng viên yêu cầu.</li>
-          </ul>
-          <p class="page-sub">Sau khi giao, lớp sẽ nhận thông báo và lời nhắc trước hạn 24 giờ.</p>
-
-          <div class="class-actions">
-            <a class="btn btn--secondary class-action-btn" href="teacher-my-classes.html">Hủy, về danh sách lớp</a>
-            <a class="btn btn--primary class-action-btn" href="teacher-assigned-list.html">Giao bài cho 36 sinh viên</a>
+            <div class="class-actions d-flex flex-wrap justify-content-end gap-2 mt-2">
+              <a class="btn btn-secondary" href="teacher-my-classes.html">Hủy, về danh sách lớp</a>
+              <a class="btn btn-primary" href="teacher-assigned-list.html">Giao bài cho 36 sinh viên</a>
+            </div>
           </div>
         </section>
       </div>

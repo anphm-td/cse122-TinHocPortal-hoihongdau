@@ -36,7 +36,7 @@
       ? (gradedStudents.reduce(function (sum, s) { return sum + Number(s.gpa); }, 0) / gradedStudents.length).toFixed(1)
       : "7.8";
 
-    var stats = document.querySelectorAll(".grid--4 .stat-card");
+    var stats = document.querySelectorAll("#teacher-stats-grid .stat-card, .grid--4 .stat-card");
     if (stats[0]) {
       stats[0].querySelector(".stat-card__value").textContent = String(students.length);
       var classUnits = {};
@@ -80,9 +80,9 @@
         supportWrap.innerHTML = needSupport.map(function (st) {
           return (
             '<a class="action-tile support-tile" href="teacher-analysis.html">' +
-              '<div class="row" style="justify-content:space-between;width:100%;">' +
+              '<div class="d-flex justify-content-between align-items-center w-100 gap-2">' +
                 '<span class="action-tile__title">' + S.esc(st.name) + "</span>" +
-                '<span class="badge badge--warning mono">GPA ' + S.esc(String(st.gpa)) + "</span>" +
+                '<span class="badge badge-warning font-monospace">GPA ' + S.esc(String(st.gpa)) + "</span>" +
               "</div>" +
               '<span class="action-tile__desc">' + S.esc(st.unit || "CSE122") + " · " + S.esc(st.tracking || "Cần theo dõi thêm") + "</span>" +
             "</a>"
@@ -97,7 +97,7 @@
       }
     }
 
-    var tbody = document.querySelector(".table--light tbody");
+    var tbody = document.querySelector("#teacher-grading-tbody, .table--light tbody");
     if (tbody) {
       var rows = subs.slice(0, 5);
       tbody.innerHTML = rows.map(function (sub) {
@@ -105,10 +105,10 @@
         return (
           "<tr>" +
             '<td data-label="Sinh viên">' + S.esc(sub.studentName) + "</td>" +
-            '<td data-label="Bài"><span class="mono">' + S.esc(sub.practiceId) + "</span></td>" +
-            '<td data-label="Thời gian">' + S.esc(sub.submittedAt) + "</td>" +
-            '<td data-label="Trạng thái">' + S.esc(stLabel) + "</td>" +
-            '<td data-label="Hành động"><a href="teacher-grading.html?sub=' + encodeURIComponent(sub.id) + '">' + (sub.status === "graded" ? "Xem điểm" : "Chấm") + "</a></td>" +
+            '<td data-label="Bài" class="text-nowrap"><span class="mono">' + S.esc(sub.practiceId) + "</span></td>" +
+            '<td data-label="Thời gian" class="text-nowrap">' + S.esc(sub.submittedAt) + "</td>" +
+            '<td data-label="Trạng thái" class="text-nowrap">' + S.esc(stLabel) + "</td>" +
+            '<td data-label="Hành động" class="text-nowrap"><a class="link-primary fw-medium" href="teacher-grading.html?sub=' + encodeURIComponent(sub.id) + '">' + (sub.status === "graded" ? "Xem điểm" : "Chấm") + "</a></td>" +
           "</tr>"
         );
       }).join("");
@@ -126,8 +126,8 @@
     var selectedId = null;
 
     var filterWrap = document.querySelector(".filter-badges");
-    var countHeading = document.querySelector(".manage-layout .card__title");
-    var newBtn = document.querySelector(".page-head__actions a.btn--primary");
+    var countHeading = document.querySelector("#pm-count-heading, .manage-layout .card__title");
+    var newBtn = document.querySelector(".page-head__actions a.btn-primary, .page-head__actions a.btn--primary");
     var editHeading = document.getElementById("edit-practice-title");
     var editSub = editor.querySelector(".editor-card__sub");
     var savedBadge = editor.querySelector(".editor-card__head .badge");
@@ -136,7 +136,7 @@
     var chInput = document.getElementById("practice-chapter");
     var descInput = document.getElementById("practice-desc");
     var stepsWrap = editor.querySelector(".step-tiles");
-    var addStepBtn = editor.querySelector('button.btn--secondary.w-full');
+    var addStepBtn = editor.querySelector("button.btn-secondary.w-100, button.btn--secondary.w-full");
     var actionLinks = editor.querySelectorAll(".editor-card__actions a");
 
     var draftSteps = [];
@@ -357,9 +357,9 @@
     var toolbar = editor.querySelector(".editor-toolbar");
     var preview = editor.querySelector(".doc-preview");
     var metaDesc = document.querySelector(".lesson-manage-layout .card .card__desc");
-    var topPublishBtn = document.querySelector(".page-head__actions a.btn--primary");
-    var draftBtn = editor.querySelector(".editor-card__actions a.btn--secondary");
-    var saveBtn = editor.querySelector(".editor-card__actions a.btn--primary");
+    var topPublishBtn = document.querySelector(".page-head__actions a.btn-primary, .page-head__actions a.btn--primary");
+    var draftBtn = editor.querySelector(".editor-card__actions a.btn-secondary, .editor-card__actions a.btn--secondary");
+    var saveBtn = editor.querySelector(".editor-card__actions a.btn-primary, .editor-card__actions a.btn--primary");
 
     function updatePreview(lesson) {
       if (!preview) return;
@@ -479,8 +479,8 @@
     var scoreInput = document.getElementById("grade-score");
     var statusSelect = document.getElementById("grade-status");
     var feedbackInput = document.getElementById("grade-feedback");
-    var rejectBtn = editor.querySelector(".editor-card__actions a.btn--danger");
-    var saveBtn = editor.querySelector(".editor-card__actions a.btn--primary");
+    var rejectBtn = editor.querySelector(".editor-card__actions a.btn-danger, .editor-card__actions a.btn--danger");
+    var saveBtn = editor.querySelector(".editor-card__actions a.btn-primary, .editor-card__actions a.btn--primary");
 
     var statusFilter = "all";
     var params = new URLSearchParams(window.location.search);
@@ -644,7 +644,7 @@
     var dueInput = document.getElementById("assign-due");
     var selMat = document.getElementById("assign-material");
     var noteInput = document.getElementById("assign-note");
-    var submitLink = document.querySelector(".class-actions a.btn--primary");
+    var submitLink = document.querySelector(".class-actions a.btn-primary, .class-actions a.btn--primary");
     if (!selClass || !submitLink) return;
 
     var S = window.THPStore;
@@ -704,8 +704,8 @@
     var latest = list[0];
     if (!latest) return;
 
-    var sub = document.querySelector(".page-default .page-sub");
-    var alertTitle = document.querySelector(".alert--success .alert__title");
+    var sub = document.querySelector(".page-default .page-sub, .page-default #assigned-sub");
+    var alertTitle = document.querySelector(".alert-success .alert-heading, .alert--success .alert__title");
     var cardTitle = document.getElementById("assigned-summary-title");
     var ul = document.querySelector(".class-summary-list");
     if (sub) sub.textContent = latest.classCode + " • " + (latest.studentCount || 12) + " sinh viên";
@@ -1082,8 +1082,8 @@
 
     var filterWrap = document.querySelector(".filter-badges");
     var exportBtn = document.querySelector(".page-head__actions a");
-    var tbody = document.querySelector(".table--light tbody");
-    var stats = document.querySelectorAll(".grid--3 .stat-card");
+    var tbody = document.querySelector("#analysis-support-tbody, .table--light tbody");
+    var stats = document.querySelectorAll("#analysis-stats-grid .stat-card, .grid--3 .stat-card");
     var clsFilter = "all";
 
     function render() {

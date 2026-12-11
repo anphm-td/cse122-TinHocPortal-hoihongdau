@@ -9,13 +9,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
-  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../vendor/bootstrap/5.3.9/bootstrap.scoped.min.css">
+  <link rel="stylesheet" href="../css/bs-bridge.css">
+  <script src="../js/theme.js?v=20261211"></script>
   <script src="../js/icons.js" defer></script>
   <script src="../js/store.js" defer></script>
   <script src="../js/deep-cs.js" defer></script>
-  <script src="../js/auth.js" defer></script>
-  <script src="../js/app-teacher.js" defer></script>
-  <script src="../js/app-portal.js" defer></script>
+  <script src="../vendor/bootstrap/5.3.9/bootstrap.bundle.min.js" defer></script>
+  <script src="../js/auth.js?v=20261211" defer></script>
+  <script src="../js/app-teacher.js?v=20261211" defer></script>
+  <script src="../js/app-portal.js?v=20261211" defer></script>
 </head>
 <body data-role="teacher">
 <!-- SHELL:teacher — sửa qua design/snippet-shells.html -->
@@ -56,138 +59,141 @@
       </div>
     </header>
 
-    <main id="main" class="page-content">
-      <!-- D18 • teacher_dashboard -->
-      <div class="stack">
-        <div class="page-head">
-          <div class="page-head__row">
-            <div class="stack" style="gap: var(--sp-2);">
-              <h1 class="page-head__title">Chào cô Trần Thu Hà</h1>
-              <p class="page-head__desc">Tổng quan lớp CSE122.01 và các bài nộp cần xử lý hôm nay.</p>
+    <main id="main" class="page-content bs">
+      <!-- D18 • teacher_dashboard — vùng Bootstrap (.bs) -->
+      <div class="d-flex flex-column gap-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+          <div>
+            <h1 class="page-head__title h2 mb-1">Chào cô Trần Thu Hà</h1>
+            <p class="text-body-secondary small mb-0">Tổng quan lớp CSE122.01 và các bài nộp cần xử lý hôm nay.</p>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-secondary" href="teacher-assign-practice.html">Giao bài cho lớp</a>
+            <a class="btn btn-primary" href="teacher-practice-manage.html">Tạo bài thực hành</a>
+          </div>
+        </div>
+
+        <div id="teacher-stats-grid" class="row g-3">
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card stat-card--panel h-100">
+              <span class="stat-card__label-row">Sinh viên <span class="stat-dot stat-dot--sky" aria-hidden="true"></span></span>
+              <p class="stat-card__value stat-card__value--plain">36</p>
+              <p class="stat-card__meta">2 lớp đang giảng dạy</p>
             </div>
-            <div class="page-head__actions">
-              <a class="btn btn--secondary" href="teacher-assign-practice.html">Giao bài cho lớp</a>
-              <a class="btn btn--primary" href="teacher-practice-manage.html">Tạo bài thực hành</a>
+          </div>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card stat-card--panel h-100">
+              <span class="stat-card__label-row">Bài chờ chấm <span class="stat-dot stat-dot--warning" aria-hidden="true"></span></span>
+              <p class="stat-card__value stat-card__value--plain">12</p>
+              <p class="stat-card__meta">4 bài đến hạn hôm nay</p>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card stat-card--panel h-100">
+              <span class="stat-card__label-row">Bài đang mở <span class="stat-dot stat-dot--teal" aria-hidden="true"></span></span>
+              <p class="stat-card__value stat-card__value--plain">08</p>
+              <p class="stat-card__meta">Word • Excel • PowerPoint</p>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card stat-card--panel h-100">
+              <span class="stat-card__label-row">Điểm TB lớp <span class="stat-dot stat-dot--teal" aria-hidden="true"></span></span>
+              <p class="stat-card__value stat-card__value--plain">7.8</p>
+              <p class="stat-card__meta">Tăng 0.3 tuần này</p>
             </div>
           </div>
         </div>
 
-        <div class="grid grid--4">
-          <div class="stat-card stat-card--panel">
-            <span class="stat-card__label-row">Sinh viên <span class="stat-dot stat-dot--sky" aria-hidden="true"></span></span>
-            <p class="stat-card__value stat-card__value--plain">36</p>
-            <p class="stat-card__meta">2 lớp đang giảng dạy</p>
+        <div class="row g-4">
+          <div class="col-12 col-lg-8">
+            <section class="card h-100" aria-labelledby="grading-queue-title">
+              <div class="card-body d-flex flex-column gap-3">
+                <div>
+                  <h2 id="grading-queue-title" class="h4 mb-1">Bài nộp cần chấm</h2>
+                  <p class="text-body-secondary small mb-0">Ưu tiên bài nộp sớm và bài sắp quá hạn phản hồi.</p>
+                </div>
+                <div class="table-responsive">
+                  <table class="table table-hover align-middle mb-0">
+                    <thead>
+                      <tr>
+                        <th scope="col">Sinh viên</th>
+                        <th scope="col">Bài</th>
+                        <th scope="col">Thời gian</th>
+                        <th scope="col">Trạng thái</th>
+                        <th scope="col"><span class="visually-hidden">Hành động</span></th>
+                      </tr>
+                    </thead>
+                    <tbody id="teacher-grading-tbody">
+                      <tr>
+                        <td>Nguyễn Minh An</td>
+                        <td><span class="font-monospace">TH-W02</span></td>
+                        <td>09:42</td>
+                        <td>Đang chấm</td>
+                        <td><a href="teacher-grading.html">Chấm</a></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="mt-auto">
+                  <a class="btn btn-primary" href="teacher-grading.html">Mở hàng đợi chấm bài</a>
+                </div>
+              </div>
+            </section>
           </div>
-          <div class="stat-card stat-card--panel">
-            <span class="stat-card__label-row">Bài chờ chấm <span class="stat-dot stat-dot--warning" aria-hidden="true"></span></span>
-            <p class="stat-card__value stat-card__value--plain">12</p>
-            <p class="stat-card__meta">4 bài đến hạn hôm nay</p>
-          </div>
-          <div class="stat-card stat-card--panel">
-            <span class="stat-card__label-row">Bài đang mở <span class="stat-dot stat-dot--teal" aria-hidden="true"></span></span>
-            <p class="stat-card__value stat-card__value--plain">08</p>
-            <p class="stat-card__meta">Word • Excel • PowerPoint</p>
-          </div>
-          <div class="stat-card stat-card--panel">
-            <span class="stat-card__label-row">Điểm TB lớp <span class="stat-dot stat-dot--teal" aria-hidden="true"></span></span>
-            <p class="stat-card__value stat-card__value--plain">7.8</p>
-            <p class="stat-card__meta">Tăng 0.3 tuần này</p>
-          </div>
-        </div>
 
-        <div class="dash-layout">
-          <section class="card" aria-labelledby="grading-queue-title">
-            <h2 id="grading-queue-title" class="card__title">Bài nộp cần chấm</h2>
-            <p class="card__desc">Ưu tiên bài nộp sớm và bài sắp quá hạn phản hồi.</p>
-            <div class="table-wrap table-wrap--light">
-              <table class="table table--light">
-                <thead>
-                  <tr>
-                    <th scope="col">Sinh viên</th>
-                    <th scope="col">Bài</th>
-                    <th scope="col">Thời gian</th>
-                    <th scope="col">Trạng thái</th>
-                    <th scope="col"><span class="visually-hidden">Hành động</span></th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Sinh viên">Nguyễn Minh An</td>
-                    <td data-label="Bài"><span class="mono">TH-W02</span></td>
-                    <td data-label="Thời gian">09:42</td>
-                    <td data-label="Trạng thái">Đang chấm</td>
-                    <td data-label="Hành động"><a href="teacher-grading.html">Chấm</a></td>
-                  </tr>
-                  <tr>
-                    <td data-label="Sinh viên">Lê Gia Bảo</td>
-                    <td data-label="Bài"><span class="mono">TH-E03</span></td>
-                    <td data-label="Thời gian">09:18</td>
-                    <td data-label="Trạng thái">Chờ chấm</td>
-                    <td data-label="Hành động"><a href="teacher-grading.html">Chấm</a></td>
-                  </tr>
-                  <tr>
-                    <td data-label="Sinh viên">Phạm Khánh Linh</td>
-                    <td data-label="Bài"><span class="mono">TH-W02</span></td>
-                    <td data-label="Thời gian">08:51</td>
-                    <td data-label="Trạng thái">Chờ chấm</td>
-                    <td data-label="Hành động"><a href="teacher-grading.html">Chấm</a></td>
-                  </tr>
-                  <tr>
-                    <td data-label="Sinh viên">Trần Đức Nam</td>
-                    <td data-label="Bài"><span class="mono">TH-P01</span></td>
-                    <td data-label="Thời gian">Hôm qua</td>
-                    <td data-label="Trạng thái">Cần từ chối</td>
-                    <td data-label="Hành động"><a href="teacher-grading.html">Xem bài</a></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <a class="btn btn--primary" href="teacher-grading.html">Mở hàng đợi chấm bài</a>
-          </section>
-
-          <section class="card" aria-labelledby="support-students-title">
-            <h2 id="support-students-title" class="card__title">Sinh viên cần hỗ trợ</h2>
-            <p class="card__desc">Danh sách sinh viên có điểm trung bình thấp hoặc đang vướng bài thực hành.</p>
-            <div id="teacher-support-list" class="stack" style="gap: var(--sp-2); margin-top: var(--sp-3);">
-              <a class="action-tile" href="teacher-analysis.html">
-                <span class="action-tile__title">Xem phân tích chi tiết lớp</span>
-                <span class="action-tile__desc">Theo dõi năng lực theo từng chủ đề CSE122</span>
-              </a>
-            </div>
-            <div class="teacher-side-links">
-              <a class="teacher-side-links__item" href="teacher-my-classes.html">Danh sách lớp →</a>
-              <a class="teacher-side-links__item" href="teacher-question-bank.html">Ngân hàng câu hỏi →</a>
-            </div>
-          </section>
+          <div class="col-12 col-lg-4">
+            <section class="card h-100" aria-labelledby="support-students-title">
+              <div class="card-body d-flex flex-column gap-3">
+                <div>
+                  <h2 id="support-students-title" class="h4 mb-1">Sinh viên cần hỗ trợ</h2>
+                  <p class="text-body-secondary small mb-0">Danh sách sinh viên có điểm trung bình thấp hoặc đang vướng bài thực hành.</p>
+                </div>
+                <div id="teacher-support-list" class="d-flex flex-column gap-2">
+                  <a class="action-tile" href="teacher-analysis.html">
+                    <span class="action-tile__title">Xem phân tích chi tiết lớp</span>
+                    <span class="action-tile__desc">Theo dõi năng lực theo từng chủ đề CSE122</span>
+                  </a>
+                </div>
+                <div class="teacher-side-links mt-auto">
+                  <a class="teacher-side-links__item" href="teacher-my-classes.html">Danh sách lớp →</a>
+                  <a class="teacher-side-links__item" href="teacher-question-bank.html">Ngân hàng câu hỏi →</a>
+                </div>
+              </div>
+            </section>
+          </div>
         </div>
 
         <section class="card" aria-labelledby="open-practices-title">
-          <h2 id="open-practices-title" class="card__title">Bài thực hành đang mở</h2>
-          <p class="card__desc">Tỷ lệ hoàn thành của lớp theo từng bài.</p>
-          <div class="stack">
-            <div class="prog-row">
-              <div class="prog-row__head">
-                <span class="editor-chip mono">TH-W02</span>
-                <span>Tạo thư mời hàng loạt trong Word</span>
-                <span class="prog-row__value">72% hoàn thành</span>
-              </div>
-              <div class="prog-row__track"><div class="prog-row__fill prog-row__fill--teal" style="width: 72%;"></div></div>
+          <div class="card-body d-flex flex-column gap-3">
+            <div>
+              <h2 id="open-practices-title" class="h4 mb-1">Bài thực hành đang mở</h2>
+              <p class="text-body-secondary small mb-0">Tỷ lệ hoàn thành của lớp theo từng bài.</p>
             </div>
-            <div class="prog-row">
-              <div class="prog-row__head">
-                <span class="editor-chip mono">TH-E03</span>
-                <span>Tạo biểu đồ doanh số</span>
-                <span class="prog-row__value">45% hoàn thành</span>
+            <div class="d-flex flex-column gap-3">
+              <div class="prog-row">
+                <div class="prog-row__head">
+                  <span class="editor-chip font-monospace">TH-W02</span>
+                  <span>Tạo thư mời hàng loạt trong Word</span>
+                  <span class="prog-row__value">72% hoàn thành</span>
+                </div>
+                <div class="prog-row__track"><div class="prog-row__fill prog-row__fill--teal" style="width: 72%;"></div></div>
               </div>
-              <div class="prog-row__track"><div class="prog-row__fill prog-row__fill--teal" style="width: 45%;"></div></div>
-            </div>
-            <div class="prog-row">
-              <div class="prog-row__head">
-                <span class="editor-chip mono">TH-P01</span>
-                <span>Thiết kế slide giới thiệu nhóm</span>
-                <span class="prog-row__value">28% hoàn thành</span>
+              <div class="prog-row">
+                <div class="prog-row__head">
+                  <span class="editor-chip font-monospace">TH-E03</span>
+                  <span>Tạo biểu đồ doanh số</span>
+                  <span class="prog-row__value">45% hoàn thành</span>
+                </div>
+                <div class="prog-row__track"><div class="prog-row__fill prog-row__fill--teal" style="width: 45%;"></div></div>
               </div>
-              <div class="prog-row__track"><div class="prog-row__fill prog-row__fill--teal" style="width: 28%;"></div></div>
+              <div class="prog-row">
+                <div class="prog-row__head">
+                  <span class="editor-chip font-monospace">TH-P01</span>
+                  <span>Thiết kế slide giới thiệu nhóm</span>
+                  <span class="prog-row__value">28% hoàn thành</span>
+                </div>
+                <div class="prog-row__track"><div class="prog-row__fill prog-row__fill--teal" style="width: 28%;"></div></div>
+              </div>
             </div>
           </div>
         </section>

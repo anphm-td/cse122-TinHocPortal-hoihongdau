@@ -10,12 +10,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
-  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../vendor/bootstrap/5.3.9/bootstrap.scoped.min.css">
+  <link rel="stylesheet" href="../css/bs-bridge.css">
+  <script src="../js/theme.js?v=20261211"></script>
   <script src="../js/icons.js" defer></script>
   <script src="../js/store.js" defer></script>
   <script src="../js/deep-cs.js" defer></script>
-  <script src="../js/auth.js" defer></script>
-  <script src="../js/app-portal.js" defer></script>
+  <script src="../vendor/bootstrap/5.3.9/bootstrap.bundle.min.js" defer></script>
+  <script src="../js/auth.js?v=20261211" defer></script>
+  <script src="../js/app-portal.js?v=20261211" defer></script>
 </head>
 <body data-role="guest" data-page="login">
 
@@ -30,42 +33,42 @@
     </div>
   </header>
 
-  <main class="auth-main container">
+  <main class="auth-main container bs">
     <div class="auth-heading">
       <h1 class="auth-heading__title">Chào mừng trở lại</h1>
     </div>
 
     <form class="auth-card" action="#" method="post" novalidate>
-      <div id="account-disabled" class="alert alert--error" role="alert" data-state="account-disabled" hidden>
-        <p class="alert__title">Tài khoản tạm bị vô hiệu hóa</p>
-        <p class="alert__desc">Vui lòng liên hệ quản trị viên để được hỗ trợ kích hoạt lại.</p>
+      <div id="account-disabled" class="alert alert-danger mb-0" role="alert" data-state="account-disabled" hidden>
+        <p class="alert-heading alert__title">Tài khoản tạm bị vô hiệu hóa</p>
+        <p class="alert-text alert__desc">Vui lòng liên hệ quản trị viên để được hỗ trợ kích hoạt lại.</p>
       </div>
 
-      <div class="field">
-        <label class="field__label" for="login-email">Email</label>
-        <input class="field__input" type="email" id="login-email" name="email" placeholder="Nhập email đã đăng ký" autocomplete="email" required>
+      <div>
+        <label class="form-label" for="login-email">Email</label>
+        <input class="form-control" type="email" id="login-email" name="email" placeholder="Nhập email đã đăng ký" autocomplete="email" required>
       </div>
 
-      <div class="field">
-        <label class="field__label" for="login-password">Mật khẩu</label>
+      <div>
+        <label class="form-label" for="login-password">Mật khẩu</label>
         <div class="field__wrap">
-          <input class="field__input" type="password" id="login-password" name="password" placeholder="Nhập mật khẩu" autocomplete="current-password" required>
+          <input class="form-control pe-5" type="password" id="login-password" name="password" placeholder="Nhập mật khẩu" autocomplete="current-password" required>
           <button class="field__toggle" type="button">Hiện</button>
         </div>
       </div>
 
-      <div class="form-options">
-        <label class="form-options__remember checkbox">
-          <input type="checkbox" name="remember" checked>
-          Ghi nhớ đăng nhập
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <label class="form-check d-flex align-items-center gap-2 mb-0 small">
+          <input class="form-check-input mt-0" type="checkbox" name="remember" checked>
+          <span>Ghi nhớ đăng nhập</span>
         </label>
-        <a href="forgot-password.html">Quên mật khẩu?</a>
+        <a class="small" href="forgot-password.html">Quên mật khẩu?</a>
       </div>
 
-      <button class="btn btn--primary w-full" type="submit">Đăng nhập</button>
+      <button class="btn btn-primary w-100" type="submit">Đăng nhập</button>
 
       <div class="auth-demo" aria-label="Tài khoản mẫu để kiểm thử">
-        <p class="auth-demo__title">Điền nhanh tài khoản kiểm thử (mật khẩu: <span class="mono">12345678</span>)</p>
+        <p class="auth-demo__title">Điền nhanh tài khoản kiểm thử (mật khẩu: <span class="font-monospace">12345678</span>)</p>
         <div class="auth-demo__grid">
           <button class="auth-demo__btn" type="button" data-fill-email="minhan@example.com" data-fill-password="12345678">
             <strong>Sinh viên</strong>
@@ -90,7 +93,7 @@
         </div>
       </div>
 
-      <p class="auth-card__footer">Chưa có tài khoản? <a href="register.html">Đăng ký</a></p>
+      <p class="auth-card__footer mb-0">Chưa có tài khoản? <a href="register.html">Đăng ký</a></p>
     </form>
   </main>
 

@@ -474,9 +474,9 @@
 
       if (filterWrap) {
         filterWrap.innerHTML =
-          '<button type="button" class="badge ' + (filter === "all" ? "badge--info" : "badge--neutral") + '" data-nf="all">Tất cả • ' + all.length + '</button>' +
-          '<button type="button" class="badge ' + (filter === "unread" ? "badge--info" : "badge--neutral") + '" data-nf="unread">Chưa đọc • ' + unread.length + '</button>' +
-          '<button type="button" class="badge ' + (filter === "read" ? "badge--info" : "badge--neutral") + '" data-nf="read">Đã đọc • ' + read.length + '</button>';
+          '<button type="button" class="badge badge-button ' + (filter === "all" ? "badge-info" : "badge-neutral") + '" data-nf="all">Tất cả • ' + all.length + '</button>' +
+          '<button type="button" class="badge badge-button ' + (filter === "unread" ? "badge-info" : "badge-neutral") + '" data-nf="unread">Chưa đọc • ' + unread.length + '</button>' +
+          '<button type="button" class="badge badge-button ' + (filter === "read" ? "badge-info" : "badge-neutral") + '" data-nf="read">Đã đọc • ' + read.length + '</button>';
       }
 
       if (!listWrap) return;
@@ -491,7 +491,7 @@
                 '<h2 class="notif-item__title">' + S.esc(n.title) + '</h2>' +
                 '<p class="notif-item__meta">' + S.esc(n.meta) + '</p>' +
               '</div>' +
-              '<span class="badge ' + (n.read ? "badge--neutral" : "badge--info") + '">' + (n.read ? "Đã đọc" : "Chưa đọc") + '</span>' +
+              '<span class="badge ' + (n.read ? "badge-neutral" : "badge-info") + '">' + (n.read ? "Đã đọc" : "Chưa đọc") + '</span>' +
             '</article>'
           );
         }).join("");
@@ -578,7 +578,7 @@
     var practices = S.load("practices");
     var openPractices = practices.filter(function (p) { return p.status !== "archived"; }).length;
 
-    var stats = document.querySelectorAll(".grid--4 .stat-card");
+    var stats = document.querySelectorAll("#admin-stats-grid .stat-card, .grid--4 .stat-card");
     if (stats[0]) {
       stats[0].querySelector(".stat-card__value").textContent = String(accounts.length);
       stats[0].querySelector(".stat-card__meta").textContent = svCount + " SV • " + gvCount + " GV • " + admCount + " Admin";
@@ -597,7 +597,7 @@
       actList.innerHTML = acts.slice(0, 6).map(function (a) {
         return (
           '<li class="activity-item">' +
-            '<span class="badge badge--neutral">' + S.esc(a.time) + '</span>' +
+            '<span class="badge badge-neutral">' + S.esc(a.time) + '</span>' +
             '<span class="activity-item__text">' + S.esc(a.text) + '</span>' +
           '</li>'
         );
@@ -611,53 +611,50 @@
     var swWrap = document.querySelector(".software-list");
     if (!chapWrap || !swWrap) return;
     var S = window.THPStore;
-
+    // Trang dùng vùng Bootstrap (.bs): template viết bằng class Bootstrap
     function renderChapters() {
       var chapters = S.load("chapters");
-      var head = chapWrap.querySelector(".section-heading");
-      chapWrap.innerHTML = "";
-      if (head) chapWrap.appendChild(head);
+      var items = chapWrap.querySelector(".chapter-list__items");
+      if (!items) return;
 
-      chapters.forEach(function (ch, idx) {
-        var row = document.createElement("div");
-        row.className = "chapter-item";
+      items.innerHTML = chapters.map(function (ch, idx) {
         var isDraft = ch.status === "draft";
-        row.innerHTML =
-          '<span class="chapter-item__num">' + String(idx + 1).padStart(2, "0") + '</span>' +
-          '<span class="chapter-item__title">' + S.esc(ch.title) + '</span>' +
-          '<button type="button" class="badge ' + (isDraft ? "badge--warning" : "badge--success") + '" data-ch-toggle="' + idx + '" title="Nhấp để đổi trạng thái">' + (isDraft ? "Bản nháp" : "Đang dùng") + '</button>' +
-          '<span class="chapter-item__order">' +
-            '<button class="order-btn" type="button" data-ch-up="' + idx + '" aria-label="Đưa chương lên">↑</button>' +
-            '<button class="order-btn" type="button" data-ch-down="' + idx + '" aria-label="Đưa chương xuống">↓</button>' +
-          '</span>';
-        chapWrap.appendChild(row);
-      });
+        return (
+          '<div class="list-group-item d-flex flex-wrap align-items-center gap-3 py-3">' +
+            '<span class="text-body-tertiary font-monospace">' + String(idx + 1).padStart(2, "0") + '</span>' +
+            '<span class="flex-grow-1">' + S.esc(ch.title) + '</span>' +
+            '<button type="button" class="badge badge-button ' + (isDraft ? "badge-warning" : "badge-success") + '" data-ch-toggle="' + idx + '" title="Nhấp để đổi trạng thái">' + (isDraft ? "Bản nháp" : "Đang dùng") + '</button>' +
+            '<span class="d-flex gap-1">' +
+              '<button class="btn btn-sm btn-secondary" type="button" data-ch-up="' + idx + '" aria-label="Đưa chương lên">↑</button>' +
+              '<button class="btn btn-sm btn-secondary" type="button" data-ch-down="' + idx + '" aria-label="Đưa chương xuống">↓</button>' +
+            '</span>' +
+          '</div>'
+        );
+      }).join("");
     }
 
     function renderSoftware() {
       var list = S.load("software");
-      var head = swWrap.querySelector(".section-heading");
-      swWrap.innerHTML = "";
-      if (head) swWrap.appendChild(head);
+      var items = swWrap.querySelector(".software-list__items");
+      if (!items) return;
 
-      list.forEach(function (sw, idx) {
-        var item = document.createElement("div");
-        item.className = "software-item";
+      items.innerHTML = list.map(function (sw, idx) {
         var isArchived = sw.status === "archived";
-        item.innerHTML =
-          '<div class="software-item__head">' +
-            '<span class="software-item__name">' + S.esc(sw.name) + '</span>' +
-            '<button type="button" class="badge ' + (isArchived ? "badge--neutral" : "badge--success") + '" data-sw-toggle="' + idx + '" title="Nhấp để đổi trạng thái">' + (isArchived ? "Lưu trữ" : "Đang dùng") + '</button>' +
-          '</div>' +
-          '<p class="software-item__slug">Slug: ' + S.esc(sw.slug) + '</p>';
-        swWrap.appendChild(item);
-      });
+        return (
+          '<div class="list-group-item py-3">' +
+            '<div class="d-flex align-items-center justify-content-between gap-3">' +
+              '<span class="fw-medium">' + S.esc(sw.name) + '</span>' +
+              '<button type="button" class="badge badge-button ' + (isArchived ? "badge-neutral" : "badge-success") + '" data-sw-toggle="' + idx + '" title="Nhấp để đổi trạng thái">' + (isArchived ? "Lưu trữ" : "Đang dùng") + '</button>' +
+            '</div>' +
+            '<p class="text-body-tertiary small mt-1 mb-0">Slug: ' + S.esc(sw.slug) + '</p>' +
+          '</div>'
+        );
+      }).join("");
+    }
 
-      var addBtn = document.createElement("button");
-      addBtn.className = "btn btn--secondary btn--bordered w-full";
-      addBtn.type = "button";
-      addBtn.textContent = "+ Thêm phần mềm";
-      addBtn.addEventListener("click", function () {
+    var addSoftwareBtn = document.getElementById("btn-add-software");
+    if (addSoftwareBtn) {
+      addSoftwareBtn.addEventListener("click", function () {
         var name = window.prompt("Nhập tên phần mềm mới (ví dụ: Canva, Python):");
         if (!name || !name.trim()) return;
         var slug = name.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-");
@@ -668,7 +665,6 @@
         renderSoftware();
         S.toast("Đã thêm phần mềm", name.trim() + " đã có mặt trong danh mục dùng chung.");
       });
-      swWrap.appendChild(addBtn);
     }
 
     chapWrap.addEventListener("click", function (e) {
@@ -719,16 +715,17 @@
       S.toast("Đã cập nhật danh mục phần mềm", sws[i].name + " → " + (sws[i].status === "archived" ? "Lưu trữ" : "Đang dùng"));
     });
 
-    var headBtns = document.querySelectorAll(".page-head__actions button");
-    if (headBtns[0]) {
-      headBtns[0].addEventListener("click", function () {
+    var historyBtn = document.getElementById("btn-curriculum-history");
+    if (historyBtn) {
+      historyBtn.addEventListener("click", function () {
         var acts = S.load("activities").slice(0, 5).map(function (a) { return "• " + a.time + " — " + a.text; }).join("\n");
         S.toast("Lịch sử thay đổi gần nhất", S.load("activities")[0] ? S.load("activities")[0].text : "Chưa có thay đổi.", "info");
         if (acts) window.alert("Lịch sử cấu hình gần nhất:\n\n" + acts);
       });
     }
-    if (headBtns[1]) {
-      headBtns[1].addEventListener("click", function () {
+    var addChapterBtn = document.getElementById("btn-add-chapter");
+    if (addChapterBtn) {
+      addChapterBtn.addEventListener("click", function () {
         var title = window.prompt("Nhập tên chương mới (ví dụ: Chương 6 • Trí tuệ nhân tạo cơ bản):");
         if (!title || !title.trim()) return;
         var chapters = S.load("chapters");
@@ -750,10 +747,14 @@
 
     var selClass = document.getElementById("assign-class");
     var selTeacher = document.getElementById("assign-teacher");
-    var scopeEl = document.querySelector(".assign-card__scope");
-    var confirmText = document.querySelector("#modal-assign-confirm .modal__text");
-    var savedText = document.querySelector("#modal-assign-saved .modal__text");
-    var confirmBtn = document.querySelector('#modal-assign-confirm a[href="#modal-assign-saved"]');
+    var scopeEl = document.getElementById("assign-scope");
+    var confirmText = document.getElementById("assign-confirm-text");
+    var savedText = document.getElementById("assign-saved-text");
+    var confirmBtn = document.getElementById("assign-confirm-ok");
+    var confirmModalEl = document.getElementById("modal-assign-confirm");
+    var savedModalEl = document.getElementById("modal-assign-saved");
+    var reviewBtn = document.getElementById("btn-assign-review");
+    var BsModal = window.bootstrap ? window.bootstrap.Modal : null;
 
     function updateAssignCopy() {
       var clsText = selClass ? selClass.options[selClass.selectedIndex].text.split("•")[0].trim() : "CSE122.01";
@@ -774,6 +775,19 @@
         map[clsKey] = { className: clsText, teacherName: gvText };
         S.save("classTeacherMap", map);
         S.pushActivity("Admin phân công " + gvText + " phụ trách lớp " + clsText);
+        if (!BsModal || !confirmModalEl || !savedModalEl) return;
+        // Bootstrap chỉ hỗ trợ một modal cùng lúc: chờ hộp xác nhận đóng hẳn rồi mới mở hộp "đã lưu"
+        confirmModalEl.addEventListener("hidden.bs.modal", function onHidden() {
+          confirmModalEl.removeEventListener("hidden.bs.modal", onHidden);
+          BsModal.getOrCreateInstance(savedModalEl).show();
+        });
+        BsModal.getOrCreateInstance(confirmModalEl).hide();
+      });
+    }
+    if (savedModalEl && BsModal) {
+      // Hộp "đã lưu" mở bằng JS nên không có nút kích hoạt để Bootstrap tự trả focus về
+      savedModalEl.addEventListener("hidden.bs.modal", function () {
+        if (reviewBtn) reviewBtn.focus();
       });
     }
 

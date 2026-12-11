@@ -10,12 +10,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
-  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../vendor/bootstrap/5.3.9/bootstrap.scoped.min.css">
+  <link rel="stylesheet" href="../css/bs-bridge.css">
+  <script src="../js/theme.js?v=20261211"></script>
   <script src="../js/icons.js" defer></script>
   <script src="../js/store.js" defer></script>
   <script src="../js/deep-cs.js" defer></script>
-  <script src="../js/auth.js" defer></script>
-  <script src="../js/app-portal.js" defer></script>
+  <script src="../vendor/bootstrap/5.3.9/bootstrap.bundle.min.js" defer></script>
+  <script src="../js/auth.js?v=20261211" defer></script>
+  <script src="../js/app-portal.js?v=20261211" defer></script>
 </head>
 <body data-role="guest" data-page="404">
 
@@ -38,14 +41,14 @@
     </div>
   </header>
 
-  <main class="container">
+  <main class="container bs">
     <section class="error-page">
       <p class="error-page__code" aria-hidden="true">404</p>
       <h1 class="error-page__title">Không tìm thấy trang</h1>
       <p class="error-page__desc">Đường dẫn có thể đã thay đổi hoặc trang không còn tồn tại. Hãy quay lại trang chủ để tiếp tục.</p>
-      <div class="error-page__actions">
-        <a class="btn btn--primary" href="../index.html">Về trang chủ</a>
-        <a class="btn btn--secondary" href="visitor-course-overview.html">Xem chương trình</a>
+      <div class="d-flex flex-wrap justify-content-center gap-3">
+        <a class="btn btn-primary" href="../index.html">Về trang chủ</a>
+        <a class="btn btn-secondary" href="visitor-course-overview.html">Xem chương trình</a>
       </div>
     </section>
   </main>

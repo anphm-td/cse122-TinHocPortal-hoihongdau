@@ -2415,20 +2415,20 @@
               '<span><strong>Bật tương phản cao (WCAG AA)</strong> — chữ sáng rõ trên nền tối khi chiếu máy chiếu</span>' +
             "</label>" +
             '<div class="ppt-lab__range">' +
-              '<div class="row" style="justify-content:space-between;">' +
+              '<div class="d-flex justify-content-between align-items-center">' +
                 '<label for="ppt-font-range">Cỡ chữ thân slide</label>' +
                 '<strong class="mono">' + slideState.fontSize + "pt</strong>" +
               "</div>" +
               '<input id="ppt-font-range" type="range" min="12" max="28" step="2" value="' + slideState.fontSize + '">' +
             "</div>" +
             '<div class="ppt-lab__range">' +
-              '<div class="row" style="justify-content:space-between;">' +
+              '<div class="d-flex justify-content-between align-items-center">' +
                 '<label for="ppt-bullet-range">Số dòng nội dung trên 1 slide</label>' +
                 '<strong class="mono">' + slideState.bulletCount + " dòng</strong>" +
               "</div>" +
               '<input id="ppt-bullet-range" type="range" min="3" max="9" step="1" value="' + slideState.bulletCount + '">' +
             "</div>" +
-            '<div class="row" style="gap:var(--sp-3);margin-top:var(--sp-2);">' +
+            '<div class="d-flex flex-wrap" style="gap:var(--sp-3);margin-top:var(--sp-2);">' +
               '<button type="button" class="btn btn--primary" id="ppt-check-btn">Kiểm tra chuẩn trình chiếu</button>' +
               '<button type="button" class="btn btn--secondary" id="ppt-reset-btn">Đặt lại slide lỗi</button>' +
             "</div>" +

@@ -9,12 +9,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
-  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../vendor/bootstrap/5.3.9/bootstrap.scoped.min.css">
+  <link rel="stylesheet" href="../css/bs-bridge.css">
+  <script src="../js/theme.js?v=20261211"></script>
   <script src="../js/icons.js" defer></script>
   <script src="../js/store.js" defer></script>
   <script src="../js/deep-cs.js" defer></script>
-  <script src="../js/auth.js" defer></script>
-  <script src="../js/app-portal.js" defer></script>
+  <script src="../vendor/bootstrap/5.3.9/bootstrap.bundle.min.js" defer></script>
+  <script src="../js/auth.js?v=20261211" defer></script>
+  <script src="../js/app-portal.js?v=20261211" defer></script>
 </head>
 <body data-role="admin">
 <!-- SHELL:admin — sửa qua design/snippet-shells.html -->
@@ -55,80 +58,94 @@
       </div>
     </header>
 
-    <main id="main" class="page-content">
-      <!-- D23 • admin_dashboard -->
-      <div class="stack" style="gap: var(--sp-5);">
-        <div class="page-head" style="margin-bottom: 0;">
-          <p class="page-head__eyebrow">Quản trị hệ thống</p>
-          <div class="page-head__row">
-            <div class="stack" style="gap: var(--sp-2);">
-              <h1 class="page-title">Tổng quan TinHocPortal</h1>
-              <p class="page-head__desc">Theo dõi tài khoản, học liệu và hoạt động gần đây.</p>
+    <main id="main" class="page-content bs">
+      <!-- D23 • admin_dashboard — vùng Bootstrap (.bs) -->
+      <div class="d-flex flex-column gap-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+          <div>
+            <p class="page-head__eyebrow mb-2">Quản trị hệ thống</p>
+            <h1 class="h2 mb-1">Tổng quan TinHocPortal</h1>
+            <p class="text-body-secondary small mb-0">Theo dõi tài khoản, học liệu và hoạt động gần đây.</p>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <a class="btn btn-primary" href="admin-user-management.html#account-editor">Thêm tài khoản</a>
+          </div>
+        </div>
+
+        <div id="admin-stats-grid" class="row g-3">
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card stat-card--panel h-100">
+              <span class="stat-card__label-row">Tài khoản <span class="stat-dot stat-dot--sky" aria-hidden="true"></span></span>
+              <p class="stat-card__value">142</p>
+              <p class="stat-card__meta">132 SV • 8 GV • 2 Admin</p>
             </div>
-            <div class="page-head__actions">
-              <a class="btn btn--primary" href="admin-user-management.html#account-editor">Thêm tài khoản</a>
+          </div>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card stat-card--panel h-100">
+              <span class="stat-card__label-row">Chương học <span class="stat-dot stat-dot--teal" aria-hidden="true"></span></span>
+              <p class="stat-card__value">05</p>
+              <p class="stat-card__meta">5 chương chuẩn đề cương CSE122</p>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card stat-card--panel h-100">
+              <span class="stat-card__label-row">Bài thực hành <span class="stat-dot stat-dot--amber" aria-hidden="true"></span></span>
+              <p class="stat-card__value">18</p>
+              <p class="stat-card__meta">15 đang mở • 3 lưu trữ</p>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card stat-card--panel h-100">
+              <span class="stat-card__label-row">Hoạt động hôm nay <span class="stat-dot stat-dot--success" aria-hidden="true"></span></span>
+              <p class="stat-card__value">86</p>
+              <p class="stat-card__meta">Đăng nhập và nộp bài</p>
             </div>
           </div>
         </div>
 
-        <div class="grid grid--4">
-          <div class="stat-card stat-card--panel">
-            <span class="stat-card__label-row">Tài khoản <span class="stat-dot stat-dot--sky" aria-hidden="true"></span></span>
-            <p class="stat-card__value">142</p>
-            <p class="stat-card__meta">132 SV • 8 GV • 2 Admin</p>
+        <div class="row g-4">
+          <div class="col-12 col-lg-8">
+            <section class="card h-100" aria-labelledby="recent-activity-title">
+              <div class="card-body d-flex flex-column gap-3">
+                <div>
+                  <h2 id="recent-activity-title" class="h4 mb-1">Hoạt động gần đây</h2>
+                  <p class="text-body-secondary small mb-0">Nhật ký thay đổi mới nhất trên hệ thống.</p>
+                </div>
+                <ul class="activity-list list-unstyled mb-0">
+                  <li class="activity-item">
+                    <span class="badge badge-neutral">09:42</span>
+                    <span class="activity-item__text">Nguyễn Minh An đã nộp TH-W02</span>
+                  </li>
+                  <li class="activity-item">
+                    <span class="badge badge-neutral">09:30</span>
+                    <span class="activity-item__text">Trần Thu Hà cập nhật bài giảng Mail Merge</span>
+                  </li>
+                  <li class="activity-item">
+                    <span class="badge badge-neutral">09:12</span>
+                    <span class="activity-item__text">Admin kích hoạt tài khoản GV-008</span>
+                  </li>
+                  <li class="activity-item">
+                    <span class="badge badge-neutral">08:55</span>
+                    <span class="activity-item__text">Chương 1 thêm danh mục Excel nâng cao</span>
+                  </li>
+                </ul>
+              </div>
+            </section>
           </div>
-          <div class="stat-card stat-card--panel">
-            <span class="stat-card__label-row">Chương học <span class="stat-dot stat-dot--teal" aria-hidden="true"></span></span>
-            <p class="stat-card__value">05</p>
-            <p class="stat-card__meta">5 chương chuẩn đề cương CSE122</p>
-          </div>
-          <div class="stat-card stat-card--panel">
-            <span class="stat-card__label-row">Bài thực hành <span class="stat-dot stat-dot--amber" aria-hidden="true"></span></span>
-            <p class="stat-card__value">18</p>
-            <p class="stat-card__meta">15 đang mở • 3 lưu trữ</p>
-          </div>
-          <div class="stat-card stat-card--panel">
-            <span class="stat-card__label-row">Hoạt động hôm nay <span class="stat-dot stat-dot--success" aria-hidden="true"></span></span>
-            <p class="stat-card__value">86</p>
-            <p class="stat-card__meta">Đăng nhập và nộp bài</p>
-          </div>
-        </div>
 
-        <div class="admin-overview">
-          <section class="card admin-panel stack" aria-labelledby="recent-activity-title">
-            <div class="section-heading">
-              <h2 id="recent-activity-title" class="section-heading__title">Hoạt động gần đây</h2>
-              <p class="section-heading__desc">Nhật ký thay đổi mới nhất trên hệ thống.</p>
-            </div>
-            <ul class="activity-list">
-              <li class="activity-item">
-                <span class="badge badge--neutral">09:42</span>
-                <span class="activity-item__text">Nguyễn Minh An đã nộp TH-W02</span>
-              </li>
-              <li class="activity-item">
-                <span class="badge badge--neutral">09:30</span>
-                <span class="activity-item__text">Trần Thu Hà cập nhật bài giảng Mail Merge</span>
-              </li>
-              <li class="activity-item">
-                <span class="badge badge--neutral">09:12</span>
-                <span class="activity-item__text">Admin kích hoạt tài khoản GV-008</span>
-              </li>
-              <li class="activity-item">
-                <span class="badge badge--neutral">08:55</span>
-                <span class="activity-item__text">Chương 1 thêm danh mục Excel nâng cao</span>
-              </li>
-            </ul>
-          </section>
-
-          <section class="card admin-panel stack" aria-labelledby="quick-manage-title">
-            <h2 id="quick-manage-title" class="section-heading__title">Quản lý nhanh</h2>
-            <a class="btn btn--primary w-full" href="admin-user-management.html">Quản lý tài khoản</a>
-            <a class="btn btn--outline w-full" href="admin-curriculum-config.html">Cấu hình chương trình</a>
-            <div class="alert alert--info" role="note">
-              <p class="alert__title">Dữ liệu dùng chung</p>
-              <p class="alert__desc">Trong hệ thống chỉ có một danh mục phần mềm, mọi bộ lọc đều lấy từ đây.</p>
-            </div>
-          </section>
+          <div class="col-12 col-lg-4">
+            <section class="card h-100" aria-labelledby="quick-manage-title">
+              <div class="card-body d-flex flex-column gap-3">
+                <h2 id="quick-manage-title" class="h4 mb-0">Quản lý nhanh</h2>
+                <a class="btn btn-primary w-100" href="admin-user-management.html">Quản lý tài khoản</a>
+                <a class="btn btn-outline-primary w-100" href="admin-curriculum-config.html">Cấu hình chương trình</a>
+                <div class="alert alert-info mb-0" role="note">
+                  <p class="alert-heading">Dữ liệu dùng chung</p>
+                  <p class="alert-text">Trong hệ thống chỉ có một danh mục phần mềm, mọi bộ lọc đều lấy từ đây.</p>
+                </div>
+              </div>
+            </section>
+          </div>
         </div>
       </div>
     </main>

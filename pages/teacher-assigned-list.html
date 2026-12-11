@@ -9,13 +9,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
-  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../vendor/bootstrap/5.3.9/bootstrap.scoped.min.css">
+  <link rel="stylesheet" href="../css/bs-bridge.css">
+  <script src="../js/theme.js?v=20261211"></script>
   <script src="../js/icons.js" defer></script>
   <script src="../js/store.js" defer></script>
   <script src="../js/deep-cs.js" defer></script>
-  <script src="../js/auth.js" defer></script>
-  <script src="../js/app-teacher.js" defer></script>
-  <script src="../js/app-portal.js" defer></script>
+  <script src="../vendor/bootstrap/5.3.9/bootstrap.bundle.min.js" defer></script>
+  <script src="../js/auth.js?v=20261211" defer></script>
+  <script src="../js/app-teacher.js?v=20261211" defer></script>
+  <script src="../js/app-portal.js?v=20261211" defer></script>
 </head>
 <body data-role="teacher">
 <!-- SHELL:teacher — sửa qua design/snippet-shells.html -->
@@ -56,37 +59,39 @@
       </div>
     </header>
 
-    <main id="main" class="page-content">
-      <!-- D38 • teacher_assigned_list -->
-      <div class="page-default stack">
-        <div class="quick-nav" role="navigation" aria-label="Đi tới nhanh">
-          <a class="btn btn--secondary" href="teacher-my-classes.html">Lớp của tôi</a>
-          <a class="btn btn--secondary" href="teacher-assign-practice.html">Giao bài cho lớp</a>
-          <a class="btn btn--secondary" href="teacher-question-bank.html">Ngân hàng câu hỏi</a>
+    <main id="main" class="page-content bs">
+      <!-- D38 • teacher_assigned_list — vùng Bootstrap (.bs) -->
+      <div class="page-default d-flex flex-column gap-4">
+        <div class="d-flex flex-wrap gap-2" role="navigation" aria-label="Đi tới nhanh">
+          <a class="btn btn-secondary btn-sm" href="teacher-my-classes.html">Lớp của tôi</a>
+          <a class="btn btn-secondary btn-sm" href="teacher-assign-practice.html">Giao bài cho lớp</a>
+          <a class="btn btn-secondary btn-sm" href="teacher-question-bank.html">Ngân hàng câu hỏi</a>
         </div>
 
-        <div class="stack" style="gap: var(--sp-2);">
-          <p class="page-head__eyebrow">Hoàn tất giao bài</p>
-          <h1 class="page-title">Bài đã được giao cho lớp</h1>
-          <p class="page-sub">CSE122.01 • 36 sinh viên</p>
+        <div>
+          <p class="page-head__eyebrow mb-2">Hoàn tất giao bài</p>
+          <h1 class="h2 mb-1">Bài đã được giao cho lớp</h1>
+          <p id="assigned-sub" class="page-sub text-body-secondary small mb-0">CSE122.01 • 36 sinh viên</p>
         </div>
 
-        <div class="alert alert--success" role="status">
-          <p class="alert__title">Đã giao TH-W02</p>
-          <p class="alert__desc">Sinh viên có thể bắt đầu làm bài.</p>
+        <div class="alert alert-success mb-0" role="status">
+          <p class="alert-heading">Đã giao TH-W02</p>
+          <p class="alert-text">Sinh viên có thể bắt đầu làm bài.</p>
         </div>
 
-        <section class="class-panel" aria-labelledby="assigned-summary-title">
-          <h2 id="assigned-summary-title" class="section-heading__title">Tạo thư mời hàng loạt trong Word</h2>
-          <ul class="class-summary-list">
-            <li>Lớp: CSE122.01</li>
-            <li>Hạn nộp: 25/11/2026 • 23:59 (GMT+7)</li>
-            <li>Số bước thực hành: 5</li>
-            <li>Thông báo: Đã gửi tới lớp</li>
-          </ul>
-          <div class="class-actions">
-            <a class="btn btn--primary class-action-btn" href="teacher-my-classes.html">Về danh sách lớp</a>
-            <a class="btn btn--secondary class-action-btn" href="teacher-assign-practice.html">Chỉnh thông tin giao bài</a>
+        <section class="card" aria-labelledby="assigned-summary-title">
+          <div class="card-body d-flex flex-column gap-3">
+            <h2 id="assigned-summary-title" class="h4 mb-0">Tạo thư mời hàng loạt trong Word</h2>
+            <ul class="class-summary-list text-body-secondary small mb-0 ps-3">
+              <li>Lớp: CSE122.01</li>
+              <li>Hạn nộp: 25/11/2026 • 23:59 (GMT+7)</li>
+              <li>Số bước thực hành: 5</li>
+              <li>Thông báo: Đã gửi tới lớp</li>
+            </ul>
+            <div class="d-flex flex-wrap gap-2 mt-1">
+              <a class="btn btn-primary" href="teacher-my-classes.html">Về danh sách lớp</a>
+              <a class="btn btn-secondary" href="teacher-assign-practice.html">Chỉnh thông tin giao bài</a>
+            </div>
           </div>
         </section>
       </div>

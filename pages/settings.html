@@ -9,12 +9,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
-  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../vendor/bootstrap/5.3.9/bootstrap.scoped.min.css">
+  <link rel="stylesheet" href="../css/bs-bridge.css">
+  <script src="../js/theme.js?v=20261211"></script>
   <script src="../js/icons.js" defer></script>
   <script src="../js/store.js" defer></script>
   <script src="../js/deep-cs.js" defer></script>
-  <script src="../js/auth.js" defer></script>
-  <script src="../js/app-portal.js" defer></script>
+  <script src="../vendor/bootstrap/5.3.9/bootstrap.bundle.min.js" defer></script>
+  <script src="../js/auth.js?v=20261211" defer></script>
+  <script src="../js/app-portal.js?v=20261211" defer></script>
 </head>
 <body data-role="student">
 <!-- SHELL:student — sửa qua design/snippet-shells.html -->
@@ -54,114 +57,120 @@
       </div>
     </header>
 
-    <main id="main" class="page-content">
-      <!-- D06 • settings -->
-      <div class="page-default stack" style="gap: var(--sp-5);">
-        <div class="stack" style="gap: var(--sp-2);">
-          <p class="page-head__eyebrow">Tài khoản</p>
-          <h1 class="page-title">Cài đặt trải nghiệm</h1>
-          <p class="page-sub">Tùy chỉnh hiển thị và thông báo. Thay đổi được lưu trên thiết bị này.</p>
+    <main id="main" class="page-content bs">
+      <!-- D06 • settings — vùng Bootstrap (.bs) -->
+      <div class="page-default d-flex flex-column gap-4">
+        <div>
+          <p class="page-head__eyebrow mb-2">Tài khoản</p>
+          <h1 class="h2 mb-1">Cài đặt trải nghiệm</h1>
+          <p class="text-body-secondary small mb-0">Tùy chỉnh hiển thị và thông báo. Thay đổi được lưu trên thiết bị này.</p>
         </div>
 
-        <form class="stack" style="gap: var(--sp-5);" action="#toast-settings-saved" method="get">
-          <section class="account-card" aria-labelledby="appearance-heading">
-            <div class="section-heading">
-              <h2 id="appearance-heading" class="section-heading__title">Giao diện</h2>
-              <p class="section-heading__desc">Chọn chế độ hiển thị phù hợp với môi trường học.</p>
-            </div>
-
-            <label class="setting-row">
-              <span class="setting-row__copy">
-                <span class="setting-row__title">Chế độ tối</span>
-                <span class="setting-row__desc">Giảm độ sáng khi học vào buổi tối.</span>
-              </span>
-              <span class="switch">
-                <input class="switch__input" type="checkbox" name="darkMode" checked>
-                <span class="switch__track" aria-hidden="true"></span>
-              </span>
-            </label>
-
-            <label class="setting-row">
-              <span class="setting-row__copy">
-                <span class="setting-row__title">Cỡ chữ lớn</span>
-                <span class="setting-row__desc">Tăng kích thước nội dung bài học và hướng dẫn.</span>
-              </span>
-              <span class="switch">
-                <input class="switch__input" type="checkbox" name="largeFont" checked>
-                <span class="switch__track" aria-hidden="true"></span>
-              </span>
-            </label>
-          </section>
-
-          <section class="account-card" aria-labelledby="learning-mode-heading" id="learning-mode-settings">
-            <div class="section-heading">
-              <h2 id="learning-mode-heading" class="section-heading__title">Chế độ học tập</h2>
-              <p class="section-heading__desc">Chọn phong cách trình bày học liệu phù hợp. Toàn bộ tiến độ và kết quả được giữ nguyên ở cả 2 chế độ.</p>
-            </div>
-
-            <label class="setting-row mode-choice-card" for="learning-mode-standard">
-              <span class="setting-row__copy">
-                <span class="setting-row__title">Học thông thường</span>
-                <span class="setting-row__desc">Giao diện thuần học thuật theo lộ trình 5 chương, kèm mô phỏng thực hành tương tác và ôn tập định kỳ.</span>
-              </span>
-              <input id="learning-mode-standard" type="radio" name="learningMode" value="standard" checked>
-            </label>
-
-            <label class="setting-row mode-choice-card" for="learning-mode-ocean">
-              <span class="setting-row__copy">
-                <span class="setting-row__title">Chủ đề Biển sâu</span>
-                <span class="setting-row__desc">Hành trình khám phá 5 tầng đại dương từ 0 đến 11.000m, thước đo độ sâu và thử thách cuối mỗi tầng.</span>
-              </span>
-              <input id="learning-mode-ocean" type="radio" name="learningMode" value="ocean">
-            </label>
-          </section>
-
-          <section class="account-card" aria-labelledby="notif-settings-heading">
-            <div class="section-heading">
-              <div class="row" style="justify-content: space-between; align-items: center; gap: var(--sp-3); flex-wrap: wrap;">
-                <h2 id="notif-settings-heading" class="section-heading__title">Thông báo</h2>
-                <a class="prose-link" href="notifications.html">Xem hộp thư thông báo →</a>
+        <form class="d-flex flex-column gap-4" action="#toast-settings-saved" method="get">
+          <section class="card" aria-labelledby="appearance-heading">
+            <div class="card-body d-flex flex-column gap-3">
+              <div>
+                <h2 id="appearance-heading" class="h4 mb-1">Giao diện</h2>
+                <p class="text-body-secondary small mb-0">Chọn chế độ hiển thị phù hợp với môi trường học.</p>
               </div>
-              <p class="section-heading__desc">Chọn những cập nhật bạn muốn nhận.</p>
+
+              <label class="setting-row">
+                <span class="setting-row__copy">
+                  <span class="setting-row__title">Chế độ tối</span>
+                  <span class="setting-row__desc">Giảm độ sáng khi học vào buổi tối.</span>
+                </span>
+                <span class="switch">
+                  <input class="switch__input" type="checkbox" name="darkMode" checked>
+                  <span class="switch__track" aria-hidden="true"></span>
+                </span>
+              </label>
+
+              <label class="setting-row">
+                <span class="setting-row__copy">
+                  <span class="setting-row__title">Cỡ chữ lớn</span>
+                  <span class="setting-row__desc">Tăng kích thước nội dung bài học và hướng dẫn.</span>
+                </span>
+                <span class="switch">
+                  <input class="switch__input" type="checkbox" name="largeFont" checked>
+                  <span class="switch__track" aria-hidden="true"></span>
+                </span>
+              </label>
             </div>
-
-            <label class="setting-row">
-              <span class="setting-row__copy">
-                <span class="setting-row__title">Điểm và nhận xét</span>
-                <span class="setting-row__desc">Thông báo khi giảng viên chấm bài.</span>
-              </span>
-              <span class="switch">
-                <input class="switch__input" type="checkbox" name="notifyGrades" checked>
-                <span class="switch__track" aria-hidden="true"></span>
-              </span>
-            </label>
-
-            <label class="setting-row">
-              <span class="setting-row__copy">
-                <span class="setting-row__title">Bài học mới</span>
-                <span class="setting-row__desc">Thông báo khi chương có nội dung mới.</span>
-              </span>
-              <span class="switch">
-                <input class="switch__input" type="checkbox" name="notifyLessons" checked>
-                <span class="switch__track" aria-hidden="true"></span>
-              </span>
-            </label>
-
-            <label class="setting-row">
-              <span class="setting-row__copy">
-                <span class="setting-row__title">Nhắc hạn nộp</span>
-                <span class="setting-row__desc">Nhắc trước thời hạn 24 giờ.</span>
-              </span>
-              <span class="switch">
-                <input class="switch__input" type="checkbox" name="notifyDeadlines">
-                <span class="switch__track" aria-hidden="true"></span>
-              </span>
-            </label>
           </section>
 
-          <div class="settings-actions">
-            <button class="btn btn--panel-border" type="reset">Đặt lại mặc định</button>
-            <button class="btn btn--primary" type="submit">Lưu cài đặt</button>
+          <section class="card" aria-labelledby="learning-mode-heading" id="learning-mode-settings">
+            <div class="card-body d-flex flex-column gap-3">
+              <div>
+                <h2 id="learning-mode-heading" class="h4 mb-1">Chế độ học tập</h2>
+                <p class="text-body-secondary small mb-0">Chọn phong cách trình bày học liệu phù hợp. Toàn bộ tiến độ và kết quả được giữ nguyên ở cả 2 chế độ.</p>
+              </div>
+
+              <label class="setting-row mode-choice-card" for="learning-mode-standard">
+                <span class="setting-row__copy">
+                  <span class="setting-row__title">Học thông thường</span>
+                  <span class="setting-row__desc">Giao diện thuần học thuật theo lộ trình 5 chương, kèm mô phỏng thực hành tương tác và ôn tập định kỳ.</span>
+                </span>
+                <input id="learning-mode-standard" type="radio" name="learningMode" value="standard" checked>
+              </label>
+
+              <label class="setting-row mode-choice-card" for="learning-mode-ocean">
+                <span class="setting-row__copy">
+                  <span class="setting-row__title">Chủ đề Biển sâu</span>
+                  <span class="setting-row__desc">Hành trình khám phá 5 tầng đại dương từ 0 đến 11.000m, thước đo độ sâu và thử thách cuối mỗi tầng.</span>
+                </span>
+                <input id="learning-mode-ocean" type="radio" name="learningMode" value="ocean">
+              </label>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="notif-settings-heading">
+            <div class="card-body d-flex flex-column gap-3">
+              <div>
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-1">
+                  <h2 id="notif-settings-heading" class="h4 mb-0">Thông báo</h2>
+                  <a class="prose-link" href="notifications.html">Xem hộp thư thông báo →</a>
+                </div>
+                <p class="text-body-secondary small mb-0">Chọn những cập nhật bạn muốn nhận.</p>
+              </div>
+
+              <label class="setting-row">
+                <span class="setting-row__copy">
+                  <span class="setting-row__title">Điểm và nhận xét</span>
+                  <span class="setting-row__desc">Thông báo khi giảng viên chấm bài.</span>
+                </span>
+                <span class="switch">
+                  <input class="switch__input" type="checkbox" name="notifyGrades" checked>
+                  <span class="switch__track" aria-hidden="true"></span>
+                </span>
+              </label>
+
+              <label class="setting-row">
+                <span class="setting-row__copy">
+                  <span class="setting-row__title">Bài học mới</span>
+                  <span class="setting-row__desc">Thông báo khi chương có nội dung mới.</span>
+                </span>
+                <span class="switch">
+                  <input class="switch__input" type="checkbox" name="notifyLessons" checked>
+                  <span class="switch__track" aria-hidden="true"></span>
+                </span>
+              </label>
+
+              <label class="setting-row">
+                <span class="setting-row__copy">
+                  <span class="setting-row__title">Nhắc hạn nộp</span>
+                  <span class="setting-row__desc">Nhắc trước thời hạn 24 giờ.</span>
+                </span>
+                <span class="switch">
+                  <input class="switch__input" type="checkbox" name="notifyDeadlines">
+                  <span class="switch__track" aria-hidden="true"></span>
+                </span>
+              </label>
+            </div>
+          </section>
+
+          <div class="d-flex flex-wrap justify-content-end gap-2">
+            <button class="btn btn-secondary" type="reset">Đặt lại mặc định</button>
+            <button class="btn btn-primary" type="submit">Lưu cài đặt</button>
           </div>
         </form>
       </div>

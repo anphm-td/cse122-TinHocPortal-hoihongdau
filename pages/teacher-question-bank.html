@@ -9,13 +9,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
-  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../vendor/bootstrap/5.3.9/bootstrap.scoped.min.css">
+  <link rel="stylesheet" href="../css/bs-bridge.css">
+  <script src="../js/theme.js?v=20261211"></script>
   <script src="../js/icons.js" defer></script>
   <script src="../js/store.js" defer></script>
   <script src="../js/deep-cs.js" defer></script>
-  <script src="../js/auth.js" defer></script>
-  <script src="../js/app-teacher.js" defer></script>
-  <script src="../js/app-portal.js" defer></script>
+  <script src="../vendor/bootstrap/5.3.9/bootstrap.bundle.min.js" defer></script>
+  <script src="../js/auth.js?v=20261211" defer></script>
+  <script src="../js/app-teacher.js?v=20261211" defer></script>
+  <script src="../js/app-portal.js?v=20261211" defer></script>
 </head>
 <body data-role="teacher">
 <!-- SHELL:teacher — sửa qua design/snippet-shells.html -->
@@ -56,29 +59,29 @@
       </div>
     </header>
 
-    <main id="main" class="page-content">
-      <!-- D39 • teacher_question_bank -->
-      <div class="stack" style="gap: var(--sp-5);">
-        <div class="quick-nav qbank-quick-nav" role="navigation" aria-label="Đi tới nhanh">
-          <a class="btn btn--secondary" href="teacher-my-classes.html">Lớp của tôi</a>
-          <a class="btn btn--secondary" href="teacher-assign-practice.html">Giao bài cho lớp</a>
-          <a class="btn btn--secondary is-on" href="teacher-question-bank.html" aria-current="page">Ngân hàng câu hỏi</a>
+    <main id="main" class="page-content bs">
+      <!-- D39 • teacher_question_bank — vùng Bootstrap (.bs) -->
+      <div class="d-flex flex-column gap-4">
+        <div class="d-flex flex-wrap gap-2" role="navigation" aria-label="Đi tới nhanh">
+          <a class="btn btn-secondary btn-sm" href="teacher-my-classes.html">Lớp của tôi</a>
+          <a class="btn btn-secondary btn-sm" href="teacher-assign-practice.html">Giao bài cho lớp</a>
+          <a class="btn btn-secondary btn-sm is-on" href="teacher-question-bank.html" aria-current="page">Ngân hàng câu hỏi</a>
         </div>
 
-        <div class="page-head" style="margin-bottom: 0;">
-          <p class="page-head__eyebrow">Học liệu kiểm tra</p>
-          <h1 class="page-head__title">Ngân hàng câu hỏi</h1>
-          <p class="page-head__desc">Chọn chương học và bài học (chủ đề con) để xem danh sách câu hỏi, tạo mới, chỉnh sửa hoặc xóa câu hỏi.</p>
+        <div>
+          <p class="page-head__eyebrow mb-2">Học liệu kiểm tra</p>
+          <h1 class="h2 mb-1">Ngân hàng câu hỏi</h1>
+          <p class="text-body-secondary small mb-0">Chọn chương học và bài học (chủ đề con) để xem danh sách câu hỏi, tạo mới, chỉnh sửa hoặc xóa câu hỏi.</p>
         </div>
 
         <!-- Bộ lọc Chương học → Chủ đề (Bài học con) -->
-        <section class="qbank-card" aria-labelledby="qbank-filter-title">
-          <h2 id="qbank-filter-title" class="sr-only">Lọc câu hỏi theo chương và bài học</h2>
-          <div class="qbank-grid2">
-            <div class="field">
-              <label class="field__label" for="qbank-chapter">Chương học</label>
-              <div class="select-field">
-                <select class="field__input" id="qbank-chapter" name="chapter">
+        <section class="card" aria-labelledby="qbank-filter-title">
+          <div class="card-body">
+            <h2 id="qbank-filter-title" class="visually-hidden">Lọc câu hỏi theo chương và bài học</h2>
+            <div class="row g-3">
+              <div class="col-12 col-md-6">
+                <label class="form-label" for="qbank-chapter">Chương học</label>
+                <select class="form-select" id="qbank-chapter" name="chapter">
                   <option value="ch1" selected>Chương 1 • Tin học văn phòng</option>
                   <option value="ch2">Chương 2 • Hệ điều hành &amp; Máy tính</option>
                   <option value="ch3">Chương 3 • Mạng máy tính &amp; Internet</option>
@@ -86,11 +89,9 @@
                   <option value="ch5">Chương 5 • Tư duy thuật toán</option>
                 </select>
               </div>
-            </div>
-            <div class="field">
-              <label class="field__label" for="qbank-topic">Chủ đề (Bài học thuộc chương)</label>
-              <div class="select-field">
-                <select class="field__input" id="qbank-topic" name="topic">
+              <div class="col-12 col-md-6">
+                <label class="form-label" for="qbank-topic">Chủ đề (Bài học thuộc chương)</label>
+                <select class="form-select" id="qbank-topic" name="topic">
                   <option value="all" selected>Tất cả bài trong chương</option>
                 </select>
               </div>
@@ -99,42 +100,44 @@
         </section>
 
         <!-- Danh sách câu hỏi dạng List + Thanh công cụ Tạo / Sửa / Xóa ở bên trên -->
-        <section id="qbank-list-section" class="qbank-card" aria-labelledby="qbank-list-title">
-          <div class="qbank-list-header">
-            <div class="stack" style="gap: 4px;">
-              <h2 id="qbank-list-title" class="qbank-card__title">Danh sách câu hỏi</h2>
-              <p id="qbank-list-meta" class="qbank-summary__meta">Nhấp chọn một câu hỏi trong danh sách để chỉnh sửa hoặc xóa.</p>
+        <section id="qbank-list-section" class="card" aria-labelledby="qbank-list-title">
+          <div class="card-body d-flex flex-column gap-3">
+            <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+              <div>
+                <h2 id="qbank-list-title" class="h4 mb-1">Danh sách câu hỏi</h2>
+                <p id="qbank-list-meta" class="text-body-secondary small mb-0">Nhấp chọn một câu hỏi trong danh sách để chỉnh sửa hoặc xóa.</p>
+              </div>
+              <div class="d-flex flex-wrap gap-2" role="toolbar" aria-label="Thao tác câu hỏi">
+                <button type="button" class="btn btn-primary btn-sm" id="qbank-btn-create">+ Tạo câu hỏi</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="qbank-btn-edit">Chỉnh sửa câu hỏi</button>
+                <button type="button" class="btn btn-danger btn-sm" id="qbank-btn-delete">Xóa câu hỏi</button>
+              </div>
             </div>
-            <div class="qbank-list-actions" role="toolbar" aria-label="Thao tác câu hỏi">
-              <button type="button" class="btn btn--primary btn--sm" id="qbank-btn-create">+ Tạo câu hỏi</button>
-              <button type="button" class="btn btn--secondary btn--sm" id="qbank-btn-edit">Chỉnh sửa câu hỏi</button>
-              <button type="button" class="btn btn--danger btn--sm" id="qbank-btn-delete">Xóa câu hỏi</button>
+
+            <div id="qbank-list" class="qbank-list" role="listbox" aria-label="Danh sách câu hỏi theo chương và chủ đề"></div>
+
+            <div id="qbank-empty" class="empty-state" hidden>
+              <p class="empty-state__title">Chưa có câu hỏi nào trong bài học này</p>
+              <p class="empty-state__desc">Nhấn “+ Tạo câu hỏi” ở phía trên để thêm câu hỏi mới cho chủ đề này.</p>
             </div>
-          </div>
-
-          <div id="qbank-list" class="qbank-list" role="listbox" aria-label="Danh sách câu hỏi theo chương và chủ đề"></div>
-
-          <div id="qbank-empty" class="empty-state" hidden>
-            <p class="empty-state__title">Chưa có câu hỏi nào trong bài học này</p>
-            <p class="empty-state__desc">Nhấn “+ Tạo câu hỏi” ở phía trên để thêm câu hỏi mới cho chủ đề này.</p>
           </div>
         </section>
 
         <!-- Biểu mẫu Tạo / Chỉnh sửa câu hỏi -->
-        <section id="qbank-editor-card" class="qbank-card" aria-labelledby="qbank-editor-title" hidden>
-          <div class="editor-card__head">
-            <div class="stack" style="gap: 4px;">
-              <h2 id="qbank-editor-title" class="qbank-card__title">Tạo câu hỏi mới</h2>
-              <p id="qbank-editor-sub" class="qbank-summary__meta">Nhập đầy đủ nội dung câu hỏi, 4 phương án A–D, chọn đáp án đúng và giải thích.</p>
+        <section id="qbank-editor-card" class="card" aria-labelledby="qbank-editor-title" hidden>
+          <div class="card-body d-flex flex-column gap-3">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+              <div>
+                <h2 id="qbank-editor-title" class="h4 mb-1">Tạo câu hỏi mới</h2>
+                <p id="qbank-editor-sub" class="text-body-secondary small mb-0">Nhập đầy đủ nội dung câu hỏi, 4 phương án A–D, chọn đáp án đúng và giải thích.</p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="qbank-editor-close" aria-label="Đóng biểu mẫu">Đóng ×</button>
             </div>
-            <button type="button" class="btn btn--ghost btn--sm" id="qbank-editor-close" aria-label="Đóng biểu mẫu">Đóng ×</button>
-          </div>
 
-          <div class="qbank-grid2">
-            <div class="field">
-              <label class="field__label" for="qbank-edit-chapter">Thuộc chương học</label>
-              <div class="select-field">
-                <select class="field__input" id="qbank-edit-chapter">
+            <div class="row g-3">
+              <div class="col-12 col-md-6">
+                <label class="form-label" for="qbank-edit-chapter">Thuộc chương học</label>
+                <select class="form-select" id="qbank-edit-chapter">
                   <option value="ch1">Chương 1 • Tin học văn phòng</option>
                   <option value="ch2">Chương 2 • Hệ điều hành &amp; Máy tính</option>
                   <option value="ch3">Chương 3 • Mạng máy tính &amp; Internet</option>
@@ -142,61 +145,57 @@
                   <option value="ch5">Chương 5 • Tư duy thuật toán</option>
                 </select>
               </div>
-            </div>
-            <div class="field">
-              <label class="field__label" for="qbank-edit-topic">Thuộc bài học (Chủ đề con)</label>
-              <div class="select-field">
-                <select class="field__input" id="qbank-edit-topic"></select>
+              <div class="col-12 col-md-6">
+                <label class="form-label" for="qbank-edit-topic">Thuộc bài học (Chủ đề con)</label>
+                <select class="form-select" id="qbank-edit-topic"></select>
               </div>
             </div>
-          </div>
 
-          <div class="field">
-            <label class="field__label" for="qbank-question">Câu hỏi bắt buộc</label>
-            <input class="field__input" id="qbank-question" name="question" type="text" placeholder="Nhập nội dung câu hỏi..." required>
-          </div>
+            <div>
+              <label class="form-label" for="qbank-question">Câu hỏi bắt buộc</label>
+              <input class="form-control" id="qbank-question" name="question" type="text" placeholder="Nhập nội dung câu hỏi..." required>
+            </div>
 
-          <div class="qbank-options">
-            <div class="field">
-              <label class="field__label" for="qbank-opt-a">Đáp án A</label>
-              <input class="field__input" id="qbank-opt-a" name="option-a" type="text" placeholder="Nhập phương án A" required>
+            <div class="row g-3">
+              <div class="col-12 col-md-6">
+                <label class="form-label" for="qbank-opt-a">Đáp án A</label>
+                <input class="form-control" id="qbank-opt-a" name="option-a" type="text" placeholder="Nhập phương án A" required>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label" for="qbank-opt-b">Đáp án B</label>
+                <input class="form-control" id="qbank-opt-b" name="option-b" type="text" placeholder="Nhập phương án B" required>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label" for="qbank-opt-c">Đáp án C</label>
+                <input class="form-control" id="qbank-opt-c" name="option-c" type="text" placeholder="Nhập phương án C" required>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label" for="qbank-opt-d">Đáp án D</label>
+                <input class="form-control" id="qbank-opt-d" name="option-d" type="text" placeholder="Nhập phương án D" required>
+              </div>
             </div>
-            <div class="field">
-              <label class="field__label" for="qbank-opt-b">Đáp án B</label>
-              <input class="field__input" id="qbank-opt-b" name="option-b" type="text" placeholder="Nhập phương án B" required>
-            </div>
-            <div class="field">
-              <label class="field__label" for="qbank-opt-c">Đáp án C</label>
-              <input class="field__input" id="qbank-opt-c" name="option-c" type="text" placeholder="Nhập phương án C" required>
-            </div>
-            <div class="field">
-              <label class="field__label" for="qbank-opt-d">Đáp án D</label>
-              <input class="field__input" id="qbank-opt-d" name="option-d" type="text" placeholder="Nhập phương án D" required>
-            </div>
-          </div>
 
-          <div class="field">
-            <label class="field__label" for="qbank-correct">Đáp án đúng</label>
-            <div class="select-field">
-              <select class="field__input" id="qbank-correct" name="correct">
+            <div>
+              <label class="form-label" for="qbank-correct">Đáp án đúng</label>
+              <select class="form-select" id="qbank-correct" name="correct">
                 <option value="A">A</option>
                 <option value="B">B</option>
                 <option value="C">C</option>
                 <option value="D">D</option>
               </select>
             </div>
-          </div>
 
-          <div class="field">
-            <label class="field__label" for="qbank-explain">Giải thích bắt buộc</label>
-            <input class="field__input" id="qbank-explain" name="explain" type="text" placeholder="Giải thích ngắn gọn vì sao đáp án đúng..." required>
-          </div>
+            <div>
+              <label class="form-label" for="qbank-explain">Giải thích bắt buộc</label>
+              <input class="form-control" id="qbank-explain" name="explain" type="text" placeholder="Giải thích ngắn gọn vì sao đáp án đúng..." required>
+            </div>
 
-          <p class="qbank-hint">Điều kiện lưu: nội dung câu hỏi, đủ 4 phương án A–D, đúng 1 đáp án và có giải thích.</p>
+            <p class="form-text text-body-tertiary my-0">Điều kiện lưu: nội dung câu hỏi, đủ 4 phương án A–D, đúng 1 đáp án và có giải thích.</p>
 
-          <div class="qbank-actions">
-            <button type="button" class="btn btn--secondary" id="qbank-btn-cancel">Hủy</button>
-            <button type="button" class="btn btn--primary" id="qbank-btn-save">Lưu câu hỏi</button>
+            <div class="d-flex flex-wrap justify-content-end gap-2">
+              <button type="button" class="btn btn-secondary" id="qbank-btn-cancel">Hủy</button>
+              <button type="button" class="btn btn-primary" id="qbank-btn-save">Lưu câu hỏi</button>
+            </div>
           </div>
         </section>
       </div>

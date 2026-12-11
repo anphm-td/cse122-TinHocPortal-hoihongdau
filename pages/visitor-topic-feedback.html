@@ -10,12 +10,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
-  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../vendor/bootstrap/5.3.9/bootstrap.scoped.min.css">
+  <link rel="stylesheet" href="../css/bs-bridge.css">
+  <script src="../js/theme.js?v=20261211"></script>
   <script src="../js/icons.js" defer></script>
   <script src="../js/store.js" defer></script>
   <script src="../js/deep-cs.js" defer></script>
-  <script src="../js/auth.js" defer></script>
-  <script src="../js/app-portal.js" defer></script>
+  <script src="../vendor/bootstrap/5.3.9/bootstrap.bundle.min.js" defer></script>
+  <script src="../js/auth.js?v=20261211" defer></script>
+  <script src="../js/app-portal.js?v=20261211" defer></script>
 </head>
 <body data-role="guest" data-page="visitor-feedback">
 
@@ -38,66 +41,74 @@
     </div>
   </header>
 
-  <main>
-    <section class="container stack" style="gap: var(--sp-5); padding-block: var(--sp-7);">
-      <!-- D12 • visitor_topic_feedback -->
-      <div class="stack" style="gap: var(--sp-2);">
-        <p class="page-head__eyebrow">Cùng xây dựng học liệu</p>
-        <h1 class="title-xl">Bạn muốn bổ sung chủ đề nào?</h1>
-        <p class="page-sub">Chia sẻ nhu cầu học tập. Góp ý được gửi tới đội ngũ giảng viên để xem xét.</p>
+  <main class="bs">
+    <section class="container d-flex flex-column gap-4 py-5">
+      <!-- D12 • visitor_topic_feedback — vùng Bootstrap (.bs) -->
+      <div>
+        <p class="page-head__eyebrow mb-2">Cùng xây dựng học liệu</p>
+        <h1 class="h1 mb-2">Bạn muốn bổ sung chủ đề nào?</h1>
+        <p class="text-body-secondary mb-0">Chia sẻ nhu cầu học tập. Góp ý được gửi tới đội ngũ giảng viên để xem xét.</p>
       </div>
 
-      <div class="feedback-layout">
-        <form class="card stack" style="gap: var(--sp-5); padding: var(--sp-6);" action="#" method="post">
-          <div class="alert alert--success" role="status">
-            <p class="alert__title">Đã gửi góp ý trước đó</p>
-            <p class="alert__desc">Cảm ơn bạn! Chủ đề “Tạo biểu mẫu nhập liệu” đã được ghi nhận.</p>
-          </div>
+      <div class="row g-4 align-items-start">
+        <div class="col-12 col-lg-7">
+          <div class="card">
+            <form class="card-body d-flex flex-column gap-3" action="#" method="post">
+              <div class="alert alert-success mb-0" role="status">
+                <p class="alert-heading alert__title">Đã gửi góp ý trước đó</p>
+                <p class="alert-text alert__desc">Cảm ơn bạn! Chủ đề “Tạo biểu mẫu nhập liệu” đã được ghi nhận.</p>
+              </div>
 
-          <div class="field">
-            <label class="field__label" for="fb-name">Họ và tên</label>
-            <input class="field__input" type="text" id="fb-name" name="name" value="Nguyễn Minh An" autocomplete="name" required>
-          </div>
+              <div>
+                <label class="form-label" for="fb-name">Họ và tên</label>
+                <input class="form-control" type="text" id="fb-name" name="name" value="Nguyễn Minh An" autocomplete="name" required>
+              </div>
 
-          <div class="field">
-            <label class="field__label" for="fb-email">Email liên hệ</label>
-            <input class="field__input" type="email" id="fb-email" name="email" value="minhan@example.com" autocomplete="email" required>
-          </div>
+              <div>
+                <label class="form-label" for="fb-email">Email liên hệ</label>
+                <input class="form-control" type="email" id="fb-email" name="email" value="minhan@example.com" autocomplete="email" required>
+              </div>
 
-          <div class="field">
-            <label class="field__label" for="fb-topic">Chủ đề đề xuất</label>
-            <input class="field__input" type="text" id="fb-topic" name="topic" value="Tạo biểu đồ động trong Excel" required>
-          </div>
+              <div>
+                <label class="form-label" for="fb-topic">Chủ đề đề xuất</label>
+                <input class="form-control" type="text" id="fb-topic" name="topic" value="Tạo biểu đồ động trong Excel" required>
+              </div>
 
-          <div class="field">
-            <label class="field__label" for="fb-reason">Lý do cần học</label>
-            <textarea class="field__input" id="fb-reason" name="reason" maxlength="500" required>Em muốn trình bày dữ liệu thay đổi theo bộ lọc cho bài tập nhóm.</textarea>
-            <p class="field__hint">Tối đa 500 ký tự.</p>
-          </div>
+              <div>
+                <label class="form-label" for="fb-reason">Lý do cần học</label>
+                <textarea class="form-control" id="fb-reason" name="reason" rows="4" maxlength="500" required>Em muốn trình bày dữ liệu thay đổi theo bộ lọc cho bài tập nhóm.</textarea>
+                <p class="form-text text-body-tertiary mt-1 mb-0">Tối đa 500 ký tự.</p>
+              </div>
 
-          <button class="btn btn--primary w-full" type="submit">Gửi góp ý</button>
-        </form>
-
-        <aside class="card stack" style="gap: var(--sp-4); padding: var(--sp-6);" aria-labelledby="sent-title">
-          <div class="section-heading">
-            <h2 id="sent-title" class="section-heading__title">Góp ý đã gửi</h2>
-            <p class="section-heading__desc">Theo dõi trạng thái các đề xuất của bạn.</p>
+              <button class="btn btn-primary w-100" type="submit">Gửi góp ý</button>
+            </form>
           </div>
-          <div class="stack" style="gap: var(--sp-3);">
-            <div class="suggest-item">
-              <span class="suggest-item__title">Biểu mẫu nhập liệu</span>
-              <span class="badge badge--warning">Đang xem xét</span>
+        </div>
+
+        <div class="col-12 col-lg-5">
+          <aside class="card" aria-labelledby="sent-title">
+            <div class="card-body d-flex flex-column gap-3">
+              <div>
+                <h2 id="sent-title" class="h4 mb-1">Góp ý đã gửi</h2>
+                <p class="text-body-secondary small mb-0">Theo dõi trạng thái các đề xuất của bạn.</p>
+              </div>
+              <div class="stack d-flex flex-column gap-2">
+                <div class="suggest-item">
+                  <span class="suggest-item__title">Biểu mẫu nhập liệu</span>
+                  <span class="badge badge-warning">Đang xem xét</span>
+                </div>
+                <div class="suggest-item">
+                  <span class="suggest-item__title">Căn chỉnh slide chuyên nghiệp</span>
+                  <span class="badge badge-teal">Đã ghi nhận</span>
+                </div>
+                <div class="suggest-item">
+                  <span class="suggest-item__title">Tìm kiếm nâng cao trong Word</span>
+                  <span class="badge badge-info">Đã gửi</span>
+                </div>
+              </div>
             </div>
-            <div class="suggest-item">
-              <span class="suggest-item__title">Căn chỉnh slide chuyên nghiệp</span>
-              <span class="badge badge--teal">Đã ghi nhận</span>
-            </div>
-            <div class="suggest-item">
-              <span class="suggest-item__title">Tìm kiếm nâng cao trong Word</span>
-              <span class="badge badge--info">Đã gửi</span>
-            </div>
-          </div>
-        </aside>
+          </aside>
+        </div>
       </div>
     </section>
   </main>

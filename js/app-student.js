@@ -2318,16 +2318,16 @@
       banner.hidden = false;
       banner.innerHTML =
         '<article class="card stack" style="gap: var(--sp-3); border-color: var(--c-border-sky);">' +
-          '<div class="row" style="justify-content:space-between; align-items:flex-start; gap:var(--sp-3); flex-wrap:wrap;">' +
-            '<div class="stack" style="gap:4px; min-width:0; flex:1;">' +
-              '<div class="row" style="gap:8px; align-items:center; flex-wrap:wrap;">' +
+          '<div class="d-flex justify-content-between align-items-start flex-wrap" style="gap:var(--sp-3);">' +
+            '<div class="stack" style="gap:4px; flex:1 1 260px; min-width:min(260px, 100%);">' +
+              '<div class="d-flex align-items-center flex-wrap" style="gap:8px;">' +
                 '<span class="badge badge--teal">LỘ TRÌNH CÁ NHÂN ĐANG ÁP DỤNG</span>' +
                 '<span class="mono text-secondary" style="font-size:var(--fs-xs);">Tiến độ: ' + doneStations + "/" + sr.order.length + " trạm</span>" +
               "</div>" +
               '<h3 style="font-size:var(--fs-base);">' + esc(goalLabel) + "</h3>" +
               '<p class="text-secondary" style="font-size:var(--fs-xs); line-height:1.5;">' + esc(nextSessionText) + "</p>" +
             "</div>" +
-            '<div class="row" style="gap:var(--sp-2); flex-wrap:wrap;">' +
+            '<div class="d-flex flex-wrap" style="gap:var(--sp-2);">' +
               '<button type="button" class="btn btn--sm ' + (focusOn ? "btn--primary" : "btn--secondary") + '" data-crb-focus="1" aria-pressed="' + (focusOn ? "true" : "false") + '">' +
                 (focusOn ? "Chế độ tập trung: Bật" : "Bật chế độ tập trung") +
               "</button>" +
@@ -2383,7 +2383,7 @@
       var firstTitle = cleanLearnerText(hazeItems[0].lessonTitle || hazeItems[0].lessonId);
       banner.hidden = false;
       banner.innerHTML =
-        '<article class="card row" style="justify-content:space-between; align-items:center; gap:var(--sp-3); flex-wrap:wrap; border-color: rgba(245, 158, 11, 0.45);">' +
+        '<article class="card d-flex flex-row justify-content-between align-items-center flex-wrap p-3" style="gap:var(--sp-3); border-color: rgba(245, 158, 11, 0.45);">' +
           '<div class="stack" style="gap:3px; min-width:0; flex:1;">' +
             '<span class="badge badge--warning">' + (isOcean ? "SƯƠNG MÙ PHÙ SA • ĐẾN HẠN ÔN TẬP" : "KIẾN THỨC CẦN CỦNG CỐ") + "</span>" +
             '<p style="font-size:var(--fs-sm); font-weight:600; margin-top:2px;">Có ' + hazeItems.length + " bài học đã giảm độ ghi nhớ (ưu tiên: " + esc(firstTitle) + ")</p>" +
@@ -3148,7 +3148,7 @@
       }
       touchCardEl.hidden = false;
       touchCardEl.innerHTML =
-        '<div class="row" style="justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">' +
+        '<div class="d-flex justify-content-between align-items-center flex-wrap" style="gap:8px;">' +
           '<span class="badge badge--info">1. TÌNH HUỐNG MỞ ĐẦU</span>' +
           '<span class="text-muted" style="font-size:var(--fs-2xs);">Đọc nhanh tình huống trước khi vào nội dung chính</span>' +
         "</div>" +
@@ -3197,7 +3197,7 @@
         "</div>" +
         '<div class="socratic-drawer__list">' + stepsHtml + "</div>" +
         '<div class="socratic-drawer__actions">' +
-          '<div class="row" style="gap:8px; flex-wrap:wrap;">' +
+          '<div class="d-flex flex-wrap" style="gap:8px;">' +
             '<button type="button" class="btn btn--secondary btn--sm" data-socratic-reveal="1"' + (socraticStepCount >= steps.length ? " disabled" : "") + ">" + esc(hintBtnLabel) + "</button>" +
             (socraticStepCount > 0 ? '<button type="button" class="btn btn--secondary btn--sm" data-socratic-reset="1">Thu gọn gợi ý</button>' : "") +
           "</div>" +
@@ -3256,7 +3256,7 @@
           '<p class="alert__title">4. Chốt ý chính</p>' +
           '<p class="alert__text">' + esc(data.anchorSummary) + "</p>" +
         "</div>" +
-        '<div class="row" style="justify-content:space-between; align-items:center; gap:var(--sp-3); flex-wrap:wrap;">' +
+        '<div class="d-flex justify-content-between align-items-center flex-wrap" style="gap:var(--sp-3);">' +
           '<span class="text-secondary" style="font-size:var(--fs-xs);">' + esc(readyNote) + "</span>" +
           '<button type="button" class="btn btn--sm ' + (isDone ? "btn--secondary" : "btn--primary") + '" data-anchor-complete="1"' + (isDone ? " disabled" : "") + ">" +
             (isDone ? "Đã hoàn thành bài học" : "Chốt ý chính & Hoàn thành bài") +
@@ -3486,12 +3486,12 @@
           reflectionHtml =
             '<div class="stack" style="gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--c-border);">' +
               '<p style="font-size:var(--fs-xs); font-weight:600;">Mình vừa nhầm ở điểm nào? (Lưu nhanh vào Nhật ký ôn tập)</p>' +
-              '<div class="row" style="gap:6px; flex-wrap:wrap;">' +
+              '<div class="d-flex flex-wrap" style="gap:6px;">' +
                 chips.map(function (chTxt, ci) {
                   return '<button type="button" class="btn btn--secondary btn--sm" data-refl-chip="' + ci + '">' + esc(chTxt) + "</button>";
                 }).join("") +
               "</div>" +
-              '<div class="row" style="gap:6px; flex-wrap:wrap;">' +
+              '<div class="d-flex flex-wrap" style="gap:6px;">' +
                 '<input type="text" class="field__input" style="flex:1; min-width:200px; height:34px; font-size:var(--fs-xs);" id="cr-reflection-input" placeholder="Ghi nhanh 1 dòng lý do..." value="' + esc(reflectionText) + '">' +
                 '<button type="button" class="btn btn--primary btn--sm" data-refl-save="1">' + (reflectionSaved ? "Đã lưu ghi chú" : "Lưu ghi chú") + "</button>" +
               "</div>" +
@@ -3530,7 +3530,7 @@
               '<span class="cr-conf-group__label">Mức tự tin (1–5):</span>' +
               '<div class="cr-conf-pills">' + confHtml + "</div>" +
             "</div>" +
-            '<div class="row" style="gap:8px;">' +
+            '<div class="d-flex" style="gap:8px;">' +
               (predictResult
                 ? '<button type="button" class="btn btn--secondary btn--sm" data-cr-retry="1">Thử lại</button>'
                 : '<button type="button" class="btn btn--primary btn--sm" data-cr-submit="1"' + (!canSubmitPredict ? " disabled" : "") + ">Kiểm tra</button>") +
@@ -3968,7 +3968,7 @@
         if (!isAccessible) {
           return (
             '<section class="chapter-card chapter-card--locked">' +
-              '<div class="row" style="justify-content:space-between; align-items:center; gap:var(--sp-3); flex-wrap:wrap;">' +
+              '<div class="d-flex justify-content-between align-items-center flex-wrap" style="gap:var(--sp-3);">' +
                 '<div class="stack" style="gap:4px;">' +
                   '<h2 class="chapter-card__title">' + esc(heading) + "</h2>" +
                   '<p class="chapter-card__desc">Chưa mở • Hoàn thành chương trước hoặc làm bài miễn trừ 3 phút (' + chLessons.length + " bài giảng).</p>" +
@@ -3997,7 +3997,7 @@
 
         return (
           '<section class="chapter-card">' +
-            '<div class="row" style="justify-content:space-between; align-items:center; gap:var(--sp-2); flex-wrap:wrap;">' +
+            '<div class="d-flex justify-content-between align-items-center flex-wrap" style="gap:var(--sp-2);">' +
               '<h2 class="chapter-card__title">' + esc(heading) + "</h2>" +
               (st.status === "exempted" ? '<span class="badge badge--teal">Miễn trừ</span>' : "") +
             "</div>" +
@@ -4151,7 +4151,7 @@
     var officeTabs = work.querySelectorAll(".office__tabs span");
     var officeChips = work.querySelectorAll(".office__chip");
     var doneAlert = work.querySelector(".alert--success");
-    var saveBtn = panel.querySelector(".practice-actions a.btn--secondary, .practice-actions button.btn--secondary");
+    var saveBtn = panel.querySelector(".practice-actions a.btn-secondary, .practice-actions button.btn-secondary, .practice-actions a.btn--secondary, .practice-actions button.btn--secondary");
     var submitConfirmLink = document.querySelector('#state-confirm a[href*="student-submission-result"]');
     var confirmTitle = document.getElementById("confirm-title");
     var confirmList = document.querySelector(".confirm-summary__list");
@@ -5400,7 +5400,7 @@
         var eyebrow = resState.querySelector(".page-head__eyebrow");
         var h1 = resState.querySelector(".page-title");
         var sub = resState.querySelector(".page-sub");
-        var cards = resState.querySelectorAll(".grid--3 .card");
+        var cards = resState.querySelectorAll(".quiz-result-grid .card, .grid--3 .card");
         var reviewPanel = resState.querySelector(".state-panel");
 
         if (eyebrow) eyebrow.textContent = "Kết quả kiểm tra • Lần " + String(attemptNo).padStart(2, "0");
@@ -5546,7 +5546,7 @@
       }
     });
 
-    var retryBtn = document.querySelector('#state-result a.btn--primary[href="#"]');
+    var retryBtn = document.querySelector('#state-result a.btn-primary[href="#"], #state-result a.btn--primary[href="#"]');
     if (retryBtn) {
       retryBtn.addEventListener("click", function (e) {
         e.preventDefault();
