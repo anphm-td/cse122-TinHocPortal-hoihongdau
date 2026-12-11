@@ -749,10 +749,27 @@
     return base;
   }
 
+  function getActiveStorageKey() {
+    try {
+      var session = (global.THPAuth && typeof global.THPAuth.getSession === "function")
+        ? global.THPAuth.getSession()
+        : null;
+      if (!session) {
+        var raw = (global.sessionStorage && global.sessionStorage.getItem("thp_session_v2")) ||
+                  (global.localStorage && global.localStorage.getItem("thp_session_v2"));
+        if (raw) session = JSON.parse(raw);
+      }
+      if (session && session.role === "student" && session.id && session.id !== "sv-01") {
+        return STORAGE_KEY + "__" + String(session.id);
+      }
+    } catch (e) {}
+    return STORAGE_KEY;
+  }
+
   function getState() {
     try {
       if (global.localStorage) {
-        var raw = global.localStorage.getItem(STORAGE_KEY);
+        var raw = global.localStorage.getItem(getActiveStorageKey());
         if (raw) return normalizeState(JSON.parse(raw));
       }
     } catch (e) {}
@@ -763,7 +780,7 @@
     var normalized = normalizeState(state);
     try {
       if (global.localStorage) {
-        global.localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
+        global.localStorage.setItem(getActiveStorageKey(), JSON.stringify(normalized));
       }
     } catch (e) {}
     return normalized;

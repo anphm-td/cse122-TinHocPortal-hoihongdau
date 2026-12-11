@@ -55,6 +55,7 @@
       classSearch: "",
       classStatusFilter: "all",
       classGridExpanded: true,
+      reqScopeAll: false,
       statusFilter: "all",
       sortBy: "code",
       query: "",
@@ -74,6 +75,20 @@
     var editActiveClassBtn = document.getElementById("btn-edit-active-class");
     var deleteActiveClassBtn = document.getElementById("btn-delete-active-class");
     var topbarActiveClass = document.getElementById("topbar-active-class");
+
+    /* --- Thanh mã tham gia lớp & Khối duyệt yêu cầu --- */
+    var inviteBar = document.getElementById("class-invite-bar");
+    var joinCodeVal = document.getElementById("class-join-code-val");
+    var copyJoinCodeBtn = document.getElementById("btn-copy-join-code");
+    var regenJoinCodeBtn = document.getElementById("btn-regen-join-code");
+    var joinModeSelect = document.getElementById("class-join-mode-select");
+    var toggleJoinOpenBtn = document.getElementById("btn-toggle-join-open");
+    var joinReqPanel = document.getElementById("class-join-requests-panel");
+    var joinReqTitle = document.getElementById("join-req-title");
+    var joinReqCountBadge = document.getElementById("join-req-count-badge");
+    var joinReqList = document.getElementById("join-req-list");
+    var toggleReqScopeBtn = document.getElementById("btn-toggle-req-scope");
+    var approveAllReqsBtn = document.getElementById("btn-approve-all-reqs");
 
     /* --- Modal Xóa lớp --- */
     var delClassModal = document.getElementById("class-delete-modal");
@@ -95,6 +110,10 @@
     var clsScheduleInput = document.getElementById("cls-schedule");
     var clsRoomInput = document.getElementById("cls-room");
     var clsStatusSelect = document.getElementById("cls-status");
+    var clsJoinModeSelect = document.getElementById("cls-join-mode");
+    var clsJoinCodeInput = document.getElementById("cls-join-code");
+    var clsJoinOpenSelect = document.getElementById("cls-join-open");
+    var modalRegenCodeBtn = document.getElementById("btn-modal-regen-code");
 
     /* --- Điều khiển danh sách sinh viên --- */
     var searchInput = document.getElementById("student-search");
@@ -218,12 +237,17 @@
           } else {
             cardsHtml = visibleClasses.map(function (c) {
               var m = classMetrics(c.code, allStudents);
+              var pendingJoinCount = (S && S.getJoinRequests)
+                ? S.getJoinRequests(c.code).filter(function (r) { return r && r.status === "pending"; }).length
+                : 0;
               var isSel = state.classFilter === c.code;
               var stBadge = c.status === "archived"
                 ? '<span class="badge badge--neutral">Lưu trữ</span>'
-                : m.pending > 0
-                  ? '<span class="badge badge--warning">' + m.pending + ' chờ chấm</span>'
-                  : '<span class="badge badge--success">Đang dạy</span>';
+                : pendingJoinCount > 0
+                  ? '<span class="badge badge--warning">' + pendingJoinCount + ' xin vào lớp</span>'
+                  : m.pending > 0
+                    ? '<span class="badge badge--warning">' + m.pending + ' chờ chấm</span>'
+                    : '<span class="badge badge--success">Đang dạy</span>';
               return (
                 '<button type="button" class="class-mini-card' + (isSel ? " class-mini-card--active" : "") + '" role="option" aria-selected="' + (isSel ? "true" : "false") + '" data-pick-class="' + esc(c.code) + '">' +
                   '<div class="class-mini-card__top">' +
@@ -233,7 +257,7 @@
                   '<p class="class-mini-card__meta">' + esc([c.schedule, c.room].filter(Boolean).join(" • ") || c.name) + "</p>" +
                   '<div class="class-mini-card__stats">' +
                     '<span><strong>' + m.count + '</strong> SV</span>' +
-                    '<span><strong>' + m.support + '</strong> hỗ trợ</span>' +
+                    '<span class="mono">Mã <strong>' + esc(c.joinCode || "—") + '</strong></span>' +
                     '<span>TB <strong>' + m.avg + '</strong></span>' +
                   "</div>" +
                 "</button>"
@@ -259,6 +283,100 @@
           activeBar.hidden = true;
         }
       }
+
+      renderInviteBar(activeCls);
+      renderJoinRequests(activeCls);
+    }
+
+    function renderInviteBar(activeCls) {
+      if (!inviteBar) return;
+      if (!activeCls) {
+        inviteBar.hidden = true;
+        return;
+      }
+      inviteBar.hidden = false;
+      var isArchived = activeCls.status === "archived";
+      var isOpen = !isArchived && activeCls.joinOpen !== false;
+      if (joinCodeVal) joinCodeVal.textContent = activeCls.joinCode || "—";
+      if (joinModeSelect) {
+        joinModeSelect.value = activeCls.joinMode === "approval" ? "approval" : "auto";
+        joinModeSelect.disabled = isArchived;
+      }
+      if (toggleJoinOpenBtn) {
+        toggleJoinOpenBtn.disabled = isArchived;
+        toggleJoinOpenBtn.textContent = isArchived
+          ? "Lớp đã lưu trữ"
+          : (isOpen ? "Đang mở tham gia" : "Đang khóa tham gia");
+        toggleJoinOpenBtn.classList.toggle("is-join-open", isOpen);
+        toggleJoinOpenBtn.classList.toggle("is-join-closed", !isOpen);
+      }
+      if (regenJoinCodeBtn) regenJoinCodeBtn.disabled = isArchived;
+    }
+
+    function renderJoinRequests(activeCls) {
+      if (!joinReqPanel || !joinReqList || !S || typeof S.getJoinRequests !== "function") return;
+      var allPending = S.getJoinRequests("all").filter(function (r) { return r && r.status === "pending"; });
+      if (!allPending.length) {
+        joinReqPanel.hidden = true;
+        return;
+      }
+
+      var activeCode = activeCls ? activeCls.code : "";
+      var classPending = activeCode
+        ? allPending.filter(function (r) { return String(r.classCode || "").toUpperCase() === String(activeCode).toUpperCase(); })
+        : allPending;
+
+      var showingAll = state.reqScopeAll || classPending.length === 0;
+      var visible = showingAll ? allPending : classPending;
+
+      joinReqPanel.hidden = false;
+      if (joinReqTitle) {
+        joinReqTitle.textContent = showingAll
+          ? "Yêu cầu tham gia lớp chờ duyệt (Tất cả các lớp)"
+          : ("Yêu cầu tham gia lớp " + activeCode + " chờ duyệt");
+      }
+      if (joinReqCountBadge) {
+        joinReqCountBadge.textContent = visible.length + " chờ duyệt";
+      }
+      if (toggleReqScopeBtn) {
+        if (classPending.length === 0 || allPending.length === classPending.length) {
+          toggleReqScopeBtn.hidden = true;
+        } else {
+          toggleReqScopeBtn.hidden = false;
+          toggleReqScopeBtn.textContent = state.reqScopeAll
+            ? ("Chỉ xem lớp " + activeCode + " (" + classPending.length + ")")
+            : ("Xem tất cả các lớp (" + allPending.length + ")");
+        }
+      }
+      if (approveAllReqsBtn) {
+        approveAllReqsBtn.hidden = visible.length < 2;
+        approveAllReqsBtn.textContent = "Duyệt tất cả (" + visible.length + ")";
+      }
+
+      joinReqList.innerHTML = visible.map(function (req) {
+        var fromLabel = req.currentUnit && req.currentUnit !== "Chưa phân lớp"
+          ? ("Đang ở " + req.currentUnit)
+          : "Chưa phân lớp";
+        return (
+          '<div class="join-req-item">' +
+            '<div class="join-req-item__left">' +
+              '<span class="student-cell__avatar" aria-hidden="true">' + esc(initialOf(req.studentName)) + '</span>' +
+              '<div class="join-req-item__info">' +
+                '<div class="join-req-item__title">' +
+                  '<strong>' + esc(req.studentName) + '</strong>' +
+                  '<span class="mono join-req-item__code">' + esc(req.studentCode || "SV") + '</span>' +
+                  '<span class="badge badge--info mono">→ ' + esc(req.classCode) + '</span>' +
+                '</div>' +
+                '<p class="join-req-item__meta">' + esc(req.studentEmail) + ' • ' + esc(fromLabel) + ' • Gửi lúc ' + esc(req.createdAt || "") + '</p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="join-req-item__actions">' +
+              '<button type="button" class="btn btn--primary btn--sm" data-approve-req="' + esc(req.id) + '">Chấp nhận</button>' +
+              '<button type="button" class="btn btn--danger btn--sm" data-reject-req="' + esc(req.id) + '">Từ chối</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join("");
     }
 
     function updateStats(classStudents, activeCls) {
@@ -421,6 +539,9 @@
         if (clsScheduleInput) clsScheduleInput.value = editingClass.schedule || "";
         if (clsRoomInput) clsRoomInput.value = editingClass.room || "";
         if (clsStatusSelect) clsStatusSelect.value = editingClass.status || "active";
+        if (clsJoinModeSelect) clsJoinModeSelect.value = editingClass.joinMode === "approval" ? "approval" : "auto";
+        if (clsJoinCodeInput) clsJoinCodeInput.value = editingClass.joinCode || (S && S.generateJoinCode ? S.generateJoinCode(getClasses()) : "THP-NEW1");
+        if (clsJoinOpenSelect) clsJoinOpenSelect.value = editingClass.joinOpen === false ? "closed" : "open";
       } else {
         if (classModalHeading) classModalHeading.textContent = "Tạo lớp học phần mới";
         if (editClassIdInput) editClassIdInput.value = "";
@@ -430,6 +551,9 @@
         if (clsScheduleInput) clsScheduleInput.value = "";
         if (clsRoomInput) clsRoomInput.value = "";
         if (clsStatusSelect) clsStatusSelect.value = "active";
+        if (clsJoinModeSelect) clsJoinModeSelect.value = "auto";
+        if (clsJoinCodeInput) clsJoinCodeInput.value = (S && S.generateJoinCode) ? S.generateJoinCode(getClasses()) : "THP-NEW1";
+        if (clsJoinOpenSelect) clsJoinOpenSelect.value = "open";
       }
       classModal.classList.add("is-open");
       if (clsCodeInput && !editingClass) clsCodeInput.focus();
@@ -672,6 +796,14 @@
           }
         });
 
+        // Dọn yêu cầu chờ duyệt thuộc lớp đã xóa
+        if (S && typeof S.getJoinRequests === "function") {
+          var nextReqs = S.getJoinRequests("all").filter(function (r) {
+            return !(r && String(r.classCode || "").toUpperCase() === String(target.code).toUpperCase() && r.status === "pending");
+          });
+          S.save("classJoinRequests", nextReqs);
+        }
+
         state.classFilter = remaining.length ? remaining[0].code : "";
         state.page = 1;
         closeDeleteClassModal();
@@ -702,6 +834,9 @@
         var schedule = (clsScheduleInput ? clsScheduleInput.value : "").trim();
         var room = (clsRoomInput ? clsRoomInput.value : "").trim();
         var status = clsStatusSelect ? clsStatusSelect.value : "active";
+        var joinMode = clsJoinModeSelect && clsJoinModeSelect.value === "approval" ? "approval" : "auto";
+        var joinOpen = status === "archived" ? false : !(clsJoinOpenSelect && clsJoinOpenSelect.value === "closed");
+        var joinCode = (clsJoinCodeInput ? clsJoinCodeInput.value : "").trim().toUpperCase();
 
         if (!code || !name) {
           if (classFormError) {
@@ -712,10 +847,16 @@
         }
 
         var classes = getClasses();
+        if (!joinCode) {
+          joinCode = (S && S.generateJoinCode) ? S.generateJoinCode(classes) : "THP-" + String(Date.now()).slice(-4);
+        }
         if (editId) {
           var idx = classes.findIndex(function (c) { return c.id === editId; });
           if (idx !== -1) {
-            classes[idx] = Object.assign({}, classes[idx], { name: name, term: term, schedule: schedule, room: room, status: status });
+            classes[idx] = Object.assign({}, classes[idx], {
+              name: name, term: term, schedule: schedule, room: room, status: status,
+              joinMode: joinMode, joinOpen: joinOpen, joinCode: joinCode
+            });
           }
         } else {
           if (classes.some(function (c) { return c.code.toUpperCase() === code; })) {
@@ -732,19 +873,179 @@
             schedule: schedule || "Chưa xếp lịch",
             room: room || "Đang cập nhật",
             term: term,
-            status: status
+            status: status,
+            joinCode: joinCode,
+            joinMode: joinMode,
+            joinOpen: joinOpen
           });
+          // Ghi nhận giảng viên phụ trách cho lớp mới
+          if (S && window.THPAuth && typeof window.THPAuth.getSession === "function") {
+            var sess = window.THPAuth.getSession();
+            if (sess && sess.role === "teacher") {
+              var ctMap = S.load("classTeacherMap") || {};
+              var mapKey = code.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+              ctMap[mapKey] = { className: code, teacherId: sess.id, teacherName: sess.name, teacherEmail: sess.email };
+              S.save("classTeacherMap", ctMap);
+            }
+          }
         }
 
         saveClasses(classes);
         if (S) {
           S.pushActivity("Giảng viên " + (editId ? "cập nhật" : "tạo mới") + " lớp " + code);
-          S.toast(editId ? "Đã cập nhật lớp " + code : "Đã tạo lớp mới " + code, "Danh sách lớp đã được đồng bộ.");
+          S.toast(
+            editId ? "Đã cập nhật lớp " + code : "Đã tạo lớp mới " + code,
+            "Mã tham gia: " + joinCode + " • " + (joinMode === "approval" ? "Chờ duyệt" : "Vào ngay bằng mã")
+          );
         }
         state.classFilter = code;
         state.page = 1;
         closeClassModal();
         render();
+      });
+    }
+
+    /* --- Sự kiện quản lý mã tham gia lớp & duyệt yêu cầu --- */
+    if (modalRegenCodeBtn && clsJoinCodeInput) {
+      modalRegenCodeBtn.addEventListener("click", function () {
+        if (S && S.generateJoinCode) {
+          clsJoinCodeInput.value = S.generateJoinCode(getClasses());
+        }
+      });
+    }
+
+    function updateActiveClassInvite(patch, toastTitle, toastDesc) {
+      var classes = getClasses();
+      var idx = classes.findIndex(function (c) { return c.code === state.classFilter; });
+      if (idx === -1) return null;
+      classes[idx] = Object.assign({}, classes[idx], patch);
+      saveClasses(classes);
+      render();
+      if (S && toastTitle) S.toast(toastTitle, toastDesc || "");
+      return classes[idx];
+    }
+
+    if (copyJoinCodeBtn) {
+      copyJoinCodeBtn.addEventListener("click", function () {
+        var cur = getClasses().find(function (c) { return c.code === state.classFilter; });
+        if (!cur || !cur.joinCode) return;
+        var codeText = cur.joinCode;
+        var done = function () {
+          if (S) S.toast("Đã sao chép mã tham gia", "Mã " + codeText + " của lớp " + cur.code + " đã sẵn sàng gửi sinh viên.");
+        };
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(codeText).then(done).catch(done);
+        } else {
+          try {
+            var ta = document.createElement("textarea");
+            ta.value = codeText;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          } catch (e) {}
+          done();
+        }
+      });
+    }
+
+    if (regenJoinCodeBtn) {
+      regenJoinCodeBtn.addEventListener("click", function () {
+        var classes = getClasses();
+        var cur = classes.find(function (c) { return c.code === state.classFilter; });
+        if (!cur || cur.status === "archived") return;
+        var nextCode = (S && S.generateJoinCode) ? S.generateJoinCode(classes) : "THP-" + String(Date.now()).slice(-4);
+        updateActiveClassInvite(
+          { joinCode: nextCode },
+          "Đã đổi mã tham gia lớp " + cur.code,
+          "Mã mới: " + nextCode + " (mã cũ " + cur.joinCode + " đã hết hiệu lực)."
+        );
+        if (S) S.pushActivity("Giảng viên đổi mã mời lớp " + cur.code + " sang " + nextCode);
+      });
+    }
+
+    if (joinModeSelect) {
+      joinModeSelect.addEventListener("change", function () {
+        var mode = joinModeSelect.value === "approval" ? "approval" : "auto";
+        var cur = getClasses().find(function (c) { return c.code === state.classFilter; });
+        if (!cur) return;
+        updateActiveClassInvite(
+          { joinMode: mode },
+          "Đã cập nhật chế độ duyệt lớp " + cur.code,
+          mode === "approval"
+            ? "Sinh viên nhập mã sẽ gửi yêu cầu chờ giảng viên phê duyệt."
+            : "Sinh viên nhập đúng mã sẽ vào lớp ngay lập tức."
+        );
+      });
+    }
+
+    if (toggleJoinOpenBtn) {
+      toggleJoinOpenBtn.addEventListener("click", function () {
+        var cur = getClasses().find(function (c) { return c.code === state.classFilter; });
+        if (!cur || cur.status === "archived") return;
+        var nextOpen = cur.joinOpen === false;
+        updateActiveClassInvite(
+          { joinOpen: nextOpen },
+          nextOpen ? ("Đã mở tham gia lớp " + cur.code) : ("Đã tạm khóa tham gia lớp " + cur.code),
+          nextOpen ? "Sinh viên có thể nhập mã " + cur.joinCode + " để tham gia." : "Sinh viên tạm thời không thể dùng mã để vào lớp."
+        );
+      });
+    }
+
+    if (toggleReqScopeBtn) {
+      toggleReqScopeBtn.addEventListener("click", function () {
+        state.reqScopeAll = !state.reqScopeAll;
+        render();
+      });
+    }
+
+    if (joinReqList) {
+      joinReqList.addEventListener("click", function (e) {
+        var appBtn = e.target.closest("[data-approve-req]");
+        var rejBtn = e.target.closest("[data-reject-req]");
+        if (!appBtn && !rejBtn) return;
+        var reqId = appBtn ? appBtn.getAttribute("data-approve-req") : rejBtn.getAttribute("data-reject-req");
+        var decision = appBtn ? "approved" : "rejected";
+        var sess = window.THPAuth && window.THPAuth.getSession ? window.THPAuth.getSession() : null;
+        var reviewer = (sess && sess.name) ? sess.name : "Giảng viên";
+        var res = S && S.reviewJoinRequest ? S.reviewJoinRequest(reqId, decision, reviewer) : { ok: false, message: "Thiếu dịch vụ duyệt." };
+        if (!res.ok) {
+          if (S) S.toast("Không thể xử lý yêu cầu", res.message, "error");
+          return;
+        }
+        render();
+        if (S) {
+          S.toast(
+            decision === "approved" ? "Đã duyệt sinh viên vào lớp" : "Đã từ chối yêu cầu",
+            res.request.studentName + (decision === "approved" ? (" đã được thêm vào lớp " + res.request.classCode + ".") : (" chưa được duyệt vào lớp " + res.request.classCode + ".")),
+            decision === "approved" ? "success" : "info"
+          );
+        }
+      });
+    }
+
+    if (approveAllReqsBtn) {
+      approveAllReqsBtn.addEventListener("click", function () {
+        if (!S || typeof S.getJoinRequests !== "function" || typeof S.reviewJoinRequest !== "function") return;
+        var allPending = S.getJoinRequests("all").filter(function (r) { return r && r.status === "pending"; });
+        var classPending = allPending.filter(function (r) {
+          return String(r.classCode || "").toUpperCase() === String(state.classFilter || "").toUpperCase();
+        });
+        var targets = (state.reqScopeAll || classPending.length === 0) ? allPending : classPending;
+        if (!targets.length) return;
+        var sess = window.THPAuth && window.THPAuth.getSession ? window.THPAuth.getSession() : null;
+        var reviewer = (sess && sess.name) ? sess.name : "Giảng viên";
+        var okCount = 0;
+        targets.forEach(function (req) {
+          var res = S.reviewJoinRequest(req.id, "approved", reviewer);
+          if (res.ok) okCount++;
+        });
+        render();
+        if (okCount > 0) {
+          S.toast("Đã duyệt tất cả (" + okCount + " sinh viên)", "Danh sách lớp học đã được cập nhật ngay.");
+        }
       });
     }
 

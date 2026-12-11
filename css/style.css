@@ -9013,3 +9013,264 @@ body.cr-drawer-collapsed .cr-drawer {
     top: auto;
   }
 }
+
+/* ============================================================
+   Tính năng Tham gia lớp bằng mã (Sinh viên & Giảng viên)
+   ============================================================ */
+.sdash-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+}
+.sdash-head-row .sdash-welcome {
+  margin: 0;
+}
+
+.sdash-class-card {
+  gap: var(--sp-3);
+}
+.sdash-class-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sdash-class-name {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--c-text);
+  line-height: 1.4;
+}
+.sdash-class-meta {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--c-text-secondary);
+  line-height: 1.45;
+}
+.sdash-class-reqs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sdash-req-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--c-border);
+  background: var(--c-panel);
+  font-size: 12px;
+}
+.sdash-req-pill--pending {
+  border-color: rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.1);
+}
+.sdash-req-pill--rejected {
+  border-color: rgba(239, 68, 68, 0.4);
+  background: rgba(239, 68, 68, 0.08);
+}
+.sdash-req-pill__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.sdash-req-pill__copy strong {
+  color: var(--c-text);
+  font-weight: 600;
+}
+.sdash-req-pill__copy span {
+  color: var(--c-text-secondary);
+  font-size: 11.5px;
+}
+
+.join-code-input {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 17px !important;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Giảng viên: Thanh quản lý mã tham gia lớp */
+.class-invite-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--c-panel);
+  border: 1px solid var(--c-border);
+}
+.class-invite-bar[hidden] {
+  display: none;
+}
+.class-invite-bar__code-group,
+.class-invite-bar__controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.class-invite-bar__label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--c-text-secondary);
+}
+.join-code-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 8px;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px dashed rgba(56, 189, 248, 0.55);
+  color: var(--c-accent);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.class-invite-bar__mode-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.select-field--sm {
+  min-width: 178px;
+}
+.field__input--sm {
+  height: 34px;
+  padding: 0 30px 0 10px;
+  font-size: 12.5px;
+}
+#btn-toggle-join-open.is-join-open {
+  border-color: rgba(16, 185, 129, 0.45);
+  color: #34d399;
+}
+#btn-toggle-join-open.is-join-closed {
+  border-color: rgba(245, 158, 11, 0.5);
+  color: #fbbf24;
+}
+
+/* Giảng viên: Khối duyệt yêu cầu tham gia lớp */
+.join-req-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  border-radius: 14px;
+  background: var(--c-shell);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+}
+.join-req-panel[hidden] {
+  display: none;
+}
+.join-req-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+}
+.join-req-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.join-req-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+  padding: 11px 14px;
+  border-radius: 11px;
+  background: var(--c-panel);
+  border: 1px solid var(--c-border);
+}
+.join-req-item__left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.join-req-item__info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.join-req-item__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: var(--c-text);
+}
+.join-req-item__code {
+  font-size: 12.5px;
+  color: var(--c-accent);
+  font-weight: 600;
+}
+.join-req-item__meta {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--c-text-secondary);
+}
+.join-req-item__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Light theme overrides */
+[data-theme="light"] .class-invite-bar,
+[data-theme="light"] .join-req-item {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+[data-theme="light"] .join-req-panel {
+  background: #fffbeb;
+  border-color: #fcd34d;
+}
+[data-theme="light"] .join-code-pill {
+  background: #eff6ff;
+  border-color: #60a5fa;
+  color: #1d4ed8;
+}
+[data-theme="light"] #btn-toggle-join-open.is-join-open {
+  border-color: #10b981;
+  color: #047857;
+  background: #ecfdf5;
+}
+[data-theme="light"] #btn-toggle-join-open.is-join-closed {
+  border-color: #f59e0b;
+  color: #b45309;
+  background: #fffbeb;
+}
+[data-theme="light"] .sdash-req-pill--pending {
+  background: #fffbeb;
+  border-color: #fcd34d;
+}
+[data-theme="light"] .sdash-req-pill--rejected {
+  background: #fef2f2;
+  border-color: #fca5a5;
+}
+
+@media (max-width: 680px) {
+  .class-invite-bar,
+  .join-req-item {
+    align-items: flex-start;
+  }
+  .join-req-item__actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}

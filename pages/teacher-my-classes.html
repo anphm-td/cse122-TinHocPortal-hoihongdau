@@ -7,16 +7,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/style.css?v=20261211a">
   <link rel="stylesheet" href="../css/responsive.css">
   <script src="../js/theme.js"></script>
   <script src="../js/icons.js" defer></script>
-  <script src="../js/store.js" defer></script>
+  <script src="../js/store.js?v=20261211a" defer></script>
   <script src="../js/deep-cs.js" defer></script>
-  <script src="../js/auth.js" defer></script>
+  <script src="../js/auth.js?v=20261211a" defer></script>
   <script src="../js/app-teacher.js" defer></script>
   <script src="../js/app-portal.js" defer></script>
-  <script src="../js/students.js" defer></script>
+  <script src="../js/students.js?v=20261211a" defer></script>
 </head>
 <body data-role="teacher">
 <!-- SHELL:teacher — sửa qua design/snippet-shells.html -->
@@ -119,6 +119,43 @@
               <button id="btn-delete-active-class" class="btn btn--danger btn--sm" type="button">Xóa lớp</button>
             </div>
           </div>
+
+          <!-- Thanh quản lý mã tham gia lớp (Join Code + Chế độ duyệt) -->
+          <div id="class-invite-bar" class="class-invite-bar" hidden>
+            <div class="class-invite-bar__code-group">
+              <span class="class-invite-bar__label">Mã tham gia lớp</span>
+              <span id="class-join-code-val" class="join-code-pill mono">THP-01A8</span>
+              <button id="btn-copy-join-code" class="btn btn--secondary btn--sm" type="button">Sao chép mã</button>
+              <button id="btn-regen-join-code" class="btn btn--ghost btn--sm" type="button" title="Tạo mã tham gia mới (mã cũ sẽ hết hiệu lực)">Đổi mã mới</button>
+            </div>
+            <div class="class-invite-bar__controls">
+              <label class="class-invite-bar__mode-wrap" for="class-join-mode-select">
+                <span class="class-invite-bar__label">Chế độ duyệt</span>
+                <div class="select-field select-field--sm">
+                  <select class="field__input field__input--sm" id="class-join-mode-select">
+                    <option value="auto">Vào ngay bằng mã</option>
+                    <option value="approval">Chờ giảng viên duyệt</option>
+                  </select>
+                </div>
+              </label>
+              <button id="btn-toggle-join-open" class="btn btn--secondary btn--sm" type="button">Đang mở tham gia</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Khối duyệt yêu cầu tham gia lớp của sinh viên -->
+        <section id="class-join-requests-panel" class="join-req-panel" aria-labelledby="join-req-title" hidden>
+          <div class="join-req-panel__head">
+            <div class="row" style="gap: var(--sp-2); flex-wrap: wrap; align-items: center;">
+              <h2 id="join-req-title" class="section-heading__title">Yêu cầu tham gia lớp chờ duyệt</h2>
+              <span id="join-req-count-badge" class="badge badge--warning">0 chờ duyệt</span>
+            </div>
+            <div class="row" style="gap: var(--sp-2); flex-wrap: wrap;">
+              <button id="btn-toggle-req-scope" class="btn btn--ghost btn--sm" type="button">Xem tất cả các lớp</button>
+              <button id="btn-approve-all-reqs" class="btn btn--primary btn--sm" type="button">Duyệt tất cả</button>
+            </div>
+          </div>
+          <div id="join-req-list" class="join-req-list"></div>
         </section>
 
         <!-- 4 Thống kê lớp đang chọn -->
@@ -253,13 +290,42 @@
           <input class="field__input" id="cls-room" type="text" placeholder="Ví dụ: Lab 03-A2">
         </div>
       </div>
-      <div class="field">
-        <label class="field__label" for="cls-status">Trạng thái lớp</label>
-        <div class="select-field">
-          <select class="field__input" id="cls-status">
-            <option value="active" selected>Đang giảng dạy</option>
-            <option value="archived">Lưu trữ</option>
-          </select>
+      <div class="editor-grid2">
+        <div class="field">
+          <label class="field__label" for="cls-status">Trạng thái lớp</label>
+          <div class="select-field">
+            <select class="field__input" id="cls-status">
+              <option value="active" selected>Đang giảng dạy</option>
+              <option value="archived">Lưu trữ</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field__label" for="cls-join-mode">Chế độ tham gia bằng mã</label>
+          <div class="select-field">
+            <select class="field__input" id="cls-join-mode">
+              <option value="auto" selected>Vào ngay khi nhập đúng mã</option>
+              <option value="approval">Gửi yêu cầu chờ giảng viên duyệt</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="editor-grid2">
+        <div class="field">
+          <label class="field__label" for="cls-join-code">Mã tham gia lớp</label>
+          <div class="row" style="gap: var(--sp-2);">
+            <input class="field__input mono" id="cls-join-code" type="text" readonly>
+            <button class="btn btn--secondary btn--sm" id="btn-modal-regen-code" type="button" style="flex:none;">Tạo mã mới</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field__label" for="cls-join-open">Trạng thái nhận sinh viên</label>
+          <div class="select-field">
+            <select class="field__input" id="cls-join-open">
+              <option value="open" selected>Đang mở tham gia</option>
+              <option value="closed">Tạm khóa tham gia</option>
+            </select>
+          </div>
         </div>
       </div>
       <div class="modal__actions">

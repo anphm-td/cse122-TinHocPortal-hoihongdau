@@ -357,8 +357,18 @@
     return cleanLearnerText(String(title || "").replace(/^Chương\s*\d+\s*[•:\-–—]\s*/i, "").trim() || String(title || ""));
   }
 
+  function getStudentStorageSuffix() {
+    try {
+      var s = window.THPAuth && typeof window.THPAuth.getSession === "function" ? window.THPAuth.getSession() : null;
+      if (s && s.role === "student" && s.id && s.id !== "sv-01") {
+        return "__" + String(s.id);
+      }
+    } catch (e) {}
+    return "";
+  }
+
   function getRouteGoalStorageKey() {
-    return "thp_station_route_goal_v1";
+    return "thp_station_route_goal_v1" + getStudentStorageSuffix();
   }
 
   function saveRouteGoalLabel(label) {
@@ -2577,6 +2587,175 @@
       });
     }
 
+    function initStudentClassEnrollment() {
+      var cardBody = document.getElementById("sdash-class-body");
+      var codeBadge = document.getElementById("sdash-class-code-badge");
+      var reqWrap = document.getElementById("sdash-class-requests");
+      var modal = document.getElementById("student-join-class-modal");
+      var form = document.getElementById("student-join-class-form");
+      var codeInput = document.getElementById("join-code-input");
+      var feedback = document.getElementById("join-class-feedback");
+      var openBtns = [
+        document.getElementById("btn-open-join-class"),
+        document.getElementById("btn-open-join-class-top")
+      ].filter(Boolean);
+      var closeBtns = document.querySelectorAll("[data-close-join-modal]");
+
+      if (!cardBody || !S || !window.THPAuth) return;
+
+      function getCurrentStudent() {
+        var sess = window.THPAuth.getSession ? window.THPAuth.getSession() : null;
+        if (!sess) return null;
+        return (window.THPAuth.findById && window.THPAuth.findById(sess.id)) || sess;
+      }
+
+      function renderClassCard() {
+        var user = getCurrentStudent();
+        if (!user) return;
+        var unit = (user.unit || "").trim();
+        var hasClass = unit && unit !== "Chưa phân lớp";
+        var classes = S.load("classes") || [];
+        var cls = hasClass
+          ? classes.find(function (c) { return c && String(c.code || "").toUpperCase() === unit.toUpperCase(); })
+          : null;
+        var teacher = hasClass && S.getTeacherForClass ? S.getTeacherForClass(unit) : null;
+
+        if (codeBadge) {
+          codeBadge.textContent = hasClass ? unit : "Chưa có lớp";
+          codeBadge.className = "badge mono " + (hasClass ? "badge--info" : "badge--warning");
+        }
+
+        if (hasClass) {
+          var metaLines = [];
+          if (cls && cls.schedule) metaLines.push(cls.schedule);
+          if (cls && cls.room) metaLines.push(cls.room);
+          cardBody.innerHTML =
+            '<p class="sdash-class-name">' + esc(cls ? cls.name : ("Lớp " + unit)) + "</p>" +
+            '<p class="sdash-class-meta">' +
+              '<span>GV: <strong>' + esc(teacher ? teacher.teacherName : "Trần Thu Hà") + "</strong></span>" +
+              (metaLines.length ? (" • " + esc(metaLines.join(" • "))) : "") +
+            "</p>";
+        } else {
+          cardBody.innerHTML =
+            '<p class="sdash-class-name">Bạn chưa tham gia lớp học phần nào</p>' +
+            '<p class="sdash-class-meta">Nhập mã tham gia lớp do giảng viên cấp để đồng bộ bài tập và tiến độ.</p>';
+        }
+
+        if (reqWrap && typeof S.getJoinRequests === "function") {
+          var myReqs = S.getJoinRequests("all").filter(function (r) {
+            return r && r.studentId === user.id;
+          });
+          var pendingReqs = myReqs.filter(function (r) { return r.status === "pending"; });
+          var latestReviewed = !pendingReqs.length
+            ? myReqs.find(function (r) { return r.status === "rejected"; })
+            : null;
+
+          if (pendingReqs.length) {
+            reqWrap.hidden = false;
+            reqWrap.innerHTML = pendingReqs.map(function (r) {
+              return (
+                '<div class="sdash-req-pill sdash-req-pill--pending">' +
+                  '<div class="sdash-req-pill__copy">' +
+                    '<strong>Chờ duyệt vào lớp ' + esc(r.classCode) + '</strong>' +
+                    '<span>Gửi lúc ' + esc(r.createdAt || "") + '</span>' +
+                  '</div>' +
+                  '<button type="button" class="btn btn--ghost btn--sm" data-cancel-join-req="' + esc(r.id) + '">Hủy</button>' +
+                '</div>'
+              );
+            }).join("");
+          } else if (latestReviewed) {
+            reqWrap.hidden = false;
+            reqWrap.innerHTML =
+              '<div class="sdash-req-pill sdash-req-pill--rejected">' +
+                '<div class="sdash-req-pill__copy">' +
+                  '<strong>Yêu cầu vào ' + esc(latestReviewed.classCode) + ' chưa được duyệt</strong>' +
+                  '<span>' + esc(latestReviewed.reviewedAt || "") + '</span>' +
+                '</div>' +
+              '</div>';
+          } else {
+            reqWrap.hidden = true;
+            reqWrap.innerHTML = "";
+          }
+        }
+      }
+
+      function openModal() {
+        if (!modal) return;
+        if (feedback) feedback.hidden = true;
+        if (codeInput) codeInput.value = "";
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+        if (codeInput) setTimeout(function () { codeInput.focus(); }, 30);
+      }
+
+      function closeModal() {
+        if (!modal) return;
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+      }
+
+      openBtns.forEach(function (btn) {
+        btn.addEventListener("click", openModal);
+      });
+      closeBtns.forEach(function (btn) {
+        btn.addEventListener("click", function (e) {
+          e.preventDefault();
+          closeModal();
+        });
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && modal && modal.classList.contains("is-open")) {
+          closeModal();
+        }
+      });
+
+      if (reqWrap) {
+        reqWrap.addEventListener("click", function (e) {
+          var cancelBtn = e.target.closest("[data-cancel-join-req]");
+          if (!cancelBtn) return;
+          var user = getCurrentStudent();
+          if (!user) return;
+          var reqId = cancelBtn.getAttribute("data-cancel-join-req");
+          var res = S.cancelJoinRequest(reqId, user.id);
+          if (res.ok) {
+            renderClassCard();
+            S.toast("Đã hủy yêu cầu", "Bạn đã hủy yêu cầu tham gia lớp " + res.request.classCode + ".", "info");
+          }
+        });
+      }
+
+      if (form) {
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          if (feedback) feedback.hidden = true;
+          var user = getCurrentStudent();
+          var rawCode = codeInput ? codeInput.value : "";
+          var res = S.requestJoinClass(user, rawCode);
+          if (!res.ok) {
+            if (feedback) {
+              feedback.className = "alert alert--error";
+              feedback.querySelector(".alert__title").textContent = "Không thể tham gia lớp";
+              feedback.querySelector(".alert__desc").textContent = res.message;
+              feedback.hidden = false;
+            }
+            return;
+          }
+
+          closeModal();
+          renderClassCard();
+          renderTodoRail();
+          if (res.mode === "auto") {
+            S.toast("Tham gia lớp " + res.classObj.code + " thành công", res.message, "success");
+          } else {
+            S.toast("Đã gửi yêu cầu tham gia lớp " + res.classObj.code, res.message, "info");
+          }
+        });
+      }
+
+      renderClassCard();
+    }
+
+    initStudentClassEnrollment();
     refreshAll();
     window.addEventListener("thp:modechange", function () {
       oceanViewMode = "map";
@@ -2733,7 +2912,7 @@
     var elapsedSec = 0;
 
     /* ---------- Theo dõi yêu cầu đọc bài (thời gian đọc + độ cuộn) ---------- */
-    var READ_PROG_KEY = "thp_lesson_read_progress_v1";
+    var READ_PROG_KEY = "thp_lesson_read_progress_v1" + getStudentStorageSuffix();
     var readTimer = null;
     var readSaveCounter = 0;
 

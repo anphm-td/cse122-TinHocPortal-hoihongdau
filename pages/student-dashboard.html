@@ -7,15 +7,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/style.css?v=20261211a">
   <link rel="stylesheet" href="../css/responsive.css">
   <script src="../js/theme.js"></script>
   <script src="../js/icons.js" defer></script>
-  <script src="../js/store.js" defer></script>
-  <script src="../js/deep-cs.js" defer></script>
+  <script src="../js/store.js?v=20261211b" defer></script>
+  <script src="../js/deep-cs.js?v=20261211b" defer></script>
   <script src="../js/ocean-map.js" defer></script>
-  <script src="../js/auth.js" defer></script>
-  <script src="../js/app-student.js" defer></script>
+  <script src="../js/auth.js?v=20261211b" defer></script>
+  <script src="../js/app-student.js?v=20261211b" defer></script>
   <script src="../js/app-portal.js" defer></script>
 </head>
 <body data-role="student">
@@ -108,7 +108,10 @@ Thuyết trình
 
       <!-- D13 • student_dashboard (Bố cục 1 cột tối giản kiểu Udacity) -->
       <div class="page-default stack" style="gap: var(--sp-5);">
-        <h1 class="sdash-welcome"><span class="greet sdash-greet">Chào Minh An</span></h1>
+        <div class="sdash-head-row">
+          <h1 class="sdash-welcome"><span class="greet sdash-greet">Chào Minh An</span></h1>
+          <button type="button" class="btn btn--secondary btn--sm" id="btn-open-join-class-top">+ Tham gia lớp bằng mã</button>
+        </div>
 
         <div class="sdash-layout">
           <div class="sdash-main stack" style="gap: var(--sp-6);">
@@ -211,6 +214,17 @@ Thuyết trình
               </div>
             </section>
 
+            <!-- Lớp học của tôi & Tham gia lớp bằng mã -->
+            <section id="sdash-class-card" class="yp-card sdash-class-card" aria-labelledby="sdash-class-heading">
+              <div class="yp-card__head">
+                <h2 id="sdash-class-heading" class="yp-card__title">Lớp học của tôi</h2>
+                <span id="sdash-class-code-badge" class="badge badge--info mono">CSE122.01</span>
+              </div>
+              <div id="sdash-class-body" class="sdash-class-body"></div>
+              <div id="sdash-class-requests" class="sdash-class-reqs" hidden></div>
+              <button type="button" class="btn btn--primary btn--sm w-full" id="btn-open-join-class">Nhập mã tham gia lớp</button>
+            </section>
+
             <!-- Việc cần làm & Thông báo (chuyển vào ngay dưới Tiến độ của bạn) -->
             <section id="sdash-todo-section" class="yp-todo-card" aria-labelledby="sdash-todo-title">
               <div class="yp-card__head">
@@ -272,6 +286,35 @@ Thuyết trình
     </div>
   </div>
 </div>
+<!-- Modal nhập mã tham gia lớp (Sinh viên) -->
+<div id="student-join-class-modal" class="overlay overlay--js" aria-hidden="true">
+  <a class="overlay__backdrop" href="#" data-close-join-modal aria-label="Đóng hộp thoại tham gia lớp"></a>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="join-class-heading">
+    <button class="modal__close" type="button" data-close-join-modal aria-label="Đóng hộp thoại">×</button>
+    <div class="modal__head">
+      <h2 id="join-class-heading" class="modal__title">Tham gia lớp bằng mã</h2>
+      <p class="modal__text">Nhập mã tham gia lớp do giảng viên cung cấp. Tùy thiết lập của lớp, bạn sẽ vào lớp ngay hoặc gửi yêu cầu chờ giảng viên duyệt.</p>
+    </div>
+
+    <div id="join-class-feedback" class="alert alert--error" role="alert" hidden>
+      <p class="alert__title">Thông báo</p>
+      <p class="alert__desc"></p>
+    </div>
+
+    <form id="student-join-class-form" class="stack" style="gap: var(--sp-4);" novalidate>
+      <div class="field">
+        <label class="field__label" for="join-code-input">Mã tham gia lớp</label>
+        <input class="field__input mono join-code-input" id="join-code-input" type="text" placeholder="Ví dụ: THP-01A8" autocomplete="off" spellcheck="false" maxlength="20" required>
+        <p class="field__hint">Không phân biệt chữ hoa/thường. Bạn có thể hỏi giảng viên phụ trách để nhận mã lớp.</p>
+      </div>
+      <div class="modal__actions">
+        <button class="btn btn--secondary" type="button" data-close-join-modal>Hủy</button>
+        <button class="btn btn--primary" type="submit">Xác nhận tham gia</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <div id="deepcs-modal-host"></div>
 </body>
 </html>

@@ -358,7 +358,7 @@
     var email = String(payload.email || "").trim().toLowerCase();
     var password = String(payload.password || "");
     var confirmPassword = String(payload.confirmPassword || "");
-    var unit = String(payload.unit || "CSE122.01").trim() || "CSE122.01";
+    var unit = String(payload.unit || "Chưa phân lớp").trim() || "Chưa phân lớp";
 
     if (name.length < 2) {
       return { ok: false, message: "Vui lòng nhập họ và tên đầy đủ." };
@@ -900,7 +900,7 @@
         email: (document.getElementById("reg-email") || {}).value,
         password: (document.getElementById("reg-password") || {}).value,
         confirmPassword: (document.getElementById("reg-confirm") || {}).value,
-        unit: classSelect ? classSelect.value : "CSE122.01"
+        unit: classSelect ? classSelect.value : "Chưa phân lớp"
       });
 
       if (!res.ok) {
@@ -1251,6 +1251,7 @@
     updateAccount: updateAccount,
     deleteAccount: deleteAccount,
     changePassword: changePassword,
+    hydrateUserUI: hydrateUserUI,
     getDashboardUrl: getDashboardUrl,
     getStudentsByClass: function (classCode) {
       return getAccounts().filter(function (u) {

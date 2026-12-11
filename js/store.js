@@ -22,7 +22,8 @@
     quizAttempts: "thp_quiz_attempts_v2",
     activities: "thp_admin_activities_v2",
     classTeacherMap: "thp_class_teacher_v2",
-    classes: "thp_classes_v1"
+    classes: "thp_classes_v1",
+    classJoinRequests: "thp_class_join_requests_v1"
   };
 
   var DEFAULTS = {
@@ -537,38 +538,146 @@
 
     classTeacherMap: {
       "cse122-01": { className: "CSE122.01", teacherId: "ha-tran", teacherName: "Trần Thu Hà", teacherEmail: "ha.tran@example.com" },
-      "cse122-02": { className: "CSE122.02", teacherId: "ha-tran", teacherName: "Trần Thu Hà", teacherEmail: "ha.tran@example.com" }
+      "cse122-02": { className: "CSE122.02", teacherId: "ha-tran", teacherName: "Trần Thu Hà", teacherEmail: "ha.tran@example.com" },
+      "cse122-03": { className: "CSE122.03", teacherId: "ha-tran", teacherName: "Trần Thu Hà", teacherEmail: "ha.tran@example.com" },
+      "cse122-04": { className: "CSE122.04", teacherId: "ha-tran", teacherName: "Trần Thu Hà", teacherEmail: "ha.tran@example.com" }
     },
 
     classes: [
-      { id: "cls-01", code: "CSE122.01", name: "Tin học đại cương — Nhóm 01", schedule: "Thứ 2 • Tiết 1–3", room: "P.302-C5", term: "HK1 2026–2027", status: "active" },
-      { id: "cls-02", code: "CSE122.02", name: "Tin học đại cương — Nhóm 02", schedule: "Thứ 4 • Tiết 4–6", room: "P.205-C5", term: "HK1 2026–2027", status: "active" },
-      { id: "cls-03", code: "CSE122.03", name: "Tin học đại cương — Nhóm 03", schedule: "Thứ 5 • Tiết 7–9", room: "Lab 02-A2", term: "HK1 2026–2027", status: "active" },
-      { id: "cls-04", code: "CSE122.04", name: "Tin học đại cương — Nhóm 04", schedule: "Thứ 6 • Tiết 1–3", room: "Lab 04-A2", term: "HK2 2025–2026", status: "archived" }
+      { id: "cls-01", code: "CSE122.01", name: "Tin học đại cương — Nhóm 01", schedule: "Thứ 2 • Tiết 1–3", room: "P.302-C5", term: "HK1 2026–2027", status: "active", joinCode: "THP-01A8", joinMode: "auto", joinOpen: true },
+      { id: "cls-02", code: "CSE122.02", name: "Tin học đại cương — Nhóm 02", schedule: "Thứ 4 • Tiết 4–6", room: "P.205-C5", term: "HK1 2026–2027", status: "active", joinCode: "THP-02B4", joinMode: "approval", joinOpen: true },
+      { id: "cls-03", code: "CSE122.03", name: "Tin học đại cương — Nhóm 03", schedule: "Thứ 5 • Tiết 7–9", room: "Lab 02-A2", term: "HK1 2026–2027", status: "active", joinCode: "THP-03C9", joinMode: "auto", joinOpen: true },
+      { id: "cls-04", code: "CSE122.04", name: "Tin học đại cương — Nhóm 04", schedule: "Thứ 6 • Tiết 1–3", room: "Lab 04-A2", term: "HK2 2025–2026", status: "archived", joinCode: "THP-04D2", joinMode: "approval", joinOpen: false }
+    ],
+
+    classJoinRequests: [
+      {
+        id: "req-demo-01",
+        studentId: "sv-12",
+        studentCode: "CSE12212",
+        studentName: "Trịnh Văn Khoa",
+        studentEmail: "khoa.trinh@example.com",
+        currentUnit: "CSE122.01",
+        classId: "cls-02",
+        classCode: "CSE122.02",
+        className: "Tin học đại cương — Nhóm 02",
+        joinCode: "THP-02B4",
+        status: "pending",
+        createdAt: "10/12/2026 • 19:20",
+        reviewedAt: "",
+        reviewedBy: ""
+      }
     ]
   };
+
+  var JOIN_CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+  function generateJoinCode(existingClasses) {
+    var used = {};
+    (existingClasses || []).forEach(function (c) {
+      if (c && c.joinCode) used[String(c.joinCode).trim().toUpperCase()] = true;
+    });
+    for (var attempt = 0; attempt < 40; attempt++) {
+      var suffix = "";
+      for (var i = 0; i < 4; i++) {
+        suffix += JOIN_CODE_CHARS.charAt(Math.floor(Math.random() * JOIN_CODE_CHARS.length));
+      }
+      var code = "THP-" + suffix;
+      if (!used[code]) return code;
+    }
+    return "THP-" + String(Date.now()).slice(-4);
+  }
+
+  function normalizeClassesList(list) {
+    if (!Array.isArray(list)) return { list: [], changed: false };
+    var changed = false;
+    var defaultsByCode = {};
+    (DEFAULTS.classes || []).forEach(function (d) {
+      defaultsByCode[String(d.code).toUpperCase()] = d;
+    });
+    var next = list.map(function (c) {
+      if (!c || typeof c !== "object") return c;
+      var def = defaultsByCode[String(c.code || "").toUpperCase()];
+      var copy = Object.assign({}, c);
+      if (!copy.joinCode) {
+        copy.joinCode = (def && def.joinCode) ? def.joinCode : generateJoinCode(list);
+        changed = true;
+      }
+      if (copy.joinMode !== "auto" && copy.joinMode !== "approval") {
+        copy.joinMode = (def && def.joinMode) ? def.joinMode : "auto";
+        changed = true;
+      }
+      if (typeof copy.joinOpen !== "boolean") {
+        copy.joinOpen = copy.status === "archived" ? false : (def ? !!def.joinOpen : true);
+        changed = true;
+      }
+      return copy;
+    });
+    return { list: next, changed: changed };
+  }
+
+  var USER_SCOPED_EMPTY_DEFAULTS = {
+    completedLessons: [],
+    practiceSteps: {},
+    quizAttempts: []
+  };
+
+  function getActiveStudentScopeId() {
+    try {
+      var session = (window.THPAuth && typeof window.THPAuth.getSession === "function")
+        ? window.THPAuth.getSession()
+        : null;
+      if (!session) {
+        var raw = (window.sessionStorage && window.sessionStorage.getItem("thp_session_v2")) ||
+                  (window.localStorage && window.localStorage.getItem("thp_session_v2"));
+        if (raw) session = JSON.parse(raw);
+      }
+      if (session && session.role === "student" && session.id && session.id !== "sv-01") {
+        return String(session.id);
+      }
+    } catch (e) {}
+    return "";
+  }
+
+  function resolveStorageKey(name) {
+    var base = KEYS[name];
+    if (!base) return null;
+    if (Object.prototype.hasOwnProperty.call(USER_SCOPED_EMPTY_DEFAULTS, name)) {
+      var scopeId = getActiveStudentScopeId();
+      if (scopeId) return base + "__" + scopeId;
+    }
+    return base;
+  }
 
   function clone(val) {
     return JSON.parse(JSON.stringify(val));
   }
 
   function load(name) {
-    var key = KEYS[name];
+    var key = resolveStorageKey(name);
     if (!key) return null;
     try {
       var raw = localStorage.getItem(key);
       if (raw) {
         var parsed = JSON.parse(raw);
-        if (parsed !== null && parsed !== undefined) return parsed;
+        if (parsed !== null && parsed !== undefined) {
+          if (name === "classes") {
+            var norm = normalizeClassesList(parsed);
+            if (norm.changed) save("classes", norm.list);
+            return norm.list;
+          }
+          return parsed;
+        }
       }
     } catch (e) {}
-    var def = clone(DEFAULTS[name]);
+    var isScopedFresh = Object.prototype.hasOwnProperty.call(USER_SCOPED_EMPTY_DEFAULTS, name) && !!getActiveStudentScopeId();
+    var def = clone(isScopedFresh ? USER_SCOPED_EMPTY_DEFAULTS[name] : DEFAULTS[name]);
     save(name, def);
     return def;
   }
 
   function save(name, value) {
-    var key = KEYS[name];
+    var key = resolveStorageKey(name);
     if (!key) return;
     try {
       localStorage.setItem(key, JSON.stringify(value));
@@ -1004,6 +1113,217 @@
     });
   }
 
+  /* ============================================================
+     Quản lý Tham gia lớp (Join Code + Chế độ Vào ngay / Chờ duyệt)
+     ============================================================ */
+  function findClassByJoinCode(rawCode) {
+    var norm = String(rawCode || "").trim().toUpperCase();
+    if (!norm) return null;
+    var classes = load("classes") || [];
+    return classes.find(function (c) {
+      return c && String(c.joinCode || "").trim().toUpperCase() === norm;
+    }) || null;
+  }
+
+  function getTeacherForClass(classCode) {
+    if (!classCode) return null;
+    var map = load("classTeacherMap") || {};
+    var key = String(classCode).toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    if (map[key]) return map[key];
+    var keys = Object.keys(map);
+    for (var i = 0; i < keys.length; i++) {
+      var item = map[keys[i]];
+      if (item && String(item.className || "").toUpperCase() === String(classCode).toUpperCase()) {
+        return item;
+      }
+    }
+    return null;
+  }
+
+  function getJoinRequests(classCode) {
+    var list = load("classJoinRequests");
+    if (!Array.isArray(list)) return [];
+    if (!classCode || classCode === "all") return list;
+    var target = String(classCode).toUpperCase();
+    return list.filter(function (r) {
+      return r && String(r.classCode || "").toUpperCase() === target;
+    });
+  }
+
+  function requestJoinClass(student, rawCode) {
+    if (!student || !student.id) {
+      return { ok: false, message: "Vui lòng đăng nhập bằng tài khoản sinh viên trước khi tham gia lớp." };
+    }
+    var code = String(rawCode || "").trim().toUpperCase();
+    if (!code) {
+      return { ok: false, message: "Vui lòng nhập mã tham gia lớp do giảng viên cung cấp." };
+    }
+
+    var cls = findClassByJoinCode(code);
+    if (!cls) {
+      return { ok: false, message: "Mã tham gia \"" + code + "\" không hợp lệ hoặc không tồn tại. Hãy kiểm tra lại với giảng viên." };
+    }
+    if (cls.status === "archived") {
+      return { ok: false, message: "Lớp " + cls.code + " đã lưu trữ, không thể tham gia." };
+    }
+    if (cls.joinOpen === false) {
+      return { ok: false, message: "Lớp " + cls.code + " hiện đang tạm khóa nhận sinh viên mới." };
+    }
+
+    var freshUser = (window.THPAuth && window.THPAuth.findById)
+      ? (window.THPAuth.findById(student.id) || student)
+      : student;
+
+    if (String(freshUser.unit || "").toUpperCase() === String(cls.code).toUpperCase()) {
+      return { ok: false, message: "Bạn hiện đã là thành viên của lớp " + cls.code + "." };
+    }
+
+    var requests = load("classJoinRequests");
+    if (!Array.isArray(requests)) requests = [];
+
+    if (cls.joinMode === "approval") {
+      var existing = requests.find(function (r) {
+        return r && r.studentId === freshUser.id &&
+          String(r.classCode || "").toUpperCase() === String(cls.code).toUpperCase() &&
+          r.status === "pending";
+      });
+      if (existing) {
+        return { ok: false, message: "Bạn đã gửi yêu cầu tham gia lớp " + cls.code + " và đang chờ giảng viên duyệt." };
+      }
+
+      var req = {
+        id: "req-" + Date.now(),
+        studentId: freshUser.id,
+        studentCode: freshUser.code || "SV",
+        studentName: freshUser.name || "Sinh viên",
+        studentEmail: freshUser.email || "",
+        currentUnit: freshUser.unit || "Chưa phân lớp",
+        classId: cls.id,
+        classCode: cls.code,
+        className: cls.name || cls.code,
+        joinCode: cls.joinCode,
+        status: "pending",
+        createdAt: nowDateTime(),
+        reviewedAt: "",
+        reviewedBy: ""
+      };
+      requests.unshift(req);
+      save("classJoinRequests", requests);
+      pushActivity(freshUser.name + " gửi yêu cầu tham gia lớp " + cls.code);
+      return {
+        ok: true,
+        mode: "approval",
+        classObj: cls,
+        request: req,
+        message: "Đã gửi yêu cầu tham gia lớp " + cls.code + ". Vui lòng chờ giảng viên xác nhận."
+      };
+    }
+
+    // Chế độ vào ngay bằng mã (auto)
+    var prevUnit = freshUser.unit || "Chưa phân lớp";
+    var patch = { unit: cls.code };
+    if (!freshUser.tracking) {
+      patch.tracking = "Vừa tham gia lớp " + cls.code;
+      patch.trackingType = "normal";
+    }
+    var updatedUser = freshUser;
+    if (window.THPAuth && typeof window.THPAuth.updateAccount === "function") {
+      var res = window.THPAuth.updateAccount(freshUser.id, patch);
+      if (!res.ok) return { ok: false, message: res.message || "Không thể cập nhật lớp học." };
+      updatedUser = res.user;
+      if (typeof window.THPAuth.hydrateUserUI === "function") {
+        window.THPAuth.hydrateUserUI(updatedUser);
+      }
+    }
+
+    // Đánh dấu mọi yêu cầu pending cũ vào cùng lớp là đã vào
+    var reqChanged = false;
+    requests.forEach(function (r) {
+      if (r && r.studentId === freshUser.id && String(r.classCode || "").toUpperCase() === String(cls.code).toUpperCase() && r.status === "pending") {
+        r.status = "approved";
+        r.reviewedAt = nowDateTime();
+        r.reviewedBy = "Tự động bằng mã";
+        reqChanged = true;
+      }
+    });
+    if (reqChanged) save("classJoinRequests", requests);
+
+    pushNotification(
+      "Tham gia lớp " + cls.code + " thành công",
+      cls.name + (cls.schedule ? " • " + cls.schedule : "") + " • " + nowDateTime(),
+      "student-dashboard.html"
+    );
+    pushActivity(freshUser.name + " đã tham gia lớp " + cls.code + " bằng mã mời");
+
+    return {
+      ok: true,
+      mode: "auto",
+      classObj: cls,
+      prevUnit: prevUnit,
+      user: updatedUser,
+      message: (prevUnit && prevUnit !== "Chưa phân lớp")
+        ? ("Bạn đã chuyển từ lớp " + prevUnit + " sang lớp " + cls.code + " thành công!")
+        : ("Bạn đã tham gia lớp " + cls.code + " thành công!")
+    };
+  }
+
+  function reviewJoinRequest(requestId, decision, reviewerName) {
+    var requests = load("classJoinRequests");
+    if (!Array.isArray(requests)) return { ok: false, message: "Không tìm thấy danh sách yêu cầu." };
+    var idx = requests.findIndex(function (r) { return r && r.id === requestId; });
+    if (idx === -1) return { ok: false, message: "Không tìm thấy yêu cầu tham gia lớp." };
+
+    var req = requests[idx];
+    if (req.status !== "pending") {
+      return { ok: false, message: "Yêu cầu này đã được xử lý trước đó." };
+    }
+
+    var isApprove = decision === "approved";
+    if (isApprove && window.THPAuth && typeof window.THPAuth.updateAccount === "function") {
+      var upd = window.THPAuth.updateAccount(req.studentId, { unit: req.classCode });
+      if (!upd.ok) {
+        return { ok: false, message: upd.message || "Không tìm thấy tài khoản sinh viên." };
+      }
+    }
+
+    req.status = isApprove ? "approved" : "rejected";
+    req.reviewedAt = nowDateTime();
+    req.reviewedBy = reviewerName || "Giảng viên";
+    requests[idx] = req;
+    save("classJoinRequests", requests);
+
+    if (isApprove) {
+      pushNotification(
+        "Đã được duyệt vào lớp " + req.classCode,
+        "Giảng viên " + req.reviewedBy + " đã chấp nhận yêu cầu tham gia lớp " + req.classCode + " • " + req.reviewedAt,
+        "student-dashboard.html"
+      );
+      pushActivity("Giảng viên đã duyệt " + req.studentName + " vào lớp " + req.classCode);
+    } else {
+      pushNotification(
+        "Yêu cầu vào lớp " + req.classCode + " chưa được duyệt",
+        "Giảng viên " + req.reviewedBy + " đã từ chối yêu cầu tham gia lớp " + req.classCode + " • " + req.reviewedAt,
+        "student-dashboard.html"
+      );
+      pushActivity("Giảng viên đã từ chối yêu cầu vào lớp " + req.classCode + " của " + req.studentName);
+    }
+
+    return { ok: true, request: req, decision: req.status };
+  }
+
+  function cancelJoinRequest(requestId, studentId) {
+    var requests = load("classJoinRequests");
+    if (!Array.isArray(requests)) return { ok: false, message: "Không tìm thấy yêu cầu." };
+    var target = requests.find(function (r) {
+      return r && r.id === requestId && (!studentId || r.studentId === studentId) && r.status === "pending";
+    });
+    if (!target) return { ok: false, message: "Không tìm thấy yêu cầu đang chờ duyệt." };
+    var next = requests.filter(function (r) { return r && r.id !== requestId; });
+    save("classJoinRequests", next);
+    pushActivity(target.studentName + " đã hủy yêu cầu tham gia lớp " + target.classCode);
+    return { ok: true, request: target };
+  }
+
   window.THPStore = {
     load: load,
     save: save,
@@ -1022,6 +1342,13 @@
     getCurriculumCache: getCurriculumCache,
     getCurriculumUrl: getCurriculumUrl,
     resolveRootPrefix: resolveRootPrefix,
+    generateJoinCode: generateJoinCode,
+    findClassByJoinCode: findClassByJoinCode,
+    getTeacherForClass: getTeacherForClass,
+    getJoinRequests: getJoinRequests,
+    requestJoinClass: requestJoinClass,
+    reviewJoinRequest: reviewJoinRequest,
+    cancelJoinRequest: cancelJoinRequest,
     toast: toast,
     esc: esc
   };
