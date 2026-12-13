@@ -2340,11 +2340,21 @@
       var focusBtn = banner.querySelector("[data-crb-focus]");
       if (focusBtn) {
         focusBtn.addEventListener("click", function () {
+          var nextFocus = !focusOn;
           if (D && typeof D.setStationFocusMode === "function") {
-            D.setStationFocusMode(!focusOn);
+            D.setStationFocusMode(nextFocus);
             if (oceanMapCtrl && typeof oceanMapCtrl.setFocusMode === "function") {
-              oceanMapCtrl.setFocusMode(!focusOn);
+              oceanMapCtrl.setFocusMode(nextFocus);
             }
+          }
+          if (S) {
+            S.toast(
+              nextFocus ? "Đã bật chế độ tập trung" : "Đã tắt chế độ tập trung",
+              nextFocus
+                ? "Chỉ làm nổi bật các trạm thuộc lộ trình cá nhân của bạn."
+                : "Hiển thị đầy đủ toàn bộ các trạm trên bản đồ.",
+              "info"
+            );
           }
           renderDashboardViews(currentCurriculum);
         });

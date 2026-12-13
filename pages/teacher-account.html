@@ -21,6 +21,7 @@
   <script src="../js/app-portal.js?v=20261211" defer></script>
 </head>
 <body data-role="teacher">
+  <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
 <!-- SHELL:teacher — sửa qua design/snippet-shells.html -->
 <div class="app-shell">
   <aside class="sidebar">
@@ -38,7 +39,7 @@
     <header class="topbar">
       <div class="topbar__brand">
         <a class="logo logo--sm" href="../index.html">
-          <span class="logo__mark">TH</span>
+          <span class="logo__mark" aria-hidden="true">TH</span>
           <span class="logo__name">TinHocPortal</span>
         </a>
       </div>
@@ -58,7 +59,7 @@
       </div>
     </header>
 
-    <main id="main" class="page-content bs">
+    <main id="main" class="page-content bs" tabindex="-1">
       <!-- Tài khoản • Giảng viên (4087:1015) -->
       <div class="page-default d-flex flex-column gap-4">
         <div>
@@ -144,7 +145,7 @@
 </div>
 
 <!-- Thông báo lưu (trạng thái :target) -->
-<div id="toast-hub-saved" class="toast alert alert--success" role="status">
+<div id="toast-hub-saved" class="toast alert alert--success" role="status" aria-live="polite" aria-atomic="true">
   <div class="row" style="justify-content: space-between; width: 100%;">
     <div>
       <p class="alert__title">Đã lưu thông tin giảng viên</p>

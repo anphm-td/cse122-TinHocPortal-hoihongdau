@@ -21,6 +21,7 @@
   <script src="../js/app-portal.js" defer></script>
 </head>
 <body data-role="student">
+  <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
 <!-- SHELL:student — sửa qua design/snippet-shells.html -->
 <div class="app-shell">
   <aside class="sidebar">
@@ -37,7 +38,7 @@
     <header class="topbar">
       <div class="topbar__brand">
         <a class="logo logo--sm" href="../index.html">
-          <span class="logo__mark">TH</span>
+          <span class="logo__mark" aria-hidden="true">TH</span>
           <span class="logo__name">TinHocPortal</span>
         </a>
       </div>
@@ -46,7 +47,7 @@
         <div class="topbar__rail">
           <span class="mono">CHƯƠNG 1/5 • ĐỀ BÀI THỰC HÀNH</span>
           <span class="topbar__rail-sep" aria-hidden="true"></span>
-          <span><b class="mono-sky">26%</b> • 8/31 bài</span>
+          <span><b class="mono-sky">22%</b> • 8/37 bài</span>
         </div>
       </div>
       <div class="topbar__account">
@@ -58,7 +59,7 @@
       </div>
     </header>
 
-    <main id="main" class="page-content bs">
+    <main id="main" class="page-content bs" tabindex="-1">
       <!-- Đề bài thực hành & Thẻ trượt theo chương -->
       <div class="page-default stack" style="gap: var(--sp-5);">
         <div class="pdetail-topbar">

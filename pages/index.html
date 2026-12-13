@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="TinHocPortal — cổng học tập môn Tin học đại cương CSE122: 5 chương học thuật chuẩn, 31 bài giảng, 18 bài thực hành mô phỏng và 2 chế độ học Standard / Biển sâu.">
+  <meta name="description" content="TinHocPortal — cổng học tập môn Tin học đại cương CSE122: 5 chương học thuật chuẩn, 37 bài giảng, 24 bài thực hành mô phỏng và 2 chế độ học Standard / Biển sâu.">
   <title>TinHocPortal — Cổng học tập Tin học đại cương CSE122</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,6 +21,7 @@
   <script src="../js/app-portal.js?v=20261211" defer></script>
 </head>
 <body data-role="guest" data-page="index">
+  <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
 
   <!-- SHELL:site-header -->
   <header class="site-header">
@@ -41,7 +42,7 @@
     </div>
   </header>
 
-  <main class="bs">
+  <main id="main" class="bs" tabindex="-1">
     <!-- Hero -->
     <section class="hero hero--portal container">
       <div class="hero__copy">
@@ -346,11 +347,18 @@
   <!-- SHELL:site-footer -->
   <footer class="site-footer">
     <div class="container">
-      <a class="logo logo--sm" href="../index.html">
-        <span class="logo__mark" aria-hidden="true">TH</span>
-        <span class="logo__name">TinHocPortal</span>
-      </a>
-      <p class="site-footer__note">Cổng học tập môn Tin học đại cương CSE122</p>
+      <div class="site-footer__brand">
+        <a class="logo logo--sm" href="../index.html">
+          <span class="logo__mark" aria-hidden="true">TH</span>
+          <span class="logo__name">TinHocPortal</span>
+        </a>
+        <p class="site-footer__note mb-0">© 2026 TinHocPortal — Học phần Tin học đại cương CSE122 (Nhóm hoihongdau)</p>
+      </div>
+      <nav class="site-footer__links" aria-label="Liên kết pháp lý và bản quyền">
+        <a href="privacy.html">Chính sách bảo mật</a>
+        <a href="terms.html">Điều khoản sử dụng</a>
+        <a href="terms.html#open-source-licenses">Giấy phép mã nguồn mở</a>
+      </nav>
     </div>
   </footer>
 

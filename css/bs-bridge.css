@@ -200,12 +200,22 @@ html[data-font="large"] .bs { font-size: 18px; line-height: 28px; }
   opacity: 1;
   box-shadow: none;
 }
+.bs .btn:active:not(:disabled):not(.disabled) {
+  transform: translateY(1px);
+}
+@media (pointer: coarse) {
+  .bs .btn-sm,
+  .bs .btn--sm {
+    min-height: 44px;
+  }
+}
 
 /* ---------- 6. Ô nhập — 48px, nền panel, viền token, focus viền sky + vòng tint ---------- */
 .bs .form-label { margin-bottom: var(--sp-2); font-size: var(--fs-sm); font-weight: 500; color: var(--c-text); }
-.bs .form-control { min-height: 48px; padding: 0.6875rem 1rem; }
+.bs .form-control { min-height: 48px; padding: 0.6875rem 1rem; border-color: var(--c-border-control); }
 .bs .form-select {
   padding: 0.6875rem 2.25rem 0.6875rem 1rem;
+  border-color: var(--c-border-control);
   -webkit-appearance: none;
   -moz-appearance: none;
   appearance: none;
@@ -356,7 +366,7 @@ html[data-font="large"] .bs { font-size: 18px; line-height: 28px; }
 }
 .bs .form-check-input {
   background-color: var(--c-panel-2);
-  border-color: var(--c-border);
+  border-color: var(--c-border-control);
 }
 .bs .form-check-input:checked {
   background-color: var(--c-primary);

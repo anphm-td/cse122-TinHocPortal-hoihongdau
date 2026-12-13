@@ -21,6 +21,7 @@
   <script src="../js/app-portal.js?v=20261211" defer></script>
 </head>
 <body data-role="guest" data-page="register">
+  <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
 
   <!-- SHELL:auth-header — sửa qua design/snippet-shells.html -->
   <header class="auth-header">
@@ -33,7 +34,7 @@
     </div>
   </header>
 
-  <main class="auth-main container bs">
+  <main id="main" class="auth-main container bs" tabindex="-1">
     <div class="auth-heading">
       <h1 class="auth-heading__title">Tạo tài khoản sinh viên</h1>
       <p class="auth-heading__desc">Đăng ký tài khoản mới để tham gia lớp học phần CSE122 và lưu tiến độ thực hành.</p>
@@ -73,9 +74,9 @@
         <input class="form-control" type="password" id="reg-confirm" name="confirmPassword" placeholder="Nhập lại mật khẩu" autocomplete="new-password" required>
       </div>
 
-      <label class="form-check d-flex align-items-center gap-2 mb-0 small">
-        <input class="form-check-input mt-0" type="checkbox" name="agree" required checked>
-        <span>Tôi đồng ý với điều khoản sử dụng.</span>
+      <label class="form-check d-flex align-items-start gap-2 mb-0 small">
+        <input class="form-check-input mt-1" type="checkbox" name="agree" required>
+        <span>Tôi đã đọc và đồng ý với <a class="prose-link" href="terms.html">Điều khoản sử dụng</a> và <a class="prose-link" href="privacy.html">Chính sách bảo mật dữ liệu cá nhân</a>.</span>
       </label>
 
       <button class="btn btn-primary w-100" type="submit">Đăng ký tài khoản</button>

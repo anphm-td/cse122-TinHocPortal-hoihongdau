@@ -20,6 +20,7 @@
   <script src="../js/app-portal.js?v=20261211" defer></script>
 </head>
 <body data-role="admin">
+  <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
 <!-- SHELL:admin — sửa qua design/snippet-shells.html -->
 <div class="app-shell">
   <aside class="sidebar">
@@ -34,7 +35,7 @@
     <header class="topbar">
       <div class="topbar__brand">
         <a class="logo logo--sm" href="../index.html">
-          <span class="logo__mark">TH</span>
+          <span class="logo__mark" aria-hidden="true">TH</span>
           <span class="logo__name">TinHocPortal</span>
         </a>
       </div>
@@ -42,7 +43,7 @@
         <span class="topbar__course">CSE122 • Tin học đại cương</span>
         <span class="topbar__rail-sep" aria-hidden="true"></span>
         <span class="mono">CHƯƠNG TRÌNH CSE122</span>
-        <span><b class="mono-sky">5 chương</b> • 31 bài học</span>
+        <span><b class="mono-sky">5 chương</b> • 37 bài học</span>
         <span class="topbar__rail-sep" aria-hidden="true"></span>
         <span class="row" style="gap: var(--sp-2);">
           <span class="stat-dot stat-dot--teal" aria-hidden="true"></span>
@@ -58,7 +59,7 @@
       </div>
     </header>
 
-    <main id="main" class="page-content bs">
+    <main id="main" class="page-content bs" tabindex="-1">
       <!-- D23 • admin_dashboard — vùng Bootstrap (.bs) -->
       <div class="d-flex flex-column gap-4">
         <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">

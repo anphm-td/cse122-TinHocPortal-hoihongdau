@@ -930,3 +930,29 @@
   }
 }
 
+/* Nâng vùng chạm tối thiểu trên tablet/mobile (WCAG 2.2 SC 2.5.5) */
+@media (max-width: 1024px) {
+  .nav-item,
+  .sidebar__utility {
+    min-height: 44px;
+  }
+  .cr-toggle-btn,
+  .cr-toggle-btn--icon {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .mode-switcher,
+  .mode-switcher [data-mode] {
+    min-height: 40px;
+  }
+}
+
+/* Tránh cuộn ngang khi bật cỡ chữ lớn trên màn hình rất nhỏ */
+@media (max-width: 430px) {
+  html[data-font="large"] .page-title,
+  html[data-font="large"] .sdash-welcome,
+  html[data-font="large"] .h1 {
+    overflow-wrap: break-word;
+  }
+}
+

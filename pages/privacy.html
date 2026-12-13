@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Chính sách bảo mật dữ liệu cá nhân và thông báo lưu trữ cục bộ của TinHocPortal theo Luật 91/2025/QH15 và Nghị định 356/2025/NĐ-CP.">
+  <title>Chính sách bảo mật — TinHocPortal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../vendor/bootstrap/5.3.9/bootstrap.scoped.min.css">
+  <link rel="stylesheet" href="../css/bs-bridge.css">
+  <script src="../js/theme.js?v=20261211"></script>
+  <script src="../js/icons.js" defer></script>
+  <script src="../js/store.js" defer></script>
+  <script src="../js/deep-cs.js" defer></script>
+  <script src="../vendor/bootstrap/5.3.9/bootstrap.bundle.min.js" defer></script>
+  <script src="../js/auth.js?v=20261211" defer></script>
+  <script src="../js/app-portal.js?v=20261211" defer></script>
+</head>
+<body data-role="guest" data-page="privacy">
+  <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
+
+  <!-- SHELL:site-header -->
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="../index.html">
+        <span class="logo__mark" aria-hidden="true">TH</span>
+        <span class="logo__name">TinHocPortal</span>
+      </a>
+      <nav class="site-nav" aria-label="Điều hướng chính">
+        <a href="visitor-course-overview.html">Chương trình</a>
+        <a href="visitor-practice-preview.html">Học thử</a>
+        <a href="visitor-topic-feedback.html">Góp ý</a>
+      </nav>
+      <div class="site-header__actions">
+        <a class="btn btn--outline" href="login.html">Đăng nhập</a>
+        <a class="btn btn--primary" href="register.html">Đăng ký</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="bs" tabindex="-1">
+    <section class="py-5">
+      <div class="container" style="max-width: 920px;">
+        <div class="d-flex flex-column gap-4">
+          <div class="d-flex flex-column gap-2">
+            <p class="page-head__eyebrow mb-0">Pháp lý &amp; Quyền riêng tư</p>
+            <h1 class="h1 mb-0">Chính sách bảo mật dữ liệu cá nhân</h1>
+            <p class="text-body-secondary mb-0">Cập nhật lần cuối: 13/12/2026 • Áp dụng cho cổng học tập <strong>TinHocPortal (CSE122)</strong> theo <strong>Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15</strong> và <strong>Nghị định 356/2025/NĐ-CP</strong> (kế thừa Nghị định 13/2023/NĐ-CP).</p>
+          </div>
+
+          <div class="alert alert-info mb-0" role="note">
+            <p class="alert-heading">Lưu ý về kiến trúc web tĩnh (Client-side Demo)</p>
+            <p class="alert-text">Phiên bản hiện tại của TinHocPortal vận hành hoàn toàn trên trình duyệt (GitHub Pages), sử dụng <code>localStorage</code> thiết yếu để lưu tiến độ học tập, kết quả mô phỏng và tùy chọn giao diện trên thiết bị của bạn. Hệ thống <strong>không sử dụng cookie theo dõi bên thứ ba</strong> và không gửi mật khẩu về máy chủ ngoài. Vui lòng không nhập mật khẩu thật đang dùng ở các dịch vụ khác.</p>
+          </div>
+
+          <article class="card">
+            <div class="card-body d-flex flex-column gap-4">
+              <section class="d-flex flex-column gap-2" aria-labelledby="sec-1">
+                <h2 id="sec-1" class="h4 mb-0">1. Đơn vị vận hành (Bên Kiểm soát dữ liệu cá nhân)</h2>
+                <p class="text-body-secondary mb-0">Cổng học tập <strong>TinHocPortal</strong> phục vụ học phần <em>CSE122 — Tin học đại cương</em> do nhóm phát triển <strong>hoihongdau</strong> xây dựng và quản trị. Mọi yêu cầu liên quan đến dữ liệu cá nhân có thể gửi về đầu mối hỗ trợ học phần qua hộp thư dự án hoặc trang <a class="prose-link" href="visitor-topic-feedback.html">Góp ý &amp; Liên hệ</a>.</p>
+              </section>
+
+              <section class="d-flex flex-column gap-2" aria-labelledby="sec-2">
+                <h2 id="sec-2" class="h4 mb-0">2. Phân loại dữ liệu cá nhân được xử lý</h2>
+                <ul class="d-flex flex-column gap-2 text-body-secondary mb-0" style="padding-left: 1.25rem; list-style: disc;">
+                  <li><strong>Dữ liệu cá nhân cơ bản:</strong> Họ và tên, mã sinh viên/giảng viên, email, lớp học phần (ví dụ <code>CSE122.01</code>), số điện thoại (nếu tự cung cấp trong hồ sơ).</li>
+                  <li><strong>Dữ liệu hoạt động học tập:</strong> Tiến độ hoàn thành 37 bài giảng, trạng thái 24 bài thực hành, kết quả kiểm tra trắc nghiệm, nhật ký ôn tập (DEEP-CS) và tùy chọn giao diện (Sáng/Tối, Cỡ chữ lớn, chế độ Học thông thường / Biển sâu).</li>
+                  <li><strong>Dữ liệu nhạy cảm:</strong> TinHocPortal <strong>không</strong> thu thập dữ liệu sinh trắc học, dữ liệu sức khỏe, dữ liệu định vị GPS hay thông tin thẻ ngân hàng.</li>
+                </ul>
+              </section>
+
+              <section class="d-flex flex-column gap-2" aria-labelledby="sec-3">
+                <h2 id="sec-3" class="h4 mb-0">3. Mục đích xử lý &amp; Nguyên tắc đồng ý tự nguyện</h2>
+                <p class="text-body-secondary mb-0">Dữ liệu chỉ được xử lý phục vụ việc xác định vai trò học tập (Sinh viên, Giảng viên, Quản trị viên), lưu vết bài học, chấm bài thực hành, phân tích kết quả lớp học và cá nhân hóa hiển thị. Mọi sự đồng ý thu thập dữ liệu phải được người dùng chủ động xác nhận (không tích sẵn ô đồng ý mặc định) và có thể rút lại bất kỳ lúc nào.</p>
+              </section>
+
+              <section class="d-flex flex-column gap-2" aria-labelledby="sec-4">
+                <h2 id="sec-4" class="h4 mb-0">4. Minh bạch Cookie, Lưu trữ cục bộ (`localStorage`) &amp; Tài nguyên bên thứ ba</h2>
+                <ul class="d-flex flex-column gap-2 text-body-secondary mb-0" style="padding-left: 1.25rem; list-style: disc;">
+                  <li><strong>Lưu trữ thiết yếu trên trình duyệt:</strong> Các khóa tiền tố <code>thp_*</code> trong <code>localStorage</code> / <code>sessionStorage</code> chỉ dùng để duy trì phiên mô phỏng, tiến độ học và cài đặt giao diện trên chính thiết bị của bạn.</li>
+                  <li><strong>Không có Cookie quảng cáo/theo dõi:</strong> Hệ thống không ghi <code>document.cookie</code> và không tích hợp mã đo lường hành vi hay quảng cáo của bên thứ ba.</li>
+                  <li><strong>Phông chữ trực tuyến (Google Fonts):</strong> Trang web tải phông chữ mã nguồn mở <code>Roboto</code> và <code>Roboto Mono</code> (giấy phép SIL OFL 1.1) từ <code>fonts.googleapis.com</code> / <code>fonts.gstatic.com</code>, có thể gửi địa chỉ IP yêu cầu tệp phông tới hạ tầng Google Fonts.</li>
+                </ul>
+              </section>
+
+              <section class="d-flex flex-column gap-2" aria-labelledby="sec-5">
+                <h2 id="sec-5" class="h4 mb-0">5. Quyền của chủ thể dữ liệu &amp; Tự phục vụ</h2>
+                <p class="text-body-secondary mb-0">Theo Điều 4 Luật 91/2025/QH15 (kế thừa Điều 9 Nghị định 13/2023/NĐ-CP), bạn có đầy đủ các quyền: được biết, đồng ý/rút lại đồng ý, truy cập &amp; xem/chỉnh sửa dữ liệu, yêu cầu cung cấp bản sao, yêu cầu xóa hoặc hạn chế xử lý, phản đối xử lý và quyền khiếu nại theo quy định pháp luật.</p>
+                <p class="text-body-secondary mb-0">Bạn có thể tự thực hiện ngay các quyền <strong>Xem tóm tắt</strong>, <strong>Xuất dữ liệu cá nhân (JSON)</strong> và <strong>Xóa toàn bộ dữ liệu cục bộ</strong> tại mục <em>Quyền riêng tư &amp; Dữ liệu cá nhân</em> trong trang <a class="prose-link" href="settings.html">Cài đặt trải nghiệm</a>.</p>
+              </section>
+
+              <section class="d-flex flex-column gap-2" aria-labelledby="sec-6">
+                <h2 id="sec-6" class="h4 mb-0">6. Thời hạn phản hồi yêu cầu &amp; Thông báo vi phạm (72 giờ)</h2>
+                <ul class="d-flex flex-column gap-2 text-body-secondary mb-0" style="padding-left: 1.25rem; list-style: disc;">
+                  <li><strong>Mốc phản hồi quyền chủ thể dữ liệu:</strong> Tiếp nhận và thực hiện yêu cầu cung cấp/chỉnh sửa/xóa dữ liệu trong thời hạn tối đa <strong>02 ngày làm việc</strong> kể từ khi nhận yêu cầu hợp lệ (đối với phiên bản triển khai có máy chủ lớp học).</li>
+                  <li><strong>Thông báo vi phạm dữ liệu cá nhân:</strong> Khi triển khai hệ thống thực tế, nếu xảy ra sự cố lộ lọt dữ liệu, đơn vị vận hành thực hiện thông báo cho cơ quan chuyên trách bảo vệ dữ liệu cá nhân (Cục A05 — Bộ Công an) chậm nhất <strong>72 giờ</strong> sau khi phát hiện sự cố và thông báo kịp thời tới người dùng bị ảnh hưởng.</li>
+                </ul>
+              </section>
+
+              <section class="d-flex flex-column gap-2" aria-labelledby="sec-7">
+                <h2 id="sec-7" class="h4 mb-0">7. Thời gian lưu trữ &amp; Xóa dữ liệu</h2>
+                <p class="text-body-secondary mb-0">Trên phiên bản web tĩnh hiện tại, dữ liệu chỉ tồn tại trên trình duyệt cho tới khi bạn bấm xóa trong <a class="prose-link" href="settings.html">Cài đặt trải nghiệm</a> hoặc xóa bộ nhớ trang web của trình duyệt. Khi vận hành trên máy chủ học phần, dữ liệu học tập được lưu theo thời hạn đào tạo của học phần CSE122 và được xóa hoặc ẩn danh hóa khi hết mục đích lưu trữ.</p>
+              </section>
+
+              <section class="d-flex flex-column gap-2" aria-labelledby="sec-8">
+                <h2 id="sec-8" class="h4 mb-0">8. Liên kết tài liệu liên quan</h2>
+                <div class="d-flex flex-wrap gap-2">
+                  <a class="btn btn-primary btn-sm" href="terms.html">Xem Điều khoản sử dụng</a>
+                  <a class="btn btn-secondary btn-sm" href="settings.html">Quản lý dữ liệu cá nhân</a>
+                  <a class="btn btn-secondary btn-sm" href="../index.html">Về trang chủ</a>
+                </div>
+              </section>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SHELL:site-footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__brand">
+        <a class="logo logo--sm" href="../index.html">
+          <span class="logo__mark" aria-hidden="true">TH</span>
+          <span class="logo__name">TinHocPortal</span>
+        </a>
+        <p class="site-footer__note mb-0">© 2026 TinHocPortal — Học phần Tin học đại cương CSE122 (Nhóm hoihongdau)</p>
+      </div>
+      <nav class="site-footer__links" aria-label="Liên kết pháp lý và bản quyền">
+        <a href="privacy.html" aria-current="page">Chính sách bảo mật</a>
+        <a href="terms.html">Điều khoản sử dụng</a>
+        <a href="terms.html#open-source-licenses">Giấy phép mã nguồn mở</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

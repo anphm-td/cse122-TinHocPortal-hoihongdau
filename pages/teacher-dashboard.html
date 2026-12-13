@@ -21,6 +21,7 @@
   <script src="../js/app-portal.js?v=20261211" defer></script>
 </head>
 <body data-role="teacher">
+  <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
 <!-- SHELL:teacher — sửa qua design/snippet-shells.html -->
 <div class="app-shell">
   <aside class="sidebar">
@@ -39,7 +40,7 @@
     <header class="topbar">
       <div class="topbar__brand">
         <a class="logo logo--sm" href="../index.html">
-          <span class="logo__mark">TH</span>
+          <span class="logo__mark" aria-hidden="true">TH</span>
           <span class="logo__name">TinHocPortal</span>
         </a>
       </div>
@@ -59,7 +60,7 @@
       </div>
     </header>
 
-    <main id="main" class="page-content bs">
+    <main id="main" class="page-content bs" tabindex="-1">
       <!-- D18 • teacher_dashboard — vùng Bootstrap (.bs) -->
       <div class="d-flex flex-column gap-4">
         <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">

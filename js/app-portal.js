@@ -88,8 +88,8 @@
     var footerNote = document.querySelector(".site-footer__note");
     if (footerNote) {
       footerNote.textContent = isOcean
-        ? "Học Tin học qua trải nghiệm thực hành • CSE122 • Hành trình 5 tầng biển sâu (0–11.000m)"
-        : "Học Tin học qua trải nghiệm thực hành • CSE122 • Lộ trình 5 chương học";
+        ? "© 2026 TinHocPortal (Nhóm hoihongdau) • CSE122 • Hành trình 5 tầng biển sâu (0–11.000m)"
+        : "© 2026 TinHocPortal (Nhóm hoihongdau) • Học phần Tin học đại cương CSE122 • Lộ trình 5 chương học";
     }
   }
 
@@ -449,6 +449,49 @@
       applyToInputs(def, true);
       S.toast("Đã đặt lại mặc định", "Tất cả tùy chọn đã trở về trạng thái ban đầu (Học thông thường).", "info");
     });
+
+    // Quyền riêng tư & Dữ liệu cá nhân (Luật 91/2025/QH15 & NĐ 356/2025/NĐ-CP)
+    var summaryEl = document.getElementById("privacy-data-summary");
+    var exportBtn = document.getElementById("btn-export-my-data");
+    var confirmClearBtn = document.getElementById("btn-confirm-clear-data");
+    var clearModalEl = document.getElementById("modal-clear-data-confirm");
+
+    function updatePrivacySummary() {
+      if (!summaryEl || typeof S.exportUserData !== "function") return;
+      var payload = S.exportUserData();
+      summaryEl.textContent = "Đang lưu " + payload.totalKeys + " nhóm dữ liệu cục bộ trên trình duyệt này (hồ sơ mô phỏng, tiến độ bài học, bài tập, nhật ký ôn tập và tùy chọn giao diện).";
+    }
+    updatePrivacySummary();
+
+    if (exportBtn && typeof S.exportUserData === "function") {
+      exportBtn.addEventListener("click", function () {
+        var payload = S.exportUserData();
+        var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "tinhocportal-du-lieu-ca-nhan.json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        S.toast("Đã xuất dữ liệu cá nhân", "Tệp JSON đã được tải về thiết bị (không bao gồm mật khẩu).", "info");
+      });
+    }
+
+    if (confirmClearBtn && typeof S.clearLocalUserData === "function") {
+      confirmClearBtn.addEventListener("click", function () {
+        var removed = S.clearLocalUserData();
+        var BsModal = window.bootstrap && window.bootstrap.Modal;
+        if (clearModalEl && BsModal) {
+          var inst = BsModal.getInstance(clearModalEl);
+          if (inst) inst.hide();
+        }
+        updatePrivacySummary();
+        S.toast("Đã xóa dữ liệu cục bộ", "Đã xóa " + removed + " nhóm dữ liệu trên trình duyệt. Đang đặt lại trạng thái mặc định...", "info");
+        setTimeout(function () { window.location.reload(); }, 900);
+      });
+    }
   }
 
   /* ---------- 5. Trung tâm thông báo (notifications.html) ---------- */
@@ -520,6 +563,7 @@
           item.read = !item.read;
           S.save("notifications", list);
           render();
+          S.toast(item.read ? "Đã đánh dấu là đã đọc" : "Đã đánh dấu chưa đọc", item.title, "info");
         }
       });
     }
@@ -701,6 +745,10 @@
         S.save("chapters", chapters);
         S.pushActivity("Admin đổi trạng thái " + chapters[k].title);
         renderChapters();
+        S.toast(
+          "Đã cập nhật trạng thái chương",
+          chapters[k].title + " → " + (chapters[k].status === "draft" ? "Bản nháp" : "Đang dùng")
+        );
       }
     });
 
@@ -796,8 +844,45 @@
     updateAssignCopy();
   }
 
+  /* ---------- 9. Thông báo lưu trữ cục bộ (position: fixed, CLS = 0) ---------- */
+  function initStorageNotice() {
+    var ACK_KEY = "thp_storage_notice_ack";
+    try {
+      if (localStorage.getItem(ACK_KEY) === "1") return;
+    } catch (_e) {
+      return;
+    }
+    var f = fileName();
+    if (f === "privacy.html" || f === "terms.html") return;
+
+    var inPages = window.location.pathname.indexOf("/pages/") !== -1;
+    var privacyHref = inPages ? "privacy.html" : "pages/privacy.html";
+
+    var box = document.createElement("aside");
+    box.className = "storage-notice";
+    box.setAttribute("role", "region");
+    box.setAttribute("aria-label", "Thông báo lưu trữ dữ liệu cục bộ");
+    box.innerHTML =
+      '<p class="storage-notice__title">Lưu trữ dữ liệu trên trình duyệt</p>' +
+      '<p style="margin:0; line-height:1.45;">TinHocPortal chỉ dùng bộ nhớ cục bộ thiết yếu (<code>localStorage</code>) để lưu tiến độ học và tùy chọn giao diện, không dùng cookie theo dõi bên thứ ba.</p>' +
+      '<div class="storage-notice__actions">' +
+        '<a class="storage-notice__link" href="' + privacyHref + '">Chính sách bảo mật</a>' +
+        '<button type="button" class="storage-notice__btn" id="thp-storage-ack-btn">Đã hiểu</button>' +
+      '</div>';
+    document.body.appendChild(box);
+
+    var btn = document.getElementById("thp-storage-ack-btn");
+    if (btn) {
+      btn.addEventListener("click", function () {
+        try { localStorage.setItem(ACK_KEY, "1"); } catch (_e2) {}
+        box.remove();
+      });
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initLearningModeGlobal();
+    initStorageNotice();
     var f = fileName();
     if (f === "visitor-course-overview.html") initVisitorCourse();
     else if (f === "visitor-practice-preview.html") initVisitorPracticePreview();

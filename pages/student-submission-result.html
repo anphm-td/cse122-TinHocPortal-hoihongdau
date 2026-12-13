@@ -22,6 +22,7 @@
   <script src="../js/results.js" defer></script>
 </head>
 <body data-role="student">
+  <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
 <!-- SHELL:student — sửa qua design/snippet-shells.html -->
 <div class="app-shell">
   <aside class="sidebar">
@@ -38,7 +39,7 @@
     <header class="topbar">
       <div class="topbar__brand">
         <a class="logo logo--sm" href="../index.html">
-          <span class="logo__mark">TH</span>
+          <span class="logo__mark" aria-hidden="true">TH</span>
           <span class="logo__name">TinHocPortal</span>
         </a>
       </div>
@@ -47,7 +48,7 @@
         <div class="topbar__rail">
           <span class="mono">CHƯƠNG 1/5 • KẾT QUẢ TH-W02</span>
           <span class="topbar__rail-sep" aria-hidden="true"></span>
-          <span><b class="mono-sky">26%</b> • 8/31 bài</span>
+          <span><b class="mono-sky">22%</b> • 8/37 bài</span>
         </div>
       </div>
       <div class="topbar__account">
@@ -59,7 +60,7 @@
       </div>
     </header>
 
-    <main id="main" class="page-content bs">
+    <main id="main" class="page-content bs" tabindex="-1">
 
       <!-- D30 • Đã nộp và chờ chấm -->
       <div id="state-waiting" class="state">

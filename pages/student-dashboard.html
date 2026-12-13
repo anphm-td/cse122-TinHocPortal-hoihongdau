@@ -22,6 +22,7 @@
   <script src="../js/app-portal.js" defer></script>
 </head>
 <body data-role="student">
+  <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
 <!-- SHELL:student — sửa qua design/snippet-shells.html -->
 <div class="app-shell">
   <aside class="sidebar">
@@ -38,7 +39,7 @@
     <header class="topbar">
       <div class="topbar__brand">
         <a class="logo logo--sm" href="../index.html">
-          <span class="logo__mark">TH</span>
+          <span class="logo__mark" aria-hidden="true">TH</span>
           <span class="logo__name">TinHocPortal</span>
         </a>
       </div>
@@ -54,7 +55,7 @@
       </div>
     </header>
 
-    <main id="main" class="page-content bs">
+    <main id="main" class="page-content bs" tabindex="-1">
 
       <!-- D46 • Sơ đồ kiến thức chương 1 -->
       <div id="state-kmap" class="state">
@@ -102,7 +103,7 @@ Thuyết trình
           </div>
           <p class="kmap-connect">Ví dụ kết nối: Danh sách sinh viên trong Excel → Trộn thư trong Word → Giới thiệu kết quả bằng PowerPoint.</p>
           <div class="kmap-actions">
-            <a class="btn btn-primary" href="student-lesson-view.html">Ôn lại Mail Merge</a>
+            <a class="btn btn-secondary" href="student-lesson-view.html">Ôn lại Mail Merge</a>
             <a class="btn btn-primary" href="student-quiz.html?quiz=quiz-ch1">Làm kiểm tra chương 1</a>
           </div>
           <p><a class="text-secondary" href="#">← Về tổng quan</a></p>
