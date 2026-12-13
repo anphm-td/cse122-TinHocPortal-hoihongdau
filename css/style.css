@@ -10154,3 +10154,236 @@ body.cr-drawer-collapsed .cr-drawer {
     grid-template-columns: 1fr;
   }
 }
+
+/* Trực quan hóa Chương 2 -> Chương 5 (.vz-*) */
+.vz-flow-row {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.vz-node {
+  flex: 1 1 135px;
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: center;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+}
+.vz-node span {
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.vz-node b {
+  font-size: 13.5px;
+  color: #0f172a;
+}
+.vz-node small {
+  font-size: 11.5px;
+  color: #475569;
+}
+.vz-node.is-active {
+  background: #eff6ff;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+.vz-node.is-safe {
+  background: #ecfdf5;
+  border-color: #10b981;
+}
+.vz-node.is-danger {
+  background: #fef2f2;
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+}
+.vz-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  color: #64748b;
+  font-size: 16px;
+}
+.vz-caption {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #334155 !important;
+}
+.vz-click-row {
+  cursor: pointer;
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.vz-click-row:hover {
+  background: #f1f5f9;
+}
+.vz-click-row.is-sel {
+  background: #eff6ff;
+  border-color: #93c5fd;
+}
+
+.vz-bits-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 6px;
+}
+.vz-bit-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 4px;
+  border-radius: 8px;
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.vz-bit-btn small {
+  font-size: 10.5px;
+  font-weight: 600;
+}
+.vz-bit-btn b {
+  font-size: 17px;
+  font-family: Consolas, monospace;
+}
+.vz-bit-btn.is-on {
+  background: #2563eb;
+  border-color: #1d4ed8;
+  color: #ffffff;
+}
+
+.vz-kpi-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.vz-kpi-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.vz-terminal {
+  background: #0f172a;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-family: Consolas, "Roboto Mono", monospace;
+  font-size: 12.5px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-x: auto;
+}
+
+.vz-pkt {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 11px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+.vz-pkt.is-ok {
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+  color: #065f46;
+}
+.vz-pkt.is-retry {
+  background: #eff6ff;
+  border-color: #60a5fa;
+  color: #1d4ed8;
+}
+.vz-pkt.is-lost {
+  background: #fee2e2;
+  border-color: #fca5a5;
+  color: #b91c1c;
+  text-decoration: line-through;
+}
+
+.vz-clue {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: 5px;
+  border: 1px dashed #f59e0b;
+  background: #fffbeb;
+  color: #92400e;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.vz-clue.is-found {
+  background: #fee2e2;
+  border-style: solid;
+  border-color: #ef4444;
+  color: #b91c1c;
+}
+
+.vz-arr-row {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 6px;
+}
+.vz-arr-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 4px;
+  border-radius: 8px;
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+  cursor: pointer;
+}
+.vz-arr-cell small {
+  font-size: 10px;
+  color: #64748b;
+  font-family: Consolas, monospace;
+}
+.vz-arr-cell b {
+  font-size: 15px;
+  font-family: Consolas, monospace;
+}
+.vz-arr-cell.is-bin {
+  background: #dbeafe;
+  border-color: #3b82f6;
+}
+.vz-arr-cell.is-target {
+  background: #10b981;
+  border-color: #059669;
+  color: #ffffff;
+}
+.vz-arr-cell.is-target small {
+  color: #d1fae5;
+}
+
+@media (max-width: 720px) {
+  .vz-bits-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .vz-kpi-4,
+  .vz-kpi-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .vz-arr-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .vz-arrow {
+    display: none;
+  }
+}

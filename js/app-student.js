@@ -3050,22 +3050,14 @@
     function renderBeatStrip(lesson) {
       if (!beatStripEl || !lesson) return;
       var D = window.THPDeepCS;
-      var isCh1 = isCh1Lesson(lesson);
       var beatsObj = (D && typeof D.getLessonBeats === "function")
         ? D.getLessonBeats(lesson.id)
-        : { touch: true, predict: false, do: false, anchor: isLessonCompleted(lesson.id), completedCount: 1, pct: 25 };
+        : { touch: true, predict: false, do: false, anchor: isLessonCompleted(lesson.id), completedCount: 1, pct: 50 };
 
-      var items = isCh1
-        ? [
-            { key: "touch", num: 1, label: "1. Tình huống", target: "#lesson-touch-card" },
-            { key: "anchor", num: 2, label: "2. Chốt ý chính", target: "#lesson-anchor-card" }
-          ]
-        : [
-            { key: "touch", num: 1, label: "1. Tình huống", target: "#lesson-touch-card" },
-            { key: "predict", num: 2, label: "2. Thử đoán", target: "#lesson-inline-check" },
-            { key: "do", num: 3, label: "3. Thử tay", target: "#lesson-interactive-lab" },
-            { key: "anchor", num: 4, label: "4. Chốt ý chính", target: "#lesson-anchor-card" }
-          ];
+      var items = [
+        { key: "touch", num: 1, label: "1. Tình huống", target: "#lesson-touch-card" },
+        { key: "anchor", num: 2, label: "2. Chốt ý chính", target: "#lesson-anchor-card" }
+      ];
       var doneCount = items.filter(function (it) { return !!beatsObj[it.key]; }).length;
       var stripPct = Math.round((doneCount / items.length) * 100);
       var firstPending = items.find(function (it) { return !beatsObj[it.key]; });
@@ -3073,7 +3065,7 @@
 
       beatStripEl.innerHTML =
         '<div class="beat-strip__head">' +
-          '<span class="beat-strip__title">' + (isCh1 ? "Tiến trình bài học" : "4 bước học chủ động") + "</span>" +
+          '<span class="beat-strip__title">Tiến trình bài học</span>' +
           '<span class="beat-strip__meta">' + doneCount + "/" + items.length + " bước • " + stripPct + "%</span>" +
         "</div>" +
         '<div class="beat-strip__track">' +
@@ -3094,9 +3086,6 @@
         btn.addEventListener("click", function () {
           var sel = btn.getAttribute("data-beat-jump");
           var targetEl = document.querySelector(sel);
-          if (sel === "#lesson-interactive-lab" && (!targetEl || targetEl.hidden)) {
-            targetEl = document.getElementById("lesson-socratic-drawer");
-          }
           if (targetEl && typeof targetEl.scrollIntoView === "function") {
             targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
           }
@@ -3128,105 +3117,24 @@
     }
 
     function renderSocraticDrawer(lesson) {
-      if (!socraticDrawerEl || !lesson) return;
-      if (isCh1Lesson(lesson)) {
-        socraticDrawerEl.hidden = true;
-        socraticDrawerEl.innerHTML = "";
-        return;
-      }
-      var data = resolveLessonCheckData(lesson, getMode());
-      var steps = data.socraticSteps || [];
-      var D = window.THPDeepCS;
-      var beatsObj = (D && typeof D.getLessonBeats === "function") ? D.getLessonBeats(lesson.id) : { do: false };
-
-      socraticDrawerEl.hidden = false;
-      var stepsHtml = steps.map(function (st, idx) {
-        var revealed = idx < socraticStepCount;
-        return (
-          '<div class="socratic-step ' + (revealed ? "is-revealed" : "is-locked") + '">' +
-            '<span class="socratic-step__badge">' + esc(st.title) + "</span>" +
-            '<p class="socratic-step__text">' +
-              (revealed ? esc(st.text) : "Bấm “Cần gợi ý?” bên dưới để mở từng bước hướng dẫn mà không bị trừ điểm.") +
-            "</p>" +
-          "</div>"
-        );
-      }).join("");
-
-      var nextStepNum = socraticStepCount + 1;
-      var hintBtnLabel = socraticStepCount >= steps.length
-        ? "Đã mở đủ 3 bước gợi ý"
-        : (socraticStepCount === 0 ? "Cần gợi ý? (Bước 1/3)" : ("Xem tiếp gợi ý (Bước " + nextStepNum + "/3)"));
-
-      socraticDrawerEl.innerHTML =
-        '<div class="socratic-drawer__head">' +
-          '<div class="stack" style="gap:2px;">' +
-            '<h3 class="socratic-drawer__title">3. Thử tay &amp; Gợi ý từng bước</h3>' +
-            '<p class="socratic-drawer__sub">Không trừ điểm khi mở gợi ý — hệ thống gợi mở từng bước để bạn tự tìm cách giải.</p>' +
-          "</div>" +
-          '<span class="badge ' + (beatsObj.do ? "badge--success" : "badge--teal") + '">' + (beatsObj.do ? "Đã thực hành" : "Bước 3/4") + "</span>" +
-        "</div>" +
-        '<div class="socratic-drawer__list">' + stepsHtml + "</div>" +
-        '<div class="socratic-drawer__actions">' +
-          '<div class="row" style="gap:8px; flex-wrap:wrap;">' +
-            '<button type="button" class="btn btn--secondary btn--sm" data-socratic-reveal="1"' + (socraticStepCount >= steps.length ? " disabled" : "") + ">" + esc(hintBtnLabel) + "</button>" +
-            (socraticStepCount > 0 ? '<button type="button" class="btn btn--secondary btn--sm" data-socratic-reset="1">Thu gọn gợi ý</button>' : "") +
-          "</div>" +
-          (!beatsObj.do
-            ? '<button type="button" class="btn btn--primary btn--sm" data-socratic-done="1">Đánh dấu đã thử tay</button>'
-            : '<span class="text-secondary" style="font-size:var(--fs-xs);">Đã ghi nhận hoàn thành bước thử tay</span>') +
-        "</div>";
-
-      var revBtn = socraticDrawerEl.querySelector("[data-socratic-reveal]");
-      if (revBtn) {
-        revBtn.addEventListener("click", function () {
-          if (socraticStepCount < steps.length) {
-            socraticStepCount++;
-            renderSocraticDrawer(lesson);
-          }
-        });
-      }
-      var resBtn = socraticDrawerEl.querySelector("[data-socratic-reset]");
-      if (resBtn) {
-        resBtn.addEventListener("click", function () {
-          socraticStepCount = 0;
-          renderSocraticDrawer(lesson);
-        });
-      }
-      var doBtn = socraticDrawerEl.querySelector("[data-socratic-done]");
-      if (doBtn) {
-        doBtn.addEventListener("click", function () {
-          if (D && typeof D.markBeat === "function") {
-            D.markBeat(lesson.id, "do", true, {
-              chapterId: lesson.chapterId,
-              lessonTitle: lesson.title
-            });
-          }
-          renderBeatStrip(lesson);
-          renderSocraticDrawer(lesson);
-        });
-      }
+      if (!socraticDrawerEl) return;
+      socraticDrawerEl.hidden = true;
+      socraticDrawerEl.innerHTML = "";
     }
 
     function renderAnchorCard(lesson) {
       if (!anchorCardEl || !lesson) return;
-      var isCh1 = isCh1Lesson(lesson);
       var data = resolveLessonCheckData(lesson, getMode());
       var isDone = isLessonCompleted(lesson.id);
-      var D = window.THPDeepCS;
-      var beatsObj = (D && typeof D.getLessonBeats === "function") ? D.getLessonBeats(lesson.id) : { predict: false, anchor: isDone };
       var readyNote = isDone
         ? "Đã hoàn thành bài học và thêm vào lịch ôn tập 1–3–7–21 ngày."
-        : (isCh1
-            ? "Đọc kỹ phần Chốt ý chính và bấm hoàn thành khi đã nắm vững bài học."
-            : (beatsObj.predict
-                ? "Bạn đã hoàn thành bước Thử đoán — bấm nút bên cạnh để chốt ý chính và hoàn thành bài."
-                : "Đọc kỹ phần Chốt ý chính và làm câu Thử đoán ở trên, hoặc bấm hoàn thành khi đã nắm vững."));
+        : "Đọc kỹ phần Chốt ý chính và bấm hoàn thành khi đã nắm vững bài học.";
 
       anchorCardEl.className = "alert alert--info stack";
       anchorCardEl.style.gap = "var(--sp-3)";
       anchorCardEl.innerHTML =
         '<div class="stack" style="gap:4px;">' +
-          '<p class="alert__title">' + (isCh1 ? "Chốt ý chính" : "4. Chốt ý chính") + "</p>" +
+          '<p class="alert__title">Chốt ý chính</p>' +
           '<p class="alert__text">' + esc(data.anchorSummary) + "</p>" +
         "</div>" +
         '<div class="row" style="justify-content:space-between; align-items:center; gap:var(--sp-3); flex-wrap:wrap;">' +
@@ -3378,308 +3286,15 @@
     }
 
     function mountInteractiveLab(lesson) {
-      if (!labMount || !lesson) return;
-      var mode = getMode();
-      if (window.THPLabs && typeof window.THPLabs.mount === "function") {
-        var hasLab = typeof window.THPLabs.hasLabForLesson === "function"
-          ? window.THPLabs.hasLabForLesson(lesson.id, lesson.chapterId)
-          : true;
-        if (hasLab) {
-          labMount.hidden = false;
-          labMount.innerHTML = "";
-          try {
-            window.THPLabs.mount(labMount, {
-              lessonId: lesson.id,
-              chapterId: lesson.chapterId,
-              mode: mode,
-              onComplete: function () {
-                if (window.THPDeepCS && typeof window.THPDeepCS.markBeat === "function") {
-                  window.THPDeepCS.markBeat(lesson.id, "do", true, {
-                    chapterId: lesson.chapterId,
-                    lessonTitle: lesson.title
-                  });
-                }
-                renderBeatStrip(lesson);
-                renderSocraticDrawer(lesson);
-                drawerCtrl.render(curriculum, { page: "lesson", chapterId: lesson.chapterId, lessonId: lesson.id });
-              }
-            });
-          } catch (err) {
-            labMount.hidden = true;
-          }
-          return;
-        }
-      }
+      if (!labMount) return;
       labMount.hidden = true;
+      labMount.innerHTML = "";
     }
 
     function renderInlineCheck(lesson) {
-      if (!inlineCheckMount || !lesson) return;
-      if (isCh1Lesson(lesson)) {
-        inlineCheckMount.hidden = true;
-        inlineCheckMount.innerHTML = "";
-        return;
-      }
-      inlineCheckMount.hidden = false;
-      var mode = getMode();
-      var data = resolveLessonCheckData(lesson, mode);
-      var doneIds = S.load("completedLessons") || [];
-      var isLessonDone = doneIds.indexOf(lesson.id) !== -1;
-
-      var optsHtml = ["A", "B", "C", "D"].map(function (letter) {
-        var txt = data.predictOptions[letter];
-        if (!txt) return "";
-        var cls = "cr-check-opt";
-        if (predictResult) {
-          if (letter === data.predictCorrect) cls += " is-correct";
-          else if (letter === predictPick && letter !== data.predictCorrect) cls += " is-wrong";
-        } else if (predictPick === letter) {
-          cls += " is-selected";
-        }
-        return (
-          '<button type="button" class="' + cls + '" data-cr-opt="' + letter + '"' + (predictResult ? " disabled" : "") + ">" +
-            '<span class="cr-check-opt__key mono">' + letter + "</span>" +
-            '<span class="cr-check-opt__txt">' + esc(cleanLearnerText(txt)) + "</span>" +
-          "</button>"
-        );
-      }).join("");
-
-      var confHtml = [1, 2, 3, 4, 5].map(function (c) {
-        return (
-          '<button type="button" class="cr-conf-btn' + (predictConf === c ? " is-selected" : "") + '" data-cr-conf="' + c + '"' + (predictResult ? " disabled" : "") + ">" +
-            c +
-          "</button>"
-        );
-      }).join("");
-
-      var feedbackHtml = "";
-      if (predictResult) {
-        var isRight = !!predictResult.isCorrect;
-        var highConfWrong = !isRight && predictConf >= 4;
-        var reflectionHtml = "";
-        if (highConfWrong) {
-          var chips = [
-            "Đọc lướt chi tiết quan trọng trong tình huống",
-            "Nhầm cách hệ thống hoạt động bên dưới"
-          ];
-          reflectionHtml =
-            '<div class="stack" style="gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--c-border);">' +
-              '<p style="font-size:var(--fs-xs); font-weight:600;">Mình vừa nhầm ở điểm nào? (Lưu nhanh vào Nhật ký ôn tập)</p>' +
-              '<div class="row" style="gap:6px; flex-wrap:wrap;">' +
-                chips.map(function (chTxt, ci) {
-                  return '<button type="button" class="btn btn--secondary btn--sm" data-refl-chip="' + ci + '">' + esc(chTxt) + "</button>";
-                }).join("") +
-              "</div>" +
-              '<div class="row" style="gap:6px; flex-wrap:wrap;">' +
-                '<input type="text" class="field__input" style="flex:1; min-width:200px; height:34px; font-size:var(--fs-xs);" id="cr-reflection-input" placeholder="Ghi nhanh 1 dòng lý do..." value="' + esc(reflectionText) + '">' +
-                '<button type="button" class="btn btn--primary btn--sm" data-refl-save="1">' + (reflectionSaved ? "Đã lưu ghi chú" : "Lưu ghi chú") + "</button>" +
-              "</div>" +
-            "</div>";
-        }
-
-        feedbackHtml =
-          '<div class="cr-check-feedback ' + (isRight ? "is-correct" : "is-wrong") + '">' +
-            '<p class="cr-check-feedback__title">' +
-              (isRight ? "Chính xác!" : ("Chưa chính xác — Đáp án đúng là " + esc(data.predictCorrect))) +
-            "</p>" +
-            '<p class="cr-check-feedback__body">' + esc(data.predictExplain) + "</p>" +
-            (highConfWrong
-              ? '<p class="cr-check-feedback__note">Đã tự động mở phần đối chiếu Điểm dễ hiểu nhầm bên dưới và lưu vào Nhật ký ôn tập.</p>'
-              : "") +
-            reflectionHtml +
-          "</div>";
-      }
-
-      var practiceHref = lesson.practiceId
-        ? ("student-practice-detail.html?id=" + encodeURIComponent(lesson.practiceId))
-        : ("student-practice-detail.html?chapter=" + encodeURIComponent(lesson.chapterId || "ch1"));
-
-      var canSubmitPredict = !!(predictPick && predictConf);
-
-      inlineCheckMount.innerHTML =
-        '<section class="cr-check-card" aria-label="Thử đoán trước khi xem">' +
-          '<div class="cr-check-card__head">' +
-            '<span class="badge badge--info">2. THỬ ĐOÁN TRƯỚC KHI XEM</span>' +
-            '<span class="text-muted" style="font-size:var(--fs-2xs);">Chọn đáp án và mức tự tin (1–5) trước khi kiểm tra</span>' +
-          "</div>" +
-          '<p class="cr-check-card__prompt">' + esc(data.predictPrompt) + "</p>" +
-          '<div class="cr-check-opts">' + optsHtml + "</div>" +
-          '<div class="cr-check-bar">' +
-            '<div class="cr-conf-group">' +
-              '<span class="cr-conf-group__label">Mức tự tin (1–5):</span>' +
-              '<div class="cr-conf-pills">' + confHtml + "</div>" +
-            "</div>" +
-            '<div class="row" style="gap:8px;">' +
-              (predictResult
-                ? '<button type="button" class="btn btn--secondary btn--sm" data-cr-retry="1">Thử lại</button>'
-                : '<button type="button" class="btn btn--primary btn--sm" data-cr-submit="1"' + (!canSubmitPredict ? " disabled" : "") + ">Kiểm tra</button>") +
-            "</div>" +
-          "</div>" +
-          feedbackHtml +
-        "</section>" +
-        '<details class="cr-misconception"' + (bpOpened ? " open" : "") + ">" +
-          '<summary class="cr-misconception__summary">' +
-            "<span>Điểm dễ hiểu nhầm &amp; Bản chất thật</span>" +
-            '<span class="text-muted" style="font-size:var(--fs-2xs); font-weight:500;">Mở xem đối chiếu</span>' +
-          "</summary>" +
-          '<div class="cr-misconception__grid">' +
-            '<div class="breakpoint-stage breakpoint-stage--metaphor">' +
-              '<span class="breakpoint-stage__label">1. Cách hiểu phổ biến</span>' +
-              '<p class="breakpoint-stage__text">' + esc(data.surfaceMetaphor) + "</p>" +
-            "</div>" +
-            '<div class="breakpoint-stage breakpoint-stage--break">' +
-              '<span class="breakpoint-stage__label">2. Điểm dễ hiểu nhầm</span>' +
-              '<p class="breakpoint-stage__text">' + esc(data.breakpointScenario) + "</p>" +
-            "</div>" +
-            '<div class="breakpoint-stage breakpoint-stage--machine">' +
-              '<span class="breakpoint-stage__label">3. Bản chất thật</span>' +
-              '<p class="breakpoint-stage__text">' + esc(data.realMechanism) + "</p>" +
-            "</div>" +
-          "</div>" +
-        "</details>" +
-        '<div class="cr-lesson-actions">' +
-          '<a class="btn btn--secondary btn--sm" href="' + practiceHref + '">Mở bài thực hành liên quan</a>' +
-          '<button type="button" class="btn btn--sm ' + (isLessonDone ? "btn--secondary" : "btn--primary") + '" data-cr-mark-done="1"' + (isLessonDone ? " disabled" : "") + ">" +
-            (isLessonDone ? "Đã hoàn thành bài học" : "Đánh dấu hoàn thành bài") +
-          "</button>" +
-        "</div>";
-
-      inlineCheckMount.querySelectorAll("[data-cr-opt]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          if (predictResult) return;
-          predictPick = btn.getAttribute("data-cr-opt");
-          renderInlineCheck(lesson);
-        });
-      });
-
-      inlineCheckMount.querySelectorAll("[data-cr-conf]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          if (predictResult) return;
-          predictConf = Number(btn.getAttribute("data-cr-conf"));
-          renderInlineCheck(lesson);
-        });
-      });
-
-      var submitBtn = inlineCheckMount.querySelector("[data-cr-submit]");
-      if (submitBtn) {
-        submitBtn.addEventListener("click", function () {
-          if (!predictPick || !predictConf) return;
-          var isRight = predictPick === data.predictCorrect;
-          predictResult = { isCorrect: isRight };
-          reflectionText = "";
-          reflectionSaved = false;
-          lastMismatchId = null;
-
-          if (window.THPDeepCS && typeof window.THPDeepCS.recordCalibration === "function") {
-            var calRes = window.THPDeepCS.recordCalibration(lesson.id, predictConf, isRight, {
-              chapterId: lesson.chapterId,
-              lessonTitle: lesson.title,
-              predicted: predictPick + ". " + cleanLearnerText(data.predictOptions[predictPick] || ""),
-              actual: data.predictCorrect + ". " + cleanLearnerText(data.predictOptions[data.predictCorrect] || ""),
-              prompt: data.predictPrompt,
-              explain: data.predictExplain,
-              schulteLevel: data.schulteLevel,
-              source: "lesson-inline"
-            });
-            if (calRes && calRes.mismatch && calRes.mismatch.id) {
-              lastMismatchId = calRes.mismatch.id;
-            }
-          }
-          if (predictConf >= 4 && !isRight) {
-            bpOpened = true;
-            if (window.THPDeepCS && typeof window.THPDeepCS.unlockBreakpoint === "function") {
-              window.THPDeepCS.unlockBreakpoint(lesson.id, {
-                chapterId: lesson.chapterId,
-                lessonTitle: lesson.title,
-                surfaceMetaphor: data.surfaceMetaphor,
-                breakpointScenario: data.breakpointScenario,
-                notionalMachine: data.realMechanism
-              });
-            }
-          }
-          if (window.THPDeepCS && typeof window.THPDeepCS.markBeat === "function") {
-            var updatedBeats = window.THPDeepCS.markBeat(lesson.id, "predict", true, {
-              chapterId: lesson.chapterId,
-              lessonTitle: lesson.title
-            });
-            if (updatedBeats && updatedBeats.anchor && !isLessonCompleted(lesson.id)) {
-              completeLessonWithAnchor(lesson, false);
-              return;
-            }
-          }
-          renderBeatStrip(lesson);
-          renderAnchorCard(lesson);
-          renderInlineCheck(lesson);
-        });
-      }
-
-      var chipTexts = [
-        "Đọc lướt chi tiết quan trọng trong tình huống",
-        "Nhầm cách hệ thống hoạt động bên dưới"
-      ];
-      inlineCheckMount.querySelectorAll("[data-refl-chip]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          var txt = chipTexts[Number(btn.getAttribute("data-refl-chip"))] || "";
-          reflectionText = txt;
-          if (lastMismatchId && window.THPDeepCS && typeof window.THPDeepCS.updateMismatchReflection === "function") {
-            window.THPDeepCS.updateMismatchReflection(lastMismatchId, txt);
-            reflectionSaved = true;
-            if (S) S.toast("Đã lưu ghi chú", "Lý do nhầm lẫn đã được lưu vào Nhật ký ôn tập.", "success");
-          }
-          renderInlineCheck(lesson);
-        });
-      });
-
-      var reflSaveBtn = inlineCheckMount.querySelector("[data-refl-save]");
-      if (reflSaveBtn) {
-        reflSaveBtn.addEventListener("click", function () {
-          var inp = document.getElementById("cr-reflection-input");
-          var txt = inp ? inp.value.trim() : reflectionText.trim();
-          reflectionText = txt;
-          if (lastMismatchId && txt && window.THPDeepCS && typeof window.THPDeepCS.updateMismatchReflection === "function") {
-            window.THPDeepCS.updateMismatchReflection(lastMismatchId, txt);
-            reflectionSaved = true;
-            if (S) S.toast("Đã lưu ghi chú", "Ghi chú của bạn đã được lưu vào Nhật ký ôn tập.", "success");
-            renderInlineCheck(lesson);
-          }
-        });
-      }
-
-      var retryBtn = inlineCheckMount.querySelector("[data-cr-retry]");
-      if (retryBtn) {
-        retryBtn.addEventListener("click", function () {
-          predictPick = null;
-          predictConf = null;
-          predictResult = null;
-          lastMismatchId = null;
-          reflectionText = "";
-          reflectionSaved = false;
-          renderInlineCheck(lesson);
-        });
-      }
-
-      var detailsEl = inlineCheckMount.querySelector(".cr-misconception");
-      if (detailsEl) {
-        detailsEl.addEventListener("toggle", function () {
-          bpOpened = detailsEl.open;
-          if (detailsEl.open && window.THPDeepCS && typeof window.THPDeepCS.unlockBreakpoint === "function") {
-            window.THPDeepCS.unlockBreakpoint(lesson.id, {
-              chapterId: lesson.chapterId,
-              lessonTitle: lesson.title,
-              surfaceMetaphor: data.surfaceMetaphor,
-              breakpointScenario: data.breakpointScenario,
-              notionalMachine: data.realMechanism
-            });
-          }
-        });
-      }
-
-      var doneBtn = inlineCheckMount.querySelector("[data-cr-mark-done]");
-      if (doneBtn) {
-        doneBtn.addEventListener("click", function () {
-          completeLessonWithAnchor(lesson, false);
-        });
-      }
+      if (!inlineCheckMount) return;
+      inlineCheckMount.hidden = true;
+      inlineCheckMount.innerHTML = "";
     }
 
     function updateFooterButtons(lesson) {
@@ -3776,6 +3391,21 @@
         return matched.length >= 2;
       }
 
+      function stripExplainPrefix(html) {
+        return String(html || "")
+          .trim()
+          .replace(/^<p>([\s\S]*)<\/p>$/i, "$1")
+          .replace(/^\s*(?:<(?:b|strong|i|em)>)?\s*Đáp án(?:\s*đúng)?\s*[:\-]\s*[A-D]\b[^<]*(?:<\/(?:b|strong|i|em)>)?\s*/i, "")
+          .replace(/^\s*(?:<(?:b|strong|i|em)>)?\s*Giải thích\s*[:\-]?\s*(?:<\/(?:b|strong|i|em)>)?\s*/i, "")
+          .trim();
+      }
+
+      function normalizePromptTitle(html) {
+        return String(html || "")
+          .trim()
+          .replace(/^<(?:b|strong)>(Câu\s*\d+\s*[:\.]?)<\/(?:b|strong)>\s*/i, "$1 ");
+      }
+
       function extractExplanation(det) {
         var result = { correct: "A", explainHtml: "" };
         if (!det) return result;
@@ -3789,8 +3419,9 @@
 
         var explainLis = detClone.querySelectorAll("li");
         if (explainLis.length) {
-          result.explainHtml = Array.prototype.slice.call(explainLis).map(function (li) {
-            return li.innerHTML.trim();
+          result.explainHtml = Array.prototype.slice.call(explainLis).map(function (li, idx) {
+            var h = li.innerHTML.trim();
+            return idx === 0 ? stripExplainPrefix(h) : h;
           }).join(" ");
           return result;
         }
@@ -3804,15 +3435,15 @@
             return true;
           });
           if (restPs.length) {
-            result.explainHtml = restPs.map(function (p) { return p.innerHTML.trim(); }).join("<br>");
+            result.explainHtml = restPs.map(function (p, idx) {
+              var h = p.innerHTML.trim();
+              return idx === 0 ? stripExplainPrefix(h) : h;
+            }).join("<br>");
             return result;
           }
         }
 
-        var raw = detClone.innerHTML.trim();
-        raw = raw.replace(/^\s*<p>\s*<(?:b|strong)>Đáp án(?:\s*đúng)?\s*[:\-]\s*[A-D]\.?<\/(?:b|strong)>\s*/i, "<p>");
-        raw = raw.replace(/^\s*<(?:b|strong)>Đáp án(?:\s*đúng)?\s*[:\-]\s*[A-D]\.?<\/(?:b|strong)>\s*/i, "");
-        result.explainHtml = raw;
+        result.explainHtml = stripExplainPrefix(detClone.innerHTML);
         return result;
       }
 
@@ -3843,7 +3474,7 @@
             var titleHtml = "";
             var bodyHtml = "";
             if (promptEls.length) {
-              titleHtml = promptEls[0].innerHTML.trim();
+              titleHtml = normalizePromptTitle(promptEls[0].innerHTML);
               if (promptEls.length > 1) {
                 bodyHtml = promptEls.slice(1).map(function (n) { return n.outerHTML; }).join("");
               }
@@ -4504,10 +4135,23 @@
       if (readingCard) {
         if (lesson.contentHtml) {
           readingCard.innerHTML = lesson.contentHtml;
+          Array.prototype.slice.call(readingCard.querySelectorAll("p")).forEach(function (p) {
+            if (/^\s*Điều hướng\s+Chương\s*4\s*:/i.test(p.textContent || "")) {
+              var prev = p.previousElementSibling;
+              if (prev && prev.tagName === "HR") prev.remove();
+              p.remove();
+            }
+          });
           enhanceLessonSelfCheckQuiz(readingCard, lesson);
           enhanceCh1InteractiveWidgets(readingCard, lesson);
           if (window.THPCh1Widgets && typeof window.THPCh1Widgets.mount === "function") {
             window.THPCh1Widgets.mount(readingCard, lesson);
+          }
+          if (window.THPCh23Widgets && typeof window.THPCh23Widgets.mount === "function") {
+            window.THPCh23Widgets.mount(readingCard, lesson);
+          }
+          if (window.THPCh45Widgets && typeof window.THPCh45Widgets.mount === "function") {
+            window.THPCh45Widgets.mount(readingCard, lesson);
           }
         } else {
           readingCard.innerHTML =
