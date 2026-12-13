@@ -6,9 +6,17 @@
 
 /* ---------- 1. Design tokens ---------- */
 :root {
-  /* màu — JetBrains / Nordic Slate Dark (phẳng, học thuật Tin học, đạt WCAG 2.2 AA) */
-  --c-primary: #2563eb;
-  --c-primary-hover: #3b82f6;
+  /* Bộ nhận diện thương hiệu TinHocPortal (Brand Kit) */
+  --thp-primary: #0B6E99;
+  --thp-primary-light: #0088C2;
+  --thp-primary-soft: #E6F4F9;
+  --thp-gradient-primary: linear-gradient(135deg, #0088C2 0%, #0B6E99 100%);
+  --thp-accent-amber: #D97706;
+  --thp-accent-amber-soft: #FEF3C7;
+
+  /* màu — TinHocPortal Brand Dark (đạt WCAG 2.2 AA) */
+  --c-primary: #0B6E99;
+  --c-primary-hover: #0088C2;
   --c-teal: #2f9e95;
   --c-teal-hover: #54b8ae;
   --c-icon: #54b8ae;
@@ -29,16 +37,16 @@
   --c-danger: #b83b46;
   --c-border: #364156;
   --c-border-control: #6c7b96;
-  --c-border-sky: #4a648a;
-  --tint-sky: rgba(53, 116, 240, 0.16);
+  --c-border-sky: #2d7fa3;
+  --tint-sky: rgba(11, 110, 153, 0.22);
   --tint-teal: rgba(84, 184, 174, 0.15);
   --tint-success: rgba(82, 179, 110, 0.15);
   --tint-warning: rgba(224, 168, 75, 0.15);
   --tint-error: rgba(224, 108, 117, 0.15);
 
   /* vai trò — ghi đè theo body[data-role] */
-  --c-accent: #6699ff;
-  --c-accent-hover: #8cb3ff;
+  --c-accent: #4cc3f0;
+  --c-accent-hover: #7dd3fc;
   --c-role-badge-bg: var(--tint-sky);
   --c-role-badge-text: var(--c-accent);
   --c-shell: #212735;
@@ -366,7 +374,7 @@ input, select, textarea { font: inherit; }
 textarea.field__input { height: auto; min-height: 120px; padding-block: var(--sp-3); resize: vertical; }
 select.field__input { appearance: none; }
 
-/* Badge phẳng hiện đại: chấm trạng thái 6px + chữ sắc nét, không đóng khung phát sáng */
+/* Badge phẳng hiện đại: chữ màu sắc nét, không khung phát sáng, không dấu chấm */
 .badge {
   display: inline-flex;
   align-items: center;
@@ -385,14 +393,6 @@ select.field__input { appearance: none; }
   white-space: nowrap;
   flex-shrink: 0;
 }
-.badge::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: currentColor;
-  flex: none;
-}
 .badge--neutral { color: var(--c-text-secondary); }
 .badge--info { color: var(--c-accent); }
 .badge--success { color: var(--c-success); }
@@ -409,11 +409,6 @@ a.badge,
   border: 1px solid var(--c-border);
   background: var(--c-panel);
   color: var(--c-text-secondary);
-}
-button.badge::before,
-a.badge::before,
-.filter-badges .badge::before {
-  display: none;
 }
 button.badge:hover,
 a.badge:hover,
@@ -519,18 +514,51 @@ a.pagination__page:hover { color: var(--c-text); }
 
 /* ---------- 5. Shells ---------- */
 
-/* Logo dùng chung */
+/* Logo dùng chung — Bộ nhận diện ngang chính thức TinHocPortal */
 .logo { display: inline-flex; align-items: center; gap: var(--sp-3); }
+.logo__img {
+  height: 38px;
+  width: auto;
+  max-width: none;
+  display: block;
+  object-fit: contain;
+}
+.logo--sm .logo__img { height: 32px; }
+.logo__img--dark { display: block; }
+.logo__img--light { display: none; }
+[data-theme="light"] .logo__img--dark { display: none; }
+[data-theme="light"] .logo__img--light { display: block; }
+
+/* Logo gộp nút ẩn/hiện thanh mục lục trong Classroom */
+.logo--drawer-toggle {
+  padding: 5px 10px;
+  margin-left: -10px;
+  border-radius: 10px;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid transparent;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.logo--drawer-toggle:hover {
+  background: var(--c-panel-2);
+  border-color: var(--c-border);
+}
+.logo--drawer-toggle:active {
+  transform: translateY(1px);
+}
 .logo__mark {
   width: 40px; height: 40px;
   display: inline-flex; align-items: center; justify-content: center;
+  padding: 5px;
   border-radius: var(--r-control);
-  background: var(--c-primary);
-  color: var(--c-deep);
+  background: var(--thp-gradient-primary);
+  color: #ffffff;
   font-size: 15px; font-weight: 700;
+  flex: none;
 }
-.logo__name { font-size: var(--fs-lg); font-weight: 700; color: #fff; }
-.logo--sm .logo__mark { width: 34px; height: 34px; font-size: var(--fs-xs); }
+.logo__mark svg { width: 100%; height: 100%; display: block; }
+.logo__name { font-size: var(--fs-lg); font-weight: 700; color: #fff; letter-spacing: -0.01em; }
+.logo--sm .logo__mark { width: 34px; height: 34px; padding: 4px; font-size: var(--fs-xs); }
 .logo--sm .logo__name { font-size: 17px; }
 
 /* Site header (marketing) */
@@ -2270,19 +2298,19 @@ body[data-role="admin"] .assign-card__desc { font-size: var(--fs-base); color: v
 
 /* ---------- 20. Giao diện sáng ([data-theme="light"]) ---------- */
 [data-theme="light"] {
-  --c-primary: #0369a1;
-  --c-primary-hover: #075985;
+  --c-primary: #0B6E99;
+  --c-primary-hover: #095A7E;
   --c-teal: #0f766e;
   --c-teal-hover: #115e59;
-  --c-icon: #0f766e;
+  --c-icon: #0B6E99;
   --c-text: #0f172a;
   --c-text-secondary: #475569;
   --c-text-muted: #526075;
-  --c-bg: #f8fafc;
+  --c-bg: #F7FAFC;
   --c-surface: #ffffff;
   --c-panel: #ffffff;
   --c-panel-2: #f1f5f9;
-  --c-deep: #e0f2fe;
+  --c-deep: #E6F4F9;
   --c-success: #047857;
   --c-success-bg: #10b981;
   --c-warning: #b45309;
@@ -2292,11 +2320,11 @@ body[data-role="admin"] .assign-card__desc { font-size: var(--fs-base); color: v
   --c-danger: #be123c;
   --c-border: #e2e8f0;
   --c-border-control: #7c8b9e;
-  --c-border-sky: rgba(3, 105, 161, 0.28);
-  --tint-sky: rgba(3, 105, 161, 0.10);
+  --c-border-sky: rgba(11, 110, 153, 0.28);
+  --tint-sky: rgba(11, 110, 153, 0.10);
   --tint-teal: rgba(15, 118, 110, 0.10);
   --tint-success: #ecfdf5;
-  --tint-warning: #fffbeb;
+  --tint-warning: #FEF3C7;
   --tint-error: #fff1f2;
   --c-accent: var(--c-primary);
   --c-accent-hover: var(--c-primary-hover);
@@ -3701,12 +3729,12 @@ button.mode-switcher.is-ocean,
   --c-shell: #ffffff;
   --c-panel: #ffffff;
   --c-panel-2: #e6f2f8;
-  --c-deep: #e0f2fe;
-  --c-border: rgba(14, 116, 144, 0.16);
+  --c-deep: #E6F4F9;
+  --c-border: rgba(11, 110, 153, 0.16);
   --c-border-control: #6c8296;
-  --c-border-sky: rgba(3, 105, 161, 0.28);
-  --c-accent: #0369a1;
-  --c-accent-hover: #075985;
+  --c-border-sky: rgba(11, 110, 153, 0.30);
+  --c-accent: #0B6E99;
+  --c-accent-hover: #095A7E;
   --c-teal: #0f766e;
   --c-teal-hover: #115e59;
 }
@@ -4692,7 +4720,7 @@ button.mode-switcher.is-ocean,
 
 .udacity-card__cover {
   position: relative;
-  height: 112px;
+  height: 142px;
   padding: 14px 16px;
   display: flex;
   align-items: flex-start;
@@ -4700,39 +4728,93 @@ button.mode-switcher.is-ocean,
   gap: 12px;
   overflow: hidden;
   flex: none;
+  background: var(--cover-fallback, linear-gradient(135deg, #0088C2 0%, #0B6E99 100%));
+}
+.udacity-card__cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--cover-img, none);
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+  transition: transform 0.35s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.udacity-card:hover .udacity-card__cover::before {
+  transform: scale(1.05);
 }
 .udacity-card__cover::after {
   content: "";
   position: absolute;
-  right: -24px;
-  bottom: -36px;
-  width: 132px;
-  height: 132px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.16), transparent 70%);
+  inset: 0;
+  background: linear-gradient(90deg, rgba(15, 23, 42, 0.14) 0%, rgba(15, 23, 42, 0.02) 55%, transparent 100%);
   pointer-events: none;
+  z-index: 0;
+}
+.udacity-card__cover--std-1::after,
+.udacity-card__cover--ocean-1::after {
+  background: linear-gradient(90deg, rgba(2, 132, 199, 0.22) 0%, rgba(2, 132, 199, 0.02) 52%, rgba(2, 8, 23, 0.04) 100%);
 }
 
-/* Tông màu 5 chương học thuật phân biệt rõ (Standard) */
-.udacity-card__cover--std-1 { background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%); }
-.udacity-card__cover--std-2 { background: linear-gradient(135deg, #0f766e 0%, #0891b2 100%); }
-.udacity-card__cover--std-3 { background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); }
-.udacity-card__cover--std-4 { background: linear-gradient(135deg, #9a3412 0%, #d97706 100%); }
-.udacity-card__cover--std-5 { background: linear-gradient(135deg, #312e81 0%, #4f46e5 100%); }
-.udacity-card__cover--std-final { background: linear-gradient(135deg, #881337 0%, #e11d48 100%); }
+/* Ảnh nền & màu dự phòng 5 chương học + Thi cuối kỳ (Standard — Bộ nhận diện WebP) */
+.udacity-card__cover--std-1 {
+  --cover-fallback: linear-gradient(135deg, #0088C2 0%, #0B6E99 100%);
+  --cover-img: url("../assets/chapters/ch1-tin-hoc-van-phong.webp");
+}
+.udacity-card__cover--std-2 {
+  --cover-fallback: linear-gradient(135deg, #0f766e 0%, #0B6E99 100%);
+  --cover-img: url("../assets/chapters/ch2-he-dieu-hanh-may-tinh.webp");
+}
+.udacity-card__cover--std-3 {
+  --cover-fallback: linear-gradient(135deg, #095A7E 0%, #0088C2 100%);
+  --cover-img: url("../assets/chapters/ch3-mang-may-tinh-internet.webp");
+}
+.udacity-card__cover--std-4 {
+  --cover-fallback: linear-gradient(135deg, #9a3412 0%, #D97706 100%);
+  --cover-img: url("../assets/chapters/ch4-an-toan-bao-mat.webp");
+}
+.udacity-card__cover--std-5 {
+  --cover-fallback: linear-gradient(135deg, #0F172A 0%, #0B6E99 100%);
+  --cover-img: url("../assets/chapters/ch5-tu-duy-thuat-toan.webp");
+}
+.udacity-card__cover--std-final {
+  --cover-fallback: linear-gradient(135deg, #0F172A 0%, #0088C2 100%);
+  --cover-img: url("../assets/chapters/ch6-lap-trinh-ai.webp");
+}
 
-/* Tông màu 5 tầng biển sâu (Ocean: 0–200m → 6.000–11.000m) */
-.udacity-card__cover--ocean-1 { background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%); }
-.udacity-card__cover--ocean-2 { background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%); }
-.udacity-card__cover--ocean-3 { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); }
-.udacity-card__cover--ocean-4 { background: linear-gradient(135deg, #042f2e 0%, #0f766e 100%); }
-.udacity-card__cover--ocean-5 { background: linear-gradient(135deg, #1e1b4b 0%, #3b0764 100%); }
-.udacity-card__cover--ocean-final { background: linear-gradient(135deg, #090d1f 0%, #7c2d12 55%, #b45309 100%); }
-[data-learning-mode="ocean"] .udacity-card__cover--std-1 { background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%); }
-[data-learning-mode="ocean"] .udacity-card__cover--std-2 { background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%); }
-[data-learning-mode="ocean"] .udacity-card__cover--std-3 { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); }
-[data-learning-mode="ocean"] .udacity-card__cover--std-4 { background: linear-gradient(135deg, #042f2e 0%, #0f766e 100%); }
-[data-learning-mode="ocean"] .udacity-card__cover--std-5 { background: linear-gradient(135deg, #1e1b4b 0%, #3b0764 100%); }
+/* Ảnh nền & màu dự phòng 5 tầng biển sâu + Tổng kết (Ocean: 0–200m → 6.000–11.000m) */
+.udacity-card__cover--ocean-1,
+[data-learning-mode="ocean"] .udacity-card__cover--std-1 {
+  --cover-fallback: linear-gradient(135deg, #0088C2 0%, #38bdf8 100%);
+  --cover-img: url("../assets/chapters/ch1-tin-hoc-van-phong.webp");
+}
+.udacity-card__cover--ocean-2,
+[data-learning-mode="ocean"] .udacity-card__cover--std-2 {
+  --cover-fallback: linear-gradient(135deg, #0B6E99 0%, #0088C2 100%);
+  --cover-img: url("../assets/chapters/ch2-he-dieu-hanh-may-tinh.webp");
+}
+.udacity-card__cover--ocean-3,
+[data-learning-mode="ocean"] .udacity-card__cover--std-3 {
+  --cover-fallback: linear-gradient(135deg, #0F172A 0%, #0B6E99 100%);
+  --cover-img: url("../assets/chapters/ch3-mang-may-tinh-internet.webp");
+}
+.udacity-card__cover--ocean-4,
+[data-learning-mode="ocean"] .udacity-card__cover--std-4 {
+  --cover-fallback: linear-gradient(135deg, #042f2e 0%, #0f766e 100%);
+  --cover-img: url("../assets/chapters/ch4-an-toan-bao-mat.webp");
+}
+.udacity-card__cover--ocean-5,
+[data-learning-mode="ocean"] .udacity-card__cover--std-5 {
+  --cover-fallback: linear-gradient(135deg, #0F172A 0%, #1e3a5f 100%);
+  --cover-img: url("../assets/chapters/ch5-tu-duy-thuat-toan.webp");
+}
+.udacity-card__cover--ocean-final,
+[data-learning-mode="ocean"] .udacity-card__cover--std-final {
+  --cover-fallback: linear-gradient(135deg, #090d1f 0%, #0B6E99 55%, #D97706 100%);
+  --cover-img: url("../assets/chapters/ch6-lap-trinh-ai.webp");
+}
 
 .quiz-hub-filters {
   display: flex;

@@ -235,7 +235,7 @@ html[data-font="large"] .bs { font-size: 18px; line-height: 28px; }
   box-shadow: 0 0 0 3px var(--tint-sky);
 }
 
-/* ---------- 7. Badge — chấm trạng thái 6px + chữ, không đóng khung (như .badge cũ) ---------- */
+/* ---------- 7. Badge — chữ màu phẳng, không đóng khung, không dấu chấm ---------- */
 .bs .badge {
   --bs-badge-padding-x: 0;
   --bs-badge-padding-y: 2px;
@@ -249,14 +249,6 @@ html[data-font="large"] .bs { font-size: 18px; line-height: 28px; }
   width: fit-content;
   gap: 6px;
   background: transparent;
-}
-.bs .badge::before {
-  content: "";
-  flex: none;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: currentColor;
 }
 .bs .badge-neutral, .bs .badge--neutral { color: var(--c-text-secondary); }
 .bs .badge-info, .bs .badge--info { color: var(--c-accent); }
@@ -274,8 +266,6 @@ html[data-font="large"] .bs { font-size: 18px; line-height: 28px; }
   background: var(--c-panel);
   color: var(--c-text-secondary);
 }
-.bs .badge-button::before,
-.bs button.badge::before { display: none; }
 .bs .badge-button:hover,
 .bs button.badge:hover { border-color: var(--c-border-sky); color: var(--c-text); }
 .bs button.badge.badge-info,

@@ -1,0 +1,19 @@
+{
+  "name": "TinHocPortal — CSE122 Tin học đại cương",
+  "short_name": "TinHocPortal",
+  "icons": [
+    {
+      "src": "android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#0B6E99",
+  "background_color": "#F7FAFC",
+  "display": "standalone"
+}

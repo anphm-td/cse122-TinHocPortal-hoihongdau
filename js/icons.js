@@ -520,13 +520,7 @@
       item.insertBefore(span, item.firstChild);
     });
 
-    /* 4. Classroom sidebar toggle icon-only button */
-    var crToggle = scope.getElementById ? scope.getElementById("cr-drawer-toggle") : scope.querySelector("#cr-drawer-toggle");
-    if (crToggle && crToggle.classList.contains("cr-toggle-btn--icon")) {
-      crToggle.innerHTML = svg("sidebar-toggle", { size: DEFAULT_SIZE, strokeWidth: DEFAULT_STROKE, className: "thp-icon--nav" });
-    }
-
-    /* 5. Video player play icon (default state) */
+    /* 4. Video player play icon (default state) */
     scope.querySelectorAll(".video-player__play").forEach(function (el) {
       if (el.getAttribute("data-thp-icon-ready")) return;
       el.setAttribute("data-thp-icon-ready", "1");

@@ -528,14 +528,8 @@
   /* header 390px không bị tràn khi có 2 nút */
   .site-header .container,
   .auth-header .container { gap: var(--sp-2); }
-  .site-header .logo__mark,
-  .auth-header .logo__mark {
-    width: 34px;
-    height: 34px;
-    font-size: var(--fs-xs);
-  }
-  .site-header .logo__name,
-  .auth-header .logo__name { font-size: 17px; }
+  .logo__img,
+  .logo--sm .logo__img { height: 28px; }
   .site-header__actions { gap: var(--sp-2); }
   .site-header__actions .btn,
   .auth-header .btn {
