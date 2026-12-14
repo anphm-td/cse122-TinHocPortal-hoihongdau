@@ -1,0 +1,244 @@
+DANH SÁCH ẢNH CẦN RENDER CHO BÀI GIẢNG TINHOCPORTAL (CSE122)
+Tổng số: 42 ảnh trọng tâm (đã loại bỏ ~47 sơ đồ luồng Mermaid vì web sẽ tự vẽ SVG)
+
+================================================================================
+QUY CHUẨN XUẤT ẢNH
+================================================================================
+- Thư mục lưu: assets/lessons/ (đặt đúng tên file bên dưới)
+- Kích thước:  1280x720 (16:9) cho ảnh minh họa / UI rộng
+               hoặc 1200x750 (16:10) cho ảnh đối chiếu Trước–Sau
+- Định dạng:   .jpg hoặc .webp (<= 250KB / ảnh)
+- Phong cách:  Nền sạch, tương phản rõ, khoanh màu xanh dương / cam kèm đánh số ① ② ③.
+               Tránh nhồi chữ quá nhỏ để đọc tốt trên cả điện thoại.
+
+================================================================================
+ĐỢT 1 (ƯU TIÊN CAO NHẤT) — CHƯƠNG 1: TIN HỌC VĂN PHÒNG (18 ẢNH)
+================================================================================
+
+--- A. Nhóm Microsoft Word (7 ảnh) ---
+
+[ ] 01 | ch1-01 | assets/lessons/ch1-01-before-after-formatting.jpg
+    Loại: Before / After
+    Nội dung: Bên trái: văn bản gõ Space/Enter thủ công bật ký hiệu ¶ lộn xộn;
+              bên phải: văn bản chuẩn A4 lề 2–2–3–2cm, dùng Styles & Spacing sạch sẽ.
+
+[ ] 02 | ch1-01 | assets/lessons/ch1-01-ruler-tabs-callout.jpg
+    Loại: UI Callout ①②③
+    Nội dung: Thanh thước Ruler Word chỉ rõ ① First Line Indent, ② Hanging Indent,
+              ③ Right Tab kèm đường chấm (Leader ....).
+
+[ ] 03 | ch1-02 | assets/lessons/ch1-02-table-anatomy.jpg
+    Loại: UI Callout ①②③
+    Nội dung: Bảng biểu Word khoanh rõ ① Merge/Split Cells, ② Căn lề 9 hướng (Cell Alignment),
+              ③ Repeat Header Rows lặp dòng tiêu đề sang trang 2.
+
+[ ] 04 | ch1-03 | assets/lessons/ch1-03-heading-navigation-toc.jpg
+    Loại: UI Callout ①②③
+    Nội dung: Cửa sổ Word mở đồng thời ① Styles Heading 1–3, ② Navigation Pane bên trái,
+              ③ Mục lục tự động (Table of Contents).
+
+[ ] 05 | ch1-03 | assets/lessons/ch1-03-section-break-pagenum.jpg
+    Loại: Sơ đồ trực quan
+    Nội dung: 3 trang nối tiếp: Trang bìa (Section 1 — không số) → Mục lục (Section 2 — số i,
+              tắt Link to Previous) → Nội dung (Section 3 — số 1).
+
+[ ] 06 | ch1-04 | assets/lessons/ch1-04-mail-merge-flow.jpg
+    Loại: Sơ đồ 3 thành phần
+    Nội dung: Bảng Excel nguồn (HoTen, Lop) + Mẫu thư Word có <<HoTen>> → qua nút Preview Results
+              → ra 30 thư mời cá nhân hóa (kèm hộp nhỏ lỗi ngày tháng Alt+F9).
+
+[ ] 07 | ch1-09 | assets/lessons/ch1-09-track-changes-forms.jpg
+    Loại: UI Callout ①②③
+    Nội dung: Giao diện Word hiển thị ① Track Changes (All Markup vs No Markup),
+              ② Thẻ Developer / Content Controls, ③ Inspect Document xóa siêu dữ liệu trước khi xuất PDF.
+
+--- B. Nhóm Microsoft Excel (7 ảnh) ---
+
+[ ] 08 | ch1-05 | assets/lessons/ch1-05-relative-vs-absolute.jpg
+    Loại: Before / After
+    Nội dung: Bảng điểm kéo Fill Handle xuống: bên trái quên $ (C2 trượt thành C3 → lỗi #VALUE!/0);
+              bên phải bấm F4 khóa $C$2 → tính đúng cả cột.
+
+[ ] 09 | ch1-05 | assets/lessons/ch1-05-data-types-alignment.jpg
+    Loại: Minh họa trực quan
+    Nội dung: 1 bảng nhỏ cho thấy quy tắc nhận diện kiểu ô Excel: Chữ căn trái, Số/Ngày căn phải,
+              Lỗi (#NAME?, #DIV/0!, ####) và ý nghĩa.
+
+[ ] 10 | ch1-06 | assets/lessons/ch1-06-vlookup-vs-xlookup.jpg
+    Loại: Sơ đồ bảng tra
+    Nội dung: Hai bảng cạnh nhau có mũi tên chỉ rõ: VLOOKUP chỉ tra từ trái sang phải
+              (đếm cột col_index, phải khóa $J$2:$K$4) vs. XLOOKUP tra 2 chiều trực tiếp.
+
+[ ] 11 | ch1-07 | assets/lessons/ch1-07-chart-selection-guide.jpg
+    Loại: Infographic 4 ô
+    Nội dung: Chọn đúng biểu đồ: Cột (so sánh nhóm), Đường (xu hướng thời gian),
+              Tròn (tỉ trọng ≤ 5 phần), Combo 2 trục (doanh thu + tỉ lệ %).
+
+[ ] 12 | ch1-07 | assets/lessons/ch1-07-pivottable-fields.jpg
+    Loại: UI Callout ①②③
+    Nội dung: Khung PivotTable Fields kéo thả Rows / Columns / Values / Filters
+              và bảng kết quả tổng hợp tự sinh bên cạnh.
+
+[ ] 13 | ch1-10 | assets/lessons/ch1-10-dirty-data-validation.jpg
+    Loại: Before / After
+    Nội dung: Cột dữ liệu CSV bẩn (dư dấu cách, sai ngày, trùng lặp) → qua TRIM / Text to Columns /
+              Remove Duplicates + hộp Data Validation danh sách thả xuống.
+
+[ ] 14 | ch1-11 | assets/lessons/ch1-11-powerquery-dashboard.jpg
+    Loại: Minh họa 2 phần
+    Nội dung: Bên trái: khung Power Query Editor có cột Applied Steps;
+              bên phải: mẫu Dashboard KPI 1 trang (3 thẻ KPI trên cùng + 2 biểu đồ + Slicer lọc).
+
+--- C. Nhóm Microsoft PowerPoint & AI Văn phòng (4 ảnh) ---
+
+[ ] 15 | ch1-08 | assets/lessons/ch1-08-wall-of-text-vs-visual.jpg
+    Loại: Before / After
+    Nội dung: Bên trái: Slide "tường chữ" chi chít 12 dòng bullet;
+              bên phải: Slide chuẩn Action Title + Big Number 84% + khoảng trắng thoáng & tương phản cao.
+
+[ ] 16 | ch1-08 | assets/lessons/ch1-08-slide-master-hierarchy.jpg
+    Loại: Sơ đồ phân cấp
+    Nội dung: Minh họa View → Slide Master: 1 Master gốc (chứa logo, font, màu chủ đạo) tỏa nhánh
+              xuống 3 Layout con (Title, 2 Columns, Chart) tự động đồng bộ.
+
+[ ] 17 | ch1-12 | assets/lessons/ch1-12-cgse-prompt-anatomy.jpg
+    Loại: Infographic 4 khối
+    Nội dung: Giải phẫu 1 câu lệnh AI công sở tốt theo khung màu C (Context) – G (Goal) –
+              S (Specs) – E (Edge cases / Luật cấm bịa) so với prompt sơ sài 1 dòng.
+
+[ ] 18 | ch1-12 | assets/lessons/ch1-12-pii-redaction-before-ai.jpg
+    Loại: Before / After
+    Nội dung: Bảng nhân sự gốc có bôi đỏ Ho_Ten, CCCD, So_DT → bảng đã ẩn danh (NV_01, bỏ PII)
+              trước khi đưa vào AI + bước kiểm chứng của con người.
+
+================================================================================
+ĐỢT 2 — CHƯƠNG 2 ĐẾN CHƯƠNG 5 (24 ẢNH)
+================================================================================
+
+--- Chương 2: Hệ điều hành & Máy tính (6 ảnh) ---
+
+[ ] 19 | ch2-01 | assets/lessons/ch2-01-von-neumann-cpu-ram.jpg
+    Loại: Minh họa 3D / Vector
+    Nội dung: Kiến trúc Von Neumann trực quan: CPU (CU + ALU + Registers) ↔ RAM ↔ Ổ cứng SSD
+              ↔ Thiết bị vào/ra, đánh dấu mũi tên Bus dữ liệu.
+
+[ ] 20 | ch2-02 | assets/lessons/ch2-02-binary-8bit-utf8.jpg
+    Loại: Infographic trực quan
+    Nội dung: Dãy 8 bóng đèn/bit (128 64 32 16 8 4 2 1) ghép thành số thập phân + ví dụ chữ 'A'
+              (65 → 01000001) và so sánh 1 GB (1000³) vs 1 GiB (1024³).
+
+[ ] 21 | ch2-03 | assets/lessons/ch2-03-os-kernel-taskmgr.jpg
+    Loại: UI Callout ①②③
+    Nội dung: Mô hình đồng tâm Hardware → Kernel → Shell → Apps kèm khung ảnh Task Manager
+              khoanh ① CPU %, ② Memory %, ③ Process đang treo.
+
+[ ] 22 | ch2-04 | assets/lessons/ch2-04-folder-tree-hidden-ext.jpg
+    Loại: Minh họa + Cảnh báo
+    Nội dung: Cây thư mục đối chiếu Đường dẫn tuyệt đối vs tương đối, kèm hộp cảnh báo bẫy
+              tệp hai đuôi (HoaDon.pdf.exe khi ẩn đuôi tệp).
+
+[ ] 23 | ch2-05 | assets/lessons/ch2-05-gui-vs-cli-commands.jpg
+    Loại: Before / After
+    Nội dung: So sánh thao tác chuột tạo 10 thư mục (GUI) vs. 1 dòng lệnh PowerShell/Terminal (CLI)
+              với bảng cheat-sheet 6 lệnh lõi pwd, ls, cd, mkdir, cp, rm.
+
+[ ] 24 | ch2-06 | assets/lessons/ch2-06-driver-path-vm.jpg
+    Loại: Infographic 3 cụm
+    Nội dung: Minh họa vai trò Driver (phiên dịch OS ↔ phần cứng), biến môi trường PATH
+              (danh bạ tìm lệnh), và Máy ảo (VM) chạy OS trong OS.
+
+--- Chương 3: Mạng máy tính & Internet (6 ảnh) ---
+
+[ ] 25 | ch3-01 | assets/lessons/ch3-01-lan-wan-devices.jpg
+    Loại: Minh họa không gian
+    Nội dung: Mạng gia đình/trường học (LAN: Laptop, Wi-Fi, Switch, Router) đi qua Modem/ONT
+              cáp quang ra Internet toàn cầu (WAN).
+
+[ ] 26 | ch3-02 | assets/lessons/ch3-02-packet-tcp-vs-udp.jpg
+    Loại: Minh họa so sánh
+    Nội dung: Bức ảnh cắt thành các gói tin có số thứ tự 1/4..4/4 đi đa đường; nửa dưới đối chiếu
+              TCP (bắt tay 3 bước, đảm bảo đủ gói) vs. UDP (bắn thẳng, nhanh cho video/game).
+
+[ ] 27 | ch3-03 | assets/lessons/ch3-03-url-dns-anatomy.jpg
+    Loại: Infographic giải phẫu
+    Nội dung: Giải phẫu 1 URL màu sắc từng khúc (https:// | subdomain.domain.edu.vn | /path | ?query=1)
+              + hành trình hỏi DNS (như tra danh bạ ra IP).
+
+[ ] 28 | ch3-04 | assets/lessons/ch3-04-http-devtools-status.jpg
+    Loại: UI Callout ①②③
+    Nội dung: Khung Chrome DevTools (F12 → Network) khoanh ① Disable cache,
+              ② Request Method (GET/POST), ③ Status Code kèm bảng màu 200 / 301 / 404 / 500.
+
+[ ] 29 | ch3-05 | assets/lessons/ch3-05-cmd-ipconfig-ping.jpg
+    Loại: UI Callout ①②③
+    Nội dung: Cửa sổ CMD/PowerShell mẫu khoanh rõ 3 dòng quan trọng trong ipconfig /all
+              (IPv4, Subnet Mask, Default Gateway) và kết quả ping (time=ms, TTL).
+
+[ ] 30 | ch3-06 | assets/lessons/ch3-06-cloud-permissions-bluf.jpg
+    Loại: Infographic 2 phần
+    Nội dung: Phân quyền Cloud (Viewer / Commenter / Editor — cảnh báo Anyone with link)
+              kết hợp cấu trúc Email chuẩn BLUF (ch3-07: kết luận lên đầu, tiêu đề rõ).
+
+--- Chương 4: An toàn & Bảo mật (6 ảnh) ---
+
+[ ] 31 | ch4-01 | assets/lessons/ch4-01-cia-triad-malware.jpg
+    Loại: Infographic
+    Nội dung: Tam giác CIA (Confidentiality · Integrity · Availability) kèm biểu tượng nhận diện
+              4 loại mã độc phổ biến (Virus, Trojan, Ransomware, Spyware).
+
+[ ] 32 | ch4-02 | assets/lessons/ch4-02-phishing-email-redflags.jpg
+    Loại: UI Callout ①②③④⑤
+    Nội dung: 1 email giả mạo ngân hàng/trường học khoanh đỏ 5 dấu hiệu: ① Domain giả (typosquatting),
+              ② Lời đe dọa gấp gáp, ③ Link thật hiện khi di chuột, ④ Tệp đính kèm lạ, ⑤ Lỗi xưng hô.
+
+[ ] 33 | ch4-03 | assets/lessons/ch4-03-password-2fa-shield.jpg
+    Loại: Minh họa trực quan
+    Nội dung: So sánh thời gian bẻ khóa mật khẩu yếu (123456 — tức thì) vs. Passphrase 4 từ
+              (hàng thế kỷ) + luồng xác thực 2FA (Authenticator/Passkey).
+
+[ ] 34 | ch4-04 | assets/lessons/ch4-04-encryption-hash-mitm.jpg
+    Loại: Sơ đồ trực quan
+    Nội dung: So sánh 3 cơ chế: Đối xứng (1 chìa chung), Bất đối xứng (ổ khóa công khai + chìa riêng),
+              Hàm băm SHA-256 (1 chiều — đổi 1 ký tự đổi cả chuỗi) + cảnh báo Wi-Fi công cộng MitM.
+
+[ ] 35 | ch4-05 | assets/lessons/ch4-05-backup-3-2-1-rule.jpg
+    Loại: Infographic 3 khối
+    Nội dung: Quy tắc sao lưu 3–2–1: 3 bản sao dữ liệu · trên 2 loại thiết bị khác nhau
+              (Laptop + Ổ cứng ngoài) · 1 bản lưu ngoại vi (Cloud/nơi khác) chống Ransomware.
+
+[ ] 36 | ch4-06 | assets/lessons/ch4-06-data-classification-4tier.jpg
+    Loại: Infographic 4 tầng
+    Nội dung: Bảng màu 4 cấp phân loại dữ liệu (Công khai · Nội bộ · Bảo mật · Tối mật)
+              gắn quy tắc "Được đưa / Cấm đưa vào AI công cộng" theo Nghị định 13/2023.
+
+--- Chương 5: Tư duy thuật toán (6 ảnh) ---
+
+[ ] 37 | ch5-01 | assets/lessons/ch5-01-computational-thinking-ipo.jpg
+    Loại: Infographic
+    Nội dung: 4 trụ cột Tư duy máy tính (Phân rã · Nhận diện mẫu · Trừu tượng hóa · Thuật toán)
+              nối vào hộp Input → Process → Output qua ví dụ đời thường.
+
+[ ] 38 | ch5-02 | assets/lessons/ch5-02-flowchart-symbols-guide.jpg
+    Loại: Bảng ký hiệu trực quan
+    Nội dung: 5 hình khối chuẩn của Lưu đồ (Oval Bắt đầu/Kết thúc · Hình bình hành Nhập/Xuất ·
+              Chữ nhật Xử lý · Hình thoi Điều kiện Có/Không · Mũi tên Luồng) đặt cạnh Giả mã tương ứng.
+
+[ ] 39 | ch5-03 | assets/lessons/ch5-03-variables-ram-branching.jpg
+    Loại: Minh họa trực quan
+    Nội dung: Các "ngăn chứa có nhãn" cho 4 kiểu dữ liệu (int, float, str, bool)
+              + ngã rẽ điều kiện if / elif / else và bảng chân trị màu AND / OR / NOT.
+
+[ ] 40 | ch5-04 | assets/lessons/ch5-04-loop-trace-table.jpg
+    Loại: Minh họa từng bước
+    Nội dung: Sơ đồ vòng lặp FOR (biết trước số lần) vs. WHILE (lặp theo điều kiện)
+              kèm ví dụ Bảng dò vết (Trace Table) tô màu giá trị i và tong đổi qua từng vòng.
+
+[ ] 41 | ch5-05 | assets/lessons/ch5-05-linear-vs-binary-sort.jpg
+    Loại: Minh họa so sánh
+    Nội dung: Trên cùng mảng 16 ô đã sắp xếp: Linear Search dò từng ô (11 bước) vs. Binary Search
+              gạch bỏ từng nửa (tối đa 4–5 bước), kèm 3 khung hình hoán đổi của Bubble/Selection Sort.
+
+[ ] 42 | ch5-06 | assets/lessons/ch5-06-bug-types-debugging.jpg
+    Loại: Infographic 3 cột
+    Nội dung: Phân biệt 3 loại lỗi (Syntax Error sai cú pháp · Runtime Error chia cho 0 / lệch chỉ số ·
+              Logic Error chạy được nhưng ra sai đáp án) + quy trình 4 bước gỡ lỗi Dry Run.

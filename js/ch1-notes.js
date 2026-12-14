@@ -125,9 +125,10 @@
         }
       }
     } catch (e) {}
+    var isMobile = global.innerWidth <= 768;
     return {
-      x: Math.max(16, global.innerWidth - 80),
-      y: Math.max(76, global.innerHeight - 136)
+      x: Math.max(12, global.innerWidth - (isMobile ? 62 : 80)),
+      y: Math.max(76, global.innerHeight - (isMobile ? 128 : 136))
     };
   }
 

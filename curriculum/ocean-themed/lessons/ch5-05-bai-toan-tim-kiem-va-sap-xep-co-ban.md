@@ -123,6 +123,9 @@ Cho mảng đã sắp xếp tăng dần `A = [6200, 7100, 7900, 8500, 9300, 1010
 
 Chỉ mất **2 bước so sánh** (thay vì 6 bước nếu dò tuần tự từ đầu)! Dưới đây là đoạn mã Python chuẩn mực của `Binary Search`:
 
+> [!NOTE]
+> **Giải thích nhanh ký hiệu cho người mới:** `def ten_ham(...):` dùng để đặt tên cho một **hàm** (khối thao tác tái sử dụng), `return` trả về kết quả rồi kết thúc hàm, `//` là **chia lấy phần nguyên** (vd: `(0 + 6) // 2 = 3`), hoán đổi (*swap*) `A[i], A[min_idx] = A[min_idx], A[i]` đổi chỗ 2 phần tử, còn `log2(n)` là số lần **chia đôi liên tiếp** danh sách `n` phần tử cho tới khi còn 1 phần tử.
+
 ```python
 def tim_kiem_nhi_phan(A, x):
     left = 0

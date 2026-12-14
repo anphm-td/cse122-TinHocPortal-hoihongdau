@@ -946,7 +946,7 @@
   function mountChapter1Lab(container, ctx) {
     var isOcean = ctx.mode === "ocean";
     var lid = String(ctx.lessonId || "").toLowerCase().trim();
-    if (lid === "ch1-08") {
+    if (lid === "ch1-08" || lid === "ch1-13") {
       return mountPowerPointSlideLab(container, ctx, isOcean);
     }
     if (container) container.innerHTML = "";

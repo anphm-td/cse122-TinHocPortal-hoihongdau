@@ -190,39 +190,51 @@
         '<div class="l1-controls-grid">' +
           '<div class="l1-ctrl">' +
             '<div class="l1-ctrl__head"><span>Căn ngang ô</span><span class="l1-ctrl__val" data-tv="alignH">Left</span></div>' +
-            '<select data-t-in="alignH"><option value="left">Trái (Left)</option><option value="center">Giữa (Center)</option><option value="right">Phải (Right)</option></select>' +
+            '<select data-t-in="alignH" aria-label="Căn ngang ô"><option value="left">Trái (Left)</option><option value="center">Giữa (Center)</option><option value="right">Phải (Right)</option></select>' +
           '</div>' +
           '<div class="l1-ctrl">' +
             '<div class="l1-ctrl__head"><span>Căn dọc ô</span><span class="l1-ctrl__val" data-tv="alignV">Middle</span></div>' +
-            '<select data-t-in="alignV"><option value="top">Trên (Top)</option><option value="middle" selected>Giữa (Middle)</option><option value="bottom">Dưới (Bottom)</option></select>' +
+            '<select data-t-in="alignV" aria-label="Căn dọc ô"><option value="top">Trên (Top)</option><option value="middle" selected>Giữa (Middle)</option><option value="bottom">Dưới (Bottom)</option></select>' +
           '</div>' +
           '<div class="l1-ctrl">' +
             '<div class="l1-ctrl__head"><span>Khoảng đệm ô (Cell Margins)</span><span class="l1-ctrl__val" data-tv="padPx">6 px</span></div>' +
-            '<input type="range" min="2" max="18" step="2" value="6" data-t-in="padPx">' +
+            '<input type="range" min="2" max="18" step="2" value="6" data-t-in="padPx" aria-label="Khoảng đệm ô">' +
           '</div>' +
         '</div>' +
         '<div class="l1-paper" style="overflow-x:auto;">' +
+          '<p style="font-size:11px; color:#64748b; margin:0 0 6px; font-weight:700;">Trang 1</p>' +
           '<table class="l1-demo-tbl" data-t-tbl>' +
             '<thead><tr><th>Mã môn</th><th>Tên học phần</th><th>Tín chỉ</th><th>Điểm TB</th></tr></thead>' +
             '<tbody>' +
               '<tr><td>CSE122</td><td>Tin học đại cương</td><td>3</td><td>8.8</td></tr>' +
               '<tr><td>MAT101</td><td>Giải tích 1</td><td>3</td><td>8.2</td></tr>' +
-              '<tr><td>ENG102</td><td>Tiếng Anh học thuật</td><td>4</td><td>9.0</td></tr>' +
             '</tbody>' +
           '</table>' +
-          '<p data-t-repeat-note style="font-family:\'Segoe UI\',sans-serif; font-size:12px; color:#0369a1; margin-top:8px;" hidden>✓ Repeat Header Rows đang bật: khi bảng dài tràn sang trang 2, hàng tiêu đề "Mã môn | Tên học phần | Tín chỉ | Điểm TB" sẽ tự động lặp lại ở đầu trang mới!</p>' +
+          '<div style="border-top:2px dashed #94a3b8; margin:10px 0 6px; padding-top:6px; font-size:11px; color:#64748b; font-weight:700;">— Ngắt sang Trang 2 (bảng dài nhiều trang) —</div>' +
+          '<table class="l1-demo-tbl" data-t-tbl2>' +
+            '<thead data-t-repeat-hdr hidden><tr><th>Mã môn</th><th>Tên học phần</th><th>Tín chỉ</th><th>Điểm TB</th></tr></thead>' +
+            '<tbody>' +
+              '<tr><td>ENG102</td><td>Tiếng Anh học thuật</td><td>4</td><td>9.0</td></tr>' +
+              '<tr><td>PHY101</td><td>Vật lý đại cương</td><td>3</td><td>8.5</td></tr>' +
+            '</tbody>' +
+          '</table>' +
+          '<p data-t-repeat-note style="font-family:\'Segoe UI\',sans-serif; font-size:12px; color:#0369a1; margin-top:8px;" hidden>✓ Repeat Header Rows đang bật: hàng tiêu đề tự động lặp lại ở đầu Trang 2!</p>' +
         '</div>';
 
       function sync() {
-        var tbl = w.querySelector("[data-t-tbl]");
-        tbl.style.width = st.autofit === "window" ? "100%" : "auto";
-        tbl.className = "l1-demo-tbl is-bd-" + st.border + (st.shade ? " is-shaded" : "");
-        tbl.querySelectorAll("th, td").forEach(function (c) {
-          c.style.padding = st.padPx + "px " + Math.round(st.padPx * 1.4) + "px";
-          c.style.textAlign = st.alignH;
-          c.style.verticalAlign = st.alignV;
-          c.style.height = "40px";
+        var tbls = w.querySelectorAll("[data-t-tbl], [data-t-tbl2]");
+        tbls.forEach(function (tbl) {
+          tbl.style.width = st.autofit === "window" ? "100%" : "auto";
+          tbl.className = "l1-demo-tbl is-bd-" + st.border + (st.shade ? " is-shaded" : "");
+          tbl.querySelectorAll("th, td").forEach(function (c) {
+            c.style.padding = st.padPx + "px " + Math.round(st.padPx * 1.4) + "px";
+            c.style.textAlign = st.alignH;
+            c.style.verticalAlign = st.alignV;
+            c.style.height = "38px";
+          });
         });
+        var repHdr = w.querySelector("[data-t-repeat-hdr]");
+        if (repHdr) repHdr.hidden = !st.repeatHdr;
         w.querySelector('[data-tv="alignH"]').textContent = st.alignH;
         w.querySelector('[data-tv="alignV"]').textContent = st.alignV;
         w.querySelector('[data-tv="padPx"]').textContent = st.padPx + " px";
@@ -575,8 +587,8 @@
           '</div>' +
         '</div>' +
         '<div class="l1-controls-grid">' +
-          '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Điểm TB (B2)</span><span class="l1-ctrl__val" data-c6d>7.5</span></div><input type="range" min="0" max="10" step="0.1" value="7.5" data-c6di></div>' +
-          '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Số buổi nghỉ (C2)</span><span class="l1-ctrl__val" data-c6n>1 buổi</span></div><input type="range" min="0" max="6" step="1" value="1" data-c6ni></div>' +
+          '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Điểm TB (B2)</span><span class="l1-ctrl__val" data-c6d>7.5</span></div><input type="range" min="0" max="10" step="0.1" value="7.5" data-c6di aria-label="Điểm trung bình B2"></div>' +
+          '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Số buổi nghỉ (C2)</span><span class="l1-ctrl__val" data-c6n>1 buổi</span></div><input type="range" min="0" max="6" step="1" value="1" data-c6ni aria-label="Số buổi nghỉ C2"></div>' +
         '</div>' +
         '<div class="l1-paper" style="font-family:\'Segoe UI\',sans-serif; font-size:13.5px;" data-c6-out></div>';
 
@@ -628,9 +640,15 @@
         var isErr = !hit && !useIfError;
         w2.querySelectorAll("[data-v-code]").forEach(function (b) { b.classList.toggle("is-on", b.getAttribute("data-v-code") === code); });
         w2.querySelector("[data-v-err]").classList.toggle("is-on", useIfError);
+        var tableRows = Object.keys(catalog).map(function (k, idx) {
+          var rowHit = k === code;
+          return '<tr style="' + (rowHit ? "background:#dbeafe; font-weight:700;" : "") + '"><td>A' + (idx + 2) + ': <code>' + k + '</code></td><td>' + catalog[k].ten + '</td><td>' + catalog[k].gia + '</td></tr>';
+        }).join("");
         w2.querySelector("[data-v-out]").innerHTML =
+          '<p style="font-size:12px; color:#475569; margin:0 0 6px;"><b>Bảng tra cứu nguồn <code>$A$2:$C$4</code>:</b></p>' +
+          '<table class="l1-demo-tbl is-bd-all is-shaded" style="margin-bottom:10px; font-size:12.5px;"><thead><tr><th>Cột 1 (A • Mã SP)</th><th>Cột 2 (B • Tên hàng)</th><th>Cột 3 (C • Đơn giá)</th></tr></thead><tbody>' + tableRows + '</tbody></table>' +
           '<p><code>' + esc(formula) + '</code></p>' +
-          '<p style="margin-top:8px;">Kết quả trả về: <span style="padding:2px 8px; border-radius:5px; font-weight:700; background:' + (isErr ? "#fee2e2; color:#b91c1c" : "#dcfce7; color:#166534") + ';">' + esc(resText) + '</span></p>';
+          '<p style="margin-top:8px;">Kết quả trả về (cột số 2): <span style="padding:2px 8px; border-radius:5px; font-weight:700; background:' + (isErr ? "#fee2e2; color:#b91c1c" : "#dcfce7; color:#166534") + ';">' + esc(resText) + '</span></p>';
       }
       w2.addEventListener("click", function (e) {
         var c = e.target.closest("[data-v-code]"); if (c) { code = c.getAttribute("data-v-code"); syncV(); return; }
@@ -726,56 +744,120 @@
      BÀI 08: Thiết kế Slide (ch1-08)
      ============================================================ */
   function mountCh1_08(container) {
-    var h86 = findHeading(container, /^8\.6\./);
-    if (!h86) return;
+    var anchor = findHeading(container, /^8\.6\./) || findHeading(container, /^Tóm tắt/i);
+    if (!anchor) return;
 
-    var st = { rule66: false, contrast: "low", fontSize: 13, highlight: false };
+    var st = { master: false, rule66: false, contrast: "low", fontSize: 13, highlight: false };
     var w = document.createElement("section");
     w.className = "l1-widget";
     w.innerHTML =
-      '<div class="l1-widget__head"><div><p class="l1-widget__eyebrow">Thực hành tương tác • Mục 8.1 – 8.5</p><h4 class="l1-widget__title">Cải tạo Slide "tường chữ" thành Slide chuyên nghiệp</h4><p class="l1-widget__sub">Thử bật Quy tắc 6×6, tăng cỡ chữ, nâng tương phản màu và bật Highlight số liệu trọng tâm.</p></div>' +
-      '<span class="badge badge--info" data-s8-badge>0/4 tối ưu</span></div>' +
+      '<div class="l1-widget__head"><div><p class="l1-widget__eyebrow">Thực hành tương tác • Slide Master &amp; Quy tắc 1–6–6</p><h4 class="l1-widget__title">Cải tạo Slide "tường chữ" &amp; Đồng bộ bằng Slide Master</h4><p class="l1-widget__sub">Bật Slide Master để đồng bộ Logo + Tiêu đề cho cả 2 slide, rút gọn theo quy tắc 1–6–6, chỉnh cỡ chữ ≥ 18 pt và nâng tương phản.</p></div>' +
+      '<span class="badge badge--info" data-s8-badge>0/5 tối ưu</span></div>' +
       '<div class="l1-live-bar">' +
-        '<button type="button" class="l1-tool-btn" data-s8t="rule66">Rút gọn quy tắc 6×6</button>' +
-        '<button type="button" class="l1-tool-btn" data-s8c>Tương phản cao (Contrast)</button>' +
-        '<button type="button" class="l1-tool-btn" data-s8t="highlight">Highlight số liệu chính</button>' +
+        '<button type="button" class="l1-tool-btn" data-s8t="master">Bật Slide Master (Logo + Font)</button>' +
+        '<button type="button" class="l1-tool-btn" data-s8t="rule66">Rút gọn quy tắc 1–6–6</button>' +
+        '<button type="button" class="l1-tool-btn" data-s8c>Tương phản cao (≥ 4.5:1)</button>' +
+        '<button type="button" class="l1-tool-btn" data-s8t="highlight">Highlight số liệu lớn</button>' +
       '</div>' +
-      '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Cỡ chữ nội dung Slide (khuyên dùng ≥ 18 pt)</span><span class="l1-ctrl__val" data-s8fv>13 pt</span></div><input type="range" min="12" max="26" step="1" value="13" data-s8fi></div>' +
+      '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Cỡ chữ nội dung Slide (khuyên dùng ≥ 18 pt)</span><span class="l1-ctrl__val" data-s8fv>13 pt</span></div><input type="range" min="12" max="26" step="1" value="13" data-s8fi aria-label="Cỡ chữ nội dung Slide theo đơn vị pt"></div>' +
       '<div class="l1-slide-stage" data-s8-stage></div>';
 
     function render8() {
       var okContrast = st.contrast === "high";
       var okFont = st.fontSize >= 18;
-      var sc = (st.rule66 ? 1 : 0) + (okContrast ? 1 : 0) + (okFont ? 1 : 0) + (st.highlight ? 1 : 0);
+      var sc = (st.master ? 1 : 0) + (st.rule66 ? 1 : 0) + (okContrast ? 1 : 0) + (okFont ? 1 : 0) + (st.highlight ? 1 : 0);
       var b = w.querySelector("[data-s8-badge]");
-      b.textContent = sc + "/4 tối ưu";
-      b.className = "badge " + (sc === 4 ? "badge--success" : "badge--info");
+      b.textContent = sc + "/5 tối ưu";
+      b.className = "badge " + (sc === 5 ? "badge--success" : "badge--info");
+      w.querySelector('[data-s8t="master"]').classList.toggle("is-on", st.master);
       w.querySelector('[data-s8t="rule66"]').classList.toggle("is-on", st.rule66);
       w.querySelector('[data-s8t="highlight"]').classList.toggle("is-on", st.highlight);
       w.querySelector("[data-s8c]").classList.toggle("is-on", okContrast);
       w.querySelector("[data-s8fv]").textContent = st.fontSize + " pt";
 
       var stage = w.querySelector("[data-s8-stage]");
+      var bodyPt = Math.round(st.fontSize * 0.88) + "pt";
+      var titlePt = Math.round(Math.max(18, st.fontSize + 4) * 0.88) + "pt";
       stage.style.background = okContrast ? "#0f172a" : "#dbeafe";
       stage.style.color = okContrast ? "#f8fafc" : "#60a5fa";
+      var masterHdr = st.master
+        ? '<div style="display:flex; justify-content:space-between; align-items:center; font-size:11px; padding-bottom:6px; margin-bottom:8px; border-bottom:1px solid rgba(56,189,248,0.35); color:#38bdf8; font-weight:700;"><span>[SLIDE MASTER] KHOA CNTT • CSE122</span><span>Trang 02 / 10</span></div>'
+        : '<div style="font-size:11px; opacity:0.6; margin-bottom:6px;">(Chưa bật Slide Master — mỗi slide lệch logo &amp; số trang)</div>';
       var content = st.rule66
-        ? '<ul style="margin:8px 0 0; padding-left:20px; font-size:' + st.fontSize + 'px; line-height:1.5;">' +
-            '<li>Tỷ lệ hoàn thành bài đúng hạn đạt <b style="' + (st.highlight ? "color:#38bdf8; font-size:1.3em;" : "") + '">92%</b></li>' +
-            '<li>Thời gian chấm tự động giảm <b style="' + (st.highlight ? "color:#34d399; font-size:1.3em;" : "") + '">3 lần</b></li>' +
+        ? '<ul style="margin:8px 0 0; padding-left:20px; font-size:' + bodyPt + '; line-height:1.45;">' +
+            '<li>Hoàn thành đúng hạn đạt <b style="' + (st.highlight ? "color:#38bdf8; font-size:1.3em;" : "") + '">92%</b></li>' +
+            '<li>Thời gian chấm giảm <b style="' + (st.highlight ? "color:#34d399; font-size:1.3em;" : "") + '">3 lần</b></li>' +
             '<li>Áp dụng đồng bộ toàn khóa CSE122</li>' +
           '</ul>'
-        : '<p style="margin:8px 0 0; font-size:' + st.fontSize + 'px; line-height:1.4;">Trong học kỳ vừa qua toàn bộ sinh viên các lớp học phần Tin học đại cương đã tham gia nộp bài thực hành trên hệ thống và tỷ lệ hoàn thành đúng hạn đạt 92% nhờ quy trình nhắc hạn sớm đồng thời giúp giảng viên rút ngắn thời gian tổng hợp điểm xuống 3 lần so với cách thu file rời rạc qua email như các năm học trước đây...</p>';
+        : '<p style="margin:8px 0 0; font-size:' + bodyPt + '; line-height:1.4;">Trong học kỳ vừa qua toàn bộ sinh viên các lớp học phần Tin học đại cương đã tham gia nộp bài thực hành trên hệ thống và tỷ lệ hoàn thành đúng hạn đạt 92% nhờ quy trình nhắc hạn sớm đồng thời giúp giảng viên rút ngắn thời gian tổng hợp điểm xuống 3 lần so với cách thu file rời rạc qua email...</p>';
+
+      var miniSlide2 = '<div style="margin-top:10px; padding:8px 10px; border-radius:6px; border:1px dashed ' + (okContrast ? "rgba(148,163,184,0.45)" : "rgba(59,130,246,0.45)") + '; font-size:11.5px; display:flex; justify-content:space-between; align-items:center;">' +
+        '<span><b>Slide 03 (Kế thừa):</b> ' + (st.master ? "Tự động đồng bộ Logo + Font + Số trang 03/10 ✓" : "Logo bị lệch vị trí & thiếu số trang") + '</span>' +
+      '</div>';
 
       stage.innerHTML =
-        '<div style="font-size:' + Math.max(18, st.fontSize + 6) + 'px; font-weight:800;">Kết quả chuyển đổi số học phần CSE122</div>' + content;
+        masterHdr +
+        '<div style="font-size:' + titlePt + '; font-weight:800;">Chuyển đổi số CSE122 tăng tỷ lệ nộp đúng hạn lên 92%</div>' +
+        content + miniSlide2;
     }
     w.addEventListener("click", function (e) {
       var t = e.target.closest("[data-s8t]"); if (t) { var k = t.getAttribute("data-s8t"); st[k] = !st[k]; render8(); return; }
       if (e.target.closest("[data-s8c]")) { st.contrast = st.contrast === "high" ? "low" : "high"; render8(); }
     });
     w.addEventListener("input", function (e) { if (e.target.matches("[data-s8fi]")) { st.fontSize = Number(e.target.value); render8(); } });
-    insertBeforeHeading(h86, w);
+    insertBeforeHeading(anchor, w);
     render8();
+  }
+
+  /* ============================================================
+     BÀI 13: PowerPoint 2 — Highlight & De-emphasize + Bảo mật dán Biểu đồ (ch1-13)
+     ============================================================ */
+  function mountCh1_13(container) {
+    var anchor = findHeading(container, /^Tóm tắt/i);
+    if (!anchor) return;
+    var hl = false, pasteMode = "embed";
+    var w = document.createElement("section");
+    w.className = "l1-widget";
+    w.innerHTML =
+      '<div class="l1-widget__head"><div><p class="l1-widget__eyebrow">Thực hành tương tác • Kể chuyện dữ liệu &amp; An toàn Biểu đồ</p><h4 class="l1-widget__title">Highlight &amp; De-emphasize biểu đồ + Kiểm tra rủi ro khi dán từ Excel</h4></div></div>' +
+      '<div class="l1-live-bar">' +
+        '<button type="button" class="l1-tool-btn" data-p13-hl>Bật Highlight &amp; De-emphasize</button>' +
+        '<button type="button" class="l1-tool-btn is-on" data-p13-m="embed">Dán: Embed Workbook</button>' +
+        '<button type="button" class="l1-tool-btn" data-p13-m="link">Dán: Link Data</button>' +
+        '<button type="button" class="l1-tool-btn" data-p13-m="picture">Dán: Picture (An toàn)</button>' +
+      '</div>' +
+      '<div class="l1-paper" style="font-family:\'Segoe UI\',sans-serif;" data-p13-out></div>';
+
+    function render13() {
+      w.querySelector("[data-p13-hl]").classList.toggle("is-on", hl);
+      w.querySelectorAll("[data-p13-m]").forEach(function (b) { b.classList.toggle("is-on", b.getAttribute("data-p13-m") === pasteMode); });
+      var bars = [
+        { k: "Q1", v: 62, c: hl ? "#cbd5e1" : "#6366f1" },
+        { k: "Q2", v: 70, c: hl ? "#cbd5e1" : "#10b981" },
+        { k: "Q3", v: 92, c: hl ? "#0284c7" : "#f59e0b" },
+        { k: "Q4", v: 76, c: hl ? "#cbd5e1" : "#ec4899" }
+      ];
+      var chartHtml = '<div style="display:flex; align-items:flex-end; gap:14px; height:96px; padding:10px 12px 4px; background:#f8fafc; border-radius:8px; margin-bottom:10px;">' +
+        bars.map(function (b) {
+          return '<div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:4px;">' +
+            '<span style="font-size:11px; font-weight:' + (hl && b.k === "Q3" ? "800; color:#0284c7" : "600; color:#64748b") + ';">' + b.v + '%</span>' +
+            '<div style="width:100%; max-width:48px; height:' + Math.round(b.v * 0.65) + 'px; background:' + b.c + '; border-radius:6px 6px 0 0; transition:all .2s;"></div>' +
+            '<span style="font-size:11px; font-weight:700;">' + b.k + '</span>' +
+          '</div>';
+        }).join("") + '</div>';
+      var secNote = pasteMode === "embed"
+        ? '<div style="padding:8px 10px; border-radius:8px; background:#fee2e2; color:#991b1b; font-size:12.5px;"><b>⚠ RỦI RO CAO (Embed Workbook):</b> Đóng gói cả file .xlsx gốc và các Sheet ẩn vào trong .pptx. Đối tác chuột phải → Edit Data sẽ xem được toàn bộ bảng lương/chi phí nội bộ!</div>'
+        : pasteMode === "link"
+        ? '<div style="padding:8px 10px; border-radius:8px; background:#fffbeb; color:#92400e; font-size:12.5px;"><b>ℹ Link Data:</b> Tiện cho báo cáo nội bộ cùng thư mục chia sẻ, nhưng sẽ vỡ liên kết nếu gửi file .pptx độc lập ra bên ngoài.</div>'
+        : '<div style="padding:8px 10px; border-radius:8px; background:#ecfdf5; color:#065f46; font-size:12.5px;"><b>✓ AN TOÀN 100% (Picture PNG/SVG):</b> Tách hoàn toàn khỏi file Excel gốc, không rò rỉ Sheet ẩn và không lệch phông chữ khi trình chiếu.</div>';
+      w.querySelector("[data-p13-out]").innerHTML = chartHtml + secNote;
+    }
+    w.addEventListener("click", function (e) {
+      if (e.target.closest("[data-p13-hl]")) { hl = !hl; render13(); return; }
+      var m = e.target.closest("[data-p13-m]"); if (m) { pasteMode = m.getAttribute("data-p13-m"); render13(); }
+    });
+    insertBeforeHeading(anchor, w);
+    render13();
   }
 
   /* ============================================================
@@ -814,11 +896,11 @@
         : 'Hạn nộp báo cáo là <b>15/12/2026</b>. <span style="color:#b45309;">(Đã Reject, giữ bản gốc)</span>';
 
       w.querySelector("[data-c9-body]").innerHTML =
-        '<p>' + revHtml + '</p>' +
+        '<p contenteditable="' + (locked ? "false" : "true") + '" style="padding:6px 8px; border-radius:6px; border:1px dashed ' + (locked ? "#cbd5e1; background:#f1f5f9; color:#475569; cursor:not-allowed" : "#38bdf8; background:#ffffff") + ';" title="' + (locked ? "Đã khóa chỉnh sửa nội dung nền" : "Thử bấm vào đây gõ chỉnh sửa văn bản nền") + '">' + revHtml + ' <small style="color:#64748b;">(' + (locked ? "Chữ nền đã khóa — không gõ sửa được" : "Đang mở — thử bấm gõ vào dòng này") + ')</small></p>' +
         '<p style="margin-top:10px; padding:8px; border-radius:8px; background:' + (locked ? "#fffbeb; border:1px solid #fcd34d" : "#f8fafc; border:1px solid #e2e8f0") + ';">' +
-          '<b>Biểu mẫu Content Controls ' + (locked ? "(ĐÃ KHÓA chữ xung quanh — chỉ điền ô)" : "(Đang mở)") + ':</b> ' +
-          '<input type="text" placeholder="Nhập họ tên..." style="border:1px solid #93c5fd; border-radius:4px; padding:2px 6px; font-size:12.5px; margin:0 6px;">' +
-          '<select style="border:1px solid #93c5fd; border-radius:4px; padding:2px 6px; font-size:12.5px;"><option>CSE122.01</option><option>CSE122.02</option></select>' +
+          '<b>Biểu mẫu Content Controls ' + (locked ? "(ĐÃ KHÓA chữ xung quanh — chỉ điền ô)" : "(Đang mở tự do)") + ':</b> ' +
+          '<input type="text" aria-label="Nhập họ tên sinh viên" placeholder="Nhập họ tên..." style="border:1px solid #93c5fd; border-radius:4px; padding:2px 6px; font-size:12.5px; margin:0 6px;">' +
+          '<select aria-label="Chọn lớp học phần" style="border:1px solid #93c5fd; border-radius:4px; padding:2px 6px; font-size:12.5px;"><option>CSE122.01</option><option>CSE122.02</option></select>' +
         '</p>' +
         '<p style="margin-top:8px; font-size:12px; color:' + (cleanedMeta ? "#059669" : "#b91c1c") + ';">' +
           (cleanedMeta ? "✓ Document Inspector: Đã xóa sạch tác giả ẩn, lịch sử sửa và bình luận — an toàn xuất PDF!" : "⚠ Metadata ẩn đang tồn tại: Author = Laptop_SinhVien_Personal • 2 bình luận ẩn chưa xóa.") +
@@ -916,6 +998,16 @@
       var d = qData[curQ];
       w.querySelectorAll("[data-q]").forEach(function (b) { b.classList.toggle("is-on", b.getAttribute("data-q") === curQ); });
       w.querySelector("[data-fit]").classList.toggle("is-on", fitOnePage);
+      var colLabels = ["Q1", "Q2", "Q3", "Q4"];
+      var chartBars = '<div style="display:flex; align-items:flex-end; gap:12px; height:84px; padding:10px 12px 4px; background:#f8fafc; border-radius:8px; margin-bottom:10px;">' +
+        d.cols.map(function (val, idx) {
+          var isAct = curQ === colLabels[idx] || curQ === "ALL";
+          return '<div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px;">' +
+            '<span style="font-size:10.5px; font-weight:700; color:' + (isAct ? "#0284c7" : "#94a3b8") + ';">' + val + '%</span>' +
+            '<div style="width:100%; max-width:44px; height:' + Math.round(val * 0.56) + 'px; border-radius:5px 5px 0 0; background:' + (isAct ? "#0284c7" : "#cbd5e1") + '; transition:all .2s;"></div>' +
+            '<span style="font-size:11px; font-weight:600; color:#334155;">' + colLabels[idx] + '</span>' +
+          '</div>';
+        }).join("") + '</div>';
       w.querySelector("[data-c11-out]").innerHTML =
         '<div style="display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:8px; margin-bottom:10px;">' +
           '<div class="l1-kpi"><span>Doanh thu</span><b>' + d.dt + '</b></div>' +
@@ -923,6 +1015,7 @@
           '<div class="l1-kpi"><span>Khách hàng</span><b>' + d.kh + '</b></div>' +
           '<div class="l1-kpi"><span>Đạt KPI</span><b style="color:#059669;">' + d.kpi + '</b></div>' +
         '</div>' +
+        chartBars +
         '<div style="padding:8px 10px; border-radius:8px; font-size:12.5px; background:' + (fitOnePage ? "#ecfdf5; border:1px solid #6ee7b7; color:#065f46" : "#fffbeb; border:1px solid #fcd34d; color:#92400e") + ';">' +
           (fitOnePage
             ? "✓ Chế độ In Landscape + Fit All Columns on One Page: Toàn bộ 4 thẻ KPI & cột báo cáo nằm gọn trên 1 trang A4 khi xuất PDF!"
@@ -989,16 +1082,16 @@
     if (h125) {
       insertBeforeHeading(h125, createSortWidget({
         eyebrow: "Thực hành tương tác • Mục 12.4",
-        title: "Kéo – thả sắp xếp 5 bước kiểm chứng đầu ra AI (Human-in-the-Loop)",
+        title: "Kéo – thả sắp xếp 5 bước dùng AI an toàn & kiểm chứng (PII trước → Kiểm chứng sau)",
         initialOrder: [3, 1, 5, 2, 4],
         steps: [
-          { id: 1, text: "Đọc rà soát toàn bộ câu trả lời AI như một bản nháp chưa tin cậy" },
-          { id: 2, text: "Đối chiếu từng số liệu, trích dẫn văn bản pháp luật với nguồn gốc sơ cấp" },
-          { id: 3, text: "Kiểm tra công thức Excel / định dạng Word trên dữ liệu mẫu thật" },
-          { id: 4, text: "Rà soát ẩn danh PII, ngữ điệu văn phong và quyền riêng tư" },
-          { id: 5, text: "Chịu trách nhiệm cuối cùng và lưu Nhật ký kiểm chứng trước khi gửi" }
+          { id: 1, text: "Rà soát & ẩn danh toàn bộ dữ liệu nhạy cảm (PII: Họ tên, CCCD, SĐT) TRƯỚC KHI đưa vào AI" },
+          { id: 2, text: "Đọc rà soát toàn bộ câu trả lời AI như một bản nháp chưa tin cậy" },
+          { id: 3, text: "Đối chiếu từng số liệu, trích dẫn văn bản pháp luật với nguồn gốc sơ cấp" },
+          { id: 4, text: "Kiểm tra công thức Excel / định dạng Word trên dữ liệu mẫu thật" },
+          { id: 5, text: "Chịu trách nhiệm cuối cùng và lưu Nhật ký kiểm chứng trước khi phát hành" }
         ],
-        okMsg: "Chuẩn xác! Con người luôn là người kiểm chứng và chịu trách nhiệm cuối cùng trước khi phát hành tài liệu."
+        okMsg: "Chuẩn xác! Bắt buộc ẩn danh PII ngay từ Bước 1 trước khi gửi prompt, sau đó kiểm chứng toàn bộ đầu ra AI."
       }));
     }
   }
@@ -1017,6 +1110,7 @@
     else if (id === "ch1-10") mountCh1_10(container);
     else if (id === "ch1-11") mountCh1_11(container);
     else if (id === "ch1-12") mountCh1_12(container);
+    else if (id === "ch1-13") mountCh1_13(container);
   }
 
   global.THPCh1Widgets = { mount: mount };

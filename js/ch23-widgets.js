@@ -189,12 +189,16 @@
       function render21() {
         var p = phases[step];
         function boxCls(k) { return "vz-node" + (p.active === k ? " is-active" : ""); }
+        var busLabel = step === 0 ? "Address Bus + Data Bus (RAM → CU)" : step === 1 ? "Control Bus (CU giải mã → kích hoạt ALU)" : step === 2 ? "Internal Bus (ALU xử lý 10 + 5 = 15)" : "Data Bus (ACC → ghi ngược xuống RAM)";
+        var arr1 = step === 0 ? "━━▶" : step === 3 ? "◀━━" : "⇄";
+        var arr2 = step === 1 || step === 2 ? "━━▶" : "→";
         w.querySelector("[data-c21-stage]").innerHTML =
+          '<div style="font-size:11.5px; font-weight:700; color:#0284c7; margin-bottom:8px;">Luồng Bus đang hoạt động: <code>' + busLabel + '</code></div>' +
           '<div class="vz-flow-row">' +
             '<div class="' + boxCls("ram") + '"><span>RAM (Bộ nhớ chính)</span><b>Lệnh: ADD R1, 5</b><small>Dữ liệu = ' + (step === 3 ? "15 ✓" : "10") + '</small></div>' +
-            '<span class="vz-arrow">⇄</span>' +
+            '<span class="vz-arrow" style="' + (step === 0 || step === 3 ? "color:#0284c7; font-weight:900;" : "") + '">' + arr1 + '</span>' +
             '<div class="' + boxCls("cu") + '"><span>CU (Điều khiển)</span><b>PC = ' + p.pc + '</b><small>IR: ' + p.ir + '</small></div>' +
-            '<span class="vz-arrow">→</span>' +
+            '<span class="vz-arrow" style="' + (step === 1 || step === 2 ? "color:#0284c7; font-weight:900;" : "") + '">' + arr2 + '</span>' +
             '<div class="' + boxCls("alu") + '"><span>ALU (Số học &amp; Logic)</span><b>ACC = ' + p.acc + '</b><small>' + (step === 2 ? "10 + 5 = 15" : "Chờ tín hiệu") + '</small></div>' +
           '</div>' +
           '<p class="vz-caption"><b>Pha ' + (step + 1) + '/4 — ' + p.name + ':</b> ' + p.desc + '</p>';
@@ -500,14 +504,19 @@
       "/CSE122/BaoCao": ["chuong1.docx", "tongket.pdf"],
       "/CSE122/anh": []
     };
-    var logs = ['> Chào mừng tới Mini Terminal! Bấm các nút lệnh nhanh bên trên để chạy thử.'];
+    var shellMode = "ps"; // "ps" (Windows PowerShell) | "bash" (Linux/macOS Bash)
+    var logs = ['> Chào mừng tới Mini Terminal! Chọn môi trường PowerShell (Windows) hoặc Bash (Linux/macOS), rồi bấm thử các lệnh.'];
 
     var w = document.createElement("section");
     w.className = "l1-widget";
     w.innerHTML =
       '<div class="l1-widget__head">' +
-        '<div><p class="l1-widget__eyebrow">Trực quan hóa • Mục 5.2 – 5.4</p><h4 class="l1-widget__title">Mini Terminal thực hành pwd, ls, cd, mkdir, cp *.png &amp; Pipe |</h4></div>' +
-        '<button type="button" class="btn btn--secondary btn--sm" data-cli-reset>Xóa màn hình</button>' +
+        '<div><p class="l1-widget__eyebrow">Trực quan hóa • Mục 5.2 – 5.4</p><h4 class="l1-widget__title">Mini Terminal chuẩn cú pháp (PowerShell vs. Bash)</h4></div>' +
+        '<div class="l1-widget__head-right">' +
+          '<button type="button" class="l1-tool-btn is-on" data-shell="ps">Windows PowerShell</button>' +
+          '<button type="button" class="l1-tool-btn" data-shell="bash">Linux / Bash</button>' +
+          '<button type="button" class="btn btn--secondary btn--sm" data-cli-reset>Xóa màn hình</button>' +
+        '</div>' +
       '</div>' +
       '<div class="l1-live-bar">' +
         '<button type="button" class="l1-tool-btn" data-cmd="pwd">pwd</button>' +
@@ -516,13 +525,14 @@
         '<button type="button" class="l1-tool-btn" data-cmd="cd ..">cd ..</button>' +
         '<button type="button" class="l1-tool-btn" data-cmd="mkdir Lab05">mkdir Lab05</button>' +
         '<button type="button" class="l1-tool-btn" data-cmd="cp *.png anh/">cp *.png anh/</button>' +
-        '<button type="button" class="l1-tool-btn" data-cmd="ls | grep pdf">ls | grep pdf</button>' +
+        '<button type="button" class="l1-tool-btn" data-cmd="pipe" data-pipe-btn>ls | Select-String pdf</button>' +
       '</div>' +
       '<div class="vz-terminal" data-cli-out></div>';
 
     function runCmd(cmd) {
       var out = "";
-      if (cmd === "pwd") out = cwd;
+      var displayCmd = cmd;
+      if (cmd === "pwd") out = shellMode === "ps" ? ("C:" + cwd.replace(/\//g, "\\")) : cwd;
       else if (cmd === "ls") out = (fsTree[cwd] || []).join("   ") || "(thư mục trống)";
       else if (cmd === "cd BaoCao") {
         if (cwd === "/CSE122") { cwd = "/CSE122/BaoCao"; out = "Đã chuyển tới " + cwd; }
@@ -539,18 +549,30 @@
           pngs.forEach(function (f) { if (fsTree["/CSE122/anh"].indexOf(f) === -1) fsTree["/CSE122/anh"].push(f); });
           out = "Đã sao chép " + pngs.length + " tệp (" + pngs.join(", ") + ") vào thư mục anh/!";
         }
-      } else if (cmd === "ls | grep pdf") {
+      } else if (cmd === "pipe") {
+        displayCmd = shellMode === "ps" ? "ls | Select-String pdf" : "ls | grep pdf";
         var pdfs = (fsTree[cwd] || []).filter(function (f) { return f.indexOf("pdf") !== -1; });
         out = pdfs.length ? pdfs.join("\n") : "(không tìm thấy tệp chứa 'pdf')";
       }
-      logs.push("PS " + cwd + "> " + cmd + "\n" + out);
+      var promptPrefix = shellMode === "ps" ? ("PS C:" + cwd.replace(/\//g, "\\") + "> ") : ("student@linux:" + cwd + "$ ");
+      logs.push(promptPrefix + displayCmd + "\n" + out);
       if (logs.length > 7) logs = logs.slice(-7);
       render25();
     }
     function render25() {
+      w.querySelectorAll("[data-shell]").forEach(function (b) { b.classList.toggle("is-on", b.getAttribute("data-shell") === shellMode); });
+      var pb = w.querySelector("[data-pipe-btn]");
+      if (pb) pb.textContent = shellMode === "ps" ? "ls | Select-String pdf" : "ls | grep pdf";
       w.querySelector("[data-cli-out]").textContent = logs.join("\n\n");
     }
     w.addEventListener("click", function (e) {
+      var sh = e.target.closest("[data-shell]");
+      if (sh) {
+        shellMode = sh.getAttribute("data-shell");
+        logs.push("> Đã chuyển sang " + (shellMode === "ps" ? "Windows PowerShell (dùng Select-String)" : "Linux / Bash (dùng grep)"));
+        render25();
+        return;
+      }
       var b = e.target.closest("[data-cmd]"); if (b) { runCmd(b.getAttribute("data-cmd")); return; }
       if (e.target.closest("[data-cli-reset]")) { logs = ["> Màn hình đã làm sạch. Hiện tại: " + cwd]; render25(); }
     });

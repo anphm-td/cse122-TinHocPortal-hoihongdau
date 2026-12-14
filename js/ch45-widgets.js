@@ -131,23 +131,58 @@
     return box;
   }
 
-  /* Simple deterministic 64-hex hash visualizer (avalanche demo, synchronous & zero-dependency) */
-  function demoHashHex(str) {
-    var s = String(str || "");
-    var out = "";
-    var seeds = [0x811c9dc5, 0x9e3779b9, 0x85ebca6b, 0xc2b2ae35, 0x27d4eb2f, 0x165667b1, 0xd6e8feb8, 0xa5a3564e];
-    for (var k = 0; k < 8; k++) {
-      var h = seeds[k] ^ (s.length * (k + 17));
-      for (var i = 0; i < s.length; i++) {
-        h ^= s.charCodeAt(i) + ((h << 5) + (h >>> 2) + k);
-        h = Math.imul(h, 0x01000193) >>> 0;
-      }
-      h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b) >>> 0;
-      h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35) >>> 0;
-      h ^= h >>> 16;
-      out += (h >>> 0).toString(16).padStart(8, "0");
+  /* Standard FIPS 180-4 SHA-256 (synchronous, UTF-8 safe, matches WebCrypto/OpenSSL 100%) */
+  function sha256Hex(asciiStr) {
+    function utf8Bytes(str) {
+      if (typeof TextEncoder !== "undefined") return Array.prototype.slice.call(new TextEncoder().encode(str));
+      var out = [], enc = unescape(encodeURIComponent(str));
+      for (var i = 0; i < enc.length; i++) out.push(enc.charCodeAt(i));
+      return out;
     }
-    return out;
+    function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
+    var K = [
+      0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+      0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+      0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+      0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+      0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+      0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+      0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+      0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+    ];
+    var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    var bytes = utf8Bytes(String(asciiStr || ""));
+    var bitLen = bytes.length * 8;
+    bytes.push(0x80);
+    while ((bytes.length % 64) !== 56) bytes.push(0);
+    var hi = Math.floor(bitLen / 0x100000000), lo = bitLen >>> 0;
+    bytes.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255);
+    bytes.push((lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);
+    var W = new Array(64);
+    for (var o = 0; o < bytes.length; o += 64) {
+      for (var t = 0; t < 16; t++) {
+        W[t] = ((bytes[o + t * 4] << 24) | (bytes[o + t * 4 + 1] << 16) | (bytes[o + t * 4 + 2] << 8) | bytes[o + t * 4 + 3]) >>> 0;
+      }
+      for (var t2 = 16; t2 < 64; t2++) {
+        var s0 = rotr(W[t2 - 15], 7) ^ rotr(W[t2 - 15], 18) ^ (W[t2 - 15] >>> 3);
+        var s1 = rotr(W[t2 - 2], 17) ^ rotr(W[t2 - 2], 19) ^ (W[t2 - 2] >>> 10);
+        W[t2] = (W[t2 - 16] + s0 + W[t2 - 7] + s1) >>> 0;
+      }
+      var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for (var j = 0; j < 64; j++) {
+        var S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+        var ch = (e & f) ^ ((~e) & g);
+        var temp1 = (h + S1 + ch + K[j] + W[j]) >>> 0;
+        var S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+        var maj = (a & b) ^ (a & c) ^ (b & c);
+        var temp2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + temp1) >>> 0;
+        d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
+      }
+      H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+      H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+    }
+    return H.map(function (v) { return (v >>> 0).toString(16).padStart(8, "0"); }).join("");
   }
 
   /* ============================================================
@@ -211,7 +246,7 @@
     var w = document.createElement("section");
     w.className = "l1-widget";
     w.innerHTML =
-      '<div class="l1-widget__head"><div><p class="l1-widget__eyebrow">Trực quan hóa • Mục 2.3 &amp; 2.4</p><h4 class="l1-widget__title">Bấm vào 4 chi tiết đáng ngờ trong Email để vạch trần bẫy Phishing</h4></div><span class="badge badge--info" data-ph-b>0/4 dấu hiệu</span></div>' +
+      '<div class="l1-widget__head"><div><p class="l1-widget__eyebrow">Trực quan hóa • Mục 2.3 &amp; 2.4</p><h4 class="l1-widget__title">Bấm vào 4 chi tiết đáng ngờ trong Email để vạch trần bẫy Phishing</h4><p class="l1-widget__sub">Đối chiếu với tên miền chính thức của nhà trường là <code>tlu.edu.vn</code> (cổng chuẩn <code>https://lms.tlu.edu.vn</code>).</p></div><span class="badge badge--info" data-ph-b>0/4 dấu hiệu</span></div>' +
       '<div class="l1-paper" style="font-family:\'Segoe UI\',sans-serif; font-size:13px; line-height:1.7;">' +
         '<div><b>From:</b> Phòng Đào Tạo &lt;<button type="button" class="vz-clue" data-ph="sender">admin@tlu-edu-vn.xyz</button>&gt;</div>' +
         '<div><b>Subject:</b> <button type="button" class="vz-clue" data-ph="urgent">[KHẨN CẤP] Tài khoản sinh viên sẽ bị KHÓA VĨNH VIỄN sau 15 phút!</button></div>' +
@@ -260,7 +295,7 @@
         '<button type="button" class="l1-tool-btn" data-mfa>🛡 Bật MFA (Authenticator / Passkey)</button>' +
       '</div>' +
       '<div class="l1-paper" style="font-family:\'Segoe UI\',sans-serif;">' +
-        '<input type="text" data-pw-in value="MinhAn2006" placeholder="Gõ mật khẩu thử nghiệm..." style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-family:Consolas,monospace; font-size:14px; margin-bottom:10px;">' +
+        '<input type="text" data-pw-in value="MinhAn2006" aria-label="Nhập mật khẩu hoặc passphrase để đo độ mạnh" placeholder="Gõ mật khẩu thử nghiệm..." style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-family:Consolas,monospace; font-size:14px; margin-bottom:10px;">' +
         '<div data-pw-out></div>' +
       '</div>';
 
@@ -271,13 +306,23 @@
       if (/[A-Z]/.test(pw)) pool += 26;
       if (/[0-9]/.test(pw)) pool += 10;
       if (/[^a-zA-Z0-9]/.test(pw)) pool += 32;
-      var ent = pw.length && pool ? Math.round(pw.length * Math.log2(pool)) : 0;
+      var rawEnt = pw.length && pool ? Math.round(pw.length * Math.log2(pool)) : 0;
+      var dictReasons = [];
+      var lower = pw.toLowerCase();
+      if (/^(1234|123456|password|qwerty|admin|iloveyou)/.test(lower)) dictReasons.push("chuỗi phổ biến đứng top từ điển rò rỉ");
+      if (/(19[89]\d|20[0-2]\d)$/.test(pw) && pw.length <= 14) dictReasons.push("kết hợp Tên + Năm sinh (dễ đoán bằng tấn công từ điển)");
+      if (/^[A-Z][a-z]+[A-Z][a-z]+\d{2,4}$/.test(pw)) dictReasons.push("mẫu HọTên+Số quen thuộc");
+      var ent = dictReasons.length ? Math.min(rawEnt, 28) : rawEnt;
       var pct = Math.min(100, Math.round((ent / 100) * 100));
       var col = ent < 40 ? "#ef4444" : ent < 70 ? "#f59e0b" : "#10b981";
       var crack = ent < 35 ? "Chưa tới 1 giây!" : ent < 55 ? "Vài phút – vài giờ" : ent < 75 ? "Vài năm" : "Hàng triệu thế kỷ ✓";
+      var passNote = pw.length >= 16 && !dictReasons.length
+        ? '<span style="color:#059669; font-weight:700;">Đạt chuẩn Passphrase ≥ 16 ký tự!</span>'
+        : '<span style="color:#b45309;">Khuyến nghị Passphrase tối thiểu ≥ 16 ký tự (4 từ ngẫu nhiên).</span>';
       w.querySelector("[data-pw-out]").innerHTML =
-        '<div class="l1-bar-row"><span style="min-width:95px; font-weight:700;">Entropy: ' + ent + ' bit</span><div class="l1-bar-track"><span class="l1-bar-fill" style="width:' + pct + '%; background:' + col + ';"></span></div><b style="min-width:130px; text-align:right; color:' + col + ';">' + crack + '</b></div>' +
-        '<p class="vz-caption">Độ dài: <code>' + pw.length + ' ký tự</code> • Không gian ký tự: <code>' + pool + '</code> • Trạng thái khi lộ mật khẩu: ' +
+        '<div class="l1-bar-row"><span style="min-width:105px; font-weight:700;">Entropy: ' + ent + ' bit</span><div class="l1-bar-track"><span class="l1-bar-fill" style="width:' + pct + '%; background:' + col + ';"></span></div><b style="min-width:130px; text-align:right; color:' + col + ';">' + crack + '</b></div>' +
+        (dictReasons.length ? '<p style="font-size:12px; color:#b91c1c; background:#fee2e2; padding:6px 8px; border-radius:6px; margin:6px 0;">⚠ Bị trừ điểm từ điển: ' + dictReasons.join("; ") + ' (Entropy lý thuyết ' + rawEnt + ' bit tụt còn ' + ent + ' bit thực tế!).</p>' : "") +
+        '<p class="vz-caption">Độ dài: <code>' + pw.length + ' ký tự</code> • ' + passNote + '<br>Trạng thái khi lộ mật khẩu: ' +
           (mfa ? '<b style="color:#059669;">✓ AN TOÀN — Tin tặc vẫn bị chặn đứng ở bước xác thực thứ 2 (MFA)!</b>' : '<b style="color:#dc2626;">⚠ NGUY HIỂM — Chỉ có 1 lớp mật khẩu, kẻ gian đăng nhập được ngay!</b>') +
         '</p>';
     }
@@ -309,20 +354,20 @@
         '<button type="button" class="l1-tool-btn" data-vpn>🔒 Bật VPN trên Wi-Fi quán cà phê</button>' +
       '</div>' +
       '<div class="l1-paper" style="font-family:\'Segoe UI\',sans-serif; font-size:13px;">' +
-        '<input type="text" data-h44-in value="TinHocPortal CSE122" style="width:100%; padding:7px 10px; border:1px solid #cbd5e1; border-radius:8px; font-family:Consolas,monospace; margin-bottom:8px;">' +
+        '<input type="text" data-h44-in value="TinHocPortal CSE122" aria-label="Nhập văn bản để băm SHA-256 chuẩn" style="width:100%; padding:7px 10px; border:1px solid #cbd5e1; border-radius:8px; font-family:Consolas,monospace; margin-bottom:8px;">' +
         '<div data-h44-out></div>' +
       '</div>';
 
     function render44() {
       w.querySelector("[data-vpn]").classList.toggle("is-on", vpnOn);
-      var hBase = demoHashHex(baseTxt);
-      var hCur = demoHashHex(curTxt);
+      var hBase = sha256Hex(baseTxt);
+      var hCur = sha256Hex(curTxt);
       var diff = 0;
       for (var i = 0; i < hBase.length; i++) if (hBase[i] !== hCur[i]) diff++;
       var diffPct = Math.round((diff / hBase.length) * 100);
       w.querySelector("[data-h44-out]").innerHTML =
-        '<div>Mã băm bản gốc: <code style="word-break:break-all;">' + hBase + '</code></div>' +
-        '<div style="margin-top:4px;">Mã băm hiện tại: <code style="word-break:break-all; color:' + (diff ? "#b91c1c" : "#065f46") + ';">' + hCur + '</code></div>' +
+        '<div>SHA-256 bản gốc (chuẩn FIPS 180-4): <code style="word-break:break-all;">' + hBase + '</code></div>' +
+        '<div style="margin-top:4px;">SHA-256 hiện tại: <code style="word-break:break-all; color:' + (diff ? "#b91c1c" : "#065f46") + ';">' + hCur + '</code></div>' +
         '<p class="vz-caption" style="margin-top:6px;">Khác biệt: <b>' + diff + '/64 ký tự Hex (' + diffPct + '%)</b> — ' + (diff ? "Chỉ sửa 1 chi tiết nhỏ làm mã băm đảo lộn hoàn toàn (không thể suy ngược lại bản gốc)!" : "Trùng khớp 100% — dữ liệu còn nguyên vẹn.") + '</p>' +
         '<div style="margin-top:8px; padding:8px 10px; border-radius:8px; background:' + (vpnOn ? "#ecfdf5; color:#065f46" : "#fffbeb; color:#92400e") + ';">' +
           '<b>Đường truyền qua Wi-Fi công cộng:</b> ' + (vpnOn ? "Laptop ══[ĐƯỜNG HẦM VPN MÃ HÓA]══▶ Máy chủ VPN → Internet ✓ (Chặn nghe lén MitM!)" : "Laptop ──(Wi-Fi quán cà phê mở)──▶ Tin tặc Evil Twin có thể theo dõi lưu lượng chưa mã hóa!") +
@@ -394,10 +439,46 @@
     w.innerHTML =
       '<div class="l1-widget__head"><div><p class="l1-widget__eyebrow">Trực quan hóa • Mục 6.5</p><h4 class="l1-widget__title">Mô phỏng chốt chặn an toàn AI Ngoài phân phối (OOD) &amp; Human-in-the-Loop</h4><p class="l1-widget__sub">Kéo độ sâu vượt quá <code>4.000 m</code> (ngoài miền huấn luyện) hoặc hạ độ chênh ngưỡng xuống dưới <code>0.15</code> để thấy lớp bảo vệ <code>classify_v3_safe</code> kích hoạt!</p></div></div>' +
       '<div class="l1-controls-grid">' +
-        '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Độ sâu mẫu đo (depth_m)</span><span class="l1-ctrl__val" data-d46v>2500 m</span></div><input type="range" min="500" max="6000" step="100" value="2500" data-d46i></div>' +
-        '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Độ cách biên quyết định |score - th|</span><span class="l1-ctrl__val" data-m46v>0.25</span></div><input type="range" min="0.02" max="0.50" step="0.02" value="0.25" data-m46i></div>' +
+        '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Độ sâu mẫu đo (depth_m)</span><span class="l1-ctrl__val" data-d46v>2500 m</span></div><input type="range" min="500" max="6000" step="100" value="2500" data-d46i aria-label="Độ sâu mẫu đo"></div>' +
+        '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Độ cách biên quyết định |score - th|</span><span class="l1-ctrl__val" data-m46v>0.25</span></div><input type="range" min="0.02" max="0.50" step="0.02" value="0.25" data-m46i aria-label="Độ cách biên quyết định"></div>' +
       '</div>' +
       '<div class="l1-paper" style="font-family:\'Segoe UI\',sans-serif; font-size:13px;" data-c46-out></div>';
+
+    var piiMask = { name: false, cccd: false, phone: false, salary: false };
+    var wPii = document.createElement("section");
+    wPii.className = "l1-widget";
+    wPii.innerHTML =
+      '<div class="l1-widget__head"><div><p class="l1-widget__eyebrow">Trực quan hóa • Mục 6.2 &amp; NĐ 13/2023</p><h4 class="l1-widget__title">Ẩn danh 4 trường dữ liệu nhạy cảm (PII Cấp 4) trước khi đưa vào AI</h4></div><span class="badge badge--warning" data-p46-b>0/4 đã ẩn danh</span></div>' +
+      '<div class="l1-live-bar">' +
+        '<button type="button" class="l1-tool-btn" data-p46="name">Ẩn Họ tên → NV_001</button>' +
+        '<button type="button" class="l1-tool-btn" data-p46="cccd">Xóa CCCD</button>' +
+        '<button type="button" class="l1-tool-btn" data-p46="phone">Xóa SĐT &amp; STK</button>' +
+        '<button type="button" class="l1-tool-btn" data-p46="salary">Quy đổi Lương &amp; xóa bệnh nền</button>' +
+      '</div>' +
+      '<div class="l1-paper" style="font-family:Consolas,monospace; font-size:12.5px;" data-p46-out></div>';
+
+    function renderPii46() {
+      var cnt = (piiMask.name ? 1 : 0) + (piiMask.cccd ? 1 : 0) + (piiMask.phone ? 1 : 0) + (piiMask.salary ? 1 : 0);
+      var b = wPii.querySelector("[data-p46-b]");
+      b.textContent = cnt === 4 ? "An toàn gửi AI ✓" : (cnt + "/4 đã ẩn danh");
+      b.className = "badge " + (cnt === 4 ? "badge--success" : "badge--warning");
+      wPii.querySelectorAll("[data-p46]").forEach(function (btn) { btn.classList.toggle("is-on", !!piiMask[btn.getAttribute("data-p46")]); });
+      var fName = piiMask.name ? '<span style="color:#059669; font-weight:700;">NV_001</span>' : '<span style="background:#fee2e2; color:#b91c1c;">Nguyễn Văn Hùng</span>';
+      var fCccd = piiMask.cccd ? '<span style="color:#059669;">[ĐÃ_XÓA_CCCD]</span>' : '<span style="background:#fee2e2; color:#b91c1c;">CCCD: 079098012345</span>';
+      var fPhone = piiMask.phone ? '<span style="color:#059669;">[ĐÃ_XÓA_ĐT_STK]</span>' : '<span style="background:#fee2e2; color:#b91c1c;">ĐT: 0912345678 | STK: 1029384756</span>';
+      var fSal = piiMask.salary ? '<span style="color:#059669;">Hệ số lương: 1.42 | Nghỉ phép: 3 ngày</span>' : '<span style="background:#fee2e2; color:#b91c1c;">Lương: 28.500.000 | Bệnh nền: Tiểu đường</span>';
+      wPii.querySelector("[data-p46-out]").innerHTML =
+        '<div>' + fName + ' | ' + fCccd + ' | ' + fPhone + ' | ' + fSal + '</div>' +
+        '<p class="vz-caption" style="margin-top:8px; font-family:\'Segoe UI\',sans-serif;">' +
+          (cnt === 4 ? "✓ Đạt chuẩn Cấp 2 (Nội bộ đã ẩn danh) — có thể nhờ AI hỗ trợ thống kê mà không vi phạm NĐ 13/2023!" : "⚠ Vẫn còn dữ liệu định danh trực tiếp / dữ liệu nhạy cảm Cấp 4 (tô đỏ) — CẤM dán vào AI công cộng!") +
+        '</p>';
+    }
+    wPii.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-p46]");
+      if (btn) { var k = btn.getAttribute("data-p46"); piiMask[k] = !piiMask[k]; renderPii46(); }
+    });
+    insertBeforeHeading(hSum, wPii);
+    renderPii46();
 
     function render46() {
       var ood = depth > 4000;

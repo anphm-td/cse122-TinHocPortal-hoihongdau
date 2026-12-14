@@ -1937,25 +1937,61 @@
 
         var lessonsHtml = "";
         if (st.unlocked && isOpen) {
+          function renderDrawerLessonLink(l, lIdx) {
+            var isDone = doneIds.indexOf(l.id) !== -1;
+            var isCurrent = activePage === "lesson" && l.id === activeLessonId;
+            var isInRoute = !!routeLessonSet[l.id];
+            var lDimmed = focusActive && !isInRoute;
+            var lNum = String(l.order || (lIdx + 1)).padStart(2, "0");
+            var href = opts.onSelectLesson ? ("#lesson-" + encodeURIComponent(l.id)) : ("student-lesson-view.html?lesson=" + encodeURIComponent(l.id));
+            var checkTip = isDone ? "Đã hoàn thành bài học" : "Đọc bài và thực hành ngay ở khung bên cạnh";
+            var styleAttr = lDimmed ? ' style="opacity:0.45;"' : (isInRoute && !isCurrent ? ' style="border-left:2px solid var(--c-teal-hover);"' : "");
+            var advTag = l.level === "advanced" ? ' <span class="cr-adv-tag">Nâng cao</span>' : "";
+            return (
+              '<a class="cr-acc-lesson' + (isCurrent ? " is-current" : "") + (isDone ? " is-done" : "") + '" href="' + href + '" data-cr-lesson="' + esc(l.id) + '"' + styleAttr + (isCurrent ? ' aria-current="page"' : "") + ">" +
+                '<span class="cr-acc-lesson__num">' + esc(lNum) + "</span>" +
+                '<span class="cr-acc-lesson__title">' + esc(l.title) + advTag + "</span>" +
+                '<span class="cr-acc-lesson__check" title="' + esc(checkTip) + '">' + svgCheck(isDone) + "</span>" +
+              "</a>"
+            );
+          }
+
+          var innerLessonsMarkup = "";
+          if (chId === "ch1") {
+            var ch1Groups = [
+              { key: "word", label: "Microsoft Word", cls: "is-word" },
+              { key: "excel", label: "Microsoft Excel", cls: "is-excel" },
+              { key: "powerpoint", label: "Microsoft PowerPoint", cls: "is-ppt" },
+              { key: "ai", label: "AI Văn phòng", cls: "is-ai" }
+            ];
+            innerLessonsMarkup = ch1Groups.map(function (grp) {
+              var grpLessons = chLessons.filter(function (l) {
+                var sg = l.skillGroup || (
+                  /^ch1-0[1-4]|^ch1-09/.test(l.id) ? "word" :
+                  /^ch1-0[5-7]|^ch1-1[01]/.test(l.id) ? "excel" :
+                  (l.id === "ch1-08" || l.id === "ch1-13") ? "powerpoint" : "ai"
+                );
+                return sg === grp.key;
+              });
+              if (!grpLessons.length) return "";
+              var grpDone = grpLessons.filter(function (l) { return doneIds.indexOf(l.id) !== -1; }).length;
+              return (
+                '<div class="cr-skill-group">' +
+                  '<div class="cr-skill-group__head ' + grp.cls + '">' +
+                    '<span class="cr-skill-group__name">' + esc(grp.label) + "</span>" +
+                    '<span class="cr-skill-group__count">' + grpDone + "/" + grpLessons.length + "</span>" +
+                  "</div>" +
+                  grpLessons.map(renderDrawerLessonLink).join("") +
+                "</div>"
+              );
+            }).join("");
+          } else {
+            innerLessonsMarkup = chLessons.map(renderDrawerLessonLink).join("");
+          }
+
           lessonsHtml =
             '<div class="cr-acc-panel">' +
-              chLessons.map(function (l, lIdx) {
-                var isDone = doneIds.indexOf(l.id) !== -1;
-                var isCurrent = activePage === "lesson" && l.id === activeLessonId;
-                var isInRoute = !!routeLessonSet[l.id];
-                var lDimmed = focusActive && !isInRoute;
-                var lNum = String(l.order || (lIdx + 1)).padStart(2, "0");
-                var href = opts.onSelectLesson ? ("#lesson-" + encodeURIComponent(l.id)) : ("student-lesson-view.html?lesson=" + encodeURIComponent(l.id));
-                var checkTip = isDone ? "Đã hoàn thành bài học" : "Hoàn thành phần Thử đoán và Chốt ý chính trong bài";
-                var styleAttr = lDimmed ? ' style="opacity:0.45;"' : (isInRoute && !isCurrent ? ' style="border-left:2px solid var(--c-teal-hover);"' : "");
-                return (
-                  '<a class="cr-acc-lesson' + (isCurrent ? " is-current" : "") + (isDone ? " is-done" : "") + '" href="' + href + '" data-cr-lesson="' + esc(l.id) + '"' + styleAttr + (isCurrent ? ' aria-current="page"' : "") + ">" +
-                    '<span class="cr-acc-lesson__num">' + esc(lNum) + "</span>" +
-                    '<span class="cr-acc-lesson__title">' + esc(l.title) + "</span>" +
-                    '<span class="cr-acc-lesson__check" title="' + esc(checkTip) + '">' + svgCheck(isDone) + "</span>" +
-                  "</a>"
-                );
-              }).join("") +
+              innerLessonsMarkup +
               '<div class="cr-acc-extras">' +
                 '<a class="cr-acc-extra' + (activePage === "practice" && activeChapterId === chId ? " is-current" : "") + '" href="student-practice-detail.html?chapter=' + encodeURIComponent(chId) + '">Thực hành chương ' + num + "</a>" +
                 '<a class="cr-acc-extra' + (activePage === "quiz" && activeChapterId === chId ? " is-current" : "") + '" href="student-quiz.html?quiz=quiz-' + encodeURIComponent(chId) + '">' + (isOcean ? "Thử thách tầng " + num : "Kiểm tra chương " + num) + "</a>" +
@@ -2720,15 +2756,22 @@
 
     var beatStripEl = document.getElementById("lesson-beat-strip");
     var touchCardEl = document.getElementById("lesson-touch-card");
+    var overviewCardEl = document.getElementById("lesson-overview-card");
     var socraticDrawerEl = document.getElementById("lesson-socratic-drawer");
     var anchorCardEl = document.getElementById("lesson-anchor-card");
+    var studioEl = document.getElementById("lesson-studio");
+    var sandboxDockEl = document.getElementById("lesson-sandbox-dock");
+    var sandboxHostEl = document.getElementById("lesson-sandbox-host");
+    var widgetsDockEl = document.getElementById("lesson-widgets-dock");
+    var dockLabCountEl = document.getElementById("dock-lab-count");
+    var studioBadgeEl = document.getElementById("studio-practice-badge");
     var breadcrumb = stage.querySelector(".lesson-breadcrumb");
     var titleEl = stage.querySelector(".page-title");
     var badgeEl = stage.querySelector(".lesson-title-row .badge");
     var videoBox = stage.querySelector(".video-player");
     var videoCaption = stage.querySelector(".video-player__caption");
     var videoTime = stage.querySelector(".video-player__time");
-    var readingCard = stage.querySelector(".reading-card");
+    var readingCard = document.getElementById("lesson-reading-card") || stage.querySelector(".reading-card");
     var readReqEl = document.getElementById("lesson-read-req");
     var noteTitle = stage.querySelector(".alert--info .alert__title");
     var noteText = stage.querySelector(".alert--info .alert__text");
@@ -2737,6 +2780,73 @@
     var prevBtn = document.getElementById("cr-prev-btn");
     var nextBtn = document.getElementById("cr-next-btn");
     var footerMeta = document.getElementById("cr-footer-meta");
+
+    var activeActionState = { stepsVisited: 1, stepsTotal: 1, sandboxDone: 0, sandboxTotal: 0 };
+
+    /* Điều khiển bố cục Split-View (Song song / Chỉ đọc / Thực hành rộng) & 2 Tab Mobile/Dock */
+    var STUDIO_LAYOUT_KEY = "thp-studio-layout-v1";
+    function setStudioLayout(layout) {
+      if (!studioEl) return;
+      var next = (layout === "reader" || layout === "practice") ? layout : "split";
+      studioEl.setAttribute("data-studio-layout", next);
+      try { localStorage.setItem(STUDIO_LAYOUT_KEY, next); } catch (e) {}
+      studioEl.querySelectorAll("[data-studio-view]").forEach(function (b) {
+        b.classList.toggle("is-active", b.getAttribute("data-studio-view") === next);
+      });
+    }
+    function setMobileStudioTab(tab) {
+      if (!studioEl) return;
+      var next = tab === "practice" ? "practice" : "reader";
+      studioEl.setAttribute("data-mobile-tab", next);
+      studioEl.querySelectorAll("[data-mobile-tab-btn]").forEach(function (b) {
+        var on = b.getAttribute("data-mobile-tab-btn") === next;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+    }
+    function setDockTab(tab) {
+      if (!sandboxDockEl) return;
+      var next = tab === "labs" ? "labs" : "sandbox";
+      sandboxDockEl.querySelectorAll("[data-dock-tab]").forEach(function (b) {
+        var on = b.getAttribute("data-dock-tab") === next;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      sandboxDockEl.querySelectorAll("[data-dock-panel]").forEach(function (p) {
+        p.hidden = p.getAttribute("data-dock-panel") !== next;
+      });
+    }
+    function focusPracticeDock() {
+      if (!studioEl) return;
+      if (window.innerWidth < 1100) {
+        setMobileStudioTab("practice");
+      } else if (studioEl.getAttribute("data-studio-layout") === "reader") {
+        setStudioLayout("split");
+      }
+      if (sandboxDockEl) {
+        sandboxDockEl.classList.remove("is-pulse");
+        void sandboxDockEl.offsetWidth;
+        sandboxDockEl.classList.add("is-pulse");
+        if (window.innerWidth < 1100) {
+          sandboxDockEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+    }
+
+    if (studioEl) {
+      try {
+        var savedLayout = localStorage.getItem(STUDIO_LAYOUT_KEY);
+        if (savedLayout) setStudioLayout(savedLayout);
+      } catch (e) {}
+      studioEl.addEventListener("click", function (e) {
+        var vBtn = e.target.closest("[data-studio-view]");
+        if (vBtn) { setStudioLayout(vBtn.getAttribute("data-studio-view")); return; }
+        var mBtn = e.target.closest("[data-mobile-tab-btn]");
+        if (mBtn) { setMobileStudioTab(mBtn.getAttribute("data-mobile-tab-btn")); return; }
+        var dBtn = e.target.closest("[data-dock-tab]");
+        if (dBtn) { setDockTab(dBtn.getAttribute("data-dock-tab")); }
+      });
+    }
 
     var playTimer = null;
     var isPlaying = false;
@@ -2800,9 +2910,12 @@
 
     function meetsReadingReq(lesson) {
       if (!lesson) return false;
+      var readDone = activeActionState.stepsTotal > 0 && activeActionState.stepsVisited >= Math.max(2, Math.ceil(activeActionState.stepsTotal * 0.6));
+      var sandboxDone = activeActionState.sandboxDone >= 1;
+      if (readDone && sandboxDone) return true;
       var req = getLessonReadingReq(lesson);
       var prog = getLessonReadProg(lesson.id);
-      return prog.seconds >= req.requiredSec && prog.maxScrollPct >= req.requiredScrollPct;
+      return prog.seconds >= Math.min(90, req.requiredSec) && prog.maxScrollPct >= req.requiredScrollPct;
     }
 
     function stopReadTracker() {
@@ -2828,66 +2941,24 @@
       if (!readReqEl || !lesson) return;
       var alreadyDone = isLessonCompleted(lesson.id);
       if (alreadyDone) {
-        readReqEl.hidden = true;
-        readReqEl.removeAttribute("data-req-lesson");
-        readReqEl.innerHTML = "";
+        readReqEl.hidden = false;
+        readReqEl.innerHTML = '<span class="badge badge--success">✓ Đã hoàn thành bài học</span>';
         return;
       }
 
-      var req = getLessonReadingReq(lesson);
-      var prog = getLessonReadProg(lesson.id);
-      var curSec = prog.seconds;
-      var curScroll = prog.maxScrollPct;
-
-      var timePct = Math.min(100, Math.round((curSec / req.requiredSec) * 100));
-      var scrollBarPct = Math.min(100, Math.round((curScroll / req.requiredScrollPct) * 100));
-      var timeMet = curSec >= req.requiredSec;
-      var scrollMet = curScroll >= req.requiredScrollPct;
+      var stepPct = activeActionState.stepsTotal > 0
+        ? Math.min(100, Math.round((activeActionState.stepsVisited / activeActionState.stepsTotal) * 100))
+        : 0;
+      var sbLabel = activeActionState.sandboxTotal > 0
+        ? ("Sandbox: " + activeActionState.sandboxDone + "/" + activeActionState.sandboxTotal)
+        : "Thực hành bên phải";
 
       readReqEl.hidden = false;
-      if (readReqEl.getAttribute("data-req-lesson") !== lesson.id) {
-        readReqEl.setAttribute("data-req-lesson", lesson.id);
-        readReqEl.innerHTML =
-          '<details class="cr-read-req-mini">' +
-            '<summary class="cr-read-req-mini__toggle">' +
-              "<span>Điều kiện hoàn thành</span>" +
-              '<svg class="cr-read-req-mini__chev" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">' +
-                '<path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>' +
-              "</svg>" +
-            "</summary>" +
-            '<div class="cr-read-req-mini__panel">' +
-              '<div class="cr-read-req-mini__item" data-req-time-item>' +
-                '<div class="cr-read-req-mini__row">' +
-                  "<span>Thời gian đọc</span>" +
-                  '<span class="cr-read-req-mini__val" data-req-time-val></span>' +
-                "</div>" +
-                '<div class="cr-read-req-mini__track"><span class="cr-read-req-mini__fill" data-req-time-fill></span></div>' +
-              "</div>" +
-              '<div class="cr-read-req-mini__item" data-req-scroll-item>' +
-                '<div class="cr-read-req-mini__row">' +
-                  "<span>Cuộn nội dung</span>" +
-                  '<span class="cr-read-req-mini__val" data-req-scroll-val></span>' +
-                "</div>" +
-                '<div class="cr-read-req-mini__track"><span class="cr-read-req-mini__fill" data-req-scroll-fill></span></div>' +
-              "</div>" +
-            "</div>" +
-          "</details>";
-      }
-
-      var timeItem = readReqEl.querySelector("[data-req-time-item]");
-      var timeVal = readReqEl.querySelector("[data-req-time-val]");
-      var timeFill = readReqEl.querySelector("[data-req-time-fill]");
-      var scrollItem = readReqEl.querySelector("[data-req-scroll-item]");
-      var scrollVal = readReqEl.querySelector("[data-req-scroll-val]");
-      var scrollFill = readReqEl.querySelector("[data-req-scroll-fill]");
-
-      if (timeItem) timeItem.classList.toggle("is-met", timeMet);
-      if (timeVal) timeVal.textContent = formatMinSec(Math.min(curSec, req.requiredSec)) + " / " + formatMinSec(req.requiredSec);
-      if (timeFill) timeFill.style.width = timePct + "%";
-
-      if (scrollItem) scrollItem.classList.toggle("is-met", scrollMet);
-      if (scrollVal) scrollVal.textContent = Math.min(100, curScroll) + "% / " + req.requiredScrollPct + "%";
-      if (scrollFill) scrollFill.style.width = scrollBarPct + "%";
+      readReqEl.innerHTML =
+        '<div class="cr-action-prog" role="status">' +
+          '<span class="cr-action-prog__pill' + (stepPct >= 60 ? " is-met" : "") + '">Đã xem ' + activeActionState.stepsVisited + "/" + activeActionState.stepsTotal + " phần</span>" +
+          '<span class="cr-action-prog__pill' + (activeActionState.sandboxDone > 0 ? " is-met" : "") + '">' + esc(sbLabel) + "</span>" +
+        "</div>";
     }
 
     function evaluateReadingCompletion(lesson) {
@@ -3101,12 +3172,15 @@
         return;
       }
       touchCardEl.hidden = false;
+      var touchHtml = (window.THPLessonVisuals && typeof window.THPLessonVisuals.formatInlineCode === "function")
+        ? window.THPLessonVisuals.formatInlineCode(data.touch)
+        : esc(data.touch);
       touchCardEl.innerHTML =
         '<div class="row" style="justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">' +
           '<span class="badge badge--info">1. TÌNH HUỐNG MỞ ĐẦU</span>' +
           '<span class="text-muted" style="font-size:var(--fs-2xs);">Đọc nhanh tình huống trước khi vào nội dung chính</span>' +
         "</div>" +
-        '<p style="font-size:var(--fs-sm); line-height:1.65; margin:0;">' + esc(data.touch) + "</p>";
+        '<p style="font-size:var(--fs-sm); line-height:1.65; margin:0;">' + touchHtml + "</p>";
 
       if (window.THPDeepCS && typeof window.THPDeepCS.markBeat === "function") {
         window.THPDeepCS.markBeat(lesson.id, "touch", true, {
@@ -3287,8 +3361,21 @@
 
     function mountInteractiveLab(lesson) {
       if (!labMount) return;
-      labMount.hidden = true;
       labMount.innerHTML = "";
+      if (!lesson || !window.THPLabs || typeof window.THPLabs.mount !== "function") {
+        labMount.hidden = true;
+        return;
+      }
+      try {
+        window.THPLabs.mount(labMount, {
+          chapterId: lesson.chapterId || "ch1",
+          lessonId: lesson.id,
+          mode: getMode()
+        });
+        labMount.hidden = !labMount.innerHTML.trim();
+      } catch (e) {
+        labMount.hidden = true;
+      }
     }
 
     function renderInlineCheck(lesson) {
@@ -3685,7 +3772,7 @@
           '<div class="l1-controls-grid">' +
             '<div class="l1-ctrl">' +
               '<div class="l1-ctrl__head"><span>Kiểu thụt lề (Special)</span><span class="l1-ctrl__val" data-val="special">None</span></div>' +
-              '<select data-w2-input="special">' +
+              '<select data-w2-input="special" aria-label="Kiểu thụt lề đoạn văn">' +
                 '<option value="none">(none) Không thụt</option>' +
                 '<option value="first-line">First line (Dòng đầu)</option>' +
                 '<option value="hanging">Hanging (Lề treo APA)</option>' +
@@ -3693,19 +3780,19 @@
             '</div>' +
             '<div class="l1-ctrl">' +
               '<div class="l1-ctrl__head"><span>Độ thụt (By)</span><span class="l1-ctrl__val" data-val="indentCm">0.00 cm</span></div>' +
-              '<input type="range" min="0" max="3" step="0.05" value="0" data-w2-input="indentCm">' +
+              '<input type="range" min="0" max="3" step="0.05" value="0" data-w2-input="indentCm" aria-label="Độ thụt lề cm">' +
             '</div>' +
             '<div class="l1-ctrl">' +
               '<div class="l1-ctrl__head"><span>Giãn dòng (Line Spacing)</span><span class="l1-ctrl__val" data-val="lineSpacing">1.00</span></div>' +
-              '<input type="range" min="1" max="2.2" step="0.05" value="1" data-w2-input="lineSpacing">' +
+              '<input type="range" min="1" max="2.2" step="0.05" value="1" data-w2-input="lineSpacing" aria-label="Giãn dòng">' +
             '</div>' +
             '<div class="l1-ctrl">' +
               '<div class="l1-ctrl__head"><span>Spacing Before</span><span class="l1-ctrl__val" data-val="beforePt">0 pt</span></div>' +
-              '<input type="range" min="0" max="24" step="1" value="0" data-w2-input="beforePt">' +
+              '<input type="range" min="0" max="24" step="1" value="0" data-w2-input="beforePt" aria-label="Khoảng cách trước đoạn">' +
             '</div>' +
             '<div class="l1-ctrl">' +
               '<div class="l1-ctrl__head"><span>Spacing After</span><span class="l1-ctrl__val" data-val="afterPt">0 pt</span></div>' +
-              '<input type="range" min="0" max="24" step="1" value="0" data-w2-input="afterPt">' +
+              '<input type="range" min="0" max="24" step="1" value="0" data-w2-input="afterPt" aria-label="Khoảng cách sau đoạn">' +
             '</div>' +
           '</div>' +
           '<div class="l1-paper is-marks" data-w2-paper>' +
@@ -3897,7 +3984,7 @@
             '</div>' +
             '<div class="l1-ctrl">' +
               '<div class="l1-ctrl__head"><span>Vị trí mốc Right Tab trên thước (8.0 → 16.0 cm)</span><span class="l1-ctrl__val" data-w3-cm2>14.0 cm</span></div>' +
-              '<input type="range" min="8" max="16" step="0.2" value="14" data-w3-range>' +
+              '<input type="range" min="8" max="16" step="0.2" value="14" data-w3-range aria-label="Vị trí mốc Right Tab trên thước cm">' +
             '</div>' +
           '</div>';
 
@@ -4099,8 +4186,14 @@
       }
 
       try {
+        var curParams = new URLSearchParams(window.location.search);
+        var nextParams = new URLSearchParams();
+        nextParams.set("lesson", lesson.id);
+        ["previewSlots", "mode", "theme"].forEach(function (k) {
+          if (curParams.has(k)) nextParams.set(k, curParams.get(k));
+        });
         var hashPart = preserveHash ? (window.location.hash || "") : "";
-        var nextUrl = window.location.pathname + "?lesson=" + encodeURIComponent(lesson.id) + hashPart;
+        var nextUrl = window.location.pathname + "?" + nextParams.toString() + hashPart;
         if (window.history && typeof window.history.replaceState === "function") {
           window.history.replaceState(null, "", nextUrl);
         }
@@ -4129,8 +4222,13 @@
       }
 
       var videoObj = lesson.video || {};
+      var hasRealVideo = !!(videoObj.url && String(videoObj.url).trim());
+      if (videoBox) videoBox.hidden = !hasRealVideo;
       if (videoCaption) videoCaption.textContent = videoObj.caption || ("Video • " + lesson.title);
       if (videoTime) videoTime.textContent = "00:00 / " + (videoObj.duration || lesson.duration || "10:00");
+
+      activeActionState = { stepsVisited: 1, stepsTotal: 1, sandboxDone: 0, sandboxTotal: 0 };
+      if (widgetsDockEl) widgetsDockEl.innerHTML = "";
 
       if (readingCard) {
         if (lesson.contentHtml) {
@@ -4153,6 +4251,34 @@
           if (window.THPCh45Widgets && typeof window.THPCh45Widgets.mount === "function") {
             window.THPCh45Widgets.mount(readingCard, lesson);
           }
+
+          /* Gom toàn bộ widget mô phỏng sang Cột Phải (Live Practice Dock) để cột đọc thoáng và sạch tường chữ */
+          if (widgetsDockEl) {
+            Array.prototype.slice.call(readingCard.querySelectorAll(".l1-widget")).forEach(function (wEl) {
+              widgetsDockEl.appendChild(wEl);
+            });
+          }
+
+          if (window.THPLessonVisuals && typeof window.THPLessonVisuals.enhanceLesson === "function") {
+            var stepCtrl = window.THPLessonVisuals.enhanceLesson(readingCard, overviewCardEl, lesson, {
+              onSelectLesson: function (targetLid) {
+                renderLesson(targetLid, false);
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              },
+              onFocusSandbox: function () {
+                focusPracticeDock();
+              },
+              onStepProgress: function (visited, total) {
+                activeActionState.stepsVisited = visited;
+                activeActionState.stepsTotal = total;
+                renderReadReqBar(lesson);
+                evaluateReadingCompletion(lesson);
+              }
+            });
+            if (stepCtrl && typeof stepCtrl.getTotalSteps === "function") {
+              activeActionState.stepsTotal = stepCtrl.getTotalSteps();
+            }
+          }
         } else {
           readingCard.innerHTML =
             "<h3>" + esc(lesson.heading || lesson.title) + "</h3>" +
@@ -4161,6 +4287,20 @@
               ? "<ul>" + lesson.bullets.map(function (b) { return "<li>" + b + "</li>"; }).join("") + "</ul>"
               : "");
         }
+      }
+
+      if (sandboxHostEl && window.THPPracticeSandboxes && typeof window.THPPracticeSandboxes.mount === "function") {
+        window.THPPracticeSandboxes.mount(sandboxHostEl, lesson, {
+          onProgress: function (done, total) {
+            activeActionState.sandboxDone = done;
+            activeActionState.sandboxTotal = total;
+            if (studioBadgeEl) {
+              studioBadgeEl.textContent = total > 0 ? (done + "/" + total) : "Sống";
+            }
+            renderReadReqBar(lesson);
+            evaluateReadingCompletion(lesson);
+          }
+        });
       }
 
       var chListSub = document.getElementById("chapter-list-sub");
@@ -4175,6 +4315,15 @@
       renderBeatStrip(lesson);
       renderDepthTicker(lesson);
       mountInteractiveLab(lesson);
+
+      /* Cập nhật đếm số mô phỏng/lab ở Tab 2 của Cột phải */
+      var widgetCnt = widgetsDockEl ? widgetsDockEl.children.length : 0;
+      var hasLab = !!(labMount && !labMount.hidden);
+      var totalSim = widgetCnt + (hasLab ? 1 : 0);
+      if (dockLabCountEl) dockLabCountEl.textContent = String(totalSim);
+      setDockTab("sandbox");
+      setMobileStudioTab("reader");
+
       renderSocraticDrawer(lesson);
       renderInlineCheck(lesson);
       renderAnchorCard(lesson);

@@ -170,6 +170,9 @@ BEGIN
 END
 ```
 
+> [!NOTE]
+> **Giải thích nhanh ký hiệu cho người mới:** Với phương trình bậc nhất `ax + b = 0`, ký hiệu `==` dùng để **so sánh bằng** (khác với `=` là gán giá trị), `if / else` là rẽ nhánh **Nếu / Ngược lại**, và `round(x, 4)` là làm tròn nghiệm `x` đến 4 chữ số thập phân.
+
 ```python
 # Minh họa Python giải phương trình bậc nhất a * x + b = 0 an toàn tuyệt đối
 a = 0.0

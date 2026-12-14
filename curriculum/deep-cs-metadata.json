@@ -584,6 +584,7 @@
         "curiosityHookOcean": "Rẽ nhánh 150–200m: kiểm soát Track Changes, xóa dấu vết siêu dữ liệu PDF và đồng bộ bài báo cáo bằng Slide Master.",
         "lessonIds": [
           "ch1-08",
+          "ch1-13",
           "ch1-09"
         ],
         "estimatedMinutes": 65,
@@ -3541,6 +3542,65 @@
         "transferPrompt": {
           "standard": "Cho hàm tìm giá trị lớn nhất của một danh sách số `find_max(arr)` khởi tạo sai `max_val = 0`. Hãy thiết kế 1 ca kiểm thử (Edge Case) chứng minh hàm này trả về kết quả sai!",
           "ocean": "Chỉ ra một mảng đầu vào cụ thể làm hỏng hàm `find_max(arr)` nếu lập trình viên lỡ khởi tạo `max_val = 0` thay vì `arr[0]`."
+        }
+      }
+    },
+    "ch1-13": {
+      "depthZone": "Z2",
+      "schulteLevel": "Macro Structure",
+      "primmStage": "Modify-Make",
+      "beats": {
+        "standard": {
+          "touch": "Bạn dán trực tiếp biểu đồ Excel vào PowerPoint rồi gửi file .pptx cho đối tác, không ngờ họ chuột phải chọn Edit Data và xem được cả các Sheet lương nội bộ bị ẩn trong file gốc.",
+          "predictPrompt": "Khi gửi bài thuyết trình .pptx chứa biểu đồ từ bảng tính tài chính ra bên ngoài đơn vị, chế độ dán biểu đồ nào an toàn nhất để không làm lộ dữ liệu gốc và không bị vỡ định dạng?",
+          "predictOptions": {
+            "A": "Embed Workbook (nhúng toàn bộ file Excel gốc vào trong .pptx)",
+            "B": "Link Data (liên kết trực tiếp đường dẫn ổ đĩa D: trên máy cá nhân)",
+            "C": "Picture (dán dưới dạng ảnh PNG/SVG tách rời hoàn toàn tệp Excel gốc)",
+            "D": "Copy nguyên toàn bộ bảng tính 500 dòng lên mặt Slide"
+          },
+          "predictCorrect": "C",
+          "predictExplain": "Dán dạng Picture chuyển biểu đồ thành ảnh tĩnh sắc nét, loại bỏ hoàn toàn nguy cơ đính kèm các Sheet ẩn trong Workbook gốc và tránh lỗi nhảy phông chữ/lệch trục trên máy khác.",
+          "doHintSocratic": "Áp dụng Highlight & De-emphasize để nhấn duy nhất 1 cột dữ liệu trọng tâm, chọn chế độ dán Picture khi gửi file ra ngoài, nén ảnh bằng Compress Pictures và bật Embed fonts trước khi trình chiếu.",
+          "anchorSummary": "Thuyết trình dữ liệu thuyết phục kết hợp Highlight & De-emphasize, hiệu ứng Morph tiết chế, bảo mật biểu đồ bằng Picture và đóng gói Embed Fonts + PDF."
+        },
+        "ocean": {
+          "touch": "Chuẩn bị lên sân khấu báo cáo tổng kết Tầng Mặt Trời (200m), đội khảo sát cần biến bảng số liệu thành biểu đồ nhấn đúng tâm điểm, chạy hiệu ứng Morph mượt và không lỗi phông trên máy hội trường.",
+          "predictPrompt": "Khi gửi file .pptx báo cáo khảo sát cho đơn vị đối tác bên ngoài, chế độ dán biểu đồ Excel nào tránh rò rỉ các Sheet dữ liệu thô nhạy cảm trong workbook gốc?",
+          "predictOptions": {
+            "A": "Embed Workbook (nhúng toàn bộ tệp Excel gốc vào trong .pptx)",
+            "B": "Link Data (liên kết trực tiếp tới đường dẫn máy cá nhân)",
+            "C": "Picture (chuyển biểu đồ thành ảnh tĩnh tách rời hoàn toàn tệp gốc)",
+            "D": "Dán nguyên bảng 500 dòng số liệu lên Slide"
+          },
+          "predictCorrect": "C",
+          "predictExplain": "Embed Workbook đóng gói cả các Sheet ẩn bên trong file .pptx; dán dạng Picture giúp tách biệt hoàn toàn dữ liệu nguồn và giữ nguyên độ sắc nét khi trình chiếu.",
+          "doHintSocratic": "Làm dịu các chuỗi nền bằng màu xám, tô 1 màu nhấn duy nhất cho điểm dữ liệu chính, kiểm tra phím tắt Presenter View và bật Embed fonts kèm bản PDF dự phòng.",
+          "anchorSummary": "Làm chủ sân khấu ở mốc 200m bằng biểu đồ Highlight & De-emphasize, dán Picture an toàn, phím tắt Presenter View và đóng gói chuẩn mực."
+        }
+      },
+      "metaphorBreakpoint": {
+        "standard": {
+          "surfaceMetaphor": "Dán biểu đồ từ Excel sang PowerPoint chỉ là sao chép một hình vẽ minh họa đơn thuần.",
+          "breakpointScenario": "Chế độ dán mặc định Embed Workbook âm thầm đóng gói toàn bộ file .xlsx gốc (gồm cả Sheet ẩn nhạy cảm) vào bên trong tệp .pptx.",
+          "notionalMachine": "Một tệp .pptx thực chất là gói nén ZIP chứa thư mục ppt/embeddings/; biểu đồ nhúng sẽ đính kèm nguyên bản tệp .xlsx vào thư mục này trừ khi được dán dạng Picture."
+        },
+        "ocean": {
+          "surfaceMetaphor": "Dán biểu đồ từ Excel sang PowerPoint chỉ là chép phần hình vẽ nổi bên trên.",
+          "breakpointScenario": "Nếu chọn Embed Workbook, toàn bộ tệp số liệu thô và các Sheet ẩn sẽ bị đính kèm nguyên vẹn bên trong file .pptx khi gửi đi.",
+          "notionalMachine": "Một tệp .pptx thực chất là gói nén ZIP chứa thư mục ppt/embeddings/; biểu đồ nhúng sẽ đính kèm nguyên bản tệp .xlsx vào thư mục này trừ khi được dán dạng Picture."
+        }
+      },
+      "spacedRecall": {
+        "intervalsDays": [
+          1,
+          3,
+          7,
+          21
+        ],
+        "transferPrompt": {
+          "standard": "Bạn cần gửi gấp bộ Slide 25 trang chứa nhiều ảnh chụp và biểu đồ doanh thu từ Excel qua email cho đối tác. Nêu 3 bước kỹ thuật bắt buộc trước khi gửi.",
+          "ocean": "Trước khi gửi file .pptx tổng kết khảo sát chứa ảnh độ phân giải cao và biểu đồ Excel ra ngoài hội trường, bạn cần làm 3 bước bảo hiểm nào?"
         }
       }
     }

@@ -161,6 +161,9 @@ END
 ```
 
 **Đoạn mã minh họa Python tương ứng:**
+> [!NOTE]
+> **Giải thích nhanh ký hiệu cho người mới:** Trong đoạn minh họa bên dưới, dấu `=` là phép **gán giá trị** vào tên biến (ô nhớ tạm), `print(...)` dùng để in kết quả ra màn hình, còn `round(t, 2)` nghĩa là **làm tròn số `t` tới 2 chữ số thập phân**.
+
 ```python
 # Bước 1: Nhận dữ liệu đầu vào (Input)
 d_hien_tai = 2000.0   # Độ sâu hiện tại (m)

@@ -70,6 +70,14 @@
     darkSwitches.forEach(function (darkSwitch) {
       darkSwitch.checked = next !== "light";
     });
+    var themeBtns = document.querySelectorAll("[data-theme-toggle]");
+    themeBtns.forEach(function (btn) {
+      var isLight = next === "light";
+      btn.setAttribute("aria-pressed", isLight ? "false" : "true");
+      btn.setAttribute("title", isLight ? "Chuyển sang giao diện Tối" : "Chuyển sang giao diện Sáng");
+      var lbl = btn.querySelector("[data-theme-label]");
+      if (lbl) lbl.textContent = isLight ? "Sáng" : "Tối";
+    });
     return next;
   }
 
@@ -218,9 +226,17 @@
     });
 
     syncLearningModeControls(getLearningMode());
+    applyTheme(root.getAttribute("data-theme") === "light" ? "light" : "dark", false);
 
     // Event delegation cho mọi nút chuyển chế độ tĩnh lẫn được render động
     document.addEventListener("click", function (e) {
+      var thBtn = e.target.closest("[data-theme-toggle]");
+      if (thBtn) {
+        e.preventDefault();
+        var curLight = root.getAttribute("data-theme") === "light";
+        applyTheme(curLight ? "dark" : "light", true);
+        return;
+      }
       var modeBtn = e.target.closest("[data-learning-mode-switch] [data-mode]");
       if (modeBtn) {
         e.preventDefault();

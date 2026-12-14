@@ -35,7 +35,7 @@ DEEP_CS_META_PATH = CURRICULUM_ROOT / "deep-cs-metadata.json"
 
 EXPECTED_CHAPTER_IDS = ("ch1", "ch2", "ch3", "ch4", "ch5")
 EXPECTED_EXEMPTION_CHAPTER_IDS = ("ch2", "ch3", "ch4", "ch5")
-EXPECTED_LESSONS_PER_CHAPTER = {"ch1": 12, "ch2": 6, "ch3": 7, "ch4": 6, "ch5": 6}
+EXPECTED_LESSONS_PER_CHAPTER = {"ch1": 13, "ch2": 6, "ch3": 7, "ch4": 6, "ch5": 6}
 EXPECTED_PRACTICES_PER_CHAPTER = {"ch1": 11, "ch2": 3, "ch3": 4, "ch4": 3, "ch5": 3}
 EXPECTED_STATION_COUNT = 17
 VALID_OPTION_KEYS = ("A", "B", "C", "D")
@@ -142,7 +142,7 @@ DEFAULT_CHAPTERS: list[dict[str, Any]] = [
         "unlockedByDefault": True,
         "quizId": "quiz-ch1",
         "gatePassScore": 7,
-        "lessonCount": 12,
+        "lessonCount": 13,
         "publishedCount": 0,
     },
     {
@@ -255,7 +255,7 @@ STANDARD_CHAPTERS: list[dict[str, Any]] = [
         "unlockedByDefault": True,
         "quizId": "quiz-ch1",
         "gatePassScore": 7,
-        "lessonCount": 12,
+        "lessonCount": 13,
         "publishedCount": 0,
     },
     {
@@ -579,8 +579,23 @@ def extract_remember_callout(body: str) -> tuple[dict[str, str] | None, str]:
     return extracted, "\n".join(out_lines).strip()
 
 
+def _rewrite_portal_url(url: str) -> str:
+    """Rewrite relative Markdown lesson/practice links into working portal URLs."""
+    raw = url.strip()
+    m_pr = re.match(r"^(?:\.\./|\./)?(?:practices/)?(TH-[A-Z0-9_-]+)\.md(?:#.*)?$", raw, flags=re.IGNORECASE)
+    if m_pr:
+        return f"student-practice-detail.html?id={m_pr.group(1).upper()}"
+    m_ls = re.match(r"^(?:\.\./|\./)?(?:lessons/)?(ch\d+-\d+[a-z]?)(?:-[^/#]+)?\.md(?:#.*)?$", raw, flags=re.IGNORECASE)
+    if m_ls:
+        return f"student-lesson-view.html?lesson={m_ls.group(1).lower()}"
+    m_ch = re.match(r"^(?:\.\./|\./)?(?:chapters/)?(ch\d+)(?:-[^/#]+)?\.md(?:#.*)?$", raw, flags=re.IGNORECASE)
+    if m_ch:
+        return f"student-lesson-view.html?chapter={m_ch.group(1).lower()}"
+    return raw
+
+
 def _sanitize_url(url: str) -> str:
-    url = url.strip()
+    url = _rewrite_portal_url(url)
     lower = url.lower()
     if lower.startswith(("javascript:", "data:text/html", "vbscript:")):
         return "#"
@@ -642,9 +657,33 @@ def _split_table_row(line: str) -> list[str]:
     stripped = line.strip()
     if stripped.startswith("|"):
         stripped = stripped[1:]
-    if stripped.endswith("|"):
+    if stripped.endswith("|") and not stripped.endswith(r"\|"):
         stripped = stripped[:-1]
-    return [cell.strip() for cell in stripped.split("|")]
+    cells: list[str] = []
+    buf: list[str] = []
+    in_code = False
+    i = 0
+    n = len(stripped)
+    while i < n:
+        ch = stripped[i]
+        if ch == "\\" and i + 1 < n and stripped[i + 1] == "|":
+            buf.append("|")
+            i += 2
+            continue
+        if ch == "`":
+            in_code = not in_code
+            buf.append(ch)
+            i += 1
+            continue
+        if ch == "|" and not in_code:
+            cells.append("".join(buf).strip())
+            buf = []
+            i += 1
+            continue
+        buf.append(ch)
+        i += 1
+    cells.append("".join(buf).strip())
+    return cells
 
 
 def _is_table_separator(line: str) -> bool:
@@ -1005,9 +1044,39 @@ def build_lesson_record(
     }
 
     # Preserve optional enriched metadata only when present in frontmatter
-    for opt_key in ("readingTime", "scrollTarget", "category", "oceanLayer", "depth"):
+    for opt_key in ("readingTime", "scrollTarget", "category", "oceanLayer", "depth", "skillGroup", "level"):
         if meta.get(opt_key) not in (None, ""):
             record[opt_key] = str(meta[opt_key]).strip()
+
+    # Auto-derive skillGroup, level, wordCount & honest reading durations
+    if not record.get("skillGroup"):
+        if lesson_id in ("ch1-01", "ch1-02", "ch1-03", "ch1-04", "ch1-09"):
+            record["skillGroup"] = "word"
+        elif lesson_id in ("ch1-05", "ch1-06", "ch1-07", "ch1-10", "ch1-11"):
+            record["skillGroup"] = "excel"
+        elif lesson_id in ("ch1-08", "ch1-13"):
+            record["skillGroup"] = "powerpoint"
+        elif lesson_id == "ch1-12":
+            record["skillGroup"] = "ai"
+        elif chapter_id == "ch2":
+            record["skillGroup"] = "os"
+        elif chapter_id == "ch3":
+            record["skillGroup"] = "network"
+        elif chapter_id == "ch4":
+            record["skillGroup"] = "security"
+        else:
+            record["skillGroup"] = "algorithm"
+
+    if not record.get("level"):
+        record["level"] = "advanced" if lesson_id in ("ch1-09", "ch1-10", "ch1-11", "ch2-06", "ch3-07", "ch4-06") else "core"
+
+    plain_words = len(re.findall(r"\S+", re.sub(r"<[^>]+>", " ", content_html)))
+    record["wordCount"] = plain_words
+    deep_mins = max(4, round(plain_words / 220))
+    quick_mins = max(3, min(8, round(deep_mins * 0.45)))
+    record["quickReadTime"] = f"{quick_mins} phút"
+    record["deepReadTime"] = f"{deep_mins} phút"
+    record["readingTime"] = f"{quick_mins}–{deep_mins} phút"
 
     return record
 
