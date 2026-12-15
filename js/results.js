@@ -37,17 +37,262 @@
     return "badge--warning";
   }
 
-  function buildLiveItems() {
-    var items = [];
+  function getCurrentUser() {
+    if (window.THPAuth) {
+      if (typeof window.THPAuth.getCurrentUser === "function") {
+        var u = window.THPAuth.getCurrentUser();
+        if (u) return u;
+      }
+      if (typeof window.THPAuth.getSession === "function") {
+        return window.THPAuth.getSession();
+      }
+    }
+    return null;
+  }
+
+  function normStr(val) {
+    return String(val || "").trim().toLowerCase();
+  }
+
+  function isValidScore(val) {
+    if (val === null || val === undefined || val === "") return false;
+    var n = Number(val);
+    return typeof n === "number" && !isNaN(n) && isFinite(n);
+  }
+
+  function isDemoSv01(user) {
+    if (!user) return false;
+    return normStr(user.id) === "sv-01" || normStr(user.email) === "minhan@example.com";
+  }
+
+  function matchesUserSubmission(sub, user) {
+    if (!sub || !user) return false;
+    var uId = normStr(user.id);
+    var uEmail = normStr(user.email);
+    var uName = normStr(user.name);
+    var sId = normStr(sub.studentId);
+    var sEmail = normStr(sub.studentEmail || sub.email);
+    var sName = normStr(sub.studentName);
+
+    if (sId && uId) {
+      if (sId === uId) return true;
+      return false;
+    }
+    if (sEmail && uEmail) {
+      return sEmail === uEmail;
+    }
+    if (!sId && !sEmail && sName && uName) {
+      return sName === uName;
+    }
+    return false;
+  }
+
+  function matchesUserQuizRecord(rec, user) {
+    if (!rec || !user) return false;
+    var uId = normStr(user.id);
+    var uEmail = normStr(user.email);
+    var uName = normStr(user.name);
+    var rId = normStr(rec.studentId || rec.userId);
+    var rEmail = normStr(rec.studentEmail || rec.email);
+    var rName = normStr(rec.studentName || rec.userName);
+
+    if (rId || rEmail || rName) {
+      if (rId && uId) return rId === uId;
+      if (rEmail && uEmail) return rEmail === uEmail;
+      if (!rId && !rEmail && rName && uName) return rName === uName;
+      return false;
+    }
+
+    // Dữ liệu mẫu mặc định att-1 không gắn studentId chỉ thuộc về tài khoản demo sv-01,
+    // KHÔNG bao giờ gán cho sv-full hay tài khoản mới!
+    if (normStr(rec.id) === "att-1") {
+      return isDemoSv01(user);
+    }
+    // Các bản ghi kiểm tra thực tế không gắn studentId (do phiên cũ lưu trực tiếp)
+    return true;
+  }
+
+  function readRawQuizResults(S) {
+    var collected = [];
+    function absorb(raw) {
+      if (!raw) return;
+      if (Array.isArray(raw)) {
+        raw.forEach(function (item) {
+          if (item && typeof item === "object") collected.push(item);
+        });
+      } else if (typeof raw === "object") {
+        Object.keys(raw).forEach(function (key) {
+          var val = raw[key];
+          if (!val) return;
+          if (Array.isArray(val)) {
+            val.forEach(function (item) {
+              if (item && typeof item === "object") {
+                var extra = /^quiz-/i.test(key) ? { quizId: item.quizId || key } : { studentId: item.studentId || key };
+                collected.push(Object.assign(extra, item));
+              }
+            });
+          } else if (typeof val === "object") {
+            if (isValidScore(val.score) || val.quizId || val.chapterId) {
+              collected.push(Object.assign({ quizId: val.quizId || (/^quiz-/i.test(key) ? key : undefined) }, val));
+            } else {
+              Object.keys(val).forEach(function (subKey) {
+                var subVal = val[subKey];
+                if (subVal && typeof subVal === "object" && (isValidScore(subVal.score) || subVal.quizId || subVal.chapterId)) {
+                  collected.push(Object.assign({
+                    studentId: subVal.studentId || key,
+                    quizId: subVal.quizId || (/^quiz-/i.test(subKey) ? subKey : undefined)
+                  }, subVal));
+                }
+              });
+            }
+          }
+        });
+      }
+    }
+
+    if (S && typeof S.load === "function") {
+      try { absorb(S.load("quizResults")); } catch (e) {}
+    }
+    var lsKeys = ["thp_quiz_results_v2", "thp_quiz_results_v1", "thp_quiz_results", "quizResults"];
+    lsKeys.forEach(function (k) {
+      try {
+        var rawStr = localStorage.getItem(k);
+        if (rawStr) absorb(JSON.parse(rawStr));
+      } catch (e) {}
+    });
+    return collected;
+  }
+
+  function normalizeQuizId(rec) {
+    if (rec && rec.quizId) return String(rec.quizId).trim();
+    var chId = String((rec && rec.chapterId) || "ch1").trim();
+    if (chId === "final") return "quiz-final";
+    if (/^quiz-/i.test(chId)) return chId;
+    return "quiz-" + chId;
+  }
+
+  function collectUserQuizRecords(S, user) {
+    if (!S || !user) return [];
+    var rawResults = readRawQuizResults(S);
+    var rawAttempts = S.load("quizAttempts") || [];
+    var merged = [];
+    var seen = {};
+
+    function addRec(rec) {
+      if (!rec || typeof rec !== "object") return;
+      if (!matchesUserQuizRecord(rec, user)) return;
+      if (!isValidScore(rec.score)) return;
+
+      var quizId = normalizeQuizId(rec);
+      var chId = rec.chapterId || quizId.replace(/^quiz-/i, "") || "ch1";
+      var isFinal = chId === "final" || quizId === "quiz-final";
+      var total = Number(rec.total || rec.maxScore) || (isFinal ? 25 : 10);
+      var score = Number(rec.score);
+      var passMark = Number(rec.passScore) || (isFinal ? 18 : 7);
+      var passed = typeof rec.passed === "boolean" ? rec.passed : (score >= passMark);
+      var attemptNo = Number(rec.attemptNo) || 1;
+      var date = rec.date || rec.completedAt || rec.submittedAt || "Gần đây";
+      var norm10 = total > 0 ? (score / total) * 10 : score;
+
+      var dedupeKey = rec.id
+        ? ("id:" + String(rec.id))
+        : ("q:" + quizId + "|a:" + attemptNo + "|s:" + score + "|t:" + total + "|d:" + date);
+      if (seen[dedupeKey]) return;
+      seen[dedupeKey] = true;
+
+      merged.push({
+        id: rec.id || dedupeKey,
+        quizId: quizId,
+        chapterId: chId,
+        isFinal: isFinal,
+        title: rec.title || (isFinal ? "Bài thi Tổng kết Cuối kỳ" : ("Kiểm tra cuối chương " + (chId.replace(/\D/g, "") || "1"))),
+        attemptNo: attemptNo,
+        score: score,
+        total: total,
+        passMark: passMark,
+        passed: passed,
+        norm10: norm10,
+        date: date,
+        timestamp: parseSubmissionTimestamp({ submittedAt: date, submittedAtIso: rec.completedAt || rec.createdAt || rec.date })
+      });
+    }
+
+    rawResults.forEach(addRec);
+    rawAttempts.forEach(addRec);
+    return merged;
+  }
+
+  function buildLearningResultsModel(curriculum) {
     var S = window.THPStore;
-    var session = window.THPAuth ? window.THPAuth.getSession() : null;
+    var user = getCurrentUser();
+    var items = [];
 
-    if (!S) return items;
+    if (!S) {
+      return {
+        user: user,
+        items: [],
+        mySubs: [],
+        myQuizzes: [],
+        gradedPractices: [],
+        gradedPracticesCount: 0,
+        completedQuizzesCount: 0,
+        totalGradedItems: 0,
+        avg: null,
+        doneCount: 0,
+        totalLessons: 38,
+        lessonPct: 0,
+        todoPracticesCount: 0,
+        todoQuizzesCount: 0,
+        passedQuizIds: {}
+      };
+    }
 
-    var practices = S.load("practices").filter(function (p) { return p.status !== "archived"; });
-    var subs = S.load("submissions") || [];
-    var attempts = S.load("quizAttempts") || [];
-    var seenPracticeIds = {};
+    var currLessons = (curriculum && Array.isArray(curriculum.lessons) && curriculum.lessons.length)
+      ? curriculum.lessons
+      : [];
+    var totalLessons = currLessons.length || 38;
+    var doneRaw = S.load("completedLessons") || [];
+    var doneUniqueMap = {};
+    doneRaw.forEach(function (lid) {
+      if (lid) doneUniqueMap[String(lid)] = true;
+    });
+    var doneCount = Math.min(totalLessons, Object.keys(doneUniqueMap).length);
+    var lessonPct = totalLessons > 0 ? Math.min(100, Math.round((doneCount / totalLessons) * 100)) : 0;
+
+    var currPractices = (curriculum && Array.isArray(curriculum.practices) && curriculum.practices.length)
+      ? curriculum.practices
+      : (S.load("practices") || []);
+    var openPractices = currPractices.filter(function (p) { return p && p.status !== "archived"; });
+    var practiceMap = {};
+    currPractices.forEach(function (p) {
+      if (p && p.id) practiceMap[String(p.id).toLowerCase()] = p;
+    });
+
+    var allSubs = S.load("submissions") || [];
+    var mySubs = user
+      ? allSubs.filter(function (sub) { return matchesUserSubmission(sub, user); })
+      : [];
+
+    // Lấy bản ghi nộp mới nhất theo từng mã bài thực hành của user hiện tại
+    var subsByPractice = {};
+    mySubs.forEach(function (sub) {
+      if (!sub || !sub.practiceId) return;
+      var pid = String(sub.practiceId);
+      if (!subsByPractice[pid]) {
+        subsByPractice[pid] = [sub];
+      } else {
+        subsByPractice[pid].push(sub);
+      }
+    });
+
+    var latestSubs = [];
+    Object.keys(subsByPractice).forEach(function (pid) {
+      var newest = pickNewestSubmission(subsByPractice[pid]);
+      if (newest) latestSubs.push(newest);
+    });
+    latestSubs.sort(function (a, b) {
+      return parseSubmissionTimestamp(b) - parseSubmissionTimestamp(a);
+    });
 
     function subHref(sub, practiceId, hash) {
       var qs = [];
@@ -56,29 +301,51 @@
       return "student-submission-result.html" + (qs.length ? ("?" + qs.join("&")) : "") + (hash || "");
     }
 
-    function pushPracticeItem(p, sub) {
-      if (sub && sub.status === "graded") {
+    var gradedPractices = [];
+    var submittedPracticeIds = {};
+
+    latestSubs.forEach(function (sub) {
+      var pid = String(sub.practiceId || "");
+      var pMeta = practiceMap[pid.toLowerCase()] || {};
+      var software = pMeta.software || sub.software || "Thực hành";
+      var title = pMeta.title || sub.practiceTitle || pid;
+
+      if (sub.status === "graded") {
+        var hasScore = isValidScore(sub.score);
+        var scoreVal = hasScore ? Number(sub.score) : null;
+        if (hasScore) {
+          gradedPractices.push({
+            practiceId: pid,
+            software: software,
+            title: title,
+            score: scoreVal,
+            sub: sub
+          });
+        }
+        submittedPracticeIds[pid.toLowerCase()] = true;
         items.push({
-          code: p.id,
+          code: pid,
           category: "practice",
-          software: p.software || sub.software || "Thực hành",
-          title: p.title || sub.practiceTitle || p.id,
+          software: software,
+          title: title,
           feedback: sub.feedback || "Đạt yêu cầu bài thực hành.",
-          score: sub.score !== null && sub.score !== undefined ? Number(sub.score) : null,
+          score: scoreVal,
           maxScore: 10,
           status: "graded",
           statusLabel: "Đã chấm",
           dateLabel: "Chấm " + (sub.gradedAt || sub.submittedAt || "Gần đây"),
           actionLabel: "Xem nhận xét",
-          actionHref: subHref(sub, p.id, ""),
-          actionVariant: "primary"
+          actionHref: subHref(sub, pid, ""),
+          actionVariant: "primary",
+          timestamp: parseSubmissionTimestamp(sub)
         });
-      } else if (sub && (sub.status === "waiting" || sub.status === "resubmitted")) {
+      } else if (sub.status === "waiting" || sub.status === "resubmitted") {
+        submittedPracticeIds[pid.toLowerCase()] = true;
         items.push({
-          code: p.id,
+          code: pid,
           category: "practice",
-          software: p.software || sub.software || "Thực hành",
-          title: p.title || sub.practiceTitle || p.id,
+          software: software,
+          title: title,
           feedback: "Đã nộp " + (sub.submittedAt || "gần đây") + " • Đang chờ giảng viên chấm điểm.",
           score: null,
           maxScore: 10,
@@ -86,15 +353,16 @@
           statusLabel: sub.status === "resubmitted" ? "Đã nộp lại" : "Chờ chấm",
           dateLabel: "Nộp " + (sub.submittedAt || "gần đây"),
           actionLabel: "Xem trạng thái",
-          actionHref: subHref(sub, p.id, "#state-waiting"),
-          actionVariant: "secondary"
+          actionHref: subHref(sub, pid, "#state-waiting"),
+          actionVariant: "secondary",
+          timestamp: parseSubmissionTimestamp(sub)
         });
-      } else if (sub && sub.status === "rejected") {
+      } else if (sub.status === "rejected") {
         items.push({
-          code: p.id,
+          code: pid,
           category: "practice",
-          software: p.software || sub.software || "Thực hành",
-          title: p.title || sub.practiceTitle || p.id,
+          software: software,
+          title: title,
           feedback: "Yêu cầu sửa: “" + (sub.feedback || "Kiểm tra lại định dạng trước khi nộp lại.") + "”",
           score: null,
           maxScore: 10,
@@ -102,99 +370,99 @@
           statusLabel: "Cần sửa",
           dateLabel: "Yêu cầu nộp lại",
           actionLabel: "Sửa & nộp lại",
-          actionHref: "student-practice-do.html?id=" + encodeURIComponent(p.id),
-          actionVariant: "primary"
-        });
-      } else {
-        items.push({
-          code: p.id,
-          category: "practice",
-          software: p.software || "Thực hành",
-          title: p.title || p.id,
-          feedback: "Chưa nộp bài" + (p.due ? (" • Hạn " + p.due) : ""),
-          score: null,
-          maxScore: 10,
-          status: "todo",
-          statusLabel: "Chưa nộp",
-          dateLabel: p.due ? ("Hạn " + p.due.split("•")[0].trim()) : "Chưa nộp",
-          actionLabel: "Làm bài ngay",
-          actionHref: "student-practice-do.html?id=" + encodeURIComponent(p.id),
-          actionVariant: "primary"
+          actionHref: "student-practice-do.html?id=" + encodeURIComponent(pid),
+          actionVariant: "primary",
+          timestamp: parseSubmissionTimestamp(sub)
         });
       }
-    }
-
-    // Các bài thực hành từ kho dữ liệu
-    practices.forEach(function (p) {
-      seenPracticeIds[p.id] = true;
-      var sub = subs.find(function (x) {
-        return x.practiceId === p.id && (!session || x.studentId === session.id || x.studentName === session.name);
-      });
-      pushPracticeItem(p, sub);
     });
 
-    // Bổ sung các bài nộp thực tế thuộc giáo trình mở rộng (ví dụ TH-E01, TH-W03, TH-AI01...)
-    subs.forEach(function (sub) {
-      if (!sub || !sub.practiceId || seenPracticeIds[sub.practiceId]) return;
-      if (session && sub.studentId && sub.studentId !== session.id && sub.studentName !== session.name) return;
-      seenPracticeIds[sub.practiceId] = true;
-      pushPracticeItem({
-        id: sub.practiceId,
-        software: sub.software || "Thực hành",
-        title: sub.practiceTitle || sub.practiceId,
-        due: ""
-      }, sub);
-    });
+    // Các lượt kiểm tra trắc nghiệm của đúng tài khoản đang đăng nhập
+    var myQuizzes = collectUserQuizRecords(S, user);
+    var bestQuizById = {};
+    var passedQuizIds = {};
 
-    // Các lần kiểm tra trắc nghiệm thực tế (hỗ trợ cả 5 chương + bài thi cuối kỳ)
-    attempts.forEach(function (att) {
-      var chId = att.chapterId || "ch1";
-      var isFinal = chId === "final" || att.quizId === "quiz-final";
-      var chNum = chId.replace(/\D/g, "") || "1";
-      var codePrefix = isFinal ? "KT-CK" : ("KT-C" + chNum);
-      var titleBase = att.title || (isFinal ? "Bài thi Tổng kết Cuối kỳ" : ("Kiểm tra cuối chương " + chNum));
-      var total = att.total || (isFinal ? 25 : 10);
-      var passMark = isFinal ? 18 : 7;
-      var quizHref = isFinal ? "student-quiz.html?quiz=quiz-final" : ("student-quiz.html?quiz=quiz-" + encodeURIComponent(chId));
+    myQuizzes.forEach(function (att) {
+      var qKey = normStr(att.quizId);
+      if (!bestQuizById[qKey] || att.norm10 > bestQuizById[qKey].norm10) {
+        bestQuizById[qKey] = att;
+      }
+      if (att.passed) {
+        passedQuizIds[qKey] = true;
+      }
+
+      var chNum = att.chapterId.replace(/\D/g, "") || "1";
+      var codePrefix = att.isFinal ? "KT-CK" : ("KT-C" + chNum);
+      var quizHref = att.isFinal ? "student-quiz.html?quiz=quiz-final" : ("student-quiz.html?quiz=" + encodeURIComponent(att.quizId));
 
       items.push({
         code: codePrefix + "-L" + att.attemptNo,
         category: "quiz",
-        software: isFinal ? "Tổng kết" : "Trắc nghiệm",
-        title: titleBase + " — Lần " + String(att.attemptNo).padStart(2, "0"),
+        software: att.isFinal ? "Tổng kết" : "Trắc nghiệm",
+        title: att.title + " — Lần " + String(att.attemptNo).padStart(2, "0"),
         feedback: att.passed
-          ? ("Đạt yêu cầu (" + att.score + "/" + total + ") • Đã ghi nhận hoàn thành chương.")
-          : ("Đạt " + att.score + "/" + total + " điểm • Cần đạt từ " + passMark + "/" + total + " để đạt yêu cầu."),
-        score: Number(att.score),
-        maxScore: total,
+          ? ("Đạt yêu cầu (" + att.score + "/" + att.total + ") • Đã ghi nhận hoàn thành chương.")
+          : ("Đạt " + att.score + "/" + att.total + " điểm • Cần đạt từ " + att.passMark + "/" + att.total + " để đạt yêu cầu."),
+        score: att.score,
+        maxScore: att.total,
         status: att.passed ? "graded" : "todo",
         statusLabel: att.passed ? "Đạt yêu cầu" : "Cần cải thiện",
         dateLabel: att.date || "Gần đây",
         actionLabel: att.passed ? "Xem bài giảng" : "Làm lại kiểm tra",
         actionHref: att.passed ? "student-lesson-view.html" : quizHref,
-        actionVariant: att.passed ? "secondary" : "primary"
+        actionVariant: att.passed ? "secondary" : "primary",
+        timestamp: att.timestamp || 0
       });
     });
 
-    if (!S.hasPassedChapter1()) {
-      items.push({
-        code: "KT-C1",
-        category: "quiz",
-        software: "Trắc nghiệm",
-        title: "Kiểm tra tổng kết chương 1 (mở chương 2)",
-        feedback: "Yêu cầu đạt từ 7/10 điểm trong 15 phút để mở khóa Chương 2 • Hệ điều hành & Máy tính.",
-        score: null,
-        maxScore: 10,
-        status: "todo",
-        statusLabel: "Cần hoàn thành",
-        dateLabel: "15 phút • 10 câu",
-        actionLabel: "Làm kiểm tra",
-        actionHref: "student-quiz.html?quiz=quiz-ch1",
-        actionVariant: "primary"
+    var gradedPracticesCount = gradedPractices.length;
+    var distinctQuizKeys = Object.keys(bestQuizById);
+    var completedQuizzesCount = distinctQuizKeys.length;
+    var totalGradedItems = gradedPracticesCount + completedQuizzesCount;
+
+    // Tính điểm trung bình trên thang 10 từ đúng totalGradedItems (thực hành đã chấm + trắc nghiệm đã có điểm)
+    var avg = null;
+    if (totalGradedItems > 0) {
+      var sum10 = 0;
+      gradedPractices.forEach(function (gp) {
+        sum10 += gp.score;
       });
+      distinctQuizKeys.forEach(function (qKey) {
+        sum10 += bestQuizById[qKey].norm10;
+      });
+      avg = sum10 / totalGradedItems;
     }
 
-    return items;
+    // Số bài cần hoàn thành (thực hành chưa nộp + kiểm tra chương chưa đạt)
+    var todoPracticesCount = openPractices.filter(function (p) {
+      return !submittedPracticeIds[String(p.id || "").toLowerCase()];
+    }).length;
+    var currQuizzes = (curriculum && Array.isArray(curriculum.quizzes) && curriculum.quizzes.length)
+      ? curriculum.quizzes
+      : [{ id: "quiz-ch1" }, { id: "quiz-ch2" }, { id: "quiz-ch3" }, { id: "quiz-ch4" }, { id: "quiz-ch5" }];
+    var todoQuizzesCount = currQuizzes.filter(function (q) {
+      var qid = normStr(q.id || ("quiz-" + (q.chapterId || "ch1")));
+      return !passedQuizIds[qid];
+    }).length;
+
+    return {
+      user: user,
+      items: items,
+      mySubs: latestSubs,
+      myQuizzes: myQuizzes,
+      gradedPractices: gradedPractices,
+      bestQuizById: bestQuizById,
+      gradedPracticesCount: gradedPracticesCount,
+      completedQuizzesCount: completedQuizzesCount,
+      totalGradedItems: totalGradedItems,
+      avg: avg,
+      doneCount: doneCount,
+      totalLessons: totalLessons,
+      lessonPct: lessonPct,
+      todoPracticesCount: todoPracticesCount,
+      todoQuizzesCount: todoQuizzesCount,
+      passedQuizIds: passedQuizIds
+    };
   }
 
   /* ---------- Nhật ký Ôn tập & Chẩn đoán kỹ năng ---------- */
@@ -831,53 +1099,317 @@
     var listEl = document.getElementById("results-list-body");
     if (!listEl) return;
 
-    var itemsAll = buildLiveItems();
-    var gradedScores = itemsAll
-      .filter(function (i) { return i.score !== null; })
-      .map(function (i) {
-        return i.maxScore && i.maxScore !== 10 ? (i.score / i.maxScore) * 10 : i.score;
-      });
-    var avg = gradedScores.length
-      ? (gradedScores.reduce(function (a, b) { return a + b; }, 0) / gradedScores.length)
-      : 8.6;
-    var avgStr = avg.toFixed(1);
-    var gradedCount = itemsAll.filter(function (i) { return i.status === "graded"; }).length;
-    var todoCount = itemsAll.filter(function (i) { return i.status === "todo" || i.status === "rejected"; }).length;
-
-    // Cập nhật đồng hồ vòng tròn SVG & 4 thẻ KPI
-    var gaugeVal = document.querySelector(".results-gauge__value");
-    var gaugeCircle = document.querySelector(".results-gauge__fill");
-    if (gaugeVal) gaugeVal.textContent = avgStr;
-    if (gaugeCircle) {
-      var offset = 314.16 * (1 - Math.min(1, avg / 10));
-      gaugeCircle.setAttribute("stroke-dashoffset", offset.toFixed(2));
-    }
-
-    var kpis = document.querySelectorAll('section[aria-label="Tóm tắt số liệu kết quả"] .stat-card');
-    if (kpis[0]) kpis[0].querySelector(".stat-card__value").textContent = avgStr;
-    if (kpis[1]) kpis[1].querySelector(".stat-card__value").textContent = String(gradedCount).padStart(2, "0");
-    if (kpis[2]) kpis[2].querySelector(".stat-card__value").textContent = String(todoCount).padStart(2, "0");
-
-    var tabBtns = document.querySelectorAll("[data-result-filter]");
-    var counts = {
-      all: itemsAll.length,
-      practice: itemsAll.filter(function (i) { return i.category === "practice"; }).length,
-      quiz: itemsAll.filter(function (i) { return i.category === "quiz"; }).length,
-      todo: todoCount
-    };
-    tabBtns.forEach(function (btn) {
-      var k = btn.getAttribute("data-result-filter");
-      if (k === "all") btn.textContent = "Tất cả (" + counts.all + ")";
-      else if (k === "practice") btn.textContent = "Thực hành (" + counts.practice + ")";
-      else if (k === "quiz") btn.textContent = "Kiểm tra (" + counts.quiz + ")";
-      else if (k === "todo") btn.textContent = "Cần hoàn thành (" + counts.todo + ")";
-    });
-
+    var S = window.THPStore;
+    var loadedCurriculum = (S && typeof S.getCurrentCurriculum === "function") ? S.getCurrentCurriculum() : null;
     var searchInput = document.getElementById("results-search");
     var emptyEl = document.getElementById("results-empty");
+    var emptyTitleEl = document.getElementById("results-empty-title");
+    var emptyDescEl = document.getElementById("results-empty-desc");
+    var emptyCtaEl = document.getElementById("results-empty-cta");
+    var tabBtns = document.querySelectorAll("[data-result-filter]");
     var currentFilter = "all";
+    var currentModel = null;
 
-    function render() {
+    function avgOf(arr) {
+      if (!arr || !arr.length) return null;
+      return arr.reduce(function (a, b) { return a + b; }, 0) / arr.length;
+    }
+
+    function computeSkillGroups(model) {
+      var wordScores = [];
+      var excelScores = [];
+      var pptScores = [];
+      var otherPracScores = [];
+      var quizScores = [];
+
+      model.gradedPractices.forEach(function (gp) {
+        var sw = normStr(gp.software);
+        var pid = String(gp.practiceId || "").toUpperCase();
+        if (sw.indexOf("word") !== -1 || /^TH-W/.test(pid)) {
+          wordScores.push(gp.score);
+        } else if (sw.indexOf("excel") !== -1 || /^TH-E/.test(pid)) {
+          excelScores.push(gp.score);
+        } else if (sw.indexOf("powerpoint") !== -1 || sw.indexOf("ppt") !== -1 || /^TH-P/.test(pid)) {
+          pptScores.push(gp.score);
+        } else {
+          otherPracScores.push(gp.score);
+        }
+      });
+
+      var bestMap = model.bestQuizById || {};
+      Object.keys(bestMap).forEach(function (k) {
+        quizScores.push(bestMap[k].norm10);
+      });
+
+      var groups = [
+        { key: "word", shortLabel: "Word", label: "Word • Soạn thảo & Mail Merge", color: "sky", avg: avgOf(wordScores) },
+        { key: "excel", shortLabel: "Excel", label: "Excel • Công thức & Xử lý dữ liệu", color: "teal", avg: avgOf(excelScores) },
+        { key: "ppt", shortLabel: "PowerPoint", label: "PowerPoint • Bố cục & Trình chiếu", color: "blue", avg: avgOf(pptScores) },
+        { key: "quiz", shortLabel: "Trắc nghiệm", label: "Kiến thức trắc nghiệm", color: "purple", avg: avgOf(quizScores) }
+      ];
+      if (otherPracScores.length) {
+        groups.splice(3, 0, {
+          key: "cs",
+          shortLabel: "Hệ thống & Thuật toán",
+          label: "Hệ thống, Mạng & Tư duy thuật toán",
+          color: "teal",
+          avg: avgOf(otherPracScores)
+        });
+      }
+      return groups;
+    }
+
+    function renderHeroAndKpis(model, skillGroups) {
+      var hasGrades = model.totalGradedItems > 0 && model.avg !== null;
+      var avgStr = hasGrades ? model.avg.toFixed(1) : "—";
+
+      // Topbar progress
+      var topbarProg = document.getElementById("results-topbar-progress");
+      if (topbarProg) {
+        topbarProg.innerHTML = '<b class="mono-sky">' + model.lessonPct + "%</b> • " + model.doneCount + "/" + model.totalLessons + " bài";
+      }
+
+      // Hero banner
+      var bannerBadge = document.getElementById("results-banner-badge");
+      var bannerTitle = document.getElementById("results-banner-title");
+      var bannerDesc = document.getElementById("results-banner-desc");
+      var bannerChips = document.getElementById("results-banner-chips");
+      var gaugeWrap = document.getElementById("results-gauge");
+      var gaugeVal = document.getElementById("results-gauge-value") || document.querySelector(".results-gauge__value");
+      var gaugeCircle = document.getElementById("results-gauge-fill") || document.querySelector(".results-gauge__fill");
+
+      if (gaugeVal) gaugeVal.textContent = avgStr;
+      if (gaugeWrap) {
+        gaugeWrap.setAttribute(
+          "aria-label",
+          hasGrades ? ("Điểm trung bình " + avgStr + " trên 10") : "Chưa có điểm trung bình"
+        );
+      }
+      if (gaugeCircle) {
+        var offset = hasGrades ? (314.16 * (1 - Math.min(1, Math.max(0, model.avg / 10)))) : 314.16;
+        gaugeCircle.setAttribute("stroke-dashoffset", offset.toFixed(2));
+      }
+
+      if (hasGrades) {
+        var rankLabel = "CẦN CỦNG CỐ • HỌC KỲ HIỆN TẠI";
+        var rankCls = "badge badge--error";
+        if (model.avg >= 8.5) {
+          rankLabel = "XẾP LOẠI GIỎI • HỌC KỲ HIỆN TẠI";
+          rankCls = "badge badge--success";
+        } else if (model.avg >= 7.0) {
+          rankLabel = "XẾP LOẠI KHÁ • HỌC KỲ HIỆN TẠI";
+          rankCls = "badge badge--info";
+        } else if (model.avg >= 5.0) {
+          rankLabel = "ĐẠT YÊU CẦU • HỌC KỲ HIỆN TẠI";
+          rankCls = "badge badge--warning";
+        }
+        if (bannerBadge) {
+          bannerBadge.className = rankCls;
+          bannerBadge.textContent = rankLabel;
+        }
+        if (bannerTitle) {
+          bannerTitle.textContent = "Điểm trung bình hiện tại " + avgStr + "/10 (" + model.totalGradedItems + " bài đã có điểm)";
+        }
+        if (bannerDesc) {
+          bannerDesc.textContent =
+            "Bạn đã hoàn thành " + model.doneCount + "/" + model.totalLessons + " bài giảng, có " +
+            model.gradedPracticesCount + " bài thực hành đã chấm và " +
+            model.completedQuizzesCount + " bài kiểm tra trắc nghiệm đã ghi nhận điểm.";
+        }
+        if (bannerChips) {
+          var chips = skillGroups
+            .filter(function (g) { return g.avg !== null; })
+            .map(function (g) {
+              return '<span class="editor-chip">' + esc(g.shortLabel) + ": " + g.avg.toFixed(1) + "/10</span>";
+            });
+          if (!chips.length) {
+            chips.push('<span class="editor-chip">Bài đã có điểm: ' + model.totalGradedItems + "</span>");
+          }
+          bannerChips.innerHTML = chips.join("");
+        }
+      } else {
+        if (bannerBadge) {
+          bannerBadge.className = "badge badge--info";
+          bannerBadge.textContent = "CHƯA CÓ ĐIỂM • HỌC KỲ HIỆN TẠI";
+        }
+        if (bannerTitle) {
+          bannerTitle.textContent = model.doneCount > 0
+            ? ("Đã học " + model.doneCount + "/" + model.totalLessons + " bài giảng — hãy nộp bài đầu tiên")
+            : "Sẵn sàng bắt đầu hành trình học tập CSE122";
+        }
+        if (bannerDesc) {
+          bannerDesc.textContent =
+            "Tài khoản của bạn hiện chưa có bài thực hành được chấm hoặc bài kiểm tra nào. Hãy bắt đầu từ Thực hành Chương 1 hoặc Kiểm tra Chương 1 để hệ thống ghi nhận điểm.";
+        }
+        if (bannerChips) {
+          bannerChips.innerHTML =
+            '<span class="editor-chip">Thực hành đã chấm: 0</span>' +
+            '<span class="editor-chip">Trắc nghiệm đã làm: 0</span>' +
+            '<span class="editor-chip">Bài giảng: ' + model.doneCount + "/" + model.totalLessons + "</span>";
+        }
+      }
+
+      // 4 KPI Cards
+      var kpiAvg = document.getElementById("res-kpi-avg");
+      var kpiAvgMeta = document.getElementById("res-kpi-avg-meta");
+      var kpiGraded = document.getElementById("res-kpi-graded");
+      var kpiGradedMeta = document.getElementById("res-kpi-graded-meta");
+      var kpiTodo = document.getElementById("res-kpi-todo");
+      var kpiTodoMeta = document.getElementById("res-kpi-todo-meta");
+      var kpiLessons = document.getElementById("res-kpi-lessons");
+      var kpiLessonsMeta = document.getElementById("res-kpi-lessons-meta");
+
+      if (kpiAvg) kpiAvg.textContent = avgStr;
+      if (kpiAvgMeta) {
+        kpiAvgMeta.textContent = hasGrades
+          ? ("Tính từ " + model.totalGradedItems + " bài đã có điểm")
+          : "Chưa có bài được chấm điểm";
+      }
+      if (kpiGraded) kpiGraded.textContent = String(model.totalGradedItems).padStart(2, "0");
+      if (kpiGradedMeta) {
+        kpiGradedMeta.textContent = model.gradedPracticesCount + " thực hành • " + model.completedQuizzesCount + " trắc nghiệm";
+      }
+      var totalTodo = model.todoPracticesCount + model.todoQuizzesCount;
+      if (kpiTodo) kpiTodo.textContent = String(totalTodo).padStart(2, "0");
+      if (kpiTodoMeta) {
+        kpiTodoMeta.textContent = model.todoPracticesCount + " thực hành • " + model.todoQuizzesCount + " kiểm tra";
+      }
+      if (kpiLessons) kpiLessons.textContent = model.lessonPct + "%";
+      if (kpiLessonsMeta) {
+        kpiLessonsMeta.textContent = model.doneCount + "/" + model.totalLessons + " bài đã hoàn thành";
+      }
+    }
+
+    function renderCompetencyAndHistory(model, skillGroups) {
+      var compList = document.getElementById("results-competency-list");
+      var compAdvice = document.getElementById("results-competency-advice");
+
+      if (compList) {
+        compList.innerHTML = skillGroups.map(function (g) {
+          var hasVal = g.avg !== null;
+          var pct = hasVal ? Math.min(100, Math.max(0, Math.round(g.avg * 10))) : 0;
+          var valTxt = hasVal ? (g.avg.toFixed(1) + " / 10") : "Chưa có điểm";
+          var valCls = hasVal ? ("prog-row__value value--" + g.color) : "prog-row__value text-secondary";
+          return (
+            '<div class="prog-row">' +
+              '<div class="prog-row__head"><span>' + esc(g.label) + '</span><span class="' + valCls + '">' + esc(valTxt) + "</span></div>" +
+              '<div class="prog-row__track"><span class="prog-row__fill prog-row__fill--' + g.color + '" style="width: ' + pct + '%;"></span></div>' +
+            "</div>"
+          );
+        }).join("");
+      }
+
+      if (compAdvice) {
+        if (model.totalGradedItems === 0) {
+          compAdvice.innerHTML =
+            '<p class="alert__title">Gợi ý bước tiếp theo</p>' +
+            '<p class="alert__desc">Chưa có dữ liệu điểm số cho tài khoản hiện tại. Hãy bắt đầu từ <strong>Thực hành Chương 1</strong> hoặc làm <strong>Kiểm tra Chương 1</strong> để hệ thống phân tích năng lực từng nhóm kỹ năng.</p>';
+        } else {
+          var missing = skillGroups.filter(function (g) { return g.avg === null; });
+          var scored = skillGroups.filter(function (g) { return g.avg !== null; }).sort(function (a, b) { return a.avg - b.avg; });
+          var desc = "";
+          if (scored.length && scored[0].avg < 7.0) {
+            desc = "Nhóm <strong>" + esc(scored[0].shortLabel) + "</strong> đang ở mức " + scored[0].avg.toFixed(1) + "/10 — bạn nên ôn lại bài giảng liên quan và làm thêm bài thực hành trước khi kiểm tra tiếp.";
+          } else if (missing.length) {
+            desc = "Bạn đã có điểm tốt ở nhóm đã làm. Tiếp theo hãy bổ sung bài ở nhóm <strong>" + esc(missing[0].shortLabel) + "</strong> để hoàn thiện hồ sơ năng lực.";
+          } else {
+            desc = "Các nhóm kỹ năng của bạn đang đồng đều (nhóm thấp nhất: <strong>" + esc(scored[0].shortLabel) + "</strong> — " + scored[0].avg.toFixed(1) + "/10). Hãy tiếp tục duy trì tiến độ các chương tiếp theo.";
+          }
+          compAdvice.innerHTML =
+            '<p class="alert__title">Gợi ý cải thiện</p>' +
+            '<p class="alert__desc">' + desc + "</p>";
+        }
+      }
+
+      var historyEl = document.getElementById("results-history-timeline");
+      var historyCta = document.getElementById("results-history-cta");
+      if (historyEl) {
+        var events = [];
+        model.mySubs.forEach(function (sub) {
+          var pid = sub.practiceId || "TH";
+          var ts = parseSubmissionTimestamp(sub);
+          if (sub.status === "graded") {
+            var scTxt = isValidScore(sub.score) ? (formatScoreDisplay(sub.score) + "/10") : "Đã chấm";
+            events.push({
+              done: true,
+              title: pid + " đã chấm • " + scTxt,
+              meta: (sub.gradedAt || sub.submittedAt || "Gần đây") + (sub.grader ? (" • GV " + sub.grader) : ""),
+              ts: ts + 1
+            });
+          } else if (sub.status === "rejected") {
+            events.push({
+              done: false,
+              title: pid + " yêu cầu chỉnh sửa",
+              meta: (sub.gradedAt || sub.submittedAt || "Gần đây") + (sub.grader ? (" • GV " + sub.grader) : ""),
+              ts: ts + 1
+            });
+          }
+          events.push({
+            done: true,
+            title: "Nộp bài " + pid + (sub.stepsTotal ? (" (" + (sub.stepsDone || 0) + "/" + sub.stepsTotal + " bước)") : ""),
+            meta: (sub.submittedAt || "Gần đây") + (sub.id ? (" • Mã " + sub.id) : ""),
+            ts: ts
+          });
+        });
+
+        model.myQuizzes.forEach(function (att) {
+          var chNum = att.chapterId.replace(/\D/g, "") || "1";
+          var label = att.isFinal ? "Thi cuối kỳ" : ("Kiểm tra Ch." + chNum);
+          events.push({
+            done: att.passed,
+            title: label + " (Lần " + String(att.attemptNo).padStart(2, "0") + ") • " + att.score + "/" + att.total,
+            meta: att.date || "Gần đây",
+            ts: att.timestamp || 0
+          });
+        });
+
+        events.sort(function (a, b) { return b.ts - a.ts; });
+
+        if (!events.length) {
+          historyEl.innerHTML =
+            '<div class="timeline__item">' +
+              '<span class="timeline__num" aria-hidden="true">01</span>' +
+              '<div>' +
+                '<p class="timeline__title">Chưa có bài nộp nào — hãy bắt đầu từ Thực hành Chương 1</p>' +
+                '<p class="timeline__meta">Lịch sử nộp thực hành và kiểm tra của bạn sẽ hiển thị tự động tại đây.</p>' +
+              "</div>" +
+            "</div>";
+        } else {
+          historyEl.innerHTML = events.slice(0, 5).map(function (ev, idx) {
+            return (
+              '<div class="timeline__item' + (ev.done ? " timeline__item--done" : "") + '">' +
+                '<span class="timeline__num" aria-hidden="true">' + String(idx + 1).padStart(2, "0") + "</span>" +
+                '<div>' +
+                  '<p class="timeline__title">' + esc(ev.title) + "</p>" +
+                  '<p class="timeline__meta">' + esc(ev.meta) + "</p>" +
+                "</div>" +
+              "</div>"
+            );
+          }).join("");
+        }
+      }
+
+      if (historyCta) {
+        if (model.mySubs.length) {
+          var latestSub = model.mySubs[0];
+          var qs = [];
+          if (latestSub.id) qs.push("sub=" + encodeURIComponent(latestSub.id));
+          if (latestSub.practiceId) qs.push("id=" + encodeURIComponent(latestSub.practiceId));
+          historyCta.setAttribute("href", "student-submission-result.html" + (qs.length ? ("?" + qs.join("&")) : ""));
+          historyCta.textContent = "Xem chi tiết bài nộp " + (latestSub.practiceId || "");
+        } else if (model.myQuizzes.length) {
+          historyCta.setAttribute("href", "student-quiz-list.html");
+          historyCta.textContent = "Xem trung tâm kiểm tra";
+        } else {
+          historyCta.setAttribute("href", "student-my-assignments.html");
+          historyCta.textContent = "Bắt đầu Thực hành Chương 1";
+        }
+      }
+    }
+
+    function renderTable() {
+      if (!currentModel) return;
+      var itemsAll = currentModel.items;
       var q = (searchInput ? searchInput.value : "").trim().toLowerCase();
       var items = itemsAll.filter(function (item) {
         if (currentFilter === "practice" && item.category !== "practice") return false;
@@ -890,7 +1422,26 @@
         return true;
       });
 
-      if (emptyEl) emptyEl.hidden = items.length > 0;
+      if (emptyEl) {
+        emptyEl.hidden = items.length > 0;
+        if (items.length === 0) {
+          var isCompletelyEmpty = itemsAll.length === 0;
+          if (emptyTitleEl) {
+            emptyTitleEl.textContent = isCompletelyEmpty
+              ? "Chưa có bài nộp nào — hãy bắt đầu từ Thực hành Chương 1"
+              : "Không tìm thấy bài phù hợp";
+          }
+          if (emptyDescEl) {
+            emptyDescEl.textContent = isCompletelyEmpty
+              ? "Khi bạn nộp bài thực hành hoặc hoàn thành bài kiểm tra trắc nghiệm, điểm số và nhận xét sẽ hiển thị tại đây."
+              : 'Thử xóa từ khóa tìm kiếm hoặc chọn tab "Tất cả".';
+          }
+          if (emptyCtaEl) {
+            emptyCtaEl.hidden = !isCompletelyEmpty;
+          }
+        }
+      }
+
       if (items.length === 0) {
         listEl.innerHTML = "";
         return;
@@ -922,6 +1473,31 @@
       }).join("");
     }
 
+    function renderAll() {
+      currentModel = buildLearningResultsModel(loadedCurriculum);
+      var skillGroups = computeSkillGroups(currentModel);
+      renderHeroAndKpis(currentModel, skillGroups);
+      renderCompetencyAndHistory(currentModel, skillGroups);
+
+      var itemsAll = currentModel.items;
+      var todoInList = itemsAll.filter(function (i) { return i.status === "todo" || i.status === "rejected"; }).length;
+      var counts = {
+        all: itemsAll.length,
+        practice: itemsAll.filter(function (i) { return i.category === "practice"; }).length,
+        quiz: itemsAll.filter(function (i) { return i.category === "quiz"; }).length,
+        todo: todoInList
+      };
+      tabBtns.forEach(function (btn) {
+        var k = btn.getAttribute("data-result-filter");
+        if (k === "all") btn.textContent = "Tất cả (" + counts.all + ")";
+        else if (k === "practice") btn.textContent = "Thực hành (" + counts.practice + ")";
+        else if (k === "quiz") btn.textContent = "Kiểm tra (" + counts.quiz + ")";
+        else if (k === "todo") btn.textContent = "Cần hoàn thành (" + counts.todo + ")";
+      });
+
+      renderTable();
+    }
+
     tabBtns.forEach(function (btn) {
       btn.addEventListener("click", function () {
         currentFilter = btn.getAttribute("data-result-filter") || "all";
@@ -930,12 +1506,24 @@
           b.classList.toggle("is-on", active);
           b.setAttribute("aria-pressed", active ? "true" : "false");
         });
-        render();
+        renderTable();
       });
     });
 
-    if (searchInput) searchInput.addEventListener("input", render);
-    render();
+    if (searchInput) searchInput.addEventListener("input", renderTable);
+
+    renderAll();
+
+    function loadCurr() {
+      if (S && typeof S.loadCurriculumForMode === "function") {
+        S.loadCurriculumForMode(getMode()).then(function (curr) {
+          loadedCurriculum = curr;
+          renderAll();
+        });
+      }
+    }
+    loadCurr();
+    window.addEventListener("thp:modechange", loadCurr);
   }
 
   function parseSubmissionTimestamp(sub) {

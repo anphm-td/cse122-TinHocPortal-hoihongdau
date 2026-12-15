@@ -3,7 +3,7 @@
    Luồng học tập Sinh viên:
    - Tổng quan sinh viên (Thẻ 3 cột kiểu Udacity + Modal lộ trình & miễn trừ 3 phút)
    - Phòng học Udacity Classroom (Không sidebar chính, ngăn mục lục accordion 5 chương)
-   - Bài giảng 31 bài + Mô phỏng tương tác THPLabs + Kiểm tra nhanh inline
+   - Bài giảng 38 bài + Mô phỏng tương tác THPLabs + Kiểm tra nhanh inline
    - Thực hành, Bài tập của tôi & Kiểm tra 5 chương + Cuối kỳ
    ============================================================ */
 (function () {
@@ -525,7 +525,110 @@
   }
 
   function currentStudent() {
-    return window.THPAuth ? window.THPAuth.getSession() : null;
+    if (!window.THPAuth) return null;
+    if (typeof window.THPAuth.getCurrentUser === "function") {
+      var u = window.THPAuth.getCurrentUser();
+      if (u) return u;
+    }
+    return typeof window.THPAuth.getSession === "function" ? window.THPAuth.getSession() : null;
+  }
+
+  function normStr(val) {
+    return String(val || "").trim().toLowerCase();
+  }
+
+  function isValidScore(val) {
+    if (val === null || val === undefined || val === "") return false;
+    var n = Number(val);
+    return typeof n === "number" && !isNaN(n) && isFinite(n);
+  }
+
+  function isDemoSv01(user) {
+    if (!user) return false;
+    return normStr(user.id) === "sv-01" || normStr(user.email) === "minhan@example.com";
+  }
+
+  function matchesStudentSubmission(sub, user) {
+    if (!sub || !user) return false;
+    var uId = normStr(user.id);
+    var uEmail = normStr(user.email);
+    var uName = normStr(user.name);
+    var sId = normStr(sub.studentId);
+    var sEmail = normStr(sub.studentEmail || sub.email);
+    var sName = normStr(sub.studentName);
+
+    if (sId && uId) return sId === uId;
+    if (sEmail && uEmail) return sEmail === uEmail;
+    if (!sId && !sEmail && sName && uName) return sName === uName;
+    return false;
+  }
+
+  function matchesStudentQuizRecord(rec, user) {
+    if (!rec || !user) return false;
+    var uId = normStr(user.id);
+    var uEmail = normStr(user.email);
+    var uName = normStr(user.name);
+    var rId = normStr(rec.studentId || rec.userId);
+    var rEmail = normStr(rec.studentEmail || rec.email);
+    var rName = normStr(rec.studentName || rec.userName);
+
+    if (rId || rEmail || rName) {
+      if (rId && uId) return rId === uId;
+      if (rEmail && uEmail) return rEmail === uEmail;
+      if (!rId && !rEmail && rName && uName) return rName === uName;
+      return false;
+    }
+
+    // Bản ghi mẫu mặc định att-1 không gắn studentId chỉ thuộc tài khoản demo sv-01,
+    // KHÔNG bao giờ gán cho sv-full hay tài khoản mới.
+    if (normStr(rec.id) === "att-1") {
+      return isDemoSv01(user);
+    }
+    return true;
+  }
+
+  function collectStudentQuizAttempts(user) {
+    var S = window.THPStore;
+    if (!S || !user) return [];
+    var collected = [];
+    var seen = {};
+
+    function absorb(rec) {
+      if (!rec || typeof rec !== "object") return;
+      if (!matchesStudentQuizRecord(rec, user)) return;
+      if (!isValidScore(rec.score)) return;
+      var qid = rec.quizId
+        ? String(rec.quizId).trim()
+        : (rec.chapterId === "final" ? "quiz-final" : ("quiz-" + String(rec.chapterId || "ch1").replace(/^quiz-/i, "")));
+      var chId = rec.chapterId || qid.replace(/^quiz-/i, "") || "ch1";
+      var isFinal = chId === "final" || qid === "quiz-final";
+      var total = Number(rec.total || rec.maxScore) || (isFinal ? 25 : 10);
+      var score = Number(rec.score);
+      var key = rec.id
+        ? ("id:" + String(rec.id))
+        : ("q:" + qid + "|a:" + (rec.attemptNo || 1) + "|s:" + score + "|t:" + total + "|d:" + (rec.date || rec.completedAt || ""));
+      if (seen[key]) return;
+      seen[key] = true;
+      collected.push({
+        id: rec.id || key,
+        quizId: qid,
+        chapterId: chId,
+        isFinal: isFinal,
+        score: score,
+        total: total,
+        passed: typeof rec.passed === "boolean" ? rec.passed : (score >= (isFinal ? 18 : 7)),
+        norm10: total > 0 ? (score / total) * 10 : score,
+        date: rec.date || rec.completedAt || ""
+      });
+    }
+
+    var rawAttempts = S.load("quizAttempts") || [];
+    if (Array.isArray(rawAttempts)) rawAttempts.forEach(absorb);
+    try {
+      var rawResults = typeof S.load === "function" ? S.load("quizResults") : null;
+      if (Array.isArray(rawResults)) rawResults.forEach(absorb);
+    } catch (e) {}
+    return collected;
   }
 
   function loadStudentCurriculum(mode) {
@@ -546,47 +649,72 @@
 
   function computeStudentMetrics(curriculum) {
     var S = window.THPStore;
-    var done = S.load("completedLessons") || [];
+    var doneRaw = S.load("completedLessons") || [];
+    var doneUnique = [];
+    var doneSeen = {};
+    doneRaw.forEach(function (lid) {
+      if (lid && !doneSeen[String(lid)]) {
+        doneSeen[String(lid)] = true;
+        doneUnique.push(String(lid));
+      }
+    });
     var totalLessons = (curriculum && Array.isArray(curriculum.lessons) && curriculum.lessons.length)
       ? curriculum.lessons.length
       : 38;
-    var pct = Math.min(100, Math.round((done.length / totalLessons) * 100));
+    var doneCount = Math.min(totalLessons, doneUnique.length);
+    var pct = totalLessons > 0 ? Math.min(100, Math.round((doneCount / totalLessons) * 100)) : 0;
     var passedCh1 = S.hasPassedChapter1();
 
     var session = currentStudent();
     var subs = S.load("submissions") || [];
     var mySubs = session
-      ? subs.filter(function (s) { return s.studentId === session.id || s.studentName === session.name; })
-      : subs;
-    var graded = mySubs.filter(function (s) { return s.status === "graded" && s.score !== null; });
-    var attempts = S.load("quizAttempts") || [];
-    var scores = graded.map(function (g) { return Number(g.score); });
-    if (attempts.length) {
-      var bestQuiz = Math.max.apply(null, attempts.map(function (a) {
-        var sc = Number(a.score) || 0;
-        var tot = Number(a.total) || 10;
-        return tot > 0 ? Number(((sc / tot) * 10).toFixed(1)) : sc;
-      }));
-      scores.push(bestQuiz);
-    }
+      ? subs.filter(function (s) { return matchesStudentSubmission(s, session); })
+      : [];
+
+    // Lấy điểm thực hành đã chấm theo từng mã bài (không trộn lẫn tài khoản khác)
+    var gradedByPractice = {};
+    mySubs.forEach(function (s) {
+      if (s && s.status === "graded" && isValidScore(s.score)) {
+        var pid = normStr(s.practiceId || s.id);
+        if (gradedByPractice[pid] === undefined) {
+          gradedByPractice[pid] = Number(s.score);
+        }
+      }
+    });
+    var scores = Object.keys(gradedByPractice).map(function (k) { return gradedByPractice[k]; });
+
+    // Thu thập điểm trắc nghiệm tốt nhất theo từng quiz của đúng tài khoản hiện tại
+    var myAttempts = collectStudentQuizAttempts(session);
+    var bestQuizById = {};
+    myAttempts.forEach(function (a) {
+      var qKey = normStr(a.quizId);
+      if (bestQuizById[qKey] === undefined || a.norm10 > bestQuizById[qKey]) {
+        bestQuizById[qKey] = a.norm10;
+      }
+    });
+    Object.keys(bestQuizById).forEach(function (qKey) {
+      scores.push(bestQuizById[qKey]);
+    });
+
     var avg = scores.length
       ? (scores.reduce(function (a, b) { return a + b; }, 0) / scores.length).toFixed(1)
-      : "8.6";
+      : "—";
 
     var depthMeters = Math.min(11000, Math.round((pct / 100) * 11000));
-    if (done.length <= 8) {
-      depthMeters = Math.round((done.length / 8) * 200);
+    if (doneCount <= 8) {
+      depthMeters = Math.round((doneCount / 8) * 200);
     }
 
     return {
-      doneIds: done,
-      doneCount: done.length,
+      doneIds: doneUnique,
+      doneCount: doneCount,
       totalLessons: totalLessons,
       pct: pct,
       depthMeters: depthMeters,
       passedCh1: passedCh1,
       avgGpa: avg,
-      mySubs: mySubs
+      mySubs: mySubs,
+      myAttempts: myAttempts
     };
   }
 
@@ -1907,8 +2035,10 @@
       }
 
       if (headEl) {
-        var totalLessonCount = lessons.length || m.totalLessons || 38;
-        var drawerDoneCount = doneIds.length;
+        var totalLessonCount = (curriculum && Array.isArray(curriculum.lessons) && curriculum.lessons.length)
+          ? curriculum.lessons.length
+          : (m.totalLessons || 38);
+        var drawerDoneCount = m.doneCount;
         var drawerPct = totalLessonCount ? Math.min(100, Math.round((drawerDoneCount / totalLessonCount) * 100)) : 0;
         var routeNoteHtml = stationRoute
           ? '<p class="text-secondary" style="font-size:11px; margin-top:4px;">Lộ trình cá nhân: ' + stationRoute.order.length + " trạm" + (focusActive ? " • Tập trung" : "") + "</p>"
@@ -2174,7 +2304,28 @@
       if (!track || !S) return;
 
       var items = [];
-      var notifs = (S.load("notifications") || []).filter(function (n) { return !n.read; });
+      var mySubs = (metrics && metrics.mySubs) || [];
+      var myPracticeIds = {};
+      mySubs.forEach(function (sub) {
+        if (sub && sub.practiceId) myPracticeIds[String(sub.practiceId).toUpperCase()] = true;
+      });
+      var hasOwnSubmission = mySubs.length > 0;
+      var notifs = (S.load("notifications") || []).filter(function (n) {
+        if (!n || n.read) return false;
+        var text = String((n.title || "") + " " + (n.meta || ""));
+        // Không hiển thị nhãn điểm mẫu cứng (vd: TH-W02 • 9.0/10) khi mySubs của tài khoản hiện tại không có bài đó
+        var practiceMatch = text.match(/\bTH-[A-Z0-9-]+\b/i);
+        if (practiceMatch && !myPracticeIds[practiceMatch[0].toUpperCase()]) {
+          return false;
+        }
+        if ((n.id === "n-1" || n.id === "n-2") && !myPracticeIds["TH-W02"]) {
+          return false;
+        }
+        if (String(n.href || "").indexOf("student-submission-result.html") !== -1 && !hasOwnSubmission) {
+          return false;
+        }
+        return true;
+      });
       notifs.slice(0, 3).forEach(function (n) {
         items.push({
           tag: "Thông báo mới",
@@ -2186,7 +2337,6 @@
         });
       });
 
-      var mySubs = (metrics && metrics.mySubs) || [];
       mySubs.filter(function (s) { return s.status === "rejected"; }).forEach(function (s) {
         items.push({
           tag: "Cần sửa lại",
@@ -4378,7 +4528,7 @@
       });
     });
 
-    /* Trạng thái #state-chapter-list — danh sách toàn bộ 5 chương & 31 bài học */
+    /* Trạng thái #state-chapter-list — danh sách toàn bộ 5 chương & 38 bài học */
     var chapterState = document.getElementById("state-chapter-list");
     var chSearch = document.getElementById("lesson-search");
     var chFilterBtns = chapterState ? chapterState.querySelectorAll(".filter-row a, .filter-row button") : [];
@@ -5369,9 +5519,9 @@
     function getPracticeProgress(p) {
       var stepsMap = S.load("practiceSteps") || {};
       var subs = S.load("submissions") || [];
-      var mySub = subs.find(function (sub) {
-        return sub.practiceId === p.id && (!s || sub.studentId === s.id || sub.studentName === s.name);
-      });
+      var mySub = s ? subs.find(function (sub) {
+        return sub && sub.practiceId === p.id && matchesStudentSubmission(sub, s);
+      }) : null;
       var saved = Array.isArray(stepsMap[p.id]) ? stepsMap[p.id] : [];
       var doneSteps = saved.filter(Boolean).length;
       var totalSteps = p.steps.length;
@@ -5679,9 +5829,9 @@
       var subs = S.load("submissions");
       var stepsMap = S.load("practiceSteps") || {};
       return practices.map(function (p) {
-        var mySub = subs.find(function (sub) {
-          return sub.practiceId === p.id && (!s || sub.studentId === s.id || sub.studentName === s.name);
-        });
+        var mySub = s ? subs.find(function (sub) {
+          return sub && sub.practiceId === p.id && matchesStudentSubmission(sub, s);
+        }) : null;
         var savedSteps = Array.isArray(stepsMap[p.id]) ? stepsMap[p.id].filter(Boolean).length : 0;
         var status = "todo";
         if (mySub) {
@@ -5810,7 +5960,8 @@
 
     var S = window.THPStore;
     var params = new URLSearchParams(window.location.search);
-    var initQuizId = params.get("quiz") || (params.get("chapter") ? ("quiz-" + params.get("chapter")) : "quiz-ch1");
+    var initQuizId = params.get("quiz") || params.get("id") || (params.get("chapter") ? ("quiz-" + params.get("chapter")) : "quiz-ch1");
+    if (initQuizId === "final") initQuizId = "quiz-final";
 
     var curriculum = null;
     var activeQuizId = initQuizId;
@@ -5825,6 +5976,8 @@
     var currentIdx = 0;
     var secondsLeft = 15 * 60;
     var timerId = null;
+    var capstoneCtrl = null;
+    var latestFinalTheoryScore10 = null;
 
     var drawerCtrl = createClassroomDrawerController({});
 
@@ -5842,9 +5995,103 @@
     var confirmBar = document.getElementById("quiz-confirm-bar");
     var bossSection = document.querySelector(".boss");
     var stdGateSection = document.getElementById("standard-quiz-gate");
+    var capstoneSection = document.getElementById("quiz-capstone-section");
     var prevBtn = document.getElementById("cr-prev-btn");
     var nextBtn = document.getElementById("cr-next-btn");
     var footerMeta = document.getElementById("cr-footer-meta");
+
+    function getUserQuizAttempts(quizId, chId) {
+      var u = currentStudent();
+      var all = collectStudentQuizAttempts(u);
+      return all.filter(function (a) {
+        if (quizId === "quiz-final" || chId === "final") {
+          return a.isFinal || a.quizId === "quiz-final" || a.chapterId === "final";
+        }
+        return a.quizId === quizId || a.chapterId === chId;
+      });
+    }
+
+    function getBestFinalTheoryScore10() {
+      if (typeof latestFinalTheoryScore10 === "number" && !isNaN(latestFinalTheoryScore10)) {
+        return latestFinalTheoryScore10;
+      }
+      var finalAttempts = getUserQuizAttempts("quiz-final", "final");
+      var best = null;
+      finalAttempts.forEach(function (a) {
+        if (typeof a.norm10 === "number" && !isNaN(a.norm10)) {
+          if (best === null || a.norm10 > best) best = Number(a.norm10.toFixed(2));
+        }
+      });
+      return best;
+    }
+
+    function updateFinalCombinedSummary(state, combined) {
+      if (!activeQuizMeta || !activeQuizMeta.isFinal) return;
+      var noteEl = document.getElementById("quiz-final-combined-note");
+      if (noteEl && combined) {
+        noteEl.textContent = "Điểm tổng kết hợp: " + combined.formulaText;
+      }
+      var resState = document.getElementById("state-result");
+      if (resState && combined) {
+        var cards = resState.querySelectorAll(".grid--3 .card");
+        if (cards[2]) {
+          var h2 = cards[2].querySelector("h2");
+          var p = cards[2].querySelector("p");
+          if (h2) {
+            h2.textContent = (combined.hasTheory || combined.hasCapstone)
+              ? ("Tổng kết hợp: " + combined.combined10.toFixed(2) + "/10")
+              : "Phần 2 Capstone (40%)";
+          }
+          if (p) {
+            p.textContent = combined.formulaText + (state && state.submitted ? " • Đã nộp Capstone" : " • Chưa nộp Capstone");
+          }
+        }
+      }
+    }
+
+    function mountOrHideCapstone(forceRemount) {
+      if (!capstoneSection) return;
+      var hasFinalCapstone = !!(
+        activeQuizMeta &&
+        activeQuizMeta.isFinal &&
+        curriculum &&
+        curriculum.finalExam &&
+        curriculum.finalExam.practicalCapstone
+      );
+
+      if (!hasFinalCapstone) {
+        if (capstoneCtrl && typeof capstoneCtrl.unmount === "function") {
+          capstoneCtrl.unmount();
+          capstoneCtrl = null;
+        }
+        capstoneSection.hidden = true;
+        capstoneSection.innerHTML = "";
+        return;
+      }
+
+      var theoryScore10 = getBestFinalTheoryScore10();
+      if (!forceRemount && capstoneCtrl && typeof capstoneCtrl.updateTheoryScore === "function") {
+        var updatedCombined = capstoneCtrl.updateTheoryScore(theoryScore10);
+        updateFinalCombinedSummary(capstoneCtrl.getState ? capstoneCtrl.getState() : null, updatedCombined);
+        return;
+      }
+
+      if (window.THPQuizCapstone && typeof window.THPQuizCapstone.mount === "function") {
+        capstoneCtrl = window.THPQuizCapstone.mount(capstoneSection, curriculum.finalExam, {
+          theoryScore10: theoryScore10,
+          user: currentStudent(),
+          mode: getMode(),
+          onCapstoneChange: function (state, combined) {
+            updateFinalCombinedSummary(state, combined);
+          }
+        });
+        if (capstoneCtrl && typeof capstoneCtrl.getCombined === "function") {
+          updateFinalCombinedSummary(capstoneCtrl.getState ? capstoneCtrl.getState() : null, capstoneCtrl.getCombined());
+        }
+      } else {
+        capstoneSection.hidden = true;
+      }
+    }
 
     function shuffleCopy(arr) {
       var a = arr.slice();
@@ -5884,6 +6131,9 @@
           titleOcean: "Thử thách Tổng kết Rãnh Mariana • 5 tầng (25 câu)",
           passScore: rules.passScore || 18,
           timeLimitMinutes: rules.timeLimitMinutes || 40,
+          theoryWeightPercent: rules.theoryWeightPercent || 60,
+          practicalWeightPercent: rules.practicalWeightPercent || 40,
+          finalExam: fe,
           ocean: {
             challenge: "Thử thách Tổng kết Rãnh Mariana",
             tier: "Tổng kết 5 tầng • 0–11.000m",
@@ -5938,7 +6188,7 @@
     function startTimer() {
       if (timerId) clearInterval(timerId);
       timerId = setInterval(function () {
-        if (window.location.hash && window.location.hash !== "#") return;
+        if (/^#state-/i.test(window.location.hash || "")) return;
         secondsLeft = Math.max(0, secondsLeft - 1);
         updateSidebarMeta();
         if (secondsLeft === 0) {
@@ -5971,6 +6221,9 @@
       if (h1Std) h1Std.textContent = activeQuizMeta.titleStandard;
       if (h1Ocean) h1Ocean.textContent = activeQuizMeta.titleOcean;
 
+      var quizTitle = getMode() === "ocean" ? activeQuizMeta.titleOcean : activeQuizMeta.titleStandard;
+      document.title = (quizTitle || activeQuizId) + " • TinHocPortal";
+
       if (selectorWrap) {
         selectorWrap.querySelectorAll("[data-quiz-id]").forEach(function (btn) {
           var active = btn.getAttribute("data-quiz-id") === activeQuizId;
@@ -5981,16 +6234,34 @@
 
       if (stdGateSection) {
         var nextCh = NEXT_CHAPTER[chId];
+        var tPct = activeQuizMeta.theoryWeightPercent || 60;
+        var pPct = activeQuizMeta.practicalWeightPercent || 40;
+        var hasCapstone = !!(activeQuizMeta.isFinal && curriculum && curriculum.finalExam && curriculum.finalExam.practicalCapstone);
         stdGateSection.innerHTML =
           '<p class="page-head__eyebrow">' + (activeQuizMeta.isFinal ? "TIÊU CHUẨN ĐẠT CUỐI KỲ" : ("TIÊU CHUẨN ĐẠT CHƯƠNG " + chNum)) + "</p>" +
-          '<p style="font-weight:600;">Mức đạt: ' + activeQuizMeta.passScore + " / " + questions.length + " điểm</p>" +
+          '<p style="font-weight:600;">' +
+            (hasCapstone
+              ? ("Trọng số: " + tPct + "% Trắc nghiệm + " + pPct + "% Capstone")
+              : ("Mức đạt: " + activeQuizMeta.passScore + " / " + questions.length + " điểm")) +
+          "</p>" +
           '<p class="text-secondary" style="font-size:var(--fs-sm);">' +
             (activeQuizMeta.isFinal
-              ? "Đạt tối thiểu 18/25 câu (72%) để hoàn tất đánh giá tổng kết CSE122."
+              ? ("Phần 1 Trắc nghiệm (" + tPct + "%): đạt tối thiểu " + activeQuizMeta.passScore + "/" + questions.length + " câu (" + Math.round((activeQuizMeta.passScore / Math.max(1, questions.length)) * 100) + "%)." +
+                  (hasCapstone ? (" Phần 2 Thực hành Capstone (" + pPct + "%) nằm ngay bên dưới bảng câu hỏi.") : ""))
               : ("Hoàn thành tối thiểu " + activeQuizMeta.passScore + "/" + questions.length + " điểm để " +
                   (nextCh ? ("mở khóa " + CHAPTER_NAMES[nextCh]) : "hoàn thành toàn bộ 5 chương CSE122") +
                   ". Không giới hạn số lần làm lại.")) +
-          "</p>";
+          "</p>" +
+          (hasCapstone
+            ? '<p id="quiz-final-combined-note" class="mono text-secondary" style="font-size:var(--fs-xs);"></p>' +
+              '<button type="button" class="btn btn--secondary btn--sm" data-scroll-capstone="1">Xuống Phần 2: Thực hành Capstone (40%)</button>'
+            : "");
+        var scrollCapBtn = stdGateSection.querySelector("[data-scroll-capstone]");
+        if (scrollCapBtn && capstoneSection) {
+          scrollCapBtn.addEventListener("click", function () {
+            capstoneSection.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        }
       }
 
       if (curriculum) {
@@ -6010,8 +6281,8 @@
 
       var total = questions.length;
       var pct = Math.round((answeredCount / total) * 100);
-      var attempts = S.load("quizAttempts") || [];
-      var nextNo = String(attempts.length + 1).padStart(2, "0");
+      var myQuizAttempts = getUserQuizAttempts(activeQuizMeta.quizId, activeQuizMeta.chapterId);
+      var nextNo = String(myQuizAttempts.length + 1).padStart(2, "0");
 
       if (pageSub) pageSub.textContent = "Câu " + (currentIdx + 1) + "/" + total + " • Đã trả lời " + answeredCount + "/" + total + " câu";
       if (progVal) progVal.textContent = pct + "%";
@@ -6236,10 +6507,15 @@
       var nextChId = NEXT_CHAPTER[chId];
       var isOcean = getMode() === "ocean";
 
+      var s = currentStudent();
       var attempts = S.load("quizAttempts") || [];
-      var attemptNo = attempts.length + 1;
+      var myPriorAttempts = getUserQuizAttempts(activeQuizMeta.quizId, chId);
+      var attemptNo = myPriorAttempts.length + 1;
       attempts.unshift({
         id: "att-" + Date.now(),
+        studentId: s ? (s.id || "") : "",
+        studentEmail: s ? (s.email || "") : "",
+        studentName: s ? (s.name || "") : "",
         quizId: activeQuizMeta.quizId,
         chapterId: chId,
         title: activeQuizMeta.titleStandard,
@@ -6252,11 +6528,29 @@
       });
       S.save("quizAttempts", attempts);
 
+      var finalCombined = null;
+      var finalCapstoneState = null;
+      if (activeQuizMeta.isFinal) {
+        var theoryScore10 = questions.length ? Number(((correctCount / questions.length) * 10).toFixed(2)) : 0;
+        latestFinalTheoryScore10 = theoryScore10;
+        if (capstoneCtrl && typeof capstoneCtrl.updateTheoryScore === "function") {
+          finalCombined = capstoneCtrl.updateTheoryScore(theoryScore10);
+          finalCapstoneState = capstoneCtrl.getState ? capstoneCtrl.getState() : null;
+        } else if (window.THPQuizCapstone && typeof window.THPQuizCapstone.computeCombinedScore === "function") {
+          finalCapstoneState = window.THPQuizCapstone.getSavedScore ? window.THPQuizCapstone.getSavedScore(s) : null;
+          finalCombined = window.THPQuizCapstone.computeCombinedScore(theoryScore10, finalCapstoneState, {
+            theoryWeightPercent: activeQuizMeta.theoryWeightPercent || 60,
+            practicalWeightPercent: activeQuizMeta.practicalWeightPercent || 40,
+            user: s
+          });
+        }
+        updateFinalCombinedSummary(finalCapstoneState, finalCombined);
+      }
+
       if (passed && !activeQuizMeta.isFinal && window.THPDeepCS && typeof window.THPDeepCS.markChapterCompleted === "function") {
         window.THPDeepCS.markChapterCompleted(chId);
       }
 
-      var s = currentStudent();
       S.pushNotification(
         passed
           ? ("Đạt " + activeQuizMeta.titleStandard + " (" + correctCount + "/" + questions.length + ")")
@@ -6298,12 +6592,17 @@
             : ("Còn thiếu " + (passScore - correctCount) + " câu đúng để đạt");
         }
         if (cards[2]) {
-          cards[2].querySelector("h2").textContent = nextChId
-            ? (CHAPTER_NAMES[nextChId].split("•")[0].trim() + (passed ? ": Đã mở khóa" : ": Chưa mở"))
-            : (passed ? "Hoàn thành xuất sắc" : "Cần thử lại");
-          cards[2].querySelector("p").textContent = nextChId
-            ? (passed ? ("Bạn có thể chuyển sang " + CHAPTER_NAMES[nextChId]) : "Ôn lại rồi thử sức thêm lần nữa")
-            : (passed ? "Chúc mừng bạn đã hoàn thành đánh giá CSE122!" : "Xem lại giải thích và thử lại nhé");
+          if (activeQuizMeta.isFinal && finalCombined) {
+            cards[2].querySelector("h2").textContent = "Tổng kết hợp: " + finalCombined.combined10.toFixed(2) + "/10";
+            cards[2].querySelector("p").textContent = finalCombined.formulaText + (finalCapstoneState && finalCapstoneState.submitted ? " • Đã nộp Capstone" : " • Tiếp tục nộp Phần 2 Capstone (40%)");
+          } else {
+            cards[2].querySelector("h2").textContent = nextChId
+              ? (CHAPTER_NAMES[nextChId].split("•")[0].trim() + (passed ? ": Đã mở khóa" : ": Chưa mở"))
+              : (passed ? "Hoàn thành xuất sắc" : "Cần thử lại");
+            cards[2].querySelector("p").textContent = nextChId
+              ? (passed ? ("Bạn có thể chuyển sang " + CHAPTER_NAMES[nextChId]) : "Ôn lại rồi thử sức thêm lần nữa")
+              : (passed ? "Chúc mừng bạn đã hoàn thành đánh giá CSE122!" : "Xem lại giải thích và thử lại nhé");
+          }
         }
 
         if (reviewPanel) {
@@ -6317,9 +6616,38 @@
           reviewPanel.querySelector(".state-panel__title").textContent = wrongs.length ? "Nội dung nên ôn lại (" + wrongs.length + " câu)" : "Hoàn hảo! Không có câu sai";
           reviewPanel.querySelector(".state-panel__body").textContent = reviewHtml;
           var noteEl = reviewPanel.querySelector(".state-panel__note");
-          if (noteEl) noteEl.textContent = passed
-            ? "Kết quả và trạng thái mở khóa chương đã được lưu tự động vào Kết quả học tập."
-            : "Xem lại phần giải thích trên; các câu tự tin cao nhưng chọn sai đã được lưu vào Nhật ký ôn tập.";
+          if (noteEl) {
+            noteEl.textContent = activeQuizMeta.isFinal && finalCombined
+              ? ("Điểm tổng kết hợp cuối kỳ: " + finalCombined.formulaText + ". Quay lại trang thi để hoàn thiện hoặc cập nhật Phần 2 Thực hành Capstone (40%).")
+              : (passed
+                  ? "Kết quả và trạng thái mở khóa chương đã được lưu tự động vào Kết quả học tập."
+                  : "Xem lại phần giải thích trên; các câu tự tin cao nhưng chọn sai đã được lưu vào Nhật ký ôn tập.");
+          }
+
+          var existingCapBtn = reviewPanel.querySelector("[data-goto-capstone]");
+          if (activeQuizMeta.isFinal && capstoneSection && curriculum && curriculum.finalExam && curriculum.finalExam.practicalCapstone) {
+            if (!existingCapBtn) {
+              var actionsBox = reviewPanel.querySelector(".state-panel__actions");
+              if (actionsBox) {
+                existingCapBtn = document.createElement("button");
+                existingCapBtn.type = "button";
+                existingCapBtn.className = "btn btn--secondary";
+                existingCapBtn.setAttribute("data-goto-capstone", "1");
+                existingCapBtn.textContent = "Mở Phần 2: Thực hành Capstone (40%)";
+                existingCapBtn.addEventListener("click", function () {
+                  window.location.hash = "";
+                  setTimeout(function () {
+                    if (capstoneSection && !capstoneSection.hidden) {
+                      capstoneSection.scrollIntoView({ behavior: "smooth", block: "start" });
+                    }
+                  }, 60);
+                });
+                actionsBox.appendChild(existingCapBtn);
+              }
+            }
+          } else if (existingCapBtn) {
+            existingCapBtn.remove();
+          }
         }
       }
 
@@ -6340,6 +6668,7 @@
       secondsLeft = (activeQuizMeta.timeLimitMinutes || 15) * 60;
       window.location.hash = "";
       updateModeHeadersAndPanels();
+      mountOrHideCapstone(true);
       renderQuestion();
       startTimer();
     }
@@ -6437,7 +6766,9 @@
           activeQuizMeta.titleStandard = freshPkg.titleStandard;
           activeQuizMeta.titleOcean = freshPkg.titleOcean;
           activeQuizMeta.ocean = freshPkg.ocean;
+          activeQuizMeta.finalExam = freshPkg.finalExam || activeQuizMeta.finalExam;
           updateModeHeadersAndPanels();
+          mountOrHideCapstone(true);
           renderQuestion();
         }
       });
@@ -6468,13 +6799,13 @@
     }
 
     function getAttemptsForQuiz(quizId, chId) {
-      var all = S.load("quizAttempts") || [];
+      var u = currentStudent();
+      var all = collectStudentQuizAttempts(u);
       return all.filter(function (a) {
-        if (a.quizId) return a.quizId === quizId;
-        if (chId === "final") return a.chapterId === "final";
-        if (a.chapterId) return a.chapterId === chId;
-        if (a.chapter) return a.chapter === chId;
-        return chId === "ch1";
+        if (quizId === "quiz-final" || chId === "final") {
+          return a.isFinal || a.quizId === "quiz-final" || a.chapterId === "final";
+        }
+        return a.quizId === quizId || a.chapterId === chId;
       });
     }
 
@@ -6570,7 +6901,9 @@
         desc: isOcean
           ? "Chinh phục toàn bộ 5 tầng biển sâu (0–11.000m) với 25 câu tổng hợp kiến thức cốt lõi."
           : "Tổng hợp kiến thức trọng tâm cả 5 chương học CSE122 trong một bài đánh giá hoàn chỉnh.",
-        metaLine: feTotalQ + " câu • " + feTime + " phút • Đạt ≥ " + fePass + "/" + feTotalQ,
+        metaLine: (fe && fe.practicalCapstone)
+          ? (feTotalQ + " câu (60%) + Capstone (40%) • " + feTime + " phút")
+          : (feTotalQ + " câu • " + feTime + " phút • Đạt ≥ " + fePass + "/" + feTotalQ),
         lockReason: "Hoàn thành và đạt đủ 5/5 chương (" + passedChapterCount + "/5) để mở bài thi cuối kỳ."
       });
 

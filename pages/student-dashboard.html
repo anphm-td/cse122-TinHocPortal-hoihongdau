@@ -4,18 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tổng quan sinh viên • TinHocPortal</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="icon" href="../favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/responsive.css">
-  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/style.css?v=20261215b">
+  <link rel="stylesheet" href="../css/responsive.css?v=20261215b">
+  <script src="../js/theme.js?v=20261215b"></script>
   <script src="../js/icons.js" defer></script>
-  <script src="../js/store.js" defer></script>
+  <script src="../js/store.js?v=20261215b" defer></script>
   <script src="../js/deep-cs.js" defer></script>
   <script src="../js/ocean-map.js" defer></script>
-  <script src="../js/auth.js" defer></script>
-  <script src="../js/app-student.js" defer></script>
+  <script src="../js/auth.js?v=20261215b" defer></script>
+  <script src="../js/app-student.js?v=20261215b" defer></script>
   <script src="../js/app-portal.js" defer></script>
 </head>
 <body data-role="student">
@@ -43,6 +45,13 @@
         <span class="topbar__course">CSE122 • Tin học đại cương</span>
       </div>
       <div class="topbar__account">
+        <button type="button" class="cr-theme-btn" data-theme-toggle aria-label="Chuyển giao diện Sáng hoặc Tối" title="Đổi chế độ Sáng / Tối">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="10" cy="10" r="3.5"/>
+            <path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M15.7 4.3l-1.4 1.4M5.7 14.3l-1.4 1.4"/>
+          </svg>
+          <span data-theme-label>Tối</span>
+        </button>
         <a class="topbar__user" href="#account-menu" aria-haspopup="true">
           <span class="avatar">A</span>
           <span class="topbar__name">Nguyễn Minh An</span>
@@ -56,7 +65,7 @@
       <!-- D46 • Sơ đồ kiến thức chương 1 -->
       <div id="state-kmap" class="state">
         <article class="state-hero">
-          <h1 class="page-title">Sơ đồ kiến thức chương 1</h1>
+          <h2 class="page-title">Sơ đồ kiến thức chương 1</h2>
           <p class="page-sub">Ôn tập Tin học văn phòng theo ba nhóm kỹ năng và cách ứng dụng trong một bài làm.</p>
           <div class="kmap-hub">
             <h2 class="kmap-hub__title">TẠO TÀI LIỆU • XỬ LÝ DỮ LIỆU • TRÌNH BÀY</h2>
@@ -108,7 +117,7 @@ Thuyết trình
 
       <!-- D13 • student_dashboard (Bố cục 1 cột tối giản kiểu Udacity) -->
       <div class="page-default stack" style="gap: var(--sp-5);">
-        <h1 class="sdash-welcome"><span class="greet sdash-greet">Chào Minh An</span></h1>
+        <h1 class="sdash-welcome"><span class="greet sdash-greet">Chào bạn</span></h1>
 
         <div class="sdash-layout">
           <div class="sdash-main stack" style="gap: var(--sp-6);">
@@ -117,23 +126,23 @@ Thuyết trình
             <section class="stack" style="gap: var(--sp-3);" aria-labelledby="continue-heading">
               <div class="sdash-sec-head">
                 <h2 id="continue-heading" class="sdash-sec-title">Tiếp tục học</h2>
-                <a class="sdash-sec-link" id="sdash-all-lessons-link" href="student-lesson-view.html#state-chapter-list">Tất cả bài giảng (37)</a>
+                <a class="sdash-sec-link" id="sdash-all-lessons-link" href="student-lesson-view.html#state-chapter-list">Tất cả bài giảng (38)</a>
               </div>
 
               <article class="sdash-continue">
                 <div class="sdash-continue__top">
                   <div class="sdash-thumb sdash-thumb--sky" aria-hidden="true">CH1</div>
                   <div class="sdash-continue__info">
-                    <h3 class="sdash-continue__title">Ôn tập: Mail Merge trước kiểm tra</h3>
-                    <p class="sdash-continue__meta">CHƯƠNG 1 • TIN HỌC VĂN PHÒNG • 12 PHÚT</p>
+                    <h3 class="sdash-continue__title">Đang tải bài học tiếp theo...</h3>
+                    <p class="sdash-continue__meta">CHƯƠNG 1 • TIN HỌC VĂN PHÒNG</p>
                   </div>
                 </div>
                 <div class="sdash-continue__bottom">
                   <div class="sdash-continue__prog">
                     <div class="prog-row__track">
-                      <span id="sdash-continue-fill" class="prog-row__fill prog-row__fill--sky" style="width: 26%;"></span>
+                      <span id="sdash-continue-fill" class="prog-row__fill prog-row__fill--sky" style="width: 0%;"></span>
                     </div>
-                    <span id="sdash-continue-pct" class="mono sdash-continue__pct">26%</span>
+                    <span id="sdash-continue-pct" class="mono sdash-continue__pct">0%</span>
                   </div>
                   <a class="btn btn--primary btn--sm sdash-resume-btn" href="student-lesson-view.html">Tiếp tục học</a>
                 </div>
@@ -171,12 +180,12 @@ Thuyết trình
               <div class="yp-overall">
                 <div class="yp-overall__row">
                   <span id="yp-overall-label" class="yp-overall__label">Hoàn thành học phần</span>
-                  <strong id="sdash-m-pct" class="yp-overall__pct mono">22%</strong>
+                  <strong id="sdash-m-pct" class="yp-overall__pct mono">0%</strong>
                 </div>
                 <div class="prog-row__track">
-                  <span id="sdash-yp-fill" class="prog-row__fill prog-row__fill--sky" style="width: 22%;"></span>
+                  <span id="sdash-yp-fill" class="prog-row__fill prog-row__fill--sky" style="width: 0%;"></span>
                 </div>
-                <p id="yp-overall-sub" class="yp-overall__sub">8/37 bài giảng • Chương 1/5 đang mở</p>
+                <p id="yp-overall-sub" class="yp-overall__sub">0/38 bài giảng • Chương 1/5 đang mở</p>
               </div>
 
               <div class="yp-grid">
@@ -184,7 +193,7 @@ Thuyết trình
                   <span class="yp-tile__icon yp-tile__icon--blue" aria-hidden="true">
                     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
                   </span>
-                  <strong id="sdash-m-lessons" class="yp-tile__val mono">8/37</strong>
+                  <strong id="sdash-m-lessons" class="yp-tile__val mono">0/38</strong>
                   <span class="yp-tile__lbl">Bài giảng đã học</span>
                 </div>
                 <div class="yp-tile">
@@ -205,7 +214,7 @@ Thuyết trình
                   <span class="yp-tile__icon yp-tile__icon--purple" aria-hidden="true">
                     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
                   </span>
-                  <strong id="sdash-m-gpa" class="yp-tile__val mono">8.6</strong>
+                  <strong id="sdash-m-gpa" class="yp-tile__val mono">—</strong>
                   <span id="sdash-yp-fourth-lbl" class="yp-tile__lbl">Điểm trung bình</span>
                 </div>
               </div>

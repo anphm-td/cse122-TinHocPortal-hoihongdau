@@ -5,6 +5,7 @@
   var STORAGE_KEY = "thp-theme";
   var FONT_KEY = "thp-large-font";
   var MODE_KEY = "thp-learning-mode";
+  var SETTINGS_KEY = "thp_settings_v2";
   var root = document.documentElement;
 
   function normalizeLearningMode(mode) {
@@ -40,6 +41,43 @@
     return false;
   }
 
+  function readSettingsLearningMode() {
+    try {
+      var raw = localStorage.getItem(SETTINGS_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed) && typeof parsed.learningMode === "string") {
+        var val = parsed.learningMode.toLowerCase().trim();
+        if (val === "standard" || val === "ocean" || val === "ocean-themed" || val === "biensau") {
+          return normalizeLearningMode(val);
+        }
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function syncSettingsLearningMode(next) {
+    try {
+      var raw = localStorage.getItem(SETTINGS_KEY);
+      var obj = null;
+      if (raw) {
+        try {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+            obj = parsed;
+          }
+        } catch (parseErr) {}
+      }
+      if (!obj) {
+        obj = {};
+      }
+      if (obj.learningMode !== next) {
+        obj.learningMode = next;
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify(obj));
+      }
+    } catch (e) {}
+  }
+
   function getSavedLearningMode() {
     var urlMode = getUrlModeOverride();
     if (urlMode) return urlMode;
@@ -47,6 +85,8 @@
       var saved = localStorage.getItem(MODE_KEY);
       if (saved) return normalizeLearningMode(saved);
     } catch (e) {}
+    var fromSettings = readSettingsLearningMode();
+    if (fromSettings) return fromSettings;
     return "standard";
   }
 
@@ -164,6 +204,7 @@
 
     if (shouldPersist) {
       try { localStorage.setItem(MODE_KEY, next); } catch (e) {}
+      syncSettingsLearningMode(next);
     }
 
     syncLearningModeControls(next);
@@ -196,12 +237,14 @@
 
   window.THPTheme = {
     applyTheme: applyTheme,
+    setTheme: applyTheme,
     applyLargeFont: applyLargeFont,
     getSavedTheme: getSavedTheme,
     getSavedLargeFont: getSavedLargeFont,
     getLearningMode: getLearningMode,
     getSavedLearningMode: getSavedLearningMode,
     applyLearningMode: applyLearningMode,
+    setLearningMode: applyLearningMode,
     toggleLearningMode: toggleLearningMode,
     syncLearningModeControls: syncLearningModeControls,
     isOceanMode: function () { return getLearningMode() === "ocean"; },
@@ -272,6 +315,11 @@
       if (!e) return;
       if (e.key === MODE_KEY && e.newValue) {
         applyLearningMode(e.newValue, false);
+      } else if (e.key === SETTINGS_KEY && e.newValue) {
+        var modeFromSettings = readSettingsLearningMode();
+        if (modeFromSettings && modeFromSettings !== getLearningMode()) {
+          applyLearningMode(modeFromSettings, false);
+        }
       } else if (e.key === STORAGE_KEY && e.newValue) {
         applyTheme(e.newValue, false);
       } else if (e.key === FONT_KEY) {

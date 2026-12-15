@@ -1059,3 +1059,83 @@
     padding: 10px 12px;
   }
 }
+
+/* ---------- Responsive Chặng 3: Capstone cuối kỳ (40%) & Nút Sáng/Tối Topbar ---------- */
+@media (max-width: 960px) {
+  .cr-stage #quiz-capstone-section.capstone-card {
+    padding: var(--sp-4);
+    gap: var(--sp-4);
+  }
+  .cr-stage #quiz-capstone-section .capstone-score-bar {
+    grid-template-columns: 1fr;
+    padding: var(--sp-3);
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar__account .cr-theme-btn {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+  .cr-stage:has(#quiz-capstone-section) {
+    padding-inline: 12px;
+  }
+  .cr-stage #quiz-capstone-section.capstone-card {
+    padding: var(--sp-4) 14px;
+    gap: var(--sp-4);
+    border-radius: var(--r-control);
+  }
+  .cr-stage #quiz-capstone-section .capstone-title {
+    font-size: var(--fs-base);
+    line-height: 1.4;
+  }
+  .cr-stage #quiz-capstone-section .capstone-metric {
+    padding: 10px 12px;
+  }
+  .cr-stage #quiz-capstone-section .capstone-formula {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    word-break: break-word;
+  }
+  .cr-stage #quiz-capstone-section .capstone-task {
+    padding: var(--sp-3);
+  }
+  .cr-stage #quiz-capstone-section .capstone-task__head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .cr-stage #quiz-capstone-section .capstone-rubric-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .cr-stage #quiz-capstone-section .capstone-rubric {
+    min-width: 480px;
+    font-size: var(--fs-xs);
+  }
+  .cr-stage #quiz-capstone-section .capstone-rubric th,
+  .cr-stage #quiz-capstone-section .capstone-rubric td {
+    padding: 9px 10px;
+  }
+  .cr-stage #quiz-capstone-section .capstone-submit-box {
+    padding: var(--sp-3);
+  }
+  .cr-stage #quiz-capstone-section .capstone-file-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--sp-2);
+  }
+  .cr-stage #quiz-capstone-section .capstone-file-input {
+    width: 100%;
+  }
+  .cr-stage #quiz-capstone-section .capstone-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .cr-stage #quiz-capstone-section .capstone-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

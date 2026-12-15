@@ -859,15 +859,25 @@
 
       var nextPage = params.get("next");
       var target = getDashboardUrl(result.user.role);
-      if (nextPage && /^[a-z0-9\-]+\.html$/i.test(nextPage)) {
-        var isAllowed =
-          (result.user.role === "student" && nextPage.indexOf("student-") === 0) ||
-          (result.user.role === "teacher" && nextPage.indexOf("teacher-") === 0) ||
-          (result.user.role === "admin" && nextPage.indexOf("admin-") === 0) ||
-          nextPage === "profile.html" ||
-          nextPage === "settings.html" ||
-          nextPage === "notifications.html";
-        if (isAllowed) target = pageUrl(nextPage);
+      if (nextPage) {
+        var trimmedNext = String(nextPage).trim();
+        var hasUnsafeNext =
+          /(?:https?:\/\/|\/\/|javascript:|data:|vbscript:)/i.test(trimmedNext) ||
+          /[\r\n\t\\<>]/.test(trimmedNext);
+        var matchNext = !hasUnsafeNext && /^(?:\.\/|pages\/)?([a-z0-9\-]+\.html)((?:\?[^#]*)?(?:#.*)?)$/i.exec(trimmedNext);
+        if (matchNext) {
+          var nextFile = matchNext[1];
+          var nextSuffix = matchNext[2] || "";
+          var lowerFile = nextFile.toLowerCase();
+          var isAllowed =
+            (result.user.role === "student" && lowerFile.indexOf("student-") === 0) ||
+            (result.user.role === "teacher" && lowerFile.indexOf("teacher-") === 0) ||
+            (result.user.role === "admin" && lowerFile.indexOf("admin-") === 0) ||
+            lowerFile === "profile.html" ||
+            lowerFile === "settings.html" ||
+            lowerFile === "notifications.html";
+          if (isAllowed) target = pageUrl(nextFile) + nextSuffix;
+        }
       }
 
       window.location.href = target;
@@ -1434,7 +1444,8 @@
 
     // Các trang yêu cầu đăng nhập thật
     if (!session) {
-      window.location.replace(pageUrl("login.html") + "?next=" + encodeURIComponent(file));
+      var nextTarget = file + (window.location.search || "") + (window.location.hash || "");
+      window.location.replace(pageUrl("login.html") + "?next=" + encodeURIComponent(nextTarget));
       return;
     }
 
