@@ -62,7 +62,8 @@
     { no: "27", lessonId: "ch3-03", file: "ch3-03-url-dns-anatomy.jpg", type: "Infographic giải phẫu", section: /^3\.1|^3\.2/i, caption: "Giải phẫu cấu trúc URL (Scheme | Host | Path | Query) và hành trình phân giải tên miền DNS ra địa chỉ IP." },
     { no: "28", lessonId: "ch3-04", file: "ch3-04-http-devtools-status.jpg", type: "UI Callout ①②③", section: /^4\.1|^4\.2|^4\.3/i, caption: "Chrome DevTools (F12 → Network): ① Disable cache, ② Method GET/POST, ③ Mã trạng thái 200 / 301 / 404 / 500." },
     { no: "29", lessonId: "ch3-05", file: "ch3-05-cmd-ipconfig-ping.jpg", type: "UI Callout ①②③", section: /^5\.1|^5\.2/i, caption: "Cửa sổ CMD/PowerShell: đọc 3 thông số cốt lõi ipconfig /all (IPv4, Subnet Mask, Default Gateway) và ping (time, TTL)." },
-    { no: "30", lessonId: "ch3-06", file: "ch3-06-cloud-permissions-bluf.jpg", type: "Infographic 2 phần", section: /^6\.1|^6\.2|^7\.1/i, caption: "Phân quyền Cloud an toàn (Viewer / Commenter / Editor, cảnh báo Anyone with link) và cấu trúc Email chuẩn BLUF." },
+    { no: "30", lessonId: "ch3-06", file: "ch3-06-cloud-permissions-bluf.jpg", type: "Infographic 2 phần", section: /^6\.1|^6\.2/i, caption: "Phân quyền Cloud an toàn (Viewer / Commenter / Editor, cảnh báo Anyone with link) và cấu trúc Email chuẩn BLUF." },
+    { no: "30b", lessonId: "ch3-07", file: "ch3-06-cloud-permissions-bluf.jpg", type: "Infographic 2 phần", section: /^7\.1|^7\.2/i, caption: "Cấu trúc Email công sở chuẩn BLUF (kết luận lên đầu, tiêu đề rõ) kết hợp nguyên tắc chia sẻ tài liệu Cloud an toàn." },
 
     { no: "31", lessonId: "ch4-01", file: "ch4-01-cia-triad-malware.jpg", type: "Infographic", section: /^1\.1|^1\.2/i, caption: "Tam giác bảo mật CIA (Confidentiality · Integrity · Availability) và nhận diện 4 loại mã độc Virus, Trojan, Ransomware, Spyware." },
     { no: "32", lessonId: "ch4-02", file: "ch4-02-phishing-email-redflags.jpg", type: "UI Callout ①②③④⑤", section: /^2\.1|^2\.2/i, caption: "5 dấu hiệu nhận diện Email lừa đảo Phishing: ① Domain giả, ② Đe dọa gấp gáp, ③ Link thật khi di chuột, ④ Tệp lạ, ⑤ Lỗi xưng hô." },
@@ -170,9 +171,11 @@
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         if (data && Array.isArray(data.files)) return data.files;
-        return null;
+        return IMAGE_MANIFEST.map(function (it) { return it.file; });
       })
-      .catch(function () { return null; });
+      .catch(function () {
+        return IMAGE_MANIFEST.map(function (it) { return it.file; });
+      });
     return manifestFilesPromise;
   }
 
@@ -215,7 +218,7 @@
         '<button type="button" class="lesson-figure__zoom" data-zoom-img aria-label="Phóng to hình minh họa">Phóng to</button>' +
       "</div>" +
       '<button type="button" class="lesson-figure__frame" data-zoom-img aria-label="Nhấn để phóng to hình minh họa">' +
-        '<img src="' + esc(foundUrl) + '" alt="' + esc(item.caption) + '" loading="lazy">' +
+        '<img src="' + esc(foundUrl) + '" alt="' + esc(item.caption) + '" decoding="async">' +
       "</button>" +
       '<figcaption class="lesson-figure__cap">' + esc(item.caption) + "</figcaption>";
 
