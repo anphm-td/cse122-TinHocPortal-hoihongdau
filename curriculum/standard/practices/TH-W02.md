@@ -108,11 +108,11 @@ Mở một file **Microsoft Word** mới và chuẩn bị sao chép khối dữ 
 
 | STT | Hạng mục đánh giá nghiệm thu | Yêu cầu kỹ thuật kiểm tra | Điểm tối đa |
 | :---: | :--- | :--- | :---: |
-| **1** | Dựng bảng & Gộp ô đa tầng | Khổ A4 ngang (`Landscape`), đầy đủ 12 ca thực hành + 1 dòng tổng kết, gộp ô đúng cấu trúc tiêu đề 2 tầng | **25 điểm** |
-| **2** | Căn chỉnh 9 hướng & `Cell Margins` | Đặt đệm ô `0.2 cm`, dùng đúng `Align Center` và `Align Center Left` (không dùng phím `Enter` để đẩy chữ xuống giữa ô) | **25 điểm** |
-| **3** | Thẩm mỹ màu sắc & Đường viền | Áp dụng bảng màu xanh học thuật `#1E3A5F` / `#0284C7` độ tương phản tốt, đường viền tinh tế, khung chữ ký 3 cột `No Border` | **25 điểm** |
-| **4** | Kỹ thuật bảng nhiều trang | Bật thành công `Repeat Header Rows` cho cả 2 dòng tiêu đề sang trang 2 và tắt `Allow row to break across pages` | **25 điểm** |
-| **Tổng** | **Điểm hoàn thành TH-W02** | **Đạt yêu cầu từ 80/100 điểm** | **100 điểm** |
+| **1** | Dựng bảng & Gộp ô đa tầng | Khổ A4 ngang (`Landscape`), đầy đủ 12 ca thực hành + 1 dòng tổng kết, gộp ô đúng cấu trúc tiêu đề 2 tầng | **2.5 điểm** |
+| **2** | Căn chỉnh 9 hướng & `Cell Margins` | Đặt đệm ô `0.2 cm`, dùng đúng `Align Center` và `Align Center Left` (không dùng phím `Enter` để đẩy chữ xuống giữa ô) | **2.5 điểm** |
+| **3** | Thẩm mỹ màu sắc & Đường viền | Áp dụng bảng màu xanh học thuật `#1E3A5F` / `#0284C7` độ tương phản tốt, đường viền tinh tế, khung chữ ký 3 cột `No Border` | **2.5 điểm** |
+| **4** | Kỹ thuật bảng nhiều trang | Bật thành công `Repeat Header Rows` cho cả 2 dòng tiêu đề sang trang 2 và tắt `Allow row to break across pages` | **2.5 điểm** |
+| **Tổng** | **Điểm hoàn thành TH-W02** | **Đạt yêu cầu từ 8.0/10 điểm** | **10.0 điểm** |
 
 ---
 

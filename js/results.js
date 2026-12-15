@@ -45,52 +45,56 @@
     if (!S) return items;
 
     var practices = S.load("practices").filter(function (p) { return p.status !== "archived"; });
-    var subs = S.load("submissions");
+    var subs = S.load("submissions") || [];
     var attempts = S.load("quizAttempts") || [];
+    var seenPracticeIds = {};
 
-    // Các bài thực hành từ kho dữ liệu
-    practices.forEach(function (p) {
-      var sub = subs.find(function (x) {
-        return x.practiceId === p.id && (!session || x.studentId === session.id || x.studentName === session.name);
-      });
+    function subHref(sub, practiceId, hash) {
+      var qs = [];
+      if (sub && sub.id) qs.push("sub=" + encodeURIComponent(sub.id));
+      if (practiceId) qs.push("id=" + encodeURIComponent(practiceId));
+      return "student-submission-result.html" + (qs.length ? ("?" + qs.join("&")) : "") + (hash || "");
+    }
+
+    function pushPracticeItem(p, sub) {
       if (sub && sub.status === "graded") {
         items.push({
           code: p.id,
           category: "practice",
-          software: p.software,
-          title: p.title,
+          software: p.software || sub.software || "Thực hành",
+          title: p.title || sub.practiceTitle || p.id,
           feedback: sub.feedback || "Đạt yêu cầu bài thực hành.",
-          score: Number(sub.score),
+          score: sub.score !== null && sub.score !== undefined ? Number(sub.score) : null,
           maxScore: 10,
           status: "graded",
           statusLabel: "Đã chấm",
-          dateLabel: "Chấm " + (sub.gradedAt || sub.submittedAt),
+          dateLabel: "Chấm " + (sub.gradedAt || sub.submittedAt || "Gần đây"),
           actionLabel: "Xem nhận xét",
-          actionHref: "student-submission-result.html",
+          actionHref: subHref(sub, p.id, ""),
           actionVariant: "primary"
         });
       } else if (sub && (sub.status === "waiting" || sub.status === "resubmitted")) {
         items.push({
           code: p.id,
           category: "practice",
-          software: p.software,
-          title: p.title,
-          feedback: "Đã nộp " + sub.submittedAt + " • Đang chờ giảng viên chấm điểm.",
+          software: p.software || sub.software || "Thực hành",
+          title: p.title || sub.practiceTitle || p.id,
+          feedback: "Đã nộp " + (sub.submittedAt || "gần đây") + " • Đang chờ giảng viên chấm điểm.",
           score: null,
           maxScore: 10,
           status: "pending",
-          statusLabel: "Chờ chấm",
-          dateLabel: "Nộp " + sub.submittedAt,
+          statusLabel: sub.status === "resubmitted" ? "Đã nộp lại" : "Chờ chấm",
+          dateLabel: "Nộp " + (sub.submittedAt || "gần đây"),
           actionLabel: "Xem trạng thái",
-          actionHref: "student-submission-result.html#state-waiting",
+          actionHref: subHref(sub, p.id, "#state-waiting"),
           actionVariant: "secondary"
         });
       } else if (sub && sub.status === "rejected") {
         items.push({
           code: p.id,
           category: "practice",
-          software: p.software,
-          title: p.title,
+          software: p.software || sub.software || "Thực hành",
+          title: p.title || sub.practiceTitle || p.id,
           feedback: "Yêu cầu sửa: “" + (sub.feedback || "Kiểm tra lại định dạng trước khi nộp lại.") + "”",
           score: null,
           maxScore: 10,
@@ -105,19 +109,41 @@
         items.push({
           code: p.id,
           category: "practice",
-          software: p.software,
-          title: p.title,
-          feedback: "Chưa nộp bài • Hạn " + p.due,
+          software: p.software || "Thực hành",
+          title: p.title || p.id,
+          feedback: "Chưa nộp bài" + (p.due ? (" • Hạn " + p.due) : ""),
           score: null,
           maxScore: 10,
           status: "todo",
           statusLabel: "Chưa nộp",
-          dateLabel: "Hạn " + p.due.split("•")[0].trim(),
+          dateLabel: p.due ? ("Hạn " + p.due.split("•")[0].trim()) : "Chưa nộp",
           actionLabel: "Làm bài ngay",
           actionHref: "student-practice-do.html?id=" + encodeURIComponent(p.id),
           actionVariant: "primary"
         });
       }
+    }
+
+    // Các bài thực hành từ kho dữ liệu
+    practices.forEach(function (p) {
+      seenPracticeIds[p.id] = true;
+      var sub = subs.find(function (x) {
+        return x.practiceId === p.id && (!session || x.studentId === session.id || x.studentName === session.name);
+      });
+      pushPracticeItem(p, sub);
+    });
+
+    // Bổ sung các bài nộp thực tế thuộc giáo trình mở rộng (ví dụ TH-E01, TH-W03, TH-AI01...)
+    subs.forEach(function (sub) {
+      if (!sub || !sub.practiceId || seenPracticeIds[sub.practiceId]) return;
+      if (session && sub.studentId && sub.studentId !== session.id && sub.studentName !== session.name) return;
+      seenPracticeIds[sub.practiceId] = true;
+      pushPracticeItem({
+        id: sub.practiceId,
+        software: sub.software || "Thực hành",
+        title: sub.practiceTitle || sub.practiceId,
+        due: ""
+      }, sub);
     });
 
     // Các lần kiểm tra trắc nghiệm thực tế (hỗ trợ cả 5 chương + bài thi cuối kỳ)
@@ -912,64 +938,676 @@
     render();
   }
 
+  function parseSubmissionTimestamp(sub) {
+    if (!sub) return 0;
+    var iso = sub.submittedAtIso || sub.updatedAt || sub.createdAt;
+    if (iso) {
+      var t = Date.parse(iso);
+      if (!isNaN(t)) return t;
+    }
+    var raw = String(sub.submittedAt || "");
+    var m = raw.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})(?:[^\d]+(\d{1,2}):(\d{2}))?/);
+    if (m) {
+      var d = new Date(
+        Number(m[3]),
+        Number(m[2]) - 1,
+        Number(m[1]),
+        m[4] ? Number(m[4]) : 0,
+        m[5] ? Number(m[5]) : 0
+      );
+      if (!isNaN(d.getTime())) return d.getTime();
+    }
+    return 0;
+  }
+
+  function formatScoreDisplay(score) {
+    if (score === null || score === undefined || score === "") return "";
+    var n = Number(score);
+    if (isNaN(n)) return "";
+    return n.toFixed(1).replace(/\.0$/, "");
+  }
+
+  function formatFileSize(bytes) {
+    var n = Number(bytes);
+    if (!n || isNaN(n) || n < 0) return "";
+    if (n < 1024) return n + " B";
+    if (n < 1024 * 1024) return (n / 1024).toFixed(1).replace(/\.0$/, "") + " KB";
+    return (n / (1024 * 1024)).toFixed(2).replace(/\.?0+$/, "") + " MB";
+  }
+
+  function getAttachmentInfo(sub) {
+    if (!sub) return { name: "", sizeText: "" };
+    var name = "";
+    var size = 0;
+    if (sub.attachmentName) name = String(sub.attachmentName);
+    else if (sub.fileName) name = String(sub.fileName);
+    else if (typeof sub.attachedFile === "string") name = sub.attachedFile;
+    else if (sub.attachedFile && sub.attachedFile.name) {
+      name = String(sub.attachedFile.name);
+      size = sub.attachedFile.size || 0;
+    } else if (sub.attachment && sub.attachment.name) {
+      name = String(sub.attachment.name);
+      size = sub.attachment.size || 0;
+    }
+    if (!size) size = sub.attachmentSize || sub.fileSize || 0;
+    return {
+      name: name.trim(),
+      sizeText: formatFileSize(size)
+    };
+  }
+
+  function inferChapterId(practiceId, practiceObj) {
+    if (practiceObj && practiceObj.chapterId) return String(practiceObj.chapterId);
+    var pid = String(practiceId || "").toUpperCase();
+    if (/^TH-(OS|SYS|HW|CLI)/.test(pid)) return "ch2";
+    if (/^TH-(NET|WEB|CLD|DNS|IP)/.test(pid)) return "ch3";
+    if (/^TH-(SEC|AT|BM|PHI)/.test(pid)) return "ch4";
+    if (/^TH-(ALG|TT|PY|FL|SCR)/.test(pid)) return "ch5";
+    var chMatch = String((practiceObj && practiceObj.chapter) || "").match(/Chương\s*(\d)/i);
+    if (chMatch) return "ch" + chMatch[1];
+    return "ch1";
+  }
+
+  function isOwnSubmission(sub, session) {
+    if (!sub) return false;
+    if (!session) return true;
+    if (session.id && sub.studentId && sub.studentId === session.id) return true;
+    if (session.name && sub.studentName && sub.studentName === session.name) return true;
+    return false;
+  }
+
+  function pickNewestSubmission(list) {
+    if (!list || !list.length) return null;
+    var best = list[0];
+    var bestTs = parseSubmissionTimestamp(best);
+    var bestIdx = 0;
+    for (var i = 1; i < list.length; i++) {
+      var ts = parseSubmissionTimestamp(list[i]);
+      if (ts > bestTs) {
+        best = list[i];
+        bestTs = ts;
+        bestIdx = i;
+      } else if (ts === bestTs && i < bestIdx) {
+        best = list[i];
+        bestIdx = i;
+      }
+    }
+    return best;
+  }
+
+  function resolveActiveSubmission(subs, session, reqSubId, reqPracticeId) {
+    var list = Array.isArray(subs) ? subs.filter(Boolean) : [];
+    if (!list.length) return null;
+
+    // 1. Khớp chính xác ?sub=
+    if (reqSubId) {
+      var qSub = reqSubId.trim().toLowerCase();
+      var bySub = list.find(function (x) {
+        return String(x.id || "").trim().toLowerCase() === qSub;
+      });
+      if (bySub) return bySub;
+    }
+
+    // 2. Khớp ?id= (mã bài thực hành) — ưu tiên bài nộp của sinh viên hiện tại
+    if (reqPracticeId) {
+      var qPid = reqPracticeId.trim().toLowerCase();
+      var ownByPid = list.filter(function (x) {
+        return String(x.practiceId || "").trim().toLowerCase() === qPid && isOwnSubmission(x, session);
+      });
+      if (ownByPid.length) return pickNewestSubmission(ownByPid);
+
+      var anyByPid = list.filter(function (x) {
+        return String(x.practiceId || "").trim().toLowerCase() === qPid;
+      });
+      if (anyByPid.length) return pickNewestSubmission(anyByPid);
+      // Nếu ?id= được chỉ định nhưng chưa có bản ghi nộp nào cho mã đó, không rơi nhầm về bài khác
+      return null;
+    }
+
+    // 3. Bài nộp mới nhất của sinh viên hiện tại
+    var ownList = list.filter(function (x) { return isOwnSubmission(x, session); });
+    if (ownList.length) return pickNewestSubmission(ownList);
+
+    // 4. Fallback bản ghi mới nhất trong kho
+    return pickNewestSubmission(list);
+  }
+
   function initSubmissionDetail() {
-    var dlBtn = document.getElementById("btn-download-submission");
+    var titleEl = document.getElementById("subres-title");
+    var heroEl = document.querySelector(".result-hero");
+    if (!titleEl && !heroEl) return;
+
     var S = window.THPStore;
     var session = window.THPAuth ? window.THPAuth.getSession() : null;
-    var sub = null;
+    var params = new URLSearchParams(window.location.search);
+    var reqSubId = params.get("sub") || "";
+    var reqPracticeId = params.get("id") || "";
 
-    if (S) {
-      var subs = S.load("submissions");
-      sub = subs.find(function (x) {
-        return x.practiceId === "TH-W02" && (!session || x.studentId === session.id || x.studentName === session.name);
-      }) || subs[0];
+    var dlBtn = document.getElementById("btn-download-submission");
+    var activeSub = null;
+    var activePractice = null;
+    var curriculumPractices = [];
 
-      if (sub) {
-        var scoreVal = document.querySelector(".result-hero__score-value");
-        var scoreLbl = document.querySelector(".result-hero__score-label");
-        var heroSub = document.querySelector(".result-hero__sub");
-        var quoteEl = document.querySelector(".feedback-quote");
-        if (scoreVal && sub.score !== null) scoreVal.textContent = Number(sub.score).toFixed(1).replace(/\.0$/, "") + "/10";
-        if (scoreLbl && sub.score !== null) scoreLbl.textContent = Number(sub.score) >= 5 ? "Đạt yêu cầu" : "Cần cải thiện";
-        if (heroSub && sub.gradedAt) heroSub.textContent = "Giảng viên " + (sub.grader || "Trần Thu Hà") + " đã chấm lúc " + sub.gradedAt + ".";
-        if (quoteEl && sub.feedback) quoteEl.textContent = "“" + sub.feedback + "”";
+    function findPracticeMeta(practiceId) {
+      if (!practiceId) return null;
+      var q = String(practiceId).trim().toLowerCase();
+      var hit = curriculumPractices.find(function (p) {
+        return p && String(p.id || "").trim().toLowerCase() === q;
+      });
+      if (hit) return hit;
+      var storePractices = S ? (S.load("practices") || []) : [];
+      return storePractices.find(function (p) {
+        return p && String(p.id || "").trim().toLowerCase() === q;
+      }) || null;
+    }
+
+    function findNextPractice(currentId, chapterId) {
+      var pool = curriculumPractices.length
+        ? curriculumPractices
+        : (S ? (S.load("practices") || []).filter(function (p) { return p.status !== "archived"; }) : []);
+      if (!pool.length) return null;
+      var sameCh = pool.filter(function (p) {
+        return inferChapterId(p.id, p) === chapterId;
+      });
+      var list = sameCh.length ? sameCh : pool;
+      var idx = list.findIndex(function (p) {
+        return String(p.id || "").toLowerCase() === String(currentId || "").toLowerCase();
+      });
+      if (idx >= 0 && idx < list.length - 1) return list[idx + 1];
+      return null;
+    }
+
+    function buildQueryString(sub, practiceId) {
+      var parts = [];
+      if (sub && sub.id) parts.push("sub=" + encodeURIComponent(sub.id));
+      if (practiceId) parts.push("id=" + encodeURIComponent(practiceId));
+      return parts.length ? ("?" + parts.join("&")) : "";
+    }
+
+    function syncChapterMilestones() {
+      if (!S) return;
+      var slots = document.querySelectorAll(".badge-shelf .badge-slot");
+      if (!slots.length) return;
+      var chIds = ["ch1", "ch2", "ch3", "ch4", "ch5"];
+      var prevPassed = true;
+      chIds.forEach(function (chId, idx) {
+        var slot = slots[idx];
+        if (!slot) return;
+        var passed = typeof S.hasPassedChapter === "function"
+          ? S.hasPassedChapter(chId)
+          : (chId === "ch1" && typeof S.hasPassedChapter1 === "function" && S.hasPassedChapter1());
+        var b = slot.querySelector(".badge");
+        if (passed) {
+          slot.classList.add("badge-slot--unlocked");
+          if (b) { b.className = "badge badge--success"; b.textContent = "ĐÃ ĐẠT"; }
+        } else if (prevPassed) {
+          slot.classList.add("badge-slot--unlocked");
+          if (b) { b.className = "badge badge--warning"; b.textContent = idx === 0 ? "SẴN SÀNG" : "ĐANG MỞ"; }
+        } else {
+          slot.classList.remove("badge-slot--unlocked");
+          if (b) { b.className = "badge badge--neutral"; b.textContent = "KHÓA"; }
+        }
+        prevPassed = passed;
+      });
+    }
+
+    function renderRubric(sub, practiceObj, stepsDone, stepsTotal) {
+      var rubricHost = document.getElementById("subres-rubric-list");
+      if (!rubricHost) return;
+
+      var isGraded = sub && sub.status === "graded" && sub.score !== null && sub.score !== undefined && sub.score !== "";
+      var scoreNum = isGraded ? Number(sub.score) : null;
+      var rubricItems = (practiceObj && Array.isArray(practiceObj.rubric) && practiceObj.rubric.length)
+        ? practiceObj.rubric
+        : [];
+
+      if (rubricItems.length) {
+        var totalMax = rubricItems.reduce(function (acc, r) { return acc + (Number(r.points) || 0); }, 0) || 10;
+        var ratio = isGraded ? Math.max(0, Math.min(1, scoreNum / 10)) : 0;
+        var colors = ["sky", "teal", "blue", "purple"];
+
+        rubricHost.innerHTML = rubricItems.map(function (r, idx) {
+          var maxPts = Number(r.points) || Math.round((totalMax / rubricItems.length) * 10) / 10;
+          var color = colors[idx % colors.length];
+          if (isGraded) {
+            var earned = Math.round(maxPts * ratio * 10) / 10;
+            var pct = Math.round(ratio * 100);
+            return (
+              '<div class="prog-row">' +
+                '<div class="prog-row__head">' +
+                  "<span>" + esc(r.criterion) + " (" + esc(maxPts) + " điểm)</span>" +
+                  '<span class="prog-row__value value--' + color + '">' + pct + "% • " + earned.toFixed(1).replace(/\.0$/, "") + "/" + esc(maxPts) + "</span>" +
+                "</div>" +
+                '<div class="prog-row__track"><span class="prog-row__fill prog-row__fill--' + color + '" style="width: ' + pct + '%;"></span></div>' +
+              "</div>"
+            );
+          }
+          var stepPct = stepsTotal ? Math.round((stepsDone / stepsTotal) * 100) : 0;
+          return (
+            '<div class="prog-row">' +
+              '<div class="prog-row__head">' +
+                "<span>" + esc(r.criterion) + " (" + esc(maxPts) + " điểm)</span>" +
+                '<span class="prog-row__value text-secondary">' + (sub && sub.status === "rejected" ? "Cần rà soát" : "Chờ giảng viên chấm") + "</span>" +
+              "</div>" +
+              '<div class="prog-row__track"><span class="prog-row__fill prog-row__fill--' + color + '" style="width: ' + (sub ? Math.round(stepPct * 0.35) : 0) + '%; opacity: 0.45;"></span></div>' +
+            "</div>"
+          );
+        }).join("");
+        return;
       }
 
-      if (S.hasPassedChapter1()) {
-        var slots = document.querySelectorAll(".badge-shelf .badge-slot");
-        if (slots[0]) {
-          var b0 = slots[0].querySelector(".badge");
-          if (b0) { b0.className = "badge badge--success"; b0.textContent = "ĐÃ ĐẠT"; }
-        }
-        if (slots[1]) {
-          slots[1].classList.add("badge-slot--unlocked");
-          var b1 = slots[1].querySelector(".badge");
-          if (b1) { b1.className = "badge badge--info"; b1.textContent = "ĐANG MỞ"; }
+      var pctSteps = stepsTotal ? Math.round((stepsDone / stepsTotal) * 100) : 0;
+      var scorePct = isGraded ? Math.max(0, Math.min(100, Math.round(scoreNum * 10))) : 0;
+      rubricHost.innerHTML =
+        '<div class="prog-row">' +
+          '<div class="prog-row__head">' +
+            "<span>Tiến độ hoàn thành các bước thực hành</span>" +
+            '<span class="prog-row__value value--sky">' + pctSteps + "% • " + stepsDone + "/" + stepsTotal + " bước</span>" +
+          "</div>" +
+          '<div class="prog-row__track"><span class="prog-row__fill prog-row__fill--sky" style="width: ' + pctSteps + '%;"></span></div>' +
+        "</div>" +
+        '<div class="prog-row">' +
+          '<div class="prog-row__head">' +
+            "<span>Đánh giá tổng hợp của giảng viên</span>" +
+            '<span class="prog-row__value ' + (isGraded ? "value--teal" : "text-secondary") + '">' + (isGraded ? (scorePct + "% • " + formatScoreDisplay(scoreNum) + "/10") : (sub && sub.status === "rejected" ? "Cần sửa & nộp lại" : "Đang chờ chấm")) + "</span>" +
+          "</div>" +
+          '<div class="prog-row__track"><span class="prog-row__fill prog-row__fill--teal" style="width: ' + scorePct + '%;"></span></div>' +
+        "</div>";
+    }
+
+    function renderTimeline(sub, practiceId, stepsDone, stepsTotal, attachInfo) {
+      var tl = document.getElementById("subres-timeline");
+      if (!tl) return;
+
+      if (!sub) {
+        tl.innerHTML =
+          '<div class="timeline__item">' +
+            '<span class="timeline__num" aria-hidden="true">01</span>' +
+            '<div><p class="timeline__title">Chưa có lịch sử nộp bài</p><p class="timeline__meta">Hoàn thành các bước thực hành và gửi bài cho giảng viên.</p></div>' +
+          "</div>";
+        return;
+      }
+
+      var status = sub.status || "waiting";
+      var grader = sub.grader || "Trần Thu Hà";
+      var scoreStr = formatScoreDisplay(sub.score);
+      var subMeta = (sub.submittedAt || "Vừa nộp") + (attachInfo.name ? (" • Tệp: " + attachInfo.name) : "");
+
+      var step1 =
+        '<div class="timeline__item timeline__item--done">' +
+          '<span class="timeline__num" aria-hidden="true">01</span>' +
+          '<div>' +
+            '<p class="timeline__title">' + (status === "resubmitted" ? "Đã nộp lại bài" : "Đã nộp bài") + " (" + stepsDone + "/" + stepsTotal + " bước)</p>" +
+            '<p class="timeline__meta">' + esc(subMeta) + "</p>" +
+          "</div>" +
+        "</div>";
+
+      var step2 = "";
+      var step3 = "";
+      if (status === "graded") {
+        step2 =
+          '<div class="timeline__item timeline__item--done">' +
+            '<span class="timeline__num" aria-hidden="true">02</span>' +
+            '<div>' +
+              '<p class="timeline__title">Giảng viên ' + esc(grader) + " đã chấm bài</p>" +
+              '<p class="timeline__meta">' + esc(sub.gradedAt || sub.submittedAt || "Đã hoàn tất") + "</p>" +
+            "</div>" +
+          "</div>";
+        step3 =
+          '<div class="timeline__item timeline__item--done">' +
+            '<span class="timeline__num" aria-hidden="true">03</span>' +
+            '<div>' +
+              '<p class="timeline__title">Đã chấm • ' + esc(scoreStr ? (scoreStr + "/10") : "Hoàn thành") + "</p>" +
+              '<p class="timeline__meta">' + esc(sub.gradedAt || "Đã công bố điểm") + "</p>" +
+            "</div>" +
+          "</div>";
+      } else if (status === "rejected") {
+        step2 =
+          '<div class="timeline__item timeline__item--done">' +
+            '<span class="timeline__num" aria-hidden="true">02</span>' +
+            '<div>' +
+              '<p class="timeline__title">Giảng viên ' + esc(grader) + " yêu cầu chỉnh sửa</p>" +
+              '<p class="timeline__meta">' + esc(sub.gradedAt || "Đã gửi nhận xét") + "</p>" +
+            "</div>" +
+          "</div>";
+        step3 =
+          '<div class="timeline__item">' +
+            '<span class="timeline__num" aria-hidden="true">03</span>' +
+            '<div>' +
+              '<p class="timeline__title">Chờ sinh viên sửa &amp; nộp lại</p>' +
+              '<p class="timeline__meta">Mở lại bài ' + esc(practiceId) + " để hoàn thiện</p>" +
+            "</div>" +
+          "</div>";
+      } else {
+        step2 =
+          '<div class="timeline__item">' +
+            '<span class="timeline__num" aria-hidden="true">02</span>' +
+            '<div>' +
+              '<p class="timeline__title">Đang chờ giảng viên tiếp nhận</p>' +
+              '<p class="timeline__meta">Phản hồi dự kiến trong 48 giờ</p>' +
+            "</div>" +
+          "</div>";
+        step3 =
+          '<div class="timeline__item">' +
+            '<span class="timeline__num" aria-hidden="true">03</span>' +
+            '<div>' +
+              '<p class="timeline__title">Công bố điểm &amp; nhận xét</p>' +
+              '<p class="timeline__meta">Chưa có điểm</p>' +
+            "</div>" +
+          "</div>";
+      }
+
+      tl.innerHTML = step1 + step2 + step3;
+    }
+
+    function renderAll() {
+      var subs = S ? (S.load("submissions") || []) : [];
+      activeSub = resolveActiveSubmission(subs, session, reqSubId, reqPracticeId);
+      var practiceId = (activeSub && activeSub.practiceId) || reqPracticeId || "";
+      activePractice = findPracticeMeta(practiceId);
+
+      var displayCode = practiceId || (activePractice && activePractice.id) || "TH";
+      var displayTitle = (activeSub && activeSub.practiceTitle)
+        || (activePractice && activePractice.title)
+        || (practiceId ? ("Bài thực hành " + practiceId) : "Chưa có bài nộp thực hành");
+      var displaySoftware = (activeSub && activeSub.software)
+        || (activePractice && activePractice.software)
+        || "Thực hành";
+      var studentName = (activeSub && activeSub.studentName)
+        || (session && session.name)
+        || "Sinh viên";
+      var grader = (activeSub && activeSub.grader) || "Trần Thu Hà";
+      var subId = (activeSub && activeSub.id) || "Chưa tạo mã";
+      var submittedAt = (activeSub && activeSub.submittedAt) || "Chưa nộp";
+      var stepsTotal = (activeSub && Number(activeSub.stepsTotal))
+        || (activePractice && Array.isArray(activePractice.steps) ? activePractice.steps.length : 0);
+      var stepsDone = activeSub && activeSub.stepsDone !== undefined && activeSub.stepsDone !== null
+        ? Number(activeSub.stepsDone)
+        : 0;
+      var attachInfo = getAttachmentInfo(activeSub);
+      var status = activeSub ? (activeSub.status || "waiting") : "none";
+      var scoreStr = activeSub ? formatScoreDisplay(activeSub.score) : "";
+      var chId = inferChapterId(displayCode, activePractice);
+      var chNum = chId.replace(/\D/g, "") || "1";
+      var qs = buildQueryString(activeSub, displayCode);
+
+      // 1. Tiêu đề trang, topbar, breadcrumb, header
+      document.title = "Kết quả " + displayCode + " • " + displayTitle + " • TinHocPortal";
+      var railEl = document.getElementById("subres-topbar-rail");
+      if (railEl) railEl.textContent = "CHƯƠNG " + chNum + "/5 • KẾT QUẢ " + displayCode;
+
+      var bcCode = document.getElementById("subres-breadcrumb-code");
+      if (bcCode) bcCode.textContent = displayCode;
+
+      if (titleEl) titleEl.textContent = displayTitle;
+
+      var metaEl = document.getElementById("subres-meta");
+      if (metaEl) {
+        metaEl.textContent = activeSub
+          ? (displayCode + " • " + subId + " • Nộp lúc " + submittedAt + " • " + stepsDone + "/" + stepsTotal + " bước")
+          : (displayCode + " • Chưa có bản ghi bài nộp trên hệ thống");
+      }
+
+      var attachRow = document.getElementById("subres-attachment-row");
+      if (attachRow) {
+        if (attachInfo.name) {
+          attachRow.hidden = false;
+          attachRow.innerHTML =
+            'Tệp đính kèm: <strong>' + esc(attachInfo.name) + "</strong>" +
+            (attachInfo.sizeText ? (" (" + esc(attachInfo.sizeText) + ")") : "");
+        } else {
+          attachRow.hidden = true;
+          attachRow.textContent = "";
         }
       }
+
+      // 2. Hero trạng thái + điểm số
+      var statusBadge = document.getElementById("subres-status-badge");
+      var heroTitle = document.getElementById("subres-hero-title");
+      var heroSub = document.getElementById("subres-hero-sub");
+      var scoreVal = document.getElementById("subres-score-value");
+      var scoreLbl = document.getElementById("subres-score-label");
+
+      if (status === "graded") {
+        if (statusBadge) { statusBadge.className = "badge badge--success"; statusBadge.textContent = "ĐÃ CHẤM"; }
+        if (heroTitle) heroTitle.textContent = "Bài làm đã được chấm";
+        if (heroSub) heroSub.textContent = "Giảng viên " + grader + " đã chấm" + (activeSub.gradedAt ? (" lúc " + activeSub.gradedAt) : "") + ".";
+        if (scoreVal) scoreVal.textContent = scoreStr ? (scoreStr + "/10") : "—";
+        if (scoreLbl) scoreLbl.textContent = scoreStr ? (Number(activeSub.score) >= 5 ? "Đạt yêu cầu" : "Cần cải thiện") : "Đã chấm";
+      } else if (status === "rejected") {
+        if (statusBadge) { statusBadge.className = "badge badge--error"; statusBadge.textContent = "CẦN SỬA"; }
+        if (heroTitle) heroTitle.textContent = "Giảng viên yêu cầu sửa và nộp lại";
+        if (heroSub) heroSub.textContent = "Phản hồi từ giảng viên " + grader + (activeSub.gradedAt ? (" lúc " + activeSub.gradedAt) : "") + ". Hãy chỉnh sửa và nộp lại bài " + displayCode + ".";
+        if (scoreVal) scoreVal.textContent = "—";
+        if (scoreLbl) scoreLbl.textContent = "Cần sửa bài";
+      } else if (status === "waiting" || status === "resubmitted") {
+        if (statusBadge) { statusBadge.className = "badge badge--warning"; statusBadge.textContent = status === "resubmitted" ? "ĐÃ NỘP LẠI • CHỜ CHẤM" : "CHỜ CHẤM"; }
+        if (heroTitle) heroTitle.textContent = "Bài làm đang chờ giảng viên chấm";
+        if (heroSub) heroSub.textContent = "Đã nộp lúc " + submittedAt + " (" + stepsDone + "/" + stepsTotal + " bước). Giảng viên sẽ phản hồi trong 48 giờ.";
+        if (scoreVal) scoreVal.textContent = "—";
+        if (scoreLbl) scoreLbl.textContent = "Chờ chấm điểm";
+      } else {
+        if (statusBadge) { statusBadge.className = "badge badge--neutral"; statusBadge.textContent = "CHƯA NỘP"; }
+        if (heroTitle) heroTitle.textContent = "Chưa có bài nộp nào được ghi nhận";
+        if (heroSub) heroSub.textContent = "Hãy mở phòng thực hành " + displayCode + ", hoàn thành các bước và nhấn Xác nhận nộp bài.";
+        if (scoreVal) scoreVal.textContent = "—";
+        if (scoreLbl) scoreLbl.textContent = "Chưa nộp bài";
+      }
+
+      // 3. Nhận xét & tiêu chí chấm & timeline
+      var quoteEl = document.getElementById("subres-feedback-quote");
+      if (quoteEl) {
+        if (activeSub && activeSub.feedback) {
+          quoteEl.textContent = "“" + activeSub.feedback + "”";
+        } else if (status === "waiting" || status === "resubmitted") {
+          quoteEl.textContent = "Bài làm " + displayCode + " đã được gửi thành công và đang chờ giảng viên đánh giá. Nhận xét chi tiết sẽ hiển thị ngay khi có điểm.";
+        } else if (status === "rejected") {
+          quoteEl.textContent = "Giảng viên yêu cầu bạn kiểm tra lại các bước thực hiện của bài " + displayCode + " và nộp lại bản hoàn chỉnh.";
+        } else if (status === "graded") {
+          quoteEl.textContent = "Bài làm đạt yêu cầu bài thực hành.";
+        } else {
+          quoteEl.textContent = "Chưa có nhận xét nào cho bài thực hành này.";
+        }
+      }
+
+      renderRubric(activeSub, activePractice, stepsDone, stepsTotal);
+      renderTimeline(activeSub, displayCode, stepsDone, stepsTotal, attachInfo);
+
+      // 4. Liên kết hành động & chuyển trạng thái (giữ nguyên ?sub=&id=)
+      var nextBtn = document.getElementById("subres-next-btn");
+      if (nextBtn) {
+        if (status === "rejected") {
+          nextBtn.textContent = "Sửa & nộp lại " + displayCode;
+          nextBtn.setAttribute("href", "student-practice-do.html?id=" + encodeURIComponent(displayCode));
+        } else if (!activeSub && practiceId) {
+          nextBtn.textContent = "Làm bài " + displayCode;
+          nextBtn.setAttribute("href", "student-practice-do.html?id=" + encodeURIComponent(displayCode));
+        } else {
+          var nextPrac = findNextPractice(displayCode, chId);
+          if (nextPrac) {
+            nextBtn.textContent = "Làm bài tiếp (" + nextPrac.id + ")";
+            nextBtn.setAttribute("href", "student-practice-do.html?id=" + encodeURIComponent(nextPrac.id));
+          } else {
+            nextBtn.textContent = "Mở lại phòng thực hành";
+            nextBtn.setAttribute("href", "student-practice-do.html?id=" + encodeURIComponent(displayCode));
+          }
+        }
+      }
+
+      var quizBtn = document.getElementById("subres-quiz-btn");
+      if (quizBtn) {
+        quizBtn.textContent = "Làm kiểm tra chương " + chNum;
+        quizBtn.setAttribute("href", "student-quiz.html?quiz=quiz-" + encodeURIComponent(chId));
+      }
+
+      var waitLink = document.querySelector('[data-state-link="waiting"]');
+      var rejLink = document.querySelector('[data-state-link="rejected"]');
+      var waitBack = document.getElementById("waiting-back-link");
+      var rejBack = document.getElementById("rejected-back-link");
+      if (waitLink) waitLink.setAttribute("href", qs + "#state-waiting");
+      if (rejLink) rejLink.setAttribute("href", qs + "#state-rejected");
+      if (waitBack) waitBack.setAttribute("href", qs || "#");
+      if (rejBack) rejBack.setAttribute("href", qs || "#");
+
+      // 5. Cập nhật động #state-waiting
+      var wSub = document.getElementById("waiting-sub");
+      var wBadge = document.getElementById("waiting-badge");
+      var wTitle = document.getElementById("waiting-panel-title");
+      var wBody = document.getElementById("waiting-body");
+      var wAttach = document.getElementById("waiting-attachment");
+      var wAlertTitle = document.getElementById("waiting-alert-title");
+      var wAlertDesc = document.getElementById("waiting-alert-desc");
+
+      if (wSub) wSub.textContent = displayCode + " • " + displayTitle;
+      if (wBadge) {
+        if (status === "graded") { wBadge.className = "badge badge--success"; wBadge.textContent = "ĐÃ CHẤM"; }
+        else if (status === "rejected") { wBadge.className = "badge badge--error"; wBadge.textContent = "CẦN SỬA"; }
+        else if (status === "resubmitted") { wBadge.className = "badge badge--warning"; wBadge.textContent = "ĐÃ NỘP LẠI • CHỜ CHẤM"; }
+        else if (status === "none") { wBadge.className = "badge badge--neutral"; wBadge.textContent = "CHƯA NỘP"; }
+        else { wBadge.className = "badge badge--warning"; wBadge.textContent = "CHỜ CHẤM"; }
+      }
+      if (wAlertTitle) {
+        wAlertTitle.textContent = status === "graded"
+          ? "Bài nộp đã được chấm điểm"
+          : status === "rejected"
+            ? "Bài nộp đang có yêu cầu chỉnh sửa"
+            : status === "none"
+              ? "Chưa tìm thấy bản ghi nộp bài"
+              : "Nộp bài thành công";
+      }
+      if (wAlertDesc) {
+        wAlertDesc.textContent = status === "graded"
+          ? ("Điểm số: " + (scoreStr ? scoreStr + "/10" : "Đã chấm") + ". Xem chi tiết nhận xét bên dưới.")
+          : status === "none"
+            ? ("Hãy quay lại phòng thực hành để hoàn tất và nộp bài " + displayCode + ".")
+            : "Bài làm đã được lưu trên hệ thống. Bạn có thể rời trang.";
+      }
+      if (wTitle) {
+        wTitle.textContent = status === "graded"
+          ? ("Giảng viên " + grader + " đã hoàn tất chấm bài")
+          : status === "rejected"
+            ? ("Giảng viên " + grader + " yêu cầu điều chỉnh bài làm")
+            : "Giảng viên sẽ phản hồi trong 48 giờ";
+      }
+      if (wBody) {
+        if (activeSub) {
+          var scoreNote = status === "graded"
+            ? ("Điểm: " + (scoreStr ? scoreStr + "/10" : "Đã chấm"))
+            : status === "rejected"
+              ? "Trạng thái: Cần sửa & nộp lại"
+              : "Chưa có điểm";
+          var lines = [
+            "Mã bài nộp: " + subId,
+            "Bài thực hành: " + displayCode + " (" + displaySoftware + ")",
+            "Đã nộp: " + submittedAt,
+            stepsDone + "/" + stepsTotal + " bước đã gửi • " + scoreNote
+          ];
+          if (attachInfo.name) {
+            lines.push("Tệp đính kèm: " + attachInfo.name + (attachInfo.sizeText ? (" (" + attachInfo.sizeText + ")") : ""));
+          }
+          wBody.textContent = lines.join("\n");
+        } else {
+          wBody.textContent = "Chưa có dữ liệu nộp bài cho " + displayCode + ".";
+        }
+      }
+      if (wAttach) {
+        if (attachInfo.name) {
+          wAttach.hidden = false;
+          wAttach.textContent = "Tệp đính kèm đã ghi nhận: " + attachInfo.name + (attachInfo.sizeText ? (" (" + attachInfo.sizeText + ")") : "");
+        } else {
+          wAttach.hidden = true;
+          wAttach.textContent = "";
+        }
+      }
+
+      // 6. Cập nhật động #state-rejected
+      var rSub = document.getElementById("rejected-sub");
+      var rBadge = document.getElementById("rejected-badge");
+      var rFeedback = document.getElementById("rejected-feedback");
+      var rChecklist = document.getElementById("rejected-checklist");
+      var rRedoBtn = document.getElementById("rejected-redo-btn");
+
+      if (rSub) rSub.textContent = displayCode + " • " + displayTitle + " • " + studentName;
+      if (rBadge) {
+        rBadge.className = "badge " + (status === "rejected" ? "badge--error" : "badge--warning");
+        rBadge.textContent = "CẦN SỬA";
+      }
+      if (rFeedback) {
+        var fbText = (activeSub && activeSub.feedback)
+          ? activeSub.feedback
+          : ("Vui lòng rà soát lại yêu cầu đề bài " + displayCode + " và hoàn thiện đầy đủ các bước thực hành trước khi nộp lại.");
+        rFeedback.textContent = "Nhận xét từ " + grader + ":\n“" + fbText + "”";
+      }
+      if (rChecklist) {
+        var steps = (activePractice && Array.isArray(activePractice.steps) && activePractice.steps.length)
+          ? activePractice.steps
+          : [];
+        if (steps.length) {
+          var stepLines = ["Các bước cần rà soát lại:"];
+          steps.slice(0, 5).forEach(function (st, idx) {
+            var txt = typeof st === "string" ? st : (st.instruction || st.text || st.actionType || ("Bước " + (idx + 1)));
+            stepLines.push((idx + 1) + ". " + txt);
+          });
+          rChecklist.textContent = stepLines.join("\n");
+        } else {
+          rChecklist.textContent = "Việc cần làm:\n1. Mở lại bài thực hành " + displayCode + " và kiểm tra từng bước.\n2. Đối chiếu với tiêu chí chấm điểm của bài.\n3. Lưu tiến độ và xác nhận nộp lại bài.";
+        }
+      }
+      if (rRedoBtn) {
+        rRedoBtn.setAttribute("href", "student-practice-do.html?id=" + encodeURIComponent(displayCode));
+      }
+
+      syncChapterMilestones();
     }
 
     if (dlBtn) {
       dlBtn.addEventListener("click", function (e) {
         e.preventDefault();
+        var sub = activeSub;
+        var pid = (sub && sub.practiceId) || reqPracticeId || "TH";
+        var sid = (sub && sub.id) || "CHUA-NOP";
+        var attach = getAttachmentInfo(sub);
+        var statusLabel = !sub ? "Chưa nộp"
+          : sub.status === "graded" ? "Đã chấm"
+          : sub.status === "rejected" ? "Cần sửa"
+          : sub.status === "resubmitted" ? "Đã nộp lại (Chờ chấm)"
+          : "Chờ chấm";
         var content =
-          "TinHocPortal — Bài nộp thực hành " + (sub ? sub.practiceId : "TH-W02") + "\n" +
-          "Mã bài nộp: " + (sub ? sub.id : "SUB-023") + "\n" +
-          "Sinh viên: " + (sub ? sub.studentName : "Nguyễn Minh An") + "\n" +
-          "Điểm: " + (sub && sub.score !== null ? sub.score + "/10" : "Chờ chấm") + "\n" +
+          "TinHocPortal — Biên nhận bài nộp thực hành " + pid + "\n" +
+          "Tên bài: " + ((sub && sub.practiceTitle) || (activePractice && activePractice.title) || pid) + "\n" +
+          "Mã bài nộp: " + sid + "\n" +
+          "Sinh viên: " + ((sub && sub.studentName) || (session && session.name) || "Sinh viên") + "\n" +
+          "Thời gian nộp: " + ((sub && sub.submittedAt) || "Chưa nộp") + "\n" +
+          "Tiến độ bước: " + (sub ? (sub.stepsDone + "/" + sub.stepsTotal) : "0/0") + "\n" +
+          (attach.name ? ("Tệp đính kèm: " + attach.name + (attach.sizeText ? (" (" + attach.sizeText + ")") : "") + "\n") : "") +
+          "Trạng thái: " + statusLabel + "\n" +
+          "Điểm: " + (sub && sub.score !== null && sub.score !== undefined ? (formatScoreDisplay(sub.score) + "/10") : "Chưa có điểm") + "\n" +
           "Nhận xét: " + (sub && sub.feedback ? sub.feedback : "Đang chờ phản hồi.") + "\n";
         var blob = new Blob([content], { type: "text/plain;charset=utf-8" });
         var url = URL.createObjectURL(blob);
         var a = document.createElement("a");
         a.href = url;
-        a.download = (sub ? sub.practiceId + "-" + sub.id : "TH-W02-SUB-023") + ".txt";
+        a.download = pid + "-" + sid + ".txt";
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
         setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-        if (S) S.toast("Đang tải bài nộp", "Tệp " + a.download + " đã được tạo.");
+        if (S) S.toast("Đang tải biên nhận", "Tệp " + a.download + " đã được tạo.");
       });
     }
+
+    renderAll();
+
+    function loadCurr() {
+      if (S && typeof S.loadCurriculumForMode === "function") {
+        S.loadCurriculumForMode(getMode()).then(function (curr) {
+          curriculumPractices = (curr && Array.isArray(curr.practices)) ? curr.practices : [];
+          renderAll();
+        });
+      }
+    }
+    loadCurr();
+    window.addEventListener("thp:modechange", loadCurr);
   }
 
   document.addEventListener("DOMContentLoaded", function () {

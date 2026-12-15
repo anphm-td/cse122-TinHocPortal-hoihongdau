@@ -1,0 +1,75 @@
+{
+  "TH-W04": [
+    {
+      "name": "Danh sách 10 sinh viên nguồn Mail Merge (.csv)",
+      "file": "TH-W04_DanhSach_SinhVien.csv",
+      "desc": "Bảng nguồn UTF-8 gồm 10 sinh viên (Ho_Ten, MSSV, Lop, Phong_Thi, Ngay_Bao_Ve, Gioi_Tinh, Kinh_Phi_Ho_Tro, Vi_Tri_Ghe) sẵn sàng trộn thư Word."
+    }
+  ],
+  "TH-W05": [
+    {
+      "name": "Văn bản thỏa thuận phiên bản gốc v1 (.txt)",
+      "file": "TH-W05_BaoCao_v1.txt",
+      "desc": "Bản dự thảo gốc gửi đối tác (Điều 1–3) để đối chiếu bằng Word Compare & Track Changes."
+    },
+    {
+      "name": "Văn bản thỏa thuận phiên bản đối tác sửa v2 (.txt)",
+      "file": "TH-W05_BaoCao_v2.txt",
+      "desc": "Bản đối tác chỉnh sửa ngầm 3 điều khoản (thời hạn thanh toán, tỷ lệ phạt, bảo hành) không bật Track Changes."
+    }
+  ],
+  "TH-E01": [
+    {
+      "name": "Bảng điểm mẫu 10 sinh viên (.csv)",
+      "file": "TH-E01_BangDiem_Mau.csv",
+      "desc": "Dữ liệu 10 sinh viên với 3 cột điểm thành phần QT, GK, CK (gồm trường hợp điểm liệt < 4.0) để thực hành ROUND, IF/AND/MIN và COUNTIF."
+    }
+  ],
+  "TH-E02": [
+    {
+      "name": "Dữ liệu doanh thu 16 chuyến / khu vực (.csv)",
+      "file": "TH-E02_DoanhThu_Mau.csv",
+      "desc": "Dữ liệu 16 bản ghi theo 4 quý với mã chuẩn 2 ký tự (NT, CD, PQ, CL, LY) để thực hành VLOOKUP, Pivot Table và Combo Chart."
+    }
+  ],
+  "TH-E03": [
+    {
+      "name": "Bảng đơn hàng bẩn & danh mục mã sản phẩm (.csv)",
+      "file": "TH-E03_DonHang_Mau.csv",
+      "desc": "14 dòng đơn hàng chứa trùng lặp, khoảng trắng thừa, chuỗi dính đơn vị VNĐ kèm bảng tra 5 mã sản phẩm chuẩn để thực hành làm sạch và XLOOKUP/INDEX-MATCH."
+    }
+  ],
+  "TH-E04": [
+    {
+      "name": "Dữ liệu chi nhánh Quý 1 — bản bẩn (.csv)",
+      "file": "TH-E04_ChiNhanh_Q1.csv",
+      "desc": "Tệp CSV Quý 1/2026 có khoảng trắng thừa và dòng trùng lặp để thực hành làm sạch và gộp dữ liệu Power Query."
+    },
+    {
+      "name": "Dữ liệu chi nhánh Quý 2 — kiểm thử Refresh All (.csv)",
+      "file": "TH-E04_ChiNhanh_Q2.csv",
+      "desc": "Tệp CSV Quý 2/2026 bổ sung vào thư mục nguồn để kiểm chứng tự động cập nhật Dashboard 1-click Refresh All."
+    }
+  ],
+  "TH-AI01": [
+    {
+      "name": "Bảng 5 nhân sự chứa PII cần ẩn danh (.csv)",
+      "file": "TH-AI01_NhanSu_CoPII.csv",
+      "desc": "Bảng 5 nhân sự giả lập có cột Ho_Ten, CCCD, So_DT, Doanh_So, KPI_PhanTram, Muc_Thuong để thực hành ẩn danh PII bắt buộc trước khi hỏi AI."
+    }
+  ],
+  "TH-SEC02": [
+    {
+      "name": "Mẫu email Phishing kèm Header SMTP đối chứng (.txt)",
+      "file": "TH-SEC02_Email_Mau.txt",
+      "desc": "Gồm Email #01 Phishing (Header SPF/DMARC fail, Subdomain Spoofing) và Email #02 chính thống (SPF/DKIM/DMARC pass) để giám định."
+    }
+  ],
+  "TH-SEC03": [
+    {
+      "name": "Dữ liệu nhân sự & phân loại bảo mật 4 cấp (.csv)",
+      "file": "TH-SEC03_NhanSu_AnDanh.csv",
+      "desc": "Tập dữ liệu giả lập phủ đủ 4 cấp bảo mật (Public, Internal, Confidential, Restricted/PII) để lập Redaction Log và ẩn danh trước khi dùng AI."
+    }
+  ]
+}

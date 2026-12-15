@@ -136,11 +136,11 @@ Thông tin liên hệ: Trạm Hải dương học TinHocPortal • Email: [Email
 
 | STT | Hạng mục đánh giá nghiệm thu | Yêu cầu kỹ thuật kiểm tra (mở `View → Slide Master` khi chấm) | Điểm tối đa |
 | :---: | :--- | :--- | :---: |
-| **1** | Quản trị gốc bằng `Slide Master` | Thiết lập đúng huy hiệu, màu nền, bộ Font và số trang từ Slide Master tổng; Trang bìa ẩn huy hiệu góc & số trang | **30 điểm** |
-| **2** | Tư duy thị giác & Quy tắc `1–6–6` | Đủ 8 trang khổ `16:9`, cô đọng từ khóa, cỡ chữ nội dung `>= 18 pt`, độ tương phản Nền – Chữ sắc nét dễ đọc | **25 điểm** |
-| **3** | Trực quan hóa dữ liệu (`Cards`, `SmartArt`, `Chart`) | Có đủ 3 thẻ chỉ số lớn căn thẳng hàng (Slide 2), sơ đồ SmartArt (Slide 3) và Biểu đồ đổi chữ sáng rõ nét (Slide 6) | **25 điểm** |
-| **4** | Hiệu ứng `Morph`, `Speaker Notes` & `Embed Fonts` | Chuyển động `Morph` từ Slide 4 sang Slide 5 mượt mà; có ghi chú ở ô `Notes` và đã bật nhúng Font | **20 điểm** |
-| **Tổng** | **Điểm hoàn thành nhiệm vụ TH-P01** | **Đạt yêu cầu qua trạm từ 80/100 điểm** | **100 điểm** |
+| **1** | Quản trị gốc bằng `Slide Master` | Thiết lập đúng huy hiệu, màu nền, bộ Font và số trang từ Slide Master tổng; Trang bìa ẩn huy hiệu góc & số trang | **3.0 điểm** |
+| **2** | Tư duy thị giác & Quy tắc `1–6–6` | Đủ 8 trang khổ `16:9`, cô đọng từ khóa, cỡ chữ nội dung `>= 18 pt`, độ tương phản Nền – Chữ sắc nét dễ đọc | **2.5 điểm** |
+| **3** | Trực quan hóa dữ liệu (`Cards`, `SmartArt`, `Chart`) | Có đủ 3 thẻ chỉ số lớn căn thẳng hàng (Slide 2), sơ đồ SmartArt (Slide 3) và Biểu đồ đổi chữ sáng rõ nét (Slide 6) | **2.5 điểm** |
+| **4** | Hiệu ứng `Morph`, `Speaker Notes` & `Embed Fonts` | Chuyển động `Morph` từ Slide 4 sang Slide 5 mượt mà; có ghi chú ở ô `Notes` và đã bật nhúng Font | **2.0 điểm** |
+| **Tổng** | **Điểm hoàn thành nhiệm vụ TH-P01** | **Đạt yêu cầu qua trạm từ 8.0/10 điểm** | **10.0 điểm** |
 
 ---
 

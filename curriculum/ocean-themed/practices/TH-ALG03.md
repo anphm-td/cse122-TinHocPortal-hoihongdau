@@ -74,32 +74,97 @@ def tim_mau_challenger_loi(A, x):
 
 ### Bước 1: Mô phỏng Sắp xếp chọn (`Selection Sort`) trên 7 mẫu đá (12 phút)
 
+Hoàn thiện bảng mô phỏng từ lượt `i = 2` đến `i = 5` để thu được mảng `mau_tang_dan`:
+
 | Lượt chọn (`i`) | Vùng chưa sắp xếp | Giá trị nhỏ nhất (`min_val`) | Cặp hoán đổi | Trạng thái mảng sau lượt `i` |
 | :---: | :--- | :--- | :---: | :--- |
 | **Ban đầu** | `0..6` | — | — | `[9650, 6400, 10920, 7250, 8900, 10200, 8100]` |
 | **Lượt `i = 0`** | `0..6` | `6400` *(chỉ số `1`)* | `A[0] ↔ A[1]` | `[6400, 9650, 10920, 7250, 8900, 10200, 8100]` |
 | **Lượt `i = 1`** | `1..6` | `7250` *(chỉ số `3`)* | `A[1] ↔ A[3]` | `[6400, 7250, 10920, 9650, 8900, 10200, 8100]` |
-| **Lượt `i = 2..5`** | *...tự hoàn thiện...* | ... | ... | `mau_tang_dan = [6400, 7250, 8100, 8900, 9650, 10200, 10920]` |
+| **Lượt `i = 2..5`** | *...tự hoàn thiện...* | *...tự xác định...* | *...tự ghi cặp đổi...* | *...mảng `mau_tang_dan` sau lượt `i = 5`...* |
 
-### Bước 2: Mô phỏng Tìm kiếm nhị phân chuẩn (`while left <= right:`) (13 phút)
-Lập 2 bảng vết (`left`, `right`, `mid`, `A[mid]`) trên `mau_tang_dan`:
-1. **Ca 1 (`x1 = 10200`):** Tìm thấy tại chỉ số `5` sau đúng `2` bước so sánh (so với `6` bước ở Tìm kiếm tuần tự).
-2. **Ca 2 (`x2 = 8500`):** Thu hẹp cho đến khi `left > right` và dừng an toàn trả về `-1`.
+<details>
+<summary>Gợi ý kiểm chứng (chỉ mở sau khi tự làm)</summary>
+
+- Kết quả cuối cùng sau lượt `i = 5`: `mau_tang_dan = [6400, 7250, 8100, 8900, 9650, 10200, 10920]`.
+
+</details>
+
+### Bước 2: Mô phỏng Tìm kiếm nhị phân (`Binary Search`) (13 phút)
+Lập 2 bảng vết (`left`, `right`, `mid`, `A[mid]`) trên mảng `mau_tang_dan` vừa sắp xếp:
+1. **Ca 1 (`x1 = 10200`):** Ghi rõ chỉ số tìm thấy, số bước so sánh và so sánh hiệu suất với Tìm kiếm tuần tự.
+2. **Ca 2 (`x2 = 8500`):** Theo dõi quá trình thu hẹp khoảng tìm kiếm cho tới điều kiện dừng và giá trị trả về.
+
+<details>
+<summary>Gợi ý kiểm chứng (chỉ mở sau khi tự làm)</summary>
+
+- **Ca 1 (`x1 = 10200`):** Tìm thấy tại chỉ số **`5`** sau đúng **`2`** bước so sánh (`mid = 3` → `8900 < 10200`, `left = 4`; `mid = 5` → `A[5] == 10200`), nhanh hơn nhiều so với `6` bước ở Tìm kiếm tuần tự.
+- **Ca 2 (`x2 = 8500`):** Dừng an toàn khi `left > right` và trả về **`-1`**.
+
+</details>
 
 ### Bước 3: Thiết kế 6 Ca kiểm thử (`Test Cases`) bắt lỗi `tim_mau_challenger_loi` (15 phút)
+Thiết kế đủ 6 ca kiểm thử phủ 3 lớp (*Normal*, *Boundary*, *Edge*), tự chạy hàm `tim_mau_challenger_loi(A, x)` bằng tay hoặc Python rồi điền 3 cột cuối (`Expected`, `Actual`, `Kết luận`):
 
 | Mã TC | Phân loại | Mảng `A` | `x` | `Expected` | `Actual` *(hàm lỗi)* | Kết luận |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: |
-| **TC01** | `Normal` — Phần tử giữa | `[6400, 7250, 8100, 8900, 9650, 10200, 10920]` | `8900` | `3` | `3` | `PASS` |
-| **TC02** | `Boundary` — Phần tử cuối | `[6400, 7250, 8100, 8900, 9650, 10200, 10920]` | `10920` | `6` | `-1` | `FAIL` |
-| **TC03** | `Boundary` — Phần tử đầu | `[6400, 7250, 8100, 8900, 9650, 10200, 10920]` | `6400` | `0` | `-1` | `FAIL` |
-| **TC04** | `Edge` — Mảng 1 phần tử | `[11000]` | `11000` | `0` | `-1` | `FAIL` |
-| **TC05** | `Edge` — Mảng rỗng | `[]` | `11000` | `-1` | `-1` | `PASS` |
-| **TC06** | `Normal Absent` — Không có | `[6400, 7250, 8100, 8900, 9650, 10200, 10920]` | `8500` | `-1` | `-1` | `PASS` |
+| **TC01** | `Normal` — Phần tử giữa | `mau_tang_dan` | `8900` | `...` | `...` | `...` |
+| **TC02** | `Boundary` — Phần tử cuối | `mau_tang_dan` | `10920` | `...` | `...` | `...` |
+| **TC03** | `Boundary` — Phần tử đầu | `mau_tang_dan` | `6400` | `...` | `...` | `...` |
+| **TC04** | `Edge` — Mảng 1 phần tử | `[11000]` | `11000` | `...` | `...` | `...` |
+| **TC05** | `Edge` — Mảng rỗng | `[]` | `11000` | `...` | `...` | `...` |
+| **TC06** | `Normal Absent` — Không có | `mau_tang_dan` | `8500` | `...` | `...` | `...` |
+
+<details>
+<summary>Gợi ý kiểm chứng (chỉ mở sau khi tự làm)</summary>
+
+| Mã TC | `Expected` | `Actual` *(hàm lỗi)* | Kết luận |
+| :---: | :---: | :---: | :---: |
+| **TC01** | `3` | `3` | `PASS` |
+| **TC02** | `6` | `-1` | `FAIL` |
+| **TC03** | `0` | `-1` | `FAIL` |
+| **TC04** | `0` | `-1` | `FAIL` |
+| **TC05** | `-1` | `-1` | `PASS` |
+| **TC06** | `-1` | `-1` | `PASS` |
+
+</details>
 
 ### Bước 4: Giải thích Root Cause, sửa code & Kiểm thử hồi quy (10 phút)
-1. Giải thích vì sao khi vùng tìm kiếm chỉ còn đúng 1 phần tử (`left == right`), điều kiện `while left < right:` thoát sớm và bỏ qua chính phần tử cuối cùng đó.
-2. Sửa thành `while left <= right:` trong hàm `tim_mau_challenger_chuan(A, x)` và chạy kiểm thử lại toàn bộ `TC01..TC06` bằng lệnh `assert` trong Python đạt 100% `PASS`.
+1. Dựa vào các ca bị `FAIL` ở Bước 3, hãy chỉ rõ **trạng thái biên nào bị vòng lặp bỏ sót** trong hàm `tim_mau_challenger_loi` (*Root Cause*).
+2. Viết lại hàm chuẩn `tim_mau_challenger_chuan(A, x)` khắc phục triệt để lỗi biên.
+3. Viết đoạn mã kiểm thử hồi quy bằng `assert` trong Python chạy lại toàn bộ `TC01..TC06` đạt 100% `PASS`.
+
+<details>
+<summary>Gợi ý kiểm chứng (chỉ mở sau khi tự làm)</summary>
+
+- **Root Cause:** Khi vùng tìm kiếm chỉ còn đúng 1 phần tử (`left == right`), điều kiện sai `while left < right:` thoát vòng lặp sớm và bỏ qua chính phần tử cuối cùng đó (gây `FAIL` ở `TC02`, `TC03`, `TC04`).
+- **Bản sửa chuẩn (`while left <= right:`):**
+
+```python
+def tim_mau_challenger_chuan(A, x):
+    left = 0
+    right = len(A) - 1
+    while left <= right:
+        mid = (left + right) // 2
+        if A[mid] == x:
+            return mid
+        elif A[mid] < x:
+            left = mid + 1
+        else:
+            right = mid - 1
+    return -1
+
+mau = [6400, 7250, 8100, 8900, 9650, 10200, 10920]
+assert tim_mau_challenger_chuan(mau, 8900) == 3
+assert tim_mau_challenger_chuan(mau, 10920) == 6
+assert tim_mau_challenger_chuan(mau, 6400) == 0
+assert tim_mau_challenger_chuan([11000], 11000) == 0
+assert tim_mau_challenger_chuan([], 11000) == -1
+assert tim_mau_challenger_chuan(mau, 8500) == -1
+print("PASS 6/6 Test Cases!")
+```
+
+</details>
 
 > [!IMPORTANT]
 > Luôn chạy **kiểm thử hồi quy (`Regression Testing`)** trên cả các ca cũ (`TC01, TC05, TC06`) sau khi sửa lỗi để đảm bảo không phát sinh lỗi mới.

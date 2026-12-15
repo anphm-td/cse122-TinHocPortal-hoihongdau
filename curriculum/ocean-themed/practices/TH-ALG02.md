@@ -86,21 +86,39 @@ du_lieu_10_tram = [32.5, -1.0, 68.0, 45.5, 91.2, 19.8, -99.0, 54.0, 91.2, 27.8]
 
 ### Bước 1: Lập Bảng vết đầy đủ cho Phần A (15 phút)
 
+Điền đầy đủ 7 vòng lặp và dòng kiểm tra dừng cho bảng dưới đây, sau đó trả lời câu hỏi phân tích bên dưới bảng trước khi mở gợi ý kiểm chứng:
+
 | Lượt xét | `i` | `i < 7 ?` | `x = A[i]` | `x >= 0 ?` | `x >= 55 ?` | `tong_hop_le` | `dem_hop_le` | `dem_canh_bao` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Khởi tạo** | `0` | — | — | — | — | `0` | `0` | `0` |
 | **Vòng 1** | `0` | `True` | `25` | `True` | `False` | `25` | `1` | `0` |
 | **Vòng 2** | `1` | `True` | `60` | `True` | `True` | `85` | `2` | `1` |
 | **Vòng 3..7** | *...tự điền tiếp...* | ... | ... | ... | ... | ... | ... | ... |
-| **Kiểm tra dừng** | `7` | `False` | *(Thoát)* | — | — | **`265`** | **`5`** | **`2`** |
+| **Kiểm tra dừng** | `?` | `False` | *(Thoát)* | — | — | *...tự tính...* | *...tự tính...* | *...tự tính...* |
 
-> [!NOTE]
-> Giải thích bên dưới bảng vết: nếu đặt nhầm lệnh `SET i = i + 1` vào bên trong khối `IF x >= 0`, tại `i = 2` (`x = -99`) chương trình sẽ rơi vào vòng lặp vô hạn (*Infinite Loop*) vì `i` không bao giờ tăng!
+- **Câu hỏi phân tích lỗi lặp vô hạn:** Điều gì sẽ xảy ra nếu lập trình viên đặt nhầm lệnh `SET i = i + 1` vào **bên trong** khối `IF x >= 0`? Hãy chỉ rõ vị trí vòng lặp bị kẹt và giải thích nguyên nhân.
+
+<details>
+<summary>Gợi ý kiểm chứng (chỉ mở sau khi tự làm)</summary>
+
+- **Giá trị cuối bảng vết (dòng kiểm tra dừng `i = 7`):** `tong_hop_le = 265`, `dem_hop_le = 5`, `dem_canh_bao = 2`.
+- **Giải thích lỗi vòng lặp vô hạn:** Nếu đặt nhầm `SET i = i + 1` vào bên trong khối `IF x >= 0`, tại `i = 2` (`x = -99 < 0`) khối `IF` bị bỏ qua nên `i` không bao giờ tăng, điều kiện `i < 7` luôn đúng và chương trình kẹt vào vòng lặp vô hạn (*Infinite Loop*).
+
+</details>
 
 ### Bước 2: Thiết kế Giả mã cho Phần B (10 phút)
-Khởi tạo `max_E = -1.0` và `vi_tri_max = -1`. Chỉ cập nhật khi `E >= 0` và `E > max_E` (dấu `>` chặt để giữ nguyên chỉ số trạm **đầu tiên**).
+Tự thiết kế giả mã cho bộ dữ liệu `du_lieu_10_tram` đảm bảo:
+1. Lọc bỏ các giá trị nhiễu `< 0` trước khi cộng dồn và đếm.
+2. Khởi tạo `max_E = -1.0` và `vi_tri_max = -1`; suy nghĩ kỹ nên dùng dấu `>` hay `>=` để giữ nguyên chỉ số trạm **đầu tiên** đạt cực đại.
+3. Rẽ nhánh tính số trạm mức **Cảnh báo Cam** (`50.0 <= E < 80.0`) và **Cảnh báo Đỏ** (`E >= 80.0`), đồng thời kiểm tra `dem_hop_le > 0` trước khi tính trung bình để chống chia cho `0`.
 
 ### Bước 3: Cài đặt và chạy kiểm chứng bằng Python (15 phút)
+Tự viết chương trình Python cài đặt giả mã ở Bước 2 với danh sách `du_lieu_10_tram`, chạy thử trên máy (hoặc trình thông dịch Python trực tuyến) và ghi nhận toàn bộ kết quả in ra màn hình.
+
+<details>
+<summary>Gợi ý kiểm chứng (chỉ mở sau khi tự làm)</summary>
+
+**Mã nguồn Python tham khảo cho Phần B:**
 
 ```python
 du_lieu_10_tram = [32.5, -1.0, 68.0, 45.5, 91.2, 19.8, -99.0, 54.0, 91.2, 27.8]
@@ -137,8 +155,20 @@ else:
     print("Không có dữ liệu sạch để thống kê!")
 ```
 
+</details>
+
 ### Bước 4: Đối chiếu kết quả (5 phút)
-Xác nhận chương trình in đúng `8 / 10` mẫu hợp lệ, cực đại `91.2 kJ` tại **trạm số `4`** (không bị ghi đè sang trạm `8`), `2` trạm Cam và `2` trạm Đỏ.
+Sau khi chạy xong chương trình của riêng bạn, hãy tự kiểm tra xem vị trí cực đại có giữ đúng trạm xuất hiện **đầu tiên** (không bị ghi đè khi gặp giá trị trùng nhau) và số mẫu hợp lệ có loại đúng tất cả số âm hay không, rồi mới mở khối đối chiếu bên dưới.
+
+<details>
+<summary>Gợi ý kiểm chứng (chỉ mở sau khi tự làm)</summary>
+
+- Số mẫu hợp lệ: **`8 / 10`** (loại `-1.0` và `-99.0`).
+- Tổng năng lượng hợp lệ: **`430.0 kJ`** | Trung bình: **`53.75 kJ`**.
+- Cực đại: **`91.2 kJ`** tại **chỉ số `4`** (không bị ghi đè sang chỉ số `8` nhờ dùng dấu `>` chặt).
+- Cảnh báo Cam: **`2`** trạm | Cảnh báo Đỏ: **`2`** trạm.
+
+</details>
 
 ---
 

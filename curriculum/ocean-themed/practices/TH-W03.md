@@ -136,11 +136,11 @@ TÀI LIỆU THAM KHẢO
 
 | STT | Hạng mục đánh giá nghiệm thu | Yêu cầu kỹ thuật kiểm tra | Điểm tối đa |
 | :---: | :--- | :--- | :---: |
-| **1** | Hệ thống `Heading Styles` & `Multilevel List` | Gắn đúng 3 cấp `Heading 1/2/3`, hiển thị đầy đủ cây thư mục trên `Navigation Pane`, đánh số chương/mục tự động chuẩn xác | **30 điểm** |
-| **2** | Kỹ thuật `Section Break` & Trang bìa | Chia đúng 3 Section bằng `Next Page`, khung viền bìa (`Page Borders`) chỉ xuất hiện ở Section 1 | **25 điểm** |
-| **3** | Đánh số trang La Mã & Ả Rập độc lập | Đã tắt `Link to Previous`; Bìa không số; Lời mở đầu & Mục lục đánh số `i, ii`; Chương 1 bắt đầu đánh số từ `1, 2, 3...` | **25 điểm** |
-| **4** | Bảng Mục lục tự động (`TOC`) | Mục lục trích xuất tự động đủ 3 cấp, không dính chữ "MỤC LỤC" vào bên trong bảng, số trang khớp 100% thực tế | **20 điểm** |
-| **Tổng** | **Điểm hoàn thành nhiệm vụ TH-W03** | **Đạt yêu cầu qua trạm từ 80/100 điểm** | **100 điểm** |
+| **1** | Hệ thống `Heading Styles` & `Multilevel List` | Gắn đúng 3 cấp `Heading 1/2/3`, hiển thị đầy đủ cây thư mục trên `Navigation Pane`, đánh số chương/mục tự động chuẩn xác | **3.0 điểm** |
+| **2** | Kỹ thuật `Section Break` & Trang bìa | Chia đúng 3 Section bằng `Next Page`, khung viền bìa (`Page Borders`) chỉ xuất hiện ở Section 1 | **2.5 điểm** |
+| **3** | Đánh số trang La Mã & Ả Rập độc lập | Đã tắt `Link to Previous`; Bìa không số; Lời mở đầu & Mục lục đánh số `i, ii`; Chương 1 bắt đầu đánh số từ `1, 2, 3...` | **2.5 điểm** |
+| **4** | Bảng Mục lục tự động (`TOC`) | Mục lục trích xuất tự động đủ 3 cấp, không dính chữ "MỤC LỤC" vào bên trong bảng, số trang khớp 100% thực tế | **2.0 điểm** |
+| **Tổng** | **Điểm hoàn thành nhiệm vụ TH-W03** | **Đạt yêu cầu qua trạm từ 8.0/10 điểm** | **10.0 điểm** |
 
 ---
 

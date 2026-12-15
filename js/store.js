@@ -267,9 +267,7 @@
       }
     ],
 
-    practiceSteps: {
-      "TH-W02": [true, true, true, true, true]
-    },
+    practiceSteps: {},
 
     submissions: [
       {

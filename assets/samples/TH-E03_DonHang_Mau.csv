@@ -1,0 +1,22 @@
+Ma_DH,Ngay_Ban,Khach_Hang,Chi_Nhanh,Ma_SP,So_Luong_Va_Phi
+DH-1001,2026-04-02,"  nguyễn   văn an ",Hà Nội,"lp-01 ",2 | 50000 VNĐ
+DH-1002,2026-04-03,TRẦN THỊ bình,TP. Hồ Chí Minh,LP-02,1 | 0 VNĐ
+DH-1003,2026-04-05,"  lê minh  cường",Đà Nẵng,"tb-01 ",3 | 40000 VNĐ
+DH-1002,2026-04-03,TRẦN THỊ bình,TP. Hồ Chí Minh,LP-02,1 | 0 VNĐ
+DH-1004,2026-04-07,"phạm  thu  dung ",Hà Nội,PK-01,10 | 25000 VNĐ
+DH-1005,2026-04-09,"  HOÀNG quốc  em",TP. Hồ Chí Minh,pk-02,2 | 60000 VNĐ
+DH-1006,2026-04-11,võ thị  giang,Đà Nẵng,LP-01,2 | 50000 VNĐ
+DH-1007,2026-04-12,"  đặng  hữu hải ",Hà Nội,"LP-02 ",1 | 0 VNĐ
+DH-1005,2026-04-09,"  HOÀNG quốc  em",TP. Hồ Chí Minh,pk-02,2 | 60000 VNĐ
+DH-1008,2026-04-15,bùi  khánh  linh,TP. Hồ Chí Minh,TB-01,4 | 40000 VNĐ
+DH-1009,2026-04-18,nguyễn   văn an,Hà Nội,PK-02,3 | 60000 VNĐ
+DH-1010,2026-04-20,"  ĐỖ  minh  nam ",Đà Nẵng,"PK-01 ",8 | 25000 VNĐ
+DH-1011,2026-04-22,"trần  thị bình ",TP. Hồ Chí Minh,LP-01,3 | 50000 VNĐ
+DH-1012,2026-04-25,"  lê   quốc  tú",Hà Nội,TB-01,2 | 40000 VNĐ
+
+Ma_SP,Ten_San_Pham,Nhom_Hang,Don_Gia_Niem_Yet,,
+LP-01,Laptop Văn phòng 14 inch,Máy tính,14500000,,
+LP-02,Laptop Đồ họa 16 inch,Máy tính,24000000,,
+TB-01,Máy tính bảng 11 inch,Thiết bị di động,9800000,,
+PK-01,Chuột không dây Silent,Phụ kiện,450000,,
+PK-02,Màn hình 27 inch 2K,Màn hình,6200000,,

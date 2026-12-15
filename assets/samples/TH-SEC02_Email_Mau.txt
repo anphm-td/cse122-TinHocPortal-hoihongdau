@@ -1,0 +1,56 @@
+========================================================================
+MẪU EMAIL PHÂN TÍCH PHISHING KÈM HEADER SMTP (TH-SEC02)
+LƯU Ý AN TOÀN: Toàn bộ địa chỉ và đường dẫn dưới đây là dữ liệu mô phỏng
+phục vụ phân tích học thuật. KHÔNG truy cập bất kỳ liên kết nào trong tệp!
+========================================================================
+
+--- [EMAIL #01 - NGHI NGỜ PHISHING] ---
+Return-Path: <bounce-9941@xacthuc-edu-vn.top>
+Received: from mail-relay-08.xacthuc-edu-vn.top (185.220.101.44)
+        by mx.st.tinhocportal.edu.vn with ESMTPS
+        Tue, 15 Sep 2026 16:12:08 +0700
+Authentication-Results: mx.st.tinhocportal.edu.vn;
+        spf=fail (domain of it-helpdesk@daihoc-support247.com does not designate 185.220.101.44 as permitted sender);
+        dkim=none;
+        dmarc=fail (p=NONE)
+From: Ban Quản Trị Hệ Thống CNTT <it-helpdesk@daihoc-support247.com>
+Reply-To: support-urgent@xacthuc-edu-vn.top
+To: sinhvien2026@st.tinhocportal.edu.vn
+Date: Tue, 15 Sep 2026 16:12:05 +0700
+Subject: [KHẨN CẤP] Hộp thư sinh viên của bạn sẽ bị KHÓA VĨNH VIỄN sau 45 phút!
+
+Kính gửi Sinh viên,
+
+Hệ thống phát hiện hộp thư Microsoft 365 của bạn đã vượt quá 99.8% giới hạn lưu trữ mới và có đăng nhập bất thường. Nếu không xác thực lại mật khẩu hiện tại trước 17:00 hôm nay, toàn bộ tài khoản học tập và kết quả thi học kỳ sẽ bị xóa tự động không thể khôi phục.
+
+Vui lòng nhấp vào cổng xác thực chính thức dưới đây ngay lập tức:
+[Nút bấm: XÁC THỰC TÀI KHOẢN NGAY]
+-> Đường dẫn hiển thị khi rê chuột (Hover URL):
+https://login.microsoftonline.com.xacthuc-edu-vn.top/oauth2/reverify?id=sv2026
+
+Trân trọng,
+Bộ phận Hỗ trợ Kỹ thuật 24/7
+
+--- [EMAIL #02 - ĐỐI CHỨNG THƯ CHÍNH THỐNG] ---
+Return-Path: <phongdaotao@tinhocportal.edu.vn>
+Authentication-Results: mx.st.tinhocportal.edu.vn;
+        spf=pass (tinhocportal.edu.vn);
+        dkim=pass header.d=tinhocportal.edu.vn;
+        dmarc=pass (p=REJECT)
+From: Phòng Đào Tạo Đại Học <phongdaotao@tinhocportal.edu.vn>
+To: danh-sach-lop-cse122@st.tinhocportal.edu.vn
+Date: Tue, 15 Sep 2026 09:30:00 +0700
+Subject: [Thông báo] Công bố lịch thi chính thức học phần CSE122 - Học kỳ I năm học 2026-2027
+
+Thân gửi các bạn sinh viên lớp học phần CSE122,
+
+Phòng Đào tạo thông báo lịch thi kết thúc học phần Tin học đại cương qua thực hành đã được cập nhật trên Cổng thông tin Đào tạo từ ngày hôm nay.
+
+Hướng dẫn tra cứu:
+1. Sinh viên chủ động mở trình duyệt, truy cập địa chỉ: https://daotao.tinhocportal.edu.vn
+2. Vào mục "Lịch thi cá nhân" để kiểm tra phòng máy và ca thi.
+3. Nếu phát hiện trùng ca thi, sinh viên nộp đơn trực tiếp tại Văn phòng Phòng Đào tạo (Phòng A102).
+
+Lưu ý: Phòng Đào tạo KHÔNG BAO GIỜ yêu cầu sinh viên gửi mật khẩu hay mã OTP qua email.
+Trân trọng,
+Phòng Đào Tạo.

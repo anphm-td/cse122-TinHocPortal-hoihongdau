@@ -99,6 +99,11 @@ Trên bảng `tblDonHang` (Sheet `DuLieu_Sach`), thêm 3 cột mới ở cột `
    ```
 4. Kiểm tra đối chiếu: 100% cả 12 dòng phải ra đúng tên sản phẩm, không có bất kỳ lỗi `#N/A` hay `#VALUE!` nào; tổng doanh thu toàn bảng 12 đơn hàng đúng bằng **`277,240,000`** VNĐ!
 
+> [!NOTE]
+> **Tương thích máy không có Excel 365 (Excel 2016 / 2019 / WPS):** Nếu máy báo `#NAME?` với `XLOOKUP`, bạn có thể thay trực tiếp bằng **`INDEX/MATCH`** hoặc **`VLOOKUP` + `IFERROR`** mà vẫn đạt đủ điểm tiêu chí tra cứu:
+> - Cột `H` (`Ten_San_Pham`): `=IFERROR(INDEX(tblSanPham[Ten_San_Pham], MATCH([@[Ma_SP]], tblSanPham[Ma_SP], 0)), "Mã không hợp lệ")` hoặc `=IFERROR(VLOOKUP([@[Ma_SP]], tblSanPham, 2, FALSE), "Mã không hợp lệ")`
+> - Cột `I` (`Don_Gia`): `=IFERROR(INDEX(tblSanPham[Don_Gia_Niem_Yet], MATCH([@[Ma_SP]], tblSanPham[Ma_SP], 0)), 0)` hoặc `=IFERROR(VLOOKUP([@[Ma_SP]], tblSanPham, 4, FALSE), 0)`
+
 ### Bước 3: Thiết lập Rào chắn `Data Validation` và `Protect Sheet`
 Mở rộng vùng áp dụng chuẩn bị cho các dòng nhập mới từ dòng `2` đến dòng `30` trên Sheet `DuLieu_Sach`:
 1. **Chặn trùng `Ma_DH` (`A2:A30`):** `Data → Data Validation` → `Allow: Custom` → Formula: `=COUNTIF($A$2:$A$30, A2)=1`. Thiết lập *Error Alert*: Style **`Stop`**, Message: *"Mã đơn hàng đã tồn tại, vui lòng nhập mã khác!"*.
@@ -128,7 +133,9 @@ Tạo Sheet thứ 3 đặt tên **`TraCuu_Dong`** (không đặt công thức m�
    ```
    Xác nhận kết quả trả về **`18/04/2026`** (đơn `DH-1009` mới nhất thay vì đơn `02/04/2026` đầu tiên!).
 
-*(Ghi chú tương thích: Nếu máy dùng Excel 2019 chưa có `FILTER`/`XLOOKUP`, ghi rõ phiên bản Excel tại ô `D1` và dùng `INDEX + MATCH` kết hợp `AutoFilter` thay thế, tuy nhiên khuyến nghị thực hành trên Excel 365 / Excel for Web miễn phí để hoàn thành trọn vẹn mảng động).*
+> [!NOTE]
+> **Tương thích máy không có Excel 365 (Excel 2016 / 2019):** Nếu không có `UNIQUE`/`FILTER`/`XLOOKUP`, ghi rõ phiên bản Excel tại ô `D1` và dùng phương án thay thế:
+> - Tạo danh sách chi nhánh duy nhất bằng `Copy → Remove Duplicates`, dùng `AutoFilter` hoặc `PivotTable` thay `FILTER`, và lấy ngày mua gần nhất bằng công thức tương thích `=IFERROR(LOOKUP(2, 1/(tblDonHang[Khach_Hang]=F2), tblDonHang[Ngay_Ban]), "Chưa có giao dịch")`. Khuyến nghị trải nghiệm thêm trên Excel for Web miễn phí để hoàn thành trọn vẹn mảng động.
 
 ---
 

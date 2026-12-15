@@ -146,11 +146,11 @@ Mở một tệp **Microsoft Excel** mới và tạo **2 Sheet** theo đúng d�
 
 | STT | Hạng mục đánh giá nghiệm thu | Yêu cầu kỹ thuật kiểm tra | Điểm tối đa |
 | :---: | :--- | :--- | :---: |
-| **1** | Hàm tra cứu `VLOOKUP` + `LEFT` + `IFERROR` | Khóa đúng địa chỉ bảng phụ `$A$2:$D$6`, tra chính xác Tên chi nhánh & Đơn giá cho toàn bộ 16 giao dịch | **25 điểm** |
-| **2** | Tính Chiết khấu & Doanh thu | Công thức `IF` phân 3 bậc số lượng đúng logic, định dạng tiền tệ `#,##0` và `Color Scales` rõ ràng | **20 điểm** |
-| **3** | Báo cáo `Pivot Table` & `Slicer` | Đổi đúng phép `Average` cho Tỷ suất lợi nhuận & Điểm hài lòng (không để nhầm `Sum`), có bảng chéo theo Quý và Slicer hoạt động tốt | **30 điểm** |
-| **4** | Biểu đồ `Combo Chart` 2 trục tung | Kết hợp Cột (Doanh thu) + Đường (Tỷ suất lợi nhuận) có bật `Secondary Axis`, đầy đủ tiêu đề và nhãn số liệu | **25 điểm** |
-| **Tổng** | **Điểm hoàn thành bài thực hành TH-E02** | **Đạt yêu cầu từ 80/100 điểm** | **100 điểm** |
+| **1** | Hàm tra cứu `VLOOKUP` + `LEFT` + `IFERROR` | Khóa đúng địa chỉ bảng phụ `$A$2:$D$6`, tra chính xác Tên chi nhánh & Đơn giá cho toàn bộ 16 giao dịch | **2.5 điểm** |
+| **2** | Tính Chiết khấu & Doanh thu | Công thức `IF` phân 3 bậc số lượng đúng logic, định dạng tiền tệ `#,##0` và `Color Scales` rõ ràng | **2.0 điểm** |
+| **3** | Báo cáo `Pivot Table` & `Slicer` | Đổi đúng phép `Average` cho Tỷ suất lợi nhuận & Điểm hài lòng (không để nhầm `Sum`), có bảng chéo theo Quý và Slicer hoạt động tốt | **3.0 điểm** |
+| **4** | Biểu đồ `Combo Chart` 2 trục tung | Kết hợp Cột (Doanh thu) + Đường (Tỷ suất lợi nhuận) có bật `Secondary Axis`, đầy đủ tiêu đề và nhãn số liệu | **2.5 điểm** |
+| **Tổng** | **Điểm hoàn thành bài thực hành TH-E02** | **Đạt yêu cầu từ 8.0/10 điểm** | **10.0 điểm** |
 
 ---
 

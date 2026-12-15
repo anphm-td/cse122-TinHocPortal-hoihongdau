@@ -42,6 +42,8 @@ VALID_OPTION_KEYS = ("A", "B", "C", "D")
 VALID_DEPTH_ZONES = ("Z1", "Z2", "Z3", "Z4")
 VALID_SCHULTE_LEVELS = ("Atoms", "Blocks", "Relations", "Macro Structure")
 VALID_PRIMM_STAGES = ("Pre-code", "Predict-Run-Investigate", "Modify-Make", "System Transfer")
+VALID_SKILL_GROUPS = ("word", "excel", "powerpoint", "ai", "os", "network", "security", "algorithm")
+VALID_SANDBOX_TYPES = ("word", "excel", "powerpoint", "ai-pii", "cli-network", "security-algo")
 EXPECTED_RECALL_DAYS = [1, 3, 7, 21]
 
 # Match Unicode emojis and icon symbols while preserving legitimate math symbols
@@ -2088,6 +2090,14 @@ def validate_db(db_path: Path, edition: str | None = None) -> list[str]:
                     errors.append(f"{p_label}: missing or empty 'contentMd' (check sourceFile TH-*.md).")
                 if not str(pr.get("contentHtml") or "").strip():
                     errors.append(f"{p_label}: missing or empty 'contentHtml'.")
+                if pr.get("skillGroup") not in VALID_SKILL_GROUPS:
+                    errors.append(
+                        f"{p_label}: invalid or missing 'skillGroup' ({pr.get('skillGroup')!r}; expected one of {VALID_SKILL_GROUPS})."
+                    )
+                if pr.get("sandboxType") not in VALID_SANDBOX_TYPES:
+                    errors.append(
+                        f"{p_label}: invalid or missing 'sandboxType' ({pr.get('sandboxType')!r}; expected one of {VALID_SANDBOX_TYPES})."
+                    )
 
             if pid:
                 if pid in seen_practice_ids:

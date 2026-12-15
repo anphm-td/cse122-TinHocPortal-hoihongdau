@@ -1,0 +1,12 @@
+Ma_BanGhi,Cap_Do_Bao_Mat,Loai_Du_Lieu,HoTen,CCCD,NgaySinh,SDT,Email,SoTaiKhoan,PhongBan,LuongVND,GioLamThem,GhiChuSucKhoe
+TL-01,Public,Thong bao tuyen dung cong khai,N/A,N/A,N/A,02838123456,tuyendung@fin-demo.vn,N/A,NhanSu,N/A,0,Khong chua PII
+TL-02,Internal,Lich truc phong hop noi bo,N/A,N/A,N/A,N/A,vanphong@fin-demo.vn,N/A,VanHanh,N/A,0,Chi luu hanh noi bo
+TL-04,Confidential,Du toan quy luong Q1 chua cong bo,NV_TONGHOP,N/A,N/A,N/A,ketoan@fin-demo.vn,N/A,TaiChinh,219500000,139,Bao mat kinh doanh
+NV_001,Restricted,Ho so nhan su & suc khoe (PII),Nguyen Minh Tuan,079095001122,12/03/1995,0901234561,tuan.nm@fin-demo.vn,190300112233,KyThuat,32000000,18,Binh thuong
+NV_002,Restricted,Ho so nhan su & suc khoe (PII),Tran Thi Mai,079098002233,25/07/1998,0912345672,mai.tt@fin-demo.vn,190300223344,KinhDoanh,24500000,12,Nghi thai san 2025
+NV_003,Restricted,Ho so nhan su & suc khoe (PII),Le Hoang Nam,079091003344,04/11/1991,0987654323,nam.lh@fin-demo.vn,190300334455,KyThuat,41000000,26,Dieu tri cao huyet ap
+NV_004,Restricted,Ho so nhan su & suc khoe (PII),Pham Ngoc Linh,079200004455,19/01/2000,0934567894,linh.pn@fin-demo.vn,190300445566,VanHanh,16500000,6,Binh thuong
+NV_005,Restricted,Ho so nhan su & suc khoe (PII),Vo Quoc Khanh,079096005566,30/09/1996,0976543215,khanh.vq@fin-demo.vn,190300556677,KinhDoanh,27000000,22,Di ung khang sinh
+NV_006,Restricted,Ho so nhan su & suc khoe (PII),Do Thanh Huyen,079099006677,08/05/1999,0945678906,huyen.dt@fin-demo.vn,190300667788,VanHanh,18000000,15,Binh thuong
+NV_007,Restricted,Ho so nhan su & suc khoe (PII),Bui Anh Duc,079093007788,21/12/1993,0965432107,duc.ba@fin-demo.vn,190300778899,KyThuat,35500000,31,Thoat vi dia dem
+NV_008,Restricted,Ho so nhan su & suc khoe (PII),Hoang Kim Anh,079201008899,14/06/2001,0923456788,anh.hk@fin-demo.vn,190300889900,KinhDoanh,19000000,9,Binh thuong

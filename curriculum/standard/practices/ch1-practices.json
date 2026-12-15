@@ -5,6 +5,8 @@
     "lessonId": "ch1-01",
     "title": "Soạn thảo và chuẩn hóa văn bản hành chính",
     "software": "Word",
+    "skillGroup": "word",
+    "sandboxType": "word",
     "status": "published",
     "estimatedMinutes": 30,
     "description": "Chuẩn hóa Thông báo tuyển thành viên Ban Tổ chức Hội thảo Sinh viên NCKH Khoa CNTT theo Nghị định 30/2020/NĐ-CP: khổ A4, lề chuẩn, Quốc hiệu bằng bảng ẩn viền, định dạng đoạn và Phiếu đăng ký dùng Right Tab + Leader.",
@@ -62,6 +64,8 @@
     "lessonId": "ch1-02",
     "title": "Thiết kế biểu mẫu và lịch trình bằng bảng biểu",
     "software": "Word",
+    "skillGroup": "word",
+    "sandboxType": "word",
     "status": "published",
     "estimatedMinutes": 35,
     "description": "Dựng Bảng Lịch trực & Quản lý thiết bị 12 ca thực hành phòng máy Khoa CNTT trên khổ A4 ngang từ văn bản thô bằng Convert Text to Table, tiêu đề 2 tầng gộp ô, căn 9 hướng và tự động lặp tiêu đề qua trang 2.",
@@ -119,6 +123,8 @@
     "lessonId": "ch1-03",
     "title": "Dàn trang báo cáo và tạo mục lục tự động",
     "software": "Word",
+    "skillGroup": "word",
+    "sandboxType": "word",
     "status": "published",
     "estimatedMinutes": 45,
     "description": "Dàn trang Báo cáo Khoa học Sinh viên 'Ứng dụng Công nghệ số trong Giáo dục' thành 3 Section: Bìa không số, Lời mở đầu & Mục lục đánh số La Mã, nội dung đánh số Ả Rập từ 1, kèm Heading Styles, Multilevel List và Mục lục tự động 3 cấp.",
@@ -176,6 +182,8 @@
     "lessonId": "ch1-04",
     "title": "Trộn thư mời và giấy chứng nhận hàng loạt",
     "software": "Word & Excel",
+    "skillGroup": "word",
+    "sandboxType": "word",
     "status": "published",
     "estimatedMinutes": 40,
     "description": "Kết hợp Excel (10 bản ghi thành viên CLB Tin học) với Word Mail Merge để xuất 10 Thư mời & Giấy chứng nhận: tự đổi Anh/Chị bằng If...Then...Else, chuẩn hóa ngày, tiền, chữ IN HOA bằng Switches Alt+F9 và kiểm tra bằng Preview Results.",
@@ -233,9 +241,11 @@
     "lessonId": "ch1-05",
     "title": "Lập bảng điểm và thống kê kết quả học tập",
     "software": "Excel",
+    "skillGroup": "excel",
+    "sandboxType": "excel",
     "status": "published",
     "estimatedMinutes": 45,
-    "description": "Xây dựng Bảng điểm học phần CSE122 cho 12 sinh viên: tính điểm tổng kết bằng địa chỉ tuyệt đối $D$3:$F$3 và ROUND, bắt điểm liệt bằng IF + AND + MIN, phân loại học lực, xét học bổng khuyến khích và thống kê bằng COUNTIF.",
+    "description": "Xây dựng Bảng điểm học phần CSE122 cho 12 sinh viên: tính điểm tổng kết bằng địa chỉ tuyệt đối $D$3:$F$3 và ROUND, bắt điểm liệt bằng IF + AND + MIN, xếp loại học lực 4 mức rõ ràng, xét học bổng khuyến khích và thống kê bằng COUNTIF.",
     "steps": [
       {
         "order": 1,
@@ -249,13 +259,13 @@
       },
       {
         "order": 3,
-        "actionType": "Xếp loại & học bổng",
-        "instruction": "Tại I6: IF lồng Học lại / Xuất sắc (>=9) / Giỏi (>=8) / Khá (>=6.5) / Trung bình; tại J6: công thức xét học bổng khuyến khích kiểu Số và dùng SUM tổng hợp."
+        "actionType": "Xếp loại 4 mức & học bổng",
+        "instruction": "Tại I6: IF lồng đúng 4 mức (Học lại / Giỏi >=8.0 / Khá >=6.5 / Trung bình >=5.0); tại J6: =IF(AND(I6=\"Giỏi\", G6>=9), 2000000, IF(AND(I6=\"Giỏi\", F6>=8.5), 1000000, 0)) kiểu Số và dùng SUM tổng hợp (= 6,000,000)."
       },
       {
         "order": 4,
         "actionType": "Thống kê COUNTIF",
-        "instruction": "Lập bảng thống kê bằng =COUNTIF($I$6:$I$17,...), tính tỷ lệ % định dạng 0.0% và kiểm tra tổng đúng 12 sinh viên."
+        "instruction": "Lập bảng thống kê L23:N26 gồm 4 mức (Giỏi, Khá, Trung bình, Học lại) bằng =COUNTIF($I$6:$I$17, L23), tính tỷ lệ =M23/$M$27 định dạng 0.0% và kiểm tra tổng M27 = 12 sinh viên."
       },
       {
         "order": 5,
@@ -263,7 +273,7 @@
         "instruction": "Tô đỏ ô điểm < 4, tô vàng 'Chưa đạt'; rà soát lỗi #N/A, #VALUE!, #NAME?, ####; lưu CSE122_C1_TH-E01_MSSV_HoTen.xlsx."
       }
     ],
-    "deliverable": "Tệp CSE122_C1_TH-E01_MSSV_HoTen.xlsx chứa công thức động, bảng thống kê COUNTIF và Conditional Formatting cảnh báo điểm liệt.",
+    "deliverable": "Tệp CSE122_C1_TH-E01_MSSV_HoTen.xlsx chứa công thức động, bảng thống kê COUNTIF 4 mức và Conditional Formatting cảnh báo điểm liệt.",
     "rubric": [
       {
         "criterion": "Điểm tổng kết dùng đúng $D$3, $E$3, $F$3 với ROUND(...,1); AVERAGE, MAX, MIN chính xác",
@@ -274,11 +284,11 @@
         "points": 2.5
       },
       {
-        "criterion": "Xếp loại đúng 5 mức, không cấp nhầm cho sinh viên bị điểm liệt; học bổng kiểu Số cộng SUM được",
+        "criterion": "Xếp loại đúng 4 mức rõ ràng (Giỏi, Khá, Trung bình, Học lại), không cấp nhầm cho sinh viên bị điểm liệt; học bổng kiểu Số cộng SUM = 6,000,000",
         "points": 2.5
       },
       {
-        "criterion": "Bảng thống kê COUNTIF đủ số lượng và tỷ lệ % tổng 100%, có Conditional Formatting",
+        "criterion": "Bảng thống kê COUNTIF khớp đúng 4 mức và tỷ lệ % tổng 100%, có Conditional Formatting",
         "points": 2.5
       }
     ],
@@ -290,6 +300,8 @@
     "lessonId": "ch1-07",
     "title": "Phân tích doanh thu với VLOOKUP và Pivot Table",
     "software": "Excel",
+    "skillGroup": "excel",
+    "sandboxType": "excel",
     "status": "published",
     "estimatedMinutes": 50,
     "description": "Phân tích 16 giao dịch từ 5 chi nhánh bán lẻ thiết bị công nghệ bằng VLOOKUP + LEFT + IFERROR, tính chiết khấu/phụ phí và doanh thu bằng IF, tổng hợp Pivot Table + Slicer (Average cho tỷ suất lợi nhuận) và vẽ Combo Chart có Secondary Axis.",
@@ -347,6 +359,8 @@
     "lessonId": "ch1-08",
     "title": "Xây dựng bộ Slide bảo vệ dự án với Slide Master",
     "software": "PowerPoint",
+    "skillGroup": "powerpoint",
+    "sandboxType": "powerpoint",
     "status": "published",
     "estimatedMinutes": 45,
     "description": "Thiết kế bộ Slide 8 trang 16:9 bảo vệ đề tài 'Hệ thống Chuyển đổi số Học vụ Khoa CNTT' bằng Slide Master, thẻ chỉ số lớn, SmartArt, biểu đồ từ TH-E02, chuyển cảnh Morph, Speaker Notes và Embed Fonts.",
@@ -404,6 +418,8 @@
     "lessonId": "ch1-09",
     "title": "Cộng tác rà soát hợp đồng, thiết kế biểu mẫu khóa và xuất PDF sạch",
     "software": "Word & PDF",
+    "skillGroup": "word",
+    "sandboxType": "word",
     "status": "published",
     "estimatedMinutes": 45,
     "description": "Dùng Review → Compare phát hiện 3 sửa đổi ngầm trong dự thảo thỏa thuận dịch vụ, phản biện bằng Track Changes & Comments, tẩy sạch dấu vết bằng Document Inspector, xuất PDF có Bookmarks từ Heading và thiết kế biểu mẫu điện tử Content Controls khóa bằng Restrict Editing (Filling in forms).",
@@ -461,6 +477,8 @@
     "lessonId": "ch1-10",
     "title": "Làm sạch dữ liệu ERP, thiết lập Data Validation và lọc động XLOOKUP/FILTER",
     "software": "Excel",
+    "skillGroup": "excel",
+    "sandboxType": "excel",
     "status": "published",
     "estimatedMinutes": 50,
     "description": "Làm sạch 14 dòng đơn hàng bẩn từ ERP (xóa trùng lặp, tách cột Text to Columns, TRIM/CLEAN/PROPER/UPPER/SUBSTITUTE/VALUE), chuyển Excel Table, thiết lập Data Validation + Protect Sheet khóa công thức và xây dựng bảng tra cứu mảng động XLOOKUP, UNIQUE, FILTER, SORT.",
@@ -473,7 +491,7 @@
       {
         "order": 2,
         "actionType": "Tra cứu XLOOKUP & Thành tiền",
-        "instruction": "Dùng XLOOKUP tra Ten_San_Pham và Don_Gia từ tblSanPham không lỗi #N/A; tính Thanh_Tien và kiểm chứng tổng 12 đơn đúng bằng 277,240,000 VNĐ."
+        "instruction": "Dùng XLOOKUP tra Ten_San_Pham và Don_Gia từ tblSanPham không lỗi #N/A (máy không có Excel 365 thay bằng INDEX/MATCH hoặc VLOOKUP + IFERROR); tính Thanh_Tien và kiểm chứng tổng 12 đơn đúng bằng 277,240,000 VNĐ."
       },
       {
         "order": 3,
@@ -488,7 +506,7 @@
       {
         "order": 5,
         "actionType": "Mảng động TraCuu_Dong",
-        "instruction": "Tạo Sheet TraCuu_Dong: =SORT(UNIQUE(tblDonHang[Chi_Nhanh])) nối Source =$A$2#, =SORT(FILTER(...),10,-1) không lỗi #SPILL! và XLOOKUP(...,0,-1) trả đúng ngày mua mới nhất 18/04/2026."
+        "instruction": "Tạo Sheet TraCuu_Dong: =SORT(UNIQUE(tblDonHang[Chi_Nhanh])) nối Source =$A$2#, =SORT(FILTER(...),10,-1) không lỗi #SPILL! và XLOOKUP(...,0,-1) trả đúng ngày mua mới nhất 18/04/2026 (máy không có Excel 365 dùng AutoFilter/PivotTable và LOOKUP(2,1/(...),...) thay thế)."
       }
     ],
     "deliverable": "Tệp CSE122_C1_TH-E03_MSSV_HoTen.xlsx gồm 4 Sheet (DanhMuc_SP, DuLieu_Ban, DuLieu_Sach đã Protect Sheet, TraCuu_Dong chạy XLOOKUP & Dynamic Arrays).",
@@ -518,6 +536,8 @@
     "lessonId": "ch1-11",
     "title": "Gộp dữ liệu Power Query, dựng Dashboard KPI 1 trang và chuẩn hóa in ấn",
     "software": "Excel",
+    "skillGroup": "excel",
+    "sandboxType": "excel",
     "status": "published",
     "estimatedMinutes": 55,
     "description": "Xây dựng đường ống Power Query gộp tự động thư mục CSV tháng (Combine Files) và xoay bảng kế hoạch ngang (Unpivot), dựng Dashboard KPI 1 trang 3 tầng nối đồng bộ bằng Slicer + Timeline + Report Connections, kiểm thử 1-click Refresh All, thiết lập Print Titles và kiểm toán an toàn Macro (.xlsm).",
@@ -574,35 +594,37 @@
     "chapterId": "ch1",
     "lessonId": "ch1-12",
     "title": "Ứng dụng AI trong Word, Excel, PowerPoint kèm Nhật ký kiểm chứng",
-    "software": "Word, Excel, PowerPoint & AI",
+    "software": "AI Văn phòng (Word · Excel · PowerPoint)",
+    "skillGroup": "ai",
+    "sandboxType": "ai-pii",
     "status": "published",
     "estimatedMinutes": 50,
-    "description": "Thực hiện 3 nhiệm vụ công sở có AI hỗ trợ theo khung CGSE và ẩn danh PII: gỡ lỗi công thức thưởng Excel + kiểm thử mốc biên, rút trích Biên bản họp (MoM) & Action Items không ảo giác, dựng dàn ý 6 Slide Action Title khớp 100% số liệu nguồn và lập Nhật ký kiểm chứng con người.",
+    "description": "Thực hiện quy trình AI Văn phòng tách bạch 3 phần công cụ theo khung CGSE và bắt buộc ẩn danh PII ở Bước 1: Phần A (Excel + Ẩn danh PII gỡ lỗi công thức & kiểm thử mốc biên), Phần B (Word MoM & Action Items không ảo giác), Phần C (PowerPoint 6 Slide Action Titles khớp 100% số liệu) kèm Nhật ký kiểm chứng con người.",
     "steps": [
       {
         "order": 1,
-        "actionType": "Ẩn danh PII & CGSE cho Excel",
-        "instruction": "Xóa sạch Ho_Ten, CCCD, So_DT trước khi hỏi AI; viết lệnh CGSE gỡ lỗi 2 công thức thưởng (dấu >=, kiểu Số, khóa $J$2:$K$4, tra khoảng liên tục)."
+        "actionType": "Ẩn danh PII (Bắt buộc)",
+        "instruction": "Bước 1 bắt buộc trước khi gửi bất kỳ prompt nào cho AI: xóa sạch hoặc thay thế Ho_Ten, CCCD, So_DT trong bảng nhân sự (chỉ giữ Ma_NV, Doanh_So_Tr, KPI_%) và ghi nhận vào Nhật ký ẩn danh."
       },
       {
         "order": 2,
-        "actionType": "Kiểm thử mốc biên trong Excel",
-        "instruction": "Chạy công thức đã sửa trên bảng 5 nhân viên trong TH-AI01_KiemChung_Excel.xlsx, kiểm chứng NV02=6, NV03=12 và SUM(G2:G6)=30 triệu."
+        "actionType": "Phần A: Excel",
+        "instruction": "Viết lệnh CGSE gỡ lỗi 2 công thức thưởng (dấu >=, kiểu Số, khóa $J$2:$K$4, tra khoảng liên tục); chạy kiểm thử mốc biên trên TH-AI01_KiemChung_Excel.xlsx xác nhận NV02=6, NV03=12 và SUM(G2:G6)=30 triệu."
       },
       {
         "order": 3,
-        "actionType": "Biên bản họp MoM & Action Items",
-        "instruction": "Viết lệnh CGSE kèm luật cấm bịa hạn chót để rút trích bảng Action Items 4 cột vào Word, giữ nguyên trạng thái 'Chưa xác định' cho các đầu việc chưa chốt."
+        "actionType": "Phần B: Word MoM",
+        "instruction": "Viết lệnh CGSE kèm luật cấm bịa hạn chót để rút trích Biên bản họp (MoM) & bảng Action Items 4 cột vào Word, giữ nguyên trạng thái 'Chưa xác định' cho các đầu việc chưa chốt."
       },
       {
         "order": 4,
-        "actionType": "Dàn ý 6 Slide Action Title",
-        "instruction": "Viết lệnh CGSE dựng dàn ý 6 slide quy tắc 1-6-6 từ bộ số liệu Quý 1/2026; đối chiếu 100% từng chỉ số (1,250 phiếu, +18%, 89.6% vs 90.0%, 9.4h → 6.2h) và cắt câu sáo rỗng."
+        "actionType": "Phần C: PowerPoint",
+        "instruction": "Viết lệnh CGSE dựng dàn ý 6 Slide Action Title theo quy tắc 1-6-6 từ bộ số liệu Quý 1/2026; đối chiếu 100% từng chỉ số (1,250 phiếu, +18%, 89.6% vs 90.0%, 9.4h → 6.2h) và cắt câu sáo rỗng."
       },
       {
         "order": 5,
-        "actionType": "Nhật ký kiểm chứng Human-in-the-Loop",
-        "instruction": "Hoàn thiện bảng Nhật ký kiểm chứng 5 cột ghi rõ bước ẩn danh PII, lỗi AI phát hiện được và chỉnh sửa cuối cùng của con người; nén gói nộp .zip."
+        "actionType": "Nhật ký kiểm chứng",
+        "instruction": "Hoàn thiện bảng Nhật ký kiểm chứng Human-in-the-Loop 5 cột ghi rõ bước ẩn danh PII, lỗi AI phát hiện được ở cả 3 phần và chỉnh sửa cuối cùng của con người; nén gói nộp .zip."
       }
     ],
     "deliverable": "Gói CSE122_C1_TH-AI01_MSSV_HoTen.zip gồm TH-AI01_KiemChung_Excel.xlsx và TH-AI01_HoSo_AI_Va_KiemChung.docx có đủ 3 prompt CGSE, sản phẩm đã hiệu đính và Bảng Nhật ký kiểm chứng 5 cột.",

@@ -5,53 +5,50 @@
     "lessonId": "ch2-03",
     "title": "Khảo sát cấu hình phần cứng và giám sát tiến trình",
     "software": "Windows Settings / Task Manager / Activity Monitor",
+    "skillGroup": "os",
+    "sandboxType": "cli-network",
     "status": "published",
     "estimatedMinutes": 35,
-    "description": "Thu thập đầy đủ thông số CPU, RAM, ổ đĩa lưu trữ của máy tính cá nhân/phòng máy, giải thích chênh lệch dung lượng GB vs GiB và theo dõi tiến trình tiêu thụ tài nguyên trong Task Manager.",
+    "description": "Thu thập đầy đủ thông số OS/Firmware, CPU (Cores/Threads/L1-L3 Cache), RAM và ổ đĩa của máy tính cá nhân/phòng máy, đối chiếu chênh lệch GB vs GiB, quy đổi cơ số 450 sang BIN/HEX và giám sát an toàn Top 3 tiến trình kèm mã PID.",
     "steps": [
       {
         "order": 1,
-        "actionType": "Khảo sát phần cứng",
-        "instruction": "Mở System Information / Task Manager → Performance để ghi tên CPU, số nhân/luồng, xung nhịp, dung lượng RAM và loại ổ đĩa SSD/HDD."
+        "actionType": "Khảo sát OS & Phần cứng",
+        "instruction": "Chạy msinfo32/dxdiag và mở Task Manager → Performance để ghi OS/Build, UEFI/BIOS, tên CPU, số nhân/luồng, L1/L2/L3 Cache, tốc độ RAM và loại ổ đĩa SSD/HDD; chụp ảnh minh-chung-01-phan-cung.png."
       },
       {
         "order": 2,
-        "actionType": "Đối chiếu GB vs GiB",
-        "instruction": "Kiểm tra dung lượng thực hiển thị trong This PC / Disk Management và tính quy đổi giữa chuẩn thập phân (10^9) với chuẩn nhị phân (2^30) của hệ điều hành."
+        "actionType": "Đối chiếu GB vs GiB & Cơ số",
+        "instruction": "Xem dung lượng Bytes trong Properties ổ đĩa, tính quy đổi chuẩn thập phân GB (chia 10^9) và chuẩn nhị phân GiB (chia 2^30); dùng Calculator (Programmer) đổi 450 sang BIN (0001 1100 0010) và HEX (1C2)."
       },
       {
         "order": 3,
-        "actionType": "Giám sát tiến trình",
-        "instruction": "Mở Task Manager → Processes, sắp xếp theo CPU và Memory để xác định 3 tiến trình chiếm tài nguyên cao nhất kèm mã PID."
+        "actionType": "Giám sát tiến trình an toàn",
+        "instruction": "Mở Task Manager → Processes/Details, bật cột PID, sắp xếp theo Memory để ghi nhận Top 3 tiến trình tiêu thụ tài nguyên cao nhất kèm vai trò — chỉ quan sát và ghi số liệu, tuyệt đối không bấm End Task tùy tiện."
       },
       {
         "order": 4,
-        "actionType": "Xử lý ứng dụng treo",
-        "instruction": "Mô phỏng đóng an toàn một tiến trình thử nghiệm (như Notepad) bằng End Task và phân biệt tiến trình hệ thống không được tắt."
-      },
-      {
-        "order": 5,
-        "actionType": "Tổng hợp báo cáo",
-        "instruction": "Hoàn thiện phiếu khảo sát kèm ảnh chụp màn hình và nộp tệp CSE122_TH-OS01_MSSV_HoTen.pdf."
+        "actionType": "Đóng gói báo cáo .zip",
+        "instruction": "Chụp ảnh minh-chung-02-tien-trinh.png, hoàn thiện kết luận chẩn đoán trong phieu-khao-sat-he-thong.md (hoặc .pdf) và nén đủ 3 tệp thành CSE122_TH-OS01_<MSSV>.zip."
       }
     ],
-    "deliverable": "Báo cáo khảo sát cấu hình phần cứng, phép tính quy đổi GB/GiB và nhật ký giám sát tiến trình kèm ảnh chụp Task Manager.",
+    "deliverable": "Tệp nén CSE122_TH-OS01_<MSSV>.zip gồm phiếu khảo sát hệ thống (phieu-khao-sat-he-thong.md hoặc .pdf) và 2 ảnh chụp minh chứng (Performance và Processes có cột PID).",
     "rubric": [
       {
-        "criterion": "Trích xuất đúng và đủ thông số CPU, RAM, ổ đĩa và hệ điều hành",
-        "points": 2.5
-      },
-      {
-        "criterion": "Giải thích và tính toán chính xác chênh lệch dung lượng GB vs GiB",
-        "points": 2.5
-      },
-      {
-        "criterion": "Phân tích đúng top tiến trình tiêu thụ CPU/RAM kèm mã PID trong Task Manager",
+        "criterion": "Hồ sơ phần cứng & OS chính xác: tên OS/Build, UEFI/BIOS, tên CPU, Cores/Threads và đủ L1/L2/L3 Cache kèm ảnh chụp",
         "points": 3.0
       },
       {
-        "criterion": "Trình bày rõ quy trình xử lý ứng dụng treo an toàn và minh chứng đầy đủ",
-        "points": 2.0
+        "criterion": "Kiểm toán bộ nhớ & Đổi cơ số: ghi đúng Bytes gốc, tính đúng GB (10^9) và GiB (2^30), đổi đúng 450 sang BIN/HEX",
+        "points": 3.0
+      },
+      {
+        "criterion": "Phân tích bảng tiến trình an toàn: bật cột PID, liệt kê Top 3 tiến trình chiếm RAM/CPU kèm nhận xét đúng vai trò",
+        "points": 3.0
+      },
+      {
+        "criterion": "Kết luận chẩn đoán hợp lý và đóng gói đúng quy cách tệp nén CSE122_TH-OS01_<MSSV>.zip",
+        "points": 1.0
       }
     ],
     "sourceFile": "practices/TH-OS01.md"
@@ -62,48 +59,50 @@
     "lessonId": "ch2-04",
     "title": "Tổ chức cây thư mục và quản lý tệp tin khoa học",
     "software": "File Explorer / Finder / 7-Zip",
+    "skillGroup": "os",
+    "sandboxType": "cli-network",
     "status": "published",
     "estimatedMinutes": 35,
-    "description": "Thiết kế cây thư mục học tập chuẩn hóa không dấu theo chuẩn ngày ISO-8601, bật hiển thị đuôi tệp để phòng chống giả mạo mở rộng kép, phân tích hệ thống tệp NTFS/exFAT và nén lưu trữ chuẩn.",
+    "description": "Bật hiển thị đuôi tệp để phát hiện và loại bỏ tệp giả mạo đuôi kép (.pdf.bat), xây dựng cây thư mục phân cấp 4 nhánh chuẩn hóa không dấu gạch ngang (kebab-case) theo ngày ISO-8601, lập bảng đường dẫn tương đối và đóng gói .zip.",
     "steps": [
       {
         "order": 1,
-        "actionType": "Bật phần mở rộng tệp",
-        "instruction": "Mở File Explorer → View → Show → File name extensions để hiển thị đầy đủ đuôi tệp thực tế và nhận diện nguy cơ đuôi kép như.pdf.exe."
+        "actionType": "Bật phần mở rộng & lọc tệp giả mạo",
+        "instruction": "Mở File Explorer → View → Show → File name extensions (hoặc Finder Settings trên macOS) để nhận diện và xóa tệp giả mạo đuôi kép de-cuong-on-tap.pdf.bat."
       },
       {
         "order": 2,
-        "actionType": "Dựng cây thư mục chuẩn",
-        "instruction": "Tạo cây thư mục 3 cấp cho học kỳ CSE122 theo chuẩn tên không dấu, gạch dưới và tiền tố ngày YYYY-MM-DD."
+        "actionType": "Dựng cây thư mục & chuẩn hóa kebab-case",
+        "instruction": "Tạo cây thư mục HocTap_CSE122_<MSSV> gồm 4 nhánh (01- đến 04-), đổi tên 6 tệp hợp lệ theo quy tắc chữ thường không dấu, nối bằng dấu gạch ngang - (kebab-case), ngày ISO-8601 YYYY-MM-DD và hậu tố -v01/-v02."
       },
       {
         "order": 3,
-        "actionType": "Thực hành đường dẫn",
-        "instruction": "Ghi chính xác đường dẫn tuyệt đối và đường dẫn tương đối (dùng. và..) giữa các thư mục con trong cây."
+        "actionType": "Đường dẫn & tư vấn hệ thống tệp",
+        "instruction": "Tạo tệp danh-muc-duong-dan.md ghi đường dẫn tuyệt đối và 3 đường dẫn tương đối (dùng . và ..), giải thích chọn chuẩn exFAT cho SSD dùng chung Windows/macOS và cách kiểm tra biến môi trường PATH."
       },
       {
         "order": 4,
-        "actionType": "Kiểm tra hệ thống tệp & Nén",
-        "instruction": "Kiểm tra định dạng phân vùng ổ đĩa (NTFS/exFAT/FAT32), so sánh giới hạn dung lượng tệp và nén toàn bộ cây thành tệp.zip/.7z."
+        "actionType": "Đóng gói .zip & kiểm thử giải nén",
+        "instruction": "Chụp ảnh cây thư mục đã bật File name extensions (minh-chung-cay-thu-muc.png), nén toàn bộ thư mục gốc thành CSE122_TH-OS02_<MSSV>.zip và kiểm thử giải nén không lỗi."
       }
     ],
-    "deliverable": "Tệp nén cây thư mục chuẩn hóa kèm báo cáo đường dẫn tuyệt đối/tương đối và ảnh chụp bật File name extensions.",
+    "deliverable": "Tệp nén CSE122_TH-OS02_<MSSV>.zip chứa cây thư mục 4 nhánh chuẩn hóa (kebab-case + ISO-8601), tệp danh-muc-duong-dan.md và ảnh chụp bật File name extensions.",
     "rubric": [
       {
-        "criterion": "Cây thư mục đủ 3 cấp, đặt tên khoa học không dấu chuẩn ISO-8601",
-        "points": 3.0
-      },
-      {
-        "criterion": "Bật hiển thị đuôi tệp và giải thích đúng rủi ro phần mở rộng giả mạo",
+        "criterion": "Bật hiển thị đuôi tệp (File name extensions) và phát hiện, loại bỏ tệp giả mạo .pdf.bat",
         "points": 2.0
       },
       {
-        "criterion": "Viết chính xác đường dẫn tuyệt đối và tương đối bằng ký hiệu. và..",
-        "points": 2.5
+        "criterion": "Cây thư mục đủ 4 nhánh 01-..04-, tên tệp chuẩn không dấu gạch ngang (kebab-case), ISO-8601 và phiên bản v01/v02",
+        "points": 3.0
       },
       {
-        "criterion": "So sánh đúng NTFS/exFAT/FAT32 và đóng gói nén lưu trữ sạch",
-        "points": 2.5
+        "criterion": "Viết chính xác đường dẫn tuyệt đối và tương đối (. và ..), giải thích đúng exFAT và biến PATH",
+        "points": 3.0
+      },
+      {
+        "criterion": "Đóng gói .zip nguyên vẹn giữ đúng cấu trúc thư mục gốc và kiểm thử giải nén không lỗi",
+        "points": 2.0
       }
     ],
     "sourceFile": "practices/TH-OS02.md"
@@ -114,52 +113,49 @@
     "lessonId": "ch2-05",
     "title": "Tự động hóa thao tác tệp tin bằng dòng lệnh (CLI)",
     "software": "PowerShell / Terminal (Bash)",
+    "skillGroup": "os",
+    "sandboxType": "cli-network",
     "status": "published",
     "estimatedMinutes": 45,
-    "description": "Điều hướng thư mục, tạo cấu trúc dự án hàng loạt, lọc tệp bằng ký tự đại diện wildcard (*), chuyển hướng đầu ra (> / >>) và kết hợp đường ống pipe (|) hoàn toàn trên PowerShell hoặc Terminal.",
+    "description": "Điều hướng thư mục, khởi tạo hàng loạt thư mục phân loại, phân loại tệp bằng ký tự đại diện wildcard (*), lọc cảnh báo bằng đường ống pipe (|), xuất báo cáo bằng chuyển hướng (> / >>) hoàn toàn trên PowerShell/Terminal và nén nộp .zip.",
     "steps": [
       {
         "order": 1,
-        "actionType": "Điều hướng CLI",
-        "instruction": "Dùng pwd, ls/dir, cd và cd.. để di chuyển trong cây thư mục mà không cần giao diện đồ họa."
+        "actionType": "Điều hướng CLI & tạo thư mục",
+        "instruction": "Dùng pwd, ls, cd và cd .. (có dấu cách) để định vị thư mục LabCLI_CSE122 và dùng mkdir tạo đồng thời 4 thư mục phân loại (nhat-ky-log, du-lieu-csv, bao-cao-tong-hop, ban-sao-du-phong)."
       },
       {
         "order": 2,
-        "actionType": "Tạo và tổ chức tệp",
-        "instruction": "Dùng mkdir tạo cấu trúc thư mục học tập và tạo các tệp mẫu (.txt,.csv,.log) bằng dòng lệnh."
+        "actionType": "Phân loại tệp với Wildcard *",
+        "instruction": "Dùng *.log, *.csv, *.tmp để sao chép dự phòng (cp), di chuyển (mv) vào đúng thư mục và luôn kiểm tra bằng ls trước khi xóa tệp tạm bằng rm."
       },
       {
         "order": 3,
-        "actionType": "Lọc với Wildcard *",
-        "instruction": "Dùng ký tự đại diện *.txt, *.log để sao chép (cp/Copy-Item) và di chuyển (mv/Move-Item) tệp vào đúng thư mục đích."
+        "actionType": "Lọc sự cố bằng Pipe (|)",
+        "instruction": "Dùng cat nối đường ống pipe | với Select-String (PowerShell) hoặc grep -E (Bash/Zsh) lọc 3 dòng WARN|CRITICAL và ghi đè (>) sang ./bao-cao-tong-hop/su-co-phat-hien.txt."
       },
       {
         "order": 4,
-        "actionType": "Chuyển hướng & Pipe",
-        "instruction": "Dùng toán tử > và >> ghi danh sách tệp ra tệp báo cáo, kết hợp pipe | lọc dòng theo từ khóa."
-      },
-      {
-        "order": 5,
-        "actionType": "Lưu lịch sử lệnh",
-        "instruction": "Chụp ảnh phiên dòng lệnh, kiểm tra cây kết quả và nộp báo cáo CSE122_TH-OS03_MSSV_HoTen.pdf."
+        "actionType": "Chuyển hướng > / >> & đóng gói .zip",
+        "instruction": "Kết hợp > và >> xuất báo cáo tổng hợp bao-cao-he-thong-lab.txt, xuất lịch sử lệnh (Get-History / history) sang lich-su-lenh-cli.txt, chụp ảnh Terminal và nén toàn bộ thư mục thành CSE122_TH-OS03_<MSSV>.zip."
       }
     ],
-    "deliverable": "Nhật ký lệnh CLI hoàn chỉnh, tệp báo cáo xuất từ chuyển hướng > và ảnh chụp màn hình phiên PowerShell/Terminal.",
+    "deliverable": "Tệp nén CSE122_TH-OS03_<MSSV>.zip chứa trọn vẹn cây thư mục LabCLI_CSE122, tệp su-co-phat-hien.txt, bao-cao-he-thong-lab.txt, lich-su-lenh-cli.txt và ảnh chụp Terminal.",
     "rubric": [
       {
-        "criterion": "Thực hiện đúng nhóm lệnh điều hướng và tạo cây thư mục trên CLI",
-        "points": 2.5
-      },
-      {
-        "criterion": "Sử dụng chính xác wildcard (*) để sao chép và phân loại tệp hàng loạt",
-        "points": 2.5
-      },
-      {
-        "criterion": "Vận dụng đúng toán tử chuyển hướng (> / >>) và đường ống (|)",
+        "criterion": "Khởi tạo đủ 4 thư mục đích bằng CLI và phân loại sạch .log, .csv, xóa .tmp bằng wildcard (*)",
         "points": 3.0
       },
       {
-        "criterion": "Trình bày nhật ký lệnh rõ ràng kèm minh chứng ảnh chụp xác thực",
+        "criterion": "Trích xuất đúng và đủ 3 dòng cảnh báo WARN/CRITICAL bằng đường ống pipe (|)",
+        "points": 2.0
+      },
+      {
+        "criterion": "Báo cáo tổng hợp bao-cao-he-thong-lab.txt vận dụng chính xác > (ghi đè) và >> (ghi nối tiếp)",
+        "points": 3.0
+      },
+      {
+        "criterion": "Có tệp lich-su-lenh-cli.txt, ảnh chụp màn hình Terminal rõ nét và đóng gói chuẩn .zip",
         "points": 2.0
       }
     ],

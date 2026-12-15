@@ -146,11 +146,11 @@ Nén chung 3 file (`DanhSach_ThoLan.xlsx`, `..._PhoiGoc.docx`, `..._KetQua.docx`
 
 | STT | Hạng mục đánh giá nghiệm thu | Yêu cầu kỹ thuật kiểm tra | Điểm tối đa |
 | :---: | :--- | :--- | :---: |
-| **1** | Chuẩn hóa bảng nguồn Excel | Tên cột nằm đúng ở dòng 1, không gộp ô, đủ 10 bản ghi đúng kiểu dữ liệu Ngày và Số | **20 điểm** |
-| **2** | Thiết kế Phôi & Chèn Merge Field | Bố cục thẩm mỹ gói gọn trong 1 trang/người, Khung Thẻ Thợ Lặn nổi bật, chèn đầy đủ các trường thông tin | **25 điểm** |
-| **3** | Quy tắc `If...Then...Else` & `Switches` | Tự động đổi `Anh`/`Chị` chính xác; dùng đúng mã `\* Upper`, `\@ "dd/MM/yyyy"` và `\# "#,##0"` | **35 điểm** |
-| **4** | Xuất bản file Kết quả hàng loạt | File `_KetQua.docx` xuất đủ 10 trang độc lập sạch lỗi khoảng trắng, đồng bộ hoàn hảo | **20 điểm** |
-| **Tổng** | **Điểm hoàn thành nhiệm vụ TH-W04** | **Đạt yêu cầu qua trạm từ 80/100 điểm** | **100 điểm** |
+| **1** | Chuẩn hóa bảng nguồn Excel | Tên cột nằm đúng ở dòng 1, không gộp ô, đủ 10 bản ghi đúng kiểu dữ liệu Ngày và Số | **2.0 điểm** |
+| **2** | Thiết kế Phôi & Chèn Merge Field | Bố cục thẩm mỹ gói gọn trong 1 trang/người, Khung Thẻ Thợ Lặn nổi bật, chèn đầy đủ các trường thông tin | **2.5 điểm** |
+| **3** | Quy tắc `If...Then...Else` & `Switches` | Tự động đổi `Anh`/`Chị` chính xác; dùng đúng mã `\* Upper`, `\@ "dd/MM/yyyy"` và `\# "#,##0"` | **3.5 điểm** |
+| **4** | Xuất bản file Kết quả hàng loạt | File `_KetQua.docx` xuất đủ 10 trang độc lập sạch lỗi khoảng trắng, đồng bộ hoàn hảo | **2.0 điểm** |
+| **Tổng** | **Điểm hoàn thành nhiệm vụ TH-W04** | **Đạt yêu cầu qua trạm từ 8.0/10 điểm** | **10.0 điểm** |
 
 ---
 

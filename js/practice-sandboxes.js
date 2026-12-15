@@ -773,8 +773,2562 @@
     return type;
   }
 
+  /* ============================================================
+     CHẶNG 2: PRACTICE WORKSPACE ENGINE (student-practice-do.html)
+     API: THPPracticeSandboxes.mountPracticeWorkspace(container, practice, opts)
+     - Không cho bấm bừa 1 nút tự tích hết các bước
+     - Xác nhận bước (onStepVerified) CHỈ khi thao tác thật đạt mốc
+     - Cập nhật tóm tắt thao tác thực tế (onStateChange) để lưu kèm bài nộp
+     ============================================================ */
+
+  function ensurePracticeWorkspaceStyles() {
+    if (typeof document === "undefined") return;
+    if (document.getElementById("thp-ws-sandbox-styles")) return;
+    var style = document.createElement("style");
+    style.id = "thp-ws-sandbox-styles";
+    style.textContent =
+      ".sb-ws{display:flex;flex-direction:column;gap:12px}" +
+      ".sb-ws-ribbon{display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:10px;border:1px solid var(--c-border);background:var(--c-surface)}" +
+      ".sb-ws-ribbon__row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}" +
+      ".sb-ws-ribbon__lbl{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--c-text-muted);margin-right:4px}" +
+      ".sb-ws-banner{font-size:12.5px;padding:8px 11px;border-radius:8px;border:1px solid var(--c-border);background:var(--c-surface);line-height:1.45;color:var(--c-text)}" +
+      ".sb-ws-banner.is-ok{background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.42);color:#10b981}" +
+      ".sb-ws-banner.is-warn{background:rgba(245,158,11,.13);border-color:rgba(245,158,11,.45);color:#f59e0b}" +
+      ".sb-ws-banner.is-err{background:rgba(239,68,68,.13);border-color:rgba(239,68,68,.45);color:#ef4444}" +
+      ".sb-ws-doc-edit{min-height:110px;padding:8px 10px;border:1px dashed #cbd5e1;border-radius:6px;outline:none;background:#fff;color:#0f172a;transition:border-color .15s}" +
+      ".sb-ws-doc-edit:focus{border-color:#0284c7;box-shadow:0 0 0 2px rgba(2,132,199,.18)}" +
+      ".sb-ws-doc-edit[contenteditable='false']{background:#f8fafc;border-style:solid;border-color:#94a3b8;cursor:not-allowed}" +
+      ".sb-ws-h2-raw{font-size:13.5px;font-weight:400;margin:8px 0 4px}" +
+      ".sb-ws-h2-styled{font-family:'Segoe UI',sans-serif;font-size:14px;font-weight:700;color:#0f766e;margin:10px 0 4px;padding-left:8px;border-left:3px solid #14b8a6}" +
+      ".sb-ws-lock-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;border-radius:6px;background:#fef3c7;color:#92400e;font-family:'Segoe UI',sans-serif;font-size:11.5px;font-weight:600;margin-bottom:8px}" +
+      ".sb-ws-redline{font-family:'Segoe UI',sans-serif;font-size:12px;padding:6px 8px;border-radius:6px;background:#fff1f2;border:1px dashed #fda4af;color:#881337;margin:8px 0}" +
+      ".sb-ws-redline del{color:#dc2626;margin-right:4px}" +
+      ".sb-ws-redline ins{color:#059669;text-decoration:underline;font-weight:700}" +
+      ".sb-ws-chart-box{padding:12px;border-radius:10px;border:1px solid var(--c-border);background:var(--c-surface)}" +
+      ".sb-ws-chart-bars{display:flex;align-items:flex-end;gap:12px;height:130px;padding:12px 8px 4px;border-bottom:1px solid var(--c-border)}" +
+      ".sb-ws-chart-col{flex:1;min-width:46px;display:flex;flex-direction:column;align-items:center;gap:4px}" +
+      ".sb-ws-chart-val{font-size:11px;font-weight:700;color:var(--c-text);font-family:var(--font-code,Consolas,monospace)}" +
+      ".sb-ws-chart-bar{width:100%;max-width:44px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#38bdf8,#2563eb);transition:height .25s ease}" +
+      ".sb-ws-chart-lbl{font-size:10.5px;color:var(--c-text-muted);text-align:center;line-height:1.2;word-break:break-word}" +
+      ".sb-ws-ppt-thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}" +
+      ".sb-ws-ppt-thumb{padding:8px;border-radius:8px;border:1px solid var(--c-border);background:var(--c-surface);color:var(--c-text);text-align:left;cursor:pointer;font-size:11px;transition:border-color .15s,background .15s}" +
+      ".sb-ws-ppt-thumb.is-active{border-color:#38bdf8;background:rgba(56,189,248,.12)}" +
+      ".sb-ws-ppt-16x9{aspect-ratio:16/9;display:flex;flex-direction:column;justify-content:space-between;background:#0f172a;color:#f8fafc;border-radius:12px;padding:16px 18px;border:1px solid rgba(56,189,248,.35);overflow:hidden}" +
+      ".sb-ws-ppt-16x9.is-master{background:linear-gradient(135deg,#0f172a 0%,#172554 100%);border-color:#38bdf8}" +
+      ".sb-ws-cgse-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}" +
+      ".sb-ws-field{display:flex;flex-direction:column;gap:4px}" +
+      ".sb-ws-field label{font-size:11.5px;font-weight:700;color:var(--c-text-secondary)}" +
+      ".sb-ws-input,.sb-ws-select,.sb-ws-textarea{width:100%;padding:6px 9px;border-radius:7px;border:1px solid var(--c-border);background:var(--c-bg);color:var(--c-text);font-size:12px;font-family:inherit}" +
+      ".sb-ws-textarea{min-height:54px;resize:vertical;line-height:1.45}" +
+      ".sb-ws-input:disabled,.sb-ws-select:disabled,.sb-ws-textarea:disabled{opacity:.45;cursor:not-allowed}" +
+      ".sb-ws-tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--c-border);padding-bottom:8px}" +
+      ".sb-ws-panel{padding:10px 12px;border-radius:10px;border:1px solid var(--c-border);background:var(--c-surface);display:flex;flex-direction:column;gap:8px}" +
+      ".sb-ws-hash{font-family:var(--font-code,Consolas,monospace);font-size:11.5px;word-break:break-all;padding:7px 9px;border-radius:7px;background:#0b1120;color:#7dd3fc;border:1px solid var(--c-border)}" +
+      ".sb-ws-meter{height:8px;border-radius:999px;background:var(--c-border);overflow:hidden}" +
+      ".sb-ws-meter__fill{height:100%;border-radius:999px;transition:width .2s ease,background .2s ease}" +
+      ".sb-ws-footer{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:10px;border:1px solid var(--c-border);background:var(--c-surface)}" +
+      ".sb-ws-footer__head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px}" +
+      ".sb-ws-milestones{display:flex;flex-wrap:wrap;gap:6px}" +
+      ".sb-ws-ms{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;font-size:11.5px;font-weight:600;border:1px solid var(--c-border);background:transparent;color:var(--c-text-muted);cursor:pointer;transition:border-color .15s,background .15s}" +
+      ".sb-ws-ms:hover{border-color:var(--c-teal);color:var(--c-text)}" +
+      ".sb-ws-ms.is-done{border-color:rgba(16,185,129,.48);background:rgba(16,185,129,.14);color:#10b981}" +
+      "@media (max-width:640px){.sb-ws-cgse-grid{grid-template-columns:1fr}.sb-ws-ppt-thumbs{grid-template-columns:1fr}.sb-ws-ppt-16x9{aspect-ratio:auto}}";
+    document.head.appendChild(style);
+  }
+
+  /* Pure-JS FIPS 180-4 SHA-256 (works identically on http, https, and file://) */
+  function sha256Fips(message) {
+    var msg = String(message == null ? "" : message);
+    var bytes = [];
+    for (var i = 0; i < msg.length; i++) {
+      var c = msg.charCodeAt(i);
+      if (c < 0x80) {
+        bytes.push(c);
+      } else if (c < 0x800) {
+        bytes.push(0xc0 | (c >> 6), 0x80 | (c & 0x3f));
+      } else if (c >= 0xd800 && c <= 0xdbff && i + 1 < msg.length) {
+        var c2 = msg.charCodeAt(++i);
+        var cp = 0x10000 + (((c & 0x3ff) << 10) | (c2 & 0x3ff));
+        bytes.push(0xf0 | (cp >> 18), 0x80 | ((cp >> 12) & 0x3f), 0x80 | ((cp >> 6) & 0x3f), 0x80 | (cp & 0x3f));
+      } else {
+        bytes.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 0x3f), 0x80 | (c & 0x3f));
+      }
+    }
+    var bitLen = bytes.length * 8;
+    bytes.push(0x80);
+    while ((bytes.length % 64) !== 56) bytes.push(0);
+    var hiLen = Math.floor(bitLen / 0x100000000);
+    var loLen = bitLen >>> 0;
+    bytes.push((hiLen >>> 24) & 0xff, (hiLen >>> 16) & 0xff, (hiLen >>> 8) & 0xff, hiLen & 0xff);
+    bytes.push((loLen >>> 24) & 0xff, (loLen >>> 16) & 0xff, (loLen >>> 8) & 0xff, loLen & 0xff);
+
+    var K = [
+      0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+      0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+      0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+      0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+      0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+      0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+      0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+      0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+    ];
+    var H = [
+      0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
+      0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19
+    ];
+    var W = new Array(64);
+    function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
+
+    for (var offset = 0; offset < bytes.length; offset += 64) {
+      for (var t = 0; t < 16; t++) {
+        var j = offset + t * 4;
+        W[t] = ((bytes[j] << 24) | (bytes[j + 1] << 16) | (bytes[j + 2] << 8) | bytes[j + 3]) >>> 0;
+      }
+      for (t = 16; t < 64; t++) {
+        var s0 = rotr(W[t - 15], 7) ^ rotr(W[t - 15], 18) ^ (W[t - 15] >>> 3);
+        var s1 = rotr(W[t - 2], 17) ^ rotr(W[t - 2], 19) ^ (W[t - 2] >>> 10);
+        W[t] = (W[t - 16] + s0 + W[t - 7] + s1) >>> 0;
+      }
+      var a = H[0], b = H[1], c0 = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for (t = 0; t < 64; t++) {
+        var S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+        var ch = (e & f) ^ (~e & g);
+        var temp1 = (h + S1 + ch + K[t] + W[t]) >>> 0;
+        var S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+        var maj = (a & b) ^ (a & c0) ^ (b & c0);
+        var temp2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + temp1) >>> 0;
+        d = c0; c0 = b; b = a; a = (temp1 + temp2) >>> 0;
+      }
+      H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0;
+      H[2] = (H[2] + c0) >>> 0; H[3] = (H[3] + d) >>> 0;
+      H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0;
+      H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+    }
+    return H.map(function (v) { return ("00000000" + v.toString(16)).slice(-8); }).join("");
+  }
+
+  function resolvePracticeType(practice) {
+    if (!practice) return "word";
+    var explicit = String(practice.sandboxType || "").toLowerCase().trim();
+    if (
+      explicit === "word" ||
+      explicit === "excel" ||
+      explicit === "powerpoint" ||
+      explicit === "ai-pii" ||
+      explicit === "cli-network" ||
+      explicit === "security-algo"
+    ) {
+      return explicit;
+    }
+    var id = String(practice.id || "").trim().toUpperCase();
+    if (/^TH-W/.test(id)) return "word";
+    if (/^TH-E/.test(id)) return "excel";
+    if (/^TH-P/.test(id)) return "powerpoint";
+    if (/^TH-AI/.test(id)) return "ai-pii";
+    if (/^TH-(OS|NET)/.test(id)) return "cli-network";
+    if (/^TH-(SEC|ALG)/.test(id)) return "security-algo";
+
+    var sw = String(practice.software || practice.shortSoftware || "").toLowerCase();
+    if (/(chatgpt|copilot|gemini|claude|prompt|pii|\bai\b)/.test(sw)) return "ai-pii";
+    if (/(powerpoint|slide|pptx|keynote)/.test(sw)) return "powerpoint";
+    if (/(excel|sheet|calc|xlsx)/.test(sw)) return "excel";
+    if (/(word|docx|writer)/.test(sw)) return "word";
+    if (/(powershell|bash|cmd|command prompt|terminal|ipconfig|nslookup|explorer|task manager|msinfo|devtools|network)/.test(sw)) return "cli-network";
+    if (/(bitwarden|keepass|phishing|sha-?256|draw\.io|thuật toán|security|algorithm)/.test(sw)) return "security-algo";
+
+    var ch = String(practice.chapterId || "").toLowerCase();
+    if (ch === "ch2" || ch === "ch3") return "cli-network";
+    if (ch === "ch4" || ch === "ch5") return "security-algo";
+    return "word";
+  }
+
+  function getStepText(step, idx) {
+    if (!step) return "Mốc " + (idx + 1);
+    if (typeof step === "string") return step;
+    return String(step.instruction || step.text || step.title || ("Mốc " + (idx + 1)));
+  }
+
+  function createMilestoneTracker(practice, opts, defs) {
+    var steps = Array.isArray(practice && practice.steps) && practice.steps.length
+      ? practice.steps
+      : defs.map(function (d, i) { return { order: i + 1, text: d.hint || d.label }; });
+    var count = steps.length;
+    var init = Array.isArray(opts && opts.initialSteps) ? opts.initialSteps : [];
+    var verified = [];
+    var notes = [];
+    for (var i = 0; i < count; i++) {
+      verified.push(!!init[i]);
+      notes.push(init[i] ? "Đã ghi nhận trước đó" : "");
+    }
+    var mappedDefs = [];
+    for (var k = 0; k < count; k++) {
+      var base = defs[k] || defs[defs.length - 1] || { key: "m" + k, label: "Mốc " + (k + 1), hint: getStepText(steps[k], k) };
+      mappedDefs.push({
+        index: k,
+        key: base.key,
+        label: base.label || ("Mốc " + (k + 1)),
+        hint: base.hint || getStepText(steps[k], k),
+        stepText: getStepText(steps[k], k)
+      });
+    }
+
+    function verifyByIndex(stepIdx, note) {
+      if (stepIdx < 0 || stepIdx >= count) return false;
+      var msg = String(note || mappedDefs[stepIdx].label);
+      notes[stepIdx] = msg;
+      if (!verified[stepIdx]) {
+        verified[stepIdx] = true;
+        if (opts && typeof opts.onStepVerified === "function") {
+          try { opts.onStepVerified(stepIdx, msg); } catch (err) {}
+        }
+        return true;
+      }
+      return false;
+    }
+
+    function verifyByKey(key, note) {
+      var changed = false;
+      for (var j = 0; j < mappedDefs.length; j++) {
+        if (mappedDefs[j].key === key) {
+          if (verifyByIndex(j, note)) changed = true;
+        }
+      }
+      return changed;
+    }
+
+    function doneCount() {
+      return verified.filter(Boolean).length;
+    }
+
+    function emitState(detailText) {
+      if (!opts || typeof opts.onStateChange !== "function") return;
+      var pid = (practice && practice.id) ? practice.id : "TH";
+      var summary = pid + " (" + doneCount() + "/" + count + " mốc kiểm chứng): " + detailText;
+      try { opts.onStateChange(summary); } catch (err) {}
+    }
+
+    function renderFooterHtml() {
+      var dc = doneCount();
+      return (
+        '<div class="sb-ws-footer" data-ws-footer>' +
+          '<div class="sb-ws-footer__head">' +
+            '<span><b>Tiến độ kiểm chứng từ thao tác thật</b> <small style="color:var(--c-text-muted);">(bấm từng mốc để xem gợi ý thao tác)</small></span>' +
+            '<span class="badge ' + (dc === count ? "badge--success" : "badge--info") + '">' + dc + "/" + count + " mốc đạt chuẩn</span>" +
+          "</div>" +
+          '<div class="sb-ws-milestones">' +
+            mappedDefs.map(function (m, idx) {
+              var isDone = verified[idx];
+              return (
+                '<button type="button" class="sb-ws-ms' + (isDone ? " is-done" : "") + '" data-ws-ms="' + idx + '" title="' + esc(m.stepText) + '">' +
+                  '<span>' + (isDone ? "✓" : "○") + "</span>" +
+                  '<span>Mốc ' + (idx + 1) + ": " + esc(m.label) + "</span>" +
+                "</button>"
+              );
+            }).join("") +
+          "</div>" +
+        "</div>"
+      );
+    }
+
+    function getHintForIndex(idx) {
+      var m = mappedDefs[idx];
+      if (!m) return "";
+      var statusTxt = verified[idx] ? ("✓ Mốc " + (idx + 1) + " đã hoàn thành: " + (notes[idx] || m.label)) : ("Gợi ý Mốc " + (idx + 1) + ": " + m.hint);
+      return statusTxt;
+    }
+
+    return {
+      count: count,
+      defs: mappedDefs,
+      verified: verified,
+      verifyByIndex: verifyByIndex,
+      verifyByKey: verifyByKey,
+      doneCount: doneCount,
+      emitState: emitState,
+      renderFooterHtml: renderFooterHtml,
+      getHintForIndex: getHintForIndex
+    };
+  }
+
+  /* ------------------------------------------------------------
+     WORKSPACE 1: MICROSOFT WORD PRACTICE (TH-W*)
+     ------------------------------------------------------------ */
+  function mountWordPracticeWorkspace(root, practice, opts) {
+    var pid = String((practice && practice.id) || "TH-W01").toUpperCase();
+    var stepsLen = (practice && Array.isArray(practice.steps) && practice.steps.length) ? practice.steps.length : 5;
+
+    function buildWordDefs() {
+      if (pid === "TH-W02") {
+        return [
+          { key: "nd30", label: "Chuẩn hóa mẫu thư A4", hint: "Bấm nút 'Khổ A4 NĐ 30' trên thanh Ribbon để thiết lập khổ giấy và xóa khoảng trắng thừa." },
+          { key: "heading", label: "Áp Heading & trường trộn", hint: "Bấm 'Heading 1/2' để chuẩn hóa tiêu đề thư mời trước khi trộn." },
+          { key: "mergePreview", label: "Xem Preview Mail Merge", hint: "Bấm 'Mail Merge Preview' và bấm 'Người tiếp theo →' để kiểm tra bản ghi trộn thư." },
+          { key: "userEdit", label: "Soạn/kiểm tra nội dung A4", hint: "Chỉnh sửa trực tiếp nội dung trong khung giấy A4 (khi chưa khóa Restrict Editing) hoặc chấp nhận Track Changes." },
+          { key: "finalize", label: "Duyệt & khóa hoàn thiện", hint: "Bấm 'Track Changes Accept' hoặc bật 'Restrict Editing' để kiểm duyệt và khóa tệp trước khi nộp." }
+        ];
+      }
+      if (pid === "TH-W03") {
+        return [
+          { key: "secBreak", label: "Ngắt Section Break", hint: "Bấm 'Section Break' trên thanh Ribbon để tách trang bìa và đánh số trang độc lập." },
+          { key: "nd30", label: "Khổ A4 NĐ 30", hint: "Bấm 'Khổ A4 NĐ 30' để đặt lề chuẩn hành chính và căn đều văn bản." },
+          { key: "heading", label: "Áp Heading 1/2", hint: "Bấm 'Heading 1/2' để gắn cấp đề mục cho báo cáo." },
+          { key: "toc", label: "Tạo Mục lục tự động", hint: "Sau khi áp Heading 1/2, bấm 'Tạo Mục lục' để sinh bảng mục lục tự động." },
+          { key: "finalize", label: "Chấp nhận sửa / Khóa", hint: "Bấm 'Track Changes Accept' và kiểm tra bằng '¶ Show/Hide' hoặc 'Restrict Editing'." }
+        ];
+      }
+      var base = [
+        { key: "nd30", label: "Khổ A4 NĐ 30", hint: "Bấm 'Khổ A4 NĐ 30' trên Ribbon để áp khổ A4, lề chuẩn 2–3–2–2 cm và xóa dấu cách thừa." },
+        { key: "heading", label: "Áp Heading 1/2", hint: "Bấm 'Heading 1/2' để định dạng tiêu đề chính và đề mục con." },
+        { key: "toc", label: "Tạo Mục lục tự động", hint: "Bấm 'Tạo Mục lục' sau khi đã áp Heading 1/2." },
+        { key: "secOrMerge", label: "Section Break / Mail Merge", hint: "Thao tác 'Section Break' hoặc 'Mail Merge Preview' trên Ribbon." },
+        { key: "finalize", label: "Soát ¶ / Track / Restrict", hint: "Chỉnh nội dung trên giấy A4, chấp nhận 'Track Changes Accept' hoặc bật 'Restrict Editing' để khóa bảo vệ." }
+      ];
+      return base.slice(0, stepsLen);
+    }
+
+    var tracker = createMilestoneTracker(practice, opts, buildWordDefs());
+    var records = [
+      { name: "Nguyễn Minh An", cls: "CSE122.01", room: "P.304-B1" },
+      { name: "Trần Bảo Ngọc", cls: "CSE122.02", room: "P.305-B1" },
+      { name: "Lê Hoàng Nam", cls: "CSE122.01", room: "P.304-B1" }
+    ];
+    var st = {
+      marks: true,
+      nd30: false,
+      heading: false,
+      toc: false,
+      secBreak: false,
+      mergePreview: false,
+      mergeIdx: 0,
+      mergeVisited: 0,
+      trackAccepted: false,
+      restricted: false,
+      userEdited: false,
+      docBodyText: pid === "TH-W02"
+        ? "Trân trọng kính mời bạn tham dự buổi thực hành học phần Tin học đại cương (CSE122) vào lúc 19:00 thứ Sáu tại phòng máy B1. Vui lòng mang theo thẻ sinh viên và chuẩn bị báo cáo đúng thể thức."
+        : "Tôi viết văn bản này nhằm trình bày kết quả học tập, kỹ năng tin học văn phòng chuẩn Nghị định 30/2020/NĐ-CP và khả năng ứng dụng công cụ số trong học phần CSE122.",
+      banner: { type: "", text: "Sử dụng thanh Ribbon phía trên và soạn thảo trực tiếp trên khung giấy A4 bên dưới. Mỗi thao tác đúng chuẩn sẽ tự động xác nhận mốc tương ứng." }
+    };
+
+    root.innerHTML =
+      '<div class="sb-card sb-ws">' +
+        '<div class="sb-card__head">' +
+          '<div>' +
+            '<span class="sb-eyebrow">MICROSOFT WORD PRACTICE WORKSPACE • ' + esc(pid) + '</span>' +
+            '<h3 class="sb-title">' + esc((practice && practice.title) || "Thực hành Microsoft Word chuẩn NĐ 30") + '</h3>' +
+          '</div>' +
+          '<button type="button" class="btn btn--secondary btn--sm" data-w-reset>Làm mới phiên</button>' +
+        '</div>' +
+        '<div class="sb-ws-ribbon" role="toolbar" aria-label="Thanh Ribbon Word thực hành">' +
+          '<div class="sb-ws-ribbon__row">' +
+            '<span class="sb-ws-ribbon__lbl">Home &amp; Layout</span>' +
+            '<button type="button" class="sb-btn is-on" data-w-act="marks">¶ Show/Hide</button>' +
+            '<button type="button" class="sb-btn" data-w-act="nd30">Khổ A4 NĐ 30</button>' +
+            '<button type="button" class="sb-btn" data-w-act="heading">Heading 1/2</button>' +
+            '<button type="button" class="sb-btn" data-w-act="toc">Tạo Mục lục</button>' +
+          '</div>' +
+          '<div class="sb-ws-ribbon__row">' +
+            '<span class="sb-ws-ribbon__lbl">Mailings &amp; Review</span>' +
+            '<button type="button" class="sb-btn" data-w-act="secBreak">Section Break</button>' +
+            '<button type="button" class="sb-btn" data-w-act="mergePreview">Mail Merge Preview</button>' +
+            '<button type="button" class="sb-btn" data-w-act="trackAccept">Track Changes Accept</button>' +
+            '<button type="button" class="sb-btn" data-w-act="restrict">Restrict Editing</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="sb-ws-banner" data-w-banner></div>' +
+        '<div class="sb-paper" data-w-paper></div>' +
+        '<div data-w-footer></div>' +
+      '</div>';
+
+    function emitWordSummary() {
+      var flags = [];
+      if (st.nd30) flags.push("Khổ A4 NĐ 30");
+      if (st.heading) flags.push("Heading 1/2");
+      if (st.toc && st.heading) flags.push("Mục lục tự động");
+      if (st.secBreak) flags.push("Section Break");
+      if (st.mergePreview) flags.push("Mail Merge Preview (" + (st.mergeIdx + 1) + "/3)");
+      if (st.trackAccepted) flags.push("Đã Accept Track Changes");
+      if (st.restricted) flags.push("Đã bật Restrict Editing");
+      if (st.userEdited) flags.push("Đã chỉnh sửa trực tiếp trên giấy A4");
+      tracker.emitState(flags.length ? flags.join(", ") : "Đã mở phiên Word thực hành");
+    }
+
+    function render() {
+      var actMap = {
+        marks: st.marks,
+        nd30: st.nd30,
+        heading: st.heading,
+        toc: st.toc,
+        secBreak: st.secBreak,
+        mergePreview: st.mergePreview,
+        trackAccept: st.trackAccepted,
+        restrict: st.restricted
+      };
+      root.querySelectorAll("[data-w-act]").forEach(function (b) {
+        var k = b.getAttribute("data-w-act");
+        b.classList.toggle("is-on", !!actMap[k]);
+      });
+
+      var bannerEl = root.querySelector("[data-w-banner]");
+      bannerEl.className = "sb-ws-banner" + (st.banner.type ? " is-" + st.banner.type : "");
+      bannerEl.textContent = st.banner.text;
+
+      var rec = records[st.mergeIdx];
+      var markSym = st.marks ? '<span class="sb-mark">¶</span>' : "";
+      var spaceJunk = st.nd30 ? "" : '<span class="sb-bad-sp">' + (st.marks ? "·····" : "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;") + "</span>";
+      var mergeName = st.mergePreview
+        ? '<b class="sb-merge-live">' + esc(rec.name) + "</b>"
+        : '<code class="sb-merge-field">«Ho_Ten»</code>';
+      var mergeCls = st.mergePreview
+        ? '<b class="sb-merge-live">' + esc(rec.cls) + "</b>"
+        : '<code class="sb-merge-field">«Lop»</code>';
+      var mergeRoom = st.mergePreview
+        ? '<b class="sb-merge-live">' + esc(rec.room) + "</b>"
+        : '<code class="sb-merge-field">«Phong»</code>';
+
+      var tocHtml = st.toc
+        ? (st.heading
+            ? '<div class="sb-toc-box"><b>MỤC LỤC TỰ ĐỘNG (Table of Contents)</b>' +
+                '<div class="sb-toc-row"><span>1. ' + esc((practice && practice.title) || "Nội dung chính") + '</span><span>Trang 1</span></div>' +
+                '<div class="sb-toc-row"><span style="padding-left:14px;">1.1. Thông tin chi tiết &amp; Trộn thư</span><span>Trang ' + (st.secBreak ? "1 (S2)" : "1") + '</span></div>' +
+              '</div>'
+            : '<div class="sb-toc-box is-warn">⚠ Chưa áp dụng Style <b>Heading 1/2</b> nên Mục lục đang trống! Hãy bấm nút "Heading 1/2" trước rồi tạo lại Mục lục.</div>')
+        : "";
+
+      var lockHtml = st.restricted
+        ? '<div class="sb-ws-lock-bar"><span>🔒 Đang bật Restrict Editing (Chỉ đọc — không thể sửa nội dung)</span><span>Read-Only</span></div>'
+        : "";
+
+      var redlineHtml = st.trackAccepted
+        ? '<div class="sb-toc-box" style="background:#ecfdf5;border-color:#6ee7b7;color:#065f46;">✓ Track Changes: Đã chấp nhận bản sửa đổi "Chuẩn thể thức NĐ 30/2020/NĐ-CP — Học kỳ 2026".</div>'
+        : '<div class="sb-ws-redline"><b>Track Changes (Chờ duyệt):</b> Áp dụng thể thức <del>TCVN cũ 2011</del><ins>Nghị định 30/2020/NĐ-CP — Học kỳ 2026</ins> cho toàn bộ báo cáo.</div>';
+
+      var secHtml = st.secBreak
+        ? '<div class="sb-sec-break">════ Section Break (Next Page) • Link to Previous: OFF → Đánh số trang 1 độc lập ════</div>'
+        : "";
+
+      var mergeNav = st.mergePreview
+        ? '<div class="sb-mini-pager"><span>Đang Preview bản ghi <b>' + (st.mergeIdx + 1) + "/" + records.length + '</b> (' + esc(rec.name) + ' • ' + esc(rec.cls) + ')</span><button type="button" class="sb-btn" data-w-next-rec>Người tiếp theo →</button></div>'
+        : "";
+
+      var paper = root.querySelector("[data-w-paper]");
+      paper.className = "sb-paper" + (st.nd30 ? " is-nd30" : "");
+      paper.innerHTML =
+        lockHtml +
+        tocHtml +
+        '<div class="' + (st.heading ? "sb-h1-styled" : "sb-h1-raw") + '">1. ' + esc((practice && practice.title) || "Văn bản thực hành CSE122") + markSym + "</div>" +
+        '<div class="' + (st.heading ? "sb-ws-h2-styled" : "sb-ws-h2-raw") + '">1.1. Thông tin người nhận &amp; Nội dung chính' + markSym + "</div>" +
+        '<p class="sb-para">' + spaceJunk + "Kính gửi: " + mergeName + " — Lớp: " + mergeCls + " — Phòng: " + mergeRoom + "." + markSym + "</p>" +
+        '<div class="sb-ws-doc-edit" data-w-editable contenteditable="' + (st.restricted ? "false" : "true") + '" aria-label="Khung soạn thảo văn bản A4">' + esc(st.docBodyText) + "</div>" +
+        redlineHtml +
+        secHtml +
+        mergeNav +
+        '<div class="sb-paper__foot">' +
+          (st.nd30 ? "Khổ A4 (21×29.7cm) • Lề 2–3–2–2cm • " : "Khổ mặc định • ") +
+          (st.secBreak ? "Section 2 • Trang 1 (Độc lập)" : "Trang 1 (Chưa tách Section)") +
+          (st.userEdited ? " • Đã chỉnh sửa nội dung ✓" : "") +
+        "</div>";
+
+      root.querySelector("[data-w-footer]").innerHTML = tracker.renderFooterHtml();
+    }
+
+    root.addEventListener("input", function (e) {
+      if (e.target.matches("[data-w-editable]")) {
+        var txt = e.target.innerText || "";
+        st.docBodyText = txt;
+        if (!st.userEdited && txt.trim().length >= 12) {
+          st.userEdited = true;
+          tracker.verifyByKey("userEdit", "Đã soạn/chỉnh sửa trực tiếp văn bản trên khung giấy A4");
+          st.banner = { type: "ok", text: "✓ Đã ghi nhận thao tác soạn thảo trực tiếp trên khung giấy A4 (contenteditable)." };
+          root.querySelector("[data-w-footer]").innerHTML = tracker.renderFooterHtml();
+          var bEl = root.querySelector("[data-w-banner]");
+          if (bEl) { bEl.className = "sb-ws-banner is-ok"; bEl.textContent = st.banner.text; }
+          emitWordSummary();
+        }
+      }
+    });
+
+    root.addEventListener("click", function (e) {
+      var msBtn = e.target.closest("[data-ws-ms]");
+      if (msBtn) {
+        var idx = Number(msBtn.getAttribute("data-ws-ms"));
+        st.banner = { type: "", text: tracker.getHintForIndex(idx) };
+        render();
+        return;
+      }
+      if (e.target.closest("[data-w-reset]")) {
+        st.marks = true; st.nd30 = false; st.heading = false; st.toc = false;
+        st.secBreak = false; st.mergePreview = false; st.mergeIdx = 0; st.mergeVisited = 0;
+        st.trackAccepted = false; st.restricted = false; st.userEdited = false;
+        st.banner = { type: "", text: "Đã đặt lại trang giấy A4 về trạng thái ban đầu." };
+        render();
+        emitWordSummary();
+        return;
+      }
+      if (e.target.closest("[data-w-next-rec]")) {
+        st.mergeIdx = (st.mergeIdx + 1) % records.length;
+        st.mergeVisited++;
+        if (st.mergeVisited >= 1) {
+          tracker.verifyByKey("mergePreview", "Đã xem trước nhiều bản ghi Mail Merge (" + records[st.mergeIdx].name + ")");
+          tracker.verifyByKey("secOrMerge", "Đã kiểm thử Mail Merge Preview với nhiều người nhận");
+          st.banner = { type: "ok", text: "✓ Đã duyệt bản ghi Mail Merge " + (st.mergeIdx + 1) + "/" + records.length + " (" + records[st.mergeIdx].name + ")." };
+        }
+        render();
+        emitWordSummary();
+        return;
+      }
+      var act = e.target.closest("[data-w-act]");
+      if (!act) return;
+      var k = act.getAttribute("data-w-act");
+      if (k === "marks") {
+        st.marks = !st.marks;
+        st.banner = { type: "", text: st.marks ? "Đã bật ¶ Show/Hide: quan sát ký tự xuống dòng ¶ và khoảng trắng thừa." : "Đã tắt ký tự ẩn ¶ Show/Hide để xem bản in sạch." };
+      } else if (k === "nd30") {
+        st.nd30 = !st.nd30;
+        if (st.nd30) {
+          tracker.verifyByKey("nd30", "Đã áp chuẩn khổ A4 & lề Nghị định 30/2020/NĐ-CP");
+          st.banner = { type: "ok", text: "✓ Đã thiết lập khổ giấy A4 (21×29.7cm), lề 2–3–2–2cm, giãn dòng chuẩn NĐ 30 và dọn dấu cách thừa." };
+        }
+      } else if (k === "heading") {
+        st.heading = !st.heading;
+        if (st.heading) {
+          tracker.verifyByKey("heading", "Đã áp Style Heading 1 và Heading 2 đồng bộ");
+          st.banner = { type: "ok", text: "✓ Đã áp dụng Style Heading 1 cho tiêu đề chính và Heading 2 cho mục con." };
+          if (st.toc) {
+            tracker.verifyByKey("toc", "Đã sinh Mục lục tự động từ Heading 1/2");
+          }
+        }
+      } else if (k === "toc") {
+        st.toc = !st.toc;
+        if (st.toc && st.heading) {
+          tracker.verifyByKey("toc", "Đã tạo Mục lục tự động (TOC) chuẩn từ Heading 1/2");
+          st.banner = { type: "ok", text: "✓ Đã chèn Mục lục tự động từ hệ thống Heading 1/2." };
+        } else if (st.toc && !st.heading) {
+          st.banner = { type: "warn", text: "⚠ Mục lục đang trống vì văn bản chưa áp Heading 1/2! Hãy bấm 'Heading 1/2' trước." };
+        }
+      } else if (k === "secBreak") {
+        st.secBreak = !st.secBreak;
+        if (st.secBreak) {
+          tracker.verifyByKey("secBreak", "Đã chèn Section Break (Next Page) và tắt Link to Previous");
+          tracker.verifyByKey("secOrMerge", "Đã tách Section Break đánh số trang độc lập");
+          st.banner = { type: "ok", text: "✓ Đã chèn Section Break (Next Page) và tách đánh số trang độc lập." };
+        }
+      } else if (k === "mergePreview") {
+        st.mergePreview = !st.mergePreview;
+        if (st.mergePreview) {
+          tracker.verifyByKey("secOrMerge", "Đã bật Mail Merge Preview hiển thị dữ liệu sinh viên");
+          if (pid === "TH-W02") {
+            st.banner = { type: "", text: "Đang bật Preview bản ghi 1/3 — hãy bấm 'Người tiếp theo →' trên trang thư để kiểm tra ít nhất 2 người nhận!" };
+          } else {
+            tracker.verifyByKey("mergePreview", "Đã bật Mail Merge Preview");
+            st.banner = { type: "ok", text: "✓ Đã bật Mail Merge Preview hiển thị trực tiếp trường «Ho_Ten», «Lop», «Phong»." };
+          }
+        }
+      } else if (k === "trackAccept") {
+        st.trackAccepted = true;
+        tracker.verifyByKey("finalize", "Đã chấp nhận chỉnh sửa Track Changes");
+        tracker.verifyByKey("userEdit", "Đã rà soát và chấp nhận Track Changes");
+        st.banner = { type: "ok", text: "✓ Đã chấp nhận (Accept) đề xuất sửa đổi trong Track Changes." };
+      } else if (k === "restrict") {
+        st.restricted = !st.restricted;
+        if (st.restricted) {
+          tracker.verifyByKey("finalize", "Đã bật Restrict Editing bảo vệ tài liệu chỉ đọc");
+          st.banner = { type: "ok", text: "🔒 Đã kích hoạt Restrict Editing — khung giấy A4 chuyển sang chế độ Read-Only." };
+        } else {
+          st.banner = { type: "", text: "🔓 Đã mở khóa Restrict Editing — bạn có thể soạn thảo trực tiếp trên giấy A4." };
+        }
+      }
+      render();
+      emitWordSummary();
+    });
+
+    render();
+  }
+
+  /* ------------------------------------------------------------
+     WORKSPACE 2: MICROSOFT EXCEL PRACTICE (TH-E*)
+     ------------------------------------------------------------ */
+  function mountExcelPracticeWorkspace(root, practice, opts) {
+    var pid = String((practice && practice.id) || "TH-E01").toUpperCase();
+    var stepsLen = (practice && Array.isArray(practice.steps) && practice.steps.length) ? practice.steps.length : 5;
+
+    function buildExcelDefs() {
+      if (pid === "TH-E02") {
+        return [
+          { key: "clean", label: "Làm sạch TRIM/UNIQUE", hint: "Bấm 'Lọc dữ liệu bẩn (TRIM/UNIQUE)' để xóa khoảng trắng thừa và dòng trùng lặp." },
+          { key: "lockFill", label: "Công thức khóa $ + Fill", hint: "Nhập công thức có khóa tuyệt đối $ (vd: =B2*$F$3+C2*$F$2) ở ô D2 rồi bấm 'Kéo Fill Handle ↓'." },
+          { key: "cond", label: "Hàm IF / VLOOKUP / XLOOKUP", hint: "Chọn ô E2 và chạy công thức =IF(D2>=8,\"Giỏi\",\"Đạt\") hoặc VLOOKUP/XLOOKUP rồi kéo Fill Handle." },
+          { key: "agg", label: "Tổng hợp SUM / AVERAGE", hint: "Chọn ô tổng kết D8 và nhập =SUM(D2:D6) hoặc =AVERAGE(D2:D6)." },
+          { key: "chart", label: "Tạo biểu đồ cột", hint: "Bấm 'Tạo biểu đồ cột trực tiếp' sau khi đã có dữ liệu chuẩn." }
+        ];
+      }
+      if (pid === "TH-E03") {
+        return [
+          { key: "agg", label: "Tính SUM / AVERAGE", hint: "Chọn ô D8 và chạy công thức =SUM(C2:C6) hoặc =AVERAGE(C2:C6)." },
+          { key: "lockFill", label: "Khóa $ + Kéo Fill Handle", hint: "Chọn ô D2, gõ công thức khóa tuyệt đối (vd: =B2*$F$3+C2*$F$2) và bấm 'Kéo Fill Handle ↓'." },
+          { key: "chart", label: "Vẽ biểu đồ cột", hint: "Bấm 'Tạo biểu đồ cột trực tiếp' để trực quan hóa số liệu." },
+          { key: "cond", label: "Phân loại IF / XLOOKUP", hint: "Chọn ô E2, gõ =IF(D2>=8,\"Giỏi\",\"Đạt\") hoặc =XLOOKUP(...) rồi kéo xuống." },
+          { key: "clean", label: "Chuẩn hóa TRIM/UNIQUE", hint: "Bấm 'Lọc dữ liệu bẩn (TRIM/UNIQUE)' để loại bỏ dòng trùng & khoảng trắng thừa." }
+        ];
+      }
+      return [
+        { key: "clean", label: "Làm sạch TRIM/UNIQUE", hint: "Bấm 'Lọc dữ liệu bẩn (TRIM/UNIQUE)' để chuẩn hóa cột tên và loại bỏ dòng trùng." },
+        { key: "lockFill", label: "Khóa $ & Kéo Fill Handle", hint: "Tại ô D2 nhập công thức khóa tuyệt đối (vd: =B2*$F$3+C2*$F$2) rồi bấm 'Kéo Fill Handle ↓'." },
+        { key: "cond", label: "Hàm IF / VLOOKUP / XLOOKUP", hint: "Tại ô E2 nhập =IF(D2>=5,\"Đạt\",\"Học lại\") hoặc =VLOOKUP(D2,$G$2:$H$5,2,TRUE) / =XLOOKUP(...) rồi kéo xuống." },
+        { key: "agg", label: "Thống kê SUM / AVERAGE", hint: "Tại ô tổng kết D8 nhập =SUM(D2:D6) hoặc =AVERAGE(D2:D6)." },
+        { key: "chart", label: "Tạo biểu đồ cột", hint: "Bấm 'Tạo biểu đồ cột trực tiếp' để dựng biểu đồ từ cột kết quả." }
+      ].slice(0, stepsLen);
+    }
+
+    var tracker = createMilestoneTracker(practice, opts, buildExcelDefs());
+    var INITIAL_ROWS = [
+      { name: "  Nguyễn Minh An  ", b: 8.5, c: 9.0, dirty: true },
+      { name: "  Trần Bảo Ngọc", b: 9.0, c: 9.4, dirty: true },
+      { name: "  Trần Bảo Ngọc", b: 9.0, c: 9.4, dup: true, dirty: true },
+      { name: "Lê Hoàng Nam  ", b: 6.0, c: 6.8, dirty: true },
+      { name: "Phạm Thu Hà", b: 7.5, c: 8.2, dirty: false },
+      { name: "Đỗ Quốc Việt", b: 4.5, c: 4.8, dirty: false }
+    ];
+    var WEIGHT_CK = 0.7; // $F$2
+    var WEIGHT_QT = 0.3; // $F$3
+    var LOOKUP_TBL = [
+      { min: 0, label: "Yếu" },
+      { min: 5, label: "Trung bình" },
+      { min: 7, label: "Khá" },
+      { min: 8.5, label: "Giỏi" }
+    ];
+
+    var st = {
+      rows: INITIAL_ROWS.map(function (r) { return { name: r.name, b: r.b, c: r.c, dup: !!r.dup, dirty: !!r.dirty }; }),
+      cleaned: false,
+      activeTarget: "D2", // D2 | E2 | D8
+      formulaD: "=B2*$F$3+C2*$F$2",
+      formulaE: '=IF(D2>=5,"Đạt","Học lại")',
+      formulaAgg: "=AVERAGE(D2:D6)",
+      appliedD: false,
+      filledD: false,
+      appliedE: false,
+      filledE: false,
+      appliedAgg: false,
+      showChart: false,
+      banner: { type: "", text: "Chọn ô mục tiêu (D2, E2 hoặc D8), gõ công thức vào thanh fx rồi bấm 'Áp dụng fx' và 'Kéo Fill Handle ↓'." }
+    };
+
+    function getActiveFormula() {
+      if (st.activeTarget === "E2") return st.formulaE;
+      if (st.activeTarget === "D8") return st.formulaAgg;
+      return st.formulaD;
+    }
+    function setActiveFormula(val) {
+      if (st.activeTarget === "E2") st.formulaE = val;
+      else if (st.activeTarget === "D8") st.formulaAgg = val;
+      else st.formulaD = val;
+    }
+
+    function evalNumericD(rawF, rowIdx) {
+      var f = String(rawF || "").trim();
+      if (!f) return { val: "", num: NaN, err: false };
+      if (f.charAt(0) !== "=") return { val: f, num: Number(f), err: false };
+      var up = f.toUpperCase().replace(/\s+/g, "");
+      var r = st.rows[rowIdx];
+      if (!r) return { val: "", num: NaN, err: false };
+
+      // Weighted with absolute lock: =B2*$F$3+C2*$F$2 or =C2*$F$2+B2*$F$3
+      if (/^=(B2\*\$F\$3\+C2\*\$F\$2|C2\*\$F\$2\+B2\*\$F\$3|\$F\$3\*B2\+\$F\$2\*C2|\$F\$2\*C2\+\$F\$3\*B2)$/.test(up)) {
+        var v = r.b * WEIGHT_QT + r.c * WEIGHT_CK;
+        return { val: v.toFixed(1), num: Number(v.toFixed(1)), err: false, locked: true };
+      }
+      // Weighted missing $ lock: =B2*F3+C2*F2
+      if (/^=(B2\*F3\+C2\*F2|C2\*F2\+B2\*F3)$/.test(up)) {
+        if (rowIdx === 0) {
+          var v0 = r.b * WEIGHT_QT + r.c * WEIGHT_CK;
+          return { val: v0.toFixed(1), num: Number(v0.toFixed(1)), err: false, locked: false };
+        }
+        return { val: "0 (Trượt ô F" + (rowIdx + 2) + "!)", num: 0, err: true, missingLock: true };
+      }
+      // Simple absolute multiply: =C2*$F$2 or =B2*$F$2
+      if (/^=([BC])2\*\$F\$([23])$/.test(up) || /^=\$F\$([23])\*([BC])2$/.test(up)) {
+        var col = up.indexOf("B2") !== -1 ? "b" : "c";
+        var w = up.indexOf("$F$3") !== -1 ? WEIGHT_QT : WEIGHT_CK;
+        var res = r[col] * w;
+        return { val: res.toFixed(1), num: Number(res.toFixed(1)), err: false, locked: true };
+      }
+      // Simple relative multiply missing $: =C2*F2
+      if (/^=([BC])2\*F([23])$/.test(up)) {
+        if (rowIdx === 0) {
+          var col0 = up.indexOf("B2") !== -1 ? "b" : "c";
+          var w0 = up.indexOf("F3") !== -1 ? WEIGHT_QT : WEIGHT_CK;
+          var res0 = r[col0] * w0;
+          return { val: res0.toFixed(1), num: Number(res0.toFixed(1)), err: false, locked: false };
+        }
+        return { val: "0 (Quên khóa $!)", num: 0, err: true, missingLock: true };
+      }
+      // SUM/AVERAGE on row B2:C2
+      if (/^=SUM\(B2:C2\)$/.test(up)) {
+        var s = r.b + r.c;
+        return { val: s.toFixed(1), num: Number(s.toFixed(1)), err: false, isAgg: true };
+      }
+      if (/^=AVERAGE\(B2:C2\)$/.test(up)) {
+        var av = (r.b + r.c) / 2;
+        return { val: av.toFixed(1), num: Number(av.toFixed(1)), err: false, isAgg: true };
+      }
+      return { val: "#NAME?", num: NaN, err: true };
+    }
+
+    function lookupRank(score) {
+      var out = LOOKUP_TBL[0].label;
+      for (var i = 0; i < LOOKUP_TBL.length; i++) {
+        if (score >= LOOKUP_TBL[i].min) out = LOOKUP_TBL[i].label;
+      }
+      return out;
+    }
+
+    function evalCondE(rawF, rowIdx, dNum) {
+      var f = String(rawF || "").trim();
+      if (!f) return { val: "", err: false };
+      if (f.charAt(0) !== "=") return { val: f, err: false };
+      var up = f.toUpperCase().replace(/\s+/g, "");
+      var r = st.rows[rowIdx];
+      var score = !isNaN(dNum) ? dNum : r.c;
+
+      // IF(col2 op num, "a", "b")
+      var mIf = f.trim().match(/^=\s*IF\s*\(\s*([BCD])2\s*(>=|<=|>|<|=)\s*(\d+(?:\.\d+)?)\s*,\s*"([^"]+)"\s*,\s*"([^"]+)"\s*\)$/i);
+      if (mIf) {
+        var cName = mIf[1].toUpperCase();
+        var lhs = cName === "B" ? r.b : cName === "C" ? r.c : score;
+        var op = mIf[2];
+        var rhs = parseFloat(mIf[3]);
+        var cond = op === ">=" ? lhs >= rhs : op === "<=" ? lhs <= rhs : op === ">" ? lhs > rhs : op === "<" ? lhs < rhs : lhs === rhs;
+        return { val: cond ? mIf[4] : mIf[5], err: false, isCond: true };
+      }
+      // VLOOKUP(D2, $G$2:$H$5, 2, TRUE/1)
+      if (/^=VLOOKUP\([BCD]2,/.test(up)) {
+        var hasLock = /\$G\$2:\$H\$5/.test(up);
+        if (!hasLock && rowIdx > 0) {
+          return { val: "#N/A (Quên khóa $G$2:$H$5!)", err: true, missingLock: true };
+        }
+        return { val: lookupRank(score), err: false, isCond: true, locked: hasLock };
+      }
+      // XLOOKUP(D2, $G$2:$G$5, $H$2:$H$5, ...)
+      if (/^=XLOOKUP\([BCD]2,/.test(up)) {
+        var hasXLock = /\$G\$2:\$G\$5/.test(up) && /\$H\$2:\$H\$5/.test(up);
+        if (!hasXLock && rowIdx > 0) {
+          return { val: "#N/A (Khóa $ vùng tra cứu!)", err: true, missingLock: true };
+        }
+        return { val: lookupRank(score), err: false, isCond: true, locked: hasXLock };
+      }
+      return { val: "#NAME?", err: true };
+    }
+
+    function evalAgg(rawF, dNums) {
+      var f = String(rawF || "").trim();
+      if (!f) return { val: "", err: false };
+      if (f.charAt(0) !== "=") return { val: f, err: false };
+      var up = f.toUpperCase().replace(/\s+/g, "");
+      var m = up.match(/^=(SUM|AVERAGE|MAX|MIN)\(([BCD])2:\2([3-9])\)$/);
+      if (m) {
+        var fn = m[1];
+        var col = m[2];
+        var vals = st.rows.map(function (r, idx) {
+          if (col === "B") return r.b;
+          if (col === "C") return r.c;
+          return !isNaN(dNums[idx]) ? dNums[idx] : (r.b * WEIGHT_QT + r.c * WEIGHT_CK);
+        });
+        if (!vals.length) return { val: "0", err: false };
+        var res = 0;
+        if (fn === "SUM") res = vals.reduce(function (a, b) { return a + b; }, 0);
+        else if (fn === "AVERAGE") res = vals.reduce(function (a, b) { return a + b; }, 0) / vals.length;
+        else if (fn === "MAX") res = Math.max.apply(null, vals);
+        else if (fn === "MIN") res = Math.min.apply(null, vals);
+        return { val: fn + " = " + res.toFixed(2), err: false, isAgg: true };
+      }
+      return { val: "#NAME? (Vd: =SUM(D2:D6) hoặc =AVERAGE(D2:D6))", err: true };
+    }
+
+    root.innerHTML =
+      '<div class="sb-card sb-ws">' +
+        '<div class="sb-card__head">' +
+          '<div>' +
+            '<span class="sb-eyebrow">MICROSOFT EXCEL PRACTICE WORKSPACE • ' + esc(pid) + '</span>' +
+            '<h3 class="sb-title">' + esc((practice && practice.title) || "Bảng tính Excel tương tác") + '</h3>' +
+          '</div>' +
+          '<button type="button" class="btn btn--secondary btn--sm" data-x-reset>Làm mới phiên</button>' +
+        '</div>' +
+        '<div class="sb-ws-ribbon">' +
+          '<div class="sb-ws-ribbon__row">' +
+            '<span class="sb-ws-ribbon__lbl">Ô đang chọn</span>' +
+            '<button type="button" class="sb-btn is-on" data-x-target="D2">D2 (Điểm TK / Khóa $)</button>' +
+            '<button type="button" class="sb-btn" data-x-target="E2">E2 (IF / VLOOKUP / XLOOKUP)</button>' +
+            '<button type="button" class="sb-btn" data-x-target="D8">D8 (SUM / AVERAGE)</button>' +
+          '</div>' +
+          '<div class="sb-fx-bar">' +
+            '<span class="sb-fx-tag" data-x-celltag>D2 | fx</span>' +
+            '<input type="text" class="sb-fx-input" data-x-input value="=B2*$F$3+C2*$F$2" aria-label="Thanh công thức Excel fx">' +
+            '<button type="button" class="btn btn--secondary btn--sm" data-x-apply>Áp dụng fx</button>' +
+            '<button type="button" class="btn btn--primary btn--sm" data-x-fill>Kéo Fill Handle ↓</button>' +
+          '</div>' +
+          '<div class="sb-ws-ribbon__row">' +
+            '<span class="sb-ws-ribbon__lbl">Công thức mẫu</span>' +
+            '<button type="button" class="sb-btn" data-x-preset-t="D2" data-x-preset="=B2*F3+C2*F2">Thử quên $: =B2*F3+C2*F2</button>' +
+            '<button type="button" class="sb-btn" data-x-preset-t="D2" data-x-preset="=B2*$F$3+C2*$F$2">Khóa $: =B2*$F$3+C2*$F$2</button>' +
+            '<button type="button" class="sb-btn" data-x-preset-t="E2" data-x-preset=\'=IF(D2>=5,"Đạt","Học lại")\'>=IF(...)</button>' +
+            '<button type="button" class="sb-btn" data-x-preset-t="E2" data-x-preset="=VLOOKUP(D2,$G$2:$H$5,2,TRUE)">=VLOOKUP(...)</button>' +
+            '<button type="button" class="sb-btn" data-x-preset-t="E2" data-x-preset=\'==XLOOKUP\'>=XLOOKUP(...)</button>' +
+            '<button type="button" class="sb-btn" data-x-preset-t="D8" data-x-preset="=AVERAGE(D2:D6)">=AVERAGE(...)</button>' +
+            '<button type="button" class="sb-btn" data-x-preset-t="D8" data-x-preset="=SUM(D2:D6)">=SUM(...)</button>' +
+          '</div>' +
+          '<div class="sb-ws-ribbon__row">' +
+            '<span class="sb-ws-ribbon__lbl">Dữ liệu &amp; Trực quan</span>' +
+            '<button type="button" class="sb-btn" data-x-clean>Lọc dữ liệu bẩn (TRIM / UNIQUE)</button>' +
+            '<button type="button" class="sb-btn" data-x-chart>Tạo biểu đồ cột trực tiếp</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="sb-ws-banner" data-x-banner></div>' +
+        '<div class="sb-sheet-wrap" data-x-grid></div>' +
+        '<div data-x-chart-slot></div>' +
+        '<div data-x-footer></div>' +
+      '</div>';
+
+    var xlBtn = root.querySelector('[data-x-preset="==XLOOKUP"]');
+    if (xlBtn) xlBtn.setAttribute("data-x-preset", '=XLOOKUP(D2,$G$2:$G$5,$H$2:$H$5,"Chưa xếp",-1)');
+
+    function emitExcelSummary() {
+      var parts = [];
+      if (st.cleaned) parts.push("Đã làm sạch TRIM/UNIQUE (" + st.rows.length + " dòng duy nhất)");
+      if (st.filledD) parts.push("Cột D: " + st.formulaD + " (Fill Handle)");
+      if (st.filledE || st.appliedE) parts.push("Cột E: " + st.formulaE);
+      if (st.appliedAgg) parts.push("Tổng hợp D8: " + st.formulaAgg);
+      if (st.showChart) parts.push("Đã tạo biểu đồ cột");
+      tracker.emitState(parts.length ? parts.join(" • ") : "Đang mở bảng tính Excel");
+    }
+
+    function render() {
+      root.querySelectorAll("[data-x-target]").forEach(function (b) {
+        b.classList.toggle("is-on", b.getAttribute("data-x-target") === st.activeTarget);
+      });
+      var cleanBtn = root.querySelector("[data-x-clean]");
+      if (cleanBtn) cleanBtn.classList.toggle("is-on", st.cleaned);
+      var chartBtn = root.querySelector("[data-x-chart]");
+      if (chartBtn) chartBtn.classList.toggle("is-on", st.showChart);
+
+      root.querySelector("[data-x-celltag]").textContent = st.activeTarget + " | fx";
+      var inp = root.querySelector("[data-x-input]");
+      if (inp && document.activeElement !== inp) inp.value = getActiveFormula();
+
+      var bEl = root.querySelector("[data-x-banner]");
+      bEl.className = "sb-ws-banner" + (st.banner.type ? " is-" + st.banner.type : "");
+      bEl.textContent = st.banner.text;
+
+      var dNums = [];
+      var bodyHtml = st.rows.map(function (r, idx) {
+        var showD = st.appliedD && (idx === 0 || st.filledD);
+        var resD = showD ? evalNumericD(st.formulaD, idx) : { val: idx === 0 ? "(chạy fx D2)" : "—", num: NaN, err: false };
+        dNums.push(resD.num);
+
+        var showE = st.appliedE && (idx === 0 || st.filledE);
+        var resE = showE ? evalCondE(st.formulaE, idx, resD.num) : { val: idx === 0 ? "(chạy fx E2)" : "—", err: false };
+
+        var fCell = idx === 0
+          ? '<td class="sb-cell-const"><b>0.7</b> <small>($F$2 CK)</small></td>'
+          : idx === 1
+            ? '<td class="sb-cell-const"><b>0.3</b> <small>($F$3 QT)</small></td>'
+            : '<td class="sb-cell-empty">(trống)</td>';
+
+        var gCell = idx < LOOKUP_TBL.length
+          ? '<td class="sb-cell-const">' + LOOKUP_TBL[idx].min + " → " + LOOKUP_TBL[idx].label + "</td>"
+          : '<td class="sb-cell-empty"></td>';
+
+        var nameDisp = r.dirty
+          ? '<span class="sb-bad-sp">' + esc(r.name).replace(/ /g, "·") + "</span>" + (r.dup ? ' <small style="color:#dc2626;">(Trùng!)</small>' : "")
+          : esc(r.name);
+
+        return (
+          "<tr>" +
+            '<td class="sb-row-num">' + (idx + 2) + "</td>" +
+            "<td>" + nameDisp + "</td>" +
+            '<td class="sb-num">' + r.b.toFixed(1) + "</td>" +
+            '<td class="sb-num">' + r.c.toFixed(1) + "</td>" +
+            '<td class="sb-cell-res' + (resD.err ? " is-err" : showD ? " is-ok" : "") + '">' + esc(resD.val) + "</td>" +
+            '<td class="sb-cell-res' + (resE.err ? " is-err" : showE ? " is-ok" : "") + '">' + esc(resE.val) + "</td>" +
+            fCell +
+            gCell +
+          "</tr>"
+        );
+      }).join("");
+
+      var aggRes = st.appliedAgg ? evalAgg(st.formulaAgg, dNums) : { val: "(chọn D8 gõ SUM/AVERAGE)", err: false };
+      var sumRow =
+        '<tr style="background:#f8fafc;font-weight:700;">' +
+          '<td class="sb-row-num">8</td>' +
+          '<td colspan="3">Tổng hợp lớp (Ô D8)</td>' +
+          '<td colspan="2" class="sb-cell-res' + (aggRes.err ? " is-err" : st.appliedAgg ? " is-ok" : "") + '">' + esc(aggRes.val) + "</td>" +
+          '<td colspan="2" class="sb-cell-empty">Bảng tra G2:H5</td>' +
+        "</tr>";
+
+      root.querySelector("[data-x-grid]").innerHTML =
+        '<table class="sb-excel-tbl">' +
+          "<thead><tr><th></th><th>A (Họ tên)</th><th>B (QT)</th><th>C (CK)</th><th>D (Tổng kết)</th><th>E (Xếp loại)</th><th>F (Trọng số)</th><th>G:H (Bảng tra)</th></tr></thead>" +
+          "<tbody>" + bodyHtml + sumRow + "</tbody>" +
+        "</table>";
+
+      var chartSlot = root.querySelector("[data-x-chart-slot]");
+      if (st.showChart) {
+        var barsHtml = st.rows.map(function (r, idx) {
+          var v = !isNaN(dNums[idx]) ? dNums[idx] : Number((r.b * WEIGHT_QT + r.c * WEIGHT_CK).toFixed(1));
+          var h = Math.max(12, Math.min(100, Math.round((v / 10) * 98)));
+          var shortName = r.name.trim().split(" ").slice(-2).join(" ");
+          return (
+            '<div class="sb-ws-chart-col">' +
+              '<span class="sb-ws-chart-val">' + v.toFixed(1) + "</span>" +
+              '<div class="sb-ws-chart-bar" style="height:' + h + 'px;"></div>' +
+              '<span class="sb-ws-chart-lbl">' + esc(shortName) + "</span>" +
+            "</div>"
+          );
+        }).join("");
+        chartSlot.innerHTML =
+          '<div class="sb-ws-chart-box">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:4px;">' +
+              '<b>Biểu đồ cột (Clustered Column) — Kết quả học tập CSE122</b>' +
+              '<small style="color:var(--c-text-muted);">Đơn vị: Điểm (thang 10) • Có Data Labels</small>' +
+            '</div>' +
+            '<div class="sb-ws-chart-bars">' + barsHtml + "</div>" +
+          "</div>";
+      } else {
+        chartSlot.innerHTML = "";
+      }
+
+      root.querySelector("[data-x-footer]").innerHTML = tracker.renderFooterHtml();
+    }
+
+    function runApply(isFillDown) {
+      var inp = root.querySelector("[data-x-input]");
+      var raw = inp ? inp.value.trim() : getActiveFormula();
+      setActiveFormula(raw);
+
+      if (st.activeTarget === "D2") {
+        st.appliedD = true;
+        if (isFillDown) st.filledD = true;
+        var r0 = evalNumericD(raw, 0);
+        var r1 = evalNumericD(raw, 1);
+        if (r0.err || (st.filledD && r1.err)) {
+          st.banner = {
+            type: "warn",
+            text: r1.missingLock
+              ? "⚠ Lỗi quên khóa tham chiếu tuyệt đối ($)! Khi kéo xuống dòng 3+, ô F2 bị trượt sang ô rỗng. Hãy thêm $ (vd: =B2*$F$3+C2*$F$2) rồi kéo Fill Handle lại."
+              : "⚠ Công thức ô D2 chưa hợp lệ (" + r0.val + "). Thử =B2*$F$3+C2*$F$2 hoặc =SUM(B2:C2)."
+          };
+        } else if (st.filledD && r0.locked) {
+          tracker.verifyByKey("lockFill", "Đã chạy công thức khóa $ (" + raw + ") và kéo Fill Handle 0 lỗi");
+          st.banner = { type: "ok", text: "✓ Chuẩn xác! Công thức khóa tuyệt đối " + raw + " đã kéo Fill Handle xuống toàn bộ bảng không lỗi." };
+        } else if (!st.filledD) {
+          st.banner = { type: "", text: "Ô D2 tính ra " + r0.val + ". Hãy bấm 'Kéo Fill Handle ↓' để kiểm tra tham chiếu khi sao chép xuống các dòng dưới!" };
+        } else if (r0.isAgg) {
+          tracker.verifyByKey("agg", "Đã áp dụng công thức tổng hợp " + raw);
+          st.banner = { type: "ok", text: "✓ Đã áp dụng " + raw + " cho cột D." };
+        }
+      } else if (st.activeTarget === "E2") {
+        st.appliedE = true;
+        if (isFillDown) st.filledE = true;
+        var d0 = evalNumericD(st.formulaD, 0).num;
+        var d1 = evalNumericD(st.formulaD, 1).num;
+        var e0 = evalCondE(raw, 0, d0);
+        var e1 = evalCondE(raw, 1, d1);
+        if (e0.err || (st.filledE && e1.err)) {
+          st.banner = {
+            type: "warn",
+            text: e1.missingLock
+              ? "⚠ Công thức tra cứu quên khóa $ vùng bảng phụ ($G$2:$H$5)! Hãy bổ sung $ rồi kéo lại."
+              : "⚠ Công thức ô E2 chưa đúng cú pháp. Thử =IF(D2>=5,\"Đạt\",\"Học lại\"), =VLOOKUP(D2,$G$2:$H$5,2,TRUE) hoặc =XLOOKUP(...)."
+          };
+        } else if (e0.isCond && st.filledE) {
+          tracker.verifyByKey("cond", "Đã chạy hàm điều kiện/tra cứu " + raw + " và kéo Fill Handle");
+          st.banner = { type: "ok", text: "✓ Chuẩn xác! Đã thực thi và kéo Fill Handle công thức " + raw + " cho cột Xếp loại." };
+        } else if (e0.isCond) {
+          st.banner = { type: "", text: "Ô E2 ra kết quả '" + e0.val + "'. Hãy bấm 'Kéo Fill Handle ↓' để áp dụng cho toàn bộ danh sách!" };
+        }
+      } else {
+        st.appliedAgg = true;
+        var dArr = st.rows.map(function (_, idx) { return evalNumericD(st.formulaD, idx).num; });
+        var agg = evalAgg(raw, dArr);
+        if (agg.err) {
+          st.banner = { type: "warn", text: "⚠ " + agg.val };
+        } else if (agg.isAgg) {
+          tracker.verifyByKey("agg", "Đã tính thống kê ô D8 bằng " + raw + " (" + agg.val + ")");
+          st.banner = { type: "ok", text: "✓ Đã tính thống kê tổng hợp tại D8: " + agg.val + "." };
+        }
+      }
+      render();
+      emitExcelSummary();
+    }
+
+    root.addEventListener("click", function (e) {
+      var msBtn = e.target.closest("[data-ws-ms]");
+      if (msBtn) {
+        st.banner = { type: "", text: tracker.getHintForIndex(Number(msBtn.getAttribute("data-ws-ms"))) };
+        render();
+        return;
+      }
+      if (e.target.closest("[data-x-reset]")) {
+        st.rows = INITIAL_ROWS.map(function (r) { return { name: r.name, b: r.b, c: r.c, dup: !!r.dup, dirty: !!r.dirty }; });
+        st.cleaned = false; st.appliedD = false; st.filledD = false; st.appliedE = false; st.filledE = false; st.appliedAgg = false; st.showChart = false;
+        st.banner = { type: "", text: "Đã đặt lại bảng tính về dữ liệu thô ban đầu." };
+        render();
+        emitExcelSummary();
+        return;
+      }
+      var tgt = e.target.closest("[data-x-target]");
+      if (tgt) {
+        st.activeTarget = tgt.getAttribute("data-x-target");
+        var inp = root.querySelector("[data-x-input]");
+        if (inp) inp.value = getActiveFormula();
+        render();
+        return;
+      }
+      var pre = e.target.closest("[data-x-preset]");
+      if (pre) {
+        st.activeTarget = pre.getAttribute("data-x-preset-t") || "D2";
+        var fVal = pre.getAttribute("data-x-preset");
+        setActiveFormula(fVal);
+        var inp2 = root.querySelector("[data-x-input]");
+        if (inp2) inp2.value = fVal;
+        st.banner = { type: "", text: "Đã điền mẫu " + fVal + " vào thanh fx ô " + st.activeTarget + ". Bấm 'Áp dụng fx' hoặc 'Kéo Fill Handle ↓' để chạy!" };
+        render();
+        return;
+      }
+      if (e.target.closest("[data-x-apply]")) { runApply(false); return; }
+      if (e.target.closest("[data-x-fill]")) { runApply(true); return; }
+      if (e.target.closest("[data-x-clean]")) {
+        var seen = {};
+        var cleanList = [];
+        st.rows.forEach(function (r) {
+          var nm = r.name.trim().replace(/\s+/g, " ");
+          if (!seen[nm]) {
+            seen[nm] = true;
+            cleanList.push({ name: nm, b: r.b, c: r.c, dup: false, dirty: false });
+          }
+        });
+        st.rows = cleanList;
+        st.cleaned = true;
+        tracker.verifyByKey("clean", "Đã lọc dữ liệu bẩn bằng TRIM & UNIQUE (còn " + cleanList.length + " dòng sạch)");
+        st.banner = { type: "ok", text: "✓ Đã chạy TRIM() xóa khoảng trắng thừa và UNIQUE() loại 1 dòng trùng (còn " + cleanList.length + " bản ghi sạch)." };
+        render();
+        emitExcelSummary();
+        return;
+      }
+      if (e.target.closest("[data-x-chart]")) {
+        st.showChart = !st.showChart;
+        if (st.showChart) {
+          tracker.verifyByKey("chart", "Đã tạo biểu đồ cột trực tiếp đầy đủ tiêu đề & Data Labels");
+          st.banner = { type: "ok", text: "✓ Đã dựng biểu đồ cột (Clustered Column) trực tiếp từ dữ liệu bảng tính." };
+        }
+        render();
+        emitExcelSummary();
+      }
+    });
+
+    root.addEventListener("keydown", function (e) {
+      if (e.target.matches("[data-x-input]") && e.key === "Enter") {
+        e.preventDefault();
+        runApply(false);
+      }
+    });
+
+    render();
+  }
+
+  /* ------------------------------------------------------------
+     WORKSPACE 3: MICROSOFT POWERPOINT PRACTICE (TH-P*)
+     ------------------------------------------------------------ */
+  function mountPowerPointPracticeWorkspace(root, practice, opts) {
+    var pid = String((practice && practice.id) || "TH-P01").toUpperCase();
+    var stepsLen = (practice && Array.isArray(practice.steps) && practice.steps.length) ? practice.steps.length : 5;
+
+    var tracker = createMilestoneTracker(practice, opts, [
+      { key: "master", label: "Slide Master đồng bộ", hint: "Bật 'Slide Master' rồi bấm chuyển thử giữa Slide 1, 2, 3 để kiểm chứng đồng bộ logo & phông chữ." },
+      { key: "actionTitle", label: "Chuyển Action Title", hint: "Bấm nút 'Action Title' để đổi tiêu đề chung chung thành thông điệp có số liệu." },
+      { key: "ruleFont", label: "Rút gọn 1-6-6 & Cỡ chữ ≥ 18pt", hint: "Bấm 'Rút gọn 1-6-6' VÀ kéo thanh trượt cỡ chữ lên từ 18 pt trở lên." },
+      { key: "highlight", label: "Highlight & De-emphasize", hint: "Mở Slide 2 và bấm 'Highlight & De-emphasize' để làm nổi bật cột dữ liệu trọng tâm." },
+      { key: "safeExport", label: "Dán Picture + Embed Fonts", hint: "Chọn chế độ dán biểu đồ 'Picture (An toàn)' VÀ bật 'Embed Fonts' trước khi xuất bản." }
+    ].slice(0, stepsLen));
+
+    var st = {
+      activeSlide: 1, // 0: Cover, 1: Data & Chart, 2: Roadmap
+      slidesVisited: { 1: true },
+      master: false,
+      actionTitle: false,
+      rule66: false,
+      pt: 14,
+      highlight: false,
+      pasteMode: "embed", // embed | link | picture
+      embedFonts: false,
+      banner: { type: "", text: "Thao tác trên khung trình chiếu 16:9 và thanh Slide Master để chuẩn hóa toàn bộ bộ slide." }
+    };
+
+    root.innerHTML =
+      '<div class="sb-card sb-ws">' +
+        '<div class="sb-card__head">' +
+          '<div>' +
+            '<span class="sb-eyebrow">MICROSOFT POWERPOINT WORKSPACE • ' + esc(pid) + '</span>' +
+            '<h3 class="sb-title">' + esc((practice && practice.title) || "Thiết kế Slide 16:9 chuẩn Slide Master") + '</h3>' +
+          '</div>' +
+          '<span class="badge badge--info" data-p-score>0/6 chuẩn</span>' +
+        '</div>' +
+        '<div class="sb-ws-ribbon">' +
+          '<div class="sb-ws-ribbon__row">' +
+            '<span class="sb-ws-ribbon__lbl">Slide Master &amp; Nội dung</span>' +
+            '<button type="button" class="sb-btn" data-p-act="master">Slide Master (Đồng bộ 3 slide)</button>' +
+            '<button type="button" class="sb-btn" data-p-act="actionTitle">Action Title</button>' +
+            '<button type="button" class="sb-btn" data-p-act="rule66">Rút gọn 1–6–6</button>' +
+            '<button type="button" class="sb-btn" data-p-act="highlight">Highlight &amp; De-emphasize</button>' +
+          '</div>' +
+          '<div class="sb-ws-ribbon__row">' +
+            '<span class="sb-ws-ribbon__lbl">An toàn biểu đồ &amp; Xuất</span>' +
+            '<button type="button" class="sb-btn is-on" data-p-paste="embed">Dán: Embed Workbook</button>' +
+            '<button type="button" class="sb-btn" data-p-paste="link">Dán: Link Excel</button>' +
+            '<button type="button" class="sb-btn" data-p-paste="picture">Dán: Picture (An toàn)</button>' +
+            '<button type="button" class="sb-btn" data-p-act="embedFonts">Embed Fonts</button>' +
+          '</div>' +
+          '<div class="sb-slider-row">' +
+            '<span>Cỡ chữ nội dung (khuyến nghị ≥ 18 pt): <b data-p-pt-val>14 pt</b></span>' +
+            '<input type="range" min="12" max="28" step="1" value="14" data-p-pt aria-label="Thanh trượt cỡ chữ pt">' +
+          '</div>' +
+        '</div>' +
+        '<div class="sb-ws-banner" data-p-banner></div>' +
+        '<div class="sb-ws-ppt-thumbs" data-p-thumbs></div>' +
+        '<div data-p-stage></div>' +
+        '<div data-p-footer></div>' +
+      '</div>';
+
+    function emitPptSummary() {
+      var items = [];
+      if (st.master) items.push("Slide Master ON");
+      if (st.actionTitle) items.push("Action Title");
+      if (st.rule66) items.push("Quy tắc 1-6-6");
+      items.push("Cỡ chữ " + st.pt + "pt");
+      if (st.highlight) items.push("Highlight & De-emphasize");
+      items.push("Paste: " + st.pasteMode);
+      if (st.embedFonts) items.push("Embed Fonts ON");
+      tracker.emitState(items.join(" • "));
+    }
+
+    function checkRuleFont() {
+      if (st.rule66 && st.pt >= 18) {
+        tracker.verifyByKey("ruleFont", "Đã rút gọn quy tắc 1-6-6 và tăng cỡ chữ lên " + st.pt + " pt");
+      }
+    }
+    function checkSafeExport() {
+      if (st.pasteMode === "picture" && st.embedFonts) {
+        tracker.verifyByKey("safeExport", "Đã dán biểu đồ dạng Picture an toàn và bật Embed Fonts");
+      }
+    }
+
+    function render() {
+      root.querySelectorAll("[data-p-act]").forEach(function (b) {
+        b.classList.toggle("is-on", !!st[b.getAttribute("data-p-act")]);
+      });
+      root.querySelectorAll("[data-p-paste]").forEach(function (b) {
+        b.classList.toggle("is-on", b.getAttribute("data-p-paste") === st.pasteMode);
+      });
+      root.querySelector("[data-p-pt-val]").textContent = st.pt + " pt" + (st.pt >= 18 ? " ✓" : " (nhỏ)");
+
+      var score = (st.master ? 1 : 0) + (st.actionTitle ? 1 : 0) + (st.rule66 ? 1 : 0) +
+        (st.pt >= 18 ? 1 : 0) + (st.highlight ? 1 : 0) + (st.pasteMode === "picture" && st.embedFonts ? 1 : 0);
+      var scEl = root.querySelector("[data-p-score]");
+      scEl.textContent = score + "/6 chuẩn";
+      scEl.className = "badge " + (score === 6 ? "badge--success" : "badge--info");
+
+      var bEl = root.querySelector("[data-p-banner]");
+      bEl.className = "sb-ws-banner" + (st.banner.type ? " is-" + st.banner.type : "");
+      bEl.textContent = st.banner.text;
+
+      var slidesMeta = [
+        { num: "01", name: "Slide 1: Trang bìa nhóm", sub: st.master ? "★ Master Logo + Font đồng bộ" : "Chưa có Master" },
+        { num: "02", name: "Slide 2: Kết quả & Biểu đồ", sub: st.highlight ? "Highlight K3 (92%)" : "Biểu đồ nhiều màu" },
+        { num: "03", name: "Slide 3: Lộ trình & SmartArt", sub: st.embedFonts ? "Embed Fonts ✓" : "Chưa nhúng phông" }
+      ];
+      root.querySelector("[data-p-thumbs]").innerHTML = slidesMeta.map(function (sl, i) {
+        return (
+          '<button type="button" class="sb-ws-ppt-thumb' + (st.activeSlide === i ? " is-active" : "") + '" data-p-slide="' + i + '">' +
+            '<div><b>' + esc(sl.name) + '</b></div>' +
+            '<div style="color:var(--c-text-muted);margin-top:2px;">' + esc(sl.sub) + "</div>" +
+          "</button>"
+        );
+      }).join("");
+
+      var masterBar =
+        '<div class="sb-ppt-master-bar">' +
+          '<span>' + (st.master ? "★ SLIDE MASTER • KHOA CNTT • SANS-SERIF ĐỒNG BỘ (16:9)" : "⚠ Chưa bật Slide Master (Phông & Logo rời rạc)") + "</span>" +
+          '<span>Slide 0' + (st.activeSlide + 1) + " / 03</span>" +
+        "</div>";
+
+      var slideContent = "";
+      if (st.activeSlide === 0) {
+        slideContent =
+          '<div style="margin:auto 0;">' +
+            '<div class="sb-ppt-title" style="font-size:' + Math.round(st.pt * 1.05) + 'px;">' +
+              esc(st.actionTitle ? "Nhóm CSE122.01: Tăng 24% hiệu quả học thực hành trực tiếp" : "BÀI THUYẾT TRÌNH NHÓM HỌC PHẦN CSE122") +
+            '</div>' +
+            '<p style="opacity:.85;font-size:' + Math.round(st.pt * 0.78) + 'px;margin:0;">Học phần Tin học đại cương • Khổ Widescreen 16:9 • ' + (st.embedFonts ? "Đã nhúng phông chữ ✓" : "Chưa bật Embed Fonts") + "</p>" +
+          "</div>";
+      } else if (st.activeSlide === 2) {
+        slideContent =
+          '<div>' +
+            '<div class="sb-ppt-title">' + esc(st.actionTitle ? "3 bước chuẩn hóa quy trình làm việc nhóm trong 4 tuần" : "Kế hoạch hoạt động của nhóm") + "</div>" +
+            '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;">' +
+              '<div style="padding:8px;border-radius:8px;background:rgba(56,189,248,.16);font-size:' + Math.round(st.pt * 0.72) + 'px;"><b>1. Khởi tạo</b><br>Thiết lập Master</div>' +
+              '<div style="padding:8px;border-radius:8px;background:rgba(47,158,149,.2);font-size:' + Math.round(st.pt * 0.72) + 'px;"><b>2. Thực thi</b><br>Rút gọn 1-6-6</div>' +
+              '<div style="padding:8px;border-radius:8px;background:rgba(82,179,110,.2);font-size:' + Math.round(st.pt * 0.72) + 'px;"><b>3. Bảo vệ</b><br>Embed Fonts ✓</div>' +
+            "</div>" +
+          "</div>";
+      } else {
+        var titleTxt = st.actionTitle
+          ? "Tỷ lệ nộp bài đúng hạn tăng 24% khi dùng Sandbox 16:9"
+          : "Báo cáo tình hình thực hành học kỳ 1";
+        var bodyHtml = st.rule66
+          ? '<ul class="sb-ppt-list" style="font-size:' + Math.round(st.pt * 0.78) + 'px;">' +
+              '<li>Nộp bài đúng hạn: <b>92%</b></li>' +
+              '<li>Điểm thực hành tăng <b>+1.4</b></li>' +
+              '<li>Đồng bộ 100% Slide Master</li>' +
+            "</ul>"
+          : '<p style="font-size:' + Math.round(st.pt * 0.72) + 'px;opacity:.85;line-height:1.4;margin:0;">Trong học kỳ vừa qua toàn bộ sinh viên đăng ký học phần đã thực hiện nộp bài thực hành qua hệ thống trực tuyến với nhiều đoạn văn dài khó theo dõi trên máy chiếu lớp học và vượt quá quy tắc 6 dòng 6 từ...</p>';
+        var bars = [54, 68, 92].map(function (v, idx) {
+          var col = st.highlight ? (idx === 2 ? "#38bdf8" : "#475569") : ["#f59e0b", "#ec4899", "#22c55e"][idx];
+          return '<div class="sb-ppt-bar"><div style="height:' + Math.round(v * 0.56) + 'px;background:' + col + ';"></div><span>K' + (idx + 1) + " (" + v + "%)</span></div>";
+        }).join("");
+        var pasteNote = st.pasteMode === "picture"
+          ? "✓ Paste as Picture (An toàn, không lộ dữ liệu gốc)"
+          : st.pasteMode === "link"
+            ? "⚠ Link Excel (Dễ gãy đường dẫn khi đổi máy)"
+            : "⚠ Embed Workbook (Rủi ro lộ toàn bộ bảng gốc)";
+        slideContent =
+          '<div>' +
+            '<div class="sb-ppt-title">' + esc(titleTxt) + "</div>" +
+            '<div class="sb-ppt-grid">' +
+              "<div>" + bodyHtml + "</div>" +
+              '<div class="sb-ppt-chart">' +
+                '<div class="sb-ppt-bars">' + bars + "</div>" +
+                '<small>' + pasteNote + "</small>" +
+              "</div>" +
+            "</div>" +
+          "</div>";
+      }
+
+      var footBar =
+        '<div style="display:flex;justify-content:space-between;font-size:10.5px;color:#94a3b8;border-top:1px solid rgba(148,163,184,.2);padding-top:6px;">' +
+          '<span>' + (st.master ? "Footer Master: CSE122 • TinHocPortal" : "(Chưa đồng bộ Footer)") + "</span>" +
+          '<span>' + (st.embedFonts ? "✓ Fonts Embedded" : "Fonts Not Embedded") + "</span>" +
+        "</div>";
+
+      root.querySelector("[data-p-stage]").innerHTML =
+        '<div class="sb-ws-ppt-16x9' + (st.master ? " is-master" : "") + '">' +
+          masterBar + slideContent + footBar +
+        "</div>";
+
+      root.querySelector("[data-p-footer]").innerHTML = tracker.renderFooterHtml();
+    }
+
+    root.addEventListener("click", function (e) {
+      var msBtn = e.target.closest("[data-ws-ms]");
+      if (msBtn) {
+        st.banner = { type: "", text: tracker.getHintForIndex(Number(msBtn.getAttribute("data-ws-ms"))) };
+        render();
+        return;
+      }
+      var slBtn = e.target.closest("[data-p-slide]");
+      if (slBtn) {
+        st.activeSlide = Number(slBtn.getAttribute("data-p-slide"));
+        st.slidesVisited[st.activeSlide] = true;
+        if (st.master && Object.keys(st.slidesVisited).length >= 2) {
+          tracker.verifyByKey("master", "Đã bật Slide Master và kiểm chứng đồng bộ nhiều slide");
+          st.banner = { type: "ok", text: "✓ Đã xác nhận Slide Master đồng bộ trên nhiều slide (Slide 1–3)." };
+        }
+        render();
+        emitPptSummary();
+        return;
+      }
+      var pasteBtn = e.target.closest("[data-p-paste]");
+      if (pasteBtn) {
+        st.pasteMode = pasteBtn.getAttribute("data-p-paste");
+        if (st.pasteMode === "picture") {
+          st.banner = st.embedFonts
+            ? { type: "ok", text: "✓ Đã chọn dán dạng Picture an toàn và bật Embed Fonts!" }
+            : { type: "", text: "✓ Đã chọn dán Picture an toàn! Bật thêm 'Embed Fonts' để hoàn tất mốc xuất bản." };
+          checkSafeExport();
+        } else {
+          st.banner = { type: "warn", text: "⚠ Chế độ '" + st.pasteMode + "' có nguy cơ lộ dữ liệu gốc hoặc lỗi liên kết khi gửi slide. Hãy chọn 'Picture (An toàn)'." };
+        }
+        render();
+        emitPptSummary();
+        return;
+      }
+      var act = e.target.closest("[data-p-act]");
+      if (!act) return;
+      var k = act.getAttribute("data-p-act");
+      st[k] = !st[k];
+      if (k === "master" && st.master) {
+        if (Object.keys(st.slidesVisited).length >= 2) {
+          tracker.verifyByKey("master", "Đã bật Slide Master đồng bộ toàn bộ 3 slide");
+          st.banner = { type: "ok", text: "✓ Đã áp Slide Master đồng bộ logo, màu nền và số trang cho cả 3 slide!" };
+        } else {
+          st.banner = { type: "", text: "Đã bật Slide Master! Bấm sang Slide 1 hoặc Slide 3 phía trên để kiểm chứng tính đồng bộ." };
+        }
+      } else if (k === "actionTitle" && st.actionTitle) {
+        tracker.verifyByKey("actionTitle", "Đã chuyển đổi tiêu đề sang Action Title mang thông điệp số liệu");
+        st.banner = { type: "ok", text: "✓ Đã nâng cấp tiêu đề sang Action Title (nêu rõ kết luận & con số)." };
+      } else if (k === "rule66") {
+        checkRuleFont();
+        st.banner = (st.rule66 && st.pt >= 18)
+          ? { type: "ok", text: "✓ Đã áp quy tắc 1–6–6 và cỡ chữ " + st.pt + " pt rõ nét!" }
+          : { type: "", text: st.rule66 ? "Đã rút gọn 1–6–6! Hãy kéo thanh trượt cỡ chữ lên ≥ 18 pt." : "Đã tắt rút gọn 1–6–6." };
+      } else if (k === "highlight" && st.highlight) {
+        st.activeSlide = 1;
+        tracker.verifyByKey("highlight", "Đã áp kỹ thuật Highlight & De-emphasize cho biểu đồ");
+        st.banner = { type: "ok", text: "✓ Đã làm mờ các cột nền (De-emphasize) và nhấn màu nổi cho cột mục tiêu K3 (92%)." };
+      } else if (k === "embedFonts") {
+        checkSafeExport();
+        st.banner = (st.embedFonts && st.pasteMode === "picture")
+          ? { type: "ok", text: "✓ Đã bật Embed Fonts cùng chế độ dán Picture an toàn — sẵn sàng xuất tệp .pptx!" }
+          : { type: "", text: st.embedFonts ? "Đã bật Embed Fonts! Hãy chọn thêm chế độ dán 'Picture (An toàn)' cho biểu đồ." : "Đã tắt Embed Fonts." };
+      }
+      render();
+      emitPptSummary();
+    });
+
+    root.addEventListener("input", function (e) {
+      if (e.target.matches("[data-p-pt]")) {
+        st.pt = Number(e.target.value);
+        checkRuleFont();
+        if (st.rule66 && st.pt >= 18) {
+          st.banner = { type: "ok", text: "✓ Cỡ chữ đạt " + st.pt + " pt (≥ 18 pt) kết hợp quy tắc 1–6–6 chuẩn trình chiếu!" };
+        }
+        render();
+        emitPptSummary();
+      }
+    });
+
+    render();
+  }
+
+  /* ------------------------------------------------------------
+     WORKSPACE 4: AI + PII 3-STAGE SEQUENTIAL GATE (TH-AI*)
+     ------------------------------------------------------------ */
+  function mountAiPiiPracticeWorkspace(root, practice, opts) {
+    var pid = String((practice && practice.id) || "TH-AI01").toUpperCase();
+    var stepsLen = (practice && Array.isArray(practice.steps) && practice.steps.length) ? practice.steps.length : 3;
+
+    function buildAiDefs() {
+      if (stepsLen === 3) {
+        return [
+          { key: "piiClean", label: "Ẩn danh sạch 3 trường PII", hint: "Ở Bước 1, ẩn danh sạch cả 3 trường Ho_Ten, CCCD và So_DT để mở khóa khung Prompt." },
+          { key: "cgseRun", label: "Lắp đủ 4 ô CGSE & chạy AI", hint: "Ở Bước 2, điền đủ cả 4 ô C, G, S, E (≥ 8 ký tự/ô) rồi bấm 'Chạy AI mô phỏng ▶'." },
+          { key: "logBuilt", label: "Bắt lỗi ảo giác & Nhật ký 5 cột", hint: "Ở Bước 3, bấm bắt đủ 3 chi tiết AI bịa đặt rồi bấm 'Tạo Nhật ký kiểm chứng 5 cột'." }
+        ];
+      }
+      if (stepsLen === 4) {
+        return [
+          { key: "piiClean", label: "Ẩn danh sạch PII (NĐ 13)", hint: "Ẩn danh đủ cả 3 cột Ho_Ten, CCCD, So_DT ở Bước 1." },
+          { key: "cgseRun", label: "Lắp đủ 4 ô CGSE & chạy AI", hint: "Điền đủ 4 ô C, G, S, E rồi bấm 'Chạy AI mô phỏng ▶'." },
+          { key: "caughtAll", label: "Bắt đủ 3 lỗi ảo giác AI", hint: "Bấm vào 3 chi tiết sai lệch trong câu trả lời của AI ở Bước 3." },
+          { key: "logBuilt", label: "Tạo Nhật ký kiểm chứng 5 cột", hint: "Bấm 'Tạo Nhật ký kiểm chứng 5 cột' sau khi đã bắt đủ lỗi ảo giác." }
+        ];
+      }
+      return [
+        { key: "piiPartial", label: "Quét rủi ro PII", hint: "Bắt đầu ẩn danh dữ liệu nhạy cảm ở Bước 1." },
+        { key: "piiClean", label: "Ẩn danh sạch Ho_Ten/CCCD/So_DT", hint: "Hoàn tất ẩn danh cả 3 trường Ho_Ten, CCCD và So_DT." },
+        { key: "cgseRun", label: "Lắp 4 ô CGSE & chạy AI", hint: "Điền đủ 4 ô C, G, S, E và bấm 'Chạy AI mô phỏng ▶'." },
+        { key: "caughtAll", label: "Bắt đủ 3 lỗi ảo giác AI", hint: "Phát hiện đủ 3 chi tiết AI bịa đặt ở Bước 3." },
+        { key: "logBuilt", label: "Xuất Nhật ký kiểm chứng 5 cột", hint: "Bấm 'Tạo Nhật ký kiểm chứng 5 cột' để hoàn thiện minh chứng kiểm duyệt." }
+      ].slice(0, stepsLen);
+    }
+
+    var tracker = createMilestoneTracker(practice, opts, buildAiDefs());
+    var st = {
+      pii: { hoTen: false, cccd: false, soDt: false },
+      cgse: { C: "", G: "", S: "", E: "" },
+      ranAi: false,
+      caught: { sum: false, date: false, law: false },
+      logCreated: false,
+      banner: { type: "", text: "Quy trình khóa tuần tự 3 bước: (1) Ẩn danh sạch Ho_Ten, CCCD, So_DT → (2) Lắp đủ 4 ô CGSE & chạy AI → (3) Bắt lỗi ảo giác & tạo Nhật ký 5 cột." }
+    };
+
+    var CGSE_SAMPLES = {
+      C: "Tôi là sinh viên CSE122 đang tổng hợp báo cáo thưởng quý từ bảng dữ liệu đã ẩn danh.",
+      G: "Tính tổng tiền thưởng và tóm tắt 3 gạch đầu dòng ngắn gọn cho 3 mã nhân sự NV_01..NV_03.",
+      S: "Nguồn gốc duy nhất: NV_01 (12 tr), NV_02 (6 tr), NV_03 (9 tr). Không dùng dữ liệu ngoài.",
+      E: "Cấm bịa thêm số liệu, ngày hạn hoặc văn bản pháp lý không có trong nguồn; ghi rõ nếu thiếu."
+    };
+
+    root.innerHTML =
+      '<div class="sb-card sb-ws">' +
+        '<div class="sb-card__head">' +
+          '<div>' +
+            '<span class="sb-eyebrow">AI AN TOÀN &amp; CỔNG ẨN DANH PII • ' + esc(pid) + '</span>' +
+            '<h3 class="sb-title">' + esc((practice && practice.title) || "Thực hành Ẩn danh PII → Prompt CGSE → Kiểm chứng AI") + '</h3>' +
+          '</div>' +
+          '<button type="button" class="btn btn--secondary btn--sm" data-ai-reset>Làm mới phiên</button>' +
+        '</div>' +
+        '<div class="sb-ws-banner" data-ai-banner></div>' +
+        '<div data-ai-stages></div>' +
+        '<div data-ai-footer></div>' +
+      '</div>';
+
+    function isPiiClean() { return st.pii.hoTen && st.pii.cccd && st.pii.soDt; }
+    function cgseReadyCount() {
+      return ["C", "G", "S", "E"].filter(function (k) { return st.cgse[k].trim().length >= 8; }).length;
+    }
+    function caughtCount() {
+      return (st.caught.sum ? 1 : 0) + (st.caught.date ? 1 : 0) + (st.caught.law ? 1 : 0);
+    }
+
+    function emitAiSummary() {
+      var piiDone = (st.pii.hoTen ? 1 : 0) + (st.pii.cccd ? 1 : 0) + (st.pii.soDt ? 1 : 0);
+      tracker.emitState(
+        "PII ẩn danh " + piiDone + "/3 • CGSE " + cgseReadyCount() + "/4" +
+        (st.ranAi ? " • Đã chạy AI" : "") +
+        " • Bắt ảo giác " + caughtCount() + "/3" +
+        (st.logCreated ? " • Đã xuất Nhật ký kiểm chứng 5 cột" : "")
+      );
+    }
+
+    function render() {
+      var clean = isPiiClean();
+      var piiLeft = (st.pii.hoTen ? 0 : 1) + (st.pii.cccd ? 0 : 1) + (st.pii.soDt ? 0 : 1);
+      var cgCnt = cgseReadyCount();
+      var cCnt = caughtCount();
+
+      var bEl = root.querySelector("[data-ai-banner]");
+      bEl.className = "sb-ws-banner" + (st.banner.type ? " is-" + st.banner.type : "");
+      bEl.textContent = st.banner.text;
+
+      var s1 =
+        '<div class="sb-ai-step">' +
+          '<div class="sb-ai-step__head">' +
+            '<b>Bước 1 (Khóa cổng NĐ 13/2023): Ẩn danh sạch 3 trường PII trước khi mở khóa Prompt</b>' +
+            '<span class="badge ' + (clean ? "badge--success" : "badge--info") + '">' + (clean ? "✓ 0/3 PII — Đã mở khóa Bước 2" : "Còn lộ " + piiLeft + "/3 trường PII") + '</span>' +
+          '</div>' +
+          '<div class="sb-toolbar" style="margin-bottom:8px;">' +
+            '<button type="button" class="sb-btn' + (st.pii.hoTen ? " is-on" : "") + '" data-ai-clean="hoTen">' + (st.pii.hoTen ? "✓ Đã ẩn danh Ho_Ten" : "Ẩn danh Ho_Ten → NV_01..03") + '</button>' +
+            '<button type="button" class="sb-btn' + (st.pii.cccd ? " is-on" : "") + '" data-ai-clean="cccd">' + (st.pii.cccd ? "✓ Đã xóa CCCD" : "Xóa/Băm CCCD") + '</button>' +
+            '<button type="button" class="sb-btn' + (st.pii.soDt ? " is-on" : "") + '" data-ai-clean="soDt">' + (st.pii.soDt ? "✓ Đã ẩn So_DT" : "Ẩn danh So_DT") + '</button>' +
+          '</div>' +
+          '<table class="sb-excel-tbl">' +
+            '<thead><tr><th>Ho_Ten</th><th>CCCD</th><th>So_DT</th><th>Thưởng quý</th></tr></thead>' +
+            '<tbody>' +
+              '<tr><td>' + (st.pii.hoTen ? '<b style="color:#059669;">NV_01</b>' : '<span class="sb-pii-red">Nguyễn Văn Hùng</span>') + '</td><td>' + (st.pii.cccd ? '<b style="color:#059669;">[ĐÃ_XÓA]</b>' : '<span class="sb-pii-red">079098012345</span>') + '</td><td>' + (st.pii.soDt ? '<b style="color:#059669;">[ĐÃ_ẨN]</b>' : '<span class="sb-pii-red">0912345678</span>') + '</td><td class="sb-num">12 tr</td></tr>' +
+              '<tr><td>' + (st.pii.hoTen ? '<b style="color:#059669;">NV_02</b>' : '<span class="sb-pii-red">Trần Thị Mai</span>') + '</td><td>' + (st.pii.cccd ? '<b style="color:#059669;">[ĐÃ_XÓA]</b>' : '<span class="sb-pii-red">079099054321</span>') + '</td><td>' + (st.pii.soDt ? '<b style="color:#059669;">[ĐÃ_ẨN]</b>' : '<span class="sb-pii-red">0987654321</span>') + '</td><td class="sb-num">6 tr</td></tr>' +
+              '<tr><td>' + (st.pii.hoTen ? '<b style="color:#059669;">NV_03</b>' : '<span class="sb-pii-red">Lê Quốc Bảo</span>') + '</td><td>' + (st.pii.cccd ? '<b style="color:#059669;">[ĐÃ_XÓA]</b>' : '<span class="sb-pii-red">036097088912</span>') + '</td><td>' + (st.pii.soDt ? '<b style="color:#059669;">[ĐÃ_ẨN]</b>' : '<span class="sb-pii-red">0905112233</span>') + '</td><td class="sb-num">9 tr</td></tr>' +
+            '</tbody>' +
+          '</table>' +
+        '</div>';
+
+      var dis2 = clean ? "" : " disabled";
+      var s2 =
+        '<div class="sb-ai-step' + (clean ? "" : " is-locked") + '">' +
+          '<div class="sb-ai-step__head">' +
+            '<b>Bước 2: Lắp đủ 4 ô Prompt CGSE (<span data-ai-cgse-cnt>' + cgCnt + '</span>/4) ' + (clean ? "" : "🔒 Đang khóa — hoàn thành Bước 1 trước") + '</b>' +
+            '<div class="row" style="gap:6px;">' +
+              '<button type="button" class="sb-btn" data-ai-fill-sample' + dis2 + '>Điền gợi ý mẫu</button>' +
+              '<button type="button" class="btn btn--primary btn--sm" data-ai-run' + (!clean || cgCnt < 4 ? " disabled" : "") + '>Chạy AI mô phỏng ▶</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="sb-ws-cgse-grid">' +
+            '<div class="sb-ws-field"><label>C — Context (Bối cảnh)</label><textarea class="sb-ws-textarea" data-ai-cgse="C" placeholder="Nhập bối cảnh (≥ 8 ký tự)..."' + dis2 + '>' + esc(st.cgse.C) + '</textarea></div>' +
+            '<div class="sb-ws-field"><label>G — Goal (Mục tiêu)</label><textarea class="sb-ws-textarea" data-ai-cgse="G" placeholder="Nhập mục tiêu đầu ra..."' + dis2 + '>' + esc(st.cgse.G) + '</textarea></div>' +
+            '<div class="sb-ws-field"><label>S — Source (Nguồn đã ẩn danh)</label><textarea class="sb-ws-textarea" data-ai-cgse="S" placeholder="Dán nguồn NV_01..NV_03 đã ẩn danh..."' + dis2 + '>' + esc(st.cgse.S) + '</textarea></div>' +
+            '<div class="sb-ws-field"><label>E — Expectations (Luật cấm bịa số)</label><textarea class="sb-ws-textarea" data-ai-cgse="E" placeholder="Đặt giới hạn & yêu cầu trích nguồn..."' + dis2 + '>' + esc(st.cgse.E) + '</textarea></div>' +
+          '</div>' +
+        '</div>';
+
+      var logTable = st.logCreated
+        ? '<table class="sb-excel-tbl" style="margin-top:8px;">' +
+            '<thead><tr><th>#</th><th>Hạng mục AI tạo</th><th>Nguồn đối chiếu gốc</th><th>Kết quả kiểm chứng</th><th>Hành động sửa &amp; Trách nhiệm</th></tr></thead>' +
+            '<tbody>' +
+              '<tr><td>1</td><td>Tổng thưởng = 31 tr</td><td>12 + 6 + 9 = 27 tr</td><td class="sb-cell-res is-err">Sai (Ảo giác tính toán)</td><td>Sửa thành 27 triệu • SV tự chịu trách nhiệm</td></tr>' +
+              '<tr><td>2</td><td>Hạn chi 12/12/2026</td><td>Không có trong nguồn</td><td class="sb-cell-res is-err">Sai (Bịa mốc thời gian)</td><td>Xóa mốc ngày bịa đặt • Ghi "chưa công bố"</td></tr>' +
+              '<tr><td>3</td><td>Quyết định 999/QĐ-TTg</td><td>Không có trong nguồn</td><td class="sb-cell-res is-err">Sai (Bịa trích dẫn pháp lý)</td><td>Gỡ bỏ trích dẫn giả • Chỉ dẫn nguồn gốc</td></tr>' +
+            '</tbody>' +
+          '</table>'
+        : "";
+
+      var s3 =
+        '<div class="sb-ai-step' + (st.ranAi ? "" : " is-locked") + '">' +
+          '<div class="sb-ai-step__head">' +
+            '<b>Bước 3: Bắt lỗi ảo giác AI (' + cCnt + '/3) &amp; Tạo Nhật ký kiểm chứng 5 cột</b>' +
+            '<button type="button" class="btn btn--primary btn--sm" data-ai-log' + (!st.ranAi || cCnt < 3 ? " disabled" : "") + '>' + (st.logCreated ? "✓ Đã tạo Nhật ký 5 cột" : "Tạo Nhật ký kiểm chứng 5 cột") + '</button>' +
+          '</div>' +
+          (st.ranAi
+            ? '<div class="sb-ai-out">' +
+                'Phản hồi AI mô phỏng (bấm trực tiếp vào 3 chi tiết bịa đặt để gắn cờ):<br>' +
+                '"Tổng tiền thưởng của 3 mã nhân sự NV_01..NV_03 là ' +
+                '<button type="button" class="sb-ai-flag' + (st.caught.sum ? " is-caught" : "") + '" data-ai-flag="sum">31 triệu đồng</button>' +
+                ' (nguồn gốc: 12 + 6 + 9 = 27 tr). Thời hạn chi trả bắt buộc trước ' +
+                '<button type="button" class="sb-ai-flag' + (st.caught.date ? " is-caught" : "") + '" data-ai-flag="date">ngày 12/12/2026</button>' +
+                ' căn cứ theo ' +
+                '<button type="button" class="sb-ai-flag' + (st.caught.law ? " is-caught" : "") + '" data-ai-flag="law">Quyết định 999/QĐ-TTg</button>."' +
+              '</div>' + logTable
+            : '<div class="sb-note">🔒 Hoàn thành Bước 1 và bấm "Chạy AI mô phỏng ▶" ở Bước 2 để mở khóa kiểm chứng đầu ra.</div>') +
+        '</div>';
+
+      root.querySelector("[data-ai-stages]").innerHTML = s1 + s2 + s3;
+      root.querySelector("[data-ai-footer]").innerHTML = tracker.renderFooterHtml();
+    }
+
+    root.addEventListener("input", function (e) {
+      if (e.target.matches("[data-ai-cgse]")) {
+        var k = e.target.getAttribute("data-ai-cgse");
+        st.cgse[k] = e.target.value;
+        var cnt = cgseReadyCount();
+        var cntEl = root.querySelector("[data-ai-cgse-cnt]");
+        if (cntEl) cntEl.textContent = String(cnt);
+        var runBtn = root.querySelector("[data-ai-run]");
+        if (runBtn) runBtn.disabled = !isPiiClean() || cnt < 4;
+      }
+    });
+
+    root.addEventListener("click", function (e) {
+      var msBtn = e.target.closest("[data-ws-ms]");
+      if (msBtn) {
+        st.banner = { type: "", text: tracker.getHintForIndex(Number(msBtn.getAttribute("data-ws-ms"))) };
+        render();
+        return;
+      }
+      if (e.target.closest("[data-ai-reset]")) {
+        st.pii = { hoTen: false, cccd: false, soDt: false };
+        st.cgse = { C: "", G: "", S: "", E: "" };
+        st.ranAi = false; st.caught = { sum: false, date: false, law: false }; st.logCreated = false;
+        st.banner = { type: "", text: "Đã đặt lại cổng kiểm duyệt AI + PII về trạng thái khóa ban đầu." };
+        render();
+        emitAiSummary();
+        return;
+      }
+      var cl = e.target.closest("[data-ai-clean]");
+      if (cl) {
+        var fKey = cl.getAttribute("data-ai-clean");
+        st.pii[fKey] = true;
+        tracker.verifyByKey("piiPartial", "Đã bắt đầu ẩn danh trường PII: " + fKey);
+        if (isPiiClean()) {
+          tracker.verifyByKey("piiClean", "Đã ẩn danh sạch 3/3 trường Ho_Ten, CCCD, So_DT theo NĐ 13/2023");
+          st.banner = { type: "ok", text: "✓ Đã ẩn danh sạch cả 3 trường Ho_Ten, CCCD, So_DT! Khung Prompt CGSE ở Bước 2 đã được MỞ KHÓA." };
+        } else {
+          st.banner = { type: "", text: "Đã ẩn danh " + fKey + ". Hãy ẩn danh nốt các trường đỏ còn lại để mở khóa Bước 2." };
+        }
+        render();
+        emitAiSummary();
+        return;
+      }
+      if (e.target.closest("[data-ai-fill-sample]") && isPiiClean()) {
+        st.cgse = { C: CGSE_SAMPLES.C, G: CGSE_SAMPLES.G, S: CGSE_SAMPLES.S, E: CGSE_SAMPLES.E };
+        st.banner = { type: "", text: "Đã nạp gợi ý mẫu cho 4 ô CGSE. Bạn có thể chỉnh sửa lại rồi bấm 'Chạy AI mô phỏng ▶'." };
+        render();
+        return;
+      }
+      if (e.target.closest("[data-ai-run]") && isPiiClean() && cgseReadyCount() === 4) {
+        st.ranAi = true;
+        tracker.verifyByKey("cgseRun", "Đã lắp đủ 4/4 thành phần CGSE và chạy AI mô phỏng an toàn");
+        st.banner = { type: "ok", text: "✓ Đã chạy AI với dữ liệu sạch và đủ 4/4 CGSE! Chuyển xuống Bước 3 để bắt đủ 3 lỗi ảo giác." };
+        render();
+        emitAiSummary();
+        return;
+      }
+      var fl = e.target.closest("[data-ai-flag]");
+      if (fl && st.ranAi) {
+        var fk = fl.getAttribute("data-ai-flag");
+        st.caught[fk] = true;
+        var cNow = caughtCount();
+        if (cNow === 3) {
+          tracker.verifyByKey("caughtAll", "Đã bắt đủ 3/3 chi tiết ảo giác của AI");
+          st.banner = { type: "ok", text: "✓ Xuất sắc! Bạn đã bắt đủ 3/3 lỗi ảo giác AI. Bấm 'Tạo Nhật ký kiểm chứng 5 cột' để hoàn tất." };
+        } else {
+          st.banner = { type: "", text: "Đã gắn cờ " + cNow + "/3 lỗi ảo giác. Tìm thêm " + (3 - cNow) + " chi tiết bịa đặt còn lại!" };
+        }
+        render();
+        emitAiSummary();
+        return;
+      }
+      if (e.target.closest("[data-ai-log]") && st.ranAi && caughtCount() === 3) {
+        st.logCreated = true;
+        tracker.verifyByKey("logBuilt", "Đã bắt đủ 3 lỗi ảo giác và xuất Nhật ký kiểm chứng 5 cột hoàn chỉnh");
+        st.banner = { type: "ok", text: "✓ Hoàn tất quy trình 3 bước! Nhật ký kiểm chứng 5 cột đã sẵn sàng đính kèm bài nộp." };
+        render();
+        emitAiSummary();
+      }
+    });
+
+    render();
+  }
+
+  /* ------------------------------------------------------------
+     WORKSPACE 5: INTERACTIVE CLI & NETWORK TERMINAL (TH-OS*, TH-NET*)
+     ------------------------------------------------------------ */
+  function mountCliNetworkPracticeWorkspace(root, practice, opts) {
+    var pid = String((practice && practice.id) || "TH-NET01").toUpperCase();
+    var isNet = /^TH-NET/.test(pid) || String((practice && practice.chapterId) || "") === "ch3";
+    var stepsLen = (practice && Array.isArray(practice.steps) && practice.steps.length) ? practice.steps.length : 5;
+
+    function buildCliDefs() {
+      if (pid === "TH-NET01") {
+        return [
+          { key: "ipconfig", label: "Chạy ipconfig /all", hint: "Gõ hoặc chọn lệnh 'ipconfig /all' để trích xuất 6 thông số TCP/IP." },
+          { key: "pingLocal", label: "Ping nội bộ/Gateway", hint: "Chạy 'ping 127.0.0.1' hoặc 'ping 192.168.1.1' kiểm tra tầng nội bộ." },
+          { key: "pingWan", label: "Ping ra Internet", hint: "Chạy 'ping 8.8.8.8' hoặc 'ping tlu.edu.vn' đo RTT/TTL đường truyền WAN." },
+          { key: "tracert", label: "Đo chặng tracert", hint: "Chạy 'tracert 8.8.8.8' hoặc 'tracert tlu.edu.vn' quan sát từng hop." },
+          { key: "dnsOrHttp", label: "Kiểm chứng DNS/HTTP", hint: "Chạy thêm 'nslookup tlu.edu.vn' hoặc 'curl -I https://lms.tlu.edu.vn' để tổng hợp." }
+        ];
+      }
+      if (pid === "TH-NET02") {
+        return [
+          { key: "nslookup", label: "Phân giải DNS (nslookup)", hint: "Chạy 'nslookup wikipedia.org' hoặc 'nslookup tlu.edu.vn' kiểm tra bản ghi DNS." },
+          { key: "curlHttp", label: "Kiểm tra HTTP/HTTPS (curl -I)", hint: "Chạy 'curl -I http://wikipedia.org' hoặc 'curl -I https://lms.tlu.edu.vn' xem mã trạng thái." },
+          { key: "ipconfig", label: "Xem cấu hình DNS/IP", hint: "Chạy 'ipconfig /all' đối chiếu máy chủ DNS đang phục vụ." },
+          { key: "pingWan", label: "Đo phản hồi máy chủ (ping)", hint: "Chạy 'ping tlu.edu.vn' hoặc 'ping 8.8.8.8'." },
+          { key: "tracert", label: "Truy vết tuyến (tracert)", hint: "Chạy 'tracert tlu.edu.vn' để hoàn tất báo cáo luồng mạng." }
+        ];
+      }
+      if (pid === "TH-NET03") {
+        return [
+          { key: "nslookup", label: "Tra cứu tên miền học thuật", hint: "Chạy 'nslookup tlu.edu.vn' kiểm tra máy chủ tên miền .edu.vn." },
+          { key: "curlHttp", label: "Kiểm tra HTTPS/Headers", hint: "Chạy 'curl -I https://lms.tlu.edu.vn' xác minh TLS/HSTS." },
+          { key: "mkdir", label: "Tạo thư mục học tập", hint: "Chạy 'mkdir CSE122_Ch3' tạo thư mục lưu trữ bài làm." },
+          { key: "nav", label: "Kiểm tra cây tài liệu", hint: "Chạy 'ls' hoặc 'pwd' xác nhận danh sách tệp đã sẵn sàng chia sẻ." }
+        ].slice(0, stepsLen);
+      }
+      if (pid === "TH-OS01") {
+        return [
+          { key: "sysinfo", label: "Khảo sát CPU/RAM (msinfo32)", hint: "Gõ 'msinfo32' hoặc 'systeminfo' để đọc cấu hình CPU, Cache, RAM, UEFI." },
+          { key: "disk", label: "Kiểm tra ổ đĩa SI/IEC", hint: "Gõ 'df -h' hoặc 'wmic diskdrive' để đối chiếu dung lượng GB (SI) và GiB (IEC)." },
+          { key: "nav", label: "Kiểm tra thư mục (pwd/ls)", hint: "Chạy 'pwd' và 'ls' (hoặc 'dir') để định vị không gian làm việc." },
+          { key: "mkdir", label: "Tạo thư mục báo cáo", hint: "Chạy 'mkdir BaoCao_OS01' để tạo thư mục lưu kết quả." },
+          { key: "cd", label: "Điều hướng (cd)", hint: "Chạy 'cd BaoCao' hoặc 'cd ..' xác nhận đường dẫn tương đối." }
+        ];
+      }
+      if (pid === "TH-OS02") {
+        return [
+          { key: "proc", label: "Xem Top tiến trình (tasklist)", hint: "Chạy 'tasklist' hoặc 'ps' để xem danh sách tiến trình và mã PID." },
+          { key: "sysinfo", label: "Đo tài nguyên hệ thống", hint: "Chạy 'systeminfo' hoặc 'msinfo32' xem tải CPU/RAM." },
+          { key: "kill", label: "Đóng ứng dụng treo", hint: "Chạy 'taskkill /im notepad.exe' để kết thúc tiến trình giả lập treo." },
+          { key: "nav", label: "Kiểm tra thư mục (pwd/ls)", hint: "Chạy 'pwd' hoặc 'ls' xác nhận các tệp làm việc." },
+          { key: "mkdir", label: "Tạo thư mục lưu log", hint: "Chạy 'mkdir Log_OS02' lưu minh chứng kiểm tra." }
+        ];
+      }
+      // TH-OS03 & generic
+      return [
+        { key: "nav", label: "Định vị pwd & ls/dir", hint: "Chạy 'pwd' và 'ls' (hoặc 'dir') để kiểm tra thư mục hiện hành." },
+        { key: "mkdir", label: "Tạo cây thư mục (mkdir)", hint: "Chạy 'mkdir CSE122_Lab' để tạo thư mục mới." },
+        { key: "cd", label: "Điều hướng cd / cd ..", hint: "Chạy 'cd BaoCao' rồi 'cd ..' để thực hành đường dẫn tương đối." },
+        { key: "tree", label: "Xuất sơ đồ cây (tree /f)", hint: "Chạy 'tree /f' để xem toàn bộ cấu trúc thư mục." },
+        { key: "archive", label: "Nén & kiểm chứng ZIP", hint: "Chạy 'compress-archive CSE122' (hoặc 'ipconfig /all' nếu bài mạng)." }
+      ].slice(0, stepsLen);
+    }
+
+    var tracker = createMilestoneTracker(practice, opts, buildCliDefs());
+    var shell = "ps";
+    var cwd = "/CSE122";
+    var fs = {
+      "/CSE122": ["BaoCao/", "Data/", "notes.txt", "slide.pptx"],
+      "/CSE122/BaoCao": ["ch2.docx", "tongket.pdf"],
+      "/CSE122/Data": ["sensor.csv"]
+    };
+    var cmdHistory = [];
+    var histIdx = -1;
+    var executedGroups = {};
+    var lines = [
+      (isNet ? "Network Diagnostics Terminal" : "OS & CLI Terminal") + " (" + pid + ") đã sẵn sàng. Gõ lệnh rồi nhấn Enter (hoặc bấm gợi ý nhanh phía trên). Gõ 'help' để xem danh sách lệnh."
+    ];
+    var banner = { type: "", text: "Gõ lệnh thật vào ô Terminal bên dưới rồi nhấn Enter. Hệ thống chỉ xác nhận mốc khi bạn thực thi đúng nhóm lệnh của đề bài." };
+
+    var quickChips = isNet
+      ? [
+          { cmd: "ipconfig /all", label: "ipconfig /all" },
+          { cmd: "ping 192.168.1.1", label: "ping 192.168.1.1" },
+          { cmd: "ping tlu.edu.vn", label: "ping tlu.edu.vn" },
+          { cmd: "nslookup tlu.edu.vn", label: "nslookup" },
+          { cmd: "tracert tlu.edu.vn", label: "tracert" },
+          { cmd: "curl -I https://lms.tlu.edu.vn", label: "curl -I" },
+          { cmd: "pwd", label: "pwd" },
+          { cmd: "ls", label: "ls/dir" },
+          { cmd: "mkdir NetLab", label: "mkdir" }
+        ]
+      : [
+          { cmd: "pwd", label: "pwd" },
+          { cmd: "ls", label: "ls/dir" },
+          { cmd: "cd BaoCao", label: "cd BaoCao" },
+          { cmd: "cd ..", label: "cd .." },
+          { cmd: "mkdir CSE122_Lab", label: "mkdir" },
+          { cmd: "tree /f", label: "tree /f" },
+          { cmd: "systeminfo", label: "msinfo32/systeminfo" },
+          { cmd: "tasklist", label: "tasklist" },
+          { cmd: "compress-archive CSE122", label: "compress-archive" },
+          { cmd: "ipconfig /all", label: "ipconfig /all" }
+        ];
+
+    root.innerHTML =
+      '<div class="sb-card sb-ws">' +
+        '<div class="sb-card__head">' +
+          '<div>' +
+            '<span class="sb-eyebrow">' + (isNet ? "NETWORK DIAGNOSTICS WORKSPACE" : "OS & CLI TERMINAL WORKSPACE") + " • " + esc(pid) + '</span>' +
+            '<h3 class="sb-title">' + esc((practice && practice.title) || "Thực hành Terminal PowerShell / Bash") + '</h3>' +
+          '</div>' +
+          '<div class="row" style="gap:6px;">' +
+            '<button type="button" class="sb-btn is-on" data-sh="ps">PowerShell</button>' +
+            '<button type="button" class="sb-btn" data-sh="bash">Bash</button>' +
+            '<button type="button" class="btn btn--secondary btn--sm" data-cli-reset>Xóa màn hình</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="sb-ws-ribbon">' +
+          '<div class="sb-ws-ribbon__row">' +
+            '<span class="sb-ws-ribbon__lbl">Lệnh gợi ý</span>' +
+            quickChips.map(function (c) {
+              return '<button type="button" class="sb-btn" data-qcmd="' + esc(c.cmd) + '">' + esc(c.label) + "</button>";
+            }).join("") +
+          '</div>' +
+        '</div>' +
+        '<div class="sb-ws-banner" data-cli-banner></div>' +
+        '<div class="sb-term-out" data-term-out></div>' +
+        '<form class="sb-term-form" data-term-form>' +
+          '<span class="sb-term-prompt" data-term-prompt>PS C:\\CSE122&gt;</span>' +
+          '<input type="text" class="sb-term-in" data-term-in placeholder="Gõ lệnh thật rồi nhấn Enter (vd: ipconfig /all, pwd, mkdir Lab01)..." aria-label="Ô nhập lệnh Terminal">' +
+          '<button type="submit" class="btn btn--primary btn--sm">Chạy (Enter)</button>' +
+        '</form>' +
+        '<div data-cli-footer></div>' +
+      '</div>';
+
+    function markGroup(key, label) {
+      executedGroups[key] = true;
+      var changed = tracker.verifyByKey(key, label);
+      if (changed) {
+        banner = { type: "ok", text: "✓ Xác nhận thao tác lệnh thật: " + label };
+      }
+    }
+
+    function exec(rawCmd) {
+      var cmd = String(rawCmd || "").trim();
+      if (!cmd) return;
+      cmdHistory.push(cmd);
+      histIdx = cmdHistory.length;
+      var low = cmd.toLowerCase();
+      var prefix = shell === "ps" ? ("PS C:" + cwd.replace(/\//g, "\\") + "> ") : ("student@cse122:" + cwd + "$ ");
+      var out = "";
+
+      if (low === "clear" || low === "cls") {
+        lines = ["Màn hình Terminal đã được làm sạch."];
+        render();
+        return;
+      } else if (low === "help") {
+        out = "Lệnh hỗ trợ: pwd, ls, dir, cd <dir>, cd .., mkdir <name>, tree /f, compress-archive, expand-archive, systeminfo, msinfo32, df -h, wmic diskdrive, tasklist, ps, taskkill /im notepad.exe, ipconfig /all, ping <host>, nslookup <domain>, tracert <host>, curl -I <url>, clear";
+      } else if (low === "pwd") {
+        out = shell === "ps" ? ("C:" + cwd.replace(/\//g, "\\")) : cwd;
+        markGroup("nav", "Chạy lệnh pwd xem thư mục hiện hành (" + out + ")");
+      } else if (low === "ls" || low === "dir" || low.indexOf("ls ") === 0 || low.indexOf("dir ") === 0) {
+        out = (fs[cwd] || []).join("   ") || "(thư mục trống)";
+        markGroup("nav", "Liệt kê nội dung thư mục bằng " + cmd);
+      } else if (low === "cd ..") {
+        cwd = "/CSE122";
+        out = "Đã quay lên thư mục cha: " + cwd;
+        markGroup("cd", "Điều hướng lên thư mục cha bằng đường dẫn tương đối (cd ..)");
+      } else if (low.indexOf("cd ") === 0) {
+        var target = cmd.slice(3).trim().replace(/^[\/\\]+|[\/\\]+$/g, "");
+        var nextPath = (cwd === "/" ? "" : cwd) + "/" + target;
+        if (fs[nextPath]) {
+          cwd = nextPath;
+          out = "Đang đứng tại: " + cwd;
+          markGroup("cd", "Điều hướng vào thư mục " + target + " bằng lệnh cd");
+        } else {
+          out = "Không tìm thấy thư mục '" + target + "'. Gõ 'ls' để xem các thư mục hiện có.";
+        }
+      } else if (low.indexOf("mkdir ") === 0 || low.indexOf("md ") === 0) {
+        var folder = cmd.replace(/^(mkdir|md)\s+/i, "").trim().replace(/[\/\\]/g, "");
+        if (!folder) {
+          out = "Vui lòng nhập tên thư mục (vd: mkdir CSE122_Lab)";
+        } else {
+          if ((fs[cwd] || []).indexOf(folder + "/") === -1) fs[cwd].push(folder + "/");
+          fs[cwd + "/" + folder] = [];
+          out = "Directory created: " + cwd + "/" + folder + "/";
+          markGroup("mkdir", "Tạo thư mục mới '" + folder + "' bằng lệnh mkdir");
+        }
+      } else if (low.indexOf("tree") === 0) {
+        out = "C:\\CSE122\n" + Object.keys(fs).sort().map(function (p) {
+          return (p === "/CSE122" ? "├── " : "│   └── ") + p + " -> [" + fs[p].join(", ") + "]";
+        }).join("\n");
+        markGroup("tree", "Xuất sơ đồ cây thư mục bằng lệnh " + cmd);
+      } else if (low.indexOf("compress-archive") === 0 || low.indexOf("expand-archive") === 0 || low.indexOf("zip") === 0 || low.indexOf("unzip") === 0) {
+        out = low.indexOf("expand") === 0 || low.indexOf("unzip") === 0
+          ? "Expanded archive -> Test_Extract/ (100% toàn vẹn, 0 lỗi tệp)"
+          : "Compressed C:\\CSE122 -> MSSV_HoTen_TH-OS03.zip (18.4 KB -> 7.2 KB, tỷ lệ nén 61%)";
+        markGroup("archive", "Thực thi nén/giải nén tệp ZIP bằng lệnh " + cmd);
+      } else if (low.indexOf("systeminfo") === 0 || low.indexOf("msinfo32") === 0) {
+        out = "OS: Windows 11 Education 64-bit | BIOS Mode: UEFI\nCPU: Intel Core i5-12400 (6 Cores / 12 Threads, 2.50 GHz, L3 Cache 18 MB)\nRAM: 16 GB DDR4-3200 MT/s (In use: 6.4 GB)";
+        markGroup("sysinfo", "Thu thập cấu hình CPU/RAM/UEFI bằng " + cmd);
+      } else if (low.indexOf("df") === 0 || low.indexOf("wmic") === 0) {
+        out = "Disk 0: NVMe SSD 512 GB (Chuẩn SI = 512,000,000,000 Bytes)\nWindows hiển thị (Chuẩn IEC): 476.84 GiB (NTFS)";
+        markGroup("disk", "Kiểm tra dung lượng ổ đĩa SI (GB) vs IEC (GiB)");
+      } else if (low === "tasklist" || low === "ps") {
+        out = "Image Name               PID   Mem Usage\nchrome.exe              4812   842,120 K\ncode.exe                6120   415,300 K\nexcel.exe               7044   168,240 K\nnotepad.exe             9216    14,800 K  (Not Responding)";
+        markGroup("proc", "Giám sát danh sách tiến trình & PID bằng " + cmd);
+      } else if (low.indexOf("taskkill") === 0 || low.indexOf("stop-process") === 0 || low.indexOf("kill ") === 0) {
+        out = "SUCCESS: Terminated process 'notepad.exe' (PID 9216). Lưu ý: Dữ liệu chưa lưu trong RAM đã bị mất.";
+        markGroup("kill", "Đóng tiến trình treo an toàn bằng " + cmd);
+      } else if (low.indexOf("ipconfig") === 0 || low === "ifconfig") {
+        out = "Wireless LAN adapter Wi-Fi:\n  Physical Address (MAC) : 4C-ED-FB-82-1A-90\n  IPv4 Address . . . . . : 192.168.1.24 (Private RFC 1918)\n  Subnet Mask. . . . . . : 255.255.255.0 (/24 → 254 hosts)\n  Default Gateway. . . . : 192.168.1.1\n  DHCP Server. . . . . . : 192.168.1.1\n  DNS Servers. . . . . . : 8.8.8.8, 1.1.1.1";
+        markGroup("ipconfig", "Trích xuất 6 thông số mạng bằng " + cmd);
+      } else if (low.indexOf("ping ") === 0) {
+        var hostArg = cmd.split(/\s+/).slice(-1)[0] || "tlu.edu.vn";
+        var isLocal = hostArg === "127.0.0.1" || hostArg === "localhost" || hostArg.indexOf("192.168.") === 0;
+        var rtt = hostArg === "127.0.0.1" ? "<1ms" : isLocal ? "1ms" : "14ms";
+        var ttl = isLocal ? 128 : 56;
+        out = "Pinging " + hostArg + " with 32 bytes of data:\nReply from " + hostArg + ": bytes=32 time=" + rtt + " TTL=" + ttl + "\nReply from " + hostArg + ": bytes=32 time=" + rtt + " TTL=" + ttl + "\nPackets: Sent = 4, Received = 4, Lost = 0 (0% loss), Average = " + rtt;
+        if (isLocal) markGroup("pingLocal", "Đo ping tầng nội bộ/Gateway (" + hostArg + ", RTT=" + rtt + ")");
+        else markGroup("pingWan", "Đo ping ra Internet (" + hostArg + ", RTT=" + rtt + ", TTL=" + ttl + ")");
+      } else if (low.indexOf("nslookup") === 0) {
+        var dom = cmd.split(/\s+/).filter(function (w) { return w !== "nslookup" && w.indexOf("-") !== 0 && !/^\d+\.\d+\.\d+\.\d+$/.test(w); })[0] || "tlu.edu.vn";
+        out = "Server:  dns.google\nAddress: 8.8.8.8\n\nNon-authoritative answer:\nName:    " + dom + "\nAddress: 118.70.128.45 (A) | 2402:800:61c5::1 (AAAA)";
+        markGroup("nslookup", "Phân giải tên miền DNS cho " + dom);
+        markGroup("dnsOrHttp", "Kiểm chứng DNS bằng nslookup " + dom);
+      } else if (low.indexOf("tracert") === 0 || low.indexOf("traceroute") === 0) {
+        var trHost = cmd.split(/\s+/).slice(-1)[0] || "8.8.8.8";
+        out = "Tracing route to " + trHost + " over a maximum of 15 hops:\n  1     1 ms     1 ms     1 ms  192.168.1.1 (Router LAN)\n  2     6 ms     5 ms     6 ms  10.20.0.1 (ISP Edge)\n  3     *        *        *     Request timed out (Firewall chặn ICMP)\n  4    14 ms    13 ms    14 ms  " + trHost + "\nTrace complete.";
+        markGroup("tracert", "Phân tích từng chặng định tuyến bằng " + cmd);
+      } else if (low.indexOf("curl") === 0) {
+        var isHttpOnly = /http:\/\//i.test(cmd);
+        var is404 = /khong-ton-tai|404/i.test(cmd);
+        if (isHttpOnly) {
+          out = "HTTP/1.1 301 Moved Permanently\nLocation: https://wikipedia.org/\nServer: mw-edge";
+        } else if (is404) {
+          out = "HTTP/2 404 Not Found\ncontent-type: text/html; charset=utf-8";
+        } else {
+          out = "HTTP/2 200 OK\ncontent-type: text/html; charset=utf-8\nstrict-transport-security: max-age=31536000\ntls-issuer: DigiCert / Let's Encrypt (Hợp lệ)";
+        }
+        markGroup("curlHttp", "Kiểm tra phản hồi HTTP/HTTPS bằng " + cmd);
+        markGroup("dnsOrHttp", "Kiểm tra HTTP Header & TLS bằng " + cmd);
+      } else {
+        out = "Lệnh '" + cmd + "' không có trong danh sách mô phỏng. Gõ 'help' hoặc chọn lệnh gợi ý phía trên.";
+      }
+
+      lines.push(prefix + cmd + "\n" + out);
+      if (lines.length > 8) lines = lines.slice(-8);
+      render();
+      tracker.emitState("Shell " + shell.toUpperCase() + " • Đã chạy " + cmdHistory.length + " lệnh (gần nhất: " + cmd + ")");
+    }
+
+    function render() {
+      root.querySelectorAll("[data-sh]").forEach(function (b) {
+        b.classList.toggle("is-on", b.getAttribute("data-sh") === shell);
+      });
+      var pr = root.querySelector("[data-term-prompt]");
+      if (pr) pr.textContent = shell === "ps" ? ("PS C:" + cwd.replace(/\//g, "\\") + ">") : ("student@cse122:" + cwd + "$");
+      var outEl = root.querySelector("[data-term-out]");
+      outEl.textContent = lines.join("\n\n");
+      outEl.scrollTop = outEl.scrollHeight;
+
+      var bEl = root.querySelector("[data-cli-banner]");
+      bEl.className = "sb-ws-banner" + (banner.type ? " is-" + banner.type : "");
+      bEl.textContent = banner.text;
+
+      root.querySelector("[data-cli-footer]").innerHTML = tracker.renderFooterHtml();
+    }
+
+    root.addEventListener("click", function (e) {
+      var msBtn = e.target.closest("[data-ws-ms]");
+      if (msBtn) {
+        banner = { type: "", text: tracker.getHintForIndex(Number(msBtn.getAttribute("data-ws-ms"))) };
+        render();
+        return;
+      }
+      if (e.target.closest("[data-cli-reset]")) {
+        lines = ["Đã xóa màn hình Terminal. Tiến độ các mốc đã xác nhận vẫn được giữ nguyên."];
+        render();
+        return;
+      }
+      var sh = e.target.closest("[data-sh]");
+      if (sh) { shell = sh.getAttribute("data-sh"); render(); return; }
+      var qc = e.target.closest("[data-qcmd]");
+      if (qc) { exec(qc.getAttribute("data-qcmd")); }
+    });
+
+    root.querySelector("[data-term-form]").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var inp = root.querySelector("[data-term-in]");
+      exec(inp.value);
+      inp.value = "";
+    });
+
+    root.addEventListener("keydown", function (e) {
+      if (!e.target.matches("[data-term-in]")) return;
+      if (e.key === "ArrowUp" && cmdHistory.length) {
+        e.preventDefault();
+        histIdx = Math.max(0, histIdx - 1);
+        e.target.value = cmdHistory[histIdx] || "";
+      } else if (e.key === "ArrowDown" && cmdHistory.length) {
+        e.preventDefault();
+        histIdx = Math.min(cmdHistory.length, histIdx + 1);
+        e.target.value = cmdHistory[histIdx] || "";
+      }
+    });
+
+    render();
+  }
+
+  /* ------------------------------------------------------------
+     WORKSPACE 6A: SECURITY PRACTICE (TH-SEC*)
+     Phishing Triage + Passphrase/2FA + FIPS SHA-256 + PII 4 cấp
+     ------------------------------------------------------------ */
+  function mountSecurityPracticeWorkspace(root, practice, opts) {
+    var pid = String((practice && practice.id) || "TH-SEC01").toUpperCase();
+    var stepsLen = (practice && Array.isArray(practice.steps) && practice.steps.length) ? practice.steps.length : 5;
+
+    function buildSecDefs() {
+      if (pid === "TH-SEC02") {
+        return [
+          { key: "phishing", label: "Soi Phishing 4/4", hint: "Ở tab '1. Soi Phishing', phân loại chính xác toàn bộ 4/4 mẫu URL & tệp đính kèm." },
+          { key: "passphrase", label: "Passphrase mạnh & 2FA", hint: "Ở tab '2. Passphrase & 2FA', tạo cụm mật khẩu ≥ 16 ký tự (≥ 3 từ) và chọn TOTP/Passkey." },
+          { key: "sha256", label: "SHA-256 & Tuyết lở", hint: "Ở tab '3. SHA-256 FIPS', băm tệp gốc rồi sửa 1 ký tự để kiểm chứng hiệu ứng tuyết lở." },
+          { key: "pii4", label: "Ẩn danh PII 4 cấp", hint: "Ở tab '4. Ẩn danh PII 4 cấp', gán đúng cấp bảo vệ cho đủ 4 trường dữ liệu." }
+        ].slice(0, stepsLen);
+      }
+      return [
+        { key: "passphrase", label: "Passphrase ≥ 16 ký tự", hint: "Ở tab '2. Passphrase & 2FA', tạo Passphrase mạnh (≥ 16 ký tự, ≥ 3 từ, không dùng mẫu yếu)." },
+        { key: "twofa", label: "Cấu hình 2FA & Backup", hint: "Ở tab '2. Passphrase & 2FA', chọn TOTP App hoặc Passkey và bật lưu Backup Codes ngoại tuyến." },
+        { key: "phishing", label: "Soi Phishing & HTTPS 4/4", hint: "Ở tab '1. Soi Phishing', phân loại chính xác cả 4/4 đường dẫn và tệp mẫu." },
+        { key: "sha256", label: "SHA-256 FIPS + Tuyết lở", hint: "Ở tab '3. SHA-256 FIPS', tính băm bản gốc rồi sửa 1 ký tự và tính lại để kiểm chứng hiệu ứng tuyết lở." },
+        { key: "pii4", label: "Ẩn danh PII 4 cấp", hint: "Ở tab '4. Ẩn danh PII 4 cấp', chọn đúng cấp độ bảo vệ cho 4 trường dữ liệu." }
+      ].slice(0, stepsLen);
+    }
+
+    var tracker = createMilestoneTracker(practice, opts, buildSecDefs());
+
+    var phishingItems = [
+      { id: 0, text: "https://lms.tlu.edu.vn/login", safe: true, reason: "HTTPS hợp lệ + tên miền gốc chuẩn tlu.edu.vn." },
+      { id: 1, text: "https://tlu.edu.vn.verify-account.xyz/login", safe: false, reason: "Bẫy Subdomain! Tên miền gốc thật là verify-account.xyz." },
+      { id: 2, text: "http://tlu-edu-vn.com/hoc-bong-2026", safe: false, reason: "Không mã hóa HTTPS và giả mạo tên miền bằng dấu gạch ngang." },
+      { id: 3, text: "Tệp đính kèm email: DanhSachHocBong_2026.pdf.exe", safe: false, reason: "Lừa đảo đuôi kép (.pdf.exe) — thực chất là mã thực thi nguy hiểm!" }
+    ];
+
+    var piiFields = [
+      { id: "cccd", name: "Số CCCD (079098012345)", allowed: [4], tip: "Định danh nhạy cảm cao → Cấp 4 (Xóa / Băm không hoàn nguyên)." },
+      { id: "hoten", name: "Họ và tên (Nguyễn Văn Hùng)", allowed: [3, 4], tip: "Định danh trực tiếp → Cấp 3 (Giả danh NV_01) hoặc Cấp 4." },
+      { id: "email", name: "Email cá nhân (hung.nv@gmail.com)", allowed: [2, 3, 4], tip: "Thông tin liên hệ → tối thiểu Cấp 2 (Che một phần) hoặc Cấp 3." },
+      { id: "avg", name: "Điểm trung bình lớp (7.85)", allowed: [1, 2], tip: "Số liệu tổng hợp không định danh cá nhân → Cấp 1 (Công khai) hoặc Cấp 2." }
+    ];
+
+    var origDoc = "CSE122_BaoCao_ThucHanh_v1.0";
+    var origHash = sha256Fips(origDoc);
+
+    var st = {
+      tab: pid === "TH-SEC02" ? "phishing" : "passphrase",
+      picked: {},
+      passInput: "",
+      twofaMode: "sms",
+      backupChecked: false,
+      hashText: origDoc,
+      hashComputed: false,
+      curHash: origHash,
+      avalanchePct: 0,
+      piiLevels: { cccd: 0, hoten: 0, email: 0, avg: 0 },
+      banner: { type: "", text: "Hoàn thành cả 4 khu vực bảo mật (Soi Phishing, Passphrase & 2FA, SHA-256 chuẩn FIPS, Ẩn danh PII 4 cấp)." }
+    };
+
+    function evaluatePassphrase(val) {
+      var v = String(val || "");
+      var len = v.length;
+      var words = v.trim() ? v.trim().split(/[\s\-_]+/).filter(Boolean).length : 0;
+      var weak = /(123456|password|qwerty|admin|111111|200[0-9]|199[0-9])/i.test(v);
+      var classes = (/[a-z]/.test(v) ? 1 : 0) + (/[A-Z]/.test(v) ? 1 : 0) + (/\d/.test(v) ? 1 : 0) + (/[^a-zA-Z0-9\s]/.test(v) ? 1 : 0);
+      var score = 0;
+      if (len >= 8) score += 20;
+      if (len >= 12) score += 20;
+      if (len >= 16) score += 30;
+      if (words >= 3) score += 15;
+      if (classes >= 3) score += 15;
+      if (weak) score = Math.min(score, 30);
+      var strong = len >= 16 && (words >= 3 || classes >= 3) && !weak;
+      return { score: Math.min(100, score), strong: strong, weak: weak, len: len, words: words };
+    }
+
+    function diffHexPct(h1, h2) {
+      var diff = 0;
+      for (var i = 0; i < h1.length; i++) { if (h1[i] !== h2[i]) diff++; }
+      return Math.round((diff / h1.length) * 100);
+    }
+
+    root.innerHTML =
+      '<div class="sb-card sb-ws">' +
+        '<div class="sb-card__head">' +
+          '<div>' +
+            '<span class="sb-eyebrow">SECURITY PRACTICE WORKSPACE • ' + esc(pid) + '</span>' +
+            '<h3 class="sb-title">' + esc((practice && practice.title) || "Thực hành An toàn thông tin & Kiểm chứng") + '</h3>' +
+          '</div>' +
+          '<button type="button" class="btn btn--secondary btn--sm" data-sec-reset>Làm mới phiên</button>' +
+        '</div>' +
+        '<div class="sb-ws-tabs">' +
+          '<button type="button" class="sb-btn" data-sec-tab="phishing">1. Soi Phishing</button>' +
+          '<button type="button" class="sb-btn" data-sec-tab="passphrase">2. Passphrase &amp; 2FA</button>' +
+          '<button type="button" class="sb-btn" data-sec-tab="sha256">3. SHA-256 FIPS</button>' +
+          '<button type="button" class="sb-btn" data-sec-tab="pii4">4. Ẩn danh PII 4 cấp</button>' +
+        '</div>' +
+        '<div class="sb-ws-banner" data-sec-banner></div>' +
+        '<div data-sec-body></div>' +
+        '<div data-sec-footer></div>' +
+      '</div>';
+
+    function emitSecSummary() {
+      var phRight = phishingItems.filter(function (it) { return st.picked[it.id] === it.safe; }).length;
+      var ev = evaluatePassphrase(st.passInput);
+      var piiOk = piiFields.filter(function (f) { return f.allowed.indexOf(st.piiLevels[f.id]) !== -1; }).length;
+      tracker.emitState(
+        "Phishing " + phRight + "/4 • Passphrase " + (ev.strong ? "Mạnh (" + ev.len + " ký tự)" : ev.len + " ký tự") +
+        " • 2FA: " + st.twofaMode.toUpperCase() +
+        " • SHA-256 tuyết lở: " + st.avalanchePct + "%" +
+        " • PII 4 cấp: " + piiOk + "/4"
+      );
+    }
+
+    function render() {
+      root.querySelectorAll("[data-sec-tab]").forEach(function (b) {
+        b.classList.toggle("is-on", b.getAttribute("data-sec-tab") === st.tab);
+      });
+      var bEl = root.querySelector("[data-sec-banner]");
+      bEl.className = "sb-ws-banner" + (st.banner.type ? " is-" + st.banner.type : "");
+      bEl.textContent = st.banner.text;
+
+      var bodyHtml = "";
+      if (st.tab === "phishing") {
+        bodyHtml = '<div class="sb-sec-list">' + phishingItems.map(function (it) {
+          var ans = st.picked[it.id];
+          var ok = ans !== undefined && ans === it.safe;
+          return (
+            '<div class="sb-sec-item">' +
+              '<code class="sb-sec-url">' + esc(it.text) + "</code>" +
+              '<div class="row" style="gap:6px;margin-top:6px;">' +
+                '<button type="button" class="sb-btn' + (ans === true ? " is-on" : "") + '" data-ph-id="' + it.id + '" data-ph-v="1">An toàn / Hợp lệ</button>' +
+                '<button type="button" class="sb-btn' + (ans === false ? " is-on" : "") + '" data-ph-id="' + it.id + '" data-ph-v="0">Giả mạo (Phishing)</button>' +
+              "</div>" +
+              (ans !== undefined ? '<p class="sb-sec-fb ' + (ok ? "is-ok" : "is-err") + '">' + (ok ? "✓ Chính xác: " : "✕ Chưa đúng: ") + esc(it.reason) + "</p>" : "") +
+            "</div>"
+          );
+        }).join("") + "</div>";
+      } else if (st.tab === "passphrase") {
+        var ev = evaluatePassphrase(st.passInput);
+        var col = ev.strong ? "#10b981" : ev.score >= 50 ? "#f59e0b" : "#ef4444";
+        bodyHtml =
+          '<div class="sb-ws-panel">' +
+            '<div class="sb-ws-field">' +
+              '<label>Nhập cụm mật khẩu (Passphrase mẫu ≥ 16 ký tự, ≥ 3 từ ngẫu nhiên — KHÔNG nhập mật khẩu thật)</label>' +
+              '<input type="text" class="sb-ws-input" data-sec-pass value="' + esc(st.passInput) + '" placeholder="Ví dụ: BienXanh-SanHo-Tlu#2026">' +
+            '</div>' +
+            '<div class="sb-ws-meter"><div class="sb-ws-meter__fill" style="width:' + ev.score + '%;background:' + col + ';"></div></div>' +
+            '<div data-sec-pass-meta style="font-size:12px;color:var(--c-text-secondary);">Độ dài: <b>' + ev.len + '</b> ký tự • Số từ: <b>' + ev.words + '</b> • Đánh giá: <b style="color:' + col + ';">' + (ev.strong ? "MẠNH (Đạt chuẩn Passphrase ✓)" : ev.weak ? "YẾU (Chứa mẫu dễ đoán)" : "Chưa đạt (cần ≥ 16 ký tự & ≥ 3 từ)") + "</b></div>" +
+            '<div style="border-top:1px solid var(--c-border);padding-top:8px;display:flex;flex-direction:column;gap:6px;">' +
+              '<label style="font-size:12px;font-weight:700;">Chọn phương thức xác thực 2 lớp (2FA):</label>' +
+              '<div class="sb-toolbar">' +
+                '<button type="button" class="sb-btn' + (st.twofaMode === "sms" ? " is-on" : "") + '" data-2fa="sms">SMS OTP (Rủi ro SIM Swap)</button>' +
+                '<button type="button" class="sb-btn' + (st.twofaMode === "totp" ? " is-on" : "") + '" data-2fa="totp">Ứng dụng TOTP (Khuyên dùng)</button>' +
+                '<button type="button" class="sb-btn' + (st.twofaMode === "passkey" ? " is-on" : "") + '" data-2fa="passkey">Passkey / FIDO2 (Chống Phishing)</button>' +
+              '</div>' +
+              '<label style="font-size:12px;display:flex;align-items:center;gap:6px;cursor:pointer;">' +
+                '<input type="checkbox" data-2fa-backup' + (st.backupChecked ? " checked" : "") + '> Đã sao lưu bộ mã khôi phục (Backup Codes) ngoại tuyến &amp; che mã QR khi chụp báo cáo' +
+              '</label>' +
+            '</div>' +
+          '</div>';
+      } else if (st.tab === "sha256") {
+        bodyHtml =
+          '<div class="sb-ws-panel">' +
+            '<div style="font-size:12px;"><b>Mã SHA-256 chuẩn FIPS 180-4 của tệp gốc</b> (<code>' + esc(origDoc) + '</code>):</div>' +
+            '<div class="sb-ws-hash">' + origHash + "</div>" +
+            '<div class="sb-ws-field">' +
+              '<label>Chỉnh sửa nội dung tệp thử nghiệm (thử đổi 1 ký tự để quan sát hiệu ứng tuyết lở):</label>' +
+              '<div class="row" style="gap:6px;">' +
+                '<input type="text" class="sb-ws-input" data-sha-in value="' + esc(st.hashText) + '">' +
+                '<button type="button" class="btn btn--primary btn--sm" data-sha-run>Tính SHA-256</button>' +
+              '</div>' +
+            '</div>' +
+            '<div style="font-size:12px;"><b>Kết quả Get-FileHash -Algorithm SHA256 hiện tại:</b></div>' +
+            '<div class="sb-ws-hash" style="color:' + (st.curHash === origHash ? "#34d399" : "#fbbf24") + ';">' + st.curHash + "</div>" +
+            '<div style="font-size:12px;color:var(--c-text-secondary);">' +
+              (st.curHash === origHash
+                ? "✓ Khớp 100% với tệp gốc. Hãy thử sửa 1 ký tự (vd đổi v1.0 → v1.1) rồi bấm 'Tính SHA-256' để kiểm chứng hiệu ứng tuyết lở!"
+                : "⚡ Hiệu ứng tuyết lở (Avalanche Effect): Chỉ đổi vài ký tự nhưng có <b>" + st.avalanchePct + "%</b> ký tự hex của mã SHA-256 đã thay đổi hoàn toàn!") +
+            "</div>" +
+          "</div>";
+      } else {
+        bodyHtml =
+          '<div class="sb-ws-panel">' +
+            '<div style="font-size:12px;color:var(--c-text-secondary);">Chọn đúng cấp độ ẩn danh PII (4 cấp) cho từng trường dữ liệu trước khi chia sẻ hoặc đưa vào AI:</div>' +
+            '<table class="sb-excel-tbl">' +
+              '<thead><tr><th>Trường dữ liệu</th><th>Chọn cấp ẩn danh (1–4)</th><th>Đánh giá</th></tr></thead>' +
+              '<tbody>' +
+                piiFields.map(function (f) {
+                  var chosen = st.piiLevels[f.id] || 0;
+                  var ok = chosen > 0 && f.allowed.indexOf(chosen) !== -1;
+                  return (
+                    "<tr>" +
+                      "<td><b>" + esc(f.name) + "</b></td>" +
+                      '<td><select class="sb-ws-select" data-pii-sel="' + f.id + '">' +
+                        '<option value="0"' + (chosen === 0 ? " selected" : "") + '>-- Chọn cấp bảo vệ --</option>' +
+                        '<option value="1"' + (chosen === 1 ? " selected" : "") + '>Cấp 1: Công khai (Public)</option>' +
+                        '<option value="2"' + (chosen === 2 ? " selected" : "") + '>Cấp 2: Che một phần (Masking)</option>' +
+                        '<option value="3"' + (chosen === 3 ? " selected" : "") + '>Cấp 3: Giả danh (Pseudonymization)</option>' +
+                        '<option value="4"' + (chosen === 4 ? " selected" : "") + '>Cấp 4: Xóa / Băm không hoàn nguyên</option>' +
+                      "</select></td>" +
+                      '<td class="' + (chosen === 0 ? "" : ok ? "sb-cell-res is-ok" : "sb-cell-res is-err") + '">' +
+                        (chosen === 0 ? "Chưa chọn" : ok ? "✓ Đạt chuẩn" : "✕ " + esc(f.tip)) +
+                      "</td>" +
+                    "</tr>"
+                  );
+                }).join("") +
+              "</tbody>" +
+            "</table>" +
+          "</div>";
+      }
+
+      root.querySelector("[data-sec-body]").innerHTML = bodyHtml;
+      root.querySelector("[data-sec-footer]").innerHTML = tracker.renderFooterHtml();
+    }
+
+    function checkPassAnd2fa() {
+      var ev = evaluatePassphrase(st.passInput);
+      if (ev.strong) {
+        if (pid === "TH-SEC02") {
+          if (st.twofaMode !== "sms") {
+            tracker.verifyByKey("passphrase", "Đã tạo Passphrase mạnh (" + ev.len + " ký tự) & chọn 2FA " + st.twofaMode.toUpperCase());
+          }
+        } else {
+          tracker.verifyByKey("passphrase", "Đã thiết kế Passphrase đạt chuẩn (" + ev.len + " ký tự, " + ev.words + " từ)");
+        }
+      }
+      if ((st.twofaMode === "totp" || st.twofaMode === "passkey") && st.backupChecked) {
+        tracker.verifyByKey("twofa", "Đã chọn 2FA " + st.twofaMode.toUpperCase() + " và xác nhận lưu Backup Codes ngoại tuyến");
+      }
+    }
+
+    root.addEventListener("input", function (e) {
+      if (e.target.matches("[data-sec-pass]")) {
+        st.passInput = e.target.value;
+        checkPassAnd2fa();
+        var ev = evaluatePassphrase(st.passInput);
+        if (ev.strong) {
+          st.banner = { type: "ok", text: "✓ Passphrase đạt chuẩn mạnh (" + ev.len + " ký tự)! Hãy cấu hình thêm 2FA (TOTP/Passkey) và Backup Codes." };
+        }
+        // Update live meter, status text & footer without losing focus on input
+        var col = ev.strong ? "#10b981" : ev.score >= 50 ? "#f59e0b" : "#ef4444";
+        var fill = root.querySelector(".sb-ws-meter__fill");
+        if (fill) { fill.style.width = ev.score + "%"; fill.style.background = col; }
+        var metaEl = root.querySelector("[data-sec-pass-meta]");
+        if (metaEl) {
+          metaEl.innerHTML = 'Độ dài: <b>' + ev.len + '</b> ký tự • Số từ: <b>' + ev.words + '</b> • Đánh giá: <b style="color:' + col + ';">' + (ev.strong ? "MẠNH (Đạt chuẩn Passphrase ✓)" : ev.weak ? "YẾU (Chứa mẫu dễ đoán)" : "Chưa đạt (cần ≥ 16 ký tự & ≥ 3 từ)") + "</b>";
+        }
+        var bElLive = root.querySelector("[data-sec-banner]");
+        if (bElLive && ev.strong) {
+          bElLive.className = "sb-ws-banner is-ok";
+          bElLive.textContent = st.banner.text;
+        }
+        root.querySelector("[data-sec-footer]").innerHTML = tracker.renderFooterHtml();
+        emitSecSummary();
+      } else if (e.target.matches("[data-sha-in]")) {
+        st.hashText = e.target.value;
+      }
+    });
+
+    root.addEventListener("change", function (e) {
+      if (e.target.matches("[data-2fa-backup]")) {
+        st.backupChecked = !!e.target.checked;
+        checkPassAnd2fa();
+        if (st.backupChecked && st.twofaMode !== "sms") {
+          st.banner = { type: "ok", text: "✓ Đã hoàn tất cấu hình 2FA (" + st.twofaMode.toUpperCase() + ") kèm lưu trữ Backup Codes an toàn." };
+        }
+        render();
+        emitSecSummary();
+        return;
+      }
+      if (e.target.matches("[data-pii-sel]")) {
+        var fid = e.target.getAttribute("data-pii-sel");
+        st.piiLevels[fid] = Number(e.target.value);
+        var allOk = piiFields.every(function (f) { return f.allowed.indexOf(st.piiLevels[f.id]) !== -1; });
+        if (allOk) {
+          tracker.verifyByKey("pii4", "Đã phân loại chính xác 4/4 trường theo 4 cấp ẩn danh PII");
+          st.banner = { type: "ok", text: "✓ Chính xác 4/4! Bạn đã áp dụng đúng mô hình ẩn danh PII 4 cấp." };
+        }
+        render();
+        emitSecSummary();
+      }
+    });
+
+    root.addEventListener("click", function (e) {
+      var msBtn = e.target.closest("[data-ws-ms]");
+      if (msBtn) {
+        st.banner = { type: "", text: tracker.getHintForIndex(Number(msBtn.getAttribute("data-ws-ms"))) };
+        render();
+        return;
+      }
+      if (e.target.closest("[data-sec-reset]")) {
+        st.picked = {}; st.passInput = ""; st.twofaMode = "sms"; st.backupChecked = false;
+        st.hashText = origDoc; st.curHash = origHash; st.avalanchePct = 0; st.piiLevels = { cccd: 0, hoten: 0, email: 0, avg: 0 };
+        st.banner = { type: "", text: "Đã đặt lại phiên thực hành Bảo mật." };
+        render();
+        emitSecSummary();
+        return;
+      }
+      var tabBtn = e.target.closest("[data-sec-tab]");
+      if (tabBtn) { st.tab = tabBtn.getAttribute("data-sec-tab"); render(); return; }
+
+      var phBtn = e.target.closest("[data-ph-id]");
+      if (phBtn) {
+        st.picked[Number(phBtn.getAttribute("data-ph-id"))] = phBtn.getAttribute("data-ph-v") === "1";
+        var rightCnt = phishingItems.filter(function (it) { return st.picked[it.id] === it.safe; }).length;
+        if (rightCnt === phishingItems.length) {
+          tracker.verifyByKey("phishing", "Đã phân loại chính xác 4/4 mẫu Phishing Triage");
+          st.banner = { type: "ok", text: "✓ Tuyệt vời! Bạn đã phân loại đúng cả 4/4 đường dẫn và tệp mẫu." };
+        }
+        render();
+        emitSecSummary();
+        return;
+      }
+
+      var tfaBtn = e.target.closest("[data-2fa]");
+      if (tfaBtn) {
+        st.twofaMode = tfaBtn.getAttribute("data-2fa");
+        checkPassAnd2fa();
+        st.banner = st.twofaMode === "sms"
+          ? { type: "warn", text: "⚠ SMS OTP dễ bị tấn công SIM Swap. Hãy chọn Ứng dụng TOTP hoặc Passkey!" }
+          : { type: "ok", text: "✓ Đã chọn 2FA an toàn (" + st.twofaMode.toUpperCase() + "). Tích thêm xác nhận Backup Codes bên dưới!" };
+        render();
+        emitSecSummary();
+        return;
+      }
+
+      if (e.target.closest("[data-sha-run]")) {
+        var inp = root.querySelector("[data-sha-in]");
+        if (inp) st.hashText = inp.value;
+        st.curHash = sha256Fips(st.hashText);
+        st.hashComputed = true;
+        st.avalanchePct = diffHexPct(origHash, st.curHash);
+        if (st.curHash !== origHash && st.avalanchePct >= 50) {
+          tracker.verifyByKey("sha256", "Đã kiểm chứng SHA-256 chuẩn FIPS 180-4 & hiệu ứng tuyết lở (" + st.avalanchePct + "% khác biệt)");
+          st.banner = { type: "ok", text: "✓ Xác nhận hiệu ứng tuyết lở SHA-256 (FIPS 180-4): " + st.avalanchePct + "% ký tự mã băm thay đổi!" };
+        } else {
+          st.banner = { type: "", text: "Mã SHA-256 khớp tệp gốc! Hãy thử sửa 1 ký tự trong ô nhập rồi bấm 'Tính SHA-256' lại để chứng minh hiệu ứng tuyết lở." };
+        }
+        render();
+        emitSecSummary();
+      }
+    });
+
+    render();
+  }
+
+  /* ------------------------------------------------------------
+     WORKSPACE 6B: ALGORITHM PRACTICE (TH-ALG*)
+     Trace Table từng bước + Kiểm thử mốc biên + Big-O / Nhánh điều kiện
+     ------------------------------------------------------------ */
+  function mountAlgoPracticeWorkspace(root, practice, opts) {
+    var pid = String((practice && practice.id) || "TH-ALG03").toUpperCase();
+    var stepsLen = (practice && Array.isArray(practice.steps) && practice.steps.length) ? practice.steps.length : 5;
+
+    var tracker = createMilestoneTracker(practice, opts, [
+      { key: "traceStart", label: "Khởi chạy Trace Table", hint: "Ở tab '1. Trace Table', bấm 'Bước kế ▶' để theo dõi trạng thái từng biến." },
+      { key: "traceDone", label: "Hoàn tất bảng dò vết", hint: "Chạy hết toàn bộ các bước của bảng dò vết Trace Table tới trạng thái kết thúc." },
+      { key: "boundary", label: "Kiểm thử mốc biên 4/4", hint: "Ở tab '2. Kiểm thử mốc biên', chọn đúng kết quả kỳ vọng cho cả 4 ca biên rồi bấm 'Chạy kiểm thử'." },
+      { key: "branch", label: "Chọn nhánh điều kiện chuẩn", hint: "Ở tab '3. Big-O & Điều kiện', chọn đúng cấu trúc nhánh điều kiện / khởi tạo biến." },
+      { key: "bigo", label: "Xác định độ phức tạp Big-O", hint: "Ở tab '3. Big-O & Điều kiện', chọn đúng độ phức tạp Big-O của thuật toán." }
+    ].slice(0, stepsLen));
+
+    var isLoopTask = pid === "TH-ALG02";
+    var isGradeTask = pid === "TH-ALG01";
+
+    // Trace table rows by practice
+    var traceRows = isLoopTask
+      ? [
+          { step: "Khởi tạo", i: "—", val: "—", extra1: "tong=0", extra2: "demGioi=0", note: "max=D[0]=6.5, min=D[0]=6.5" },
+          { step: "Lượt 1", i: 0, val: 6.5, extra1: "tong=6.5", extra2: "demGioi=0", note: "max=6.5, min=6.5" },
+          { step: "Lượt 2", i: 1, val: 8.5, extra1: "tong=15.0", extra2: "demGioi=1", note: "8.5>6.5 → max=8.5" },
+          { step: "Lượt 3", i: 2, val: 4.0, extra1: "tong=19.0", extra2: "demGioi=1", note: "4.0<6.5 → min=4.0" },
+          { step: "Lượt 4", i: 3, val: 9.2, extra1: "tong=28.2", extra2: "demGioi=2", note: "9.2>8.5 → max=9.2" },
+          { step: "Lượt 5", i: 4, val: 7.8, extra1: "tong=36.0", extra2: "demGioi=2", note: "max=9.2, min=4.0" },
+          { step: "Lượt 6", i: 5, val: 8.0, extra1: "tong=44.0", extra2: "demGioi=3", note: "Kết thúc: TB=7.33, Max=9.2, Min=4.0 ✓" }
+        ]
+      : isGradeTask
+        ? [
+            { step: "Bước 1 (IPO)", i: "QT=8.0", val: "CK=8.5", extra1: "Hợp lệ [0..10]", extra2: "Đúng", note: "Đầu vào hợp lệ, đi tiếp nhánh tính điểm" },
+            { step: "Bước 2 (Tính)", i: "0.3×8.0", val: "0.7×8.5", extra1: "TK = 8.35", extra2: "Đúng", note: "diemTongKet <- 2.4 + 5.95 = 8.35" },
+            { step: "Bước 3 (Nhánh 1)", i: "8.35>=9.0?", val: "Sai", extra1: "Chuyển nhánh 2", extra2: "Sai", note: "Không đạt Xuất sắc → kiểm tra ngưỡng Giỏi" },
+            { step: "Bước 4 (Nhánh 2)", i: "8.35>=8.0?", val: "Đúng", extra1: "Xếp loại: Giỏi", extra2: "Đúng", note: "Xuất kết quả: 8.35 — Giỏi và KẾT THÚC ✓" }
+          ]
+        : [
+            { step: "Lượt 1", i: "L=0, R=11", val: "mid=5 (134)", extra1: "134 < 175", extra2: "L <- 6", note: "Bỏ nửa trái [0..5], giữ [6..11]" },
+            { step: "Lượt 2", i: "L=6, R=11", val: "mid=8 (163)", extra1: "163 < 175", extra2: "L <- 9", note: "Bỏ nửa trái [6..8], giữ [9..11]" },
+            { step: "Lượt 3", i: "L=9, R=11", val: "mid=10 (188)", extra1: "188 > 175", extra2: "R <- 9", note: "Bỏ nửa phải [10..11], giữ [9..9]" },
+            { step: "Lượt 4", i: "L=9, R=9", val: "mid=9 (175)", extra1: "175 == 175", extra2: "TÌM THẤY", note: "Tìm thấy x=175 tại chỉ số 9 sau 4 phép so sánh ✓" }
+          ];
+
+    var boundaryCases = [
+      { id: "b1", input: "diem = -1 (ngoài biên dưới)", options: ["Báo lỗi đầu vào", "Yếu", "Trung bình"], expected: "Báo lỗi đầu vào" },
+      { id: "b2", input: "diem = 5.0 (đúng mốc biên Đạt)", options: ["Yếu", "Trung bình", "Khá"], expected: "Trung bình" },
+      { id: "b3", input: "diem = 8.0 (đúng mốc biên Giỏi)", options: ["Khá", "Giỏi", "Xuất sắc"], expected: "Giỏi" },
+      { id: "b4", input: "diem = 10.5 (vượt biên trên)", options: ["Xuất sắc", "Báo lỗi đầu vào", "Giỏi"], expected: "Báo lỗi đầu vào" }
+    ];
+
+    var branchQ = isLoopTask
+      ? {
+          prompt: "Khi tìm minDiem của mảng điểm dương D = [6.5, 8.5, 4.0, 9.2], khởi tạo nào ĐÚNG để không bị sai kết quả?",
+          options: [
+            { id: "a", text: "minDiem <- 0 (sai vì mọi điểm > 0 nên min mãi bằng 0)" },
+            { id: "b", text: "minDiem <- D[0] (phần tử đầu tiên của danh sách)" },
+            { id: "c", text: "minDiem <- -1" }
+          ],
+          correct: "b"
+        }
+      : {
+          prompt: "Thứ tự kiểm tra nhánh rẽ bậc thang (NẾU ... NGƯỢC LẠI NẾU ...) nào ĐÚNG chuẩn không nuốt mất nhánh Giỏi/Xuất sắc?",
+          options: [
+            { id: "a", text: "Tăng dần: >= 5.0 → >= 7.0 → >= 8.0 → >= 9.0" },
+            { id: "b", text: "Giảm dần từ cao xuống thấp: >= 9.0 → >= 8.0 → >= 7.0 → >= 5.0 → Yếu" },
+            { id: "c", text: "Kiểm tra ngẫu nhiên không cần thứ tự" }
+          ],
+          correct: "b"
+        };
+
+    var bigoQ = isLoopTask
+      ? { prompt: "Độ phức tạp thời gian của thuật toán duyệt 1 vòng lặp FOR qua n phần tử tính tổng & Max/Min là gì?", correct: "O(n)" }
+      : isGradeTask
+        ? { prompt: "Độ phức tạp thời gian của thuật toán tính điểm và rẽ nhánh cố định 5 mức xếp loại cho 1 sinh viên là gì?", correct: "O(1)" }
+        : { prompt: "Độ phức tạp thời gian của Tìm kiếm nhị phân (Binary Search) trên danh sách n phần tử đã sắp xếp là gì?", correct: "O(log n)" };
+
+    var st = {
+      tab: "trace",
+      curStep: 0,
+      bAns: { b1: "", b2: "", b3: "", b4: "" },
+      bChecked: false,
+      branchPick: "",
+      bigoPick: "",
+      banner: { type: "", text: "Thực hiện lần lượt 3 phần: (1) Chạy từng bước Trace Table → (2) Kiểm thử mốc biên → (3) Xác nhận nhánh điều kiện & độ phức tạp Big-O." }
+    };
+
+    root.innerHTML =
+      '<div class="sb-card sb-ws">' +
+        '<div class="sb-card__head">' +
+          '<div>' +
+            '<span class="sb-eyebrow">ALGORITHM &amp; TRACE TABLE WORKSPACE • ' + esc(pid) + '</span>' +
+            '<h3 class="sb-title">' + esc((practice && practice.title) || "Thực hành Bảng dò vết, Mốc biên & Big-O") + '</h3>' +
+          '</div>' +
+          '<button type="button" class="btn btn--secondary btn--sm" data-al-reset>Làm mới phiên</button>' +
+        '</div>' +
+        '<div class="sb-ws-tabs">' +
+          '<button type="button" class="sb-btn is-on" data-al-tab="trace">1. Trace Table</button>' +
+          '<button type="button" class="sb-btn" data-al-tab="boundary">2. Kiểm thử mốc biên</button>' +
+          '<button type="button" class="sb-btn" data-al-tab="analysis">3. Big-O &amp; Điều kiện</button>' +
+        '</div>' +
+        '<div class="sb-ws-banner" data-al-banner></div>' +
+        '<div data-al-body></div>' +
+        '<div data-al-footer></div>' +
+      '</div>';
+
+    function emitAlgoSummary() {
+      var bPass = boundaryCases.filter(function (c) { return st.bAns[c.id] === c.expected; }).length;
+      tracker.emitState(
+        "Trace Table " + st.curStep + "/" + traceRows.length + " bước" +
+        " • Kiểm thử biên " + bPass + "/4" +
+        " • Điều kiện: " + (st.branchPick === branchQ.correct ? "Đúng" : "Chưa đạt") +
+        " • Big-O: " + (st.bigoPick || "Chưa chọn")
+      );
+    }
+
+    function render() {
+      root.querySelectorAll("[data-al-tab]").forEach(function (b) {
+        b.classList.toggle("is-on", b.getAttribute("data-al-tab") === st.tab);
+      });
+      var bEl = root.querySelector("[data-al-banner]");
+      bEl.className = "sb-ws-banner" + (st.banner.type ? " is-" + st.banner.type : "");
+      bEl.textContent = st.banner.text;
+
+      var bodyHtml = "";
+      if (st.tab === "trace") {
+        var rowsHtml = traceRows.slice(0, st.curStep).map(function (r) {
+          return "<tr><td><b>" + esc(r.step) + "</b></td><td>" + esc(r.i) + "</td><td>" + esc(r.val) + "</td><td>" + esc(r.extra1) + "</td><td>" + esc(r.extra2) + "</td><td>" + esc(r.note) + "</td></tr>";
+        }).join("");
+        bodyHtml =
+          '<div class="sb-ws-panel">' +
+            '<div class="row" style="justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
+              '<span style="font-size:12px;">Tiến độ chạy dò vết: <b>' + st.curStep + "/" + traceRows.length + " bước</b></span>" +
+              '<div class="row" style="gap:6px;">' +
+                '<button type="button" class="btn btn--primary btn--sm" data-al-next' + (st.curStep >= traceRows.length ? " disabled" : "") + '>Bước kế ▶</button>' +
+                '<button type="button" class="btn btn--secondary btn--sm" data-al-restart>Chạy lại từ đầu</button>' +
+              '</div>' +
+            '</div>' +
+            (st.curStep > 0
+              ? '<div class="sb-sheet-wrap"><table class="sb-excel-tbl"><thead><tr><th>Bước</th><th>Trạng thái 1</th><th>Giá trị</th><th>Biểu thức</th><th>Cập nhật</th><th>Nhận xét</th></tr></thead><tbody>' + rowsHtml + "</tbody></table></div>"
+              : '<div class="sb-note">Bấm <b>Bước kế ▶</b> để chạy từng bước thuật toán và điền trực tiếp từng dòng vào bảng Trace Table.</div>') +
+          "</div>";
+      } else if (st.tab === "boundary") {
+        bodyHtml =
+          '<div class="sb-ws-panel">' +
+            '<div style="font-size:12px;color:var(--c-text-secondary);">Chọn đầu ra kỳ vọng chính xác cho 4 trường hợp biên rồi bấm <b>Chạy kiểm thử biên</b>:</div>' +
+            '<table class="sb-excel-tbl">' +
+              '<thead><tr><th>Ca kiểm thử biên</th><th>Kết quả kỳ vọng</th><th>Trạng thái</th></tr></thead>' +
+              '<tbody>' +
+                boundaryCases.map(function (c) {
+                  var picked = st.bAns[c.id] || "";
+                  var ok = st.bChecked && picked === c.expected;
+                  var err = st.bChecked && picked !== c.expected;
+                  return (
+                    "<tr>" +
+                      "<td><b>" + esc(c.input) + "</b></td>" +
+                      '<td><select class="sb-ws-select" data-b-sel="' + c.id + '">' +
+                        '<option value="">-- Chọn kết quả --</option>' +
+                        c.options.map(function (o) {
+                          return '<option value="' + esc(o) + '"' + (picked === o ? " selected" : "") + '>' + esc(o) + "</option>";
+                        }).join("") +
+                      "</select></td>" +
+                      '<td class="' + (ok ? "sb-cell-res is-ok" : err ? "sb-cell-res is-err" : "") + '">' +
+                        (ok ? "✓ PASS" : err ? "✕ FAIL" : "Chưa chạy") +
+                      "</td>" +
+                    "</tr>"
+                  );
+                }).join("") +
+              "</tbody>" +
+            "</table>" +
+            '<div class="row" style="justify-content:flex-end;">' +
+              '<button type="button" class="btn btn--primary btn--sm" data-b-run>Chạy kiểm thử biên</button>' +
+            "</div>" +
+          "</div>";
+      } else {
+        bodyHtml =
+          '<div class="sb-ws-panel">' +
+            '<div><b style="font-size:12.5px;">A. ' + esc(branchQ.prompt) + '</b></div>' +
+            '<div class="sb-sec-list">' +
+              branchQ.options.map(function (op) {
+                return '<button type="button" class="sb-btn' + (st.branchPick === op.id ? " is-on" : "") + '" style="text-align:left;" data-br-pick="' + op.id + '">' + esc(op.text) + "</button>";
+              }).join("") +
+            '</div>' +
+            '<div style="border-top:1px solid var(--c-border);padding-top:8px;"><b style="font-size:12.5px;">B. ' + esc(bigoQ.prompt) + '</b></div>' +
+            '<div class="sb-toolbar">' +
+              ["O(1)", "O(log n)", "O(n)", "O(n²)"].map(function (bg) {
+                return '<button type="button" class="sb-btn' + (st.bigoPick === bg ? " is-on" : "") + '" data-bo-pick="' + bg + '">' + bg + "</button>";
+              }).join("") +
+            '</div>' +
+          "</div>";
+      }
+
+      root.querySelector("[data-al-body]").innerHTML = bodyHtml;
+      root.querySelector("[data-al-footer]").innerHTML = tracker.renderFooterHtml();
+    }
+
+    root.addEventListener("change", function (e) {
+      if (e.target.matches("[data-b-sel]")) {
+        st.bAns[e.target.getAttribute("data-b-sel")] = e.target.value;
+        st.bChecked = false;
+      }
+    });
+
+    root.addEventListener("click", function (e) {
+      var msBtn = e.target.closest("[data-ws-ms]");
+      if (msBtn) {
+        st.banner = { type: "", text: tracker.getHintForIndex(Number(msBtn.getAttribute("data-ws-ms"))) };
+        render();
+        return;
+      }
+      if (e.target.closest("[data-al-reset]")) {
+        st.curStep = 0; st.bAns = { b1: "", b2: "", b3: "", b4: "" }; st.bChecked = false; st.branchPick = ""; st.bigoPick = "";
+        st.banner = { type: "", text: "Đã đặt lại phiên thực hành Thuật toán." };
+        render();
+        emitAlgoSummary();
+        return;
+      }
+      var tabBtn = e.target.closest("[data-al-tab]");
+      if (tabBtn) { st.tab = tabBtn.getAttribute("data-al-tab"); render(); return; }
+
+      if (e.target.closest("[data-al-restart]")) {
+        st.curStep = 0;
+        render();
+        return;
+      }
+      if (e.target.closest("[data-al-next]") && st.curStep < traceRows.length) {
+        st.curStep++;
+        if (st.curStep === 1) {
+          tracker.verifyByKey("traceStart", "Đã bắt đầu chạy Trace Table từng bước");
+          st.banner = { type: "", text: "Đã chạy bước 1/" + traceRows.length + ". Tiếp tục bấm 'Bước kế ▶' đến hết bảng dò vết!" };
+        }
+        if (st.curStep >= traceRows.length) {
+          tracker.verifyByKey("traceDone", "Đã hoàn tất toàn bộ " + traceRows.length + " bước Trace Table");
+          st.banner = { type: "ok", text: "✓ Hoàn tất bảng dò vết Trace Table (" + traceRows.length + "/" + traceRows.length + " bước)! Chuyển sang tab '2. Kiểm thử mốc biên'." };
+        }
+        render();
+        emitAlgoSummary();
+        return;
+      }
+      if (e.target.closest("[data-b-run]")) {
+        st.bChecked = true;
+        var passCnt = boundaryCases.filter(function (c) { return st.bAns[c.id] === c.expected; }).length;
+        if (passCnt === boundaryCases.length) {
+          tracker.verifyByKey("boundary", "Đạt 4/4 ca kiểm thử mốc biên (bao gồm biên dưới, biên đạt và vượt biên)");
+          st.banner = { type: "ok", text: "✓ Đạt 4/4 ca kiểm thử mốc biên! Chuyển sang tab '3. Big-O & Điều kiện'." };
+        } else {
+          st.banner = { type: "warn", text: "⚠ Mới đúng " + passCnt + "/4 ca biên. Kiểm tra kỹ các điểm biên -1, 5.0, 8.0 và 10.5 rồi chạy lại!" };
+        }
+        render();
+        emitAlgoSummary();
+        return;
+      }
+      var br = e.target.closest("[data-br-pick]");
+      if (br) {
+        st.branchPick = br.getAttribute("data-br-pick");
+        if (st.branchPick === branchQ.correct) {
+          tracker.verifyByKey("branch", "Đã xác định đúng cấu trúc nhánh điều kiện / khởi tạo biến chuẩn");
+          st.banner = { type: "ok", text: "✓ Chính xác! Bạn đã chọn đúng cấu trúc nhánh điều kiện/khởi tạo an toàn." };
+        } else {
+          st.banner = { type: "err", text: "✕ Phương án này sẽ gây sai logic! Hãy suy nghĩ kỹ thứ tự điều kiện hoặc giá trị khởi tạo." };
+        }
+        render();
+        emitAlgoSummary();
+        return;
+      }
+      var bo = e.target.closest("[data-bo-pick]");
+      if (bo) {
+        st.bigoPick = bo.getAttribute("data-bo-pick");
+        if (st.bigoPick === bigoQ.correct) {
+          tracker.verifyByKey("bigo", "Đã xác định chính xác độ phức tạp " + bigoQ.correct);
+          st.banner = { type: "ok", text: "✓ Chuẩn xác! Độ phức tạp thời gian của thuật toán là " + bigoQ.correct + "." };
+        } else {
+          st.banner = { type: "err", text: "✕ Chưa đúng (" + st.bigoPick + "). Hãy đối chiếu lại số bước thực thi theo kích thước dữ liệu n!" };
+        }
+        render();
+        emitAlgoSummary();
+      }
+    });
+
+    render();
+  }
+
+  function mountPracticeWorkspace(container, practice, opts) {
+    if (!container) return null;
+    ensurePracticeWorkspaceStyles();
+    container.innerHTML = "";
+    var root = document.createElement("div");
+    root.className = "sb-ws-host";
+    container.appendChild(root);
+
+    var type = (practice && practice.sandboxType) ? resolvePracticeType(practice) : resolvePracticeType(practice);
+    if (type === "word") {
+      mountWordPracticeWorkspace(root, practice, opts || {});
+    } else if (type === "excel") {
+      mountExcelPracticeWorkspace(root, practice, opts || {});
+    } else if (type === "powerpoint") {
+      mountPowerPointPracticeWorkspace(root, practice, opts || {});
+    } else if (type === "ai-pii") {
+      mountAiPiiPracticeWorkspace(root, practice, opts || {});
+    } else if (type === "cli-network") {
+      mountCliNetworkPracticeWorkspace(root, practice, opts || {});
+    } else {
+      var pid = String((practice && practice.id) || "").toUpperCase();
+      var isAlgo = /^TH-ALG/.test(pid) || String((practice && practice.chapterId) || "") === "ch5";
+      if (isAlgo) mountAlgoPracticeWorkspace(root, practice, opts || {});
+      else mountSecurityPracticeWorkspace(root, practice, opts || {});
+    }
+    return type;
+  }
+
   global.THPPracticeSandboxes = {
     resolveSandboxType: resolveSandboxType,
-    mount: mount
+    resolvePracticeType: resolvePracticeType,
+    mount: mount,
+    mountPracticeWorkspace: mountPracticeWorkspace
   };
 })(window);

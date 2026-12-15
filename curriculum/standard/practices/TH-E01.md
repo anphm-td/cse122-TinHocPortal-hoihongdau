@@ -27,7 +27,7 @@ Kết thúc học kỳ, giảng viên học phần **CSE122 – Tin học cơ s�
 
 1. Thiết kế bố cục bảng tính chuyên nghiệp và sử dụng **địa chỉ tuyệt đối (`$D$3`, `$E$3`, `$F$3`)** kết hợp hàm `ROUND` để tính Điểm tổng kết theo hệ số trọng số.
 2. Áp dụng hàm logic `IF` kết hợp `AND` và `MIN` để xét điều kiện Đạt/Chưa đạt có kiểm soát ngưỡng điểm liệt theo quy chế đào tạo.
-3. Xây dựng công thức xếp loại học lực 5 mức (*Xuất sắc, Giỏi, Khá, Trung bình, Học lại*) bằng `IF` lồng nhau hoặc `IFS`.
+3. Xây dựng công thức xếp loại học lực **4 mức rõ ràng** (*Giỏi, Khá, Trung bình, Học lại*) bằng `IF` lồng nhau hoặc `IFS`.
 4. Tổng hợp báo cáo thống kê tự động bằng nhóm hàm `MAX`, `MIN`, `AVERAGE`, `COUNT`, `COUNTIF` và tô màu cảnh báo bằng `Conditional Formatting`.
 
 ---
@@ -93,37 +93,37 @@ Theo quy chế đào tạo, sinh viên chỉ được công nhận **`"Đạt"`*
 > [!IMPORTANT]
 > Đây chính là lý do trong quy chế đào tạo luôn phải kết hợp `AND` kiểm tra điểm liệt: ở Bước 3 kế tiếp, khi **xếp loại**, bạn phải kiểm tra xem sinh viên đã `"Đạt"` ở cột `H` hay chưa trước khi xét mức điểm tổng kết (nếu không `Phạm Gia Hân` có điểm TB `6.4` dù bị điểm liệt vẫn được xếp loại Khá và qua môn nhầm!).
 
-### Bước 3: Xếp loại học lực (`IF` lồng nhau) & Xét Học bổng khuyến khích học tập
-1. **Quy tắc cột `Xep_Loai` (Ô `I6`):**
+### Bước 3: Xếp loại học lực 4 mức (`IF` lồng nhau) & Xét Học bổng khuyến khích học tập
+1. **Quy tắc cột `Xep_Loai` (Ô `I6`) — 4 mức rõ ràng:**
    - Trước hết nếu `H6="Chưa đạt"` thì trả về **`"Học lại"`**.
-   - Ngược lại (đã `"Đạt"`), xét theo `G6`: nếu `>= 9.0` → **`"Xuất sắc"`**; nếu `>= 8.0` → **`"Giỏi"`**; nếu `>= 6.5` → **`"Khá"`**; còn lại → **`"Trung bình"`**.
+   - Ngược lại (đã `"Đạt"`), xét theo `G6`: nếu `>= 8.0` → **`"Giỏi"`**; nếu `>= 6.5` → **`"Khá"`**; còn lại (`>= 5.0`) → **`"Trung bình"`**.
    - Nhập công thức tại ô **`I6`** và kéo xuống `I17`:
      ```excel
-     =IF(H6="Chưa đạt", "Học lại", IF(G6>=9, "Xuất sắc", IF(G6>=8, "Giỏi", IF(G6>=6.5, "Khá", "Trung bình"))))
+     =IF(H6="Chưa đạt", "Học lại", IF(G6>=8, "Giỏi", IF(G6>=6.5, "Khá", "Trung bình")))
      ```
 2. **Quy tắc cột `Hoc_Bong` (Ô `J6`):**
-   - Sinh viên xếp loại `"Xuất sắc"` được thưởng học bổng khuyến khích học tập `2000000`; xếp loại `"Giỏi"` **và** điểm Thực hành (`F6`) từ `8.5` trở lên được thưởng `1000000`; các trường hợp còn lại nhận `0`.
+   - Sinh viên xếp loại `"Giỏi"` có `Diem_TK >= 9.0` được thưởng học bổng khuyến khích học tập `2000000`; xếp loại `"Giỏi"` có `Diem_TK < 9.0` **và** điểm Thực hành (`F6`) từ `8.5` trở lên được thưởng `1000000`; các trường hợp còn lại nhận `0`.
    - Nhập công thức tại ô **`J6`** (tuyệt đối không để số tiền trong ngoặc kép!):
      ```excel
-     =IF(I6="Xuất sắc", 2000000, IF(AND(I6="Giỏi", F6>=8.5), 1000000, 0))
+     =IF(AND(I6="Giỏi", G6>=9), 2000000, IF(AND(I6="Giỏi", F6>=8.5), 1000000, 0))
      ```
    - Kéo công thức xuống `J17`, tính tổng quỹ học bổng tại ô `J18` bằng `=SUM(J6:J17)` (kết quả đúng là **`6000000`**) và định dạng tiền tệ dấu phẩy hàng nghìn (`#,##0`).
 
-### Bước 4: Lập Bảng Thống Kê Tổng Hợp bằng `COUNTIF` & Tô màu Cảnh báo
-1. Ở khu vực dòng `22` đến `28` (hoặc bên phải bảng chính tại cột `L:N`), tạo **Bảng Thống Kê Chất Lượng Học Tập** gồm 3 cột: `Xếp loại` (`L23:L27`), `Số lượng SV` (`M23:M27`), và `Tỷ lệ %` (`N23:N27`):
-   - Nhập 5 nhãn tại `L23:L27` khớp chính xác từng dấu tiếng Việt với cột `I`: `Xuất sắc`, `Giỏi`, `Khá`, `Trung bình`, `Học lại`.
+### Bước 4: Lập Bảng Thống Kê Tổng Hợp 4 mức bằng `COUNTIF` & Tô màu Cảnh báo
+1. Ở khu vực dòng `22` đến `27` (hoặc bên phải bảng chính tại cột `L:N`), tạo **Bảng Thống Kê Chất Lượng Học Tập** gồm 3 cột: `Xếp loại` (`L23:L26`), `Số lượng SV` (`M23:M26`), và `Tỷ lệ %` (`N23:N26`):
+   - Nhập đúng **4 nhãn** tại `L23:L26` khớp chính xác từng dấu tiếng Việt với cột `I`: `Giỏi`, `Khá`, `Trung bình`, `Học lại`.
    - Tại ô **`M23`**, dùng `COUNTIF` kết hợp khóa tuyệt đối vùng xét:
      ```excel
      =COUNTIF($I$6:$I$17, L23)
      ```
-     Kéo xuống `M27`, và tại `M28` dùng `=SUM(M23:M27)` kiểm tra tổng có khớp đúng **`12`** sinh viên hay không! (Kết quả đối chiếu: Xuất sắc `2`, Giỏi `3`, Khá `2`, Trung bình `2`, Học lại `3`.)
-   - Tại ô **`N23`**, tính tỷ lệ phần trăm `=M23/$M$28`, định dạng kiểu **Percentage (`%`)** lấy 1 số lẻ (`0.0%`) và kéo xuống `N27`.
+     Kéo xuống `M26`, và tại `M27` dùng `=SUM(M23:M26)` kiểm tra tổng có khớp đúng **`12`** sinh viên hay không! *(Kết quả đối chiếu: Giỏi `5`, Khá `2`, Trung bình `2`, Học lại `3`.)*
+   - Tại ô **`N23`**, tính tỷ lệ phần trăm `=M23/$M$27`, định dạng kiểu **Percentage (`%`)** lấy 1 số lẻ (`0.0%`) và kéo xuống `N26`.
 2. **Định dạng có điều kiện (`Conditional Formatting`):**
    - Bôi đen vùng điểm thành phần `D6:F17` → `Home → Conditional Formatting → Highlight Cells Rules → Less Than...` → nhập `4` → chọn *Light Red Fill with Dark Red Text* để làm nổi bật ngay các ô bị điểm liệt!
    - Bôi đen cột `H6:H17` → `Highlight Cells Rules → Equal To...` → nhập `Chưa đạt` → tô nền vàng cảnh báo.
 
 > [!TIP]
-> Trong công thức `=COUNTIF($I$6:$I$17, L23)` ở Bước 4, việc truyền trực tiếp ô địa chỉ `L23` thay vì gõ cứng chuỗi `"Xuất sắc"` giúp bạn chỉ cần viết công thức **1 lần duy nhất** rồi kéo xuống cho cả 5 mức xếp loại!
+> Trong công thức `=COUNTIF($I$6:$I$17, L23)` ở Bước 4, việc truyền trực tiếp ô địa chỉ `L23` thay vì gõ cứng chuỗi `"Giỏi"` giúp bạn chỉ cần viết công thức **1 lần duy nhất** rồi kéo xuống cho cả 4 mức xếp loại!
 
 ---
 
@@ -133,11 +133,11 @@ Theo quy chế đào tạo, sinh viên chỉ được công nhận **`"Đạt"`*
 
 | STT | Hạng mục đánh giá nghiệm thu | Yêu cầu kỹ thuật kiểm tra | Điểm tối đa |
 | :---: | :--- | :--- | :---: |
-| **1** | Điểm tổng kết & Khóa địa chỉ | Dùng đúng `$D$3, $E$3, $F$3` kết hợp `ROUND(..., 1)`; tính đúng `AVERAGE`, `MAX`, `MIN` cuối bảng | **25 điểm** |
-| **2** | Xét Đạt/Chưa đạt có điểm liệt | Dùng `IF` + `AND` bắt chính xác 2 trường hợp điểm liệt `< 4.0` của `SV-04` và `SV-11` | **25 điểm** |
-| **3** | Xếp loại học lực & Học bổng | Xếp loại đúng 5 mức (không xếp loại qua môn nhầm cho sinh viên bị điểm liệt); số tiền học bổng là kiểu Số cộng `SUM` được | **25 điểm** |
-| **4** | Bảng thống kê `COUNTIF` & Thẩm mỹ | Bảng tổng hợp đủ số lượng & tỷ lệ `%` tổng bằng `100%`, áp dụng `Conditional Formatting` rõ nét | **25 điểm** |
-| **Tổng** | **Điểm hoàn thành bài thực hành TH-E01** | **Đạt yêu cầu từ 80/100 điểm** | **100 điểm** |
+| **1** | Điểm tổng kết & Khóa địa chỉ | Dùng đúng `$D$3, $E$3, $F$3` kết hợp `ROUND(..., 1)`; tính đúng `AVERAGE`, `MAX`, `MIN` cuối bảng | **2.5 điểm** |
+| **2** | Xét Đạt/Chưa đạt có điểm liệt | Dùng `IF` + `AND` bắt chính xác 2 trường hợp điểm liệt `< 4.0` của `SV-04` và `SV-11` | **2.5 điểm** |
+| **3** | Xếp loại học lực 4 mức & Học bổng | Xếp loại đúng 4 mức rõ ràng (`Giỏi`, `Khá`, `Trung bình`, `Học lại`), không xếp loại qua môn nhầm cho sinh viên bị điểm liệt; học bổng kiểu Số cộng `SUM = 6,000,000` | **2.5 điểm** |
+| **4** | Bảng thống kê `COUNTIF` & Thẩm mỹ | Bảng tổng hợp khớp đúng 4 mức & tỷ lệ `%` tổng bằng `100%`, áp dụng `Conditional Formatting` rõ nét | **2.5 điểm** |
+| **Tổng** | **Điểm hoàn thành bài thực hành TH-E01** | **Đạt yêu cầu từ 8.0/10 điểm** | **10.0 điểm** |
 
 ---
 

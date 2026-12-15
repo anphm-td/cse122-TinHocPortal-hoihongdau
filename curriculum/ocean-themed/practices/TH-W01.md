@@ -129,11 +129,11 @@ Lưu bài làm của bạn theo đúng cấu trúc đặt tên chuẩn trước 
 
 | STT | Hạng mục đánh giá nghiệm thu | Yêu cầu kỹ thuật kiểm tra (bật nút `¶` khi chấm) | Điểm tối đa |
 | :---: | :--- | :--- | :---: |
-| **1** | Thiết lập trang in chuẩn | Đúng khổ giấy **A4**, căn lề chính xác `Trên 2cm - Dưới 2cm - Trái 3cm - Phải 2cm`, gói gọn trong 1 trang | **20 điểm** |
-| **2** | Quốc hiệu & Chữ ký | Trình bày cân đối bằng bảng 2 cột ẩn viền (`No Border`), đúng cỡ chữ, kiểu chữ đậm/nghiêng quy chuẩn | **20 điểm** |
-| **3** | Định dạng đoạn văn nội dung | Phông `Times New Roman 13pt`, căn đều `Justify`, thụt đầu dòng `1.27 cm` bằng *First Line Indent* (không dùng dấu cách), không có dòng `Enter` rỗng thừa | **30 điểm** |
-| **4** | Kỹ thuật `Tab Stops` & `Leader` | 5 dòng phiếu đăng ký dùng đúng `Right Tab` tại `16 cm` kèm `Leader 2 (....)`, thẳng tắp sát mép phải, không gõ chấm thủ công | **30 điểm** |
-| **Tổng** | **Điểm hoàn thành nhiệm vụ TH-W01** | **Đạt yêu cầu qua trạm từ 80/100 điểm** | **100 điểm** |
+| **1** | Thiết lập trang in chuẩn | Đúng khổ giấy **A4**, căn lề chính xác `Trên 2cm - Dưới 2cm - Trái 3cm - Phải 2cm`, gói gọn trong 1 trang | **2.0 điểm** |
+| **2** | Quốc hiệu & Chữ ký | Trình bày cân đối bằng bảng 2 cột ẩn viền (`No Border`), đúng cỡ chữ, kiểu chữ đậm/nghiêng quy chuẩn | **2.0 điểm** |
+| **3** | Định dạng đoạn văn nội dung | Phông `Times New Roman 13pt`, căn đều `Justify`, thụt đầu dòng `1.27 cm` bằng *First Line Indent* (không dùng dấu cách), không có dòng `Enter` rỗng thừa | **3.0 điểm** |
+| **4** | Kỹ thuật `Tab Stops` & `Leader` | 5 dòng phiếu đăng ký dùng đúng `Right Tab` tại `16 cm` kèm `Leader 2 (....)`, thẳng tắp sát mép phải, không gõ chấm thủ công | **3.0 điểm** |
+| **Tổng** | **Điểm hoàn thành nhiệm vụ TH-W01** | **Đạt yêu cầu qua trạm từ 8.0/10 điểm** | **10.0 điểm** |
 
 ---
 

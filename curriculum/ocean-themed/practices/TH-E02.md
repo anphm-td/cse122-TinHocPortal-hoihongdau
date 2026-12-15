@@ -45,14 +45,12 @@ Mở một tệp **Microsoft Excel** mới và tạo **2 Sheet** theo đúng d�
 | `NT` | Trạm Vịnh Nha Trang | Nam Trung Bộ | 450000 |
 | `CD` | Trạm Quần đảo Côn Đảo | Đông Nam Bộ | 600000 |
 | `PQ` | Trạm Nam Phú Quốc | Vịnh Thái Lan | 520000 |
-| `CLC` | Trạm Cù Lao Chàm | Trung Trung Bộ | 480000 |
+| `CL` | Trạm Cù Lao Chàm | Trung Trung Bộ | 480000 |
 | `LY` | Trạm Đảo Lý Sơn | Bắc Trung Bộ & Duyên hải | 500000 |
 
 ### Sheet 2: Đặt tên là `NhatKy_KhaoSat` (Bảng dữ liệu chính — đặt tiêu đề tại dòng `1`, dữ liệu từ dòng `2` đến `17`)
 
-*(Ghi chú cấu trúc `Ma_Chuyen`: các ký tự trước dấu gạch ngang `-` đầu tiên hoặc 2 ký tự đầu đại diện cho mã trạm; để đồng bộ dễ tra cứu, ta quy ước 2 ký tự đầu: `CL` thay cho `CLC` ở bảng trên hoặc sửa mã `CLC` ở bảng trên thành **`CL`**! Hãy thống nhất đặt mã Cù Lao Chàm ở ô `A5` của Sheet `DanhMuc_Tram` là **`CL`** để mọi mã trạm đều chuẩn đúng **2 ký tự đầu**).*
-
-*(Cập nhật chuẩn ô `A5` Sheet `DanhMuc_Tram` = **`CL`**).*
+*(Ghi chú cấu trúc `Ma_Chuyen`: toàn bộ 5 mã trạm trong `DanhMuc_Tram` đều thống nhất chuẩn **2 ký tự đầu** (`NT`, `CD`, `PQ`, `CL`, `LY`), khớp chính xác với `LEFT(A2, 2)` trên Sheet `NhatKy_KhaoSat`.)*
 
 | `Ma_Chuyen` *(A)* | `Quy` *(B)* | `Do_Sau_m` *(C)* | `Nhiet_Do_C` *(D)* | `Do_Man_psu` *(E)* | `So_Mau` *(F)* | `Ten_Tram` *(G)* | `Don_Gia` *(H)* | `Phu_Phi_Sau` *(I)* | `Doanh_Thu` *(J)* |
 | :---: | :---: | :---: | :---: | :---: | :---: | :--- | ---: | ---: | ---: |
@@ -140,11 +138,11 @@ Mở một tệp **Microsoft Excel** mới và tạo **2 Sheet** theo đúng d�
 
 | STT | Hạng mục đánh giá nghiệm thu | Yêu cầu kỹ thuật kiểm tra | Điểm tối đa |
 | :---: | :--- | :--- | :---: |
-| **1** | Hàm tra cứu `VLOOKUP` + `LEFT` + `IFERROR` | Khóa đúng địa chỉ bảng phụ `$A$2:$D$6`, tra chính xác Tên trạm & Đơn giá cho toàn bộ 16 chuyến | **25 điểm** |
-| **2** | Tính Phụ phí lặn sâu & Doanh thu | Công thức `IF` phân 3 bậc độ sâu đúng logic, định dạng tiền tệ `#,##0` và `Color Scales` rõ ràng | **20 điểm** |
-| **3** | Báo cáo `Pivot Table` & `Slicer` | Đổi đúng phép `Average` cho Nhiệt độ & Độ mặn (không để nhầm `Sum`), có bảng chéo theo Quý và Slicer hoạt động tốt | **30 điểm** |
-| **4** | Biểu đồ `Combo Chart` 2 trục tung | Kết hợp Cột (Doanh thu) + Đường (Nhiệt độ) có bật `Secondary Axis`, đầy đủ tiêu đề và nhãn số liệu | **25 điểm** |
-| **Tổng** | **Điểm hoàn thành nhiệm vụ TH-E02** | **Đạt yêu cầu qua trạm từ 80/100 điểm** | **100 điểm** |
+| **1** | Hàm tra cứu `VLOOKUP` + `LEFT` + `IFERROR` | Khóa đúng địa chỉ bảng phụ `$A$2:$D$6`, tra chính xác Tên trạm & Đơn giá cho toàn bộ 16 chuyến | **2.5 điểm** |
+| **2** | Tính Phụ phí lặn sâu & Doanh thu | Công thức `IF` phân 3 bậc độ sâu đúng logic, định dạng tiền tệ `#,##0` và `Color Scales` rõ ràng | **2.0 điểm** |
+| **3** | Báo cáo `Pivot Table` & `Slicer` | Đổi đúng phép `Average` cho Nhiệt độ & Độ mặn (không để nhầm `Sum`), có bảng chéo theo Quý và Slicer hoạt động tốt | **3.0 điểm** |
+| **4** | Biểu đồ `Combo Chart` 2 trục tung | Kết hợp Cột (Doanh thu) + Đường (Nhiệt độ) có bật `Secondary Axis`, đầy đủ tiêu đề và nhãn số liệu | **2.5 điểm** |
+| **Tổng** | **Điểm hoàn thành nhiệm vụ TH-E02** | **Đạt yêu cầu qua trạm từ 8.0/10 điểm** | **10.0 điểm** |
 
 ---
 

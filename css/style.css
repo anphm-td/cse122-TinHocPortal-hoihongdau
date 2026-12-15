@@ -11279,3 +11279,294 @@ body.cr-drawer-collapsed .cr-drawer {
   background: rgba(16, 185, 129, 0.14);
   color: #10b981;
 }
+
+/* ============================================================
+   Chặng 2 — Phòng thực hành tương tác, Tệp mẫu 1-nhấp & Đính kèm
+   ============================================================ */
+.cr-stage:has(.practice-layout) {
+  max-width: 1180px;
+  padding-bottom: 84px;
+}
+
+.practice-sandbox-mount,
+#practice-sandbox-mount {
+  min-width: 0;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+#practice-sandbox-mount .sb-ws-host,
+#practice-sandbox-mount .sb-card {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Tệp mẫu 1-nhấp & Đính kèm tệp bài làm */
+.practice-samples-box,
+.practice-upload-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: 12px 14px;
+  border-radius: var(--r-card);
+  border: 1px solid var(--c-border);
+  background: var(--c-surface);
+  min-width: 0;
+  max-width: 100%;
+}
+.practice-samples-box {
+  border-color: var(--c-border-sky);
+  background: var(--tint-sky);
+}
+.practice-upload-box {
+  border-style: dashed;
+}
+.practice-box__title {
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--c-text);
+}
+.practice-box__desc {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--c-text-secondary);
+}
+.practice-samples-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.practice-sample-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--r-control);
+  border: 1px solid var(--c-border);
+  background: var(--c-panel);
+  color: var(--c-text);
+  text-decoration: none;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+  min-width: 0;
+}
+.practice-sample-item:hover {
+  border-color: var(--c-primary);
+  background: var(--c-panel-2);
+  transform: translateY(-1px);
+}
+.practice-sample-item__main {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.practice-sample-item__name {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--c-text);
+  word-break: break-word;
+}
+.practice-sample-item__desc {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--c-text-secondary);
+  word-break: break-word;
+}
+.practice-sample-item__cta {
+  flex: none;
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--tint-sky);
+  color: var(--c-primary-hover);
+  border: 1px solid var(--c-border-sky);
+  white-space: nowrap;
+}
+.practice-upload-label {
+  align-self: flex-start;
+  cursor: pointer;
+}
+.practice-file-name {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  word-break: break-word;
+}
+.practice-file-name.is-attached {
+  color: var(--c-teal-hover);
+  font-weight: 600;
+}
+
+/* Trạng thái Khóa / Mở / Đã xác nhận cho từng bước .pstep */
+.practice-panel .pstep--interactive {
+  align-items: flex-start;
+  text-align: left;
+  border: 1px solid var(--c-border);
+  background: var(--c-surface);
+  padding: 10px 11px;
+  gap: 10px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.practice-panel .pstep--locked {
+  opacity: 0.86;
+  border-style: dashed;
+}
+.practice-panel .pstep--current.pstep--locked {
+  opacity: 1;
+  border-style: solid;
+  border-color: var(--c-border-sky);
+  background: var(--tint-sky);
+}
+.practice-panel .pstep--verified,
+.practice-panel .pstep--done.pstep--verified {
+  opacity: 1;
+  border-style: solid;
+  border-color: rgba(16, 185, 129, 0.42);
+  background: rgba(16, 185, 129, 0.08);
+  color: var(--c-text);
+}
+.practice-panel .pstep--verified .pstep__marker {
+  background: rgba(16, 185, 129, 0.2);
+  color: #10b981;
+  box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.45);
+}
+.pstep__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+.pstep__text {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: inherit;
+  word-break: break-word;
+}
+.pstep__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  line-height: 1.35;
+}
+.pstep__status {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--c-text-muted);
+}
+.pstep--current .pstep__status {
+  color: var(--c-primary-hover);
+}
+.pstep--verified .pstep__status {
+  color: #10b981;
+}
+.pstep__note {
+  color: var(--c-text-secondary);
+}
+
+/* Nút nộp bị khóa khi chưa hoàn thành tối thiểu 1 bước */
+.btn.is-locked,
+#practice-submit-open-btn.is-locked,
+#confirm-submit-btn.is-locked,
+#fail-retry-btn.is-locked {
+  opacity: 0.56;
+  filter: grayscale(0.35);
+  cursor: not-allowed;
+}
+.btn.is-locked:hover,
+#practice-submit-open-btn.is-locked:hover,
+#confirm-submit-btn.is-locked:hover,
+#fail-retry-btn.is-locked:hover {
+  transform: none;
+  box-shadow: none;
+}
+.practice-lock-hint {
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.12);
+}
+
+/* Khối thu gọn <details> trong đề bài thuật toán (TH-ALG02 / TH-ALG03) */
+.pdetail-body details {
+  margin: var(--sp-4) 0;
+  padding: 12px 14px;
+  border-radius: var(--r-card);
+  border: 1px solid var(--c-border);
+  background: var(--c-surface);
+}
+.pdetail-body details > summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  color: var(--c-primary-hover);
+  list-style-position: outside;
+}
+.pdetail-body details[open] > summary {
+  margin-bottom: var(--sp-3);
+  padding-bottom: var(--sp-2);
+  border-bottom: 1px solid var(--c-border);
+}
+
+/* Tinh chỉnh Light Theme cho Chặng 2 */
+[data-theme="light"] .practice-samples-box {
+  background: #f0f9ff;
+  border-color: #bae6fd;
+}
+[data-theme="light"] .practice-upload-box {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .practice-sample-item {
+  background: #ffffff;
+  border-color: #dbeafe;
+}
+[data-theme="light"] .practice-sample-item:hover {
+  background: #f8fafc;
+  border-color: #0284c7;
+}
+[data-theme="light"] .practice-sample-item__cta {
+  background: #e0f2fe;
+  color: #0369a1;
+  border-color: #7dd3fc;
+}
+[data-theme="light"] .practice-panel .pstep--interactive {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+[data-theme="light"] .practice-panel .pstep--current.pstep--locked {
+  background: #f0f9ff;
+  border-color: #7dd3fc;
+}
+[data-theme="light"] .practice-panel .pstep--verified,
+[data-theme="light"] .practice-panel .pstep--done.pstep--verified {
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+}
+[data-theme="light"] .pstep--verified .pstep__status,
+[data-theme="light"] .practice-panel .pstep--verified .pstep__marker {
+  color: #047857;
+}
+[data-theme="light"] .practice-lock-hint {
+  background: #fffbeb;
+  border-color: #fcd34d;
+}
+[data-theme="light"] .pdetail-body details {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .sb-ws-banner.is-ok {
+  color: #047857;
+}
+[data-theme="light"] .sb-ws-banner.is-warn {
+  color: #b45309;
+}
+[data-theme="light"] .sb-ws-banner.is-err {
+  color: #b91c1c;
+}
