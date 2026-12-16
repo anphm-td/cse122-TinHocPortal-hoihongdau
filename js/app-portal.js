@@ -98,8 +98,8 @@
     var footerNote = document.querySelector(".site-footer__note");
     if (footerNote) {
       footerNote.textContent = isOcean
-        ? "Học Tin học qua trải nghiệm thực hành • CSE122 • Hành trình 5 tầng biển sâu (0–11.000m)"
-        : "Học Tin học qua trải nghiệm thực hành • CSE122 • Lộ trình 5 chương học";
+        ? "© 2026 TinHocPortal (Nhóm hoihongdau) • CSE122 • Hành trình 5 tầng biển sâu (0–11.000m)"
+        : "© 2026 TinHocPortal (Nhóm hoihongdau) • Học phần Tin học đại cương CSE122 • Lộ trình 5 chương học";
     }
   }
 
@@ -459,6 +459,49 @@
       applyToInputs(def, true);
       S.toast("Đã đặt lại mặc định", "Tất cả tùy chọn đã trở về trạng thái ban đầu (Học thông thường).", "info");
     });
+
+    // Quyền riêng tư & Dữ liệu cá nhân (Luật 91/2025/QH15 & NĐ 356/2025/NĐ-CP)
+    var summaryEl = document.getElementById("privacy-data-summary");
+    var exportBtn = document.getElementById("btn-export-my-data");
+    var confirmClearBtn = document.getElementById("btn-confirm-clear-data");
+    var clearModalEl = document.getElementById("modal-clear-data-confirm");
+
+    function updatePrivacySummary() {
+      if (!summaryEl || typeof S.exportUserData !== "function") return;
+      var payload = S.exportUserData();
+      summaryEl.textContent = "Đang lưu " + payload.totalKeys + " nhóm dữ liệu cục bộ trên trình duyệt này (hồ sơ mô phỏng, tiến độ bài học, bài tập, nhật ký ôn tập và tùy chọn giao diện).";
+    }
+    updatePrivacySummary();
+
+    if (exportBtn && typeof S.exportUserData === "function") {
+      exportBtn.addEventListener("click", function () {
+        var payload = S.exportUserData();
+        var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "tinhocportal-du-lieu-ca-nhan.json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        S.toast("Đã xuất dữ liệu cá nhân", "Tệp JSON đã được tải về thiết bị (không bao gồm mật khẩu).", "info");
+      });
+    }
+
+    if (confirmClearBtn && typeof S.clearLocalUserData === "function") {
+      confirmClearBtn.addEventListener("click", function () {
+        var removed = S.clearLocalUserData();
+        var BsModal = window.bootstrap && window.bootstrap.Modal;
+        if (clearModalEl && BsModal) {
+          var inst = BsModal.getInstance(clearModalEl);
+          if (inst) inst.hide();
+        }
+        updatePrivacySummary();
+        S.toast("Đã xóa dữ liệu cục bộ", "Đã xóa " + removed + " nhóm dữ liệu trên trình duyệt. Đang đặt lại trạng thái mặc định...", "info");
+        setTimeout(function () { window.location.reload(); }, 900);
+      });
+    }
   }
 
   /* ---------- 5. Trung tâm thông báo (notifications.html) ---------- */
@@ -490,9 +533,9 @@
 
       if (filterWrap) {
         filterWrap.innerHTML =
-          '<button type="button" class="badge ' + (filter === "all" ? "badge--info" : "badge--neutral") + '" data-nf="all">Tất cả • ' + all.length + '</button>' +
-          '<button type="button" class="badge ' + (filter === "unread" ? "badge--info" : "badge--neutral") + '" data-nf="unread">Chưa đọc • ' + unread.length + '</button>' +
-          '<button type="button" class="badge ' + (filter === "read" ? "badge--info" : "badge--neutral") + '" data-nf="read">Đã đọc • ' + read.length + '</button>';
+          '<button type="button" class="badge badge-button ' + (filter === "all" ? "badge-info" : "badge-neutral") + '" data-nf="all">Tất cả • ' + all.length + '</button>' +
+          '<button type="button" class="badge badge-button ' + (filter === "unread" ? "badge-info" : "badge-neutral") + '" data-nf="unread">Chưa đọc • ' + unread.length + '</button>' +
+          '<button type="button" class="badge badge-button ' + (filter === "read" ? "badge-info" : "badge-neutral") + '" data-nf="read">Đã đọc • ' + read.length + '</button>';
       }
 
       if (!listWrap) return;
@@ -599,7 +642,7 @@
     var openPractices = practices.filter(function (p) { return p.status !== "archived"; }).length;
     var activeClasses = classes.filter(function (c) { return c.status !== "archived"; }).length;
 
-    var stats = document.querySelectorAll(".grid--4 .stat-card");
+    var stats = document.querySelectorAll("#admin-stats-grid .stat-card, .grid--4 .stat-card");
     if (stats[0]) {
       stats[0].querySelector(".stat-card__value").textContent = String(accounts.length);
       stats[0].querySelector(".stat-card__meta").textContent = svCount + " SV • " + gvCount + " GV • " + admCount + " Admin";
@@ -619,7 +662,7 @@
       actList.innerHTML = acts.slice(0, 6).map(function (a) {
         return (
           '<li class="activity-item">' +
-            '<span class="badge badge--neutral">' + S.esc(a.time) + '</span>' +
+            '<span class="badge badge-neutral">' + S.esc(a.time) + '</span>' +
             '<span class="activity-item__text">' + S.esc(a.text) + '</span>' +
           '</li>'
         );
@@ -891,9 +934,27 @@
     var swWrap = document.querySelector(".software-list");
     if (!chapWrap || !swWrap) return;
     var S = window.THPStore;
-
     function renderChapters() {
       var chapters = S.load("chapters");
+      var items = chapWrap.querySelector(".chapter-list__items");
+      if (items) {
+        items.innerHTML = chapters.map(function (ch, idx) {
+          var isDraft = ch.status === "draft";
+          return (
+            '<div class="list-group-item d-flex flex-wrap align-items-center gap-3 py-3">' +
+              '<span class="text-body-tertiary font-monospace">' + String(idx + 1).padStart(2, "0") + '</span>' +
+              '<span class="flex-grow-1">' + S.esc(ch.title) + '</span>' +
+              '<button type="button" class="badge badge-button ' + (isDraft ? "badge-warning" : "badge-success") + '" data-ch-toggle="' + idx + '" title="Nhấp để đổi trạng thái">' + (isDraft ? "Bản nháp" : "Đang dùng") + '</button>' +
+              '<span class="d-flex gap-1">' +
+                '<button class="btn btn-sm btn-secondary" type="button" data-ch-up="' + idx + '" aria-label="Đưa chương lên">↑</button>' +
+                '<button class="btn btn-sm btn-secondary" type="button" data-ch-down="' + idx + '" aria-label="Đưa chương xuống">↓</button>' +
+                '<button class="btn btn-sm btn-secondary" type="button" data-ch-del="' + idx + '" aria-label="Xóa chương" title="Xóa chương" style="color: var(--c-error, #ef4444);">×</button>' +
+              '</span>' +
+            '</div>'
+          );
+        }).join("");
+        return;
+      }
       var head = chapWrap.querySelector(".section-heading");
       chapWrap.innerHTML = "";
       if (head) chapWrap.appendChild(head);
@@ -917,6 +978,25 @@
 
     function renderSoftware() {
       var list = S.load("software");
+      var items = swWrap.querySelector(".software-list__items");
+      if (items) {
+        items.innerHTML = list.map(function (sw, idx) {
+          var isArchived = sw.status === "archived";
+          return (
+            '<div class="list-group-item py-3">' +
+              '<div class="d-flex align-items-center justify-content-between gap-3">' +
+                '<span class="fw-medium">' + S.esc(sw.name) + '</span>' +
+                '<span class="d-flex align-items-center gap-2">' +
+                  '<button type="button" class="badge badge-button ' + (isArchived ? "badge-neutral" : "badge-success") + '" data-sw-toggle="' + idx + '" title="Nhấp để đổi trạng thái">' + (isArchived ? "Lưu trữ" : "Đang dùng") + '</button>' +
+                  '<button type="button" class="btn btn-sm btn-secondary" data-sw-del="' + idx + '" aria-label="Xóa phần mềm" title="Xóa phần mềm" style="color: var(--c-error, #ef4444);">×</button>' +
+                '</span>' +
+              '</div>' +
+              '<p class="text-body-tertiary small mt-1 mb-0">Slug: ' + S.esc(sw.slug) + '</p>' +
+            '</div>'
+          );
+        }).join("");
+        return;
+      }
       var head = swWrap.querySelector(".section-heading");
       swWrap.innerHTML = "";
       if (head) swWrap.appendChild(head);
@@ -953,6 +1033,21 @@
         S.toast("Đã thêm phần mềm", name.trim() + " đã có mặt trong danh mục dùng chung.");
       });
       swWrap.appendChild(addBtn);
+    }
+
+    var addSoftwareBtn = document.getElementById("btn-add-software");
+    if (addSoftwareBtn) {
+      addSoftwareBtn.addEventListener("click", function () {
+        var name = window.prompt("Nhập tên phần mềm mới (ví dụ: Canva, Python):");
+        if (!name || !name.trim()) return;
+        var slug = name.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-");
+        var sws = S.load("software");
+        sws.push({ id: "sw-" + Date.now(), name: name.trim(), slug: slug || "phan-mem", status: "active" });
+        S.save("software", sws);
+        S.pushActivity("Admin thêm phần mềm mới: " + name.trim());
+        renderSoftware();
+        S.toast("Đã thêm phần mềm", name.trim() + " đã có mặt trong danh mục dùng chung.");
+      });
     }
 
     chapWrap.addEventListener("click", function (e) {
@@ -1032,16 +1127,17 @@
       }
     });
 
-    var headBtns = document.querySelectorAll(".page-head__actions button");
-    if (headBtns[0]) {
-      headBtns[0].addEventListener("click", function () {
+    var historyBtn = document.getElementById("btn-curriculum-history");
+    if (historyBtn) {
+      historyBtn.addEventListener("click", function () {
         var acts = S.load("activities").slice(0, 5).map(function (a) { return "• " + a.time + " — " + a.text; }).join("\n");
         S.toast("Lịch sử thay đổi gần nhất", S.load("activities")[0] ? S.load("activities")[0].text : "Chưa có thay đổi.", "info");
         if (acts) window.alert("Lịch sử cấu hình gần nhất:\n\n" + acts);
       });
     }
-    if (headBtns[1]) {
-      headBtns[1].addEventListener("click", function () {
+    var addChapterBtn = document.getElementById("btn-add-chapter");
+    if (addChapterBtn) {
+      addChapterBtn.addEventListener("click", function () {
         var title = window.prompt("Nhập tên chương mới (ví dụ: Chương 6 • Trí tuệ nhân tạo cơ bản):");
         if (!title || !title.trim()) return;
         var chapters = S.load("chapters");
@@ -1312,8 +1408,45 @@
     renderAssignmentsTable();
   }
 
+  /* ---------- 9. Thông báo lưu trữ cục bộ (position: fixed, CLS = 0) ---------- */
+  function initStorageNotice() {
+    var ACK_KEY = "thp_storage_notice_ack";
+    try {
+      if (localStorage.getItem(ACK_KEY) === "1") return;
+    } catch (_e) {
+      return;
+    }
+    var f = fileName();
+    if (f === "privacy.html" || f === "terms.html") return;
+
+    var inPages = window.location.pathname.indexOf("/pages/") !== -1;
+    var privacyHref = inPages ? "privacy.html" : "pages/privacy.html";
+
+    var box = document.createElement("aside");
+    box.className = "storage-notice";
+    box.setAttribute("role", "region");
+    box.setAttribute("aria-label", "Thông báo lưu trữ dữ liệu cục bộ");
+    box.innerHTML =
+      '<p class="storage-notice__title">Lưu trữ dữ liệu trên trình duyệt</p>' +
+      '<p style="margin:0; line-height:1.45;">TinHocPortal chỉ dùng bộ nhớ cục bộ thiết yếu (<code>localStorage</code>) để lưu tiến độ học và tùy chọn giao diện, không dùng cookie theo dõi bên thứ ba.</p>' +
+      '<div class="storage-notice__actions">' +
+        '<a class="storage-notice__link" href="' + privacyHref + '">Chính sách bảo mật</a>' +
+        '<button type="button" class="storage-notice__btn" id="thp-storage-ack-btn">Đã hiểu</button>' +
+      '</div>';
+    document.body.appendChild(box);
+
+    var btn = document.getElementById("thp-storage-ack-btn");
+    if (btn) {
+      btn.addEventListener("click", function () {
+        try { localStorage.setItem(ACK_KEY, "1"); } catch (_e2) {}
+        box.remove();
+      });
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initLearningModeGlobal();
+    initStorageNotice();
     var f = fileName();
     if (f === "visitor-course-overview.html") initVisitorCourse();
     else if (f === "visitor-practice-preview.html") initVisitorPracticePreview();

@@ -1,28 +1,47 @@
-# DEEP-CS v2.0 — Phương pháp Hải Trình Đại Dương Mở có Ràng Buộc
+# Thư mục Tài liệu & Nghiên cứu — TinHocPortal (CSE122)
+
+Mục lục tổng hợp toàn bộ **tài liệu nghiên cứu** (gom gọn tại [`docs/research/`](./research/)) và **hướng dẫn kỹ thuật** của dự án **TinHocPortal**.
+
+---
+
+## 1. Tài liệu Nghiên cứu UI/UX, Chuẩn mực Web & Kiểm toán (`docs/research/`)
+
+| STT | Tài liệu | Nội dung cốt lõi |
+| :-: | :--- | :--- |
+| **A1** | [chuan-muc-thiet-ke-web-tinhocportal.md](./research/chuan-muc-thiet-ke-web-tinhocportal.md) | Bộ chuẩn mực thiết kế Web (`THP-STD-UIUX-001`): 6 định luật **Laws of UX**, chuẩn lưới/spacing/breakpoints, **WCAG 2.1/2.2 mức AA**, Core Web Vitals (LCP/INP/CLS), so sánh Design System, quy định pháp lý Việt Nam (**Luật 91/2025/QH15**, **NĐ 356/2025/NĐ-CP**, **NĐ 13/2023/NĐ-CP**, bản quyền OER/OSS) và bảng điểm Audit Scorecard 18 tiêu chí. |
+| **A2** | [nghien-cuu-dac-diem-web-ai-va-audit-tinhocportal.md](./research/nghien-cuu-dac-diem-web-ai-va-audit-tinhocportal.md) | Nghiên cứu nhận diện các đặc điểm "web AI tạo ra" (AI-slop UI), đối chiếu trực tiếp với các nền tảng EdTech thực tế (Udacity/Coursera/Khan Academy) và báo cáo kiểm toán giao diện cho TinHocPortal. |
+
+---
+
+## 2. Nghiên cứu Phương pháp Sư phạm DEEP-CS v2.0 (`docs/research/`)
 *(Depth-Encoded Exploratory Pedagogy for Computer Science — Gated-but-Flexible DAG)*
 
 > **Phạm vi:** Bộ tài liệu thiết kế phương pháp học **Tin học & Lập trình cơ bản tổng quát** theo chủ đề **Khám phá Đại dương** (hoàn toàn độc lập, không ràng buộc vào giáo trình hay mã nguồn CSE122 hiện có).  
 > **Đối tượng mục tiêu:** Sinh viên đại học nhập môn (`CS0/CS1`) và người mới chuyển ngành (*career-switchers*) tự học trên nền tảng web/app tương tác.  
 > **Trục sư phạm cốt lõi (v2.0):** Ẩn dụ sư phạm lõi kèm Điểm Gãy tường minh (*Deep Conceptual Metaphor + Metaphor Breakpoint → Notional Machine*) × **Bề mặt 4 Nhịp tinh gọn cho Người học** (*Chạm → Đoán → Làm → Neo* trên động cơ hậu trường 6 bước PRIMM/Parsons/Active Recall) × **Đồ thị Ràng buộc Mở khóa có Miễn trừ & Tự tạo Lộ trình Cá nhân** (*Gated DAG + Sonar Exemption + Custom Dive Route Builder*).
 
----
-
-## 1. Cấu trúc Bộ Tài liệu Thiết kế (`docs/`)
-
 | STT | Tài liệu | Nội dung cốt lõi |
 | :-: | :--- | :--- |
-| **01** | [01-bao-cao-khao-sat-doi-chung.md](./01-bao-cao-khao-sat-doi-chung.md) | Khảo sát trực tiếp 7 nền tảng thực tế qua trình duyệt (`neal.fun/deep-sea`, `oceanexplorer.noaa.gov`, `studio.code.org/courses/oceans`, `brilliant.org`, `boot.dev`, `primmportal.com`, `csunplugged.org`), đối chiếu 4 trụ cột Khoa học Giáo dục Tin học (CER) và rút ra **6 Yêu cầu Thiết kế Cốt lõi (`DP1`–`DP6`)**. |
-| **02** | [02-kien-truc-phuong-phap-deep-cs.md](./02-kien-truc-phuong-phap-deep-cs.md) | Kiến trúc tổng thể phương pháp **DEEP-CS**: giải mã 4 trụ cột *D.E.E.P.*, triết lý *Tự chủ có Hải đồ (Controlled Autonomy)*, 6 cơ chế định vị mềm + 3 rào chắn chống lạc lối (*Entry Beacon*, *Minimal 3-Anchor HUD*, *In-Drawer Micro-Bridge*), **Ma trận 12 Ẩn dụ ↔ Điểm Gãy Ẩn dụ ↔ Notional Machine**, và **Vòng lặp Truy vấn 6 bước** cùng 5 loại nút trên web. |
-| **03** | [03-ban-do-dai-duong-mo-va-an-du-cot-loi.md](./03-ban-do-dai-duong-mo-va-an-du-cot-loi.md) | **Bản đồ Đại dương Mở 2 chiều** (`5 Vùng Biển Tin học R1–R5 × 4 Tầng Độ Sâu Z1–Z4 = 20 Trạm Lặn chuẩn`), quy ước tọa độ 2 cấp `[R#]-[Z#]` & `[R#]-[Z#]-[MãNút]`, **4 Tuyến Hải Lưu Gợi Ý Mềm**, sơ đồ Mermaid toàn cảnh và đặc tả UX điều hướng không gian. |
-| **04** | [04-kich-ban-01-sonar-tim-kiem-nhi-phan.md](./04-kich-ban-01-sonar-tim-kiem-nhi-phan.md) | **Tuyến Lặn Mẫu Dọc 1 (`R2-Z1` → `R2-Z4`):** *Quét Sonar Định vị Tàu Đắm / Rạn Ngầm* — Tìm kiếm Nhị phân, Vòng lặp `while`, độ phức tạp `O(log n)`, bẫy *off-by-one* / tràn `int32`, kèm mã Python kiểm thử trên Pyodide WebAssembly, Adaptive Parsons-as-Help và đối thoại Socratic 3 lượt. |
-| **05** | [05-kich-ban-02-cap-quang-goi-tin-kiem-loi.md](./05-kich-ban-02-cap-quang-goi-tin-kiem-loi.md) | **Tuyến Lặn Mẫu Dọc 2 (`R4-Z1` → `R4-Z4`):** *Hành Lang Cáp Quang Đáy Biển & Tín Hiệu Qua Vực Tối* — Chuyển mạch gói, Parity 2D, Checksum, lắp ráp bộ đệm `valid_buffer[seq]`, vật lý tốc độ ánh sáng trong sợi quang và so sánh TCP vs. UDP. |
-| **06** | [06-kich-ban-03-rov-du-lieu-ai-sinh-vat-bien.md](./06-kich-ban-03-rov-du-lieu-ai-sinh-vat-bien.md) | **Tuyến Lặn Mẫu Dọc 3 (`R5-Z1` → `R5-Z4`):** *Trạm Cảm Biến ROV Phân Loại Sinh Vật Biển* — Nâng tầm *AI for Oceans* lên cấp đại học/chuyển ngành: gán nhãn 12 mẫu nông, Ma trận Nhầm lẫn (`TP/FP/TN/FN`), dịch chuyển phân phối (*Dataset Shift*), chốt chặn OOD và Thẻ Đạo Đức Dữ Liệu. |
-| **07** | [07-khung-tu-kiem-chung-va-danh-gia.md](./07-khung-tu-kiem-chung-va-danh-gia.md) | **Đánh giá là La bàn & Chốt Ràng buộc Minh bạch:** Hiệu chuẩn hai trục Siêu nhận thức chống *Ảo giác hiểu bài*, Ma trận Rubric `4 Tầng × Schulte Block Model (3×4) × PRIMM`, *Nhật ký Lặn* & Ôn tập ngắt quãng `1–3–7–21 ngày` với *Transfer Tasks*, bộ chỉ số Telemetry Web và Kế hoạch Pilot A/B/C 4 tuần. |
-| **08** | [08-rang-buoc-lo-trinh-va-phan-tich-do-phuc-tap.md](./08-rang-buoc-lo-trinh-va-phan-tich-do-phuc-tap.md) | **Nâng cấp v2.0 — Hệ thống Chốt Ràng buộc Mở khóa (DAG 20 trạm / 24 cạnh cứng), Tự tạo Lộ trình Cá nhân (*Custom Dive Route Builder*), Miễn trừ *Sonar Exemption 3 phút*, và Tính toán Định lượng lại Độ phức tạp Học tập** theo Định luật Hick–Hyman, giới hạn trí nhớ Cowan ($4 \pm 1$) & CLT. |
+| **01** | [01-bao-cao-khao-sat-doi-chung.md](./research/01-bao-cao-khao-sat-doi-chung.md) | Khảo sát trực tiếp 7 nền tảng thực tế qua trình duyệt (`neal.fun/deep-sea`, `oceanexplorer.noaa.gov`, `studio.code.org/courses/oceans`, `brilliant.org`, `boot.dev`, `primmportal.com`, `csunplugged.org`), đối chiếu 4 trụ cột Khoa học Giáo dục Tin học (CER) và rút ra **6 Yêu cầu Thiết kế Cốt lõi (`DP1`–`DP6`)**. |
+| **02** | [02-kien-truc-phuong-phap-deep-cs.md](./research/02-kien-truc-phuong-phap-deep-cs.md) | Kiến trúc tổng thể phương pháp **DEEP-CS**: giải mã 4 trụ cột *D.E.E.P.*, triết lý *Tự chủ có Hải đồ (Controlled Autonomy)*, 6 cơ chế định vị mềm + 3 rào chắn chống lạc lối (*Entry Beacon*, *Minimal 3-Anchor HUD*, *In-Drawer Micro-Bridge*), **Ma trận 12 Ẩn dụ ↔ Điểm Gãy Ẩn dụ ↔ Notional Machine**, và **Vòng lặp Truy vấn 6 bước** cùng 5 loại nút trên web. |
+| **03** | [03-ban-do-dai-duong-mo-va-an-du-cot-loi.md](./research/03-ban-do-dai-duong-mo-va-an-du-cot-loi.md) | **Bản đồ Đại dương Mở 2 chiều** (`5 Vùng Biển Tin học R1–R5 × 4 Tầng Độ Sâu Z1–Z4 = 20 Trạm Lặn chuẩn`), quy ước tọa độ 2 cấp `[R#]-[Z#]` & `[R#]-[Z#]-[MãNút]`, **4 Tuyến Hải Lưu Gợi Ý Mềm**, sơ đồ Mermaid toàn cảnh và đặc tả UX điều hướng không gian. |
+| **04** | [04-kich-ban-01-sonar-tim-kiem-nhi-phan.md](./research/04-kich-ban-01-sonar-tim-kiem-nhi-phan.md) | **Tuyến Lặn Mẫu Dọc 1 (`R2-Z1` → `R2-Z4`):** *Quét Sonar Định vị Tàu Đắm / Rạn Ngầm* — Tìm kiếm Nhị phân, Vòng lặp `while`, độ phức tạp `O(log n)`, bẫy *off-by-one* / tràn `int32`, kèm mã Python kiểm thử trên Pyodide WebAssembly, Adaptive Parsons-as-Help và đối thoại Socratic 3 lượt. |
+| **05** | [05-kich-ban-02-cap-quang-goi-tin-kiem-loi.md](./research/05-kich-ban-02-cap-quang-goi-tin-kiem-loi.md) | **Tuyến Lặn Mẫu Dọc 2 (`R4-Z1` → `R4-Z4`):** *Hành Lang Cáp Quang Đáy Biển & Tín Hiệu Qua Vực Tối* — Chuyển mạch gói, Parity 2D, Checksum, lắp ráp bộ đệm `valid_buffer[seq]`, vật lý tốc độ ánh sáng trong sợi quang và so sánh TCP vs. UDP. |
+| **06** | [06-kich-ban-03-rov-du-lieu-ai-sinh-vat-bien.md](./research/06-kich-ban-03-rov-du-lieu-ai-sinh-vat-bien.md) | **Tuyến Lặn Mẫu Dọc 3 (`R5-Z1` → `R5-Z4`):** *Trạm Cảm Biến ROV Phân Loại Sinh Vật Biển* — Nâng tầm *AI for Oceans* lên cấp đại học/chuyển ngành: gán nhãn 12 mẫu nông, Ma trận Nhầm lẫn (`TP/FP/TN/FN`), dịch chuyển phân phối (*Dataset Shift*), chốt chặn OOD và Thẻ Đạo Đức Dữ Liệu. |
+| **07** | [07-khung-tu-kiem-chung-va-danh-gia.md](./research/07-khung-tu-kiem-chung-va-danh-gia.md) | **Đánh giá là La bàn & Chốt Ràng buộc Minh bạch:** Hiệu chuẩn hai trục Siêu nhận thức chống *Ảo giác hiểu bài*, Ma trận Rubric `4 Tầng × Schulte Block Model (3×4) × PRIMM`, *Nhật ký Lặn* & Ôn tập ngắt quãng `1–3–7–21 ngày` với *Transfer Tasks*, bộ chỉ số Telemetry Web và Kế hoạch Pilot A/B/C 4 tuần. |
+| **08** | [08-rang-buoc-lo-trinh-va-phan-tich-do-phuc-tap.md](./research/08-rang-buoc-lo-trinh-va-phan-tich-do-phuc-tap.md) | **Nâng cấp v2.0 — Hệ thống Chốt Ràng buộc Mở khóa (DAG 20 trạm / 24 cạnh cứng), Tự tạo Lộ trình Cá nhân (*Custom Dive Route Builder*), Miễn trừ *Sonar Exemption 3 phút*, và Tính toán Định lượng lại Độ phức tạp Học tập** theo Định luật Hick–Hyman, giới hạn trí nhớ Cowan ($4 \pm 1$) & CLT. |
 
 ---
 
-## 2. Từ điển Thuật ngữ Chuẩn hóa (*Canonical Glossary*)
+## 3. Hướng dẫn Kỹ thuật (`docs/`)
+
+| Tài liệu | Nội dung cốt lõi |
+| :--- | :--- |
+| [tich-hop-bootstrap-vao-tinhocportal.md](./tich-hop-bootstrap-vao-tinhocportal.md) | Quy ước tích hợp Bootstrap 5.3.9 phạm vi `:where(.bs)` trên 42 trang HTML, lớp cầu nối `css/bs-bridge.css` và lệnh kiểm tra `scripts/scope_bootstrap.py --check`. |
+
+---
+
+## 4. Từ điển Thuật ngữ Chuẩn hóa DEEP-CS (*Canonical Glossary*)
 
 Mọi tài liệu trong bộ thiết kế tuân thủ nhất quán 100% hệ thuật ngữ sau:
 
@@ -53,7 +72,7 @@ Mọi tài liệu trong bộ thiết kế tuân thủ nhất quán 100% hệ thu
 
 ---
 
-## 3. Tóm tắt Kiểm định Chất lượng & Đối chứng Thực thi
+## 5. Tóm tắt Kiểm định Chất lượng & Đối chứng Thực thi
 
 Toàn bộ bộ tài liệu đã trải qua **quy trình tổng hợp đa tác nhân + phản biện sư phạm độc lập + kiểm thử mã tự động**:
 - **Đối chứng thực địa:** 7/7 miền web mục tiêu được khảo sát trực tiếp qua trình duyệt ở trạng thái xác thực (0 miền bị chặn, không bịa URL/số liệu).

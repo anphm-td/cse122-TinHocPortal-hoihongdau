@@ -700,11 +700,21 @@
         e.preventDefault();
         var nextName = fName ? fName.value.trim() : user.name;
         var nextPhone = fPhone ? fPhone.value.trim() : "";
-        if (nextName.length < 2) return;
+        if (nextName.length < 2) {
+          if (window.THPStore) {
+            window.THPStore.toast("Họ tên chưa hợp lệ", "Vui lòng nhập họ và tên từ 2 ký tự trở lên.", "error");
+          }
+          if (fName) fName.focus();
+          return;
+        }
         var res = updateAccount(user.id, { name: nextName, phone: nextPhone });
         if (res.ok) {
           hydrateUserUI(res.user);
-          window.location.hash = "toast-profile-saved";
+          if (window.THPStore) {
+            window.THPStore.toast("Đã lưu thay đổi hồ sơ", "Thông tin cá nhân của " + res.user.name + " đã được cập nhật.");
+          } else {
+            window.location.hash = "toast-profile-saved";
+          }
         }
       });
     }
@@ -724,6 +734,8 @@
         errBox.id = "pw-error-alert";
         errBox.className = "alert alert--error";
         errBox.setAttribute("role", "alert");
+        errBox.setAttribute("aria-live", "assertive");
+        errBox.setAttribute("aria-atomic", "true");
         errBox.hidden = true;
         errBox.innerHTML = '<p class="alert__title">Không thể đổi mật khẩu</p><p class="alert__desc"></p>';
         pwForm.insertBefore(errBox, pwForm.children[1]);
@@ -741,7 +753,11 @@
         curInput.value = "";
         newInput.value = "";
         cfmInput.value = "";
-        window.location.hash = "toast-password-saved";
+        if (window.THPStore) {
+          window.THPStore.toast("Đã cập nhật mật khẩu", "Mật khẩu mới đã được áp dụng cho tài khoản của bạn.");
+        } else {
+          window.location.hash = "toast-password-saved";
+        }
       });
     }
   }
@@ -781,6 +797,8 @@
       statusAlert.id = "login-status-alert";
       statusAlert.className = "alert alert--error";
       statusAlert.setAttribute("role", "alert");
+      statusAlert.setAttribute("aria-live", "assertive");
+      statusAlert.setAttribute("aria-atomic", "true");
       statusAlert.hidden = true;
       statusAlert.innerHTML = '<p class="alert__title"></p><p class="alert__desc"></p>';
       form.insertBefore(statusAlert, form.firstChild);
@@ -822,10 +840,14 @@
 
     // Hiện / Ẩn mật khẩu
     if (toggleBtn && pwInput) {
+      toggleBtn.setAttribute("aria-pressed", "false");
+      toggleBtn.setAttribute("aria-label", "Hiện mật khẩu");
       toggleBtn.addEventListener("click", function () {
         var isHidden = pwInput.type === "password";
         pwInput.type = isHidden ? "text" : "password";
         toggleBtn.textContent = isHidden ? "Ẩn" : "Hiện";
+        toggleBtn.setAttribute("aria-pressed", isHidden ? "true" : "false");
+        toggleBtn.setAttribute("aria-label", isHidden ? "Ẩn mật khẩu" : "Hiện mật khẩu");
       });
     }
 
@@ -895,6 +917,8 @@
       alertBox.id = "register-status-alert";
       alertBox.className = "alert alert--error";
       alertBox.setAttribute("role", "alert");
+      alertBox.setAttribute("aria-live", "assertive");
+      alertBox.setAttribute("aria-atomic", "true");
       alertBox.hidden = true;
       alertBox.innerHTML = '<p class="alert__title"></p><p class="alert__desc"></p>';
       form.insertBefore(alertBox, form.firstChild);
@@ -908,8 +932,9 @@
       if (agree && !agree.checked) {
         alertBox.className = "alert alert--error";
         alertBox.querySelector(".alert__title").textContent = "Thiếu xác nhận điều khoản";
-        alertBox.querySelector(".alert__desc").textContent = "Vui lòng đồng ý với điều khoản sử dụng trước khi đăng ký.";
+        alertBox.querySelector(".alert__desc").textContent = "Vui lòng đọc và đánh dấu đồng ý với Điều khoản sử dụng & Chính sách bảo mật trước khi đăng ký.";
         alertBox.hidden = false;
+        agree.focus();
         return;
       }
 
@@ -1108,7 +1133,7 @@
       if (countBadge) countBadge.textContent = list.length + " tài khoản";
 
       if (list.length === 0) {
-        tableBody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding: 28px; color: #64748b;">Không tìm thấy tài khoản phù hợp.</td></tr>';
+        tableBody.innerHTML = '<tr><td colspan="5" class="text-center text-body-tertiary py-4">Không tìm thấy tài khoản phù hợp.</td></tr>';
         return;
       }
 
@@ -1136,8 +1161,8 @@
       tableBody.innerHTML = list.map(function (u) {
         var isActive = u.status !== "disabled";
         var statusHtml = isActive
-          ? '<span class="badge badge--success">Hoạt động</span>'
-          : '<span class="badge badge--error">Vô hiệu hóa</span>';
+          ? '<span class="badge badge-success">Hoạt động</span>'
+          : '<span class="badge badge-danger">Vô hiệu hóa</span>';
         var toggleText = isActive ? "Vô hiệu hóa" : "Kích hoạt";
         var managed = getTeacherManagedClasses(u);
         var unitHtml = escapeHtml(u.unit || "—");
@@ -1258,7 +1283,9 @@
         if (!target) return;
         var current = getSession();
         if (current && current.id === target.id) {
-          alert("Không thể tự vô hiệu hóa tài khoản quản trị đang đăng nhập.");
+          if (window.THPStore) {
+            window.THPStore.toast("Không thể thực hiện", "Không thể tự vô hiệu hóa tài khoản quản trị đang đăng nhập.", "warning");
+          }
           return;
         }
         var nextStatus = target.status === "disabled" ? "active" : "disabled";
@@ -1314,6 +1341,13 @@
         logAdminAction("Admin xóa tài khoản " + (delTarget.code || delTarget.name));
         showToast("Đã xóa tài khoản", delTarget.name + " đã được xóa khỏi hệ thống.", "warning");
         render();
+        if (window.THPStore) {
+          window.THPStore.toast(
+            nextStatus === "disabled" ? "Đã vô hiệu hóa tài khoản" : "Đã kích hoạt tài khoản",
+            target.name + " (" + target.email + ") → " + (nextStatus === "disabled" ? "Vô hiệu hóa" : "Đang hoạt động"),
+            nextStatus === "disabled" ? "warning" : "success"
+          );
+        }
       }
     });
 
@@ -1375,7 +1409,7 @@
         var res = editId ? updateAccount(editId, payload) : addAccount(payload);
         if (!res.ok) {
           if (formError) {
-            formError.querySelector(".alert__desc").textContent = res.message;
+            formError.querySelector(".alert-message").textContent = res.message;
             formError.hidden = false;
           }
           return;
@@ -1396,6 +1430,14 @@
         );
         resetForm();
         render();
+        if (window.THPStore) {
+          window.THPStore.toast(
+            editId ? "Đã cập nhật tài khoản" : "Đã tạo tài khoản mới",
+            payload.name + " (" + payload.email + ") đã được lưu vào hệ thống."
+          );
+        } else {
+          window.location.hash = "toast-account-created";
+        }
       });
     }
 
@@ -1403,10 +1445,107 @@
     render();
   }
 
+  /* ---------- Tiếp cận bàn phím (Esc + Focus Trap) cho #account-menu & #logout-confirm ---------- */
+  function initOverlayA11y() {
+    var OVERLAY_IDS = ["account-menu", "logout-confirm"];
+    var FOCUSABLE_SEL = 'a[href]:not([tabindex="-1"]), button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    var lastTrigger = null;
+
+    function getActiveOverlay() {
+      var id = (window.location.hash || "").replace(/^#/, "");
+      if (OVERLAY_IDS.indexOf(id) === -1) return null;
+      return document.getElementById(id);
+    }
+
+    function getDialogFocusable(overlay) {
+      var dialog = overlay.querySelector('[role="dialog"]') || overlay;
+      return Array.prototype.slice.call(dialog.querySelectorAll(FOCUSABLE_SEL)).filter(function (el) {
+        return !el.hidden && el.offsetParent !== null;
+      });
+    }
+
+    function syncTriggerExpanded(isOpen) {
+      document.querySelectorAll('a[href="#account-menu"]').forEach(function (el) {
+        el.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      });
+    }
+    syncTriggerExpanded(window.location.hash === "#account-menu");
+
+    function closeActiveOverlay() {
+      var active = getActiveOverlay();
+      if (!active) return;
+      var scrollY = window.scrollY;
+      window.location.hash = "";
+      if (window.history && typeof window.history.replaceState === "function") {
+        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+      window.scrollTo(0, scrollY);
+      syncTriggerExpanded(false);
+      var targetBtn = (lastTrigger && document.contains(lastTrigger))
+        ? lastTrigger
+        : document.querySelector(".topbar__user");
+      if (targetBtn && typeof targetBtn.focus === "function") {
+        targetBtn.focus();
+      }
+    }
+
+    document.addEventListener("click", function (e) {
+      var trigger = e.target.closest('a[href="#account-menu"], a[href="#logout-confirm"]');
+      if (trigger) {
+        lastTrigger = trigger;
+        syncTriggerExpanded(trigger.getAttribute("href") === "#account-menu");
+        setTimeout(function () {
+          var active = getActiveOverlay();
+          if (!active) return;
+          var items = getDialogFocusable(active);
+          if (items.length) items[0].focus();
+        }, 30);
+        return;
+      }
+      var closeLink = e.target.closest('#account-menu a[href="#"], #logout-confirm a[href="#"]');
+      if (closeLink) {
+        e.preventDefault();
+        closeActiveOverlay();
+      }
+    });
+
+    window.addEventListener("hashchange", function () {
+      var active = getActiveOverlay();
+      syncTriggerExpanded(!!(active && active.id === "account-menu"));
+      if (!active) return;
+      var items = getDialogFocusable(active);
+      if (items.length) items[0].focus();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      var active = getActiveOverlay();
+      if (!active) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeActiveOverlay();
+        return;
+      }
+      if (e.key === "Tab") {
+        var items = getDialogFocusable(active);
+        if (!items.length) return;
+        var first = items[0];
+        var last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  }
+
   /* ---------- Khởi tạo bảo vệ phiên & đồng bộ giao diện ---------- */
   function bootstrap() {
     var body = document.body;
     if (!body) return;
+    initOverlayA11y();
 
     var file = currentFilename();
     var pageRole = body.getAttribute("data-role") || "guest";

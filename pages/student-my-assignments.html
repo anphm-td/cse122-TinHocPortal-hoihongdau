@@ -4,14 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bài tập của tôi • TinHocPortal</title>
-  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-  <link rel="icon" href="../favicon.ico">
+  <link rel="icon" href="../assets/brand/favicons/favicon.ico" sizes="any">
+  <link rel="icon" href="../assets/brand/favicons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/brand/favicons/apple-touch-icon.png">
+  <link rel="manifest" href="../assets/brand/favicons/site.webmanifest">
+  <meta name="theme-color" content="#0B6E99">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/style.css?v=20261213-roboto">
   <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../vendor/bootstrap/5.3.9/bootstrap.scoped.min.css">
+  <link rel="stylesheet" href="../css/bs-bridge.css?v=20261213-brand">
   <script src="../js/theme.js"></script>
+  <script src="../vendor/bootstrap/5.3.9/bootstrap.bundle.min.js" defer></script>
   <script src="../js/icons.js" defer></script>
   <script src="../js/store.js" defer></script>
   <script src="../js/deep-cs.js" defer></script>
@@ -20,6 +26,7 @@
   <script src="../js/app-portal.js" defer></script>
 </head>
 <body data-role="student">
+  <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
 <!-- SHELL:student — sửa qua design/snippet-shells.html -->
 <div class="app-shell">
   <aside class="sidebar">
@@ -36,8 +43,8 @@
     <header class="topbar">
       <div class="topbar__brand">
         <a class="logo logo--sm" href="../index.html">
-          <span class="logo__mark">TH</span>
-          <span class="logo__name">TinHocPortal</span>
+          <img class="logo__img logo__img--dark" src="../assets/brand/logos/logo-horizontal-dark-mode-sm.png" alt="TinHocPortal" height="36">
+          <img class="logo__img logo__img--light" src="../assets/brand/logos/logo-horizontal-light-mode-sm.png" alt="TinHocPortal" height="36">
         </a>
       </div>
       <div class="topbar__context">
@@ -64,7 +71,7 @@
       </div>
     </header>
 
-    <main id="main" class="page-content">
+    <main id="main" class="page-content bs" tabindex="-1">
       <!-- D27 • student_my_assignments -->
       <div class="page-default stack">
         <div class="stack" style="gap: var(--sp-2);">
@@ -74,10 +81,10 @@
         </div>
 
         <div class="filter-row" style="grid-template-columns: repeat(4, 1fr);" role="group" aria-label="Lọc bài tập theo trạng thái">
-          <button class="btn btn--secondary is-on" type="button" aria-pressed="true">Cần làm • 2</button>
-          <button class="btn btn--secondary" type="button" aria-pressed="false">Chờ chấm</button>
-          <button class="btn btn--secondary" type="button" aria-pressed="false">Cần sửa</button>
-          <button class="btn btn--secondary" type="button" aria-pressed="false">Đã có điểm</button>
+          <button class="btn btn-secondary is-on" type="button" aria-pressed="true">Cần làm • 2</button>
+          <button class="btn btn-secondary" type="button" aria-pressed="false">Chờ chấm</button>
+          <button class="btn btn-secondary" type="button" aria-pressed="false">Cần sửa</button>
+          <button class="btn btn-secondary" type="button" aria-pressed="false">Đã có điểm</button>
         </div>
 
         <section class="assign-card" aria-label="TH-W02 • Tạo thư mời hàng loạt trong Word">
@@ -86,7 +93,7 @@
             <h2 class="assign-card__title">Tạo thư mời hàng loạt trong Word</h2>
             <p class="assign-card__desc">Đã làm xong 5/5 bước • Chưa nộp • Hạn 25/11/2026</p>
           </div>
-          <a class="btn btn--primary" href="student-practice-do.html">Làm tiếp</a>
+          <a class="btn btn-primary" href="student-practice-do.html">Làm tiếp</a>
         </section>
 
         <section class="assign-card" aria-label="TH-E03 • Tạo biểu đồ doanh số">
@@ -95,7 +102,7 @@
             <h2 class="assign-card__title">Tạo biểu đồ doanh số</h2>
             <p class="assign-card__desc">Chưa bắt đầu • Hạn 28/11/2026</p>
           </div>
-          <a class="btn btn--primary" href="student-lesson-view.html">Hướng dẫn từ giảng viên</a>
+          <a class="btn btn-primary" href="student-lesson-view.html">Hướng dẫn từ giảng viên</a>
         </section>
 
         <section class="assign-card assign-card--column" aria-labelledby="flow-title">
@@ -104,8 +111,8 @@
             <p class="assign-card__desc">Đang làm → Đã nộp, chờ chấm → Có điểm và nhận xét. Nếu cần sửa, bạn sẽ thấy yêu cầu cụ thể và hạn nộp lại.</p>
           </div>
           <div class="assign-card__row">
-            <a class="btn btn--secondary" href="student-submission-result.html#state-waiting">Bài đang chờ chấm</a>
-            <a class="btn btn--secondary" href="student-submission-result.html#state-rejected">Bài cần sửa</a>
+            <a class="btn btn-secondary" href="student-submission-result.html#state-waiting">Bài đang chờ chấm</a>
+            <a class="btn btn-secondary" href="student-submission-result.html#state-rejected">Bài cần sửa</a>
           </div>
         </section>
       </div>

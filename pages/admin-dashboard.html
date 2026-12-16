@@ -4,21 +4,28 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tổng quan quản trị • TinHocPortal</title>
-  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-  <link rel="icon" href="../favicon.ico">
+  <link rel="icon" href="../assets/brand/favicons/favicon.ico" sizes="any">
+  <link rel="icon" href="../assets/brand/favicons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/brand/favicons/apple-touch-icon.png">
+  <link rel="manifest" href="../assets/brand/favicons/site.webmanifest">
+  <meta name="theme-color" content="#0B6E99">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/style.css?v=20261213-roboto">
   <link rel="stylesheet" href="../css/responsive.css">
-  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../vendor/bootstrap/5.3.9/bootstrap.scoped.min.css">
+  <link rel="stylesheet" href="../css/bs-bridge.css?v=20261213-brand">
+  <script src="../js/theme.js?v=20261211"></script>
   <script src="../js/icons.js" defer></script>
   <script src="../js/store.js" defer></script>
   <script src="../js/deep-cs.js" defer></script>
-  <script src="../js/auth.js" defer></script>
-  <script src="../js/app-portal.js" defer></script>
+  <script src="../vendor/bootstrap/5.3.9/bootstrap.bundle.min.js" defer></script>
+  <script src="../js/auth.js?v=20261211" defer></script>
+  <script src="../js/app-portal.js?v=20261211" defer></script>
 </head>
 <body data-role="admin">
+  <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
 <!-- SHELL:admin — sửa qua design/snippet-shells.html -->
 <div class="app-shell">
   <aside class="sidebar">
@@ -33,15 +40,15 @@
     <header class="topbar">
       <div class="topbar__brand">
         <a class="logo logo--sm" href="../index.html">
-          <span class="logo__mark">TH</span>
-          <span class="logo__name">TinHocPortal</span>
+          <img class="logo__img logo__img--dark" src="../assets/brand/logos/logo-horizontal-dark-mode-sm.png" alt="TinHocPortal" height="36">
+          <img class="logo__img logo__img--light" src="../assets/brand/logos/logo-horizontal-light-mode-sm.png" alt="TinHocPortal" height="36">
         </a>
       </div>
       <div class="topbar__context">
         <span class="topbar__course">CSE122 • Tin học đại cương</span>
         <span class="topbar__rail-sep" aria-hidden="true"></span>
         <span class="mono">CHƯƠNG TRÌNH CSE122</span>
-        <span><b class="mono-sky">5 chương</b> • 31 bài học</span>
+        <span><b class="mono-sky">5 chương</b> • 37 bài học</span>
         <span class="topbar__rail-sep" aria-hidden="true"></span>
         <span class="row" style="gap: var(--sp-2);">
           <span class="stat-dot stat-dot--teal" aria-hidden="true"></span>
@@ -57,15 +64,26 @@
       </div>
     </header>
 
-    <main id="main" class="page-content">
-      <!-- D23 • admin_dashboard -->
-      <div class="stack" style="gap: var(--sp-5);">
-        <div class="page-head" style="margin-bottom: 0;">
-          <p class="page-head__eyebrow">Quản trị hệ thống</p>
-          <div class="page-head__row">
-            <div class="stack" style="gap: var(--sp-2);">
-              <h1 class="page-title">Tổng quan TinHocPortal</h1>
-              <p class="page-head__desc">Theo dõi tài khoản, học liệu và hoạt động gần đây.</p>
+    <main id="main" class="page-content bs" tabindex="-1">
+      <!-- D23 • admin_dashboard — vùng Bootstrap (.bs) -->
+      <div class="d-flex flex-column gap-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+          <div>
+            <p class="page-head__eyebrow mb-2">Quản trị hệ thống</p>
+            <h1 class="h2 mb-1">Tổng quan TinHocPortal</h1>
+            <p class="text-body-secondary small mb-0">Theo dõi tài khoản, học liệu và hoạt động gần đây.</p>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <a class="btn btn-primary" href="admin-user-management.html#account-editor">Thêm tài khoản</a>
+          </div>
+        </div>
+
+        <div id="admin-stats-grid" class="row g-3">
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card stat-card--panel h-100">
+              <span class="stat-card__label-row">Tài khoản <span class="stat-dot stat-dot--sky" aria-hidden="true"></span></span>
+              <p class="stat-card__value">142</p>
+              <p class="stat-card__meta">132 SV • 8 GV • 2 Admin</p>
             </div>
             <div class="page-head__actions">
               <a class="btn btn--primary" href="admin-curriculum-config.html#class-assign-section">Thêm lớp học</a>
@@ -73,11 +91,34 @@
           </div>
         </div>
 
-        <div class="grid grid--4">
-          <div class="stat-card stat-card--panel">
-            <span class="stat-card__label-row">Tài khoản <span class="stat-dot stat-dot--sky" aria-hidden="true"></span></span>
-            <p class="stat-card__value">142</p>
-            <p class="stat-card__meta">132 SV • 8 GV • 2 Admin</p>
+        <div class="row g-4">
+          <div class="col-12 col-lg-8">
+            <section class="card h-100" aria-labelledby="recent-activity-title">
+              <div class="card-body d-flex flex-column gap-3">
+                <div>
+                  <h2 id="recent-activity-title" class="h4 mb-1">Hoạt động gần đây</h2>
+                  <p class="text-body-secondary small mb-0">Nhật ký thay đổi mới nhất trên hệ thống.</p>
+                </div>
+                <ul class="activity-list list-unstyled mb-0">
+                  <li class="activity-item">
+                    <span class="badge badge-neutral">09:42</span>
+                    <span class="activity-item__text">Nguyễn Minh An đã nộp TH-W02</span>
+                  </li>
+                  <li class="activity-item">
+                    <span class="badge badge-neutral">09:30</span>
+                    <span class="activity-item__text">Trần Thu Hà cập nhật bài giảng Mail Merge</span>
+                  </li>
+                  <li class="activity-item">
+                    <span class="badge badge-neutral">09:12</span>
+                    <span class="activity-item__text">Admin kích hoạt tài khoản GV-008</span>
+                  </li>
+                  <li class="activity-item">
+                    <span class="badge badge-neutral">08:55</span>
+                    <span class="activity-item__text">Chương 1 thêm danh mục Excel nâng cao</span>
+                  </li>
+                </ul>
+              </div>
+            </section>
           </div>
           <div class="stat-card stat-card--panel">
             <span class="stat-card__label-row">Chương học <span class="stat-dot stat-dot--teal" aria-hidden="true"></span></span>

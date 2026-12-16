@@ -4,36 +4,37 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kiểm tra kiến thức • TinHocPortal</title>
-  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-  <link rel="icon" href="../favicon.ico">
+  <link rel="icon" href="../assets/brand/favicons/favicon.ico" sizes="any">
+  <link rel="icon" href="../assets/brand/favicons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/brand/favicons/apple-touch-icon.png">
+  <link rel="manifest" href="../assets/brand/favicons/site.webmanifest">
+  <meta name="theme-color" content="#0B6E99">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css?v=20261215b">
-  <link rel="stylesheet" href="../css/responsive.css?v=20261215b">
-  <script src="../js/theme.js?v=20261215b"></script>
-  <script src="../js/icons.js?v=20261215b" defer></script>
-  <script src="../js/store.js?v=20261215b" defer></script>
-  <script src="../js/deep-cs.js?v=20261215b" defer></script>
-  <script src="../js/auth.js?v=20261215b" defer></script>
-  <script src="../js/quiz-capstone.js?v=20261215b" defer></script>
-  <script src="../js/app-student.js?v=20261215b" defer></script>
-  <script src="../js/app-portal.js?v=20261215b" defer></script>
+  <link rel="stylesheet" href="../css/style.css?v=20261213-roboto">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../vendor/bootstrap/5.3.9/bootstrap.scoped.min.css">
+  <link rel="stylesheet" href="../css/bs-bridge.css?v=20261213-brand">
+  <script src="../js/theme.js"></script>
+  <script src="../vendor/bootstrap/5.3.9/bootstrap.bundle.min.js" defer></script>
+  <script src="../js/icons.js" defer></script>
+  <script src="../js/store.js" defer></script>
+  <script src="../js/deep-cs.js" defer></script>
+  <script src="../js/auth.js" defer></script>
+  <script src="../js/quiz-capstone.js?v=20261216b" defer></script>
+  <script src="../js/app-student.js" defer></script>
+  <script src="../js/app-portal.js" defer></script>
 </head>
 <body data-role="student" class="classroom-mode">
+  <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
 <!-- SHELL:classroom — bố cục phòng học tập trung Udacity Classroom -->
 <div class="cr-shell">
   <header class="cr-topbar">
     <div class="cr-topbar__left">
-      <a class="logo logo--sm" href="../index.html">
-        <span class="logo__mark" aria-hidden="true">TH</span>
-        <span class="logo__name">TinHocPortal</span>
-      </a>
-      <button type="button" class="cr-toggle-btn cr-toggle-btn--icon" id="cr-drawer-toggle" aria-expanded="true" aria-controls="cr-drawer" aria-label="Ẩn hoặc hiện mục lục" title="Mục lục">
-        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="2.5" y="3.5" width="15" height="13" rx="2.5"/>
-          <line x1="7.5" y1="3.5" x2="7.5" y2="16.5"/>
-        </svg>
+      <button type="button" class="logo logo--sm logo--drawer-toggle" id="cr-drawer-toggle" aria-expanded="true" aria-controls="cr-drawer" aria-label="Ẩn hoặc hiện thanh mục lục TinHocPortal" title="Bấm logo để ẩn hoặc hiện mục lục khóa học">
+        <img class="logo__img logo__img--dark" src="../assets/brand/logos/logo-horizontal-dark-mode-sm.png" alt="" height="32">
+        <img class="logo__img logo__img--light" src="../assets/brand/logos/logo-horizontal-light-mode-sm.png" alt="" height="32">
       </button>
     </div>
     <nav class="cr-nav" aria-label="Điều hướng học tập">
@@ -74,7 +75,7 @@
       </div>
     </aside>
 
-    <main id="main" class="cr-main">
+    <main id="main" class="cr-main bs" tabindex="-1">
 
       <!-- D32 • Trước khi kiểm tra -->
       <div id="state-before" class="state">
@@ -83,19 +84,25 @@
           <h2 class="page-title">Bạn đã sẵn sàng kiểm tra?</h2>
           <p class="page-sub">Tin học văn phòng • Kiểm tra đánh giá năng lực cuối chương</p>
 
-          <div class="grid grid--3">
-            <article class="card stack" style="gap: var(--sp-1);">
-              <h2 class="shortcut-card__title" style="font-size: var(--fs-lg); line-height: var(--lh-lg);">10 câu trắc nghiệm</h2>
-              <p class="stat-card__meta">Mỗi câu có một đáp án đúng</p>
-            </article>
-            <article class="card stack" style="gap: var(--sp-1);">
-              <h2 class="shortcut-card__title" style="font-size: var(--fs-lg); line-height: var(--lh-lg);">15 phút mỗi lần làm</h2>
-              <p class="stat-card__meta">Hết giờ sẽ lưu các đáp án đã chọn</p>
-            </article>
-            <article class="card stack" style="gap: var(--sp-1);">
-              <h2 class="shortcut-card__title" style="font-size: var(--fs-lg); line-height: var(--lh-lg);">Đạt từ 7/10 điểm</h2>
-              <p class="stat-card__meta">Đủ điều kiện mở chương 2</p>
-            </article>
+          <div class="row g-3">
+            <div class="col-12 col-md-4">
+              <article class="card stack h-100" style="gap: var(--sp-1);">
+                <h2 class="shortcut-card__title" style="font-size: var(--fs-lg); line-height: var(--lh-lg);">10 câu trắc nghiệm</h2>
+                <p class="stat-card__meta">Mỗi câu có một đáp án đúng</p>
+              </article>
+            </div>
+            <div class="col-12 col-md-4">
+              <article class="card stack h-100" style="gap: var(--sp-1);">
+                <h2 class="shortcut-card__title" style="font-size: var(--fs-lg); line-height: var(--lh-lg);">15 phút mỗi lần làm</h2>
+                <p class="stat-card__meta">Hết giờ sẽ lưu các đáp án đã chọn</p>
+              </article>
+            </div>
+            <div class="col-12 col-md-4">
+              <article class="card stack h-100" style="gap: var(--sp-1);">
+                <h2 class="shortcut-card__title" style="font-size: var(--fs-lg); line-height: var(--lh-lg);">Đạt từ 7/10 điểm</h2>
+                <p class="stat-card__meta">Đủ điều kiện mở chương 2</p>
+              </article>
+            </div>
           </div>
 
           <section class="state-panel">
@@ -113,8 +120,8 @@
           </section>
 
           <div class="state-panel__actions">
-            <a class="btn btn--secondary" href="student-lesson-view.html">Ôn lại bài trước</a>
-            <a class="btn btn--primary" href="#">Bắt đầu kiểm tra</a>
+            <a class="btn btn-secondary" href="student-lesson-view.html">Ôn lại bài trước</a>
+            <a class="btn btn-primary" href="#">Bắt đầu kiểm tra</a>
           </div>
           <p><a class="text-secondary" href="#">Về bài kiểm tra</a></p>
         </div>
@@ -127,19 +134,25 @@
           <h2 class="page-title">Bạn cần thêm một chút ôn tập</h2>
           <p class="page-sub">Chương 1 • Tin học văn phòng • Chưa đạt mức 7/10</p>
 
-          <div class="grid grid--3">
-            <article class="card stack" style="gap: var(--sp-1);">
-              <h2 class="shortcut-card__title" style="font-size: var(--fs-lg); line-height: var(--lh-lg);">6/10 điểm</h2>
-              <p class="stat-card__meta">6 câu đúng • 4 câu chưa đúng</p>
-            </article>
-            <article class="card stack" style="gap: var(--sp-1);">
-              <h2 class="shortcut-card__title" style="font-size: var(--fs-lg); line-height: var(--lh-lg);">Mức đạt: 7/10</h2>
-              <p class="stat-card__meta">Còn thiếu 1 câu đúng để đạt</p>
-            </article>
-            <article class="card stack" style="gap: var(--sp-1);">
-              <h2 class="shortcut-card__title" style="font-size: var(--fs-lg); line-height: var(--lh-lg);">Chương 2: Chưa mở</h2>
-              <p class="stat-card__meta">Ôn lại rồi thử sức thêm lần nữa</p>
-            </article>
+          <div class="row g-3 quiz-result-grid">
+            <div class="col-12 col-md-4">
+              <article class="card stack h-100" style="gap: var(--sp-1);">
+                <h2 class="shortcut-card__title" style="font-size: var(--fs-lg); line-height: var(--lh-lg);">6/10 điểm</h2>
+                <p class="stat-card__meta">6 câu đúng • 4 câu chưa đúng</p>
+              </article>
+            </div>
+            <div class="col-12 col-md-4">
+              <article class="card stack h-100" style="gap: var(--sp-1);">
+                <h2 class="shortcut-card__title" style="font-size: var(--fs-lg); line-height: var(--lh-lg);">Mức đạt: 7/10</h2>
+                <p class="stat-card__meta">Còn thiếu 1 câu đúng để đạt</p>
+              </article>
+            </div>
+            <div class="col-12 col-md-4">
+              <article class="card stack h-100" style="gap: var(--sp-1);">
+                <h2 class="shortcut-card__title" style="font-size: var(--fs-lg); line-height: var(--lh-lg);">Chương 2: Chưa mở</h2>
+                <p class="stat-card__meta">Ôn lại rồi thử sức thêm lần nữa</p>
+              </article>
+            </div>
           </div>
 
           <section class="state-panel">
@@ -149,12 +162,12 @@ Bạn chọn A: Finish &amp; Merge ngay.
 Đáp án đúng B: Preview Results.</p>
             <p class="state-panel__note">Preview Results giúp xem trước dữ liệu trên từng thư trước khi hoàn tất. Hãy kiểm tra tên người nhận và định dạng ở bước này.</p>
             <div class="state-panel__actions">
-              <a class="btn btn--secondary" href="student-lesson-view.html">Ôn lại Mail Merge</a>
-              <a class="btn btn--primary" href="#">Làm lại kiểm tra</a>
+              <a class="btn btn-secondary" href="student-lesson-view.html">Ôn lại Mail Merge</a>
+              <a class="btn btn-primary" href="#">Làm lại kiểm tra</a>
             </div>
           </section>
 
-          <a class="btn btn--secondary" href="student-learning-results.html">Về kết quả học tập</a>
+          <a class="btn btn-secondary" href="student-learning-results.html">Về kết quả học tập</a>
           <p><a class="text-secondary" href="#">Về bài kiểm tra</a></p>
         </div>
       </div>
@@ -173,7 +186,7 @@ Bạn chọn A: Finish &amp; Merge ngay.
             <h2 class="state-panel__title">Không mất tiến độ học tập</h2>
             <p class="state-panel__note">Kết quả của lần làm này được lưu trong lịch sử. Bạn có thể xem kết quả, đọc giải thích và ôn lại trước lần tiếp theo.</p>
             <div class="state-panel__actions">
-              <a class="btn btn--primary" href="#state-result">Xem kết quả lần này</a>
+              <a class="btn btn-primary" href="#state-result">Xem kết quả lần này</a>
             </div>
           </section>
           <p><a class="text-secondary" href="#">Về bài kiểm tra</a></p>
@@ -209,14 +222,14 @@ Bạn chọn A: Finish &amp; Merge ngay.
                 <p class="answer"><span class="answer__letter">D.</span> Xóa các Merge Field</p>
               </div>
               <div id="deepcs-quiz-calibration" class="calibration-bar" aria-label="Chọn mức độ tự tin cho câu trả lời"></div>
-              <div id="quiz-confirm-bar" class="row" style="justify-content: flex-end; gap: var(--sp-2);"></div>
+              <div id="quiz-confirm-bar" class="d-flex justify-content-end gap-2"></div>
               <div class="alert alert--error" hidden>
                 <p class="alert__title">Chưa chính xác</p>
                 <p class="alert__text">Preview Results cho phép xem trước dữ liệu trên từng thư trước khi hoàn tất. Đáp án đúng là B.</p>
               </div>
               <div class="quiz-actions">
-                <a class="btn btn--secondary" href="student-lesson-view.html">Ôn lại bài</a>
-                <a class="btn btn--primary" href="#state-result">Nộp &amp; xem điểm</a>
+                <a class="btn btn-secondary" href="student-lesson-view.html">Ôn lại bài</a>
+                <a class="btn btn-primary" href="#state-result">Nộp &amp; xem điểm</a>
               </div>
             </section>
 
@@ -266,9 +279,9 @@ Bạn chọn A: Finish &amp; Merge ngay.
         </div>
 
         <footer class="cr-footer">
-          <a class="btn btn--secondary" id="cr-prev-btn" href="student-practice-do.html">Bài trước</a>
+          <a class="btn btn-secondary" id="cr-prev-btn" href="student-practice-do.html">Bài trước</a>
           <span class="cr-footer__meta" id="cr-footer-meta">Kiểm tra đánh giá</span>
-          <a class="btn btn--primary" id="cr-next-btn" href="student-learning-results.html">Bài tiếp theo</a>
+          <a class="btn btn-primary" id="cr-next-btn" href="student-learning-results.html">Bài tiếp theo</a>
         </footer>
       </div>
 

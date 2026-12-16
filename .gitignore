@@ -1,0 +1,10 @@
+# Dependencies (local sandbox builder — built static chunks live in assets/sandboxes/)
+node_modules/
+sandbox-builder/node_modules/
+sandbox-builder/.vite/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*

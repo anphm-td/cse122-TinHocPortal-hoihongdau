@@ -5,28 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Đề xuất chủ đề học tập mới cho môn Tin học đại cương CSE122 và theo dõi trạng thái góp ý đã gửi.">
   <title>Góp ý chủ đề • TinHocPortal</title>
-  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-  <link rel="icon" href="../favicon.ico">
+  <link rel="icon" href="../assets/brand/favicons/favicon.ico" sizes="any">
+  <link rel="icon" href="../assets/brand/favicons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/brand/favicons/apple-touch-icon.png">
+  <link rel="manifest" href="../assets/brand/favicons/site.webmanifest">
+  <meta name="theme-color" content="#0B6E99">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/style.css?v=20261213-roboto">
   <link rel="stylesheet" href="../css/responsive.css">
-  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../vendor/bootstrap/5.3.9/bootstrap.scoped.min.css">
+  <link rel="stylesheet" href="../css/bs-bridge.css?v=20261213-brand">
+  <script src="../js/theme.js?v=20261211"></script>
   <script src="../js/icons.js" defer></script>
   <script src="../js/store.js" defer></script>
   <script src="../js/deep-cs.js" defer></script>
-  <script src="../js/auth.js" defer></script>
-  <script src="../js/app-portal.js" defer></script>
+  <script src="../vendor/bootstrap/5.3.9/bootstrap.bundle.min.js" defer></script>
+  <script src="../js/auth.js?v=20261211" defer></script>
+  <script src="../js/app-portal.js?v=20261211" defer></script>
 </head>
 <body data-role="guest" data-page="visitor-feedback">
+  <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
 
   <!-- SHELL:site-header — sửa qua design/snippet-shells.html -->
   <header class="site-header">
     <div class="container">
       <a class="logo" href="../index.html">
-        <span class="logo__mark" aria-hidden="true">TH</span>
-        <span class="logo__name">TinHocPortal</span>
+        <img class="logo__img logo__img--dark" src="../assets/brand/logos/logo-horizontal-dark-mode-sm.png" alt="TinHocPortal" height="36">
+          <img class="logo__img logo__img--light" src="../assets/brand/logos/logo-horizontal-light-mode-sm.png" alt="TinHocPortal" height="36">
       </a>
       <nav class="site-nav" aria-label="Điều hướng công khai">
         <a href="visitor-course-overview.html">Chương trình</a>
@@ -40,66 +47,75 @@
     </div>
   </header>
 
-  <main>
-    <section class="container stack" style="gap: var(--sp-5); padding-block: var(--sp-7);">
-      <!-- D12 • visitor_topic_feedback -->
-      <div class="stack" style="gap: var(--sp-2);">
-        <p class="page-head__eyebrow">Cùng xây dựng học liệu</p>
-        <h1 class="title-xl">Bạn muốn bổ sung chủ đề nào?</h1>
-        <p class="page-sub">Chia sẻ nhu cầu học tập. Góp ý được gửi tới đội ngũ giảng viên để xem xét.</p>
+  <main id="main" class="bs" tabindex="-1">
+    <section class="container d-flex flex-column gap-4 py-5">
+      <!-- D12 • visitor_topic_feedback — vùng Bootstrap (.bs) -->
+      <div>
+        <p class="page-head__eyebrow mb-2">Cùng xây dựng học liệu</p>
+        <h1 class="h1 mb-2">Bạn muốn bổ sung chủ đề nào?</h1>
+        <p class="text-body-secondary mb-0">Chia sẻ nhu cầu học tập. Góp ý được gửi tới đội ngũ giảng viên để xem xét.</p>
       </div>
 
-      <div class="feedback-layout">
-        <form class="card stack" style="gap: var(--sp-5); padding: var(--sp-6);" action="#" method="post">
-          <div class="alert alert--success" role="status">
-            <p class="alert__title">Đã gửi góp ý trước đó</p>
-            <p class="alert__desc">Cảm ơn bạn! Chủ đề “Tạo biểu mẫu nhập liệu” đã được ghi nhận.</p>
-          </div>
+      <div class="row g-4 align-items-start">
+        <div class="col-12 col-lg-7">
+          <div class="card">
+            <form class="card-body d-flex flex-column gap-3" action="#" method="post">
+              <div class="alert alert-success mb-0" role="status">
+                <p class="alert-heading alert__title">Đã gửi góp ý trước đó</p>
+                <p class="alert-text alert__desc">Cảm ơn bạn! Chủ đề “Tạo biểu mẫu nhập liệu” đã được ghi nhận.</p>
+              </div>
 
-          <div class="field">
-            <label class="field__label" for="fb-name">Họ và tên</label>
-            <input class="field__input" type="text" id="fb-name" name="name" value="Nguyễn Minh An" autocomplete="name" required>
-          </div>
+              <div>
+                <label class="form-label" for="fb-name">Họ và tên</label>
+                <input class="form-control" type="text" id="fb-name" name="name" value="Nguyễn Minh An" autocomplete="name" required>
+              </div>
 
-          <div class="field">
-            <label class="field__label" for="fb-email">Email liên hệ</label>
-            <input class="field__input" type="email" id="fb-email" name="email" value="minhan@example.com" autocomplete="email" required>
-          </div>
+              <div>
+                <label class="form-label" for="fb-email">Email liên hệ</label>
+                <input class="form-control" type="email" id="fb-email" name="email" value="minhan@example.com" autocomplete="email" required>
+              </div>
 
-          <div class="field">
-            <label class="field__label" for="fb-topic">Chủ đề đề xuất</label>
-            <input class="field__input" type="text" id="fb-topic" name="topic" value="Tạo biểu đồ động trong Excel" required>
-          </div>
+              <div>
+                <label class="form-label" for="fb-topic">Chủ đề đề xuất</label>
+                <input class="form-control" type="text" id="fb-topic" name="topic" value="Tạo biểu đồ động trong Excel" required>
+              </div>
 
-          <div class="field">
-            <label class="field__label" for="fb-reason">Lý do cần học</label>
-            <textarea class="field__input" id="fb-reason" name="reason" maxlength="500" required>Em muốn trình bày dữ liệu thay đổi theo bộ lọc cho bài tập nhóm.</textarea>
-            <p class="field__hint">Tối đa 500 ký tự.</p>
-          </div>
+              <div>
+                <label class="form-label" for="fb-reason">Lý do cần học</label>
+                <textarea class="form-control" id="fb-reason" name="reason" rows="4" maxlength="500" required>Em muốn trình bày dữ liệu thay đổi theo bộ lọc cho bài tập nhóm.</textarea>
+                <p class="form-text text-body-tertiary mt-1 mb-0">Tối đa 500 ký tự.</p>
+              </div>
 
-          <button class="btn btn--primary w-full" type="submit">Gửi góp ý</button>
-        </form>
-
-        <aside class="card stack" style="gap: var(--sp-4); padding: var(--sp-6);" aria-labelledby="sent-title">
-          <div class="section-heading">
-            <h2 id="sent-title" class="section-heading__title">Góp ý đã gửi</h2>
-            <p class="section-heading__desc">Theo dõi trạng thái các đề xuất của bạn.</p>
+              <p class="form-text text-body-secondary mb-0">Thông tin góp ý chỉ dùng để cải thiện học liệu CSE122 theo <a class="prose-link" href="privacy.html">Chính sách bảo mật dữ liệu cá nhân</a>.</p>
+              <button class="btn btn-primary w-100" type="submit">Gửi góp ý</button>
+            </form>
           </div>
-          <div class="stack" style="gap: var(--sp-3);">
-            <div class="suggest-item">
-              <span class="suggest-item__title">Biểu mẫu nhập liệu</span>
-              <span class="badge badge--warning">Đang xem xét</span>
+        </div>
+
+        <div class="col-12 col-lg-5">
+          <aside class="card" aria-labelledby="sent-title">
+            <div class="card-body d-flex flex-column gap-3">
+              <div>
+                <h2 id="sent-title" class="h4 mb-1">Góp ý đã gửi</h2>
+                <p class="text-body-secondary small mb-0">Theo dõi trạng thái các đề xuất của bạn.</p>
+              </div>
+              <div class="stack d-flex flex-column gap-2">
+                <div class="suggest-item">
+                  <span class="suggest-item__title">Biểu mẫu nhập liệu</span>
+                  <span class="badge badge-warning">Đang xem xét</span>
+                </div>
+                <div class="suggest-item">
+                  <span class="suggest-item__title">Căn chỉnh slide chuyên nghiệp</span>
+                  <span class="badge badge-teal">Đã ghi nhận</span>
+                </div>
+                <div class="suggest-item">
+                  <span class="suggest-item__title">Tìm kiếm nâng cao trong Word</span>
+                  <span class="badge badge-info">Đã gửi</span>
+                </div>
+              </div>
             </div>
-            <div class="suggest-item">
-              <span class="suggest-item__title">Căn chỉnh slide chuyên nghiệp</span>
-              <span class="badge badge--teal">Đã ghi nhận</span>
-            </div>
-            <div class="suggest-item">
-              <span class="suggest-item__title">Tìm kiếm nâng cao trong Word</span>
-              <span class="badge badge--info">Đã gửi</span>
-            </div>
-          </div>
-        </aside>
+          </aside>
+        </div>
       </div>
     </section>
   </main>
@@ -107,11 +123,18 @@
   <!-- SHELL:site-footer — sửa qua design/snippet-shells.html -->
   <footer class="site-footer">
     <div class="container">
-      <a class="logo logo--sm" href="../index.html">
-        <span class="logo__mark" aria-hidden="true">TH</span>
-        <span class="logo__name">TinHocPortal</span>
-      </a>
-      <p class="site-footer__note">Học Tin học qua trải nghiệm thực hành • CSE122</p>
+      <div class="site-footer__brand">
+        <a class="logo logo--sm" href="../index.html">
+          <img class="logo__img logo__img--dark" src="../assets/brand/logos/logo-horizontal-dark-mode-sm.png" alt="TinHocPortal" height="36">
+          <img class="logo__img logo__img--light" src="../assets/brand/logos/logo-horizontal-light-mode-sm.png" alt="TinHocPortal" height="36">
+        </a>
+        <p class="site-footer__note mb-0">© 2026 TinHocPortal — Học phần Tin học đại cương CSE122 (Nhóm hoihongdau)</p>
+      </div>
+      <nav class="site-footer__links" aria-label="Liên kết pháp lý và bản quyền">
+        <a href="privacy.html">Chính sách bảo mật</a>
+        <a href="terms.html">Điều khoản sử dụng</a>
+        <a href="terms.html#open-source-licenses">Giấy phép mã nguồn mở</a>
+      </nav>
     </div>
   </footer>
 

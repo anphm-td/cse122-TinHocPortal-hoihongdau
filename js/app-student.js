@@ -839,12 +839,71 @@
     return { overlay: overlay, modal: modal };
   }
 
+  function hasUnlockedStationInChapter(chId, curriculum) {
+    if (!chId) return false;
+    var stations = getStationsListSafe(curriculum);
+    return stations.some(function (st) {
+      return st && st.chapterId === chId && !!st.unlocked;
+    });
+  }
+
+  function isChapterAccessibleInContext(chId, curriculum, activeChapterId) {
+    if (!chId) return false;
+    if (getChapterStatusSafe(chId).unlocked) return true;
+    if (activeChapterId && activeChapterId === chId) return true;
+    if (getMode() === "ocean" && hasUnlockedStationInChapter(chId, curriculum)) return true;
+    return false;
+  }
+
+  function resolveChapterOrStationLessonId(targetId, lessons, curriculum) {
+    var list = Array.isArray(lessons) ? lessons : ((curriculum && Array.isArray(curriculum.lessons)) ? curriculum.lessons : []);
+    if (!list.length || !targetId) return null;
+    var raw = String(targetId).trim();
+    var doneIds = window.THPStore ? (window.THPStore.load("completedLessons") || []) : [];
+
+    // 1. Khớp trực tiếp lessonId (không phân biệt hoa/thường)
+    var directLesson = list.find(function (l) {
+      return l && l.id && l.id.toLowerCase() === raw.toLowerCase();
+    });
+    if (directLesson) return directLesson.id;
+
+    // 2. Khớp stationId (ví dụ: R2-Z1, R2-Z2, R2-Z3)
+    var st = getStationByIdSafe(raw, curriculum) || getStationByIdSafe(raw.toUpperCase(), curriculum);
+    if (st && Array.isArray(st.lessonIds) && st.lessonIds.length) {
+      var stLessons = st.lessonIds.map(function (lid) {
+        return list.find(function (l) { return l && l.id === lid; });
+      }).filter(Boolean);
+      if (stLessons.length) {
+        var stTodo = stLessons.find(function (l) { return doneIds.indexOf(l.id) === -1; });
+        return (stTodo || stLessons[0]).id;
+      }
+    }
+
+    // 3. Khớp chapterId (ví dụ: ch2, CH2, 2, R2)
+    var normCh = raw.toLowerCase();
+    if (/^[1-5]$/.test(normCh)) normCh = "ch" + normCh;
+    else if (/^r([1-5])(?:-.*)?$/i.test(normCh)) normCh = "ch" + normCh.replace(/^r([1-5]).*/i, "$1");
+
+    var chLessons = list.filter(function (l) {
+      return l && l.chapterId && l.chapterId.toLowerCase() === normCh;
+    });
+    if (chLessons.length) {
+      var chTodo = chLessons.find(function (l) { return doneIds.indexOf(l.id) === -1; });
+      return (chTodo || chLessons[0]).id;
+    }
+    return null;
+  }
+
   function resolveTargetHref(targetId, curriculum) {
     var st = getStationByIdSafe(targetId, curriculum);
     if (st && Array.isArray(st.lessonIds) && st.lessonIds.length) {
       var doneIds = window.THPStore ? (window.THPStore.load("completedLessons") || []) : [];
       var firstTodo = st.lessonIds.find(function (lid) { return doneIds.indexOf(lid) === -1; }) || st.lessonIds[0];
       return "student-lesson-view.html?lesson=" + encodeURIComponent(firstTodo);
+    }
+    var resolvedLessonId = resolveChapterOrStationLessonId(targetId, null, curriculum);
+    if (resolvedLessonId) {
+      return "student-lesson-view.html?lesson=" + encodeURIComponent(resolvedLessonId);
     }
     return "student-lesson-view.html?chapter=" + encodeURIComponent(targetId || "ch1");
   }
@@ -2057,14 +2116,15 @@
         var chId = ch.id || ("ch" + (idx + 1));
         var num = idx + 1;
         var st = getChapterStatusSafe(chId);
+        var isAccessible = isChapterAccessibleInContext(chId, curriculum, activeChapterId);
         var chLessons = lessons.filter(function (l) { return l.chapterId === chId; });
         var chDone = chLessons.filter(function (l) { return doneIds.indexOf(l.id) !== -1; }).length;
-        var isOpen = st.unlocked && !!openChapters[chId];
+        var isOpen = isAccessible && !!openChapters[chId];
         var ocean = OCEAN_META[chId] || OCEAN_META.ch1;
         var chInRoute = !!routeChapterSet[chId];
         var chDimmed = focusActive && !chInRoute;
 
-        var metaRight = st.unlocked
+        var metaRight = isAccessible
           ? (chDone + "/" + chLessons.length + (chInRoute ? " • Trong lộ trình" : ""))
           : "Chưa mở";
 
@@ -2133,7 +2193,7 @@
         }
 
         return (
-          '<section class="cr-acc-item' + (isOpen ? " is-open" : "") + (st.unlocked ? "" : " is-locked") + '"' + (chDimmed ? ' style="opacity:0.48;"' : "") + ">" +
+          '<section class="cr-acc-item' + (isOpen ? " is-open" : "") + (isAccessible ? "" : " is-locked") + '"' + (chDimmed ? ' style="opacity:0.48;"' : "") + ">" +
             '<button type="button" class="cr-acc-trigger" data-cr-ch="' + esc(chId) + '" aria-expanded="' + (isOpen ? "true" : "false") + '">' +
               '<span class="cr-acc-num">' + num + "</span>" +
               '<span class="cr-acc-copy">' +
@@ -2150,8 +2210,8 @@
       accEl.querySelectorAll("[data-cr-ch]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           var cid = btn.getAttribute("data-cr-ch");
-          var st = getChapterStatusSafe(cid);
-          if (!st.unlocked) {
+          var canOpen = isChapterAccessibleInContext(cid, curriculum, activeChapterId);
+          if (!canOpen) {
             openLockedChapterModal(cid, curriculum, function () {
               openChapters[cid] = true;
               render(curriculum, activeState);
@@ -2457,16 +2517,16 @@
       banner.hidden = false;
       banner.innerHTML =
         '<article class="card stack" style="gap: var(--sp-3); border-color: var(--c-border-sky);">' +
-          '<div class="row" style="justify-content:space-between; align-items:flex-start; gap:var(--sp-3); flex-wrap:wrap;">' +
-            '<div class="stack" style="gap:4px; min-width:0; flex:1;">' +
-              '<div class="row" style="gap:8px; align-items:center; flex-wrap:wrap;">' +
+          '<div class="d-flex justify-content-between align-items-start flex-wrap" style="gap:var(--sp-3);">' +
+            '<div class="stack" style="gap:4px; flex:1 1 260px; min-width:min(260px, 100%);">' +
+              '<div class="d-flex align-items-center flex-wrap" style="gap:8px;">' +
                 '<span class="badge badge--teal">LỘ TRÌNH CÁ NHÂN ĐANG ÁP DỤNG</span>' +
                 '<span class="mono text-secondary" style="font-size:var(--fs-xs);">Tiến độ: ' + doneStations + "/" + sr.order.length + " trạm</span>" +
               "</div>" +
               '<h3 style="font-size:var(--fs-base);">' + esc(goalLabel) + "</h3>" +
               '<p class="text-secondary" style="font-size:var(--fs-xs); line-height:1.5;">' + esc(nextSessionText) + "</p>" +
             "</div>" +
-            '<div class="row" style="gap:var(--sp-2); flex-wrap:wrap;">' +
+            '<div class="d-flex flex-wrap" style="gap:var(--sp-2);">' +
               '<button type="button" class="btn btn--sm ' + (focusOn ? "btn--primary" : "btn--secondary") + '" data-crb-focus="1" aria-pressed="' + (focusOn ? "true" : "false") + '">' +
                 (focusOn ? "Chế độ tập trung: Bật" : "Bật chế độ tập trung") +
               "</button>" +
@@ -2479,11 +2539,21 @@
       var focusBtn = banner.querySelector("[data-crb-focus]");
       if (focusBtn) {
         focusBtn.addEventListener("click", function () {
+          var nextFocus = !focusOn;
           if (D && typeof D.setStationFocusMode === "function") {
-            D.setStationFocusMode(!focusOn);
+            D.setStationFocusMode(nextFocus);
             if (oceanMapCtrl && typeof oceanMapCtrl.setFocusMode === "function") {
-              oceanMapCtrl.setFocusMode(!focusOn);
+              oceanMapCtrl.setFocusMode(nextFocus);
             }
+          }
+          if (S) {
+            S.toast(
+              nextFocus ? "Đã bật chế độ tập trung" : "Đã tắt chế độ tập trung",
+              nextFocus
+                ? "Chỉ làm nổi bật các trạm thuộc lộ trình cá nhân của bạn."
+                : "Hiển thị đầy đủ toàn bộ các trạm trên bản đồ.",
+              "info"
+            );
           }
           renderDashboardViews(currentCurriculum);
         });
@@ -2522,7 +2592,7 @@
       var firstTitle = cleanLearnerText(hazeItems[0].lessonTitle || hazeItems[0].lessonId);
       banner.hidden = false;
       banner.innerHTML =
-        '<article class="card row" style="justify-content:space-between; align-items:center; gap:var(--sp-3); flex-wrap:wrap; border-color: rgba(245, 158, 11, 0.45);">' +
+        '<article class="card d-flex flex-row justify-content-between align-items-center flex-wrap p-3" style="gap:var(--sp-3); border-color: rgba(245, 158, 11, 0.45);">' +
           '<div class="stack" style="gap:3px; min-width:0; flex:1;">' +
             '<span class="badge badge--warning">' + (isOcean ? "SƯƠNG MÙ PHÙ SA • ĐẾN HẠN ÔN TẬP" : "KIẾN THỨC CẦN CỦNG CỐ") + "</span>" +
             '<p style="font-size:var(--fs-sm); font-weight:600; margin-top:2px;">Có ' + hazeItems.length + " bài học đã giảm độ ghi nhớ (ưu tiên: " + esc(firstTitle) + ")</p>" +
@@ -3329,7 +3399,7 @@
         ? window.THPLessonVisuals.formatInlineCode(data.touch)
         : esc(data.touch);
       touchCardEl.innerHTML =
-        '<div class="row" style="justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">' +
+        '<div class="d-flex justify-content-between align-items-center flex-wrap" style="gap:8px;">' +
           '<span class="badge badge--info">1. TÌNH HUỐNG MỞ ĐẦU</span>' +
           '<span class="text-muted" style="font-size:var(--fs-2xs);">Đọc nhanh tình huống trước khi vào nội dung chính</span>' +
         "</div>" +
@@ -3364,7 +3434,7 @@
           '<p class="alert__title">Chốt ý chính</p>' +
           '<p class="alert__text">' + esc(data.anchorSummary) + "</p>" +
         "</div>" +
-        '<div class="row" style="justify-content:space-between; align-items:center; gap:var(--sp-3); flex-wrap:wrap;">' +
+        '<div class="d-flex justify-content-between align-items-center flex-wrap" style="gap:var(--sp-3);">' +
           '<span class="text-secondary" style="font-size:var(--fs-xs);">' + esc(readyNote) + "</span>" +
           '<button type="button" class="btn btn--sm ' + (isDone ? "btn--secondary" : "btn--primary") + '" data-anchor-complete="1"' + (isDone ? " disabled" : "") + ">" +
             (isDone ? "Đã hoàn thành bài học" : "Chốt ý chính & Hoàn thành bài") +
@@ -4558,9 +4628,13 @@
       var q = (chSearch ? chSearch.value : "").trim().toLowerCase();
       var isOcean = getMode() === "ocean";
 
+      var activeLessonObj = allLessons.find(function (l) { return l.id === currentLessonId; });
+      var activeChId = activeLessonObj ? activeLessonObj.chapterId : "";
+
       dynamicChaptersWrap.innerHTML = allChapters.map(function (ch, idx) {
         var chId = ch.id || ("ch" + (idx + 1));
         var st = getChapterStatusSafe(chId);
+        var isAccessible = isChapterAccessibleInContext(chId, curriculum, activeChId);
         var ocean = OCEAN_META[chId] || OCEAN_META.ch1;
         var chLessons = allLessons.filter(function (l) { return l.chapterId === chId; });
         var chDone = chLessons.filter(function (l) { return done.indexOf(l.id) !== -1; }).length;
@@ -4579,10 +4653,10 @@
           ? (ch.title + " • " + ocean.range)
           : ch.title;
 
-        if (!st.unlocked) {
+        if (!isAccessible) {
           return (
             '<section class="chapter-card chapter-card--locked">' +
-              '<div class="row" style="justify-content:space-between; align-items:center; gap:var(--sp-3); flex-wrap:wrap;">' +
+              '<div class="d-flex justify-content-between align-items-center flex-wrap" style="gap:var(--sp-3);">' +
                 '<div class="stack" style="gap:4px;">' +
                   '<h2 class="chapter-card__title">' + esc(heading) + "</h2>" +
                   '<p class="chapter-card__desc">Chưa mở • Hoàn thành chương trước hoặc làm bài miễn trừ 3 phút (' + chLessons.length + " bài giảng).</p>" +
@@ -4611,7 +4685,7 @@
 
         return (
           '<section class="chapter-card">' +
-            '<div class="row" style="justify-content:space-between; align-items:center; gap:var(--sp-2); flex-wrap:wrap;">' +
+            '<div class="d-flex justify-content-between align-items-center flex-wrap" style="gap:var(--sp-2);">' +
               '<h2 class="chapter-card__title">' + esc(heading) + "</h2>" +
               (st.status === "exempted" ? '<span class="badge badge--teal">Miễn trừ</span>' : "") +
             "</div>" +
@@ -4667,14 +4741,15 @@
         allLessons = (data.lessons && data.lessons.length) ? data.lessons : S.load("lessons");
 
         if (!isSwitch) {
-          if (reqLessonId && allLessons.some(function (l) { return l.id === reqLessonId; })) {
-            currentLessonId = reqLessonId;
-          } else if (reqChapterId) {
-            var chFirst = allLessons.find(function (l) { return l.chapterId === reqChapterId; });
-            currentLessonId = chFirst ? chFirst.id : allLessons[0].id;
+          var resolvedByLesson = reqLessonId ? resolveChapterOrStationLessonId(reqLessonId, allLessons, curriculum) : null;
+          var resolvedByChapter = (!resolvedByLesson && reqChapterId) ? resolveChapterOrStationLessonId(reqChapterId, allLessons, curriculum) : null;
+          if (resolvedByLesson) {
+            currentLessonId = resolvedByLesson;
+          } else if (resolvedByChapter) {
+            currentLessonId = resolvedByChapter;
           } else {
             var ch1Lessons = allLessons.filter(function (l) { return l.chapterId === "ch1"; });
-            currentLessonId = ch1Lessons.length ? ch1Lessons[ch1Lessons.length - 1].id : allLessons[0].id;
+            currentLessonId = ch1Lessons.length ? ch1Lessons[ch1Lessons.length - 1].id : (allLessons[0] ? allLessons[0].id : null);
           }
         }
         renderLesson(currentLessonId, isSwitch, true);
@@ -4899,7 +4974,8 @@
     var S = window.THPStore;
     var params = new URLSearchParams(window.location.search);
     var reqPid = params.get("id") || "";
-    var reqCh = params.get("chapter") || "";
+    var reqCh = String(params.get("chapter") || "").toLowerCase().trim();
+    if (/^[1-5]$/.test(reqCh)) reqCh = "ch" + reqCh;
     var activePracticeId = reqPid;
     var mergedPractices = [];
     var stepChecks = [];
@@ -5265,9 +5341,23 @@
     }
 
     function selectPractice(pid) {
-      var found = (pid ? mergedPractices.find(function (p) { return p.id === pid; }) : null)
-        || (reqCh ? mergedPractices.find(function (p) { return p.chapterId === reqCh; }) : null)
-        || mergedPractices[0];
+      var found = (pid ? mergedPractices.find(function (p) { return p.id === pid; }) : null);
+      if (!found && reqCh) {
+        var chList = mergedPractices.filter(function (p) { return p.chapterId === reqCh; });
+        if (chList.length) {
+          var s = currentStudent();
+          var subs = S.load("submissions") || [];
+          var firstTodo = chList.find(function (p) {
+            return !subs.some(function (sub) {
+              return sub.practiceId === p.id && (!s || sub.studentId === s.id || sub.studentName === s.name) && (sub.status === "graded" || sub.status === "waiting");
+            });
+          });
+          found = firstTodo || chList[0];
+        }
+      }
+      if (!found) {
+        found = mergedPractices.find(function (p) { return p.id === "TH-W01"; }) || mergedPractices[0];
+      }
       if (!found) return;
       practice = found;
       activePracticeId = found.id;
@@ -5481,7 +5571,9 @@
     var rubricEl = document.getElementById("pdetail-rubric");
 
     var mergedPractices = [];
-    var activeChapterId = reqCh || "ch1";
+    var loadedCurriculumData = null;
+    var activeChapterId = String(reqCh || "ch1").toLowerCase().trim();
+    if (/^[1-5]$/.test(activeChapterId)) activeChapterId = "ch" + activeChapterId;
     var activePracticeId = reqPid || "";
 
     try {
@@ -5572,7 +5664,7 @@
     function getUnlockedChapters() {
       return ["ch1", "ch2", "ch3", "ch4", "ch5"].filter(function (cid) {
         var hasItems = mergedPractices.some(function (p) { return p.chapterId === cid; });
-        return hasItems && getChapterStatusSafe(cid).unlocked;
+        return hasItems && isChapterAccessibleInContext(cid, loadedCurriculumData, "");
       });
     }
 
@@ -5781,14 +5873,15 @@
           }
         });
 
+        loadedCurriculumData = data;
         mergedPractices = list;
         if (activePracticeId) {
           var matched = mergedPractices.find(function (p) { return p.id === activePracticeId; });
-          if (matched && getChapterStatusSafe(matched.chapterId).unlocked) {
+          if (matched && isChapterAccessibleInContext(matched.chapterId, loadedCurriculumData, "")) {
             activeChapterId = matched.chapterId;
           }
         }
-        if (!getChapterStatusSafe(activeChapterId).unlocked) {
+        if (!isChapterAccessibleInContext(activeChapterId, loadedCurriculumData, "")) {
           var unlocked = getUnlockedChapters();
           activeChapterId = unlocked[0] || "ch1";
         }
@@ -6264,6 +6357,16 @@
         }
       }
 
+      var reviewHref = activeQuizMeta.isFinal
+        ? "student-lesson-view.html#state-chapter-list"
+        : ("student-lesson-view.html?chapter=" + encodeURIComponent(chId));
+      document.querySelectorAll('#state-before a[href*="student-lesson-view"], #state-result a[href*="student-lesson-view"], .quiz-actions a[href*="student-lesson-view"]').forEach(function (lnk) {
+        lnk.setAttribute("href", reviewHref);
+        if (!activeQuizMeta.isFinal && lnk.closest("#state-result")) {
+          lnk.textContent = "Ôn lại bài Chương " + chNum;
+        }
+      });
+
       if (curriculum) {
         drawerCtrl.render(curriculum, { page: "quiz", chapterId: activeQuizMeta.isFinal ? "ch5" : chId });
       }
@@ -6567,7 +6670,7 @@
         var eyebrow = resState.querySelector(".page-head__eyebrow");
         var h1 = resState.querySelector(".page-title");
         var sub = resState.querySelector(".page-sub");
-        var cards = resState.querySelectorAll(".grid--3 .card");
+        var cards = resState.querySelectorAll(".quiz-result-grid .card, .grid--3 .card");
         var reviewPanel = resState.querySelector(".state-panel");
 
         if (eyebrow) eyebrow.textContent = "Kết quả kiểm tra • Lần " + String(attemptNo).padStart(2, "0");
@@ -6748,7 +6851,7 @@
       }
     });
 
-    var retryBtn = document.querySelector('#state-result a.btn--primary[href="#"]');
+    var retryBtn = document.querySelector('#state-result a.btn-primary[href="#"], #state-result a.btn--primary[href="#"]');
     if (retryBtn) {
       retryBtn.addEventListener("click", function (e) {
         e.preventDefault();

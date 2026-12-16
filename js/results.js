@@ -409,7 +409,9 @@
         statusLabel: att.passed ? "Đạt yêu cầu" : "Cần cải thiện",
         dateLabel: att.date || "Gần đây",
         actionLabel: att.passed ? "Xem bài giảng" : "Làm lại kiểm tra",
-        actionHref: att.passed ? "student-lesson-view.html" : quizHref,
+        actionHref: att.passed
+          ? (isFinal ? "student-lesson-view.html#state-chapter-list" : ("student-lesson-view.html?chapter=" + encodeURIComponent(chId)))
+          : quizHref,
         actionVariant: att.passed ? "secondary" : "primary",
         timestamp: att.timestamp || 0
       });
@@ -688,7 +690,7 @@
         var statusTxt = hasData ? (sk.correct + "/" + sk.total + " câu đúng (" + pctVal + "%)") : "Chưa có dữ liệu";
         return (
           '<div class="stack" style="gap:4px;">' +
-            '<div class="row" style="justify-content:space-between; gap:8px; font-size:var(--fs-xs);">' +
+            '<div class="d-flex justify-content-between" style="gap:8px; font-size:var(--fs-xs);">' +
               "<strong>" + esc(cleanLearnerText(sk.label)) + "</strong>" +
               '<span class="mono text-secondary">' + esc(statusTxt) + "</span>" +
             "</div>" +
@@ -699,7 +701,7 @@
 
       var diagnosticsHtml =
         '<section class="card stack" style="gap:var(--sp-3);" aria-label="Đánh giá mức hiểu bài và gợi ý luyện tập">' +
-          '<div class="row" style="justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">' +
+          '<div class="d-flex justify-content-between align-items-center flex-wrap" style="gap:8px;">' +
             '<strong style="font-size:var(--fs-base);">' + esc(cleanLearnerText(diag.selfAwarenessLabel)) + "</strong>" +
             (diag.totalSamples > 0
               ? '<span class="badge ' + (diag.calibrationBias === "balanced" ? "badge--success" : "badge--info") + '">' +
@@ -744,7 +746,7 @@
         "</div>";
 
       var chipsSummaryHtml =
-        '<div class="row" style="gap:8px; flex-wrap:wrap;">' +
+        '<div class="d-flex flex-wrap" style="gap:8px;">' +
           '<span class="editor-chip">Lượt kiểm tra nhanh: <strong>' + cs.total + "</strong></span>" +
           '<span class="editor-chip">Tỷ lệ chính xác: <strong>' + cs.accuracyPct + "%</strong></span>" +
           '<span class="editor-chip">Bài đã hoàn thành ôn: <strong>' + summary.beatsSummary.completedLessons + "</strong></span>" +
@@ -760,8 +762,8 @@
               var isHigh = !!m.isHighConfidenceError;
               return (
                 '<article class="mismatch-card' + (isHigh ? " mismatch-card--high" : "") + '">' +
-                  '<div class="row" style="justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">' +
-                    '<div class="row" style="gap:6px; align-items:center; flex-wrap:wrap;">' +
+                  '<div class="d-flex justify-content-between align-items-center flex-wrap" style="gap:8px;">' +
+                    '<div class="d-flex align-items-center flex-wrap" style="gap:6px;">' +
                       '<span class="badge ' + (isHigh ? "badge--error" : "badge--warning") + '">' +
                         (isHigh ? "Ưu tiên ôn lại • Tự tin " + m.confidence + "/5" : "Cần xem lại • Tự tin " + m.confidence + "/5") +
                       "</span>" +
@@ -775,8 +777,8 @@
                     '<div class="mismatch-diff__box"><span class="mono" style="color:var(--c-success);">ĐÁP ÁN ĐÚNG</span><p style="margin-top:2px;">' + esc(cleanLearnerText(m.actual || "—")) + "</p></div>" +
                   "</div>" +
                   (m.explain ? '<p class="text-secondary" style="font-size:var(--fs-xs);"><strong>Giải thích:</strong> ' + esc(cleanLearnerText(m.explain)) + "</p>" : "") +
-                  '<div class="row" style="justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-top:4px;">' +
-                    '<div class="row" style="gap:6px; flex:1; min-width:220px;">' +
+                  '<div class="d-flex justify-content-between align-items-center flex-wrap" style="gap:8px; margin-top:4px;">' +
+                    '<div class="d-flex" style="gap:6px; flex:1; min-width:220px;">' +
                       '<input type="text" class="field__input" style="height:34px; font-size:var(--fs-xs);" placeholder="Mình vừa nhầm ở điểm nào?" value="' + esc(m.selfExplanation || "") + '" data-mismatch-note="' + esc(m.id) + '">' +
                       '<button type="button" class="btn btn--secondary btn--sm" data-save-note="' + esc(m.id) + '">Lưu ghi chú</button>' +
                     "</div>" +
@@ -798,7 +800,7 @@
               return (
                 '<article class="breakpoint-card">' +
                   '<div class="breakpoint-card__head">' +
-                    '<div class="row" style="gap:8px; align-items:center; flex-wrap:wrap;">' +
+                    '<div class="d-flex align-items-center flex-wrap" style="gap:8px;">' +
                       '<span class="editor-chip mono">' + esc(bp.lessonId) + "</span>" +
                       '<strong style="font-size:var(--fs-sm);">' + esc(cleanLearnerText(bp.lessonTitle || bp.lessonId)) + "</strong>" +
                       '<span class="badge ' + (mastered ? "badge--success" : "badge--info") + '">' + (mastered ? "Đã nắm vững" : "Đã xem") + "</span>" +
@@ -905,7 +907,7 @@
               return (
                 '<article class="recall-card' + (isDueOrHaze ? " recall-card--due" : "") + '">' +
                   '<div class="stack" style="gap:4px; flex:1; min-width:220px;">' +
-                    '<div class="row" style="gap:6px; align-items:center; flex-wrap:wrap;">' +
+                    '<div class="d-flex align-items-center flex-wrap" style="gap:6px;">' +
                       '<span class="editor-chip mono">' + esc(item.lessonId) + "</span>" +
                       '<span class="badge ' + (item.priority === "high" ? "badge--error" : "badge--info") + '">' + esc(stageBadge) + "</span>" +
                       (item.hazeActive

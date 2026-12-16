@@ -754,11 +754,14 @@
     var existing = document.getElementById("thp-live-toast");
     if (existing) existing.remove();
     var el = document.createElement("div");
+    var isErr = variant === "error";
     el.id = "thp-live-toast";
     el.className = "toast toast--visible alert alert--" + (variant || "success");
-    el.setAttribute("role", "status");
+    el.setAttribute("role", isErr ? "alert" : "status");
+    el.setAttribute("aria-live", isErr ? "assertive" : "polite");
+    el.setAttribute("aria-atomic", "true");
     el.innerHTML =
-      '<div class="row" style="justify-content: space-between; width: 100%;">' +
+      '<div class="row" style="justify-content: space-between; align-items: center; width: 100%;">' +
         '<div>' +
           '<p class="alert__title">' + esc(title) + '</p>' +
           (desc ? '<p class="alert__desc">' + esc(desc) + '</p>' : "") +
@@ -772,6 +775,68 @@
     setTimeout(function () {
       if (el.parentNode) el.remove();
     }, 3600);
+  }
+
+  function sanitizeExportValue(val) {
+    if (Array.isArray(val)) return val.map(sanitizeExportValue);
+    if (val && typeof val === "object") {
+      var out = {};
+      Object.keys(val).forEach(function (k) {
+        if (/password/i.test(k)) return;
+        out[k] = sanitizeExportValue(val[k]);
+      });
+      return out;
+    }
+    return val;
+  }
+
+  function exportUserData() {
+    var data = {};
+    var keyCount = 0;
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (!k || k.indexOf("thp_") !== 0) continue;
+        var raw = localStorage.getItem(k);
+        try {
+          data[k] = sanitizeExportValue(JSON.parse(raw));
+        } catch (_e) {
+          data[k] = raw;
+        }
+        keyCount++;
+      }
+    } catch (_err) {}
+    return {
+      portal: "TinHocPortal (CSE122)",
+      exportedAt: new Date().toISOString(),
+      storageMode: "client-side localStorage",
+      totalKeys: keyCount,
+      data: data
+    };
+  }
+
+  function clearLocalUserData() {
+    var removed = 0;
+    try {
+      var keys = [];
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf("thp_") === 0) keys.push(k);
+      }
+      keys.forEach(function (k) {
+        localStorage.removeItem(k);
+        removed++;
+      });
+    } catch (_e) {}
+    try {
+      var sKeys = [];
+      for (var j = 0; j < sessionStorage.length; j++) {
+        var sk = sessionStorage.key(j);
+        if (sk && sk.indexOf("thp_") === 0) sKeys.push(sk);
+      }
+      sKeys.forEach(function (sk) { sessionStorage.removeItem(sk); });
+    } catch (_e2) {}
+    return removed;
   }
 
   function esc(str) {
@@ -901,6 +966,25 @@
         order: idx + 1,
         shortTitle: l.title,
         summary: l.shortDesc || ""
+      });
+    });
+    Object.keys(STATIC_CHAPTER_TOPICS).forEach(function (cid) {
+      (STATIC_CHAPTER_TOPICS[cid] || []).forEach(function (topic, idx) {
+        if (!lessons.some(function (l) { return l.id === topic.id; })) {
+          lessons.push({
+            id: topic.id,
+            chapterId: cid,
+            num: topic.num || String(idx + 1).padStart(2, "0"),
+            order: idx + 1,
+            title: topic.title,
+            shortTitle: topic.title,
+            duration: "10:00",
+            readingTime: "10 phút",
+            summary: topic.title,
+            shortDesc: topic.title,
+            status: "published"
+          });
+        }
       });
     });
     var practices = clone(DEFAULTS.practices);
@@ -1140,6 +1224,8 @@
     getCurriculumCache: getCurriculumCache,
     getCurriculumUrl: getCurriculumUrl,
     resolveRootPrefix: resolveRootPrefix,
+    exportUserData: exportUserData,
+    clearLocalUserData: clearLocalUserData,
     toast: toast,
     esc: esc
   };

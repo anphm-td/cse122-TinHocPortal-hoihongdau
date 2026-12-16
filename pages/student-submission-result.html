@@ -4,14 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kết quả bài nộp thực hành • TinHocPortal</title>
-  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-  <link rel="icon" href="../favicon.ico">
+  <link rel="icon" href="../assets/brand/favicons/favicon.ico" sizes="any">
+  <link rel="icon" href="../assets/brand/favicons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/brand/favicons/apple-touch-icon.png">
+  <link rel="manifest" href="../assets/brand/favicons/site.webmanifest">
+  <meta name="theme-color" content="#0B6E99">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css?v=20261215a">
-  <link rel="stylesheet" href="../css/responsive.css?v=20261215a">
-  <script src="../js/theme.js?v=20261215a"></script>
+  <link rel="stylesheet" href="../css/style.css?v=20261213-roboto">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../vendor/bootstrap/5.3.9/bootstrap.scoped.min.css">
+  <link rel="stylesheet" href="../css/bs-bridge.css?v=20261213-brand">
+  <script src="../js/theme.js"></script>
+  <script src="../vendor/bootstrap/5.3.9/bootstrap.bundle.min.js" defer></script>
   <script src="../js/icons.js" defer></script>
   <script src="../js/store.js" defer></script>
   <script src="../js/deep-cs.js" defer></script>
@@ -21,6 +27,7 @@
   <script src="../js/results.js?v=20261215a" defer></script>
 </head>
 <body data-role="student">
+  <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
 <!-- SHELL:student — sửa qua design/snippet-shells.html -->
 <div class="app-shell">
   <aside class="sidebar">
@@ -37,8 +44,8 @@
     <header class="topbar">
       <div class="topbar__brand">
         <a class="logo logo--sm" href="../index.html">
-          <span class="logo__mark">TH</span>
-          <span class="logo__name">TinHocPortal</span>
+          <img class="logo__img logo__img--dark" src="../assets/brand/logos/logo-horizontal-dark-mode-sm.png" alt="TinHocPortal" height="36">
+          <img class="logo__img logo__img--light" src="../assets/brand/logos/logo-horizontal-light-mode-sm.png" alt="TinHocPortal" height="36">
         </a>
       </div>
       <div class="topbar__context">
@@ -65,7 +72,7 @@
       </div>
     </header>
 
-    <main id="main" class="page-content">
+    <main id="main" class="page-content bs" tabindex="-1">
 
       <!-- D30 • Đã nộp và chờ chấm -->
       <div id="state-waiting" class="state">
@@ -84,8 +91,8 @@
             <p id="waiting-attachment" class="state-panel__note" hidden></p>
             <p class="state-panel__note">Bạn sẽ nhận thông báo khi có điểm hoặc yêu cầu sửa bài. Trong lúc chờ, hãy tiếp tục bài học khác.</p>
             <div class="state-panel__actions">
-              <a class="btn btn--secondary" href="student-my-assignments.html">Về bài tập của tôi</a>
-              <a class="btn btn--primary" href="student-lesson-view.html">Tiếp tục học</a>
+              <a class="btn btn-secondary" href="student-my-assignments.html">Về bài tập của tôi</a>
+              <a class="btn btn-primary" href="student-lesson-view.html">Tiếp tục học</a>
             </div>
           </section>
           <p><a id="waiting-back-link" class="text-secondary" href="#">← Về kết quả bài thực hành</a></p>
