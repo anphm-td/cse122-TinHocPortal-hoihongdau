@@ -10,6 +10,7 @@ Mục lục tổng hợp toàn bộ **tài liệu nghiên cứu** (gom gọn t�
 | :-: | :--- | :--- |
 | **A1** | [chuan-muc-thiet-ke-web-tinhocportal.md](./research/chuan-muc-thiet-ke-web-tinhocportal.md) | Bộ chuẩn mực thiết kế Web (`THP-STD-UIUX-001`): 6 định luật **Laws of UX**, chuẩn lưới/spacing/breakpoints, **WCAG 2.1/2.2 mức AA**, Core Web Vitals (LCP/INP/CLS), so sánh Design System, quy định pháp lý Việt Nam (**Luật 91/2025/QH15**, **NĐ 356/2025/NĐ-CP**, **NĐ 13/2023/NĐ-CP**, bản quyền OER/OSS) và bảng điểm Audit Scorecard 18 tiêu chí. |
 | **A2** | [nghien-cuu-dac-diem-web-ai-va-audit-tinhocportal.md](./research/nghien-cuu-dac-diem-web-ai-va-audit-tinhocportal.md) | Nghiên cứu nhận diện các đặc điểm "web AI tạo ra" (AI-slop UI), đối chiếu trực tiếp với các nền tảng EdTech thực tế (Udacity/Coursera/Khan Academy) và báo cáo kiểm toán giao diện cho TinHocPortal. |
+| **A3** | [nghien-cuu-sdk-sandbox-tinhocportal.md](./research/nghien-cuu-sdk-sandbox-tinhocportal.md) | Nghiên cứu bộ SDK nguồn mở giống ứng dụng thực tế (`THP-RES-SDK-001`: Univer Sheets, SuperDoc, PPTist, Driver.js, Xterm.js, CodeMirror 6, LogicFlow, Skulpt), kiến trúc `ISandboxAdapter` lazy-load tĩnh và bản đồ vị trí áp dụng cho 38 bài giảng & 24 bài thực hành. |
 
 ---
 

@@ -709,32 +709,169 @@
     });
   }
 
+  var paneState = {
+    host: null,
+    onCountChange: null
+  };
+
+  function notifyPaneCount() {
+    if (typeof paneState.onCountChange === "function") {
+      paneState.onCountChange(state.notes ? state.notes.length : 0);
+    }
+  }
+
+  function renderNotesPane() {
+    var host = paneState.host || document.getElementById("lesson-notes-host");
+    if (!host) return;
+    paneState.host = host;
+
+    if (!state.lessonId) {
+      host.innerHTML = '<div class="cr-notes-empty"><p style="margin:0;">Hãy mở một bài học để ghi chú.</p></div>';
+      notifyPaneCount();
+      return;
+    }
+
+    if (!state.notes.length) {
+      host.innerHTML =
+        '<div class="cr-notes-empty">' +
+          '<p style="margin:0;">Chưa có ghi chú nào cho <strong>' + esc(formatLessonLabel(state.lesson)) + "</strong>.</p>" +
+          '<button type="button" class="btn btn--primary btn--sm" data-pane-add-note>+ Tạo ghi chú đầu tiên</button>' +
+        "</div>";
+      var firstBtn = host.querySelector("[data-pane-add-note]");
+      if (firstBtn) firstBtn.addEventListener("click", createPaneNote);
+      notifyPaneCount();
+      return;
+    }
+
+    host.innerHTML = state.notes.map(function (n, idx) {
+      var titleVal = n.title || ("Ghi chú #" + (idx + 1));
+      var textVal = n.text || n.content || "";
+      return (
+        '<article class="cr-note-card" data-pane-note-id="' + esc(n.id) + '">' +
+          '<div class="cr-note-card__head">' +
+            '<input type="text" class="cr-note-card__title" data-pane-title value="' + esc(titleVal) + '" placeholder="Tiêu đề ghi chú..." aria-label="Tiêu đề ghi chú">' +
+            '<button type="button" class="cr-pane-icon-btn" data-pane-del title="Xóa ghi chú" aria-label="Xóa ghi chú">' +
+              ICONS.close +
+            "</button>" +
+          "</div>" +
+          '<textarea class="cr-note-card__body" data-pane-body placeholder="Nhập nội dung cần nhớ, công thức hoặc ý chính của bài..." aria-label="Nội dung ghi chú">' + esc(textVal) + "</textarea>" +
+          '<div class="cr-note-card__foot">' +
+            '<span>Tự động lưu theo bài học</span>' +
+            '<button type="button" class="btn btn--secondary btn--sm" style="height:26px;padding:0 8px;font-size:11.5px;" data-pane-pin>' +
+              (n.pinned ? "Đã ghim trên bài (Bỏ ghim)" : "Ghim lên bài đọc") +
+            "</button>" +
+          "</div>" +
+        "</article>"
+      );
+    }).join("");
+
+    Array.prototype.slice.call(host.querySelectorAll("[data-pane-note-id]")).forEach(function (card) {
+      var nid = card.getAttribute("data-pane-note-id");
+      var note = state.notes.find(function (x) { return String(x.id) === String(nid); });
+      if (!note) return;
+
+      var titleIn = card.querySelector("[data-pane-title]");
+      var bodyIn = card.querySelector("[data-pane-body]");
+      var delBtn = card.querySelector("[data-pane-del]");
+      var pinBtn = card.querySelector("[data-pane-pin]");
+
+      if (titleIn) {
+        titleIn.addEventListener("input", function () {
+          note.title = titleIn.value;
+          persistCurrent();
+          renderAllNotes();
+        });
+      }
+      if (bodyIn) {
+        bodyIn.addEventListener("input", function () {
+          note.text = bodyIn.value;
+          persistCurrent();
+          renderAllNotes();
+        });
+      }
+      if (pinBtn) {
+        pinBtn.addEventListener("click", function () {
+          note.pinned = !note.pinned;
+          if (note.pinned) {
+            note.minimized = false;
+            var scrollBox = document.querySelector(".cr-center__scroll");
+            note.pinY = scrollBox ? Math.max(24, scrollBox.scrollTop + 60) : Math.max(24, window.scrollY + 120);
+            note.pinX = 24;
+          }
+          persistCurrent();
+          renderAllNotes();
+          renderNotesPane();
+        });
+      }
+      if (delBtn) {
+        delBtn.addEventListener("click", function () {
+          state.notes = state.notes.filter(function (x) { return String(x.id) !== String(nid); });
+          persistCurrent();
+          updateFabBadge();
+          renderAllNotes();
+          renderNotesPane();
+        });
+      }
+    });
+
+    notifyPaneCount();
+  }
+
+  function createPaneNote() {
+    if (!state.lessonId) return;
+    var nextIdx = state.notes.length + 1;
+    var newNote = {
+      id: "n-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
+      title: "Ghi chú #" + nextIdx,
+      text: "",
+      color: COLORS[(nextIdx - 1) % COLORS.length].id,
+      fontSize: DEFAULT_FONT,
+      width: DEFAULT_W,
+      height: DEFAULT_H,
+      x: 40,
+      y: 110,
+      pinned: false,
+      minimized: true,
+      z: ++state.topZ
+    };
+    state.notes.unshift(newNote);
+    persistCurrent();
+    updateFabBadge();
+    renderNotesPane();
+    var host = paneState.host || document.getElementById("lesson-notes-host");
+    var firstBody = host && host.querySelector("[data-pane-body]");
+    if (firstBody) firstBody.focus();
+  }
+
   function renderAllNotes() {
     if (!els.floatingLayer || !els.pinnedLayer) return;
     els.floatingLayer.innerHTML = "";
     els.pinnedLayer.innerHTML = "";
     if (!state.lessonId) return;
 
+    // Chỉ hiển thị trên mặt bài đọc những tờ giấy đã được người dùng chủ động bấm "Ghim lên bài đọc"
     state.notes.forEach(function (note) {
-      var node = buildNoteElement(note);
       if (note.pinned) {
+        var node = buildNoteElement(note);
         els.pinnedLayer.appendChild(node);
-      } else {
-        els.floatingLayer.appendChild(node);
       }
     });
   }
 
-  function sync(lesson) {
+  function sync(lesson, opts) {
     ensureLayers();
+    if (opts && opts.onCountChange) {
+      paneState.onCountChange = opts.onCountChange;
+    }
+    if (els.fab) els.fab.hidden = true;
     if (!lesson || !lesson.id) {
       state.active = false;
       state.lesson = null;
       state.lessonId = "";
-      if (els.fab) els.fab.hidden = true;
       if (els.floatingLayer) els.floatingLayer.innerHTML = "";
       if (els.pinnedLayer) els.pinnedLayer.innerHTML = "";
       if (els.toast) els.toast.hidden = true;
+      renderNotesPane();
       return;
     }
 
@@ -744,14 +881,14 @@
     state.fabPos = loadFabPos();
     state.topZ = state.notes.reduce(function (m, n) { return Math.max(m, n.z || 82); }, 82);
 
-    applyFabPosition();
-    updateFabBadge();
     renderAllNotes();
-    updateVisibilityForHash();
+    renderNotesPane();
   }
 
   var api = {
-    sync: sync
+    sync: sync,
+    addNote: createPaneNote,
+    renderPane: renderNotesPane
   };
   global.THPCh1Notes = api;
   global.THPLessonNotes = api;

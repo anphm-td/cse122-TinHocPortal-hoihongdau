@@ -3325,10 +3325,52 @@
     return type;
   }
 
+  function runWithShell(onReady, onFallback) {
+    if (global.THPSandboxShell) {
+      return onReady(global.THPSandboxShell);
+    }
+    if (global.location && global.location.protocol === "file:") {
+      return onFallback();
+    }
+    var settled = false;
+    function handleReady() {
+      if (settled) return;
+      settled = true;
+      global.removeEventListener("thp:sandbox-shell-ready", handleReady);
+      if (global.THPSandboxShell) onReady(global.THPSandboxShell);
+      else onFallback();
+    }
+    global.addEventListener("thp:sandbox-shell-ready", handleReady);
+    setTimeout(function () {
+      if (settled) return;
+      settled = true;
+      global.removeEventListener("thp:sandbox-shell-ready", handleReady);
+      if (global.THPSandboxShell) onReady(global.THPSandboxShell);
+      else onFallback();
+    }, 1500);
+    return null;
+  }
+
+  function smartMountLesson(container, lesson, opts) {
+    return runWithShell(
+      function (shell) { return shell.mountLessonDock(container, lesson, opts); },
+      function () { return mount(container, lesson, opts); }
+    );
+  }
+
+  function smartMountPracticeWorkspace(container, practice, opts) {
+    return runWithShell(
+      function (shell) { return shell.mountPracticeWorkspace(container, practice, opts); },
+      function () { return mountPracticeWorkspace(container, practice, opts); }
+    );
+  }
+
   global.THPPracticeSandboxes = {
     resolveSandboxType: resolveSandboxType,
     resolvePracticeType: resolvePracticeType,
-    mount: mount,
-    mountPracticeWorkspace: mountPracticeWorkspace
+    mount: smartMountLesson,
+    mountPracticeWorkspace: smartMountPracticeWorkspace,
+    _legacyMount: mount,
+    _legacyMountPracticeWorkspace: mountPracticeWorkspace
   };
 })(window);

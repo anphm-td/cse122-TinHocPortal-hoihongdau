@@ -3017,58 +3017,250 @@
         b.classList.toggle("is-active", b.getAttribute("data-studio-view") === next);
       });
     }
-    function setMobileStudioTab(tab) {
-      if (!studioEl) return;
-      var next = tab === "practice" ? "practice" : "reader";
-      studioEl.setAttribute("data-mobile-tab", next);
-      studioEl.querySelectorAll("[data-mobile-tab-btn]").forEach(function (b) {
-        var on = b.getAttribute("data-mobile-tab-btn") === next;
-        b.classList.toggle("is-active", on);
-        b.setAttribute("aria-selected", on ? "true" : "false");
-      });
-    }
-    function setDockTab(tab) {
-      if (!sandboxDockEl) return;
-      var next = tab === "labs" ? "labs" : "sandbox";
-      sandboxDockEl.querySelectorAll("[data-dock-tab]").forEach(function (b) {
-        var on = b.getAttribute("data-dock-tab") === next;
-        b.classList.toggle("is-active", on);
-        b.setAttribute("aria-selected", on ? "true" : "false");
-      });
-      sandboxDockEl.querySelectorAll("[data-dock-panel]").forEach(function (p) {
-        p.hidden = p.getAttribute("data-dock-panel") !== next;
-      });
-    }
-    function focusPracticeDock() {
-      if (!studioEl) return;
-      if (window.innerWidth < 1100) {
-        setMobileStudioTab("practice");
-      } else if (studioEl.getAttribute("data-studio-layout") === "reader") {
-        setStudioLayout("split");
-      }
-      if (sandboxDockEl) {
-        sandboxDockEl.classList.remove("is-pulse");
-        void sandboxDockEl.offsetWidth;
-        sandboxDockEl.classList.add("is-pulse");
-        if (window.innerWidth < 1100) {
-          sandboxDockEl.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
+    var subbarLeftToggle = document.getElementById("cr-subbar-left-toggle");
+    var subbarTitleEl = document.getElementById("cr-subbar-title");
+    var centerScrollEl = document.querySelector(".cr-center__scroll");
+    var sandboxToggleBtn = document.getElementById("lesson-sandbox-toggle");
+    var sandboxCloseBtn = document.getElementById("lesson-sandbox-close");
+    var noteNewBtn = document.getElementById("cr-note-new-btn");
+    var railNotesBadge = document.getElementById("cr-rail-notes-badge");
+    var resourcesHostEl = document.getElementById("lesson-resources-host");
+    var dockHeadingEl = document.getElementById("lesson-dock-heading");
+    var dockFullPracticeLink = document.getElementById("lesson-dock-full-practice");
+    var simInlineEl = document.getElementById("lesson-sim-inline");
+    var currentLessonObj = null;
+    var sandboxMountedLessonId = null;
+    var activeRightTool = "sandbox"; // "sandbox" | "notes" | "resources"
+
+    function syncLeftToggleAria() {
+      var collapsed = document.body.classList.contains("cr-drawer-collapsed");
+      if (subbarLeftToggle) {
+        subbarLeftToggle.setAttribute("aria-expanded", collapsed ? "false" : "true");
+        subbarLeftToggle.classList.toggle("is-open", !collapsed);
       }
     }
 
-    if (studioEl) {
-      try {
-        var savedLayout = localStorage.getItem(STUDIO_LAYOUT_KEY);
-        if (savedLayout) setStudioLayout(savedLayout);
-      } catch (e) {}
-      studioEl.addEventListener("click", function (e) {
-        var vBtn = e.target.closest("[data-studio-view]");
-        if (vBtn) { setStudioLayout(vBtn.getAttribute("data-studio-view")); return; }
-        var mBtn = e.target.closest("[data-mobile-tab-btn]");
-        if (mBtn) { setMobileStudioTab(mBtn.getAttribute("data-mobile-tab-btn")); return; }
-        var dBtn = e.target.closest("[data-dock-tab]");
-        if (dBtn) { setDockTab(dBtn.getAttribute("data-dock-tab")); }
+    if (subbarLeftToggle) {
+      syncLeftToggleAria();
+      subbarLeftToggle.addEventListener("click", function () {
+        var topToggle = document.getElementById("cr-drawer-toggle");
+        if (topToggle) {
+          topToggle.click();
+        } else {
+          document.body.classList.toggle("cr-drawer-collapsed");
+        }
+        syncLeftToggleAria();
+        window.dispatchEvent(new Event("resize"));
       });
+    }
+    var topLogoToggle = document.getElementById("cr-drawer-toggle");
+    if (topLogoToggle) {
+      topLogoToggle.addEventListener("click", function () {
+        setTimeout(function () {
+          syncLeftToggleAria();
+          window.dispatchEvent(new Event("resize"));
+        }, 20);
+      });
+    }
+
+    function mountActiveLessonSandboxIfNeeded() {
+      if (!currentLessonObj || !sandboxHostEl) return;
+      if (sandboxMountedLessonId === currentLessonObj.id) return;
+      sandboxMountedLessonId = currentLessonObj.id;
+      if (window.THPPracticeSandboxes && typeof window.THPPracticeSandboxes.mount === "function") {
+        window.THPPracticeSandboxes.mount(sandboxHostEl, currentLessonObj, {
+          onProgress: function (done, total) {
+            activeActionState.sandboxDone = done;
+            activeActionState.sandboxTotal = total;
+            if (studioBadgeEl) {
+              studioBadgeEl.textContent = total > 0 ? (done + "/" + total) : "Đang mở";
+            }
+            renderReadReqBar(currentLessonObj);
+            evaluateReadingCompletion(currentLessonObj);
+          }
+        });
+      }
+    }
+
+    function getSandboxHeadingForLesson(lesson) {
+      if (!lesson) return "Sandbox Thực hành";
+      var sg = String(lesson.skillGroup || "").toLowerCase();
+      if (sg === "excel") return "Sandbox Excel";
+      if (sg === "word") return "Sandbox Word";
+      if (sg === "powerpoint") return "Sandbox PowerPoint";
+      if (sg === "ai") return "Sandbox AI Văn phòng";
+      return "Sandbox Thực hành";
+    }
+
+    function syncRightPaneUi(isOpen) {
+      if (!studioEl) return;
+      studioEl.setAttribute("data-right-tool", activeRightTool);
+      if (sandboxToggleBtn) {
+        sandboxToggleBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        sandboxToggleBtn.classList.toggle("is-open", isOpen);
+      }
+      studioEl.querySelectorAll("[data-rail-tool]").forEach(function (btn) {
+        var match = isOpen && btn.getAttribute("data-rail-tool") === activeRightTool;
+        btn.classList.toggle("is-active", match);
+        btn.setAttribute("aria-pressed", match ? "true" : "false");
+      });
+      studioEl.querySelectorAll("[data-right-panel]").forEach(function (panel) {
+        panel.hidden = panel.getAttribute("data-right-panel") !== activeRightTool;
+      });
+      if (dockHeadingEl) {
+        if (activeRightTool === "notes") dockHeadingEl.textContent = "Ghi chú bài học";
+        else if (activeRightTool === "resources") dockHeadingEl.textContent = "Tệp mẫu & Tài nguyên";
+        else dockHeadingEl.textContent = getSandboxHeadingForLesson(currentLessonObj);
+      }
+      if (noteNewBtn) {
+        noteNewBtn.hidden = activeRightTool !== "notes";
+      }
+      if (dockFullPracticeLink) {
+        var hasPrac = !!(currentLessonObj && currentLessonObj.practiceId);
+        dockFullPracticeLink.hidden = !(activeRightTool === "sandbox" && hasPrac);
+      }
+    }
+
+    function openRightPane(toolName) {
+      if (!studioEl || !currentLessonObj) return;
+      var lidLower = String(currentLessonObj.id || "").toLowerCase().trim();
+      var isPure = !currentLessonObj.practiceId && (lidLower === "ch2-01" || lidLower === "ch3-01" || lidLower === "ch4-01");
+      var requested = toolName || activeRightTool || "sandbox";
+      if (isPure && requested === "sandbox") requested = "notes";
+      activeRightTool = requested;
+
+      setStudioLayout("split");
+      syncRightPaneUi(true);
+      if (activeRightTool === "sandbox") {
+        mountActiveLessonSandboxIfNeeded();
+      } else if (activeRightTool === "notes" && window.THPCh1Notes && typeof window.THPCh1Notes.renderPane === "function") {
+        window.THPCh1Notes.renderPane();
+      }
+      window.dispatchEvent(new Event("resize"));
+    }
+
+    function closeRightPane() {
+      if (!studioEl) return;
+      setStudioLayout("reader");
+      syncRightPaneUi(false);
+      window.dispatchEvent(new Event("resize"));
+    }
+
+    function openLessonSandbox() {
+      openRightPane("sandbox");
+    }
+
+    function closeLessonSandbox() {
+      closeRightPane();
+    }
+
+    function setMobileStudioTab(tab) {
+      if (tab === "practice") openRightPane("sandbox");
+      else closeRightPane();
+    }
+    function setDockTab() {}
+    function focusPracticeDock() {
+      openRightPane("sandbox");
+      if (sandboxDockEl && window.innerWidth <= 1024) {
+        sandboxDockEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    if (sandboxToggleBtn) {
+      sandboxToggleBtn.addEventListener("click", function () {
+        var isOpen = studioEl && studioEl.getAttribute("data-studio-layout") === "split";
+        if (isOpen) closeRightPane();
+        else openRightPane(activeRightTool);
+      });
+    }
+    if (sandboxCloseBtn) {
+      sandboxCloseBtn.addEventListener("click", function () {
+        closeRightPane();
+      });
+    }
+    if (noteNewBtn) {
+      noteNewBtn.addEventListener("click", function () {
+        if (window.THPCh1Notes && typeof window.THPCh1Notes.addNote === "function") {
+          window.THPCh1Notes.addNote();
+        }
+      });
+    }
+
+    if (studioEl) {
+      studioEl.addEventListener("click", function (e) {
+        var railBtn = e.target.closest("[data-rail-tool]");
+        if (railBtn) {
+          var tool = railBtn.getAttribute("data-rail-tool");
+          var isOpen = studioEl.getAttribute("data-studio-layout") === "split";
+          if (isOpen && activeRightTool === tool) {
+            closeRightPane();
+          } else {
+            openRightPane(tool);
+          }
+          return;
+        }
+        var tryBtn = e.target.closest("[data-open-sandbox-inline]");
+        if (tryBtn) { openRightPane("sandbox"); }
+      });
+    }
+
+    function renderLessonResources(lesson) {
+      if (!resourcesHostEl || !lesson) return;
+      var pid = String(lesson.practiceId || "").toUpperCase();
+      var chId = lesson.chapterId || "ch1";
+      var quizHref = "student-quiz.html?quiz=quiz-" + encodeURIComponent(chId);
+      var pracHtml = pid
+        ? '<div class="cr-res-box">' +
+            '<h4>Phòng thực hành chấm điểm (' + esc(pid) + ")</h4>" +
+            '<p>Hoàn thành bài thực hành đầy đủ có kiểm tra từng bước, xuất tệp thật và nộp bài lấy điểm.</p>' +
+            '<div><a class="btn btn--primary btn--sm" href="student-practice-do.html?id=' + encodeURIComponent(pid) + '">Mở bài thực hành ' + esc(pid) + " →</a></div>" +
+          "</div>"
+        : "";
+      var quizHtml =
+        '<div class="cr-res-box">' +
+          "<h4>Kiểm tra trắc nghiệm cuối chương</h4>" +
+          "<p>Ôn tập và tự đánh giá mức độ nắm vững kiến thức của chương học hiện tại.</p>" +
+          '<div><a class="btn btn--secondary btn--sm" href="' + quizHref + '">Mở bài kiểm tra chương →</a></div>' +
+        "</div>";
+
+      resourcesHostEl.innerHTML =
+        pracHtml +
+        '<div class="cr-res-box" data-res-samples-slot>' +
+          "<h4>Tệp dữ liệu mẫu đính kèm</h4>" +
+          "<p>Đang kiểm tra tệp mẫu của bài học...</p>" +
+        "</div>" +
+        quizHtml;
+
+      var slot = resourcesHostEl.querySelector("[data-res-samples-slot]");
+      if (!pid) {
+        if (slot) slot.innerHTML = "<h4>Tệp dữ liệu mẫu</h4><p>Bài học lý thuyết này không yêu cầu tệp dữ liệu đính kèm.</p>";
+        return;
+      }
+      loadSamplesManifest().then(function (manifest) {
+        if (!slot || !currentLessonObj || currentLessonObj.id !== lesson.id) return;
+        var items = (manifest && Array.isArray(manifest[pid])) ? manifest[pid] : [];
+        if (!items.length) {
+          slot.innerHTML = "<h4>Tệp dữ liệu mẫu</h4><p>Dữ liệu mẫu đã được tích hợp trực tiếp sẵn trong Sandbox.</p>";
+          return;
+        }
+        slot.innerHTML =
+          "<h4>Tệp dữ liệu mẫu (" + items.length + ")</h4>" +
+          renderSampleLinksHtml(items);
+      });
+    }
+
+    function syncPureTheorySandboxButtons(isPureTheory) {
+      if (!isPureTheory) return;
+      if (readingCard) {
+        readingCard.querySelectorAll(".lesson-step-try, [data-focus-sandbox]").forEach(function (el) {
+          el.hidden = true;
+        });
+      }
+      if (overviewCardEl) {
+        overviewCardEl.querySelectorAll("[data-focus-sandbox], .lesson-overview__cta").forEach(function (el) {
+          el.hidden = true;
+        });
+      }
     }
 
     var playTimer = null;
@@ -3256,6 +3448,9 @@
       }, 1000);
     }
 
+    if (centerScrollEl) {
+      centerScrollEl.addEventListener("scroll", updateScrollProgressForCurrent, { passive: true });
+    }
     window.addEventListener("scroll", updateScrollProgressForCurrent, { passive: true });
     window.addEventListener("resize", updateScrollProgressForCurrent, { passive: true });
     window.addEventListener("beforeunload", saveReadProgressMap);
@@ -4486,6 +4681,7 @@
             var stepCtrl = window.THPLessonVisuals.enhanceLesson(readingCard, overviewCardEl, lesson, {
               onSelectLesson: function (targetLid) {
                 renderLesson(targetLid, false);
+                if (centerScrollEl) centerScrollEl.scrollTo({ top: 0, behavior: "smooth" });
                 window.scrollTo({ top: 0, behavior: "smooth" });
               },
               onFocusSandbox: function () {
@@ -4512,19 +4708,33 @@
         }
       }
 
-      if (sandboxHostEl && window.THPPracticeSandboxes && typeof window.THPPracticeSandboxes.mount === "function") {
-        window.THPPracticeSandboxes.mount(sandboxHostEl, lesson, {
-          onProgress: function (done, total) {
-            activeActionState.sandboxDone = done;
-            activeActionState.sandboxTotal = total;
-            if (studioBadgeEl) {
-              studioBadgeEl.textContent = total > 0 ? (done + "/" + total) : "Sống";
-            }
-            renderReadReqBar(lesson);
-            evaluateReadingCompletion(lesson);
-          }
-        });
+      currentLessonObj = lesson;
+      sandboxMountedLessonId = null;
+      if (sandboxHostEl) sandboxHostEl.innerHTML = "";
+      if (centerScrollEl) centerScrollEl.scrollTop = 0;
+
+      var lidLower = String(lesson.id || "").toLowerCase().trim();
+      var isPureTheory = !lesson.practiceId && (lidLower === "ch2-01" || lidLower === "ch3-01" || lidLower === "ch4-01");
+      if (subbarTitleEl) {
+        subbarTitleEl.textContent = lesson.title || "Bài giảng";
       }
+      var sandboxRailBtn = studioEl ? studioEl.querySelector('[data-rail-tool="sandbox"]') : null;
+      if (sandboxRailBtn) sandboxRailBtn.hidden = isPureTheory;
+      if (isPureTheory && activeRightTool === "sandbox") {
+        activeRightTool = "notes";
+      } else if (!isPureTheory && activeRightTool !== "notes" && activeRightTool !== "resources") {
+        activeRightTool = "sandbox";
+      }
+
+      if (dockFullPracticeLink) {
+        if (lesson.practiceId) {
+          dockFullPracticeLink.href = "student-practice-do.html?id=" + encodeURIComponent(lesson.practiceId);
+          dockFullPracticeLink.textContent = "Bài thực hành " + lesson.practiceId + " →";
+        }
+      }
+      closeRightPane();
+      syncPureTheorySandboxButtons(isPureTheory);
+      renderLessonResources(lesson);
 
       var chListSub = document.getElementById("chapter-list-sub");
       if (chListSub) {
@@ -4533,19 +4743,26 @@
 
       renderTouchCard(lesson);
       if (window.THPCh1Notes && typeof window.THPCh1Notes.sync === "function") {
-        window.THPCh1Notes.sync(lesson, { readingCard: readingCard });
+        window.THPCh1Notes.sync(lesson, {
+          readingCard: readingCard,
+          onCountChange: function (cnt) {
+            if (railNotesBadge) {
+              railNotesBadge.hidden = !(cnt > 0);
+              railNotesBadge.textContent = String(cnt);
+            }
+          }
+        });
       }
       renderBeatStrip(lesson);
       renderDepthTicker(lesson);
       mountInteractiveLab(lesson);
 
-      /* Cập nhật đếm số mô phỏng/lab ở Tab 2 của Cột phải */
+      /* Hiện Mô phỏng & Trực quan hóa ngay bên dưới bài đọc (trước Chốt ý chính) */
       var widgetCnt = widgetsDockEl ? widgetsDockEl.children.length : 0;
       var hasLab = !!(labMount && !labMount.hidden);
       var totalSim = widgetCnt + (hasLab ? 1 : 0);
-      if (dockLabCountEl) dockLabCountEl.textContent = String(totalSim);
-      setDockTab("sandbox");
-      setMobileStudioTab("reader");
+      if (dockLabCountEl) dockLabCountEl.textContent = totalSim + " mô phỏng";
+      if (simInlineEl) simInlineEl.hidden = totalSim === 0;
 
       renderSocraticDrawer(lesson);
       renderInlineCheck(lesson);
@@ -4590,6 +4807,7 @@
         if (targetId) {
           e.preventDefault();
           renderLesson(targetId, false);
+          if (centerScrollEl) centerScrollEl.scrollTo({ top: 0, behavior: "smooth" });
           window.scrollTo({ top: 0, behavior: "smooth" });
         } else if (targetHref) {
           e.preventDefault();
@@ -5144,6 +5362,8 @@
 
     function mountInteractiveLabForPractice() {
       if (!practiceLabMount || !practice) return;
+      var existingToggle = document.getElementById("practice-lab-toggle-bar");
+      if (existingToggle) existingToggle.remove();
       if (!window.THPLabs || typeof window.THPLabs.mount !== "function") {
         practiceLabMount.hidden = true;
         practiceLabMount.innerHTML = "";
@@ -5158,17 +5378,42 @@
         practiceLabMount.innerHTML = "";
         return;
       }
-      practiceLabMount.hidden = false;
+      practiceLabMount.hidden = true;
       practiceLabMount.innerHTML = "";
-      try {
-        window.THPLabs.mount(practiceLabMount, {
-          lessonId: pracLid,
-          chapterId: practice.chapterId,
-          mode: getMode()
+
+      var toggleBar = document.createElement("div");
+      toggleBar.id = "practice-lab-toggle-bar";
+      toggleBar.className = "thp-lab-collapse-bar";
+      toggleBar.innerHTML =
+        '<div class="thp-lab-collapse-bar__meta">' +
+          '<span class="thp-lab-collapse-bar__title">Mô phỏng lý thuyết bổ trợ</span>' +
+          '<span class="thp-lab-collapse-bar__sub">Mở lại mô phỏng khái niệm của bài giảng liên quan nếu bạn muốn ôn nhanh.</span>' +
+        "</div>" +
+        '<button type="button" class="btn btn--secondary btn--sm" data-toggle-extra-lab aria-expanded="false">Xem mô phỏng</button>';
+      practiceLabMount.parentNode.insertBefore(toggleBar, practiceLabMount);
+
+      var mountedOnce = false;
+      var tBtn = toggleBar.querySelector("[data-toggle-extra-lab]");
+      if (tBtn) {
+        tBtn.addEventListener("click", function () {
+          var isOpen = !practiceLabMount.hidden;
+          if (!isOpen && !mountedOnce) {
+            mountedOnce = true;
+            try {
+              window.THPLabs.mount(practiceLabMount, {
+                lessonId: pracLid,
+                chapterId: practice.chapterId,
+                mode: getMode()
+              });
+            } catch (err) {
+              practiceLabMount.hidden = true;
+              return;
+            }
+          }
+          practiceLabMount.hidden = isOpen;
+          tBtn.setAttribute("aria-expanded", isOpen ? "false" : "true");
+          tBtn.textContent = isOpen ? "Xem mô phỏng" : "Ẩn mô phỏng";
         });
-      } catch (err) {
-        practiceLabMount.hidden = true;
-        practiceLabMount.innerHTML = "";
       }
     }
 
@@ -5402,6 +5647,9 @@
         var msBtn = sandboxMount.querySelector('[data-ws-ms="' + i + '"]');
         if (msBtn) msBtn.click();
         sandboxMount.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+      if (window.THPSandboxShell && typeof window.THPSandboxShell.focusPracticeStep === "function") {
+        window.THPSandboxShell.focusPracticeStep(i);
       }
       if (!stepChecks[i]) {
         S.toast("Hướng dẫn bước " + (i + 1), "Hãy thực hiện thao tác trên Sandbox bên trái để mở khóa bước này.", "info");

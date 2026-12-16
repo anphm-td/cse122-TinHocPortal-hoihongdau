@@ -1,0 +1,272 @@
+{
+  "schemaVersion": "1.0.0",
+  "exportedAt": "2026-12-16T19:44:00+07:00",
+  "project": {
+    "name": "TinHocPortal (CSE122 — Tin học đại cương)",
+    "repository": "anphm-td/cse122-TinHocPortal-hoihongdau",
+    "activeBranch": "dev",
+    "latestCommitOnDev": "a851e51",
+    "workingTreeNote": "Phase 0 + Phase 1A + Udacity 4-column classroom redesign + Anti-AI-Slop polish are implemented and verified in the working tree on branch dev (not yet committed).",
+    "hostingTarget": "GitHub Pages (100% static HTML/CSS/JS, 0đ, no external CDN dependency)",
+    "buildToolchain": {
+      "directory": "sandbox-builder/",
+      "nodeVersion": "v24.17.0",
+      "bundler": "Vite 6.4.6",
+      "outputDirectory": "assets/sandboxes/",
+      "buildCommand": "cd sandbox-builder && npm run build"
+    },
+    "referenceDocs": [
+      "docs/research/nghien-cuu-sdk-sandbox-tinhocportal.md",
+      "docs/research/nghien-cuu-dac-diem-web-ai-va-audit-tinhocportal.md",
+      "docs/research/chuan-muc-thiet-ke-web-tinhocportal.md",
+      "THIRD_PARTY_LICENSES.md"
+    ]
+  },
+  "lockedDesignDecisions": {
+    "infrastructure": "Static GitHub Pages with lightweight local Vite build outputting lazy-loaded ES chunks into assets/sandboxes/ (zero external CDN). Built on ISandboxAdapter contract so an OnlyOfficeBackendAdapter (Docker VPS) can be swapped in later without changing lesson configs or grading rules.",
+    "licensePolicy": "Local bundles; accepts MIT, Apache-2.0, BSD-3, GPLv3, and AGPL-3.0 (e.g. SuperDoc, PPTist) to maximize real MS Office fidelity; all licenses tracked in THIRD_PARTY_LICENSES.md.",
+    "sdkStrategyChapter1": "Best-of-Breed per application (Univer Sheets for Excel, SuperDoc for Word, PPTist/Konva for PowerPoint, Side-by-side Copilot Drawer for Office+AI).",
+    "sdkStrategyChapters2To5": "Dedicated real-app SDKs (Xterm.js, CodeMirror 6, LogicFlow, OTPAuth + zxcvbn-ts, Skulpt Python runner) while preserving all 38 conceptual widgets (js/ch1-widgets.js, ch23-widgets.js, ch45-widgets.js) and 12 visual labs (js/labs.js).",
+    "guidedUx": "Two modes via Driver.js v1: Chế độ Học (spotlight exact button + auto-advance on step verification) and Chế độ Tự làm (spotlight off, auto-grading stays active), plus Fullscreen mode (Esc to exit).",
+    "fileIo": "Auto-load sample datasets from assets/samples/ when opening a practice; support client-side Import and Export of real .xlsx, .docx, .pptx, .pdf files.",
+    "lessonPageLayout": {
+      "style": "Udacity 4-column viewport-locked Classroom layout (Left Syllabus | Center Reader with 44px subheader & 50px bottom footer | Right Utility Pane | Far-Right 48px Vertical Icon Rail).",
+      "defaultState": "Right Utility Pane collapsed by default (0 KB heavy SDK loaded until opened). Opens on click of subheader right toggle, far-right rail icon, or inline 'Thử ngay bên phải →' button.",
+      "rightRailTools": [
+        { "id": "sandbox", "label": "Sandbox thực hành", "hiddenOnLessons": ["ch2-01", "ch3-01", "ch4-01"] },
+        { "id": "notes", "label": "Ghi chú bài học (migrated from floating sn-fab)", "storageKeyPrefix": "thp-lesson-stickies-v1" },
+        { "id": "resources", "label": "Tệp mẫu & Tài nguyên (assets/samples/ + practice/quiz links)" }
+      ],
+      "conceptualSimulationsPlacement": "Inline below #lesson-reading-card (#lesson-sim-inline) before #lesson-anchor-card."
+    },
+    "antiAiSlopRules": [
+      "NO topbar Light/Dark theme toggle button (removed from all 9 student pages; kept only in pages/settings.html).",
+      "NO thick colored left-border accent bars (border-left: 3px/4px) — use uniform 1px solid var(--c-border) on all 4 sides.",
+      "NO glowing or bright pastel pill badges — use flat neutral labels with crisp 1px borders and WCAG AA contrast.",
+      "Solid opaque Driver.js popovers aligned to Brand Kit (#0B6E99) in both Dark and Light themes."
+    ]
+  },
+  "architecture": {
+    "adapterContract": {
+      "name": "ISandboxAdapter",
+      "methods": [
+        "mount(context) -> adapterInstance",
+        "importFile(file) -> Promise<void>",
+        "exportFile(format) -> Promise<string>",
+        "resetSample() -> Promise<void>",
+        "getGuideStepTarget(stepIndex, shellEl) -> { selector, title, description, side, align } | null",
+        "onResize() -> void",
+        "destroy() -> void"
+      ]
+    },
+    "cssStrategy": "Import SDK CSS with Vite '?inline' suffix and inject once via sandbox-builder/src/shell/style-injector.js (injectStyleOnce). Prevents relative-URL 404s across root, /pages/*.html, and GitHub Pages subpaths.",
+    "integrationEntryPoints": {
+      "shellBundle": "assets/sandboxes/shell.js (exposes window.THPSandboxShell, fires 'thp:sandbox-shell-ready')",
+      "adapterRegistry": "sandbox-builder/src/shell/practice-shell.js (resolveSdkAdapterKey & loadAdapterFactory)",
+      "legacyBridge": "js/practice-sandboxes.js (delegates mount & mountPracticeWorkspace to window.THPSandboxShell with safe file:// fallback)",
+      "viteChunks": "sandbox-builder/vite.config.js (manualChunks splits each heavy SDK into its own lazy-loaded chunk)"
+    },
+    "uiSurfaces": [
+      { "page": "pages/student-practice-do.html", "role": "Primary full-practice workspace (24 practices). Auto lazy-loads SDK adapter; redundant bottom #lesson-interactive-lab collapsed behind toggle bar." },
+      { "page": "pages/student-lesson-view.html", "role": "Udacity 4-column lesson view. Right pane lazy-loads real SDK when opened; Notes & Resources live on 48px far-right rail; conceptual widgets live inline below reading card." },
+      { "page": "pages/visitor-practice-preview.html", "role": "Trial preview with interactive 2-step Word Mail Merge + Driver.js spotlight (upgradeable to SuperDoc in Phase 1B)." }
+    ]
+  },
+  "completedWork": [
+    {
+      "id": "phase_0_foundation",
+      "title": "Phase 0 — Research Doc, Vite Builder, THPPracticeShell & Driver.js",
+      "status": "done",
+      "files": [
+        "docs/research/nghien-cuu-sdk-sandbox-tinhocportal.md",
+        "docs/README.md",
+        "THIRD_PARTY_LICENSES.md",
+        ".gitignore",
+        "sandbox-builder/package.json",
+        "sandbox-builder/vite.config.js",
+        "sandbox-builder/src/shell-entry.js",
+        "sandbox-builder/src/shell/practice-shell.js",
+        "sandbox-builder/src/shell/guide-driver.js",
+        "sandbox-builder/src/shell/sample-loader.js",
+        "sandbox-builder/src/shell/style-injector.js",
+        "sandbox-builder/src/shell/shell-styles.css"
+      ],
+      "bundleMetrics": {
+        "shellJs": "28.53 kB (9.09 kB gzip)",
+        "vendorDriver": "54.66 kB (17.26 kB gzip)"
+      }
+    },
+    {
+      "id": "phase_1a_excel",
+      "title": "Phase 1A — Real Excel Sandbox (Univer Sheets + SheetJS) for TH-E01..TH-E04",
+      "status": "done",
+      "practicesCovered": ["TH-E01", "TH-E02", "TH-E03", "TH-E04"],
+      "lessonsCovered": ["ch1-05", "ch1-06", "ch1-07", "ch1-10", "ch1-11"],
+      "files": [
+        "sandbox-builder/src/adapters/excel-univer.js",
+        "sandbox-builder/src/adapters/excel-templates.js",
+        "sandbox-builder/src/adapters/excel-xlsx-bridge.js",
+        "assets/sandboxes/shell.js",
+        "assets/sandboxes/chunks/*"
+      ],
+      "featuresImplemented": [
+        "Auto-loads real CSVs from assets/samples/TH-E01..E04*.csv into exact syllabus cell coordinates ($D$3:$F$3, G6:J17, L23:N27, DanhMuc_ChiNhanh!$A$2:$D$6, DuLieu_Ban/DuLieu_Sach/tblSanPham/TraCuu_Dong, Q1_Raw/Q2_Raw/KeHoach_Ngang)",
+        "Real Excel formula engine (ROUND, SUM, AVERAGE, MAX, MIN, IF, AND, COUNTIF, VLOOKUP, IFERROR, XLOOKUP, UNIQUE, FILTER) with live auto-grading",
+        "Client-side .xlsx/.csv Import & Export preserving formulas via SheetJS",
+        "Free Pivot Table Builder Drawer (TH-E02) & ERP Cleanup Helper (TH-E03) & Power Query Combine/Unpivot/Dashboard/Refresh All Drawer (TH-E04)"
+      ],
+      "bundleMetrics": {
+        "excelUniverAdapter": "37.47 kB (12.89 kB gzip, lazy-loaded)",
+        "vendorXlsx": "424.67 kB (141.75 kB gzip, lazy-loaded)",
+        "vendorUniver": "10.27 MB (2.62 MB gzip, lazy-loaded only on Excel)"
+      }
+    },
+    {
+      "id": "ui_merge_and_udacity_redesign",
+      "title": "Brand Kit UI Merge (main->dev) + Udacity 4-Column Classroom + Anti-AI-Slop Polish",
+      "status": "done",
+      "files": [
+        "pages/student-lesson-view.html",
+        "pages/student-practice-do.html",
+        "pages/visitor-practice-preview.html",
+        "pages/student-dashboard.html",
+        "pages/student-learning-results.html",
+        "pages/student-my-assignments.html",
+        "pages/student-practice-detail.html",
+        "pages/student-quiz-list.html",
+        "pages/student-quiz.html",
+        "pages/student-submission-result.html",
+        "css/style.css",
+        "js/app-student.js",
+        "js/practice-sandboxes.js",
+        "js/ch1-notes.js"
+      ],
+      "verifiedInBrowser": true,
+      "consoleErrors": 0,
+      "http4xx5xxErrors": 0
+    }
+  ],
+  "remainingPhases": [
+    {
+      "id": "phase_1b_word",
+      "priority": "P0 (Next immediate step)",
+      "title": "Phase 1B — Real Microsoft Word Sandbox (SuperDoc native .docx)",
+      "status": "pending",
+      "practices": ["TH-W01", "TH-W02", "TH-W03", "TH-W04", "TH-W05"],
+      "lessons": ["ch1-01", "ch1-02", "ch1-03", "ch1-04", "ch1-09"],
+      "alsoUpgrades": ["pages/visitor-practice-preview.html"],
+      "packagesToInstall": [
+        { "name": "superdoc", "license": "AGPL-3.0", "role": "Native client-side OOXML (.docx) editor with pagination, tables, Track Changes (suggesting mode), comments, and lossless .docx export" }
+      ],
+      "fallbackOption": "@hufe921/canvas-editor (MIT) + @hufe921/canvas-editor-plugin-docx if strict form/margin canvas control is preferred",
+      "sampleFiles": [
+        "assets/samples/TH-W04_DanhSach_SinhVien.csv",
+        "assets/samples/TH-W05_BaoCao_v1.txt",
+        "assets/samples/TH-W05_BaoCao_v2.txt"
+      ],
+      "tasks": [
+        "Install superdoc in sandbox-builder/ and add manualChunks rule 'vendor-superdoc' in vite.config.js.",
+        "Create starter .docx templates in assets/samples/ for TH-W01 (NĐ 30 administrative doc), TH-W02 (schedule table), TH-W03 (report with Headings/TOC), TH-W04 (Mail Merge invitation), TH-W05 (contract v1/v2 with Track Changes).",
+        "Create sandbox-builder/src/adapters/word-superdoc.js implementing ISandboxAdapter (mount, importFile .docx, exportFile .docx/PDF print, resetSample, getGuideStepTarget, auto-grading).",
+        "Add contextual helper bar actions: NĐ 30 Page Setup preset (TH-W01), Table Merge/Repeat Header check (TH-W02), Styles/TOC generator (TH-W03), Mail Merge CSV data-source preview & record switcher reading TH-W04_DanhSach_SinhVien.csv (TH-W04), Compare/Suggesting Track Changes toggle (TH-W05).",
+        "Register 'word-superdoc' in resolveSdkAdapterKey & loadAdapterFactory in sandbox-builder/src/shell/practice-shell.js and add LESSON_WORD_MICRO mapping.",
+        "Upgrade initVisitorPreview() in sandbox-builder/src/shell-entry.js to mount SuperDoc on visitor-practice-preview.html locked to steps 1–2 with Driver.js spotlight.",
+        "Build and browser-verify TH-W01..TH-W05, ch1-01..ch1-04/09 right-pane sandbox, and visitor-practice-preview.html."
+      ]
+    },
+    {
+      "id": "phase_1c_ppt_ai",
+      "priority": "P1",
+      "title": "Phase 1C — Real PowerPoint Sandbox (PPTist / Konva) & Office + AI Copilot Drawer",
+      "status": "pending",
+      "practices": ["TH-P01", "TH-AI01"],
+      "lessons": ["ch1-08", "ch1-12", "ch1-13"],
+      "packagesToInstall": [
+        { "name": "pptxgenjs", "license": "MIT", "role": "Client-side .pptx binary export" },
+        { "name": "konva", "license": "MIT", "role": "Lightweight drag/resize slide canvas for lesson right-pane & Slide Master demo" },
+        { "name": "PPTist (local static build in assets/sandboxes/pptist/)", "license": "AGPL-3.0", "role": "Full PowerPoint web editor embedded via local iframe + postMessage bridge for TH-P01" }
+      ],
+      "sampleFiles": [
+        "assets/samples/TH-AI01_NhanSu_CoPII.csv"
+      ],
+      "tasks": [
+        "Create sandbox-builder/src/adapters/slide-ppt.js supporting PPTist local iframe + postMessage bridge (full TH-P01: 16:9 Slide Master, Morph transition, Speaker Notes, .pptx export) and lightweight Konva Slide Master mode for compact lesson right-pane.",
+        "Create sandbox-builder/src/adapters/office-ai.js for TH-AI01 combining Univer Sheets (pre-loaded with TH-AI01_NhanSu_CoPII.csv) + side-by-side AI Copilot Drawer with mandatory Step 1 PII Redaction gate, CGSE prompt validator, and 5-column Human-in-the-Loop Verification Log.",
+        "Register both adapters in practice-shell.js, build, and browser-verify TH-P01, TH-AI01, ch1-08, ch1-12, ch1-13."
+      ]
+    },
+    {
+      "id": "phase_2_os_network",
+      "priority": "P1",
+      "title": "Phase 2 — Chapters 2 & 3 Real App Sandboxes (OS & Networking)",
+      "status": "pending",
+      "practices": ["TH-OS01", "TH-OS02", "TH-OS03", "TH-NET01", "TH-NET02", "TH-NET03", "TH-NET04"],
+      "lessons": ["ch2-02", "ch2-03", "ch2-04", "ch2-05", "ch2-06", "ch3-02", "ch3-03", "ch3-04", "ch3-05", "ch3-06", "ch3-07"],
+      "packagesToInstall": [
+        { "name": "@xterm/xterm", "license": "MIT", "role": "Real interactive terminal emulator for PowerShell/Bash CLI & Network diagnostics" },
+        { "name": "@xterm/addon-fit", "license": "MIT", "role": "Auto-resize terminal cols/rows on pane resize & fullscreen" },
+        { "name": "jszip", "license": "MIT", "role": "Real client-side .zip packaging & extraction verification for TH-OS02 & TH-OS03" },
+        { "name": "@codemirror/view + @codemirror/state + @codemirror/lang-json", "license": "MIT", "role": "HTTP Headers/Payload & code inspector for TH-NET02" }
+      ],
+      "tasks": [
+        "Create shared in-memory Virtual File System (sandbox-builder/src/adapters/shared-vfs.js) used by both File Explorer (TH-OS02) and Xterm.js CLI (TH-OS03).",
+        "Create terminal-xterm.js adapter for TH-OS03 (pwd, ls/dir, cd, mkdir, *.log wildcards, pipe |, > / >>, Compress-Archive .zip) and TH-NET01 (ipconfig /all, ping -n 10, nslookup, tracert -d 8.8.8.8, curl -I) with ANSI color, Tab-complete, and Up/Down history.",
+        "Create os-apps.js adapter for TH-OS01 (Windows 11 Task Manager with live CPU/RAM canvas chart, PID sort, End Task, GB vs GiB calculator) and TH-OS02 (File Explorer with File name extensions toggle catching .pdf.exe spoofs, kebab-case folder tree, JSZip export).",
+        "Create net-apps.js adapter for TH-NET02 (Chrome DevTools Network Panel + CodeMirror 6 catching 301/307 redirect, 200 OK, Disable Cache, TLS Certificate Viewer), TH-NET03 (Google Scholar operator validator site:/filetype:pdf + Cloud Drive sharing dialog), and TH-NET04 (BLUF Email Composer + Meeting Agenda + 3-column WIP-limited Kanban + Forms-to-Sheet builder).",
+        "Keep all existing visual labs in js/labs.js (Binary, Storage, Parity, URL/DNS, Cable Map, TCP/UDP) intact in #lesson-sim-inline."
+      ]
+    },
+    {
+      "id": "phase_3_security_algo",
+      "priority": "P2",
+      "title": "Phase 3 — Chapters 4 & 5 Real App Sandboxes (Security & Algorithms)",
+      "status": "pending",
+      "practices": ["TH-SEC01", "TH-SEC02", "TH-SEC03", "TH-ALG01", "TH-ALG02", "TH-ALG03"],
+      "lessons": ["ch4-02", "ch4-03", "ch4-04", "ch4-05", "ch4-06", "ch5-01", "ch5-02", "ch5-03", "ch5-04", "ch5-05", "ch5-06"],
+      "packagesToInstall": [
+        { "name": "otpauth", "license": "MIT", "role": "Real RFC-6238 6-digit 30s TOTP generator for TH-SEC01" },
+        { "name": "qrcode", "license": "MIT", "role": "Scannable QR code for Google Authenticator / Authy on student phones" },
+        { "name": "@zxcvbn-ts/core + @zxcvbn-ts/language-common", "license": "MIT", "role": "Real passphrase entropy strength scoring for TH-SEC01" },
+        { "name": "@logicflow/core + @logicflow/extension", "license": "Apache-2.0", "role": "Draw.io-style drag-and-drop flowchart editor (Oval, Parallelogram, Rectangle, Diamond) with graph-structure auto-grading for TH-ALG01" },
+        { "name": "@codemirror/lang-python", "license": "MIT", "role": "Python & pseudocode editor for TH-ALG01..03" },
+        { "name": "skulpt", "license": "MIT", "role": "Lightweight (~250 KB) client-side Python 3 interpreter (no COOP/COEP headers required on GitHub Pages) for Step 4 Python verification in TH-ALG01..03" }
+      ],
+      "sampleFiles": [
+        "assets/samples/TH-SEC02_Email_Mau.txt",
+        "assets/samples/TH-SEC03_NhanSu_AnDanh.csv"
+      ],
+      "tasks": [
+        "Create security-apps.js adapter for TH-SEC01 (Bitwarden-style Vault + zxcvbn-ts Passphrase checker + real scannable TOTP QR + Redact/Blur tool), TH-SEC02 (Phishing Webmail Inspector loading TH-SEC02_Email_Mau.txt + Backup 3-2-1 Planner), and TH-SEC03 (PII 4-tier Classifier + Web Crypto SHA-256 masking loading TH-SEC03_NhanSu_AnDanh.csv + 12-item Shadow AI checklist).",
+        "Create flowchart-logicflow.js adapter for TH-ALG01 (4 standard flowchart shapes, graph connectivity grading, SVG/PNG export, paired with IPO table + Skulpt sample check).",
+        "Create algo-python.js adapter for TH-ALG02 (CodeMirror 6 + Step-by-Step Trace Table Debugger + infinite-loop analysis + Skulpt Python runner) and TH-ALG03 (Selection Sort & Binary Search 6-case Normal/Boundary/Edge test runner catching left < right bug).",
+        "Keep existing visual labs in js/labs.js (Phishing, Crypto, ROV AI, Binary Search, Parsons, Edge Chamber) intact in #lesson-sim-inline."
+      ]
+    },
+    {
+      "id": "phase_4_future_backend",
+      "priority": "Optional / Future",
+      "title": "Phase 4 — Optional ONLYOFFICE Docker Backend & Supabase LMS",
+      "status": "deferred",
+      "tasks": [
+        "Implement OnlyOfficeBackendAdapter conforming to ISandboxAdapter to switch from client-side SDKs to self-hosted ONLYOFFICE Document Server when a VPS is provisioned.",
+        "Replace localStorage persistence in js/store.js (THPStore) with Supabase Auth + PostgreSQL + RLS for multi-device gradebook sync."
+      ]
+    }
+  ],
+  "handoffCommands": {
+    "installDependencies": "cd sandbox-builder; npm install",
+    "buildStaticChunks": "cd sandbox-builder; npm run build",
+    "runLocalPreviewServer": "python -m http.server 8788 --bind 127.0.0.1",
+    "verifyJsSyntax": "Get-ChildItem js/*.js | ForEach-Object { node --check $_.FullName }",
+    "previewUrls": [
+      "http://127.0.0.1:8788/pages/student-lesson-view.html?lesson=ch1-05",
+      "http://127.0.0.1:8788/pages/student-practice-do.html?id=TH-E01",
+      "http://127.0.0.1:8788/pages/student-practice-do.html?id=TH-E02",
+      "http://127.0.0.1:8788/pages/visitor-practice-preview.html"
+    ],
+    "demoStudentLogin": {
+      "email": "fullaccess@example.com",
+      "note": "Available as quick-fill button on pages/login.html"
+    }
+  }
+}
