@@ -68,9 +68,21 @@ const THPSandboxShell = {
 
     // Make the preview Word ribbon interactive for the 2 trial steps
     const ribbon = officeEl.querySelector(".office__ribbon");
-    const docBox = officeEl.querySelector(".office__doc");
+    const canvasBox = officeEl.querySelector(".office__canvas");
     const steps = panelEl.querySelectorAll(".pstep");
     const badge = panelEl.querySelector(".badge");
+
+    let previewCtrl = null;
+    if (canvasBox) {
+      import("./adapters/word-superdoc.js")
+        .then((mod) => mod.mountVisitorWordPreview(canvasBox))
+        .then((ctrl) => {
+          previewCtrl = ctrl;
+        })
+        .catch(() => {
+          // Keep static fallback HTML if offline/file://
+        });
+    }
 
     if (ribbon) {
       ribbon.removeAttribute("aria-hidden");
@@ -107,6 +119,7 @@ const THPSandboxShell = {
       step1Done = true;
       btn1.textContent = "✓ Đã bật Mail Merge (Letters)";
       btn1.disabled = true;
+      previewCtrl?.enableEditing?.();
       if (btn2) {
         btn2.disabled = false;
         btn2.classList.add("thp-shell__btn--primary");
@@ -115,7 +128,7 @@ const THPSandboxShell = {
       guide.highlightStep({
         selector: btn2,
         title: "Bước 2/2: Chọn danh sách người nhận",
-        description: "Nhấn vào “Select Recipients (CSV mẫu)” để nạp dữ liệu 10 sinh viên vào phôi thư mời.",
+        description: "Nhấn vào “Select Recipients (CSV mẫu)” để nạp dữ liệu 10 sinh viên vào phôi thư mời trên SuperDoc.",
         side: "bottom",
         align: "start"
       });
@@ -124,14 +137,30 @@ const THPSandboxShell = {
     btn2?.addEventListener("click", () => {
       if (!step1Done) return;
       step2Done = true;
-      btn2.textContent = "✓ Đã nối 10 sinh viên từ CSV";
+      const recs = previewCtrl?.records || [];
+      const first = recs[0] || {
+        Ho_Ten: "Trần Minh Khôi",
+        MSSV: "26100101",
+        Lop: "CNTT-K26A",
+        Phong_Thi: "P.A201",
+        Vi_Tri_Ghe: "A-01"
+      };
+      btn2.textContent = `✓ Đã nối ${recs.length || 10} sinh viên từ CSV`;
       btn2.disabled = true;
-      if (docBox) {
-        docBox.innerHTML = `
-          <h4>Thư mời họp lớp <span class="badge badge--success" style="font-size:11px;margin-left:6px;">Bản ghi 1/10</span></h4>
-          <p>Kính gửi: <strong>Nguyễn Minh An</strong><br>Lớp: <strong>CSE122.01</strong> • Phòng: <strong>P.304-B1</strong></p>
-          <p>Trân trọng mời bạn tham dự buổi họp lớp CSE122 vào lúc 19:00, thứ Sáu tuần này.</p>
-          <p>Trân trọng,<br>Ban cán sự lớp</p>
+
+      // Show a crisp connected-record strip right above the SuperDoc canvas
+      let strip = officeEl.querySelector("[data-vp-merged-strip]");
+      if (!strip && canvasBox) {
+        strip = document.createElement("div");
+        strip.setAttribute("data-vp-merged-strip", "");
+        strip.style.cssText =
+          "padding:8px 12px;background:#f8fafc;border-bottom:1px solid #cbd5e1;font-size:12.5px;color:#0f172a;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;";
+        canvasBox.parentElement?.insertBefore(strip, canvasBox);
+      }
+      if (strip) {
+        strip.innerHTML = `
+          <span><strong>Bản ghi 1/${recs.length || 10}:</strong> ${first.Ho_Ten} (${first.MSSV} • ${first.Lop})</span>
+          <span>Phòng <strong>${first.Phong_Thi}</strong> • Ghế <strong>${first.Vi_Tri_Ghe}</strong></span>
         `;
       }
       updatePreviewState();

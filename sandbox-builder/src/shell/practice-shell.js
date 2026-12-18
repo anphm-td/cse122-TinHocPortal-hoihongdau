@@ -64,6 +64,47 @@ const LESSON_EXCEL_MICRO = {
 };
 
 /**
+ * Micro-sandbox contextual metadata for Word lessons (Split-View Click-to-Launch).
+ */
+const LESSON_WORD_MICRO = {
+  "ch1-01": {
+    practiceId: "TH-W01",
+    eyebrow: "MICRO-SANDBOX • WORD THẬT (SUPERDOC .DOCX)",
+    title: "Thử tay chuẩn hóa văn bản hành chính NĐ 30/2020",
+    desc: "Mở trực tiếp bản thảo Thông báo NCKH (.docx) ngay trong bài giảng để thử định dạng khổ A4, lề 2-2-3-2, Quốc hiệu và Phiếu đăng ký.",
+    chips: ["SuperDoc .docx", "Chuẩn NĐ 30", "Xuất .docx"]
+  },
+  "ch1-02": {
+    practiceId: "TH-W02",
+    eyebrow: "MICRO-SANDBOX • WORD THẬT (SUPERDOC .DOCX)",
+    title: "Thử tay bảng biểu 12 ca & Repeat Header Rows",
+    desc: "Nạp sẵn 12 dòng dữ liệu lịch trực phòng máy để thực hành Convert Text to Table, gộp tiêu đề 2 tầng và lặp tiêu đề trang.",
+    chips: ["Bảng biểu 2 tầng", "Repeat Header", "Xuất .docx"]
+  },
+  "ch1-03": {
+    practiceId: "TH-W03",
+    eyebrow: "MICRO-SANDBOX • WORD THẬT (SUPERDOC .DOCX)",
+    title: "Thử tay Styles Heading 1–3, Section & Mục lục tự động",
+    desc: "Mở bản thảo Báo cáo Khoa học Sinh viên để áp Heading 1–3, phân tách Section i/ii vs 1/2/3 và sinh Mục lục 3 cấp.",
+    chips: ["Heading 1–3", "3 Section", "TOC tự động"]
+  },
+  "ch1-04": {
+    practiceId: "TH-W04",
+    eyebrow: "MICRO-SANDBOX • WORD THẬT (SUPERDOC .DOCX)",
+    title: "Thử tay Trộn thư (Mail Merge) từ nguồn CSV 10 SV",
+    desc: "Nạp sẵn phôi Thư mời (.docx) kết nối trực tiếp tệp TH-W04_DanhSach_SinhVien.csv để duyệt bản ghi và kiểm chứng Rules Anh/Chị.",
+    chips: ["Mail Merge CSV", "Rules Anh/Chị", "Duyệt 10 SV"]
+  },
+  "ch1-09": {
+    practiceId: "TH-W05",
+    eyebrow: "MICRO-SANDBOX • WORD THẬT (SUPERDOC .DOCX)",
+    title: "Thử tay So sánh v1/v2, Track Changes & Xuất PDF sạch",
+    desc: "Mở hợp đồng dịch vụ với chế độ Suggesting (Track Changes gốc OOXML) để truy vết 3 sửa đổi ngầm và làm sạch Metadata.",
+    chips: ["Compare v1/v2", "Track Changes", "PDF sạch"]
+  }
+};
+
+/**
  * Resolves which SDK adapter handles a practice.
  * Returns null if the practice currently falls back to legacy practice-sandboxes.js.
  */
@@ -71,6 +112,7 @@ export function resolveSdkAdapterKey(practice) {
   if (!practice) return null;
   const id = String(practice.id || "").trim().toUpperCase();
   if (/^TH-E0[1-4]$/.test(id)) return "excel-univer";
+  if (/^TH-W0[1-5]$/.test(id)) return "word-superdoc";
   return null;
 }
 
@@ -78,6 +120,10 @@ async function loadAdapterFactory(adapterKey) {
   if (adapterKey === "excel-univer") {
     const mod = await import("../adapters/excel-univer.js");
     return mod.createExcelUniverAdapter;
+  }
+  if (adapterKey === "word-superdoc") {
+    const mod = await import("../adapters/word-superdoc.js");
+    return mod.createWordSuperdocAdapter;
   }
   return null;
 }
@@ -100,13 +146,18 @@ export function createPracticeShell(container, practice, opts = {}) {
   let destroyed = false;
 
   const isExcel = adapterKey === "excel-univer";
-  const pillClass = isExcel ? "" : /^TH-W/i.test(practice?.id || "")
+  const isWord = adapterKey === "word-superdoc";
+  const pillClass = isExcel
+    ? ""
+    : isWord || /^TH-W/i.test(practice?.id || "")
     ? " thp-shell__app-pill--word"
     : /^TH-P/i.test(practice?.id || "")
     ? " thp-shell__app-pill--ppt"
     : "";
   const appLabel = isExcel
     ? "Microsoft Excel (Univer)"
+    : isWord
+    ? "Microsoft Word (SuperDoc)"
     : practice?.shortSoftware || "Sandbox Thực hành";
 
   container.innerHTML = `
@@ -129,6 +180,14 @@ export function createPracticeShell(container, practice, opts = {}) {
             <button type="button" class="thp-shell__btn" data-shell-import data-guide-id="import-file" title="Mở tệp Excel/CSV từ máy">Nhập tệp</button>
             <button type="button" class="thp-shell__btn" data-shell-export data-guide-id="export-file" title="Tải xuống tệp Excel .xlsx thật">Xuất .xlsx</button>
             <button type="button" class="thp-shell__btn" data-shell-reset title="Khôi phục dữ liệu mẫu ban đầu">Đặt lại</button>
+          `
+              : isWord
+              ? `
+            <input type="file" accept=".docx" hidden data-shell-import-input />
+            <button type="button" class="thp-shell__btn" data-shell-import data-guide-id="import-file" title="Mở tệp Word .docx từ máy">Nhập .docx</button>
+            <button type="button" class="thp-shell__btn" data-shell-export data-guide-id="export-file" title="Tải xuống tệp Word .docx thật">Xuất .docx</button>
+            <button type="button" class="thp-shell__btn" data-shell-export-pdf data-guide-id="export-pdf" title="In hoặc lưu thành tệp PDF">In / PDF</button>
+            <button type="button" class="thp-shell__btn" data-shell-reset title="Khôi phục văn bản mẫu ban đầu">Đặt lại</button>
           `
               : ""
           }
@@ -297,14 +356,26 @@ export function createPracticeShell(container, practice, opts = {}) {
 
   shellEl.querySelector("[data-shell-export]")?.addEventListener("click", async () => {
     if (!currentAdapter || typeof currentAdapter.exportFile !== "function") return;
+    const fmt = isWord ? "docx" : "xlsx";
+    const label = isWord ? "Word (.docx)" : "Excel (.xlsx)";
     try {
-      const fileName = await currentAdapter.exportFile("xlsx");
+      const fileName = await currentAdapter.exportFile(fmt);
       setStatusMessage(`Đã xuất tệp thật: ${fileName}`);
       if (window.THPStore?.toast) {
-        window.THPStore.toast("Đã xuất tệp Excel (.xlsx)", fileName, "success");
+        window.THPStore.toast(`Đã xuất tệp ${label}`, fileName, "success");
       }
     } catch (err) {
       setStatusMessage(`Lỗi xuất tệp: ${err.message || err}`);
+    }
+  });
+
+  shellEl.querySelector("[data-shell-export-pdf]")?.addEventListener("click", async () => {
+    if (!currentAdapter || typeof currentAdapter.exportFile !== "function") return;
+    try {
+      const fileName = await currentAdapter.exportFile("pdf");
+      setStatusMessage(`Đã mở hộp thoại In / Lưu PDF: ${fileName}`);
+    } catch (err) {
+      setStatusMessage(`Lỗi xuất PDF: ${err.message || err}`);
     }
   });
 
@@ -419,23 +490,31 @@ export function mountLessonSplitDock(container, lesson, opts = {}) {
   const lid = String(lesson?.id || "").toLowerCase().trim();
 
   // Pure-theory lessons have no practiceId -> signal caller to open Tab 2 directly
-  if (PURE_THEORY_LESSONS.has(lid) || (!lesson?.practiceId && !LESSON_EXCEL_MICRO[lid])) {
+  if (PURE_THEORY_LESSONS.has(lid) || (!lesson?.practiceId && !LESSON_EXCEL_MICRO[lid] && !LESSON_WORD_MICRO[lid])) {
     container.innerHTML = "";
     return { pureTheory: true, destroy() {} };
   }
 
   let activeShell = null;
   const excelMeta = LESSON_EXCEL_MICRO[lid];
+  const wordMeta = LESSON_WORD_MICRO[lid];
 
-  if (excelMeta) {
+  if (excelMeta || wordMeta) {
+    const meta = excelMeta || wordMeta;
+    const isWordMicro = Boolean(wordMeta);
     const microPractice = {
-      id: excelMeta.practiceId,
-      title: excelMeta.title,
-      shortSoftware: "Excel",
-      steps: [
-        { order: 1, text: "Thử nhập công thức trực tiếp trên lưới ô (nhấn Enter để tính)." },
-        { order: 2, text: "Kiểm chứng kết quả hoặc xuất tệp .xlsx mẫu." }
-      ],
+      id: meta.practiceId,
+      title: meta.title,
+      shortSoftware: isWordMicro ? "Word" : "Excel",
+      steps: isWordMicro
+        ? [
+            { order: 1, text: "Thao tác trực tiếp trên văn bản Word (.docx) hoặc bấm công cụ hỗ trợ trên thanh trên." },
+            { order: 2, text: "Kiểm tra kết quả hoặc xuất tệp .docx thật về máy." }
+          ]
+        : [
+            { order: 1, text: "Thử nhập công thức trực tiếp trên lưới ô (nhấn Enter để tính)." },
+            { order: 2, text: "Kiểm chứng kết quả hoặc xuất tệp .xlsx mẫu." }
+          ],
       _microLessonId: lid
     };
     activeShell = createPracticeShell(container, microPractice, {

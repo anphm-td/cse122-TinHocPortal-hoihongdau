@@ -19,6 +19,21 @@ export async function fetchSampleText(fileName) {
   return text.replace(/^\uFEFF/, "");
 }
 
+export async function fetchSampleBlob(fileName, mimeType) {
+  const url = resolveSamplesBase() + encodeURIComponent(fileName);
+  const res = await fetch(url, { cache: "no-cache" });
+  if (!res.ok) {
+    throw new Error(`Không tải được tệp mẫu ${fileName} (HTTP ${res.status})`);
+  }
+  const buf = await res.arrayBuffer();
+  const type =
+    mimeType ||
+    (fileName.endsWith(".docx")
+      ? "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+      : "application/octet-stream");
+  return new File([buf], fileName, { type });
+}
+
 /**
  * RFC-4180 compliant CSV parser (preserves quoted fields, Vietnamese UTF-8, and embedded commas).
  */

@@ -8,7 +8,7 @@ TinHocPortal tích hợp các thư viện mã nguồn mở sau để vận hành
 | **Univer Sheets (`@univerjs/presets`, `@univerjs/preset-sheets-core`)** | Trình bảng tính Excel thực tế (Ribbon, Formula Bar, 400+ hàm) | Apache-2.0 | Đang tích hợp (Đợt 1A) | https://github.com/dream-num/univer |
 | **SheetJS CE (`xlsx`)** | Đọc/ghi tệp `.xlsx` và `.csv` phía trình duyệt | Apache-2.0 | Đang tích hợp (Đợt 1A) | https://git.sheetjs.com/sheetjs/sheetjs |
 | **Mermaid (`mermaid`)** | Dựng biểu đồ kỹ thuật và lưu đồ trong bài giảng | MIT | Đang sử dụng (`js/vendor/mermaid.min.js`) | https://github.com/mermaid-js/mermaid |
-| **SuperDoc (`superdoc`)** | Trình soạn thảo `.docx` gốc OOXML (Track Changes, Comments, Export) | AGPL-3.0 | Kế hoạch (Đợt 1B) | https://github.com/Harbour-Enterprises/superdoc |
+| **SuperDoc (`superdoc`)** | Trình soạn thảo `.docx` gốc OOXML (Track Changes, Comments, Export) | AGPL-3.0 | Đang tích hợp (Đợt 1B) | https://github.com/Harbour-Enterprises/superdoc |
 | **PPTist** | Trình thiết kế Slide PowerPoint (.pptx) | AGPL-3.0 | Kế hoạch (Đợt 1C) | https://github.com/pipipi-pikachu/PPTist |
 | **PptxGenJS (`pptxgenjs`)** | Xuất tệp `.pptx` phía trình duyệt | MIT | Kế hoạch (Đợt 1C) | https://github.com/gitbrent/PptxGenJS |
 | **Xterm.js (`@xterm/xterm`, `@xterm/addon-fit`)** | Trình giả lập dòng lệnh Terminal/PowerShell/CLI mạng | MIT | Kế hoạch (Đợt 2) | https://github.com/xtermjs/xterm.js |

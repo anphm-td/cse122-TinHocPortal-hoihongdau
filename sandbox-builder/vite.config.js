@@ -24,6 +24,9 @@ export default defineConfig({
           if (id.includes("node_modules/@univerjs")) {
             return "vendor-univer";
           }
+          if (id.includes("node_modules/superdoc")) {
+            return "vendor-superdoc";
+          }
           if (id.includes("node_modules/xlsx")) {
             return "vendor-xlsx";
           }

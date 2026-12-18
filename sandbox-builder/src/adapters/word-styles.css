@@ -1,0 +1,213 @@
+/* Word SuperDoc Adapter Layout — Anti-AI-Slop & Brand Kit (#0B6E99) */
+.thp-word-wrap {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 520px;
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.thp-shell.is-compact .thp-word-wrap {
+  min-height: 440px;
+}
+
+.thp-word-toolbar {
+  flex: 0 0 auto;
+  background: #ffffff;
+  border-bottom: 1px solid #cbd5e1;
+  min-height: 40px;
+  z-index: 2;
+}
+
+.thp-word-body {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.thp-word-editor-pane {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: auto;
+  background: #e2e8f0;
+  padding: 12px;
+}
+
+.thp-word-editor-mount {
+  width: 100%;
+  min-height: 100%;
+}
+
+.thp-word-drawer {
+  flex: 0 0 340px;
+  max-width: 44%;
+  background: #ffffff;
+  border-left: 1px solid #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-size: 13px;
+  color: #0f172a;
+}
+
+.thp-word-drawer[hidden] {
+  display: none;
+}
+
+.thp-word-drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.thp-word-drawer__title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.thp-word-drawer__body {
+  flex: 1 1 auto;
+  overflow: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.thp-word-card {
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 10px;
+  background: #ffffff;
+}
+
+.thp-word-card h5 {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0b6e99;
+}
+
+.thp-word-diff-del {
+  background: #fee2e2;
+  color: #991b1b;
+  text-decoration: line-through;
+  padding: 0 3px;
+  border-radius: 2px;
+}
+
+.thp-word-diff-ins {
+  background: #dcfce7;
+  color: #166534;
+  font-weight: 600;
+  padding: 0 3px;
+  border-radius: 2px;
+}
+
+.thp-word-mm-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 8px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+}
+
+.thp-word-mm-preview {
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 10px;
+  background: #ffffff;
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.thp-word-form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.thp-word-form-row label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.thp-word-form-row input,
+.thp-word-form-row select {
+  font-size: 12.5px;
+  padding: 5px 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.thp-word-toc-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 0;
+  border-bottom: 1px dotted #cbd5e1;
+  font-size: 12.5px;
+}
+
+.thp-word-toc-item--l2 {
+  padding-left: 14px;
+}
+
+.thp-word-toc-item--l3 {
+  padding-left: 28px;
+  font-style: italic;
+}
+
+.thp-word-table-mini {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+}
+
+.thp-word-table-mini th,
+.thp-word-table-mini td {
+  border: 1px solid #cbd5e1;
+  padding: 4px 6px;
+  text-align: left;
+}
+
+.thp-word-table-mini th {
+  background: #1e3a5f;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.thp-word-table-mini tr:nth-child(even) td {
+  background: #eff6ff;
+}
+
+@media (max-width: 900px) {
+  .thp-word-body {
+    flex-direction: column;
+  }
+  .thp-word-drawer {
+    flex: 0 0 auto;
+    max-width: 100%;
+    max-height: 260px;
+    border-left: 0;
+    border-top: 1px solid #cbd5e1;
+  }
+}
