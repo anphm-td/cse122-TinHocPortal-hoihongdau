@@ -105,6 +105,37 @@ const LESSON_WORD_MICRO = {
 };
 
 /**
+ * Unified Micro-sandbox mapping for Phase 1C (PPT/AI), Phase 2 (OS/Net), and Phase 3 (Security/Algo).
+ */
+const LESSON_EXTRA_MICRO = {
+  "ch1-08": { practiceId: "TH-P01", title: "Thử tay Slide Master 16:9, Morph & Xuất .pptx", software: "PowerPoint" },
+  "ch1-12": { practiceId: "TH-AI01", title: "Thử tay Ẩn danh PII & Prompt CGSE trên AI Copilot", software: "Office + AI" },
+  "ch1-13": { practiceId: "TH-AI01", title: "Ôn tập Office + AI Copilot & Nhật ký kiểm chứng", software: "Office + AI" },
+  "ch2-02": { practiceId: "TH-OS01", title: "Thử tay GB vs GiB & Hệ nhị phân/thập lục phân", software: "Task Manager" },
+  "ch2-03": { practiceId: "TH-OS01", title: "Thử tay Windows 11 Task Manager (CPU/RAM/PID)", software: "Task Manager" },
+  "ch2-04": { practiceId: "TH-OS02", title: "Thử tay File Explorer, đuôi kép .pdf.bat & JSZip", software: "File Explorer" },
+  "ch2-05": { practiceId: "TH-OS03", title: "Thử tay PowerShell / Bash CLI (Xterm.js)", software: "Terminal CLI" },
+  "ch2-06": { practiceId: "TH-OS03", title: "Ôn tập Hệ điều hành & Dòng lệnh Xterm.js", software: "Terminal CLI" },
+  "ch3-02": { practiceId: "TH-NET01", title: "Thử tay ipconfig / ping trên Network CLI (Xterm.js)", software: "Network CLI" },
+  "ch3-03": { practiceId: "TH-NET01", title: "Thử tay Subnet, Gateway & tracert trên Xterm.js", software: "Network CLI" },
+  "ch3-04": { practiceId: "TH-NET02", title: "Thử tay Chrome DevTools Network & Chứng chỉ TLS", software: "DevTools" },
+  "ch3-05": { practiceId: "TH-NET01", title: "Thử tay Chẩn đoán mạng (ping, nslookup, tracert)", software: "Network CLI" },
+  "ch3-06": { practiceId: "TH-NET03", title: "Thử tay Toán tử Google Scholar & Phân quyền Cloud", software: "Scholar & Cloud" },
+  "ch3-07": { practiceId: "TH-NET04", title: "Thử tay Email BLUF, MoM & Kanban WIP≤2", software: "Digital Workplace" },
+  "ch4-02": { practiceId: "TH-SEC02", title: "Thử tay Giám định Phishing & Subdomain Spoofing", software: "Security Lab" },
+  "ch4-03": { practiceId: "TH-SEC01", title: "Thử tay Passphrase zxcvbn-ts & 2FA TOTP QR thật", software: "Vault & 2FA" },
+  "ch4-04": { practiceId: "TH-SEC01", title: "Thử tay Mã hóa & Bảo vệ tài khoản đa yếu tố", software: "Vault & 2FA" },
+  "ch4-05": { practiceId: "TH-SEC02", title: "Thử tay Kế hoạch sao lưu 3-2-1 & Diễn tập RTO", software: "Security Lab" },
+  "ch4-06": { practiceId: "TH-SEC03", title: "Thử tay Phân loại 4 cấp & Ẩn danh PII SHA-256", software: "AI Privacy" },
+  "ch5-01": { practiceId: "TH-ALG01", title: "Thử tay Phân tích IPO & Lưu đồ LogicFlow", software: "LogicFlow" },
+  "ch5-02": { practiceId: "TH-ALG01", title: "Thử tay Vẽ lưu đồ khối kéo-thả (LogicFlow)", software: "LogicFlow" },
+  "ch5-03": { practiceId: "TH-ALG02", title: "Thử tay Rẽ nhánh & Chạy Python Skulpt", software: "Python (Skulpt)" },
+  "ch5-04": { practiceId: "TH-ALG02", title: "Thử tay Trace Table & Vòng lặp trên Skulpt", software: "Python (Skulpt)" },
+  "ch5-05": { practiceId: "TH-ALG03", title: "Thử tay Selection Sort & Binary Search (Skulpt)", software: "Python (Skulpt)" },
+  "ch5-06": { practiceId: "TH-ALG03", title: "Thử tay Kiểm thử 6 Test Cases & Gỡ lỗi Off-by-One", software: "Python (Skulpt)" }
+};
+
+/**
  * Resolves which SDK adapter handles a practice.
  * Returns null if the practice currently falls back to legacy practice-sandboxes.js.
  */
@@ -113,6 +144,14 @@ export function resolveSdkAdapterKey(practice) {
   const id = String(practice.id || "").trim().toUpperCase();
   if (/^TH-E0[1-4]$/.test(id)) return "excel-univer";
   if (/^TH-W0[1-5]$/.test(id)) return "word-superdoc";
+  if (id === "TH-P01") return "slide-ppt";
+  if (id === "TH-AI01") return "office-ai";
+  if (id === "TH-OS01" || id === "TH-OS02") return "os-apps";
+  if (id === "TH-OS03" || id === "TH-NET01") return "terminal-xterm";
+  if (/^TH-NET0[2-4]$/.test(id)) return "net-apps";
+  if (/^TH-SEC0[1-3]$/.test(id)) return "security-apps";
+  if (id === "TH-ALG01") return "flowchart-logicflow";
+  if (id === "TH-ALG02" || id === "TH-ALG03") return "algo-python";
   return null;
 }
 
@@ -124,6 +163,38 @@ async function loadAdapterFactory(adapterKey) {
   if (adapterKey === "word-superdoc") {
     const mod = await import("../adapters/word-superdoc.js");
     return mod.createWordSuperdocAdapter;
+  }
+  if (adapterKey === "slide-ppt") {
+    const mod = await import("../adapters/slide-ppt.js");
+    return mod.createSlidePptAdapter;
+  }
+  if (adapterKey === "office-ai") {
+    const mod = await import("../adapters/office-ai.js");
+    return mod.createOfficeAiAdapter;
+  }
+  if (adapterKey === "os-apps") {
+    const mod = await import("../adapters/os-apps.js");
+    return mod.createOsAppsAdapter;
+  }
+  if (adapterKey === "terminal-xterm") {
+    const mod = await import("../adapters/terminal-xterm.js");
+    return mod.createTerminalXtermAdapter;
+  }
+  if (adapterKey === "net-apps") {
+    const mod = await import("../adapters/net-apps.js");
+    return mod.createNetAppsAdapter;
+  }
+  if (adapterKey === "security-apps") {
+    const mod = await import("../adapters/security-apps.js");
+    return mod.createSecurityAppsAdapter;
+  }
+  if (adapterKey === "flowchart-logicflow") {
+    const mod = await import("../adapters/flowchart-logicflow.js");
+    return mod.createFlowchartLogicflowAdapter;
+  }
+  if (adapterKey === "algo-python") {
+    const mod = await import("../adapters/algo-python.js");
+    return mod.createAlgoPythonAdapter;
   }
   return null;
 }
@@ -147,18 +218,28 @@ export function createPracticeShell(container, practice, opts = {}) {
 
   const isExcel = adapterKey === "excel-univer";
   const isWord = adapterKey === "word-superdoc";
+  const isPpt = adapterKey === "slide-ppt";
+  const isZipExport = adapterKey === "office-ai" || adapterKey === "os-apps" || adapterKey === "terminal-xterm";
   const pillClass = isExcel
     ? ""
     : isWord || /^TH-W/i.test(practice?.id || "")
     ? " thp-shell__app-pill--word"
-    : /^TH-P/i.test(practice?.id || "")
+    : isPpt || /^TH-P/i.test(practice?.id || "")
     ? " thp-shell__app-pill--ppt"
     : "";
-  const appLabel = isExcel
-    ? "Microsoft Excel (Univer)"
-    : isWord
-    ? "Microsoft Word (SuperDoc)"
-    : practice?.shortSoftware || "Sandbox Thực hành";
+  const APP_LABELS = {
+    "excel-univer": "Microsoft Excel (Univer)",
+    "word-superdoc": "Microsoft Word (SuperDoc)",
+    "slide-ppt": "PowerPoint (Konva + PptxGenJS)",
+    "office-ai": "Office + AI Copilot",
+    "os-apps": "Windows OS Lab",
+    "terminal-xterm": "Terminal CLI (Xterm.js)",
+    "net-apps": "Network & Web Lab",
+    "security-apps": "Cybersecurity Lab",
+    "flowchart-logicflow": "Flowchart (LogicFlow)",
+    "algo-python": "Python 3 (Skulpt + CM6)"
+  };
+  const appLabel = APP_LABELS[adapterKey] || practice?.shortSoftware || "Sandbox Thực hành";
 
   container.innerHTML = `
     <div class="thp-shell${opts.compact ? " is-compact" : ""}" data-thp-shell>
@@ -188,6 +269,20 @@ export function createPracticeShell(container, practice, opts = {}) {
             <button type="button" class="thp-shell__btn" data-shell-export data-guide-id="export-file" title="Tải xuống tệp Word .docx thật">Xuất .docx</button>
             <button type="button" class="thp-shell__btn" data-shell-export-pdf data-guide-id="export-pdf" title="In hoặc lưu thành tệp PDF">In / PDF</button>
             <button type="button" class="thp-shell__btn" data-shell-reset title="Khôi phục văn bản mẫu ban đầu">Đặt lại</button>
+          `
+              : isPpt
+              ? `
+            <button type="button" class="thp-shell__btn" data-shell-export data-guide-id="export-file" title="Tải xuống tệp PowerPoint .pptx thật">Xuất .pptx</button>
+            <button type="button" class="thp-shell__btn" data-shell-reset title="Khôi phục bộ 8 slide mẫu">Đặt lại</button>
+          `
+              : isZipExport
+              ? `
+            <button type="button" class="thp-shell__btn" data-shell-export data-guide-id="export-file" title="Tải gói kết quả .zip">Xuất .zip</button>
+            <button type="button" class="thp-shell__btn" data-shell-reset title="Khôi phục trạng thái mẫu">Đặt lại</button>
+          `
+              : adapterKey
+              ? `
+            <button type="button" class="thp-shell__btn" data-shell-reset title="Khôi phục trạng thái mẫu">Đặt lại</button>
           `
               : ""
           }
@@ -356,8 +451,8 @@ export function createPracticeShell(container, practice, opts = {}) {
 
   shellEl.querySelector("[data-shell-export]")?.addEventListener("click", async () => {
     if (!currentAdapter || typeof currentAdapter.exportFile !== "function") return;
-    const fmt = isWord ? "docx" : "xlsx";
-    const label = isWord ? "Word (.docx)" : "Excel (.xlsx)";
+    const fmt = isWord ? "docx" : isPpt ? "pptx" : isZipExport ? "zip" : "xlsx";
+    const label = isWord ? "Word (.docx)" : isPpt ? "PowerPoint (.pptx)" : isZipExport ? "Gói (.zip)" : "Excel (.xlsx)";
     try {
       const fileName = await currentAdapter.exportFile(fmt);
       setStatusMessage(`Đã xuất tệp thật: ${fileName}`);
@@ -490,7 +585,10 @@ export function mountLessonSplitDock(container, lesson, opts = {}) {
   const lid = String(lesson?.id || "").toLowerCase().trim();
 
   // Pure-theory lessons have no practiceId -> signal caller to open Tab 2 directly
-  if (PURE_THEORY_LESSONS.has(lid) || (!lesson?.practiceId && !LESSON_EXCEL_MICRO[lid] && !LESSON_WORD_MICRO[lid])) {
+  if (
+    PURE_THEORY_LESSONS.has(lid) ||
+    (!lesson?.practiceId && !LESSON_EXCEL_MICRO[lid] && !LESSON_WORD_MICRO[lid] && !LESSON_EXTRA_MICRO[lid])
+  ) {
     container.innerHTML = "";
     return { pureTheory: true, destroy() {} };
   }
@@ -498,22 +596,28 @@ export function mountLessonSplitDock(container, lesson, opts = {}) {
   let activeShell = null;
   const excelMeta = LESSON_EXCEL_MICRO[lid];
   const wordMeta = LESSON_WORD_MICRO[lid];
+  const extraMeta = LESSON_EXTRA_MICRO[lid];
 
-  if (excelMeta || wordMeta) {
-    const meta = excelMeta || wordMeta;
+  if (excelMeta || wordMeta || extraMeta) {
+    const meta = excelMeta || wordMeta || extraMeta;
     const isWordMicro = Boolean(wordMeta);
     const microPractice = {
       id: meta.practiceId,
       title: meta.title,
-      shortSoftware: isWordMicro ? "Word" : "Excel",
+      shortSoftware: meta.software || (isWordMicro ? "Word" : "Excel"),
       steps: isWordMicro
         ? [
             { order: 1, text: "Thao tác trực tiếp trên văn bản Word (.docx) hoặc bấm công cụ hỗ trợ trên thanh trên." },
             { order: 2, text: "Kiểm tra kết quả hoặc xuất tệp .docx thật về máy." }
           ]
-        : [
+        : excelMeta
+        ? [
             { order: 1, text: "Thử nhập công thức trực tiếp trên lưới ô (nhấn Enter để tính)." },
             { order: 2, text: "Kiểm chứng kết quả hoặc xuất tệp .xlsx mẫu." }
+          ]
+        : [
+            { order: 1, text: "Thực hành trực tiếp thao tác chính trên Sandbox bên dưới." },
+            { order: 2, text: "Kiểm chứng kết quả hoặc xuất tệp mẫu." }
           ],
       _microLessonId: lid
     };
