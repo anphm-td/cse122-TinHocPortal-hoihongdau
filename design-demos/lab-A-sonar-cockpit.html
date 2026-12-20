@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Hướng A · Phòng Điều Khiển Tàu Ngầm — CSE122 Thuật toán</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#061a33;--bg2:#041124;--panel:#0b2a4d;--panel2:#10355f;
+      --ink:#e8f3fb;--mut:#92b3ca;--line:rgba(255,255,255,.14);
+      --yellow:#ffd23f;--yellow-ink:#1a1400;--cyan:#7dd3fc;--ok:#4ade80;--bad:#fb7185;--orange:#fb923c;
+      --font:'Be Vietnam Pro',system-ui,sans-serif;--mono:'JetBrains Mono',Consolas,monospace;
+    }
+    *{box-sizing:border-box;margin:0}
+    body{font-family:var(--font);color:var(--ink);background:linear-gradient(180deg,#08284d 0,#061a33 55%,#041124 100%) fixed;min-height:100vh;font-size:15px;line-height:1.55}
+    .mono{font-family:var(--mono)}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 24px;background:rgba(4,17,36,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px}
+    .brand i{width:14px;height:14px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 5px rgba(255,210,63,.22)}
+    .depth-pill{font:600 12px var(--mono);color:var(--yellow);background:rgba(255,210,63,.12);border:1px solid rgba(255,210,63,.3);padding:4px 10px;border-radius:999px}
+    .algo-tabs{display:flex;gap:6px;flex-wrap:wrap}
+    .algo-tabs button{min-height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--mut);font:600 13px var(--font);cursor:pointer;transition:.15s}
+    .algo-tabs button:hover{color:var(--ink);border-color:rgba(255,255,255,.35)}
+    .algo-tabs button.on{background:var(--yellow);color:var(--yellow-ink);border-color:transparent}
+
+    .controls{display:flex;align-items:end;gap:12px;padding:14px 24px;background:rgba(11,42,77,.55);border-bottom:1px solid var(--line);flex-wrap:wrap}
+    .field{display:flex;flex-direction:column;gap:4px}
+    .field label{font:600 11px var(--mono);color:var(--mut);text-transform:uppercase;letter-spacing:.4px}
+    .field input{height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:rgba(4,17,36,.85);color:var(--ink);font:500 14px var(--mono);min-width:340px;max-width:100%}
+    .field.sm input{min-width:96px;width:105px}
+    .btn{height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:700 13px var(--font);cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+    .btn:hover{border-color:var(--cyan)}
+    .btn.p{background:var(--yellow);color:var(--yellow-ink);border-color:transparent}
+    .btn:disabled{opacity:.4;cursor:not-allowed}
+    .speed{display:flex;align-items:center;gap:8px;margin-left:auto;font:500 12px var(--mono);color:var(--mut)}
+    .speed input{accent-color:var(--yellow);width:90px}
+
+    .cockpit{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;padding:20px 24px 32px;max-width:1480px;margin:0 auto}
+    .cockpit>*{min-width:0}
+    .card{background:rgba(11,42,77,.62);border:1px solid var(--line);border-radius:16px;padding:18px;backdrop-filter:blur(8px);min-width:0}
+    .card-hd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+    .card-hd h2{font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px}
+    .bigo{font:700 12px var(--mono);padding:3px 10px;border-radius:999px;background:rgba(125,211,252,.14);color:var(--cyan)}
+
+    /* Sonar Stage */
+    .stage{display:flex;flex-direction:column;gap:16px}
+    .bars-wrap{background:rgba(4,17,36,.72);border:1px solid var(--line);border-radius:14px;padding:26px 16px 20px;min-height:270px;display:flex;align-items:flex-end;justify-content:center;gap:10px;position:relative;overflow-x:auto}
+    .bar-col{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:52px;flex:1;max-width:74px;transition:opacity .2s}
+    .bar-col.dim{opacity:.28}
+    .bar-ptr{height:22px;font:700 11px var(--mono);display:flex;gap:4px;align-items:center}
+    .ptr{padding:2px 6px;border-radius:6px;background:var(--cyan);color:#041124}
+    .ptr.mid{background:var(--yellow);color:var(--yellow-ink)}
+    .ptr.ok{background:var(--ok);color:#041124}
+    .ptr.sw{background:var(--orange);color:#041124}
+    .bar{width:100%;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,#1d5d9e,#0e3b6c);border:1px solid rgba(125,211,252,.35);display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font:700 13px var(--mono);transition:height .22s,background .2s,transform .2s;min-height:42px}
+    .bar.active{background:linear-gradient(180deg,#ffd23f,#d99b00);color:var(--yellow-ink);border-color:#fff;transform:translateY(-4px)}
+    .bar.compare{background:linear-gradient(180deg,#38bdf8,#0284c7);color:#041124;border-color:#fff}
+    .bar.swap{background:linear-gradient(180deg,#fb923c,#c2410c);color:#fff;border-color:#fff}
+    .bar.found{background:linear-gradient(180deg,#16a34a,#14532d);color:#fff;border-color:#86efac;box-shadow:0 0 20px rgba(74,222,128,.45)}
+    .bar.sorted{background:linear-gradient(180deg,#0d9488,#115e59);color:#fff;border-color:rgba(255,255,255,.5)}
+    .idx{font:600 11px var(--mono);color:var(--mut)}
+
+    .status-banner{padding:12px 16px;border-radius:12px;background:rgba(4,17,36,.75);border-left:4px solid var(--yellow);font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .metric{background:rgba(4,17,36,.6);border:1px solid var(--line);border-radius:12px;padding:12px}
+    .metric b{display:block;font:800 22px var(--mono);color:var(--yellow)}
+    .metric span{font-size:12px;color:var(--mut)}
+
+    /* Right column: Code + Trace Table */
+    .right-col{display:flex;flex-direction:column;gap:18px;min-width:0}
+    .code-box{background:rgba(4,17,36,.85);border:1px solid var(--line);border-radius:12px;padding:10px 0;font:500 13px/1.65 var(--mono);overflow-x:auto;max-width:100%}
+    .code-line{display:grid;grid-template-columns:34px 1fr;padding:2px 14px 2px 8px;border-left:3px solid transparent;white-space:pre}
+    .code-line.hl{background:rgba(255,210,63,.16);border-left-color:var(--yellow);color:#fff}
+    .ln{color:var(--mut);opacity:.6;user-select:none;text-align:right;padding-right:10px}
+
+    .trace-wrap{max-height:250px;overflow:auto;border:1px solid var(--line);border-radius:12px;background:rgba(4,17,36,.65)}
+    table{width:100%;border-collapse:collapse;font:500 12px var(--mono)}
+    th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+    th{position:sticky;top:0;background:#071f3b;color:var(--cyan);font-weight:700}
+    tr.cur{background:rgba(255,210,63,.15)}
+
+    @media(max-width:980px){.cockpit{grid-template-columns:1fr}.controls{gap:10px}.field{width:100%}.field input{min-width:0;width:100%}.field.sm{width:auto}.field.sm input{width:105px}.speed{margin-left:0}}
+    @media(max-width:480px){.topbar,.controls,.cockpit{padding-left:12px;padding-right:12px}.metrics{grid-template-columns:1fr}.bars-wrap{justify-content:flex-start}.bar-col{min-width:44px}}
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><i></i>TinHocPortal <span class="depth-pill">TẦNG 5 · 6.000–11.000M</span></div>
+  <div class="algo-tabs" id="algoTabs">
+    <button data-algo="binary" class="on">Binary Search</button>
+    <button data-algo="linear">Linear Search</button>
+    <button data-algo="selection">Selection Sort</button>
+    <button data-algo="bubble">Bubble Sort</button>
+  </div>
+</header>
+
+<section class="controls">
+  <div class="field"><label for="arrIn">Mảng A (cách nhau dấu phẩy)</label><input id="arrIn" value="6200, 7100, 7900, 8500, 9300, 10100, 10800"></div>
+  <div class="field sm" id="targetBox"><label for="tgtIn">Tìm x</label><input id="tgtIn" type="number" value="10100"></div>
+  <button class="btn" id="btnSample">Nạp mẫu chuẩn</button>
+  <button class="btn" id="btnPrev">← Lùi</button>
+  <button class="btn p" id="btnPlay">▶ Chạy</button>
+  <button class="btn" id="btnNext">Bước kế →</button>
+  <button class="btn" id="btnReset">↺ Đặt lại</button>
+  <div class="speed"><span>Tốc độ</span><input id="spd" type="range" min="150" max="1400" value="750"></div>
+</section>
+
+<main class="cockpit">
+  <section class="stage card">
+    <div class="card-hd"><h2>Mô phỏng trực quan mảng A[0..n-1]</h2><span class="bigo" id="bigoBadge">O(log n)</span></div>
+    <div class="bars-wrap" id="bars"></div>
+    <div class="status-banner"><span id="msg">Nhấn "Bước kế" hoặc "Chạy" để bắt đầu mô phỏng.</span><span class="mono" id="stepInfo" style="color:var(--yellow)">Bước 0/0</span></div>
+    <div class="metrics">
+      <div class="metric"><b id="mCmp">0</b><span>Số lần so sánh</span></div>
+      <div class="metric"><b id="mAux">0</b><span id="mAuxLbl">Vùng tìm kiếm còn lại</span></div>
+      <div class="metric"><b id="mRes">—</b><span>Kết quả hiện tại</span></div>
+    </div>
+  </section>
+
+  <section class="right-col">
+    <div class="card">
+      <div class="card-hd"><h2>Mã Python đồng bộ</h2><span class="mono" style="font-size:12px;color:var(--mut)">ch5-05</span></div>
+      <div class="code-box" id="codeBox"></div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><h2>Bảng vết (Trace Table)</h2><span class="mono" style="font-size:12px;color:var(--mut)">Theo thời gian thực</span></div>
+      <div class="trace-wrap" id="traceWrap"><table><thead id="traceHead"></thead><tbody id="traceBody"></tbody></table></div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  const CODES={
+    binary:[
+      "def tim_kiem_nhi_phan(A, x):",
+      "    left, right = 0, len(A) - 1",
+      "    while left <= right:",
+      "        mid = (left + right) // 2",
+      "        if A[mid] == x: return mid",
+      "        elif A[mid] < x: left = mid + 1",
+      "        else: right = mid - 1",
+      "    return -1"
+    ],
+    linear:[
+      "def tim_kiem_tuan_tu(A, x):",
+      "    for i in range(len(A)):",
+      "        if A[i] == x:",
+      "            return i",
+      "    return -1"
+    ],
+    selection:[
+      "def selection_sort(A):",
+      "    for i in range(len(A) - 1):",
+      "        min_idx = i",
+      "        for j in range(i + 1, len(A)):",
+      "            if A[j] < A[min_idx]: min_idx = j",
+      "        A[i], A[min_idx] = A[min_idx], A[i]"
+    ],
+    bubble:[
+      "def bubble_sort(A):",
+      "    n = len(A)",
+      "    for i in range(n - 1):",
+      "        for j in range(n - 1 - i):",
+      "            if A[j] > A[j + 1]:",
+      "                A[j], A[j + 1] = A[j + 1], A[j]"
+    ]
+  };
+  const BIGO={binary:"O(log n)",linear:"O(n)",selection:"O(n²)",bubble:"O(n²)"};
+
+  let algo="binary", steps=[], cur=0, timer=null;
+  const $=id=>document.getElementById(id);
+
+  function parseArr(){
+    const nums=$("arrIn").value.split(",").map(s=>Number(s.trim())).filter(n=>!Number.isNaN(n));
+    return nums.slice(0,12);
+  }
+
+  function buildSteps(){
+    let A=parseArr();
+    if(!A.length) A=[6200,7100,7900,8500,9300,10100,10800];
+    const x=Number($("tgtIn").value)||0;
+    const S=[];
+    if(algo==="binary"){
+      let l=0,r=A.length-1,cmp=0;
+      S.push({a:[...A],l,r,mid:-1,line:1,cmp,aux:r-l+1,res:"Đang dò",msg:`Khởi tạo left = 0, right = ${r}`,row:{step:0,left:l,right:r,mid:"-",amid:"-",note:"Khởi tạo"}});
+      while(l<=r){
+        const mid=Math.floor((l+r)/2); cmp++;
+        if(A[mid]===x){
+          S.push({a:[...A],l,r,mid,found:mid,line:4,cmp,aux:1,res:`index ${mid}`,msg:`A[${mid}] = ${A[mid]} == ${x} → Tìm thấy tại chỉ số ${mid}!`,row:{step:S.length,left:l,right:r,mid,amid:A[mid],note:`Tìm thấy tại ${mid}`}});
+          return S;
+        }else if(A[mid]<x){
+          S.push({a:[...A],l,r,mid,line:5,cmp,aux:r-l+1,res:"Đang dò",msg:`A[${mid}] = ${A[mid]} < ${x} → Bỏ nửa trái, left = ${mid+1}`,row:{step:S.length,left:l,right:r,mid,amid:A[mid],note:`< ${x}, left=${mid+1}`}});
+          l=mid+1;
+        }else{
+          S.push({a:[...A],l,r,mid,line:6,cmp,aux:r-l+1,res:"Đang dò",msg:`A[${mid}] = ${A[mid]} > ${x} → Bỏ nửa phải, right = ${mid-1}`,row:{step:S.length,left:l,right:r,mid,amid:A[mid],note:`> ${x}, right=${mid-1}`}});
+          r=mid-1;
+        }
+      }
+      S.push({a:[...A],l,r,mid:-1,line:7,cmp,aux:0,res:"-1",msg:`left > right → Không tìm thấy ${x} trong mảng.`,row:{step:S.length,left:l,right:r,mid:"-",amid:"-",note:"Không tìm thấy (-1)"}});
+    } else if(algo==="linear"){
+      let cmp=0;
+      S.push({a:[...A],i:-1,line:0,cmp,aux:A.length,res:"Đang dò",msg:`Bắt đầu duyệt tuần tự từ i = 0 đến ${A.length-1}`,row:{step:0,i:"-",ai:"-",note:"Khởi tạo"}});
+      for(let i=0;i<A.length;i++){
+        cmp++;
+        if(A[i]===x){
+          S.push({a:[...A],i,found:i,line:3,cmp,aux:A.length-i,res:`index ${i}`,msg:`A[${i}] = ${A[i]} == ${x} → Tìm thấy tại chỉ số ${i}!`,row:{step:S.length,i,ai:A[i],note:`Khớp x=${x}`}});
+          return S;
+        }
+        S.push({a:[...A],i,line:2,cmp,aux:A.length-i-1,res:"Đang dò",msg:`Kiểm tra A[${i}] = ${A[i]} ≠ ${x} → Tăng i`,row:{step:S.length,i,ai:A[i],note:`≠ ${x}`}});
+      }
+      S.push({a:[...A],i:A.length,line:4,cmp,aux:0,res:"-1",msg:`Đã duyệt hết mảng, không tìm thấy ${x}.`,row:{step:S.length,i:A.length,ai:"-",note:"Trả về -1"}});
+    } else if(algo==="selection"){
+      let cmp=0,sw=0,sorted=[];
+      S.push({a:[...A],sorted:[],line:0,cmp,aux:sw,res:"Đang xếp",msg:`Khởi tạo Selection Sort trên ${A.length} phần tử`,row:{step:0,i:"-",j:"-",min:"-",note:"Bắt đầu"}});
+      for(let i=0;i<A.length-1;i++){
+        let m=i;
+        for(let j=i+1;j<A.length;j++){
+          cmp++;
+          const upd=A[j]<A[m];
+          if(upd) m=j;
+          S.push({a:[...A],i,j,min:m,sorted:[...sorted],line:4,cmp,aux:sw,res:"Đang tìm min",msg:`So sánh A[${j}]=${A[j]} với A[min]=${A[m]} ${upd?"→ Cập nhật min="+m:""}`,row:{step:S.length,i,j,min:m,note:upd?`min=${m}`:"giữ min"}});
+        }
+        if(m!==i){[A[i],A[m]]=[A[m],A[i]]; sw++;}
+        sorted.push(i);
+        S.push({a:[...A],i,swap:[i,m],sorted:[...sorted],line:5,cmp,aux:sw,res:"Hoán đổi",msg:`Đưa nhỏ nhất về A[${i}] = ${A[i]}`,row:{step:S.length,i,j:"-",min:m,note:`Hoán đổi ${i} ↔ ${m}`}});
+      }
+      sorted.push(A.length-1);
+      S.push({a:[...A],sorted:[...sorted],line:5,cmp,aux:sw,res:"Hoàn tất",msg:`Mảng đã sắp xếp tăng dần hoàn chỉnh!`,row:{step:S.length,i:"-",j:"-",min:"-",note:"Xong"}});
+    } else {
+      let cmp=0,sw=0,sorted=[];
+      S.push({a:[...A],sorted:[],line:0,cmp,aux:sw,res:"Đang xếp",msg:`Khởi tạo Bubble Sort trên ${A.length} phần tử`,row:{step:0,i:"-",j:"-",pair:"-",note:"Bắt đầu"}});
+      for(let i=0;i<A.length-1;i++){
+        for(let j=0;j<A.length-1-i;j++){
+          cmp++;
+          const need=A[j]>A[j+1];
+          if(need){[A[j],A[j+1]]=[A[j+1],A[j]]; sw++;}
+          S.push({a:[...A],i,j,swap:need?[j,j+1]:null,cmpPair:[j,j+1],sorted:[...sorted],line:need?5:4,cmp,aux:sw,res:need?"Hoán đổi":"Giữ nguyên",msg:`So sánh A[${j}]=${A[j]} và A[${j+1}]=${A[j+1]} ${need?"→ Đổi chỗ":"→ Đúng thứ tự"}`,row:{step:S.length,i,j,pair:`${j},${j+1}`,note:need?"Đổi chỗ":"Giữ"}});
+        }
+        sorted.push(A.length-1-i);
+      }
+      sorted.push(0);
+      S.push({a:[...A],sorted:[...sorted],line:5,cmp,aux:sw,res:"Hoàn tất",msg:`Hoàn tất Bubble Sort sau ${cmp} lần so sánh, ${sw} lần đổi chỗ.`,row:{step:S.length,i:"-",j:"-",pair:"-",note:"Xong"}});
+    }
+    return S;
+  }
+
+  function renderCode(activeLine){
+    $("codeBox").innerHTML=CODES[algo].map((c,idx)=>`<div class="code-line${idx===activeLine?" hl":""}"><span class="ln">${idx+1}</span><span>${c.replace(/</g,"&lt;")}</span></div>`).join("");
+  }
+
+  function renderTrace(){
+    const cols=algo==="binary"?["Bước","left","right","mid","A[mid]","Ghi chú"]
+      :algo==="linear"?["Bước","i","A[i]","Ghi chú"]
+      :algo==="selection"?["Bước","i","j","min","Ghi chú"]
+      :["Bước","i","j","Cặp","Ghi chú"];
+    $("traceHead").innerHTML=`<tr>${cols.map(c=>`<th>${c}</th>`).join("")}</tr>`;
+    $("traceBody").innerHTML=steps.slice(0,cur+1).map((s,idx)=>{
+      const vals=Object.values(s.row);
+      return `<tr class="${idx===cur?"cur":""}">${vals.map(v=>`<td>${v}</td>`).join("")}</tr>`;
+    }).join("");
+    const tw=$("traceWrap"); tw.scrollTop=tw.scrollHeight;
+  }
+
+  function render(){
+    const s=steps[cur]; if(!s) return;
+    const maxV=Math.max(...s.a,1);
+    $("bars").innerHTML=s.a.map((v,idx)=>{
+      const h=Math.max(42,Math.round((v/maxV)*170));
+      let cls="bar", dim=false, ptrs=[];
+      if(algo==="binary"){
+        if(s.l!==undefined && (idx<s.l || idx>s.r) && s.found===undefined) dim=true;
+        if(idx===s.l) ptrs.push(`<span class="ptr">L</span>`);
+        if(idx===s.r) ptrs.push(`<span class="ptr">R</span>`);
+        if(idx===s.mid){ ptrs.push(`<span class="ptr mid">M</span>`); cls+=" active"; }
+        if(idx===s.found) cls="bar found";
+      } else if(algo==="linear"){
+        if(idx===s.i){ ptrs.push(`<span class="ptr mid">i</span>`); cls+=" active"; }
+        if(idx===s.found) cls="bar found";
+      } else {
+        if(s.sorted && s.sorted.includes(idx)) cls="bar sorted";
+        if(s.cmpPair && s.cmpPair.includes(idx)) cls="bar compare";
+        if(idx===s.min){ ptrs.push(`<span class="ptr">min</span>`); cls="bar compare"; }
+        if(idx===s.i) ptrs.push(`<span class="ptr mid">i</span>`);
+        if(idx===s.j) ptrs.push(`<span class="ptr">j</span>`);
+        if(s.swap && s.swap.includes(idx)){ cls="bar swap"; ptrs.push(`<span class="ptr sw">⇄</span>`); }
+      }
+      return `<div class="bar-col${dim?" dim":""}"><div class="bar-ptr">${ptrs.join("")}</div><div class="${cls}" style="height:${h}px">${v}</div><div class="idx">[${idx}]</div></div>`;
+    }).join("");
+    $("msg").textContent=s.msg;
+    $("stepInfo").textContent=`Bước ${cur}/${steps.length-1}`;
+    $("mCmp").textContent=s.cmp;
+    $("mAux").textContent=s.aux;
+    $("mRes").textContent=s.res;
+    $("bigoBadge").textContent=BIGO[algo];
+    $("mAuxLbl").textContent=(algo==="binary"||algo==="linear")?"Phần tử vùng dò":"Số lần hoán đổi";
+    renderCode(s.line);
+    renderTrace();
+    $("btnPrev").disabled=cur===0;
+    $("btnNext").disabled=cur===steps.length-1;
+  }
+
+  function stop(){ if(timer){clearInterval(timer);timer=null;$("btnPlay").textContent="▶ Chạy";} }
+  function rebuild(){ stop(); steps=buildSteps(); cur=0; render(); }
+
+  $("algoTabs").onclick=e=>{
+    const b=e.target.closest("button"); if(!b) return;
+    algo=b.dataset.algo;
+    [...$("algoTabs").children].forEach(x=>x.classList.toggle("on",x===b));
+    const isSearch=algo==="binary"||algo==="linear";
+    $("targetBox").style.display=isSearch?"flex":"none";
+    $("arrIn").value=isSearch?"6200, 7100, 7900, 8500, 9300, 10100, 10800":"85, 32, 64, 19, 51, 73, 40";
+    rebuild();
+  };
+  $("btnSample").onclick=()=>{
+    const isSearch=algo==="binary"||algo==="linear";
+    $("arrIn").value=isSearch?"6200, 7100, 7900, 8500, 9300, 10100, 10800":"85, 32, 64, 19, 51, 73, 40";
+    $("tgtIn").value="10100";
+    rebuild();
+  };
+  $("arrIn").onchange=rebuild; $("tgtIn").onchange=rebuild;
+  $("btnReset").onclick=rebuild;
+  $("btnPrev").onclick=()=>{ stop(); if(cur>0){cur--;render();} };
+  $("btnNext").onclick=()=>{ stop(); if(cur<steps.length-1){cur++;render();} };
+  $("btnPlay").onclick=()=>{
+    if(timer){stop();return;}
+    if(cur>=steps.length-1) cur=0;
+    $("btnPlay").textContent="⏸ Tạm dừng";
+    timer=setInterval(()=>{ if(cur<steps.length-1){cur++;render();}else stop(); }, 1550-Number($("spd").value));
+  };
+  rebuild();
+})();
+</script>
+</body>
+</html>
