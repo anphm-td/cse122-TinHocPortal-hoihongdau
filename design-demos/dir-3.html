@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hướng 3 · Hải đồ Tuyến lặn Topology Thụy Sĩ — CSE122 TinHocPortal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Swiss Daylight Marine Research Lab Palette */
+      --bg: #F6F8FB;
+      --surface: #FFFFFF;
+      --surface-alt: #EDF2F7;
+      --ink: #0F172A;
+      --ink-2: #334155;
+      --ink-3: #64748B;
+      --border: #CBD5E1;
+      --border-soft: #E2E8F0;
+      /* 5 Distinct Marine Transit Trunk Colors */
+      --line-r1: #0284C7;
+      --line-r2: #0D9488;
+      --line-r3: #4338CA;
+      --line-r4: #C2410C;
+      --line-r5: #7C3AED;
+      --amber: #D97706;
+      --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .swiss-shell {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 12px 22px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Swiss Typographic Header */
+    .swiss-head {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: end;
+      padding-bottom: 10px;
+      border-bottom: 3px solid var(--ink);
+    }
+    .swiss-head h1 {
+      font-size: clamp(22px, 2.2vw, 28px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 0 0 2px;
+      line-height: 1.12;
+    }
+    .swiss-head p { margin: 0; color: var(--ink-2); font-size: 14px; }
+
+    .swiss-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sw-btn {
+      appearance: none;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      min-height: 40px;
+      transition: all 0.14s ease;
+    }
+    .sw-btn:hover { border-color: var(--ink); }
+    .sw-btn.is-on { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    /* Line Key Strip (5 Transit Lines) */
+    .line-key {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .line-chip {
+      appearance: none;
+      border: 1px solid var(--border-soft);
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.12s, opacity 0.15s;
+    }
+    .line-chip:hover { border-color: var(--ink); transform: translateY(-1px); }
+    .line-chip.is-active { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+    .line-chip.is-dim { opacity: 0.4; }
+    .line-swatch {
+      width: 10px;
+      height: 28px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+    .line-chip__code { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--ink-3); display: block; }
+    .line-chip__name { font-size: 13px; font-weight: 700; color: var(--ink); display: block; line-height: 1.25; }
+
+    /* Transit Map Card */
+    .transit-board {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+    }
+    .transit-board__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border-soft);
+      background: var(--surface-alt);
+      font-size: 12.5px;
+      flex-wrap: wrap;
+    }
+    .tr-legend { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; color: var(--ink-2); font-weight: 600; }
+    .tr-sym { display: inline-flex; align-items: center; gap: 6px; }
+    .tr-sym i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+    .tr-sym--done i { background: #0F172A; }
+    .tr-sym--ready i { background: #fff; border: 3px solid #0284C7; }
+    .tr-sym--haze i { background: #FEF3C7; border: 3px solid #D97706; }
+    .tr-sym--locked i { background: #F1F5F9; border: 2px dashed #94A3B8; }
+
+    .transit-canvas { width: 100%; overflow-x: auto; }
+    .transit-svg { display: block; width: 100%; height: auto; min-width: 820px; user-select: none; }
+
+    .st-hit { cursor: pointer; outline: none; }
+    .st-hit.is-dim { opacity: 0.2; }
+    .st-hit:hover .st-ring-bg { fill: rgba(15, 23, 42, 0.07); }
+    .st-hit.is-selected .st-ring-bg { fill: rgba(2, 132, 199, 0.14); stroke: #0F172A; stroke-width: 1.8; }
+
+    .buoy-tag { cursor: pointer; }
+    .buoy-tag:hover rect { fill: #0F172A; }
+    .buoy-tag:hover text { fill: #FFFFFF; }
+
+    /* Bottom 3-Column Swiss Inspector Rail */
+    .inspector-rail {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 260px;
+      gap: 0;
+      background: var(--surface);
+      border: 1.5px solid var(--ink);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .insp-col {
+      padding: 12px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .insp-col + .insp-col { border-left: 1px solid var(--border-soft); }
+    .insp-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .insp-badge {
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11.5px;
+      font-family: var(--font-sans);
+      font-weight: 700;
+    }
+    .insp-badge--completed { background: #DCFCE7; color: #166534; }
+    .insp-badge--ready { background: #E0F2FE; color: #075985; }
+    .insp-badge--locked { background: #F1F5F9; color: #475569; }
+    .insp-badge--haze { background: #FEF3C7; color: #92400E; }
+
+    .insp-title { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+    .insp-hook { margin: 0; font-size: 13.5px; color: var(--ink-2); }
+
+    .insp-label { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--ink-3); margin: 0; }
+    .insp-lessons { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
+    .insp-lessons li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border-soft);
+    }
+    .insp-lessons li span.ok { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: #059669; }
+    .insp-lessons li span.wait { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-3); }
+
+    .insp-cta {
+      justify-content: center;
+      background: var(--bg);
+    }
+    .sw-primary {
+      appearance: none;
+      border: none;
+      background: var(--ink);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 11px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .sw-primary:hover { background: #1E293B; }
+    .sw-primary--amber { background: var(--amber); color: #fff; }
+    .sw-primary--amber:hover { background: #B45309; }
+    .sw-sec {
+      appearance: none;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .sw-sec:hover { border-color: var(--ink); }
+
+    .swiss-foot {
+      font-size: 12.5px;
+      color: var(--ink-3);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sw-toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 40;
+    }
+    .sw-toast.is-show { opacity: 1; }
+
+    @media (max-width: 1024px) {
+      .swiss-head { grid-template-columns: 1fr; }
+      .line-key { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .inspector-rail { grid-template-columns: 1fr; }
+      .insp-col + .insp-col { border-left: none; border-top: 1px solid var(--border-soft); }
+    }
+    @media (max-width: 640px) {
+      .swiss-shell { padding: 14px 12px 24px; }
+      .line-key { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="swiss-shell">
+    <header class="swiss-head">
+      <div>
+        <h1>Hải đồ Tuyến lặn Topology · CSE122</h1>
+        <p>5 tuyến kiến thức song song nối trực tiếp theo trục độ sâu 0m → 11.000m. Nhìn một lần thấy ngay cửa vào, điểm rẽ nhánh và điều kiện tiên quyết.</p>
+      </div>
+      <div class="swiss-tools">
+        <button type="button" class="sw-btn" id="btn-soft">Tuyến liên vùng</button>
+        <button type="button" class="sw-btn is-on" id="btn-route">Lộ trình cá nhân</button>
+        <button type="button" class="sw-btn" id="btn-focus">Tập trung tuyến</button>
+      </div>
+    </header>
+
+    <div class="line-key" id="line-key" role="tablist" aria-label="5 tuyến vùng kiến thức"></div>
+
+    <section class="transit-board" aria-label="Sơ đồ tuyến lặn Topology 16 trạm">
+      <div class="transit-board__top">
+        <div class="tr-legend">
+          <span class="tr-sym tr-sym--done"><i></i>Đã hoàn thành</span>
+          <span class="tr-sym tr-sym--ready"><i></i>Sẵn sàng mở</span>
+          <span class="tr-sym tr-sym--haze"><i></i>Cần ôn 60 giây</span>
+          <span class="tr-sym tr-sym--locked"><i></i>Đang khóa</span>
+        </div>
+        <span style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--ink);">3 CỬA VÀO SONG SONG: R1-Z1 · R2-Z1 · R5-Z1</span>
+      </div>
+      <div class="transit-canvas">
+        <svg id="transit-svg" class="transit-svg" viewBox="0 0 1280 436" role="img" aria-label="Sơ đồ tuyến lặn 5 đường song song"></svg>
+      </div>
+    </section>
+
+    <section class="inspector-rail" id="inspector-rail" aria-live="polite" aria-label="Thông tin chi tiết trạm được chọn"></section>
+
+    <footer class="swiss-foot">
+      <span>Hướng 3 / 3 · Sơ đồ Tuyến lặn Topology Thụy Sĩ (Massimo Vignelli transit diagram mechanism) · Nền sáng phòng lab, góc nối 45°/90° sạch tuyệt đối</span>
+      <span>Bấm vào bất kỳ tuyến màu R1–R5 phía trên để cô lập nhanh toàn tuyến đó.</span>
+    </footer>
+  </div>
+
+  <div class="sw-toast" id="sw-toast" role="status"></div>
+
+  <script>
+    (function () {
+      var LINES = [
+        { id: "R1", name: "Văn phòng & AI", color: "#0284C7", x: 170 },
+        { id: "R2", name: "Phần cứng & HĐH", color: "#0D9488", x: 486 },
+        { id: "R3", name: "Mạng & Công sở Số", color: "#4338CA", x: 684 },
+        { id: "R4", name: "Bảo mật & AI", color: "#C2410C", x: 882 },
+        { id: "R5", name: "Thuật toán & Test", color: "#7C3AED", x: 1080 }
+      ];
+      var lineColor = {};
+      LINES.forEach(function (l) { lineColor[l.id] = l.color; });
+
+      var STATIONS = [
+        { id: "R1-Z1", region: "R1", depth: "0–90m", x: 170, y: 60, status: "completed", haze: false, done: 4, total: 4, min: 120, short: "Văn bản & Mail Merge", title: "Chuẩn hóa Văn bản & Mail Merge", hook: "Giải mã cấu trúc Styles, Section Break và trộn hàng trăm giấy mời không sai định dạng.", lessons: ["NĐ 30/2020", "Bảng biểu", "Mục lục TOC", "Mail Merge"], prereqs: [] },
+        { id: "R1-Z2", region: "R1", depth: "115–165m", x: 170, y: 162, status: "completed", haze: true, retention: 68, done: 3, total: 3, min: 95, short: "Excel & XLOOKUP", title: "Excel, Làm sạch & XLOOKUP", hook: "Làm sạch tệp CSV thô, dựng Data Validation và tra cứu mảng động FILTER/UNIQUE/XLOOKUP.", lessons: ["SUM/IF/VLOOKUP", "Làm sạch ERP", "XLOOKUP/FILTER"], prereqs: ["R1-Z1"] },
+        { id: "R1-Z3a", region: "R1", depth: "150–200m", x: 150, y: 268, labelSide: "right", status: "ready", haze: false, done: 1, total: 3, min: 65, short: "PDF & Slide Master", title: "PDF & Slide Master", hook: "Kiểm soát Track Changes, xóa siêu dữ liệu PDF và đồng bộ Slide Master.", lessons: ["Slide Master", "Track Changes", "Biểu mẫu PDF"], prereqs: ["R1-Z1"] },
+        { id: "R1-Z3b", region: "R1", depth: "170–185m", x: 316, y: 268, labelSide: "right", status: "ready", haze: false, done: 0, total: 2, min: 75, short: "Pivot & Dashboard", title: "Pivot & Dashboard KPI", hook: "Hợp nhất dữ liệu Power Query và dựng bảng điều khiển KPI động với Pivot + Slicer.", lessons: ["Pivot & Chart", "Power Query KPI"], prereqs: ["R1-Z2"] },
+        { id: "R1-Z4", region: "R1", depth: "200m", x: 170, y: 378, status: "locked", haze: false, done: 0, total: 1, min: 45, short: "AI Văn phòng CGSE", title: "AI Văn phòng Kiểm chứng", hook: "Hội tụ hai nhánh tại 200m: khung CGSE, kiểm định công thức Excel và ẩn danh PII.", lessons: ["Prompt CGSE & PII"], prereqs: ["R1-Z3a", "R1-Z3b"] },
+
+        { id: "R2-Z1", region: "R2", depth: "200–440m", x: 486, y: 60, status: "completed", haze: false, done: 2, total: 2, min: 60, short: "Von Neumann & Bit", title: "Von Neumann & Nhị phân", hook: "Nhìn xuyên lớp phần mềm để thấy chu kỳ CPU–RAM và mã hóa nhị phân UTF-8.", lessons: ["Chu kỳ CPU–RAM", "8-Bit & GB/GiB"], prereqs: [] },
+        { id: "R2-Z2", region: "R2", depth: "580–720m", x: 486, y: 162, status: "completed", haze: false, done: 2, total: 2, min: 60, short: "Tiến trình & Tệp tin", title: "Tiến trình HĐH & Tệp tin", hook: "Theo dõi nhân HĐH lập lịch tiến trình, bộ nhớ ảo và cấu trúc đường dẫn tệp tin.", lessons: ["Task Manager", "Cây thư mục & NTFS"], prereqs: ["R2-Z1"] },
+        { id: "R2-Z3", region: "R2", depth: "860–1.000m", x: 486, y: 268, status: "ready", haze: false, done: 1, total: 2, min: 60, short: "Dòng lệnh CLI & VM", title: "Dòng lệnh CLI & Ảo hóa", hook: "Điều khiển hệ thống bằng PowerShell/Bash, sửa lỗi PATH và phân biệt VM với Container.", lessons: ["PowerShell CLI", "PATH & VM/Container"], prereqs: ["R2-Z2"] },
+
+        { id: "R3-Z1", region: "R3", depth: "1–2km", x: 684, y: 60, status: "ready", haze: false, done: 1, total: 2, min: 60, short: "Gói tin & TCP/IP", title: "Chuyển mạch gói & TCP/IP", hook: "Theo dấu gói tin xuyên cáp quang biển qua Switch, Router, IP và TCP/UDP.", lessons: ["LAN/WAN & Cáp quang", "TCP/UDP & NAT"], prereqs: ["R2-Z1"] },
+        { id: "R3-Z2", region: "R3", depth: "2.5–3.5km", x: 684, y: 162, status: "locked", haze: false, done: 0, total: 3, min: 90, short: "DNS, HTTP & Sonar", title: "DNS, HTTP/HTTPS & Sonar", hook: "Bóc tách URL, bắt gói HTTP/HTTPS trên DevTools và khoanh vùng lỗi mạng bằng ping/tracert.", lessons: ["DNS & URL", "HTTP/TLS DevTools", "Chẩn đoán mạng"], prereqs: ["R3-Z1"] },
+        { id: "R3-Z3", region: "R3", depth: "4.000m", x: 684, y: 268, status: "locked", haze: false, done: 0, total: 2, min: 70, short: "Cloud & Công sở Số", title: "Cloud & Công sở Số", hook: "Kết hợp Cloud IaaS/PaaS/SaaS với Email BLUF, họp trực tuyến an toàn và Kanban.", lessons: ["Search & Cloud", "Email BLUF & Kanban"], prereqs: ["R3-Z2"] },
+
+        { id: "R4-Z1", region: "R4", depth: "4–4.8km", x: 882, y: 60, status: "locked", haze: false, done: 0, total: 2, min: 60, short: "CIA & Bẫy Phishing", title: "Tam giác CIA & Phishing", hook: "Phân tích rủi ro theo Tam giác CIA và vạch trần bẫy phát quang Phishing/Quishing.", lessons: ["Tam giác CIA", "Soi Email Phishing"], prereqs: ["R3-Z1"] },
+        { id: "R4-Z2", region: "R4", depth: "5.2–5.6km", x: 882, y: 162, status: "locked", haze: false, done: 0, total: 3, min: 90, short: "MFA, SHA & 3-2-1", title: "MFA, SHA-256 & 3-2-1", hook: "Trang bị Passkeys FIDO2, mã hóa lai, chữ ký SHA-256, VPN và hộp đen sao lưu 3-2-1.", lessons: ["Passphrase & MFA", "SHA-256 & VPN", "Sao lưu 3-2-1"], prereqs: ["R4-Z1"] },
+        { id: "R4-Z3", region: "R4", depth: "6.000m", x: 882, y: 268, status: "locked", haze: false, done: 0, total: 1, min: 45, short: "An toàn AI & NĐ 13", title: "An toàn AI & Đạo đức Số", hook: "Phân loại dữ liệu 4 cấp NĐ 13/2023, ẩn danh PII trước khi hỏi AI và kiểm định OOD.", lessons: ["NĐ 13/2023 & OOD"], prereqs: ["R4-Z2"] },
+
+        { id: "R5-Z1", region: "R5", depth: "6–7.6km", x: 1080, y: 60, status: "ready", haze: false, done: 0, total: 2, min: 60, short: "Tư duy & Lưu đồ IPO", title: "Tư duy Máy tính & IPO", hook: "Cửa vào song song tại Rãnh Mariana: rèn 4 trụ cột Tư duy máy tính và Lưu đồ IPO.", lessons: ["Mô hình IPO", "Lưu đồ & Giả mã"], prereqs: [] },
+        { id: "R5-Z2", region: "R5", depth: "8.4–9.2km", x: 1080, y: 162, status: "locked", haze: false, done: 0, total: 2, min: 60, short: "Vòng lặp & Trace", title: "Rẽ nhánh, Vòng lặp & Trace", hook: "Dò vết từng bước biến đổi trạng thái bộ nhớ qua bảng vết Trace Table.", lessons: ["Logic AND/OR/NOT", "Bảng vết Trace"], prereqs: ["R5-Z1"] },
+        { id: "R5-Z3", region: "R5", depth: "10.1–11km", x: 1080, y: 268, status: "locked", haze: false, done: 0, total: 2, min: 60, short: "Binary & Big-O", title: "Binary Search & Big-O", hook: "Làm chủ tìm kiếm nhị phân, độ phức tạp Big-O và săn lỗi Off-by-one trong buồng biên.", lessons: ["Linear vs Binary", "Ca biên & Big-O"], prereqs: ["R5-Z2"] }
+      ];
+
+      var SOFT_LINKS = [["R1-Z1", "R3-Z3"], ["R1-Z4", "R4-Z3"], ["R1-Z2", "R5-Z2"], ["R2-Z1", "R4-Z2"]];
+      var BUOYS = [
+        { y: 112, depth: "200m", label: "Phao 200m", due: 1 },
+        { y: 214, depth: "1.000m", label: "Phao 1.000m", due: 0 },
+        { y: 326, depth: "4.000m", label: "Phao 4.000m", due: 0 }
+      ];
+
+      var byId = {};
+      STATIONS.forEach(function (s) { byId[s.id] = s; });
+
+      var state = {
+        selectedId: "R1-Z3b",
+        activeLine: "ALL",
+        showSoft: false,
+        showRoute: true,
+        focusMode: false,
+        route: ["R1-Z1", "R1-Z2", "R1-Z3b", "R1-Z4"]
+      };
+
+      var toastEl = document.getElementById("sw-toast");
+      var toastTimer = null;
+      function toast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("is-show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove("is-show"); }, 2300);
+      }
+
+      /* Orthogonal 45°/90° Metro Path Generator */
+      function metroPath(a, b) {
+        if (a.x === b.x) return "M " + a.x + " " + a.y + " L " + b.x + " " + b.y;
+        if (a.y === b.y) return "M " + a.x + " " + a.y + " L " + b.x + " " + b.y;
+        var dx = b.x - a.x;
+        var dy = b.y - a.y;
+        var step = Math.min(Math.abs(dx) * 0.45, Math.abs(dy) * 0.45, 36);
+        var sx = dx > 0 ? 1 : -1;
+        var sy = dy > 0 ? 1 : -1;
+        if (Math.abs(dy) > Math.abs(dx)) {
+          var midY = a.y + (dy / 2);
+          return "M " + a.x + " " + a.y +
+            " L " + a.x + " " + (midY - sy * step) +
+            " L " + (a.x + sx * step) + " " + midY +
+            " L " + (b.x - sx * step) + " " + midY +
+            " L " + b.x + " " + (midY + sy * step) +
+            " L " + b.x + " " + b.y;
+        }
+        var midX = a.x + (dx / 2);
+        return "M " + a.x + " " + a.y +
+          " L " + (midX - sx * step) + " " + a.y +
+          " L " + midX + " " + (a.y + sy * step) +
+          " L " + midX + " " + (b.y - sy * step) +
+          " L " + (midX + sx * step) + " " + b.y +
+          " L " + b.x + " " + b.y;
+      }
+
+      function renderLineKey() {
+        var host = document.getElementById("line-key");
+        host.innerHTML = LINES.map(function (l) {
+          var isAct = state.activeLine === l.id;
+          var isDim = state.activeLine !== "ALL" && !isAct;
+          return (
+            '<button type="button" class="line-chip' + (isAct ? " is-active" : "") + (isDim ? " is-dim" : "") + '" data-line="' + l.id + '">' +
+              '<span class="line-swatch" style="background:' + l.color + '"></span>' +
+              '<span><span class="line-chip__code">TUYẾN ' + l.id + '</span><span class="line-chip__name">' + l.name + '</span></span>' +
+            '</button>'
+          );
+        }).join("");
+      }
+
+      function renderMap() {
+        var svg = document.getElementById("transit-svg");
+        var routeMap = {};
+        state.route.forEach(function (id, idx) { routeMap[id] = idx + 1; });
+
+        var parts = [];
+
+        // Swiss horizontal depth strata bands
+        var bands = [
+          { y: 10, h: 102, id: "Z1", depth: "0–200m", fill: "#F8FAFC" },
+          { y: 112, h: 102, id: "Z2", depth: "200–1km", fill: "#F1F5F9" },
+          { y: 214, h: 112, id: "Z3", depth: "1–4km", fill: "#E8EEF5" },
+          { y: 326, h: 100, id: "Z4", depth: "4–11km", fill: "#DFE7F1" }
+        ];
+        bands.forEach(function (b) {
+          parts.push('<rect x="0" y="' + b.y + '" width="1280" height="' + b.h + '" fill="' + b.fill + '"/>');
+          parts.push(
+            '<text x="16" y="' + (b.y + 42) + '" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#0F172A">' + b.id + '</text>' +
+            '<text x="16" y="' + (b.y + 58) + '" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#64748B">' + b.depth + '</text>'
+          );
+        });
+
+        // 3 Buoy Transfer Lines (pills anchored cleanly on left margin — zero overlap with lines!)
+        BUOYS.forEach(function (b, idx) {
+          parts.push('<line x1="138" y1="' + b.y + '" x2="1264" y2="' + b.y + '" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4 4"/>');
+          var accent = b.due > 0 ? "#D97706" : "#334155";
+          parts.push(
+            '<g class="buoy-tag" data-buoy="' + idx + '">' +
+              '<rect x="10" y="' + (b.y - 11) + '" width="122" height="22" rx="11" fill="#FFFFFF" stroke="' + accent + '" stroke-width="1.3"/>' +
+              '<text x="71" y="' + (b.y + 3.5) + '" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700" fill="' + accent + '">' + b.label + (b.due > 0 ? " (" + b.due + ")" : " · Ổn") + '</text>' +
+            '</g>'
+          );
+        });
+
+        // Hard Orthogonal Transit Trunks
+        STATIONS.forEach(function (st) {
+          st.prereqs.forEach(function (pid) {
+            var p = byId[pid];
+            if (!p) return;
+            var sameLine = p.region === st.region;
+            var stroke = sameLine ? lineColor[st.region] : "#475569";
+            var dim = (state.activeLine !== "ALL" && st.region !== state.activeLine && p.region !== state.activeLine) ||
+              (state.focusMode && (!routeMap[pid] || !routeMap[st.id]));
+            parts.push(
+              '<path d="' + metroPath(p, st) + '" fill="none" stroke="' + stroke + '" stroke-width="' + (sameLine ? "5" : "2.6") + '" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="' + (sameLine ? "" : "6 4") + '" opacity="' + (dim ? "0.14" : (sameLine ? "0.85" : "0.65")) + '"/>'
+            );
+          });
+        });
+
+        // Soft Cross-Line Transfers
+        if (state.showSoft) {
+          SOFT_LINKS.forEach(function (pair) {
+            var a = byId[pair[0]], b = byId[pair[1]];
+            if (a && b) {
+              parts.push('<path d="' + metroPath(a, b) + '" fill="none" stroke="#D97706" stroke-width="2" stroke-dasharray="3 4" opacity="0.8"/>');
+            }
+          });
+        }
+
+        // Active Custom Route Highlight Overlay
+        if (state.showRoute && state.route.length >= 2) {
+          for (var i = 0; i < state.route.length - 1; i++) {
+            var ra = byId[state.route[i]], rb = byId[state.route[i + 1]];
+            if (ra && rb) {
+              parts.push('<path d="' + metroPath(ra, rb) + '" fill="none" stroke="#0F172A" stroke-width="8.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.18"/>');
+              parts.push('<path d="' + metroPath(ra, rb) + '" fill="none" stroke="#0F172A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>');
+            }
+          }
+        }
+
+        // 16 Transit Station Stops
+        STATIONS.forEach(function (st) {
+          var col = lineColor[st.region];
+          var isSel = st.id === state.selectedId;
+          var rStep = state.showRoute ? routeMap[st.id] : 0;
+          var dim = (state.activeLine !== "ALL" && st.region !== state.activeLine) || (state.focusMode && !routeMap[st.id]);
+
+          var outerFill = st.haze ? "#FEF3C7" : st.status === "completed" ? col : "#FFFFFF";
+          var outerStroke = st.haze ? "#D97706" : st.status === "locked" ? "#94A3B8" : col;
+          var dash = st.status === "locked" ? ' stroke-dasharray="3 2.5"' : "";
+
+          // Classic Swiss Transit Rule: place labels beside the stop (NEVER on top of vertical trunks!)
+          var isLeft = st.labelSide === "left";
+          var labelX = isLeft ? (st.x - 20) : (st.x + 20);
+          var anchor = isLeft ? "end" : "start";
+
+          parts.push(
+            '<g class="st-hit' + (isSel ? " is-selected" : "") + (dim ? " is-dim" : "") + '" data-station="' + st.id + '" tabindex="0" role="button" aria-label="' + st.id + ' ' + st.title + '">' +
+              '<circle class="st-ring-bg" cx="' + st.x + '" cy="' + st.y + '" r="20" fill="transparent"/>' +
+              '<circle cx="' + st.x + '" cy="' + st.y + '" r="12" fill="' + outerFill + '" stroke="' + outerStroke + '" stroke-width="3.4"' + dash + '/>' +
+              (st.status === "completed" && !st.haze ? '<circle cx="' + st.x + '" cy="' + st.y + '" r="4" fill="#FFFFFF"/>' : '') +
+              (st.status === "ready" ? '<circle cx="' + st.x + '" cy="' + st.y + '" r="4.5" fill="' + col + '"/>' : '') +
+              (st.haze ? '<text x="' + st.x + '" y="' + (st.y + 4) + '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800" fill="#B45309">!</text>' : '') +
+              (rStep ? '<rect x="' + (st.x - 24) + '" y="' + (st.y - 22) + '" width="17" height="17" rx="4" fill="#0F172A"/><text x="' + (st.x - 15.5) + '" y="' + (st.y - 10) + '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF">' + rStep + '</text>' : '') +
+              '<text x="' + labelX + '" y="' + (st.y - 2) + '" text-anchor="' + anchor + '" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#0F172A" paint-order="stroke" stroke="#F8FAFC" stroke-width="4" stroke-linejoin="round">' + st.short + '</text>' +
+              '<text x="' + labelX + '" y="' + (st.y + 13) + '" text-anchor="' + anchor + '" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#475569" paint-order="stroke" stroke="#F8FAFC" stroke-width="3.5" stroke-linejoin="round">' + st.id + ' · ' + st.depth + ' (' + st.done + '/' + st.total + ')</text>' +
+            '</g>'
+          );
+        });
+
+        svg.innerHTML = parts.join("");
+      }
+
+      function renderInspector() {
+        var st = byId[state.selectedId] || STATIONS[0];
+        var line = LINES.find(function (l) { return l.id === st.region; });
+        var inRoute = state.route.indexOf(st.id) !== -1;
+        var bCls = st.haze ? "haze" : st.status;
+        var bTxt = st.haze ? "Sương mù · Độ nhớ " + st.retention + "%" : st.status === "completed" ? "Đã hoàn thành" : st.status === "ready" ? "Sẵn sàng học" : "Đang khóa";
+
+        var rail = document.getElementById("inspector-rail");
+        rail.innerHTML =
+          '<div class="insp-col">' +
+            '<div class="insp-meta">' +
+              '<span style="color:' + line.color + '">TUYẾN ' + line.id + ' · ' + st.id + '</span>' +
+              '<span style="color:var(--ink-3)">' + st.depth + ' · ~' + st.min + ' phút</span>' +
+              '<span class="insp-badge insp-badge--' + bCls + '">' + bTxt + '</span>' +
+            '</div>' +
+            '<h2 class="insp-title">' + st.title + '</h2>' +
+            '<p class="insp-hook">' + st.hook + '</p>' +
+          '</div>' +
+          '<div class="insp-col">' +
+            '<p class="insp-label">BÀI HỌC TRONG TRẠM (' + st.done + '/' + st.total + ' HOÀN THÀNH)</p>' +
+            '<ul class="insp-lessons">' +
+              st.lessons.map(function (l, idx) {
+                var ok = idx < st.done;
+                return '<li><span>' + l + '</span><span class="' + (ok ? "ok" : "wait") + '">' + (ok ? "Xong ✓" : "Chưa học") + '</span></li>';
+              }).join("") +
+            '</ul>' +
+          '</div>' +
+          '<div class="insp-col insp-cta">' +
+            (st.haze
+              ? '<button type="button" class="sw-primary sw-primary--amber" id="insp-haze">Ôn nhanh 60 giây</button>'
+              : '<button type="button" class="sw-primary" id="insp-open">' + (st.status === "locked" ? "Kiểm tra nhanh 3 phút" : "Mở bài học trạm " + st.id) + '</button>') +
+            '<button type="button" class="sw-sec" id="insp-route">' + (inRoute ? "Gỡ khỏi lộ trình" : "Thêm vào lộ trình") + '</button>' +
+          '</div>';
+
+        var hz = document.getElementById("insp-haze");
+        if (hz) hz.addEventListener("click", function () {
+          st.haze = false;
+          toast("Đã hoàn thành ôn nhanh 60 giây cho trạm " + st.id);
+          renderMap(); renderInspector();
+        });
+        var op = document.getElementById("insp-open");
+        if (op) op.addEventListener("click", function () {
+          toast(st.status === "locked" ? "Mở bài kiểm tra 3 phút để mở khóa " + st.id : "Đang vào bài giảng của trạm " + st.id);
+        });
+        document.getElementById("insp-route").addEventListener("click", function () {
+          var idx = state.route.indexOf(st.id);
+          if (idx === -1) { state.route.push(st.id); toast("Đã thêm " + st.id + " vào lộ trình cá nhân"); }
+          else { state.route.splice(idx, 1); toast("Đã gỡ " + st.id + " khỏi lộ trình"); }
+          renderMap(); renderInspector();
+        });
+      }
+
+      document.getElementById("line-key").addEventListener("click", function (e) {
+        var chip = e.target.closest("[data-line]");
+        if (!chip) return;
+        var lid = chip.getAttribute("data-line");
+        state.activeLine = state.activeLine === lid ? "ALL" : lid;
+        renderLineKey(); renderMap();
+      });
+
+      document.getElementById("transit-svg").addEventListener("click", function (e) {
+        var hit = e.target.closest("[data-station]");
+        if (hit) {
+          state.selectedId = hit.getAttribute("data-station");
+          renderMap(); renderInspector();
+          return;
+        }
+        var buoy = e.target.closest("[data-buoy]");
+        if (buoy) {
+          var b = BUOYS[Number(buoy.getAttribute("data-buoy"))];
+          toast("Mở " + b.label + (b.due ? " (" + b.due + " mục cần ôn)" : " — trạng thái ổn định"));
+        }
+      });
+
+      document.getElementById("btn-soft").addEventListener("click", function () {
+        state.showSoft = !state.showSoft; this.classList.toggle("is-on", state.showSoft); renderMap();
+      });
+      document.getElementById("btn-route").addEventListener("click", function () {
+        state.showRoute = !state.showRoute; this.classList.toggle("is-on", state.showRoute); renderMap();
+      });
+      document.getElementById("btn-focus").addEventListener("click", function () {
+        state.focusMode = !state.focusMode; this.classList.toggle("is-on", state.focusMode); renderMap();
+      });
+
+      renderLineKey();
+      renderMap();
+      renderInspector();
+    })();
+  </script>
+</body>
+</html>

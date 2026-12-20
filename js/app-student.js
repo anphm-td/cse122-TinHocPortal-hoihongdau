@@ -2816,12 +2816,56 @@
       }
     }
 
+    function renderPracticeShelf(curriculum) {
+      var shelf = document.getElementById("sdash-practice-shelf");
+      if (!shelf) return;
+      var rawPractices = (curriculum && Array.isArray(curriculum.practices) && curriculum.practices.length)
+        ? curriculum.practices
+        : (S.load("practices") || []);
+      var unlocked = rawPractices.map(normalizePracticeRecord).filter(function (p) {
+        return p.status !== "archived" && getChapterStatusSafe(p.chapterId).unlocked;
+      });
+      if (!unlocked.length) return;
+
+      var preferredIds = ["TH-W04", "TH-E01", "TH-P01", "TH-OS03", "TH-NET02", "TH-SEC02", "TH-ALG02", "TH-W01", "TH-E02"];
+      var picked = [];
+      preferredIds.forEach(function (id) {
+        if (picked.length >= 6) return;
+        var hit = unlocked.find(function (p) { return p.id === id; });
+        if (hit) picked.push(hit);
+      });
+      unlocked.forEach(function (p) {
+        if (picked.length < 6 && picked.indexOf(p) === -1) picked.push(p);
+      });
+
+      var stepsMap = S.load("practiceSteps") || {};
+      shelf.innerHTML = picked.map(function (p) {
+        var saved = Array.isArray(stepsMap[p.id]) ? stepsMap[p.id].filter(Boolean).length : 0;
+        var total = p.steps.length || 5;
+        return (
+          '<a class="sim-showcase-card" href="student-practice-do.html?id=' + encodeURIComponent(p.id) + '">' +
+            '<div class="sim-showcase-card__top">' +
+              '<span class="sim-showcase-card__code">' + esc(p.id) + '</span>' +
+              '<span class="badge badge-info">' + esc(p.shortSoftware) + '</span>' +
+            '</div>' +
+            '<h3 class="sim-showcase-card__title">' + esc(p.title) + '</h3>' +
+            '<p class="sim-showcase-card__desc">' + esc(p.desc || p.chapter) + '</p>' +
+            '<div class="sim-showcase-card__foot">' +
+              '<span>' + (saved > 0 ? ("Đã xong " + saved + "/" + total + " bước") : (total + " bước • " + p.estimatedMinutes + "p")) + '</span>' +
+              '<span class="sim-showcase-card__cta">Mở mô phỏng →</span>' +
+            '</div>' +
+          '</a>'
+        );
+      }).join("");
+    }
+
     function renderDashboardViews(curriculum) {
       if (!curriculum) return;
       updateMetricsAndContinue(curriculum);
       renderCustomRouteBanner(curriculum);
       renderHazeBanner(curriculum);
       renderOceanMapOrCards(curriculum);
+      renderPracticeShelf(curriculum);
     }
 
     var toggleOceanBtn = document.getElementById("toggle-ocean-view-btn");
@@ -6153,10 +6197,18 @@
     var s = currentStudent();
     var filterBtns = filterRow.querySelectorAll("button");
     var currentTab = "todo";
+    var currentChapterFilter = "all";
     var mergedPractices = [];
 
     container.querySelectorAll("section.assign-card:not(.assign-card--column)").forEach(function (el) { el.remove(); });
     var flowCard = container.querySelector("section.assign-card--column");
+    var chapterBar = document.createElement("div");
+    chapterBar.className = "assign-chapter-bar";
+    chapterBar.setAttribute("role", "group");
+    chapterBar.setAttribute("aria-label", "Lọc bài tập theo chương");
+    if (flowCard) container.insertBefore(chapterBar, flowCard);
+    else container.appendChild(chapterBar);
+
     var listWrap = document.createElement("div");
     listWrap.className = "stack";
     listWrap.style.gap = "var(--sp-4)";
@@ -6207,7 +6259,26 @@
         btn.setAttribute("aria-pressed", active ? "true" : "false");
       });
 
-      var shown = all.filter(function (x) { return x.status === currentTab; });
+      var chOrder = ["ch1", "ch2", "ch3", "ch4", "ch5"];
+      var unlockedChs = chOrder.filter(function (cid) {
+        return all.some(function (x) { return x.practice.chapterId === cid; });
+      });
+      if (unlockedChs.length > 1) {
+        chapterBar.hidden = false;
+        chapterBar.innerHTML =
+          '<button type="button" class="assign-chapter-pill' + (currentChapterFilter === "all" ? " is-active" : "") + '" data-assign-ch="all">Tất cả (' + all.length + ')</button>' +
+          unlockedChs.map(function (cid) {
+            var cnt = all.filter(function (x) { return x.practice.chapterId === cid; }).length;
+            var num = cid.replace("ch", "");
+            return '<button type="button" class="assign-chapter-pill' + (currentChapterFilter === cid ? " is-active" : "") + '" data-assign-ch="' + cid + '">Chương ' + num + ' (' + cnt + ')</button>';
+          }).join("");
+      } else {
+        chapterBar.hidden = true;
+      }
+
+      var shown = all.filter(function (x) {
+        return x.status === currentTab && (currentChapterFilter === "all" || x.practice.chapterId === currentChapterFilter);
+      });
       if (!shown.length) {
         listWrap.innerHTML = '<div class="empty-state"><p class="empty-state__title">Không có bài tập nào ở trạng thái này</p><p class="empty-state__desc">Chuyển sang các mục khác để theo dõi bài làm của bạn.</p></div>';
         return;
@@ -6222,13 +6293,9 @@
 
         if (item.status === "todo") {
           desc = (item.savedSteps > 0 ? "Đã làm " + item.savedSteps + "/" + p.steps.length + " bước • Chưa nộp" : "Chưa bắt đầu") + " • " + p.chapter + " • " + p.estimatedMinutes + " phút";
-          if (item.savedSteps > 0) {
-            actionsHtml =
-              '<a class="btn btn--secondary btn--sm" href="' + detailHref + '">Xem đề bài</a>' +
-              '<a class="btn btn--primary btn--sm" href="' + doHref + '">Làm tiếp</a>';
-          } else {
-            actionsHtml = '<a class="btn btn--primary btn--sm" href="' + detailHref + '">Xem đề bài</a>';
-          }
+          actionsHtml =
+            '<a class="btn btn--secondary btn--sm" href="' + detailHref + '">Xem đề bài</a>' +
+            '<a class="btn btn--primary btn--sm" href="' + doHref + '">' + (item.savedSteps > 0 ? "Làm tiếp" : "Thực hành ngay") + "</a>";
         } else if (item.status === "waiting") {
           desc = "Đã nộp " + item.sub.submittedAt + " • Đang chờ giảng viên chấm";
           actionsHtml =
@@ -6264,6 +6331,13 @@
         currentTab = tabKeys[idx] || "todo";
         render();
       });
+    });
+
+    chapterBar.addEventListener("click", function (e) {
+      var pill = e.target.closest("[data-assign-ch]");
+      if (!pill) return;
+      currentChapterFilter = pill.getAttribute("data-assign-ch") || "all";
+      render();
     });
 
     function loadAssignments(mode) {

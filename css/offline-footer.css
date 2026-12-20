@@ -1,0 +1,925 @@
+/* Footer chủ đề Đáy Đại Dương & Cá Lồng Đèn (offline-footer) — TinHocPortal */
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Noto+Serif:wght@400&display=swap");
+
+@property --lit {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --light-radius {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 52%;
+}
+
+@property --light-intensity {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+.ofl-footer {
+  --u: calc(100vw / 1902);
+  --lit: 0;
+  --light-x: 45%;
+  --light-y: 66%;
+  --light-radius: 56%;
+  --light-intensity: 1;
+  --ofl-transition: 520ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Bảng màu văn bản chuẩn WCAG AA/AAA trên cả 2 trạng thái ON & OFF */
+  --ofl-text-primary: #f8fbff;
+  --ofl-text-secondary: #dce8f5;
+  --ofl-text-muted: #bdd0e4;
+  --ofl-text-link-hover: #fff3b0;
+
+  position: relative;
+  width: 100%;
+  min-height: clamp(660px, 100svh, 940px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  background: #061428;
+  color: var(--ofl-text-primary);
+  isolation: isolate;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Trạng thái ĐÈN TẮT (Readability-First Deep Ocean — không tối đen, giữ tương phản >= 8:1) */
+.ofl-footer[data-light="off"] {
+  --light-radius: 14%;
+  --light-intensity: 0;
+  --ofl-text-primary: #f1f6fc;
+  --ofl-text-secondary: #d2e1f1;
+  --ofl-text-muted: #b2c6dc;
+  --ofl-text-link-hover: #d8ecff;
+}
+
+/* 1. Nền chuyển sắc độ sâu đáy đại dương (z-index: 0) */
+.ofl-ocean-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      #0c2747 0%,
+      #091e39 28%,
+      #06152a 62%,
+      #040e1e 100%
+    );
+  transition: opacity var(--ofl-transition);
+}
+
+.ofl-ocean-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      #07182f 0%,
+      #051225 32%,
+      #040d1c 68%,
+      #030914 100%
+    );
+  opacity: 0;
+  transition: opacity var(--ofl-transition);
+}
+
+.ofl-footer[data-light="off"] .ofl-ocean-bg::after {
+  opacity: 1;
+}
+
+/* Dải ánh sáng nước (caustics / depth rays) cực nhẹ phía trên (z-index: 1) */
+.ofl-ocean-rays {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 55%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.34;
+  background:
+    radial-gradient(ellipse 46% 78% at 22% -8%, rgba(84, 168, 224, 0.14), transparent 72%),
+    radial-gradient(ellipse 38% 68% at 54% -12%, rgba(92, 182, 232, 0.11), transparent 70%),
+    radial-gradient(ellipse 44% 72% at 82% -8%, rgba(72, 148, 206, 0.12), transparent 72%);
+  transition: opacity var(--ofl-transition);
+}
+
+.ofl-footer[data-light="off"] .ofl-ocean-rays {
+  opacity: 0.16;
+}
+
+/* Canvas hạt phù du & bong bóng nhỏ (z-index: 1) */
+.ofl-fx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 2. Lớp ánh sáng vàng ấm lan tỏa HÌNH TRÒN đồng tâm phía sau (z-index: 2) */
+.ofl-light-halo {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at var(--light-x) var(--light-y),
+      rgba(255, 243, 176, 0.42) 0%,
+      rgba(255, 209, 102, 0.28) 9%,
+      rgba(255, 196, 70, 0.22) 20%,
+      rgba(255, 180, 56, 0.11) 36%,
+      rgba(240, 160, 44, 0.04) 54%,
+      rgba(240, 160, 44, 0) 74%
+    );
+  opacity: 1;
+  transform-origin: var(--light-x) var(--light-y);
+  transition:
+    opacity var(--ofl-transition),
+    --light-radius var(--ofl-transition);
+}
+
+.ofl-footer[data-light="off"] .ofl-light-halo {
+  opacity: 0;
+}
+
+/* Lớp hắt sáng vàng tròn mềm phía trước cá & cát nhưng DƯỚI lưới chữ (z-index: 4) */
+.ofl-light-bloom {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(
+      circle at var(--light-x) var(--light-y),
+      rgba(255, 243, 176, 0.52) 0%,
+      rgba(255, 209, 102, 0.30) 6%,
+      rgba(255, 196, 70, 0.16) 15%,
+      rgba(255, 184, 58, 0.07) 29%,
+      rgba(255, 170, 45, 0) 48%
+    );
+  opacity: 1;
+  transition: opacity var(--ofl-transition);
+}
+
+.ofl-footer[data-light="off"] .ofl-light-bloom {
+  opacity: 0;
+}
+
+/* Lớp phủ tối rất nhẹ chỉ ở phần đáy xa đèn để tăng chiều sâu đại dương (KHÔNG đè chữ) */
+.ofl-depth-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at var(--light-x) var(--light-y),
+      rgba(4, 12, 24, 0) 0%,
+      rgba(4, 12, 24, 0.08) 38%,
+      rgba(3, 10, 21, 0.32) 78%,
+      rgba(2, 8, 18, 0.44) 100%
+    );
+  opacity: 0.7;
+  transition: opacity var(--ofl-transition);
+}
+
+.ofl-footer[data-light="off"] .ofl-depth-vignette {
+  opacity: 0.55;
+}
+
+/* 3. Khung nội dung cột chữ phía trên (z-index: 5 — luôn nổi trên mọi hiệu ứng nền & ánh sáng) */
+.ofl-grid {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns:
+    minmax(260px, calc(528 * var(--u)))
+    minmax(175px, calc(404 * var(--u)))
+    minmax(175px, calc(404 * var(--u)))
+    minmax(175px, 1fr);
+  column-gap: clamp(18px, 2vw, 32px);
+  padding: clamp(44px, calc(74 * var(--u)), 78px) clamp(24px, calc(40 * var(--u)), 56px) 16px clamp(28px, calc(105 * var(--u)), 112px);
+  align-items: start;
+}
+
+.ofl-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.ofl-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(11px, calc(18 * var(--u)), 20px);
+}
+
+.ofl-power {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  color: var(--ofl-text-primary);
+  cursor: pointer;
+  font-family: "Instrument Serif", "Noto Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(40px, calc(58 * var(--u)), 60px);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: center;
+  text-align: left;
+  transition: color var(--ofl-transition);
+}
+
+.ofl-power:focus-visible {
+  outline: 2px solid #ffd166;
+  outline-offset: 6px;
+  border-radius: 6px;
+}
+
+.ofl-word {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+.ofl-o {
+  display: inline-block;
+  height: 0.74em;
+  width: auto;
+  vertical-align: -0.06em;
+  margin: 0 0.02em;
+  overflow: visible;
+  transform-origin: 50% 62%;
+  transition: transform 0.18s ease, filter 0.32s ease, color var(--ofl-transition);
+}
+
+.ofl-o path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4.6;
+  stroke-linecap: round;
+}
+
+.ofl-o__halo path {
+  stroke: #ffd166;
+  stroke-width: 9;
+  filter: blur(3.5px);
+  opacity: var(--lit);
+}
+
+.ofl-footer[data-light="on"] .ofl-o {
+  color: #fff3b0;
+  filter:
+    drop-shadow(0 0 6px rgba(255, 209, 102, 0.65))
+    drop-shadow(0 0 14px rgba(255, 196, 70, 0.35));
+}
+
+.ofl-footer[data-light="off"] .ofl-o {
+  color: #d7e6f5;
+  filter: none;
+}
+
+.ofl-power:hover .ofl-o {
+  filter:
+    drop-shadow(0 0 8px rgba(255, 243, 176, 0.9))
+    drop-shadow(0 0 16px rgba(255, 209, 102, 0.5));
+}
+
+.ofl-power:active .ofl-o {
+  transform: scale(0.94);
+}
+
+.ofl-tagline {
+  margin: clamp(14px, calc(20 * var(--u)), 22px) 0 0;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  font-size: clamp(14.5px, calc(19 * var(--u)), 19.5px);
+  line-height: 1.5;
+  max-width: clamp(260px, calc(310 * var(--u)), 340px);
+  color: var(--ofl-text-secondary);
+  transition: color var(--ofl-transition);
+}
+
+.ofl-copy {
+  margin: clamp(18px, calc(28 * var(--u)), 34px) 0 0;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  font-size: clamp(13px, calc(16.5 * var(--u)), 17px);
+  line-height: 1.45;
+  max-width: clamp(320px, calc(420 * var(--u)), 440px);
+  color: var(--ofl-text-muted);
+  transition: color var(--ofl-transition);
+}
+
+.ofl-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: clamp(12px, calc(16 * var(--u)), 18px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ofl-legal .ofl-link {
+  font-size: clamp(13px, calc(15.5 * var(--u)), 16px);
+  color: var(--ofl-text-secondary);
+}
+
+.ofl-legal .ofl-link[aria-current="page"] {
+  color: var(--ofl-text-primary);
+  font-weight: 500;
+}
+
+.ofl-h {
+  font-family: "Newsreader", "Noto Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(24px, calc(34 * var(--u)), 36px);
+  line-height: 1.15;
+  margin: 0 0 clamp(18px, calc(34 * var(--u)), 38px);
+  color: var(--ofl-text-primary);
+  transition: color var(--ofl-transition);
+}
+
+.ofl-link {
+  position: relative;
+  display: inline-block;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  font-weight: 400;
+  font-size: clamp(14.5px, calc(19 * var(--u)), 19.5px);
+  line-height: 1.35;
+  color: var(--ofl-text-primary);
+  text-decoration: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  transition: color 0.25s ease;
+}
+
+.ofl-link:hover {
+  color: var(--ofl-text-link-hover);
+}
+
+.ofl-link:focus-visible {
+  outline: 2px solid #ffd166;
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+.ofl-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.18em;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.32s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.ofl-link:hover::after,
+.ofl-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.ofl-link[data-mode] {
+  color: var(--ofl-text-secondary);
+}
+
+.ofl-link.is-active {
+  color: var(--ofl-text-primary);
+  font-weight: 500;
+}
+
+.ofl-link.is-active::before {
+  content: "• ";
+  font-weight: 500;
+  color: #ffd166;
+  transition: color var(--ofl-transition);
+}
+
+.ofl-footer[data-light="off"] .ofl-link.is-active::before {
+  color: #8cc4f0;
+}
+
+/* ============================================================
+   4. BỐI CẢNH ĐÁY BIỂN, CÁ LỒNG ĐÈN & NỀN CÁT (z-index: 3)
+   ============================================================ */
+.ofl-scene {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  flex: 1 0 auto;
+  min-height: clamp(290px, 43vh, 430px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* Nền cát uốn lượn đáy trang (bám sát đáy footer) */
+.ofl-seabed-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: clamp(128px, 19vw, 220px);
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ofl-seabed-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Ánh hắt vàng lên nền cát & gợn cát khi đèn bật */
+.ofl-sand-light {
+  opacity: 1;
+  transition: opacity var(--ofl-transition);
+}
+
+.ofl-footer[data-light="off"] .ofl-sand-light {
+  opacity: 0;
+}
+
+.ofl-sand-ripple-lit {
+  opacity: 0.72;
+  transition: opacity var(--ofl-transition);
+}
+
+.ofl-footer[data-light="off"] .ofl-sand-ripple-lit {
+  opacity: 0;
+}
+
+/* Rong biển đung đưa siêu nhẹ theo dòng nước đáy biển */
+.ofl-kelp-sway {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: ofl-kelp-drift 7.2s ease-in-out infinite;
+}
+
+.ofl-kelp-sway--slow {
+  animation-duration: 9.4s;
+  animation-delay: -2.6s;
+}
+
+.ofl-kelp-sway--mid {
+  animation-duration: 8.1s;
+  animation-delay: -4.1s;
+}
+
+@keyframes ofl-kelp-drift {
+  0%, 100% {
+    transform: rotate(-1.8deg);
+  }
+  50% {
+    transform: rotate(2.1deg);
+  }
+}
+
+/* Khung sân khấu cá lồng đèn — neo phía trên đồi cát trung tâm */
+.ofl-angler-stage {
+  position: relative;
+  z-index: 2;
+  width: clamp(320px, 34vw, 520px);
+  aspect-ratio: 560 / 360;
+  margin-bottom: clamp(34px, 4.6vw, 76px);
+  transform: translateX(3%);
+  pointer-events: none;
+}
+
+.ofl-angler-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Chuyển động bồng bềnh tự nhiên của cá lồng đèn */
+.ofl-fish-float {
+  transform-box: view-box;
+  transform-origin: 315px 190px;
+  animation: ofl-fish-hover 6.4s ease-in-out infinite;
+}
+
+@keyframes ofl-fish-hover {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(0.8deg);
+  }
+}
+
+/* Vây ngực & đuôi quạt nhẹ nhàng */
+.ofl-fin-pectoral {
+  transform-box: view-box;
+  transform-origin: 304px 214px;
+  animation: ofl-fin-wave 3.6s ease-in-out infinite;
+}
+
+@keyframes ofl-fin-wave {
+  0%, 100% {
+    transform: rotate(0deg) scaleX(1);
+  }
+  50% {
+    transform: rotate(-7deg) scaleX(0.95);
+  }
+}
+
+.ofl-fin-tail {
+  transform-box: view-box;
+  transform-origin: 444px 186px;
+  animation: ofl-tail-swish 5.2s ease-in-out infinite;
+}
+
+@keyframes ofl-tail-swish {
+  0%, 100% {
+    transform: rotate(-1.6deg) scaleX(1);
+  }
+  50% {
+    transform: rotate(2.2deg) scaleX(0.96);
+  }
+}
+
+/* Cần câu & bóng đèn rung rinh rất chậm tạo sức sống */
+.ofl-lure-group {
+  transform-box: view-box;
+  transform-origin: 244px 132px;
+  animation: ofl-lure-sway 4.8s ease-in-out infinite;
+}
+
+@keyframes ofl-lure-sway {
+  0%, 100% {
+    transform: rotate(-1.2deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
+}
+
+/* Trạng thái ánh sáng trên thân cá & bóng đèn (chuyển mượt 520ms ease-in-out) */
+.ofl-fish-rim,
+.ofl-bulb-glow-layers,
+.ofl-lure-core-lit,
+.ofl-fish-shadow-lit {
+  opacity: 1;
+  transition: opacity var(--ofl-transition);
+}
+
+.ofl-footer[data-light="off"] .ofl-fish-rim,
+.ofl-footer[data-light="off"] .ofl-bulb-glow-layers,
+.ofl-footer[data-light="off"] .ofl-lure-core-lit,
+.ofl-footer[data-light="off"] .ofl-fish-shadow-lit {
+  opacity: 0;
+}
+
+.ofl-bulb-glass-off {
+  opacity: 0;
+  transition: opacity var(--ofl-transition);
+}
+
+.ofl-footer[data-light="off"] .ofl-bulb-glass-off {
+  opacity: 1;
+}
+
+.ofl-bulb-glass-on {
+  opacity: 1;
+  transition: opacity var(--ofl-transition);
+}
+
+.ofl-footer[data-light="off"] .ofl-bulb-glass-on {
+  opacity: 0;
+}
+
+/* Biểu tượng công tắc nguồn tích hợp ngay bên trong bóng đèn cá */
+.ofl-bulb-glyph {
+  fill: none;
+  stroke: #7a4b04;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke var(--ofl-transition), opacity var(--ofl-transition);
+}
+
+.ofl-footer[data-light="off"] .ofl-bulb-glyph {
+  stroke: #a8d0f5;
+  opacity: 0.92;
+}
+
+/* Nhịp thở nhẹ cho vòng sáng bóng đèn khi bật */
+.ofl-bulb-pulse {
+  transform-box: view-box;
+  transform-origin: 118px 156px;
+  animation: ofl-bulb-breathe 3.4s ease-in-out infinite;
+}
+
+@keyframes ofl-bulb-breathe {
+  0%, 100% {
+    transform: scale(0.96);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+/* ============================================================
+   5. NÚT BẬT / TẮT TÍCH HỢP TRỰC TIẾP TRÊN BÓNG ĐÈN CÁ (z-index: 6)
+   Khóa đúng tọa độ (118, 156) trong viewBox 560x360 = (21.0714%, 43.3333%)
+   ============================================================ */
+.ofl-bulb-btn {
+  position: absolute;
+  left: 21.0714%;
+  top: 43.3333%;
+  width: clamp(54px, 13.5%, 74px);
+  height: clamp(54px, 21%, 74px);
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  pointer-events: auto;
+  cursor: pointer;
+  appearance: none;
+  border: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff3b0;
+  display: grid;
+  place-items: center;
+  animation: ofl-btn-float 6.4s ease-in-out infinite;
+  transition: transform 0.25s ease, box-shadow 0.35s ease;
+}
+
+@keyframes ofl-btn-float {
+  0%, 100% {
+    transform: translate(-50%, -50%);
+  }
+  50% {
+    transform: translate(-50%, calc(-50% - 6px));
+  }
+}
+
+/* Vòng nhận biết tương tác (affordance ring — tinh tế, không tạo viền kép gắt) */
+.ofl-bulb-btn::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 243, 176, 0.42);
+  box-shadow: 0 0 18px rgba(255, 209, 102, 0.28);
+  opacity: 0.22;
+  transform: scale(0.95);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    border-color var(--ofl-transition),
+    box-shadow var(--ofl-transition);
+}
+
+.ofl-footer[data-light="off"] .ofl-bulb-btn::before {
+  border-color: rgba(168, 208, 245, 0.62);
+  box-shadow: 0 0 16px rgba(130, 188, 240, 0.28);
+  opacity: 0.72;
+  animation: ofl-off-invite 2.8s ease-in-out infinite;
+}
+
+@keyframes ofl-off-invite {
+  0%, 100% {
+    transform: scale(0.94);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.92;
+  }
+}
+
+.ofl-bulb-btn:hover::before,
+.ofl-bulb-btn:focus-visible::before {
+  opacity: 1;
+  transform: scale(1.1);
+  border-color: #fff3b0;
+  box-shadow:
+    0 0 16px rgba(255, 243, 176, 0.7),
+    0 0 32px rgba(255, 209, 102, 0.45);
+}
+
+.ofl-bulb-btn:focus-visible {
+  outline: 2.5px solid #ffd166;
+  outline-offset: 6px;
+}
+
+.ofl-bulb-btn:active::before {
+  transform: scale(0.9);
+}
+
+/* Hover lên bóng đèn làm cần câu khẽ rung nhẹ và đèn sáng thêm */
+.ofl-angler-stage.is-bulb-hover .ofl-bulb-glow-layers {
+  filter: brightness(1.14);
+}
+
+.ofl-angler-stage.is-bulb-hover .ofl-lure-group {
+  animation-duration: 2.2s;
+}
+
+/* Nhãn gợi ý nhỏ gọn khi hover / focus vào bóng đèn (đặt gọn dưới bóng đèn, không che cần câu) */
+.ofl-bulb-tip {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-4px);
+  white-space: nowrap;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: #f8fbff;
+  background: rgba(7, 22, 42, 0.9);
+  border: 1px solid rgba(255, 217, 118, 0.48);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.36);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease, border-color var(--ofl-transition);
+}
+
+.ofl-footer[data-light="off"] .ofl-bulb-tip {
+  border-color: rgba(154, 198, 238, 0.52);
+}
+
+.ofl-bulb-btn:hover .ofl-bulb-tip,
+.ofl-bulb-btn:focus-visible .ofl-bulb-tip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Entrance stagger (chỉ kích hoạt sau khi JS gắn .ofl-js) */
+.ofl-footer.ofl-js .ofl-rise {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.85s ease,
+    transform 0.85s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--i, 0) * 55ms);
+}
+
+.ofl-footer.is-in .ofl-rise {
+  opacity: 1;
+  transform: none;
+}
+
+/* ============================================================
+   6. RESPONSIVE — TABLET (<= 1040px) & MOBILE (<= 760px)
+   ============================================================ */
+@media (max-width: 1040px) {
+  .ofl-footer {
+    min-height: 760px;
+  }
+
+  .ofl-grid {
+    grid-template-columns: minmax(240px, 1.4fr) 1fr 1fr 1fr;
+    padding: 48px 28px 12px;
+    column-gap: 20px;
+  }
+
+  .ofl-angler-stage {
+    width: clamp(300px, 44vw, 440px);
+    margin-bottom: clamp(32px, 5vw, 56px);
+  }
+}
+
+@media (max-width: 760px) {
+  .ofl-footer {
+    height: auto;
+    min-height: 100svh;
+  }
+
+  .ofl-grid {
+    grid-template-columns: 1fr 1fr;
+    padding: 44px 22px 16px;
+    column-gap: 18px;
+    row-gap: 30px;
+  }
+
+  .ofl-brand {
+    grid-column: 1 / -1;
+  }
+
+  .ofl-power {
+    font-size: 44px;
+  }
+
+  .ofl-tagline {
+    margin-top: 14px;
+    font-size: 15px;
+    max-width: 320px;
+  }
+
+  .ofl-copy {
+    margin-top: 18px;
+    font-size: 13px;
+    max-width: none;
+  }
+
+  .ofl-legal {
+    gap: 8px 16px;
+    margin-top: 12px;
+  }
+
+  .ofl-legal .ofl-link {
+    font-size: 13px;
+  }
+
+  .ofl-h {
+    font-size: 25px;
+    margin-bottom: 14px;
+  }
+
+  .ofl-col ul {
+    gap: 11px;
+  }
+
+  .ofl-link {
+    font-size: 15px;
+  }
+
+  .ofl-scene {
+    min-height: 270px;
+    padding-top: 18px;
+  }
+
+  .ofl-seabed-wrap {
+    height: 126px;
+  }
+
+  .ofl-angler-stage {
+    width: min(86vw, 340px);
+    margin-bottom: 34px;
+    transform: translateX(4%);
+  }
+
+  .ofl-bulb-btn {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+/* Tôn trọng prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .ofl-rise,
+  .ofl-footer.ofl-js .ofl-rise {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .ofl-fish-float,
+  .ofl-fin-pectoral,
+  .ofl-fin-tail,
+  .ofl-lure-group,
+  .ofl-bulb-pulse,
+  .ofl-kelp-sway,
+  .ofl-bulb-btn,
+  .ofl-bulb-btn::before {
+    animation: none !important;
+  }
+
+  .ofl-o,
+  .ofl-ocean-bg::after,
+  .ofl-ocean-rays,
+  .ofl-light-halo,
+  .ofl-light-bloom,
+  .ofl-depth-vignette,
+  .ofl-fish-rim,
+  .ofl-bulb-glow-layers,
+  .ofl-lure-core-lit,
+  .ofl-sand-light,
+  .ofl-sand-ripple-lit {
+    transition-duration: 180ms !important;
+  }
+}

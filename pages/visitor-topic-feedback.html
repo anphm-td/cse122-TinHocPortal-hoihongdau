@@ -13,10 +13,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css?v=20261213-roboto">
   <link rel="stylesheet" href="../css/responsive.css">
   <link rel="stylesheet" href="../vendor/bootstrap/5.3.9/bootstrap.scoped.min.css">
   <link rel="stylesheet" href="../css/bs-bridge.css?v=20261213-brand">
+  <link rel="stylesheet" href="../css/offline-footer.css?v=20261219c">
   <script src="../js/theme.js?v=20261211"></script>
   <script src="../js/icons.js" defer></script>
   <script src="../js/store.js" defer></script>
@@ -24,6 +26,7 @@
   <script src="../vendor/bootstrap/5.3.9/bootstrap.bundle.min.js" defer></script>
   <script src="../js/auth.js?v=20261211" defer></script>
   <script src="../js/app-portal.js?v=20261211" defer></script>
+  <script src="../js/offline-footer.js?v=20261219c" defer></script>
 </head>
 <body data-role="guest" data-page="visitor-feedback">
   <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
@@ -121,21 +124,58 @@
   </main>
 
   <!-- SHELL:site-footer — sửa qua design/snippet-shells.html -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="site-footer__brand">
-        <a class="logo logo--sm" href="../index.html">
-          <img class="logo__img logo__img--dark" src="../assets/brand/logos/logo-horizontal-dark-mode-sm.png" alt="TinHocPortal" height="36">
-          <img class="logo__img logo__img--light" src="../assets/brand/logos/logo-horizontal-light-mode-sm.png" alt="TinHocPortal" height="36">
-        </a>
-        <p class="site-footer__note mb-0">© 2026 TinHocPortal — Học phần Tin học đại cương CSE122 (Nhóm hoihongdau)</p>
+  <footer class="ofl-footer" data-light="on" data-state="online" aria-label="Chân trang TinHocPortal">
+    <div class="ofl-ocean-bg" aria-hidden="true"></div>
+    <div class="ofl-ocean-rays" aria-hidden="true"></div>
+    <div class="ofl-depth-vignette" aria-hidden="true"></div>
+    <div class="ofl-light-halo" aria-hidden="true"></div>
+    <div class="ofl-grid">
+      <div class="ofl-brand">
+        <button type="button" class="ofl-power ofl-rise" aria-pressed="true" aria-label="TinHocPortal — tắt đèn cá lồng đèn">
+          <span class="ofl-word" aria-hidden="true">TinH<svg class="ofl-o" viewBox="0 0 50 62" focusable="false">
+            <g class="ofl-o__halo"><path d="M14.2 22.6 A19 19 0 1 0 35.8 22.6"/><path d="M25 6.5 V33"/></g>
+            <g class="ofl-o__glyph"><path d="M14.2 22.6 A19 19 0 1 0 35.8 22.6"/><path d="M25 6.5 V33"/></g>
+          </svg>cPortal</span>
+        </button>
+        <p class="ofl-tagline ofl-rise">Học Tin học qua trải nghiệm thực hành • CSE122</p>
+        <p class="ofl-copy site-footer__note ofl-rise">© 2026 TinHocPortal — Học phần Tin học đại cương CSE122 (Nhóm hoihongdau)</p>
+        <nav aria-label="Liên kết pháp lý và bản quyền">
+          <ul class="ofl-legal">
+            <li class="ofl-rise"><a class="ofl-link" href="privacy.html">Chính sách bảo mật</a></li>
+            <li class="ofl-rise"><a class="ofl-link" href="terms.html">Điều khoản sử dụng</a></li>
+            <li class="ofl-rise"><a class="ofl-link" href="terms.html#open-source-licenses">Giấy phép mã nguồn mở</a></li>
+          </ul>
+        </nav>
       </div>
-      <nav class="site-footer__links" aria-label="Liên kết pháp lý và bản quyền">
-        <a href="privacy.html">Chính sách bảo mật</a>
-        <a href="terms.html">Điều khoản sử dụng</a>
-        <a href="terms.html#open-source-licenses">Giấy phép mã nguồn mở</a>
+      <nav class="ofl-col" aria-labelledby="ofl-h-learn">
+        <h2 id="ofl-h-learn" class="ofl-h ofl-rise">Học tập</h2>
+        <ul>
+          <li class="ofl-rise"><a class="ofl-link" href="visitor-course-overview.html">Chương trình 5 chương</a></li>
+          <li class="ofl-rise"><a class="ofl-link" href="../index.html#cach-hoc">Cách học</a></li>
+          <li class="ofl-rise"><a class="ofl-link" href="visitor-practice-preview.html">Học thử thực hành</a></li>
+          <li class="ofl-rise"><a class="ofl-link" href="visitor-topic-feedback.html">Góp ý chủ đề</a></li>
+        </ul>
       </nav>
+      <nav class="ofl-col" aria-labelledby="ofl-h-acc">
+        <h2 id="ofl-h-acc" class="ofl-h ofl-rise">Tài khoản</h2>
+        <ul>
+          <li class="ofl-rise"><a class="ofl-link" href="login.html">Đăng nhập</a></li>
+          <li class="ofl-rise"><a class="ofl-link" href="register.html">Đăng ký</a></li>
+          <li class="ofl-rise"><a class="ofl-link" href="forgot-password.html">Quên mật khẩu</a></li>
+          <li class="ofl-rise"><a class="ofl-link" href="settings.html">Cài đặt trải nghiệm</a></li>
+        </ul>
+      </nav>
+      <div class="ofl-col">
+        <h2 class="ofl-h ofl-rise">Chế độ học</h2>
+        <ul data-learning-mode-switch role="group" aria-label="Chọn chế độ học tập">
+          <li class="ofl-rise"><button type="button" class="ofl-link" data-mode="standard">Học thông thường</button></li>
+          <li class="ofl-rise"><button type="button" class="ofl-link" data-mode="ocean">Biển sâu 0–11.000m</button></li>
+          <li class="ofl-rise"><button type="button" class="ofl-link" data-theme-toggle>Giao diện Sáng / Tối</button></li>
+        </ul>
+      </div>
     </div>
+    <div class="ofl-scene" data-ofl-ocean-scene></div>
+    <div class="ofl-light-bloom" aria-hidden="true"></div>
   </footer>
 
 </body>

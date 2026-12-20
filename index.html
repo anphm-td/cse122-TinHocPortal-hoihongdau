@@ -18,17 +18,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261213-roboto">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=20261219a">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="vendor/bootstrap/5.3.9/bootstrap.scoped.min.css">
   <link rel="stylesheet" href="css/bs-bridge.css?v=20261213-brand">
+  <link rel="stylesheet" href="css/offline-footer.css?v=20261219c">
   <script src="js/theme.js?v=20261211"></script>
   <script src="js/icons.js" defer></script>
   <script src="js/store.js" defer></script>
   <script src="js/deep-cs.js" defer></script>
   <script src="vendor/bootstrap/5.3.9/bootstrap.bundle.min.js" defer></script>
   <script src="js/auth.js?v=20261211" defer></script>
-  <script src="js/app-portal.js?v=20261211" defer></script>
+  <script src="js/app-portal.js?v=20261219a" defer></script>
+  <script src="js/offline-footer.js?v=20261219c" defer></script>
 </head>
 <body data-role="guest" data-page="index">
   <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
@@ -281,6 +284,93 @@
       </div>
     </section>
 
+    <!-- 6-Card Interactive Practice Simulation Showcase (3x2 balanced grid) -->
+    <section class="container section" id="thuc-hanh-mau" aria-labelledby="sim-showcase-title">
+      <div class="section-heading mb-4">
+        <h2 id="sim-showcase-title" class="section-heading__title">Trải nghiệm 6 phòng thực hành mô phỏng tiêu biểu</h2>
+        <p class="section-heading__desc">Thao tác trực tiếp trên mô phỏng Word, Excel, PowerShell, DevTools, Bảo mật và Bảng vết Thuật toán ngay trên trình duyệt — không cần cài đặt phần mềm.</p>
+      </div>
+      <div class="sim-showcase-grid" aria-label="6 bài thực hành mô phỏng học thử">
+        <a class="sim-showcase-card" href="pages/visitor-practice-preview.html?demo=TH-W04">
+          <div class="sim-showcase-card__top">
+            <span class="sim-showcase-card__code">TH-W04 • CHƯƠNG 1</span>
+            <span class="badge badge-info">Word Mail Merge</span>
+          </div>
+          <h3 class="sim-showcase-card__title">Trộn thư mời &amp; Thẻ tham dự hàng loạt</h3>
+          <p class="sim-showcase-card__desc">Kết nối bảng Excel nguồn, dựng phôi thẻ 2×5, áp Formatting Switch và xem trước từng bản ghi.</p>
+          <div class="sim-showcase-card__foot">
+            <span>2 bước mở miễn phí</span>
+            <span class="sim-showcase-card__cta">Thử ngay →</span>
+          </div>
+        </a>
+
+        <a class="sim-showcase-card" href="pages/visitor-practice-preview.html?demo=TH-E01">
+          <div class="sim-showcase-card__top">
+            <span class="sim-showcase-card__code">TH-E01 • CHƯƠNG 1</span>
+            <span class="badge badge-teal">Excel Công thức</span>
+          </div>
+          <h3 class="sim-showcase-card__title">Lập bảng điểm &amp; Xét điều kiện tự động</h3>
+          <p class="sim-showcase-card__desc">Viết công thức ROUND với địa chỉ tuyệt đối, bắt điểm liệt bằng IF(AND) và tô màu cảnh báo.</p>
+          <div class="sim-showcase-card__foot">
+            <span>2 bước mở miễn phí</span>
+            <span class="sim-showcase-card__cta">Thử ngay →</span>
+          </div>
+        </a>
+
+        <a class="sim-showcase-card" href="pages/visitor-practice-preview.html?demo=TH-OS03">
+          <div class="sim-showcase-card__top">
+            <span class="sim-showcase-card__code">TH-OS03 • CHƯƠNG 2</span>
+            <span class="badge badge-neutral">PowerShell / CLI</span>
+          </div>
+          <h3 class="sim-showcase-card__title">Tự động hóa quản lý tệp bằng dòng lệnh</h3>
+          <p class="sim-showcase-card__desc">Thực hành pwd, ls, mkdir, ký tự đại diện *.txt/*.log và lọc nhật ký qua đường ống pipe |.</p>
+          <div class="sim-showcase-card__foot">
+            <span>2 bước mở miễn phí</span>
+            <span class="sim-showcase-card__cta">Thử ngay →</span>
+          </div>
+        </a>
+
+        <a class="sim-showcase-card" href="pages/visitor-practice-preview.html?demo=TH-NET02">
+          <div class="sim-showcase-card__top">
+            <span class="sim-showcase-card__code">TH-NET02 • CHƯƠNG 3</span>
+            <span class="badge badge-info">Chrome DevTools</span>
+          </div>
+          <h3 class="sim-showcase-card__title">Quan sát HTTP 200 / 301 / 404 &amp; TLS</h3>
+          <p class="sim-showcase-card__desc">Mở thẻ Network F12 bắt chuyển hướng HTTPS, đọc biểu đồ Waterfall và kiểm định chứng chỉ CA.</p>
+          <div class="sim-showcase-card__foot">
+            <span>2 bước mở miễn phí</span>
+            <span class="sim-showcase-card__cta">Thử ngay →</span>
+          </div>
+        </a>
+
+        <a class="sim-showcase-card" href="pages/visitor-practice-preview.html?demo=TH-SEC02">
+          <div class="sim-showcase-card__top">
+            <span class="sim-showcase-card__code">TH-SEC02 • CHƯƠNG 4</span>
+            <span class="badge badge-warning">Phishing &amp; 3-2-1</span>
+          </div>
+          <h3 class="sim-showcase-card__title">Soi Email Phishing &amp; Sao lưu 3-2-1</h3>
+          <p class="sim-showcase-card__desc">Bóc tách tên miền giả Subdomain Spoofing, lập ma trận 3-2-1 và kiểm thử phục hồi RTO.</p>
+          <div class="sim-showcase-card__foot">
+            <span>2 bước mở miễn phí</span>
+            <span class="sim-showcase-card__cta">Thử ngay →</span>
+          </div>
+        </a>
+
+        <a class="sim-showcase-card" href="pages/visitor-practice-preview.html?demo=TH-ALG02">
+          <div class="sim-showcase-card__top">
+            <span class="sim-showcase-card__code">TH-ALG02 • CHƯƠNG 5</span>
+            <span class="badge badge-teal">Trace Table</span>
+          </div>
+          <h3 class="sim-showcase-card__title">Bảng vết vòng lặp &amp; Lọc nhiễu cảm biến</h3>
+          <p class="sim-showcase-card__desc">Chạy từng lượt bảng vết Trace Table, bắt lỗi lặp vô hạn và đối chiếu kết quả thực thi Python.</p>
+          <div class="sim-showcase-card__foot">
+            <span>2 bước mở miễn phí</span>
+            <span class="sim-showcase-card__cta">Thử ngay →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
     <!-- Hai chế độ học tập (clickable live switches) -->
     <section class="container section" id="che-do-hoc" aria-labelledby="dual-mode-title">
       <div class="section-heading mb-4">
@@ -355,21 +445,292 @@
   </main>
 
   <!-- SHELL:site-footer -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="site-footer__brand">
-        <a class="logo logo--sm" href="index.html">
-          <img class="logo__img logo__img--dark" src="assets/brand/logos/logo-horizontal-dark-mode-sm.png" alt="TinHocPortal" height="36">
-          <img class="logo__img logo__img--light" src="assets/brand/logos/logo-horizontal-light-mode-sm.png" alt="TinHocPortal" height="36">
-        </a>
-        <p class="site-footer__note mb-0">© 2026 TinHocPortal — Học phần Tin học đại cương CSE122 (Nhóm hoihongdau)</p>
+  <footer class="ofl-footer" data-light="on" data-state="online" aria-label="Chân trang TinHocPortal">
+    <div class="ofl-ocean-bg" aria-hidden="true"></div>
+    <div class="ofl-ocean-rays" aria-hidden="true"></div>
+    <div class="ofl-depth-vignette" aria-hidden="true"></div>
+    <div class="ofl-light-halo" aria-hidden="true"></div>
+    <div class="ofl-grid">
+      <div class="ofl-brand">
+        <button type="button" class="ofl-power ofl-rise" aria-pressed="true" aria-label="TinHocPortal — tắt đèn cá lồng đèn">
+          <span class="ofl-word" aria-hidden="true">TinH<svg class="ofl-o" viewBox="0 0 50 62" focusable="false">
+            <g class="ofl-o__halo"><path d="M14.2 22.6 A19 19 0 1 0 35.8 22.6"/><path d="M25 6.5 V33"/></g>
+            <g class="ofl-o__glyph"><path d="M14.2 22.6 A19 19 0 1 0 35.8 22.6"/><path d="M25 6.5 V33"/></g>
+          </svg>cPortal</span>
+        </button>
+        <p class="ofl-tagline ofl-rise">Học Tin học qua trải nghiệm thực hành • CSE122</p>
+        <p class="ofl-copy site-footer__note ofl-rise">© 2026 TinHocPortal — Học phần Tin học đại cương CSE122 (Nhóm hoihongdau)</p>
+        <nav aria-label="Liên kết pháp lý và bản quyền">
+          <ul class="ofl-legal">
+            <li class="ofl-rise"><a class="ofl-link" href="pages/privacy.html">Chính sách bảo mật</a></li>
+            <li class="ofl-rise"><a class="ofl-link" href="pages/terms.html">Điều khoản sử dụng</a></li>
+            <li class="ofl-rise"><a class="ofl-link" href="pages/terms.html#open-source-licenses">Giấy phép mã nguồn mở</a></li>
+          </ul>
+        </nav>
       </div>
-      <nav class="site-footer__links" aria-label="Liên kết pháp lý và bản quyền">
-        <a href="pages/privacy.html">Chính sách bảo mật</a>
-        <a href="pages/terms.html">Điều khoản sử dụng</a>
-        <a href="pages/terms.html#open-source-licenses">Giấy phép mã nguồn mở</a>
+      <nav class="ofl-col" aria-labelledby="ofl-h-learn">
+        <h2 id="ofl-h-learn" class="ofl-h ofl-rise">Học tập</h2>
+        <ul>
+          <li class="ofl-rise"><a class="ofl-link" href="pages/visitor-course-overview.html">Chương trình 5 chương</a></li>
+          <li class="ofl-rise"><a class="ofl-link" href="index.html#cach-hoc">Cách học</a></li>
+          <li class="ofl-rise"><a class="ofl-link" href="pages/visitor-practice-preview.html">Học thử thực hành</a></li>
+          <li class="ofl-rise"><a class="ofl-link" href="pages/visitor-topic-feedback.html">Góp ý chủ đề</a></li>
+        </ul>
       </nav>
+      <nav class="ofl-col" aria-labelledby="ofl-h-acc">
+        <h2 id="ofl-h-acc" class="ofl-h ofl-rise">Tài khoản</h2>
+        <ul>
+          <li class="ofl-rise"><a class="ofl-link" href="pages/login.html">Đăng nhập</a></li>
+          <li class="ofl-rise"><a class="ofl-link" href="pages/register.html">Đăng ký</a></li>
+          <li class="ofl-rise"><a class="ofl-link" href="pages/forgot-password.html">Quên mật khẩu</a></li>
+          <li class="ofl-rise"><a class="ofl-link" href="pages/settings.html">Cài đặt trải nghiệm</a></li>
+        </ul>
+      </nav>
+      <div class="ofl-col">
+        <h2 class="ofl-h ofl-rise">Chế độ học</h2>
+        <ul data-learning-mode-switch role="group" aria-label="Chọn chế độ học tập">
+          <li class="ofl-rise"><button type="button" class="ofl-link" data-mode="standard">Học thông thường</button></li>
+          <li class="ofl-rise"><button type="button" class="ofl-link" data-mode="ocean">Biển sâu 0–11.000m</button></li>
+          <li class="ofl-rise"><button type="button" class="ofl-link" data-theme-toggle>Giao diện Sáng / Tối</button></li>
+        </ul>
+      </div>
     </div>
+    <div class="ofl-scene" data-ofl-ocean-scene>
+      <div class="ofl-seabed-wrap" aria-hidden="true">
+        <svg class="ofl-seabed-svg" viewBox="0 0 1440 220" preserveAspectRatio="xMidYMax slice" focusable="false">
+          <defs>
+            <linearGradient id="ofl-idx-dune-far" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#142942"/>
+              <stop offset="100%" stop-color="#0b192c"/>
+            </linearGradient>
+            <linearGradient id="ofl-idx-dune-mid" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1c354f"/>
+              <stop offset="100%" stop-color="#102136"/>
+            </linearGradient>
+            <linearGradient id="ofl-idx-dune-front" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#26425b"/>
+              <stop offset="52%" stop-color="#1a3147"/>
+              <stop offset="100%" stop-color="#102033"/>
+            </linearGradient>
+            <radialGradient id="ofl-idx-sand-glow" cx="50%" cy="32%" r="50%" fx="50%" fy="20%">
+              <stop offset="0%" stop-color="#ffd166" stop-opacity="0.52"/>
+              <stop offset="32%" stop-color="#f2b64c" stop-opacity="0.26"/>
+              <stop offset="68%" stop-color="#c98f3a" stop-opacity="0.09"/>
+              <stop offset="100%" stop-color="#c98f3a" stop-opacity="0"/>
+            </radialGradient>
+            <clipPath id="ofl-idx-sand-clip">
+              <path d="M0 156 C 180 128, 340 132, 520 148 C 680 162, 830 132, 1020 142 C 1200 152, 1340 128, 1440 144 L 1440 220 L 0 220 Z"/>
+            </clipPath>
+          </defs>
+          <path d="M0 138 C 220 104, 420 142, 680 124 C 920 108, 1180 134, 1440 112 L 1440 220 L 0 220 Z" fill="url(#ofl-idx-dune-far)"/>
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path class="ofl-kelp-sway" d="M 108 176 C 98 144, 114 118, 102 82" stroke="#1b4363" stroke-width="5.5"/>
+            <path class="ofl-kelp-sway" d="M 104 146 C 88 138, 84 126, 94 118" stroke="#225275" stroke-width="3.2"/>
+            <path class="ofl-kelp-sway" d="M 106 122 C 122 114, 124 102, 114 96" stroke="#225275" stroke-width="3"/>
+            <path class="ofl-kelp-sway ofl-kelp-sway--slow" d="M 142 178 C 154 146, 138 122, 150 94" stroke="#183a57" stroke-width="4.5"/>
+            <path class="ofl-kelp-sway ofl-kelp-sway--mid" d="M 176 180 C 168 156, 182 138, 174 116" stroke="#204a6d" stroke-width="3.4"/>
+            <path d="M 222 174 C 222 156, 214 144, 206 132 M 222 162 C 228 148, 238 140, 244 128 M 216 146 C 210 142, 204 142, 198 146 M 232 146 C 238 144, 245 144, 250 149" stroke="#275072" stroke-width="2.6"/>
+          </g>
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path class="ofl-kelp-sway ofl-kelp-sway--slow" d="M 1318 176 C 1328 142, 1310 116, 1324 80" stroke="#1b4363" stroke-width="5.2"/>
+            <path class="ofl-kelp-sway ofl-kelp-sway--slow" d="M 1320 142 C 1336 134, 1340 122, 1330 114" stroke="#225275" stroke-width="3"/>
+            <path class="ofl-kelp-sway" d="M 1282 178 C 1272 152, 1286 132, 1276 106" stroke="#183a57" stroke-width="4.2"/>
+            <path d="M 1228 174 C 1228 158, 1236 146, 1244 136 M 1228 164 C 1220 152, 1212 146, 1206 136" stroke="#275072" stroke-width="2.6"/>
+          </g>
+          <path d="M0 148 C 260 124, 460 156, 740 134 C 980 116, 1220 150, 1440 132 L 1440 220 L 0 220 Z" fill="url(#ofl-idx-dune-mid)" stroke="#244568" stroke-width="1.6"/>
+          <path d="M0 156 C 180 128, 340 132, 520 148 C 680 162, 830 132, 1020 142 C 1200 152, 1340 128, 1440 144 L 1440 220 L 0 220 Z" fill="url(#ofl-idx-dune-front)" stroke="#2c537a" stroke-width="2"/>
+          <g clip-path="url(#ofl-idx-sand-clip)">
+            <ellipse class="ofl-sand-light" data-ofl-sand-glow cx="660" cy="158" rx="420" ry="96" fill="url(#ofl-idx-sand-glow)"/>
+          </g>
+          <g fill="none" stroke="#2b4f74" stroke-width="1.7" stroke-linecap="round" opacity="0.65">
+            <path d="M 164 186 Q 232 178 298 186"/>
+            <path d="M 380 176 Q 465 168 552 177"/>
+            <path d="M 526 196 Q 635 186 748 197"/>
+            <path d="M 624 166 Q 716 158 804 167"/>
+            <path d="M 862 184 Q 952 175 1044 184"/>
+            <path d="M 1088 172 Q 1168 165 1246 173"/>
+          </g>
+          <g class="ofl-sand-ripple-lit" fill="none" stroke="#f7cf74" stroke-width="1.8" stroke-linecap="round">
+            <path d="M 432 175 Q 505 168 574 176" opacity="0.45"/>
+            <path d="M 548 195 Q 646 186 742 195" opacity="0.72"/>
+            <path d="M 612 165 Q 702 158 790 166" opacity="0.82"/>
+            <path d="M 688 180 Q 752 174 816 181" opacity="0.52"/>
+          </g>
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path class="ofl-kelp-sway ofl-kelp-sway--mid" d="M 508 206 C 504 192, 511 180, 506 168 M 517 207 C 522 194, 517 184, 523 174" stroke="#224e6e" stroke-width="2.6"/>
+            <path class="ofl-kelp-sway ofl-kelp-sway--slow" d="M 926 206 C 931 192, 924 180, 930 166 M 916 208 C 912 196, 916 186, 911 177" stroke="#224e6e" stroke-width="2.6"/>
+          </g>
+          <g stroke="#0c1b2e" stroke-width="1.8" stroke-linejoin="round">
+            <ellipse cx="268" cy="184" rx="22" ry="10" fill="#1d3854"/>
+            <ellipse cx="298" cy="190" rx="13" ry="6.5" fill="#264768"/>
+            <ellipse cx="242" cy="193" rx="10" ry="5" fill="#162d47"/>
+            <ellipse cx="546" cy="206" rx="13" ry="5.5" fill="#203d5a"/>
+            <ellipse cx="566" cy="209" rx="8" ry="3.8" fill="#294c6e"/>
+            <ellipse cx="888" cy="206" rx="14" ry="5.8" fill="#203d5a"/>
+            <ellipse cx="866" cy="210" rx="8.5" ry="4" fill="#294c6e"/>
+            <ellipse cx="1166" cy="186" rx="24" ry="10.5" fill="#1d3854"/>
+            <ellipse cx="1136" cy="192" rx="12" ry="6" fill="#264768"/>
+            <ellipse cx="1196" cy="194" rx="11" ry="5.5" fill="#162d47"/>
+          </g>
+          <path d="M 836 207 C 836 200, 845 199, 847 205 C 848 210, 842 211, 839 208" fill="none" stroke="#45729c" stroke-width="1.7" stroke-linecap="round"/>
+          <path d="M 1066 192 C 1066 184, 1077 183, 1079 190 C 1080 195, 1073 197, 1070 193" fill="none" stroke="#3c6791" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="ofl-angler-stage">
+        <svg class="ofl-angler-svg" viewBox="0 0 560 360" aria-hidden="true" focusable="false">
+          <defs>
+            <radialGradient id="ofl-idx-fish-body" cx="34%" cy="38%" r="68%">
+              <stop offset="0%" stop-color="#29486b"/>
+              <stop offset="52%" stop-color="#19304d"/>
+              <stop offset="100%" stop-color="#0f1f34"/>
+            </radialGradient>
+            <linearGradient id="ofl-idx-fin-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#2b5178" stop-opacity="0.92"/>
+              <stop offset="100%" stop-color="#142942" stop-opacity="0.88"/>
+            </linearGradient>
+            <radialGradient id="ofl-idx-face-warmth" cx="12%" cy="36%" r="58%">
+              <stop offset="0%" stop-color="#ffe599" stop-opacity="0.52"/>
+              <stop offset="45%" stop-color="#ffd166" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="#ffd166" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="ofl-idx-bulb-core" cx="46%" cy="44%" r="54%">
+              <stop offset="0%" stop-color="#fffbe0"/>
+              <stop offset="48%" stop-color="#fff3b0"/>
+              <stop offset="84%" stop-color="#ffd166"/>
+              <stop offset="100%" stop-color="#f2b23d"/>
+            </radialGradient>
+            <radialGradient id="ofl-idx-bulb-halo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fff3b0" stop-opacity="0.72"/>
+              <stop offset="32%" stop-color="#ffd166" stop-opacity="0.34"/>
+              <stop offset="68%" stop-color="#ffc446" stop-opacity="0.12"/>
+              <stop offset="100%" stop-color="#ffc446" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="ofl-idx-fish-shadow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#040c18" stop-opacity="0.46"/>
+              <stop offset="62%" stop-color="#040c18" stop-opacity="0.18"/>
+              <stop offset="100%" stop-color="#040c18" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="ofl-idx-sand-pool" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffd166" stop-opacity="0.34"/>
+              <stop offset="48%" stop-color="#ffc446" stop-opacity="0.14"/>
+              <stop offset="100%" stop-color="#ffc446" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="ofl-idx-bulb-off" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#244468"/>
+              <stop offset="100%" stop-color="#132842"/>
+            </linearGradient>
+            <radialGradient id="ofl-idx-eye-iris" cx="42%" cy="40%" r="58%">
+              <stop offset="0%" stop-color="#7bc0e6"/>
+              <stop offset="65%" stop-color="#356a94"/>
+              <stop offset="100%" stop-color="#16324f"/>
+            </radialGradient>
+            <clipPath id="ofl-idx-body-clip">
+              <path d="M 196 196 C 204 150, 246 116, 308 116 C 368 116, 412 146, 448 174 L 448 200 C 414 232, 366 258, 306 260 C 254 262, 206 254, 184 224 C 194 228, 230 232, 266 214 C 236 206, 212 201, 196 196 Z"/>
+            </clipPath>
+          </defs>
+          <ellipse cx="322" cy="316" rx="126" ry="18" fill="url(#ofl-idx-fish-shadow)"/>
+          <ellipse class="ofl-fish-shadow-lit" cx="122" cy="312" rx="108" ry="18" fill="url(#ofl-idx-sand-pool)"/>
+          <g class="ofl-fish-float">
+            <g class="ofl-fin-tail">
+              <path d="M 442 186 C 468 156, 498 134, 526 130 C 516 154, 515 170, 528 186 C 515 202, 516 218, 526 244 C 498 240, 468 216, 442 186 Z" fill="url(#ofl-idx-fin-grad)" stroke="#0a1627" stroke-width="2.4" stroke-linejoin="round"/>
+              <g stroke="#4b7aa5" stroke-width="1.4" stroke-linecap="round" opacity="0.72">
+                <path d="M 450 183 Q 486 164 516 144"/>
+                <path d="M 452 185 Q 488 176 516 168"/>
+                <path d="M 452 187 Q 490 187 520 186"/>
+                <path d="M 452 189 Q 488 199 516 208"/>
+                <path d="M 450 191 Q 486 212 516 232"/>
+              </g>
+            </g>
+            <g>
+              <path d="M 336 126 C 354 94, 392 86, 422 104 C 412 122, 410 138, 420 152 C 390 144, 362 136, 336 126 Z" fill="url(#ofl-idx-fin-grad)" stroke="#0a1627" stroke-width="2.3" stroke-linejoin="round"/>
+              <g stroke="#4b7aa5" stroke-width="1.35" stroke-linecap="round" opacity="0.68">
+                <path d="M 352 126 Q 372 110 392 100"/>
+                <path d="M 368 130 Q 388 118 408 110"/>
+                <path d="M 384 136 Q 400 130 412 128"/>
+              </g>
+              <path d="M 346 244 C 366 270, 396 278, 418 264 C 408 250, 408 238, 416 226 C 392 234, 368 240, 346 244 Z" fill="url(#ofl-idx-fin-grad)" stroke="#0a1627" stroke-width="2.3" stroke-linejoin="round"/>
+              <g stroke="#4b7aa5" stroke-width="1.35" stroke-linecap="round" opacity="0.65">
+                <path d="M 362 246 Q 380 256 398 264"/>
+                <path d="M 378 242 Q 394 248 408 254"/>
+              </g>
+            </g>
+            <path d="M 196 196 Q 232 204 268 214 Q 226 238 184 224 C 188 213, 192 204, 196 196 Z" fill="#081220"/>
+            <g fill="#e6eff8" stroke="#0a1627" stroke-width="1.4" stroke-linejoin="round">
+              <path d="M 205 198 L 208 209 L 214 200 Z"/>
+              <path d="M 222 202 L 225 212 L 230 204 Z"/>
+              <path d="M 238 206 L 241 214 L 246 208 Z"/>
+            </g>
+            <g fill="#eef5fc" stroke="#0a1627" stroke-width="1.5" stroke-linejoin="round">
+              <path d="M 192 223 L 197 209 L 203 225 Z"/>
+              <path d="M 209 226 L 214 212 L 220 227 Z"/>
+              <path d="M 227 226 L 232 214 L 237 225 Z"/>
+              <path d="M 244 223 L 248 215 L 253 221 Z"/>
+            </g>
+            <path d="M 196 196 C 204 150, 246 116, 308 116 C 368 116, 412 146, 448 174 L 448 200 C 414 232, 366 258, 306 260 C 254 262, 206 254, 184 224 C 194 228, 230 232, 266 214 C 236 206, 212 201, 196 196 Z" fill="url(#ofl-idx-fish-body)" stroke="#0a1627" stroke-width="2.6" stroke-linejoin="round"/>
+            <g clip-path="url(#ofl-idx-body-clip)">
+              <path d="M 220 112 C 296 108, 386 126, 454 176 L 454 152 C 394 114, 306 98, 220 112 Z" fill="#0c192c" opacity="0.46"/>
+              <path d="M 196 244 C 254 256, 336 254, 418 220 L 448 202 L 448 268 L 180 268 Z" fill="#2c4f75" opacity="0.26"/>
+              <rect class="ofl-fish-rim" x="176" y="108" width="210" height="164" fill="url(#ofl-idx-face-warmth)"/>
+            </g>
+            <g class="ofl-fish-rim" fill="none" stroke="#ffe082" stroke-linecap="round">
+              <path d="M 198 193 C 206 156, 234 128, 274 120" stroke-width="2.2" opacity="0.88"/>
+              <path d="M 186 226 C 198 244, 218 254, 246 257" stroke-width="2" opacity="0.62"/>
+              <path d="M 200 198 Q 230 205 262 213" stroke-width="1.5" opacity="0.55"/>
+            </g>
+            <path d="M 288 184 Q 302 206 286 228" fill="none" stroke="#0c192b" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M 291 186 Q 304 206 289 226" fill="none" stroke="#47729c" stroke-width="1.3" stroke-linecap="round" opacity="0.55"/>
+            <path d="M 276 122 C 280 112, 286 109, 290 118 M 302 117 C 306 108, 312 106, 315 116" fill="none" stroke="#396088" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <g fill="#7bb2dd" opacity="0.45">
+              <circle cx="332" cy="172" r="2.1"/>
+              <circle cx="352" cy="178" r="1.7"/>
+              <circle cx="372" cy="183" r="1.5"/>
+              <circle cx="390" cy="186" r="1.3"/>
+            </g>
+            <g>
+              <path d="M 232 154 Q 248 145 264 155" fill="none" stroke="#0b1729" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="248" cy="170" r="14.5" fill="#0b1729" stroke="#3c668f" stroke-width="1.6"/>
+              <circle cx="248" cy="170" r="11" fill="url(#ofl-idx-eye-iris)"/>
+              <circle cx="246" cy="170" r="5.6" fill="#07101d"/>
+              <circle cx="242" cy="165" r="3.1" fill="#fffdf2"/>
+              <circle class="ofl-fish-rim" cx="252" cy="175" r="1.7" fill="#ffd166"/>
+            </g>
+            <g class="ofl-fin-pectoral">
+              <path d="M 304 208 C 325 194, 352 199, 358 218 C 352 237, 326 242, 304 226 Z" fill="url(#ofl-idx-fin-grad)" stroke="#0a1627" stroke-width="2.2" stroke-linejoin="round"/>
+              <g stroke="#5282ae" stroke-width="1.35" stroke-linecap="round" opacity="0.72">
+                <path d="M 310 214 Q 330 207 348 210"/>
+                <path d="M 310 218 Q 332 218 352 220"/>
+                <path d="M 310 222 Q 328 227 344 230"/>
+              </g>
+            </g>
+            <g class="ofl-lure-group">
+              <path d="M 234 134 Q 244 126 254 132" fill="none" stroke="#0a1627" stroke-width="4" stroke-linecap="round"/>
+              <path d="M 244 131 C 234 64, 174 34, 134 60 C 115 73, 114 102, 118 128" fill="none" stroke="#0a1627" stroke-width="5.6" stroke-linecap="round"/>
+              <path d="M 244 131 C 234 64, 174 34, 134 60 C 115 73, 114 102, 118 128" fill="none" stroke="#3b638a" stroke-width="3.2" stroke-linecap="round"/>
+              <path class="ofl-lure-core-lit" d="M 242 128 C 232 65, 174 36, 135 61 C 116 74, 115 102, 118 128" fill="none" stroke="#ffe599" stroke-width="1.5" stroke-linecap="round" opacity="0.88"/>
+              <g class="ofl-bulb-glow-layers">
+                <circle class="ofl-bulb-pulse" cx="118" cy="156" r="76" fill="url(#ofl-idx-bulb-halo)"/>
+              </g>
+              <path d="M 109 132 Q 118 123 127 132 L 124 138 Q 118 135 112 138 Z" fill="#203b59" stroke="#0a1627" stroke-width="2" stroke-linejoin="round"/>
+              <g class="ofl-bulb-glass-on">
+                <path d="M 118 135 C 131 135, 139 144, 139 156 C 139 168, 130 177, 118 177 C 106 177, 97 168, 97 156 C 97 144, 105 135, 118 135 Z" fill="url(#ofl-idx-bulb-core)" stroke="#fff6cf" stroke-width="2.2"/>
+              </g>
+              <g class="ofl-bulb-glass-off">
+                <path d="M 118 135 C 131 135, 139 144, 139 156 C 139 168, 130 177, 118 177 C 106 177, 97 168, 97 156 C 97 144, 105 135, 118 135 Z" fill="url(#ofl-idx-bulb-off)" stroke="#6d9cc7" stroke-width="2"/>
+              </g>
+              <g class="ofl-bulb-glyph">
+                <path d="M 112.4 150.6 A 8.4 8.4 0 1 0 123.6 150.6"/>
+                <path d="M 118 145.4 V 155.8"/>
+              </g>
+              <path d="M 104 150 C 105 144, 109 141, 113 140" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.62"/>
+            </g>
+          </g>
+        </svg>
+        <button type="button" class="ofl-bulb-btn" aria-pressed="true" aria-label="Tắt đèn cá lồng đèn">
+          <span class="ofl-bulb-tip" aria-hidden="true">Tắt đèn</span>
+        </button>
+      </div>
+    </div>
+    <div class="ofl-light-bloom" aria-hidden="true"></div>
   </footer>
 
 </body>

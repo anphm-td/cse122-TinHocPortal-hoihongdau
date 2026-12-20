@@ -168,10 +168,11 @@
           : (ch.pedagogicalGoal || stdMeta.desc);
         var statusText = idx === 0
           ? (isOcean ? oceanMeta.zone + " • Mở học thử" : "Mở học thử miễn phí")
-          : (isOcean ? oceanMeta.zone + " • Mở khi đăng ký" : "Mở sau khi đăng ký");
-        var statusDotCls = idx === 0 ? "udacity-card__dot--active" : "udacity-card__dot--muted";
-        var href = idx === 0 ? "visitor-practice-preview.html" : "register.html";
-        var actionLabel = idx === 0 ? "Học thử" : "Đăng ký học";
+          : (isOcean ? oceanMeta.zone + " • Có bài học thử" : "Có mô phỏng học thử");
+        var statusDotCls = "udacity-card__dot--active";
+        var demoMap = { ch1: "TH-W04", ch2: "TH-OS03", ch3: "TH-NET02", ch4: "TH-SEC02", ch5: "TH-ALG02" };
+        var href = "visitor-practice-preview.html?demo=" + encodeURIComponent(demoMap[chId] || "TH-W04");
+        var actionLabel = idx === 0 ? "Học thử" : "Học thử mô phỏng";
 
         var chIconMap = { ch1: "file-text", ch2: "cpu", ch3: "globe", ch4: "shield-check", ch5: "git-branch" };
         var coverIconHtml = (window.THPIcons && typeof window.THPIcons.svg === "function")
@@ -226,72 +227,162 @@
 
   /* ---------- 2. Khách: Học thử tương tác (visitor-practice-preview.html) ---------- */
   function initVisitorPracticePreview() {
-    var office = document.querySelector(".office--word");
+    var office = document.getElementById("visitor-simulator-host") || document.querySelector(".office");
     var panel = document.querySelector(".practice-panel");
     if (!office || !panel) return;
 
-    var steps = panel.querySelectorAll(".pstep");
-    var tabs = office.querySelectorAll(".office__tabs span");
-    var chips = office.querySelectorAll(".office__chip");
-    var docEl = office.querySelector(".office__doc");
-    var badge = panel.querySelector(".badge");
-    var completed = [false, false];
+    var S = window.THPStore;
+    var Sim = window.THPPracticeSimulators;
+    var switcherEl = document.getElementById("visitor-demo-switcher");
+    var eyebrowEl = document.getElementById("vpreview-eyebrow");
+    var titleEl = document.getElementById("vpreview-title");
+    var subEl = document.getElementById("vpreview-sub");
+    var badgeEl = document.getElementById("vpreview-badge") || panel.querySelector(".badge");
+    var stepsHost = document.getElementById("vpreview-steps");
+    var lockedBox = document.getElementById("vpreview-locked");
 
-    function updateUI() {
-      var doneCount = completed.filter(Boolean).length;
-      if (badge) badge.textContent = "XEM THỬ • " + doneCount + "/2 BƯỚC MỞ";
-      steps.forEach(function (st, idx) {
-        if (idx > 1) return;
-        st.classList.toggle("pstep--done", completed[idx]);
-        st.classList.toggle("pstep--current", !completed[idx] && (idx === 0 || completed[idx - 1]));
-        var marker = st.querySelector(".pstep__marker");
-        if (marker) marker.textContent = completed[idx] ? "✓" : "0" + (idx + 1);
+    var demos = (Sim && typeof Sim.getVisitorDemos === "function") ? Sim.getVisitorDemos() : [];
+    if (!demos.length) return;
+
+    var params = new URLSearchParams(window.location.search);
+    var reqDemo = params.get("demo") || params.get("id") || demos[0].id;
+    var activeDemo = demos.find(function (d) { return d.id === reqDemo; }) || demos[0];
+    var stateByDemo = {};
+
+    function ensureState(demo) {
+      if (!stateByDemo[demo.id]) {
+        stateByDemo[demo.id] = {
+          checks: demo.steps.map(function () { return false; }),
+          subState: {}
+        };
+      }
+      return stateByDemo[demo.id];
+    }
+
+    function renderAll() {
+      var st = ensureState(activeDemo);
+      var unlocked = 2;
+      var doneFree = st.checks.slice(0, unlocked).filter(Boolean).length;
+      var lockedCount = Math.max(0, activeDemo.steps.length - unlocked);
+      var isOcean = getMode() === "ocean";
+
+      if (eyebrowEl) eyebrowEl.textContent = activeDemo.id + " • " + (isOcean ? activeDemo.oceanZone : activeDemo.chapter);
+      if (titleEl) titleEl.textContent = activeDemo.title;
+      if (subEl) subEl.textContent = activeDemo.shortDesc + " (Mở miễn phí " + unlocked + "/" + activeDemo.steps.length + " bước đầu).";
+      if (badgeEl) badgeEl.textContent = "XEM THỬ • " + doneFree + "/" + unlocked + " BƯỚC MỞ";
+
+      if (switcherEl) {
+        switcherEl.innerHTML = demos.map(function (d) {
+          var isCur = d.id === activeDemo.id;
+          return (
+            '<button type="button" class="demo-switcher__btn' + (isCur ? " is-active" : "") + '" data-demo-id="' + esc(d.id) + '" role="tab" aria-selected="' + (isCur ? "true" : "false") + '">' +
+              '<span class="demo-switcher__meta">' + esc(d.id + " • " + d.badge) + "</span>" +
+              '<span class="demo-switcher__title">' + esc(d.title) + "</span>" +
+            "</button>"
+          );
+        }).join("");
+      }
+
+      if (stepsHost) {
+        stepsHost.innerHTML = activeDemo.steps.slice(0, unlocked).map(function (txt, idx) {
+          var isDone = !!st.checks[idx];
+          var isCur = !isDone && (idx === 0 || !!st.checks[idx - 1]);
+          return (
+            '<button type="button" class="pstep pstep--interactive' + (isDone ? " pstep--done" : isCur ? " pstep--current" : "") + '" data-vstep="' + idx + '">' +
+              '<span class="pstep__marker" aria-hidden="true">' + (isDone ? "✓" : "0" + (idx + 1)) + "</span>" +
+              '<span style="text-align:left;">' + esc(txt) + "</span>" +
+            "</button>"
+          );
+        }).join("");
+      }
+
+      if (lockedBox) {
+        var lockedTitles = activeDemo.steps.slice(unlocked).map(function (t, i) {
+          return "<li><strong>Bước 0" + (unlocked + i + 1) + ":</strong> " + esc(t) + "</li>";
+        }).join("");
+        lockedBox.innerHTML =
+          '<p class="locked-box__title mb-1">' + lockedCount + " bước tiếp theo đang bị khóa</p>" +
+          '<p class="locked-box__desc mb-0">Đăng nhập để thao tác đầy đủ, lưu tiến độ và nộp bài cho giảng viên.</p>' +
+          (lockedTitles ? '<ul class="locked-box__list" style="margin:8px 0 0; padding-left:16px; font-size:12px; color:var(--c-text-secondary); display:grid; gap:4px;">' + lockedTitles + "</ul>" : "");
+      }
+
+      var pracPayload = {
+        id: activeDemo.id,
+        title: activeDemo.title,
+        software: activeDemo.badge,
+        steps: activeDemo.steps.map(function (t) { return { text: t }; })
+      };
+
+      Sim.render(office, pracPayload, {
+        stepChecks: st.checks,
+        unlockedLimit: unlocked,
+        mode: getMode(),
+        studentName: "Nguyễn Minh An",
+        studentUnit: "CSE122.01",
+        subState: st.subState
+      }, {
+        onCompleteStep: function (sIdx, label) {
+          if (sIdx >= unlocked) return;
+          st.checks[sIdx] = !st.checks[sIdx];
+          if (sIdx === 1 && st.checks[1]) st.checks[0] = true;
+          renderAll();
+          if (S && st.checks[sIdx]) {
+            var allFreeDone = st.checks.slice(0, unlocked).every(Boolean);
+            S.toast(
+              allFreeDone ? "Hoàn thành phần học thử!" : ("Đã thực hiện bước 0" + (sIdx + 1)),
+              allFreeDone
+                ? "Bạn đã thử xong 2 bước mở của " + activeDemo.id + ". Đăng ký miễn phí để mở đủ 24 bài!"
+                : (label || activeDemo.steps[sIdx]),
+              "success"
+            );
+          }
+        },
+        onLockedAction: function (sIdx) {
+          if (S) {
+            S.toast("Bước 0" + (sIdx + 1) + " cần tài khoản sinh viên", "Đăng ký miễn phí hoặc dùng tài khoản mẫu để mở khóa toàn bộ 24 bài thực hành.", "info");
+          }
+        },
+        onSubStateChange: function (key, val, silent) {
+          st.subState[key] = val;
+          if (!silent) renderAll();
+        }
       });
     }
 
-    tabs.forEach(function (tab) {
-      tab.style.cursor = "pointer";
-      tab.addEventListener("click", function () {
-        tabs.forEach(function (t) { t.classList.remove("is-active"); });
-        tab.classList.add("is-active");
-        if (tab.textContent.indexOf("Thư") !== -1) {
-          completed[0] = true;
-          updateUI();
-          window.THPStore.toast("Hoàn thành bước 1!", "Bạn đã mở thẻ Thư (Mailings) và khởi tạo Start Mail Merge.");
-        }
-      });
-    });
-
-    chips.forEach(function (chip) {
-      chip.style.cursor = "pointer";
-      chip.addEventListener("click", function () {
-        chips.forEach(function (c) { c.classList.remove("is-active"); });
-        chip.classList.add("is-active");
-        if (!completed[0]) {
-          completed[0] = true;
-        } else {
-          completed[1] = true;
-          if (docEl) {
-            docEl.style.boxShadow = "0 0 0 2px #0ea5e9";
+    if (switcherEl) {
+      switcherEl.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-demo-id]");
+        if (!btn) return;
+        var nextId = btn.getAttribute("data-demo-id");
+        var hit = demos.find(function (d) { return d.id === nextId; });
+        if (!hit) return;
+        activeDemo = hit;
+        try {
+          if (window.history && typeof window.history.replaceState === "function") {
+            window.history.replaceState(null, "", window.location.pathname + "?demo=" + encodeURIComponent(hit.id));
           }
-          window.THPStore.toast("Hoàn thành phần học thử!", "Đăng ký tài khoản miễn phí để mở khóa 3 bước còn lại và nộp bài.");
+        } catch (err) {}
+        renderAll();
+      });
+    }
+
+    if (stepsHost) {
+      stepsHost.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-vstep]");
+        if (!btn) return;
+        var idx = Number(btn.getAttribute("data-vstep"));
+        var st = ensureState(activeDemo);
+        st.checks[idx] = !st.checks[idx];
+        if (idx === 1 && st.checks[1]) st.checks[0] = true;
+        renderAll();
+        if (S && st.checks[idx]) {
+          S.toast("Đã thử bước 0" + (idx + 1), idx === 1 ? "Hoàn thành 2 bước học thử! Thử chuyển sang bài mô phỏng khác hoặc đăng ký ngay." : "Nhấp công cụ Bước 2 trên thanh mô phỏng để xem kết quả thay đổi.", "success");
         }
-        updateUI();
       });
-    });
+    }
 
-    steps.forEach(function (st, idx) {
-      if (idx > 1) return;
-      st.style.cursor = "pointer";
-      st.addEventListener("click", function () {
-        completed[idx] = true;
-        if (idx === 1) completed[0] = true;
-        updateUI();
-        window.THPStore.toast("Đã thử bước 0" + (idx + 1), idx === 1 ? "Bạn đã hoàn thành 2 bước học thử!" : "Nhấp bước 02 hoặc công cụ trên thanh Ribbon để thử tiếp.");
-      });
-    });
-
-    updateUI();
+    renderAll();
+    window.addEventListener("thp:modechange", renderAll);
   }
 
   /* ---------- 3. Khách: Góp ý chủ đề (visitor-topic-feedback.html) ---------- */

@@ -1,25 +1,68 @@
 /* ============================================================
    TinHocPortal — ocean-map.js
-   Bản đồ Đại dương 2D (Interactive 2D Bathymetric Ocean Cross-Section)
-   - 5 Vùng Biển (R1..R5) ngang × 4 Tầng Độ Sâu (Z1..Z4: 0–11.000m) dọc
-   - Lớp phủ SVG vẽ hải lưu điều kiện cứng, hải lưu liên vùng nét đứt,
-     và đường lộ trình cá nhân phát sáng
-   - Trạng thái trực tiếp: Sẵn sàng (sonar pulse), Đã xong, Sương mù phù sa
-     (R(t) < 0.75 + Ôn nhanh 60 giây), Đang khóa (Inline Dive Preview)
-   - 3 Phao Tự Kiểm Tra tại mốc 200m, 1.000m, 4.000m
+   Hải đồ Trắc địa Đại dương 2D (Bathymetric Cartography Atlas — Hướng 1)
+   - Mặt cắt địa hình đáy biển SVG đa lớp (Thềm lục địa → Rãnh Mariana)
+   - 5 Vùng Biển (R1..R5) × 4 Tầng Độ Sâu (Z1..Z4: 0–11.000m) + 16 trạm đo sâu
+   - 3 Phao Tự Kiểm Tra mốc 200m, 1.000m, 4.000m vẽ nổi trên lớp cạnh nối
+   - Bảng Hồ sơ Trạm (Station Dossier) cập nhật tức thì + chế độ Mở rộng toàn màn hình
+   - Tương thích đầy đủ Light / Dark mode, chế độ Học thông thường / Biển sâu,
+     và 100% API/callbacks THPDeepCS & THPOceanMap
    ============================================================ */
 (function (global) {
   "use strict";
 
-  var SVG_NS = "http://www.w3.org/2000/svg";
   var _activeInstances = new WeakMap();
 
+  var SHORT_TITLE_MAP = {
+    "R1-Z1": "Văn bản & Mail Merge",
+    "R1-Z2": "Excel & XLOOKUP",
+    "R1-Z3a": "PDF & Slide Master",
+    "R1-Z3b": "Pivot & Dashboard",
+    "R1-Z4": "AI Văn phòng CGSE",
+    "R2-Z1": "Von Neumann & Bit",
+    "R2-Z2": "Tiến trình & Tệp tin",
+    "R2-Z3": "Dòng lệnh CLI & VM",
+    "R3-Z1": "Gói tin & TCP/IP",
+    "R3-Z2": "DNS, HTTP & Sonar",
+    "R3-Z3": "Cloud & Công sở Số",
+    "R4-Z1": "CIA & Bẫy Phishing",
+    "R4-Z2": "MFA, SHA & 3-2-1",
+    "R4-Z3": "An toàn AI & NĐ 13",
+    "R5-Z1": "Tư duy & Lưu đồ IPO",
+    "R5-Z2": "Vòng lặp & Trace",
+    "R5-Z3": "Binary & Big-O"
+  };
+
+  var SHORT_REGION_MAP = {
+    R1: { short: "Văn phòng & AI", ocean: "Mặt Trời", x: 205 },
+    R2: { short: "Phần cứng & HĐH", ocean: "Ánh Sáng Yếu", x: 410 },
+    R3: { short: "Mạng & Công sở", ocean: "Vực Tối", x: 590 },
+    R4: { short: "Bảo mật & AI", ocean: "Vực Sâu", x: 770 },
+    R5: { short: "Thuật toán", ocean: "Rãnh Mariana", x: 955 }
+  };
+
+  var ZONE_Y_BASE = { Z1: 108, Z2: 268, Z3: 438, Z4: 604 };
+  var REGION_Y_SLOPE = { R1: 0, R2: 5, R3: 11, R4: 17, R5: 23 };
+  var BUOY_Y_MAP = { Z1: 204, Z2: 374, Z3: 544 };
+
   function esc(str) {
-    return String(str || "")
+    return String(str == null ? "" : str)
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function compactDepth(raw) {
+    return String(raw || "")
+      .replace(/1\.000–2\.000m/g, "1–2km")
+      .replace(/2\.500–3\.500m/g, "2.5–3.5km")
+      .replace(/4\.000–4\.800m/g, "4–4.8km")
+      .replace(/5\.200–5\.600m/g, "5.2–5.6km")
+      .replace(/6\.000–7\.600m/g, "6–7.6km")
+      .replace(/8\.400–9\.200m/g, "8.4–9.2km")
+      .replace(/10\.100–11\.000m/g, "10.1–11km");
   }
 
   function getMode(explicitMode) {
@@ -109,7 +152,6 @@
       (st.lessonIds || []).forEach(function (lid) { assignedLessonIds[lid] = st.id; });
     });
 
-    // Bổ sung fallback từ getChapterHaze / getHazeLessons nếu có mục recall chưa khớp lessonId trực tiếp
     var chapterFallback = {};
     allHaze.forEach(function (item) {
       if (item && item.lessonId && !assignedLessonIds[item.lessonId] && item.chapterId) {
@@ -157,6 +199,7 @@
         afterZone: "Z1",
         zones: ["Z1"],
         depthBoundary: "200m",
+        shortLabel: isOcean ? "Phao 200m" : "Ôn Mức 1",
         label: isOcean ? "Phao tự kiểm tra mốc 200m" : "Ôn nhanh Mức 1 (Nền tảng)",
         subLabel: isOcean ? "Ranh giới Tầng Mặt Trời / Ánh Sáng Yếu" : "Kiểm tra nhanh kiến thức nền tảng"
       },
@@ -165,6 +208,7 @@
         afterZone: "Z2",
         zones: ["Z2"],
         depthBoundary: "1.000m",
+        shortLabel: isOcean ? "Phao 1.000m" : "Ôn Mức 2",
         label: isOcean ? "Phao tự kiểm tra mốc 1.000m" : "Ôn nhanh Mức 2 (Phân tích)",
         subLabel: isOcean ? "Ranh giới Tầng Ánh Sáng Yếu / Vực Tối" : "Củng cố kỹ năng phân tích & xử lý"
       },
@@ -173,6 +217,7 @@
         afterZone: "Z3",
         zones: ["Z3", "Z4"],
         depthBoundary: "4.000m",
+        shortLabel: isOcean ? "Phao 4.000m" : "Ôn Mức 3–4",
         label: isOcean ? "Phao tự kiểm tra mốc 4.000m" : "Ôn nhanh Mức 3–4 (Tổng hợp)",
         subLabel: isOcean ? "Ranh giới Tầng Vực Tối / Đáy Sâu" : "Ôn tập kiến thức chuyên sâu & vận dụng"
       }
@@ -197,6 +242,7 @@
         buoyId: spec.id,
         afterZone: spec.afterZone,
         depthBoundary: spec.depthBoundary,
+        shortLabel: spec.shortLabel,
         label: spec.label,
         subLabel: spec.subLabel,
         dueCount: matched.length,
@@ -216,53 +262,76 @@
     return station.lessonIds[0];
   }
 
-  function createSvgEl(tag, attrs) {
-    var el = global.document.createElementNS(SVG_NS, tag);
-    if (attrs) {
-      Object.keys(attrs).forEach(function (k) {
-        el.setAttribute(k, String(attrs[k]));
-      });
+  function curvePath(a, b) {
+    var dx = b.x - a.x;
+    var dy = b.y - a.y;
+    if (Math.abs(dy) >= Math.abs(dx) * 0.7) {
+      var my = (a.y + b.y) / 2;
+      var y1 = dy >= 0 ? a.y + 18 : a.y - 18;
+      var y2 = dy >= 0 ? b.y - 18 : b.y + 18;
+      return "M " + a.x + " " + y1 + " C " + a.x + " " + my + ", " + b.x + " " + my + ", " + b.x + " " + y2;
     }
-    return el;
+    var mx = (a.x + b.x) / 2;
+    var x1 = a.x + (dx > 0 ? 18 : -18);
+    var x2 = b.x + (dx > 0 ? -18 : 18);
+    return "M " + x1 + " " + a.y + " C " + mx + " " + a.y + ", " + mx + " " + b.y + ", " + x2 + " " + b.y;
   }
 
-  function buildCurvePath(fromRect, toRect, wrapRect) {
-    var x1 = (fromRect.left - wrapRect.left) + (fromRect.width / 2);
-    var y1 = (fromRect.top - wrapRect.top) + (fromRect.height / 2);
-    var x2 = (toRect.left - wrapRect.left) + (toRect.width / 2);
-    var y2 = (toRect.top - wrapRect.top) + (toRect.height / 2);
+  function computeLayout(sDag, stations) {
+    var regions = (sDag.regions || []).map(function (r, idx) {
+      var preset = SHORT_REGION_MAP[r.id] || {};
+      var fallbackX = 205 + idx * 188;
+      return {
+        id: r.id,
+        short: preset.short || r.titleStandard || r.id,
+        ocean: preset.ocean || r.titleOcean || r.id,
+        x: preset.x || fallbackX
+      };
+    });
 
-    var dx = x2 - x1;
-    var dy = y2 - y1;
+    var regX = {};
+    regions.forEach(function (r) { regX[r.id] = r.x; });
 
-    // Điểm neo thông minh theo hướng đi chính (dọc hay ngang)
-    if (Math.abs(dy) >= Math.abs(dx) * 0.65) {
-      if (dy >= 0) {
-        y1 = (fromRect.bottom - wrapRect.top) - 2;
-        y2 = (toRect.top - wrapRect.top) + 2;
-      } else {
-        y1 = (fromRect.top - wrapRect.top) + 2;
-        y2 = (toRect.bottom - wrapRect.top) - 2;
+    // Group stations by cell (region + zone) to place split stations (e.g. R1-Z3a / R1-Z3b) cleanly side-by-side
+    var cellGroups = {};
+    stations.forEach(function (st) {
+      var key = st.region + "::" + st.zone;
+      if (!cellGroups[key]) cellGroups[key] = [];
+      cellGroups[key].push(st);
+    });
+
+    var posById = {};
+    stations.forEach(function (st) {
+      var key = st.region + "::" + st.zone;
+      var grp = cellGroups[key] || [st];
+      var baseX = regX[st.region] || 205;
+      var baseY = (ZONE_Y_BASE[st.zone] || 110) + (REGION_Y_SLOPE[st.region] || 0);
+      var isSplit = grp.length > 1;
+      var x = baseX;
+      if (isSplit) {
+        var idx = grp.indexOf(st);
+        var spread = 61;
+        x = baseX + (idx === 0 ? -spread : spread);
       }
-      var cy = (y1 + y2) / 2;
-      return "M " + x1.toFixed(1) + " " + y1.toFixed(1) +
-        " C " + x1.toFixed(1) + " " + cy.toFixed(1) +
-        ", " + x2.toFixed(1) + " " + cy.toFixed(1) +
-        ", " + x2.toFixed(1) + " " + y2.toFixed(1);
-    }
+      posById[st.id] = { x: x, y: baseY, split: isSplit };
+    });
 
-    if (dx >= 0) {
-      x1 = (fromRect.right - wrapRect.left) - 2;
-      x2 = (toRect.left - wrapRect.left) + 2;
-    } else {
-      x1 = (fromRect.left - wrapRect.left) + 2;
-      x2 = (toRect.right - wrapRect.left) - 2;
-    }
-    var cx = (x1 + x2) / 2;
-    return "M " + x1.toFixed(1) + " " + y1.toFixed(1) +
-      " C " + cx.toFixed(1) + " " + y1.toFixed(1) +
-      ", " + cx.toFixed(1) + " " + y2.toFixed(1) +
-      ", " + x2.toFixed(1) + " " + y2.toFixed(1);
+    return { regions: regions, posById: posById };
+  }
+
+  function pickDefaultStation(stations) {
+    if (!stations.length) return null;
+    var hazeHit = stations.find(function (s) { return s.haze && s.haze.hasHaze; });
+    if (hazeHit) return hazeHit.id;
+    var readyHit = stations.find(function (s) { return s.status === "ready"; });
+    if (readyHit) return readyHit.id;
+    return stations[0].id;
+  }
+
+  function shortStationLabel(st) {
+    if (SHORT_TITLE_MAP[st.id]) return SHORT_TITLE_MAP[st.id];
+    var t = String(st.title || st.id).replace(/^[^:]+:\s*/, "");
+    return t.length > 22 ? t.slice(0, 21).trim() + "…" : t;
   }
 
   function mount(containerEl, opts) {
@@ -286,12 +355,10 @@
     var localState = {
       showSoftLinks: !!options.showSoftLinks,
       focusMode: options.focusMode !== undefined ? !!options.focusMode : !!(savedStationRoute && savedStationRoute.focusMode),
-      previewStationId: null,
+      selectedStationId: null,
+      expanded: false,
       destroyed: false
     };
-
-    var resizeObserver = null;
-    var rafId = null;
 
     function getStationDagConfig() {
       return options.curriculum && options.curriculum.deepCs && options.curriculum.deepCs.stationDag
@@ -299,241 +366,293 @@
         : null;
     }
 
-    function drawSvgOverlay() {
-      if (localState.destroyed) return;
-      var wrap = root.querySelector(".omap-zones-wrap");
-      var svg = root.querySelector(".omap-svg");
-      if (!wrap || !svg || !deepCs) return;
-
-      var wrapRect = wrap.getBoundingClientRect();
-      if (!wrapRect.width || !wrapRect.height) return;
-
-      svg.setAttribute("width", String(Math.ceil(wrapRect.width)));
-      svg.setAttribute("height", String(Math.ceil(wrapRect.height)));
-      svg.setAttribute("viewBox", "0 0 " + Math.ceil(wrapRect.width) + " " + Math.ceil(wrapRect.height));
-
-      while (svg.firstChild) svg.removeChild(svg.firstChild);
-
-      var defs = createSvgEl("defs");
-      function addMarker(id, cls) {
-        var mk = createSvgEl("marker", {
-          id: id,
-          viewBox: "0 0 10 10",
-          refX: "8",
-          refY: "5",
-          markerWidth: "6",
-          markerHeight: "6",
-          orient: "auto-start-reverse"
-        });
-        mk.appendChild(createSvgEl("path", { d: "M 0 1.5 L 9 5 L 0 8.5 z", class: cls }));
-        defs.appendChild(mk);
+    function openStationLesson(station, explicitLessonId) {
+      if (!station) return;
+      var targetLesson = explicitLessonId || pickStationFirstLesson(station);
+      if (explicitLessonId && typeof options.onOpenLesson === "function") {
+        options.onOpenLesson(explicitLessonId, station);
+        return;
       }
-      addMarker("omap-arrow-hard", "omap-arrow--hard");
-      addMarker("omap-arrow-unlocked", "omap-arrow--unlocked");
-      addMarker("omap-arrow-soft", "omap-arrow--soft");
-      addMarker("omap-arrow-route", "omap-arrow--route");
-      svg.appendChild(defs);
+      if (typeof options.onOpenStation === "function" && !explicitLessonId) {
+        options.onOpenStation(station);
+        return;
+      }
+      if (typeof options.onOpenLesson === "function" && targetLesson) {
+        options.onOpenLesson(targetLesson, station);
+        return;
+      }
+      if (targetLesson && global.location) {
+        global.location.href = "student-lesson-view.html?lesson=" + encodeURIComponent(targetLesson);
+      }
+    }
 
-      var sDag = deepCs.normalizeStationDag(getStationDagConfig());
-      var stations = deepCs.getStations(sDag);
-      var statusById = {};
-      stations.forEach(function (st) { statusById[st.id] = st; });
+    function toggleStationRoute(station) {
+      if (!station || !deepCs) return;
+      var existing = typeof deepCs.getStationRoute === "function" ? deepCs.getStationRoute() : null;
+      var targets = (existing && Array.isArray(existing.targets)) ? existing.targets.slice() : [];
+      var idx = targets.indexOf(station.id);
 
-      var routeOrder = getActiveRouteOrder(deepCs, sDag);
+      if (idx === -1) {
+        if (typeof options.onAddToRoute === "function") {
+          options.onAddToRoute(station.id, station);
+          render();
+          return;
+        }
+        targets.push(station.id);
+        if (typeof deepCs.saveStationRoute === "function") deepCs.saveStationRoute(targets);
+      } else {
+        targets.splice(idx, 1);
+        if (typeof deepCs.saveStationRoute === "function") {
+          if (targets.length) deepCs.saveStationRoute(targets);
+          else if (typeof deepCs.clearStationRoute === "function") deepCs.clearStationRoute();
+          else deepCs.saveStationRoute([]);
+        }
+        if (global.THPStore && typeof global.THPStore.toast === "function") {
+          global.THPStore.toast("Đã gỡ khỏi lộ trình", station.id + " đã được bỏ khỏi lộ trình cá nhân.", "info");
+        }
+      }
+      render();
+    }
+
+    function buildBathymetrySvg(sDag, stations, stationById, buoys, routeOrder, focusActive, isOcean) {
+      var layout = computeLayout(sDag, stations);
+      var regions = layout.regions;
+      var posById = layout.posById;
       var routeSet = {};
-      routeOrder.forEach(function (id) { routeSet[id] = true; });
-      var focusActive = localState.focusMode && routeOrder.length > 0;
+      routeOrder.forEach(function (id, idx) { routeSet[id] = idx + 1; });
 
-      var nodeRects = {};
-      wrap.querySelectorAll("[data-omap-node]").forEach(function (el) {
-        var id = el.getAttribute("data-omap-node");
-        if (id) nodeRects[id] = el.getBoundingClientRect();
+      var parts = [];
+      parts.push(
+        '<defs>' +
+          '<marker id="oma-arr-hard" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1.5 L9 5 L0 8.5 z" class="oma-arr-hard"/></marker>' +
+          '<marker id="oma-arr-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1.5 L9 5 L0 8.5 z" class="oma-arr-ok"/></marker>' +
+          '<marker id="oma-arr-route" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1.5 L9 5 L0 8.5 z" class="oma-arr-route"/></marker>' +
+          '<linearGradient id="oma-seabed-grad" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0%" class="oma-seabed-stop-a"/>' +
+            '<stop offset="100%" class="oma-seabed-stop-b"/>' +
+          '</linearGradient>' +
+        '</defs>'
+      );
+
+      // Engraved Bathymetric Seabed Relief Contour (Continental Shelf -> Slope -> Abyss -> Mariana Trench)
+      parts.push(
+        '<path d="M 86 720 L 86 635 C 210 632, 300 622, 385 578 C 480 532, 550 562, 650 605 C 745 645, 830 612, 910 672 C 958 706, 1015 702, 1060 682 L 1060 720 Z" fill="url(#oma-seabed-grad)"/>' +
+        '<path d="M 86 618 C 225 616, 325 576, 435 546 C 550 512, 665 582, 790 578 C 890 574, 960 644, 1060 638" fill="none" class="oma-contour oma-contour--1"/>' +
+        '<path d="M 86 658 C 220 654, 345 612, 465 596 C 605 574, 715 636, 845 628 C 935 622, 990 688, 1060 676" fill="none" class="oma-contour oma-contour--2"/>'
+      );
+
+      // Vertical Region Meridians + Column Headers
+      regions.forEach(function (r, idx) {
+        parts.push('<line x1="' + r.x + '" y1="58" x2="' + r.x + '" y2="695" class="oma-meridian"/>');
+        parts.push(
+          '<g>' +
+            '<text x="' + r.x + '" y="24" text-anchor="middle" class="oma-reg-code">' + esc(r.id + " · " + (isOcean ? r.ocean : "Chương " + (idx + 1))) + "</text>" +
+            '<text x="' + r.x + '" y="43" text-anchor="middle" class="oma-reg-title">' + esc(r.short) + "</text>" +
+          "</g>"
+        );
+        if (idx > 0) {
+          var midX = idx === 1 ? 336 : (regions[idx - 1].x + r.x) / 2;
+          parts.push('<line x1="' + midX + '" y1="12" x2="' + midX + '" y2="54" class="oma-head-sep"/>');
+        }
+      });
+      parts.push('<line x1="0" y1="58" x2="1060" y2="58" class="oma-head-rule"/>');
+
+      // Left Depth Ruler Axis (0m -> 11.000m)
+      parts.push('<rect x="0" y="58" width="84" height="662" class="oma-axis-bg"/>');
+      parts.push('<line x1="84" y1="58" x2="84" y2="720" class="oma-axis-rule"/>');
+      var zoneLabels = [
+        { y: 120, code: "Z1", depth: isOcean ? "0–200m" : "Mức 1", name: isOcean ? "Mặt Trời" : "Nền tảng" },
+        { y: 280, code: "Z2", depth: isOcean ? "200–1km" : "Mức 2", name: isOcean ? "Sáng Yếu" : "Cấu trúc" },
+        { y: 452, code: "Z3", depth: isOcean ? "1–4km" : "Mức 3", name: isOcean ? "Vực Tối" : "Phân tích" },
+        { y: 616, code: "Z4", depth: isOcean ? "4–11km" : "Mức 4", name: isOcean ? "Rãnh Sâu" : "Tổng hợp" }
+      ];
+      zoneLabels.forEach(function (z) {
+        parts.push(
+          '<text x="42" y="' + (z.y - 10) + '" text-anchor="middle" class="oma-z-code">' + esc(z.code) + "</text>" +
+          '<text x="42" y="' + (z.y + 6) + '" text-anchor="middle" class="oma-z-depth">' + esc(z.depth) + "</text>" +
+          '<text x="42" y="' + (z.y + 21) + '" text-anchor="middle" class="oma-z-name">' + esc(z.name) + "</text>"
+        );
       });
 
-      var hardGroup = createSvgEl("g", { class: "omap-svg-hard" });
-      var softGroup = createSvgEl("g", { class: "omap-svg-soft" });
-      var routeGroup = createSvgEl("g", { class: "omap-svg-route" });
+      // 3 Horizontal Thermocline Dashed Rules (pills painted AFTER edges!)
+      buoys.forEach(function (b) {
+        var by = BUOY_Y_MAP[b.afterZone];
+        if (!by) return;
+        parts.push('<line x1="84" y1="' + by + '" x2="1060" y2="' + by + '" class="oma-thermo-rule"/>');
+      });
 
-      // 1. Solid hard-gate currents
-      sDag.stations.forEach(function (st) {
-        var toRect = nodeRects[st.id];
-        if (!toRect) return;
+      // 1. Solid hard prerequisite currents
+      stations.forEach(function (st) {
+        var toP = posById[st.id];
+        if (!toP) return;
         (st.prereqs || []).forEach(function (pid) {
-          var fromRect = nodeRects[pid];
-          if (!fromRect) return;
-          var pSt = statusById[pid];
-          var isSatisfied = pSt && (pSt.status === "completed" || pSt.status === "exempted");
-          var dimmed = focusActive && (!routeSet[pid] || !routeSet[st.id]);
-          var d = buildCurvePath(fromRect, toRect, wrapRect);
-          var cls = "omap-edge omap-edge--hard" +
-            (isSatisfied ? " is-unlocked" : " is-locked") +
-            (dimmed ? " is-dimmed" : "");
-          hardGroup.appendChild(createSvgEl("path", {
-            d: d,
-            class: cls,
-            "marker-end": isSatisfied ? "url(#omap-arrow-unlocked)" : "url(#omap-arrow-hard)"
-          }));
+          var fromP = posById[pid];
+          if (!fromP) return;
+          var pSt = stationById[pid];
+          var isOk = pSt && (pSt.status === "completed" || pSt.status === "exempted");
+          var dim = focusActive && (!routeSet[pid] || !routeSet[st.id]);
+          parts.push(
+            '<path class="oma-edge-hard' + (isOk ? " is-ok" : "") + (dim ? " is-dimmed" : "") + '" d="' + curvePath(fromP, toP) + '" marker-end="url(#' + (isOk ? "oma-arr-ok" : "oma-arr-hard") + ')"/>'
+          );
         });
       });
 
-      // 2. Toggleable dashed soft-links
+      // 2. Toggleable dashed soft cross-region currents
       if (localState.showSoftLinks && Array.isArray(sDag.softLinks)) {
         sDag.softLinks.forEach(function (pair) {
-          var fromRect = nodeRects[pair[0]];
-          var toRect = nodeRects[pair[1]];
-          if (!fromRect || !toRect) return;
-          var dimmed = focusActive && (!routeSet[pair[0]] || !routeSet[pair[1]]);
-          var d = buildCurvePath(fromRect, toRect, wrapRect);
-          softGroup.appendChild(createSvgEl("path", {
-            d: d,
-            class: "omap-edge omap-edge--soft" + (dimmed ? " is-dimmed" : ""),
-            "marker-end": "url(#omap-arrow-soft)"
-          }));
+          var a = posById[pair[0]], b = posById[pair[1]];
+          if (!a || !b) return;
+          var dim = focusActive && (!routeSet[pair[0]] || !routeSet[pair[1]]);
+          parts.push('<path class="oma-edge-soft' + (dim ? " is-dimmed" : "") + '" d="' + curvePath(a, b) + '"/>');
         });
       }
 
-      // 3. Glowing custom-route highlight path
+      // 3. Glowing custom-route line
       if (routeOrder.length >= 2) {
         for (var r = 0; r < routeOrder.length - 1; r++) {
-          var rFrom = nodeRects[routeOrder[r]];
-          var rTo = nodeRects[routeOrder[r + 1]];
-          if (!rFrom || !rTo) continue;
-          var rd = buildCurvePath(rFrom, rTo, wrapRect);
-          routeGroup.appendChild(createSvgEl("path", {
-            d: rd,
-            class: "omap-edge omap-edge--route-glow"
-          }));
-          routeGroup.appendChild(createSvgEl("path", {
-            d: rd,
-            class: "omap-edge omap-edge--route",
-            "marker-end": "url(#omap-arrow-route)"
-          }));
+          var rA = posById[routeOrder[r]], rB = posById[routeOrder[r + 1]];
+          if (rA && rB) {
+            parts.push('<path class="oma-edge-route" d="' + curvePath(rA, rB) + '" marker-end="url(#oma-arr-route)"/>');
+          }
         }
       }
 
-      svg.appendChild(hardGroup);
-      svg.appendChild(softGroup);
-      svg.appendChild(routeGroup);
-    }
-
-    function scheduleSvgDraw() {
-      if (rafId) global.cancelAnimationFrame(rafId);
-      rafId = global.requestAnimationFrame(function () {
-        rafId = null;
-        drawSvgOverlay();
+      // 4. Paint 3 Buoy Pills ON TOP of edges so vertical lines never cross buoy text
+      buoys.forEach(function (b) {
+        var by = BUOY_Y_MAP[b.afterZone];
+        if (!by) return;
+        var hasDue = b.dueCount > 0;
+        var pillText = b.shortLabel + (hasDue ? " · " + b.dueCount + " ôn ngay" : " · Ổn định");
+        parts.push(
+          '<g class="oma-buoy' + (hasDue ? " is-due" : "") + '" data-omap-buoy="' + esc(b.buoyId) + '" tabindex="0" role="button" aria-label="' + esc(b.label) + '">' +
+            '<rect x="94" y="' + (by - 11) + '" width="174" height="22" rx="11" class="oma-buoy__bg"/>' +
+            '<text x="181" y="' + (by + 4) + '" text-anchor="middle" class="oma-buoy__txt">' + esc(pillText) + "</text>" +
+          "</g>"
+        );
       });
-    }
 
-    function renderPreviewHtml(sDag, stationById, lessonTitleMap, isOcean) {
-      if (!localState.previewStationId || !stationById[localState.previewStationId]) return "";
-      var st = stationById[localState.previewStationId];
-      var regionObj = (sDag.regions || []).find(function (r) { return r.id === st.region; }) || null;
-      var zoneObj = (sDag.zones || []).find(function (z) { return z.id === st.zone; }) || null;
-      var regionLabel = regionObj ? (isOcean ? regionObj.titleOcean : regionObj.titleStandard) : st.region;
-      var zoneLabel = zoneObj ? (isOcean ? zoneObj.titleOcean : zoneObj.titleStandard) : st.zone;
+      // 5. 16 Plotted Sounding Station Nodes
+      stations.forEach(function (st) {
+        var pos = posById[st.id];
+        if (!pos) return;
+        var isSel = st.id === localState.selectedStationId;
+        var hasHaze = !!(st.haze && st.haze.hasHaze);
+        var rStep = routeSet[st.id];
+        var dim = focusActive && !rStep;
+        var boxW = pos.split ? 114 : 144;
+        var shortTitle = shortStationLabel(st);
+        var metaSub = (isOcean && st.depthRange ? compactDepth(st.depthRange) : (st.estimatedMinutes + "p")) + " · " + st.completedLessonsCount + "/" + st.totalLessonsCount + " bài";
 
-      var missingListHtml = (st.missingPrereqs && st.missingPrereqs.length)
-        ? '<ul class="omap-preview__prereq-list">' +
-            st.missingPrereqs.map(function (pid) {
-              var pSt = stationById[pid];
-              var pTitle = pSt ? pSt.title : pid;
-              return '<li><span class="mono omap-preview__code">' + esc(pid) + "</span> " + esc(pTitle) + "</li>";
-            }).join("") +
-          "</ul>"
-        : '<p class="omap-preview__ok">Đã đủ điều kiện tiên quyết — sẵn sàng vào học.</p>';
+        var nodeCls = [
+          "oma-node",
+          "is-" + st.status,
+          hasHaze ? "is-haze" : "",
+          isSel ? "is-selected" : "",
+          dim ? "is-dimmed" : ""
+        ].filter(Boolean).join(" ");
 
-      var lessonsHtml = (st.lessonIds && st.lessonIds.length)
-        ? '<div class="omap-preview__lessons">' +
-            '<span class="omap-preview__label">Bài học trong trạm (' + st.lessonIds.length + " bài • ~" + st.estimatedMinutes + " phút)</span>" +
-            '<ul class="omap-preview__lesson-list">' +
-              st.lessonIds.map(function (lid) {
-                return "<li>" + esc(lessonTitleMap[lid] || lid) + "</li>";
-              }).join("") +
-            "</ul>" +
-          "</div>"
-        : "";
-
-      var actionsHtml = st.unlocked
-        ? '<button type="button" class="btn btn--primary btn--sm" data-omap-preview-open="' + esc(st.id) + '">Vào học trạm này</button>' +
-          '<button type="button" class="btn btn--secondary btn--sm" data-omap-preview-add="' + esc(st.id) + '">Thêm vào lộ trình</button>'
-        : '<button type="button" class="btn btn--secondary btn--sm" data-omap-preview-add="' + esc(st.id) + '">Thêm vào lộ trình</button>' +
-          '<button type="button" class="btn btn--primary btn--sm" data-omap-preview-unlock="' + esc(st.id) + '">Kiểm tra nhanh 3 phút</button>';
+        parts.push(
+          '<g class="' + nodeCls + '" data-omap-node="' + esc(st.id) + '" tabindex="0" role="button" aria-label="' + esc(st.id + " " + st.title) + '">' +
+            '<circle class="oma-node__halo" cx="' + pos.x + '" cy="' + pos.y + '" r="28"/>' +
+            (st.status === "ready" ? '<circle class="oma-node__pulse" cx="' + pos.x + '" cy="' + pos.y + '" r="18"/>' : "") +
+            '<circle class="oma-node__dot" cx="' + pos.x + '" cy="' + pos.y + '" r="18"/>' +
+            '<text x="' + pos.x + '" y="' + (pos.y + 4) + '" text-anchor="middle" class="oma-node__code">' + esc(st.id.replace("R", "")) + "</text>" +
+            (rStep ? '<circle class="oma-node__rbadge" cx="' + (pos.x + 15) + '" cy="' + (pos.y - 14) + '" r="9"/><text x="' + (pos.x + 15) + '" y="' + (pos.y - 10.5) + '" text-anchor="middle" class="oma-node__rnum">' + rStep + "</text>" : "") +
+            '<rect class="oma-node__plate" x="' + (pos.x - boxW / 2) + '" y="' + (pos.y + 22) + '" width="' + boxW + '" height="34" rx="3"/>' +
+            '<text x="' + pos.x + '" y="' + (pos.y + 36) + '" text-anchor="middle" class="oma-node__title">' + esc(shortTitle) + "</text>" +
+            '<text x="' + pos.x + '" y="' + (pos.y + 50) + '" text-anchor="middle" class="oma-node__sub">' + esc(metaSub) + "</text>" +
+          "</g>"
+        );
+      });
 
       return (
-        '<div class="omap-preview-backdrop" data-omap-preview-close="1">' +
-          '<div class="omap-preview" role="dialog" aria-modal="true" aria-label="Xem trước trạm ' + esc(st.title) + '">' +
-            '<div class="omap-preview__head">' +
-              '<div class="omap-preview__meta">' +
-                '<span class="omap-preview__chip mono">' + esc(st.id) + "</span>" +
-                (st.depthRange ? '<span class="omap-preview__depth mono">' + esc(st.depthRange) + "</span>" : "") +
-                '<span class="omap-preview__region">' + esc(regionLabel) + " • " + esc(zoneLabel) + "</span>" +
-              "</div>" +
-              '<button type="button" class="btn btn--secondary btn--sm" data-omap-preview-close="1">Đóng</button>' +
-            "</div>" +
-            '<h3 class="omap-preview__title">' + esc(st.title) + "</h3>" +
-            (st.curiosityHook ? '<p class="omap-preview__hook">' + esc(st.curiosityHook) + "</p>" : "") +
-            '<div class="omap-preview__prereqs">' +
-              '<span class="omap-preview__label">' + (st.unlocked ? "Trạng thái mở khóa" : "Điều kiện cần hoàn thành trước") + "</span>" +
-              missingListHtml +
-            "</div>" +
-            lessonsHtml +
-            '<div class="omap-preview__actions">' + actionsHtml + "</div>" +
-          "</div>" +
-        "</div>"
+        '<svg class="oma-svg" viewBox="0 0 1060 720" role="img" aria-label="Hải đồ Trắc địa Đại dương 2D gồm ' + stations.length + ' trạm học">' +
+          parts.join("") +
+        "</svg>"
       );
     }
 
-    function renderNodeHtml(st, routeIndexMap, focusActive, isOcean) {
-      var stepNum = routeIndexMap[st.id];
-      var inRoute = typeof stepNum === "number";
-      var dimmed = focusActive && !inRoute;
-      var hasHaze = !!(st.haze && st.haze.hasHaze);
+    function buildDossierHtml(sDag, station, stationById, lessonTitleMap, doneLessonSet, routeOrder, isOcean) {
+      if (!station) return "";
+      var regObj = (sDag.regions || []).find(function (r) { return r.id === station.region; });
+      var regLabel = regObj ? (isOcean ? regObj.titleOcean : regObj.titleStandard) : station.region;
+      var hasHaze = !!(station.haze && station.haze.hasHaze);
+      var inRoute = routeOrder.indexOf(station.id) !== -1;
 
-      var statusText = st.status === "completed"
-        ? "Đã xong"
-        : st.status === "exempted"
+      var statusLabel = station.status === "completed"
+        ? "Đã hoàn thành"
+        : station.status === "exempted"
           ? "Miễn trừ"
-          : st.status === "ready"
+          : station.status === "ready"
             ? (isOcean ? "Sẵn sàng lặn" : "Sẵn sàng học")
             : "Đang khóa";
 
-      var classes = [
-        "omap-node",
-        "is-" + st.status,
-        hasHaze ? "is-haze" : "",
-        inRoute ? "is-in-route" : "",
-        dimmed ? "is-dimmed" : ""
-      ].filter(Boolean).join(" ");
+      var lessonsHtml = (station.lessonIds || []).map(function (lid) {
+        var isDone = !!doneLessonSet[lid];
+        var title = lessonTitleMap[lid] || lid;
+        return (
+          '<li>' +
+            '<button type="button" class="oma-lesson-link" data-omap-lesson="' + esc(lid) + '" data-omap-station="' + esc(station.id) + '">' +
+              '<span>' + esc(title) + "</span>" +
+              '<span class="mono ' + (isDone ? "is-ok" : "is-wait") + '">' + (isDone ? "Xong ✓" : (station.unlocked ? "Mở" : "Khóa")) + "</span>" +
+            "</button>" +
+          "</li>"
+        );
+      }).join("");
 
-      var progressBarHtml = st.totalLessonsCount > 0
-        ? '<div class="omap-node__prog">' +
-            '<span class="omap-node__prog-track"><span class="omap-node__prog-fill" style="width:' + st.progressPct + '%;"></span></span>' +
-            '<span class="omap-node__prog-txt mono">' + st.completedLessonsCount + "/" + st.totalLessonsCount + "</span>" +
-          "</div>"
-        : "";
+      var prereqHtml = (station.prereqs && station.prereqs.length)
+        ? station.prereqs.map(function (pid) {
+            var pSt = stationById[pid];
+            var pDone = pSt && (pSt.status === "completed" || pSt.status === "exempted");
+            return (
+              '<li class="oma-prereq-row">' +
+                '<span>' + esc(pSt ? shortStationLabel(pSt) : pid) + "</span>" +
+                '<span class="mono ' + (pDone ? "is-ok" : "is-wait") + '">' + (pDone ? "Đạt ✓" : "Chưa xong") + "</span>" +
+              "</li>"
+            );
+          }).join("")
+        : '<li class="oma-prereq-row"><span>Cửa vào mở tự do (không yêu cầu trạm trước)</span><span class="mono is-ok">Mở</span></li>';
 
-      var hazeHtml = hasHaze
-        ? '<div class="omap-node__haze">' +
-            '<span class="omap-node__haze-txt">Độ nhớ ' + st.haze.minRetentionPct + "% • Cần củng cố</span>" +
-            '<button type="button" class="omap-haze-btn" data-omap-haze="' + esc(st.id) + '">Ôn nhanh 60 giây</button>' +
-          "</div>"
-        : "";
+      var primaryActionHtml = station.unlocked
+        ? '<button type="button" class="oma-btn oma-btn--primary" data-omap-open="' + esc(station.id) + '">' + (isOcean ? "Vào học trạm " + esc(station.id) : "Mở bài học trạm " + esc(station.id)) + "</button>"
+        : '<button type="button" class="oma-btn oma-btn--primary" data-omap-unlock="' + esc(station.id) + '">Kiểm tra nhanh 3 phút để mở khóa</button>';
 
       return (
-        '<article class="' + classes + '" data-omap-node="' + esc(st.id) + '" tabindex="0" role="button" aria-label="' + esc(st.id + " " + st.title + " - " + statusText) + '">' +
-          (st.status === "ready" ? '<span class="omap-node__sonar" aria-hidden="true"></span>' : "") +
-          '<div class="omap-node__top">' +
-            '<span class="omap-node__code mono">' + esc(st.id) + "</span>" +
-            (st.depthRange && isOcean ? '<span class="omap-node__depth mono">' + esc(st.depthRange) + "</span>" : '<span class="omap-node__depth mono">' + st.estimatedMinutes + "p</span>") +
+        '<aside class="oma-dossier" aria-live="polite" aria-label="Hồ sơ trạm ' + esc(station.title) + '">' +
+          '<div class="oma-dossier__col oma-dossier__col--main">' +
+            '<div class="oma-dossier__head">' +
+              '<span class="oma-dossier__coords mono">' + esc(station.id) + (station.depthRange ? " · " + esc(station.depthRange) : "") + "</span>" +
+              '<span class="oma-status oma-status--' + esc(station.status) + '">' + esc(statusLabel) + "</span>" +
+            "</div>" +
+            '<h4 class="oma-dossier__title">' + esc(station.title) + "</h4>" +
+            '<p class="oma-dossier__region">' + esc(regLabel) + " · ~" + station.estimatedMinutes + " phút</p>" +
+            (station.curiosityHook ? '<p class="oma-dossier__hook">' + esc(station.curiosityHook) + "</p>" : "") +
+            (hasHaze
+              ? '<div class="oma-dossier__haze">' +
+                  '<p>Sương mù phù sa · Độ nhớ còn ' + station.haze.minRetentionPct + "%</p>" +
+                  '<button type="button" class="oma-btn oma-btn--coral" data-omap-haze="' + esc(station.id) + '">Ôn nhanh 60 giây để làm trong trạm</button>' +
+                "</div>"
+              : "") +
+            '<div class="oma-dossier__prog">' +
+              '<div class="oma-dossier__prog-head"><span>Tiến độ trạm</span><span class="mono">' + station.completedLessonsCount + "/" + station.totalLessonsCount + " bài (" + station.progressPct + "%)</span></div>" +
+              '<div class="oma-dossier__prog-bar"><span style="width:' + station.progressPct + '%;"></span></div>' +
+            "</div>" +
           "</div>" +
-          '<h4 class="omap-node__title">' + esc(st.title) + "</h4>" +
-          progressBarHtml +
-          '<div class="omap-node__foot">' +
-            '<span class="omap-node__state">' + esc(statusText) + "</span>" +
-            (inRoute ? '<span class="omap-node__route-step mono">Bước ' + stepNum + "</span>" : "") +
+          '<div class="oma-dossier__col oma-dossier__col--detail">' +
+            '<div class="oma-dossier__block">' +
+              '<p class="oma-dossier__label mono">BÀI HỌC TRONG TRẠM</p>' +
+              '<ul class="oma-dossier__list">' + lessonsHtml + "</ul>" +
+            "</div>" +
+            '<div class="oma-dossier__block">' +
+              '<p class="oma-dossier__label mono">ĐIỀU KIỆN TIÊN QUYẾT</p>' +
+              '<ul class="oma-dossier__list">' + prereqHtml + "</ul>" +
+            "</div>" +
+            '<div class="oma-dossier__actions">' +
+              primaryActionHtml +
+              '<button type="button" class="oma-btn oma-btn--ghost" data-omap-route-toggle="' + esc(station.id) + '">' + (inRoute ? "Gỡ khỏi lộ trình cá nhân" : "Thêm vào lộ trình cá nhân") + "</button>" +
+            "</div>" +
           "</div>" +
-          hazeHtml +
-        "</article>"
+        "</aside>"
       );
     }
 
@@ -547,185 +666,77 @@
 
       var stationById = {};
       stations.forEach(function (st) { stationById[st.id] = st; });
-      var lessonTitleMap = getLessonTitleMap(options.curriculum);
+      if (!localState.selectedStationId || !stationById[localState.selectedStationId]) {
+        localState.selectedStationId = pickDefaultStation(stations);
+      }
 
+      var lessonTitleMap = getLessonTitleMap(options.curriculum);
+      var doneLessonSet = getCompletedLessonSet();
       var routeOrder = getActiveRouteOrder(deepCs, sDag);
-      var routeIndexMap = {};
-      routeOrder.forEach(function (id, idx) { routeIndexMap[id] = idx + 1; });
       var hasCustomRoute = routeOrder.length > 0;
       if (!hasCustomRoute) localState.focusMode = false;
       var focusActive = hasCustomRoute && localState.focusMode;
 
       var completedCount = stations.filter(function (s) { return s.status === "completed" || s.status === "exempted"; }).length;
       var readyCount = stations.filter(function (s) { return s.status === "ready"; }).length;
+      var hazeCount = stations.filter(function (s) { return s.haze && s.haze.hasHaze; }).length;
+      var lockedCount = stations.filter(function (s) { return !s.unlocked; }).length;
       var buoys = getBuoys(options.curriculum, mode);
-      var buoyAfterZone = {};
-      buoys.forEach(function (b) { buoyAfterZone[b.afterZone] = b; });
 
-      var regions = sDag.regions || [];
-      var zones = sDag.zones || [];
-
-      var regionsHeadHtml =
-        '<div class="omap-regions-head">' +
-          '<div class="omap-axis-head">' +
-            '<span class="mono">' + (isOcean ? "ĐỘ SÂU" : "MỨC ĐỘ") + "</span>" +
-          "</div>" +
-          regions.map(function (r) {
-            return (
-              '<div class="omap-region-col">' +
-                '<span class="omap-region-col__code mono">' + esc(r.id) + "</span>" +
-                '<strong class="omap-region-col__title">' + esc(isOcean ? r.titleOcean : r.titleStandard) + "</strong>" +
-                '<span class="omap-region-col__sub">' + esc(isOcean ? r.subtitleOcean : r.subtitleStandard) + "</span>" +
-              "</div>"
-            );
-          }).join("") +
-        "</div>";
-
-      var zonesRowsHtml = zones.map(function (z) {
-        var zoneKey = String(z.id || "Z1").toLowerCase();
-        var cellsHtml = regions.map(function (r) {
-          var cellStations = stations.filter(function (st) {
-            return st.region === r.id && st.zone === z.id;
-          });
-          if (!cellStations.length) {
-            return (
-              '<div class="omap-cell omap-cell--empty">' +
-                '<span class="omap-cell__trench-line" aria-hidden="true"></span>' +
-              "</div>"
-            );
-          }
-          var splitCls = cellStations.length > 1 ? " omap-cell--split" : "";
-          return (
-            '<div class="omap-cell' + splitCls + '">' +
-              cellStations.map(function (st) {
-                return renderNodeHtml(st, routeIndexMap, focusActive, isOcean);
-              }).join("") +
-            "</div>"
-          );
-        }).join("");
-
-        var buoy = buoyAfterZone[z.id];
-        var buoyHtml = "";
-        if (buoy) {
-          var hasDue = buoy.dueCount > 0;
-          buoyHtml =
-            '<div class="omap-buoy-line' + (hasDue ? " has-due" : "") + '">' +
-              '<span class="omap-buoy-line__depth mono">' + esc(buoy.depthBoundary) + "</span>" +
-              '<span class="omap-buoy-line__rule" aria-hidden="true"></span>' +
-              '<button type="button" class="omap-buoy-btn' + (hasDue ? " is-due" : "") + '" data-omap-buoy="' + esc(buoy.buoyId) + '">' +
-                '<span class="omap-buoy-btn__label">' + esc(buoy.label) + "</span>" +
-                '<span class="omap-buoy-badge mono">' + (hasDue ? (buoy.dueCount + " mục cần ôn") : "Ổn định") + "</span>" +
-              "</button>" +
-              '<span class="omap-buoy-line__rule" aria-hidden="true"></span>' +
-            "</div>";
-        }
-
-        return (
-          '<div class="omap-zone-row omap-zone--' + esc(zoneKey) + '">' +
-            '<div class="omap-zone-axis">' +
-              '<span class="omap-zone-axis__id mono">' + esc(z.id) + "</span>" +
-              '<strong class="omap-zone-axis__name">' + esc(isOcean ? z.titleOcean : z.titleStandard) + "</strong>" +
-              '<span class="omap-zone-axis__range mono">' + esc(z.depthLabel) + "</span>" +
-            "</div>" +
-            '<div class="omap-zone-cells">' + cellsHtml + "</div>" +
-          "</div>" +
-          buoyHtml
-        );
-      }).join("");
-
-      var softToggleLabel = isOcean ? "Hiện hải lưu liên vùng" : "Hiện liên kết liên vùng";
       var focusBtnHtml = hasCustomRoute
-        ? '<button type="button" class="omap-ctrl-btn' + (focusActive ? " is-active" : "") + '" data-omap-focus="1" aria-pressed="' + (focusActive ? "true" : "false") + '">' +
-            (focusActive ? "Đang bật chế độ tập trung" : "Chế độ tập trung") +
+        ? '<button type="button" class="oma-toggle' + (focusActive ? " is-on" : "") + '" data-omap-focus="1" aria-pressed="' + (focusActive ? "true" : "false") + '">' +
+            (focusActive ? "Đang tập trung lộ trình" : "Chế độ tập trung") +
           "</button>"
         : "";
 
       var viewToggleHtml = typeof options.onToggleViewMode === "function"
-        ? '<button type="button" class="omap-ctrl-btn" data-omap-view="cards">Xem dạng thẻ</button>'
+        ? '<button type="button" class="oma-toggle" data-omap-view="cards">Xem dạng thẻ</button>'
         : "";
 
-      var routeChipHtml = hasCustomRoute
-        ? '<span class="omap-route-pill">Lộ trình cá nhân: ' + routeOrder.length + " trạm</span>"
-        : "";
+      var shellCls = "oma-shell oma-shell--" + esc(mode) + (localState.expanded ? " is-expanded" : "");
 
       root.innerHTML =
-        '<section class="omap-shell omap-shell--' + esc(mode) + '" aria-label="Bản đồ học tập hai chiều">' +
-          '<header class="omap-toolbar">' +
-            '<div class="omap-toolbar__info">' +
-              '<h3 class="omap-toolbar__title">' + (isOcean ? "Hải đồ Đại dương 2D" : "Bản đồ Lộ trình 2D") + "</h3>" +
-              '<p class="omap-toolbar__sub">' +
-                completedCount + "/" + stations.length + " trạm đã hoàn thành • " + readyCount + " trạm sẵn sàng" +
-              "</p>" +
-              routeChipHtml +
+        (localState.expanded ? '<div class="oma-backdrop" data-omap-expand="0" aria-hidden="true"></div>' : "") +
+        '<section class="' + shellCls + '" aria-label="Hải đồ Trắc địa Đại dương 2D">' +
+          '<header class="oma-head">' +
+            '<div class="oma-head__copy">' +
+              '<span class="oma-plate-code mono">' + (isOcean ? "BẢN ĐỒ TRẮC ĐỊA CSE122 · ĐỘ SÂU 0 — 11.000 MÉT" : "BẢN ĐỒ LỘ TRÌNH HỌC PHẦN CSE122") + "</span>" +
+              '<h3 class="oma-head__title">' + (isOcean ? "Hải đồ Trắc địa Đại dương 2D" : "Bản đồ Lộ trình Kiến thức 2D") + "</h3>" +
+              '<p class="oma-head__sub">Nhấp vào bất kỳ trạm đo sâu nào để xem hồ sơ chi tiết, hoặc bấm phao 200m / 1.000m / 4.000m để ôn củng cố.</p>' +
             "</div>" +
-            '<div class="omap-toolbar__actions">' +
-              '<button type="button" class="omap-ctrl-btn' + (localState.showSoftLinks ? " is-active" : "") + '" data-omap-soft="1" aria-pressed="' + (localState.showSoftLinks ? "true" : "false") + '">' +
-                esc(softToggleLabel) +
+            '<div class="oma-controls">' +
+              '<button type="button" class="oma-toggle' + (localState.showSoftLinks ? " is-on" : "") + '" data-omap-soft="1" aria-pressed="' + (localState.showSoftLinks ? "true" : "false") + '">' +
+                (isOcean ? "Hải lưu liên vùng" : "Liên kết liên vùng") +
               "</button>" +
               focusBtnHtml +
+              '<button type="button" class="oma-toggle' + (localState.expanded ? " is-on" : "") + '" data-omap-expand="' + (localState.expanded ? "0" : "1") + '" aria-pressed="' + (localState.expanded ? "true" : "false") + '">' +
+                (localState.expanded ? "Thu gọn" : "Mở rộng") +
+              "</button>" +
               viewToggleHtml +
             "</div>" +
           "</header>" +
-          '<div class="omap-legend" aria-label="Chú giải trạng thái">' +
-            '<span class="omap-legend__item"><span class="omap-dot omap-dot--ready"></span>Sẵn sàng</span>' +
-            '<span class="omap-legend__item"><span class="omap-dot omap-dot--done"></span>Đã hoàn thành</span>' +
-            '<span class="omap-legend__item"><span class="omap-dot omap-dot--haze"></span>Cần ôn nhanh</span>' +
-            '<span class="omap-legend__item"><span class="omap-dot omap-dot--locked"></span>Đang khóa</span>' +
-            (hasCustomRoute ? '<span class="omap-legend__item"><span class="omap-dot omap-dot--route"></span>Lộ trình của bạn</span>' : "") +
-          "</div>" +
-          '<div class="omap-scroll-wrap">' +
-            '<div class="omap-canvas">' +
-              regionsHeadHtml +
-              '<div class="omap-zones-wrap">' +
-                '<svg class="omap-svg" aria-hidden="true"></svg>' +
-                zonesRowsHtml +
+
+          '<div class="oma-workspace">' +
+            '<div class="oma-plate">' +
+              '<div class="oma-plate__bar">' +
+                '<div class="oma-legend" aria-label="Chú giải trạng thái trạm">' +
+                  '<span class="oma-leg oma-leg--done"><i></i>Đã xong (' + completedCount + ")</span>" +
+                  '<span class="oma-leg oma-leg--ready"><i></i>Sẵn sàng (' + readyCount + ")</span>" +
+                  (hazeCount ? '<span class="oma-leg oma-leg--haze"><i></i>Sương mù (' + hazeCount + ")</span>" : "") +
+                  '<span class="oma-leg oma-leg--locked"><i></i>Đang khóa (' + lockedCount + ")</span>" +
+                  (hasCustomRoute ? '<span class="oma-leg oma-leg--route"><i></i>Lộ trình (' + routeOrder.length + ")</span>" : "") +
+                "</div>" +
+                '<span class="oma-plate__stat mono">' + completedCount + " / " + stations.length + " TRẠM</span>" +
+              "</div>" +
+              '<div class="oma-stage">' +
+                buildBathymetrySvg(sDag, stations, stationById, buoys, routeOrder, focusActive, isOcean) +
               "</div>" +
             "</div>" +
+            buildDossierHtml(sDag, stationById[localState.selectedStationId], stationById, lessonTitleMap, doneLessonSet, routeOrder, isOcean) +
           "</div>" +
-          renderPreviewHtml(sDag, stationById, lessonTitleMap, isOcean) +
         "</section>";
 
       bindDomEvents(stationById, buoys);
-      scheduleSvgDraw();
-    }
-
-    function handleNodeActivate(station) {
-      if (!station) return;
-      if (!station.unlocked) {
-        localState.previewStationId = station.id;
-        render();
-        return;
-      }
-      if (typeof options.onOpenStation === "function") {
-        options.onOpenStation(station);
-        return;
-      }
-      var targetLesson = pickStationFirstLesson(station);
-      if (typeof options.onOpenLesson === "function" && targetLesson) {
-        options.onOpenLesson(targetLesson, station);
-        return;
-      }
-      if (targetLesson && global.location) {
-        global.location.href = "student-lesson-view.html?lesson=" + encodeURIComponent(targetLesson);
-      }
-    }
-
-    function handleAddToRoute(station) {
-      if (!station) return;
-      if (typeof options.onAddToRoute === "function") {
-        localState.previewStationId = null;
-        options.onAddToRoute(station.id, station);
-        render();
-        return;
-      }
-      if (deepCs && typeof deepCs.saveStationRoute === "function") {
-        var existing = deepCs.getStationRoute();
-        var targets = (existing && Array.isArray(existing.targets)) ? existing.targets.slice() : [];
-        if (targets.indexOf(station.id) === -1) targets.push(station.id);
-        deepCs.saveStationRoute(targets);
-      }
-      localState.previewStationId = null;
-      render();
     }
 
     function bindDomEvents(stationById, buoys) {
@@ -748,19 +759,71 @@
         });
       }
 
+      root.querySelectorAll("[data-omap-expand]").forEach(function (el) {
+        el.addEventListener("click", function () {
+          localState.expanded = el.getAttribute("data-omap-expand") === "1";
+          render();
+        });
+      });
+
       var viewBtn = root.querySelector("[data-omap-view]");
       if (viewBtn) {
         viewBtn.addEventListener("click", function () {
+          localState.expanded = false;
           if (typeof options.onToggleViewMode === "function") {
             options.onToggleViewMode("cards");
           }
         });
       }
 
-      root.querySelectorAll("[data-omap-haze]").forEach(function (btn) {
-        btn.addEventListener("click", function (e) {
-          e.stopPropagation();
-          var sid = btn.getAttribute("data-omap-haze");
+      root.querySelectorAll("[data-omap-node]").forEach(function (nodeEl) {
+        nodeEl.addEventListener("click", function () {
+          var sid = nodeEl.getAttribute("data-omap-node");
+          if (!sid || !stationById[sid]) return;
+          localState.selectedStationId = sid;
+          render();
+        });
+        nodeEl.addEventListener("dblclick", function () {
+          var sid = nodeEl.getAttribute("data-omap-node");
+          var st = stationById[sid];
+          if (st && st.unlocked) openStationLesson(st);
+        });
+        nodeEl.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            var sid = nodeEl.getAttribute("data-omap-node");
+            if (sid && stationById[sid]) {
+              localState.selectedStationId = sid;
+              render();
+            }
+          }
+        });
+      });
+
+      root.querySelectorAll("[data-omap-buoy]").forEach(function (buoyEl) {
+        function triggerBuoy() {
+          var bid = buoyEl.getAttribute("data-omap-buoy");
+          var buoy = buoys.find(function (b) { return b.buoyId === bid; });
+          if (!buoy) return;
+          if (typeof options.onQuickReview === "function") {
+            options.onQuickReview(Object.assign({ source: "buoy" }, buoy));
+          } else if (global.location) {
+            global.location.href = "student-learning-results.html#recall";
+          }
+        }
+        buoyEl.addEventListener("click", triggerBuoy);
+        buoyEl.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            triggerBuoy();
+          }
+        });
+      });
+
+      var hazeBtn = root.querySelector("[data-omap-haze]");
+      if (hazeBtn) {
+        hazeBtn.addEventListener("click", function () {
+          var sid = hazeBtn.getAttribute("data-omap-haze");
           var st = stationById[sid];
           if (!st) return;
           if (typeof options.onQuickReview === "function") {
@@ -768,65 +831,29 @@
               source: "station-haze",
               stationId: st.id,
               chapterId: st.chapterId,
-              lessonIds: st.lessonIds.slice(),
+              lessonIds: (st.lessonIds || []).slice(),
               items: (st.haze && st.haze.hazeItems) ? st.haze.hazeItems.slice() : []
             });
           } else if (global.location) {
-            global.location.href = "student-results.html#recall";
+            global.location.href = "student-learning-results.html#recall";
           }
-        });
-      });
-
-      root.querySelectorAll("[data-omap-node]").forEach(function (nodeEl) {
-        nodeEl.addEventListener("click", function (e) {
-          if (e.target && e.target.closest("[data-omap-haze]")) return;
-          var sid = nodeEl.getAttribute("data-omap-node");
-          handleNodeActivate(stationById[sid]);
-        });
-        nodeEl.addEventListener("keydown", function (e) {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            var sid = nodeEl.getAttribute("data-omap-node");
-            handleNodeActivate(stationById[sid]);
-          }
-        });
-      });
-
-      root.querySelectorAll("[data-omap-buoy]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          var bid = btn.getAttribute("data-omap-buoy");
-          var buoy = buoys.find(function (b) { return b.buoyId === bid; });
-          if (!buoy) return;
-          if (typeof options.onQuickReview === "function") {
-            options.onQuickReview(Object.assign({ source: "buoy" }, buoy));
-          } else if (global.location) {
-            global.location.href = "student-results.html#recall";
-          }
-        });
-      });
-
-      root.querySelectorAll("[data-omap-preview-close]").forEach(function (el) {
-        el.addEventListener("click", function (e) {
-          if (el.classList.contains("omap-preview-backdrop") && e.target !== el) return;
-          localState.previewStationId = null;
-          render();
-        });
-      });
-
-      var addBtn = root.querySelector("[data-omap-preview-add]");
-      if (addBtn) {
-        addBtn.addEventListener("click", function () {
-          var sid = addBtn.getAttribute("data-omap-preview-add");
-          handleAddToRoute(stationById[sid]);
         });
       }
 
-      var unlockBtn = root.querySelector("[data-omap-preview-unlock]");
+      var openBtn = root.querySelector("[data-omap-open]");
+      if (openBtn) {
+        openBtn.addEventListener("click", function () {
+          var sid = openBtn.getAttribute("data-omap-open");
+          openStationLesson(stationById[sid]);
+        });
+      }
+
+      var unlockBtn = root.querySelector("[data-omap-unlock]");
       if (unlockBtn) {
         unlockBtn.addEventListener("click", function () {
-          var sid = unlockBtn.getAttribute("data-omap-preview-unlock");
+          var sid = unlockBtn.getAttribute("data-omap-unlock");
           var st = stationById[sid];
-          localState.previewStationId = null;
+          localState.expanded = false;
           render();
           if (st && typeof options.onUnlockTarget === "function") {
             options.onUnlockTarget(st.id, st);
@@ -834,18 +861,31 @@
         });
       }
 
-      var openBtn = root.querySelector("[data-omap-preview-open]");
-      if (openBtn) {
-        openBtn.addEventListener("click", function () {
-          var sid = openBtn.getAttribute("data-omap-preview-open");
-          localState.previewStationId = null;
-          handleNodeActivate(stationById[sid]);
+      var routeBtn = root.querySelector("[data-omap-route-toggle]");
+      if (routeBtn) {
+        routeBtn.addEventListener("click", function () {
+          var sid = routeBtn.getAttribute("data-omap-route-toggle");
+          toggleStationRoute(stationById[sid]);
         });
       }
-    }
 
-    function onWindowResize() {
-      scheduleSvgDraw();
+      root.querySelectorAll("[data-omap-lesson]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var sid = btn.getAttribute("data-omap-station");
+          var lid = btn.getAttribute("data-omap-lesson");
+          var st = stationById[sid];
+          if (!st) return;
+          if (!st.unlocked) {
+            if (typeof options.onUnlockTarget === "function") {
+              localState.expanded = false;
+              render();
+              options.onUnlockTarget(st.id, st);
+            }
+            return;
+          }
+          openStationLesson(st, lid);
+        });
+      });
     }
 
     function onDeepCsChange() {
@@ -853,23 +893,15 @@
     }
 
     function onKeyDown(e) {
-      if (e.key === "Escape" && localState.previewStationId) {
-        localState.previewStationId = null;
+      if (e.key === "Escape" && localState.expanded) {
+        localState.expanded = false;
         render();
       }
     }
 
     if (typeof global.addEventListener === "function") {
-      global.addEventListener("resize", onWindowResize);
       global.addEventListener("thp:deepcschange", onDeepCsChange);
       global.addEventListener("keydown", onKeyDown);
-    }
-
-    if (typeof global.ResizeObserver === "function") {
-      resizeObserver = new global.ResizeObserver(function () {
-        scheduleSvgDraw();
-      });
-      resizeObserver.observe(root);
     }
 
     render();
@@ -896,30 +928,25 @@
         render();
       },
       openPreview: function (stationId) {
-        localState.previewStationId = stationId || null;
+        if (stationId) localState.selectedStationId = stationId;
         render();
       },
       closePreview: function () {
-        localState.previewStationId = null;
+        localState.expanded = false;
         render();
       },
       getState: function () {
         return {
           showSoftLinks: localState.showSoftLinks,
           focusMode: localState.focusMode,
-          previewStationId: localState.previewStationId
+          previewStationId: localState.selectedStationId,
+          expanded: localState.expanded
         };
       },
       unmount: function () {
         if (localState.destroyed) return;
         localState.destroyed = true;
-        if (rafId) global.cancelAnimationFrame(rafId);
-        if (resizeObserver) {
-          resizeObserver.disconnect();
-          resizeObserver = null;
-        }
         if (typeof global.removeEventListener === "function") {
-          global.removeEventListener("resize", onWindowResize);
           global.removeEventListener("thp:deepcschange", onDeepCsChange);
           global.removeEventListener("keydown", onKeyDown);
         }

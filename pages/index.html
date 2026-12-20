@@ -18,17 +18,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css?v=20261213-roboto">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css?v=20261219a">
   <link rel="stylesheet" href="../css/responsive.css">
   <link rel="stylesheet" href="../vendor/bootstrap/5.3.9/bootstrap.scoped.min.css">
   <link rel="stylesheet" href="../css/bs-bridge.css?v=20261213-brand">
+  <link rel="stylesheet" href="../css/offline-footer.css?v=20261219c">
   <script src="../js/theme.js?v=20261211"></script>
   <script src="../js/icons.js" defer></script>
   <script src="../js/store.js" defer></script>
   <script src="../js/deep-cs.js" defer></script>
   <script src="../vendor/bootstrap/5.3.9/bootstrap.bundle.min.js" defer></script>
   <script src="../js/auth.js?v=20261211" defer></script>
-  <script src="../js/app-portal.js?v=20261211" defer></script>
+  <script src="../js/app-portal.js?v=20261219a" defer></script>
+  <script src="../js/offline-footer.js?v=20261219c" defer></script>
 </head>
 <body data-role="guest" data-page="index">
   <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
@@ -281,6 +284,93 @@
       </div>
     </section>
 
+    <!-- 6-Card Interactive Practice Simulation Showcase (3x2 balanced grid) -->
+    <section class="container section" id="thuc-hanh-mau" aria-labelledby="sim-showcase-title">
+      <div class="section-heading mb-4">
+        <h2 id="sim-showcase-title" class="section-heading__title">Trải nghiệm 6 phòng thực hành mô phỏng tiêu biểu</h2>
+        <p class="section-heading__desc">Thao tác trực tiếp trên mô phỏng Word, Excel, PowerShell, DevTools, Bảo mật và Bảng vết Thuật toán ngay trên trình duyệt — không cần cài đặt phần mềm.</p>
+      </div>
+      <div class="sim-showcase-grid" aria-label="6 bài thực hành mô phỏng học thử">
+        <a class="sim-showcase-card" href="visitor-practice-preview.html?demo=TH-W04">
+          <div class="sim-showcase-card__top">
+            <span class="sim-showcase-card__code">TH-W04 • CHƯƠNG 1</span>
+            <span class="badge badge-info">Word Mail Merge</span>
+          </div>
+          <h3 class="sim-showcase-card__title">Trộn thư mời &amp; Thẻ tham dự hàng loạt</h3>
+          <p class="sim-showcase-card__desc">Kết nối bảng Excel nguồn, dựng phôi thẻ 2×5, áp Formatting Switch và xem trước từng bản ghi.</p>
+          <div class="sim-showcase-card__foot">
+            <span>2 bước mở miễn phí</span>
+            <span class="sim-showcase-card__cta">Thử ngay →</span>
+          </div>
+        </a>
+
+        <a class="sim-showcase-card" href="visitor-practice-preview.html?demo=TH-E01">
+          <div class="sim-showcase-card__top">
+            <span class="sim-showcase-card__code">TH-E01 • CHƯƠNG 1</span>
+            <span class="badge badge-teal">Excel Công thức</span>
+          </div>
+          <h3 class="sim-showcase-card__title">Lập bảng điểm &amp; Xét điều kiện tự động</h3>
+          <p class="sim-showcase-card__desc">Viết công thức ROUND với địa chỉ tuyệt đối, bắt điểm liệt bằng IF(AND) và tô màu cảnh báo.</p>
+          <div class="sim-showcase-card__foot">
+            <span>2 bước mở miễn phí</span>
+            <span class="sim-showcase-card__cta">Thử ngay →</span>
+          </div>
+        </a>
+
+        <a class="sim-showcase-card" href="visitor-practice-preview.html?demo=TH-OS03">
+          <div class="sim-showcase-card__top">
+            <span class="sim-showcase-card__code">TH-OS03 • CHƯƠNG 2</span>
+            <span class="badge badge-neutral">PowerShell / CLI</span>
+          </div>
+          <h3 class="sim-showcase-card__title">Tự động hóa quản lý tệp bằng dòng lệnh</h3>
+          <p class="sim-showcase-card__desc">Thực hành pwd, ls, mkdir, ký tự đại diện *.txt/*.log và lọc nhật ký qua đường ống pipe |.</p>
+          <div class="sim-showcase-card__foot">
+            <span>2 bước mở miễn phí</span>
+            <span class="sim-showcase-card__cta">Thử ngay →</span>
+          </div>
+        </a>
+
+        <a class="sim-showcase-card" href="visitor-practice-preview.html?demo=TH-NET02">
+          <div class="sim-showcase-card__top">
+            <span class="sim-showcase-card__code">TH-NET02 • CHƯƠNG 3</span>
+            <span class="badge badge-info">Chrome DevTools</span>
+          </div>
+          <h3 class="sim-showcase-card__title">Quan sát HTTP 200 / 301 / 404 &amp; TLS</h3>
+          <p class="sim-showcase-card__desc">Mở thẻ Network F12 bắt chuyển hướng HTTPS, đọc biểu đồ Waterfall và kiểm định chứng chỉ CA.</p>
+          <div class="sim-showcase-card__foot">
+            <span>2 bước mở miễn phí</span>
+            <span class="sim-showcase-card__cta">Thử ngay →</span>
+          </div>
+        </a>
+
+        <a class="sim-showcase-card" href="visitor-practice-preview.html?demo=TH-SEC02">
+          <div class="sim-showcase-card__top">
+            <span class="sim-showcase-card__code">TH-SEC02 • CHƯƠNG 4</span>
+            <span class="badge badge-warning">Phishing &amp; 3-2-1</span>
+          </div>
+          <h3 class="sim-showcase-card__title">Soi Email Phishing &amp; Sao lưu 3-2-1</h3>
+          <p class="sim-showcase-card__desc">Bóc tách tên miền giả Subdomain Spoofing, lập ma trận 3-2-1 và kiểm thử phục hồi RTO.</p>
+          <div class="sim-showcase-card__foot">
+            <span>2 bước mở miễn phí</span>
+            <span class="sim-showcase-card__cta">Thử ngay →</span>
+          </div>
+        </a>
+
+        <a class="sim-showcase-card" href="visitor-practice-preview.html?demo=TH-ALG02">
+          <div class="sim-showcase-card__top">
+            <span class="sim-showcase-card__code">TH-ALG02 • CHƯƠNG 5</span>
+            <span class="badge badge-teal">Trace Table</span>
+          </div>
+          <h3 class="sim-showcase-card__title">Bảng vết vòng lặp &amp; Lọc nhiễu cảm biến</h3>
+          <p class="sim-showcase-card__desc">Chạy từng lượt bảng vết Trace Table, bắt lỗi lặp vô hạn và đối chiếu kết quả thực thi Python.</p>
+          <div class="sim-showcase-card__foot">
+            <span>2 bước mở miễn phí</span>
+            <span class="sim-showcase-card__cta">Thử ngay →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
     <!-- Hai chế độ học tập (clickable live switches) -->
     <section class="container section" id="che-do-hoc" aria-labelledby="dual-mode-title">
       <div class="section-heading mb-4">
@@ -355,21 +445,58 @@
   </main>
 
   <!-- SHELL:site-footer -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="site-footer__brand">
-        <a class="logo logo--sm" href="../index.html">
-          <img class="logo__img logo__img--dark" src="../assets/brand/logos/logo-horizontal-dark-mode-sm.png" alt="TinHocPortal" height="36">
-          <img class="logo__img logo__img--light" src="../assets/brand/logos/logo-horizontal-light-mode-sm.png" alt="TinHocPortal" height="36">
-        </a>
-        <p class="site-footer__note mb-0">© 2026 TinHocPortal — Học phần Tin học đại cương CSE122 (Nhóm hoihongdau)</p>
+  <footer class="ofl-footer" data-light="on" data-state="online" aria-label="Chân trang TinHocPortal">
+    <div class="ofl-ocean-bg" aria-hidden="true"></div>
+    <div class="ofl-ocean-rays" aria-hidden="true"></div>
+    <div class="ofl-depth-vignette" aria-hidden="true"></div>
+    <div class="ofl-light-halo" aria-hidden="true"></div>
+    <div class="ofl-grid">
+      <div class="ofl-brand">
+        <button type="button" class="ofl-power ofl-rise" aria-pressed="true" aria-label="TinHocPortal — tắt đèn cá lồng đèn">
+          <span class="ofl-word" aria-hidden="true">TinH<svg class="ofl-o" viewBox="0 0 50 62" focusable="false">
+            <g class="ofl-o__halo"><path d="M14.2 22.6 A19 19 0 1 0 35.8 22.6"/><path d="M25 6.5 V33"/></g>
+            <g class="ofl-o__glyph"><path d="M14.2 22.6 A19 19 0 1 0 35.8 22.6"/><path d="M25 6.5 V33"/></g>
+          </svg>cPortal</span>
+        </button>
+        <p class="ofl-tagline ofl-rise">Học Tin học qua trải nghiệm thực hành • CSE122</p>
+        <p class="ofl-copy site-footer__note ofl-rise">© 2026 TinHocPortal — Học phần Tin học đại cương CSE122 (Nhóm hoihongdau)</p>
+        <nav aria-label="Liên kết pháp lý và bản quyền">
+          <ul class="ofl-legal">
+            <li class="ofl-rise"><a class="ofl-link" href="privacy.html">Chính sách bảo mật</a></li>
+            <li class="ofl-rise"><a class="ofl-link" href="terms.html">Điều khoản sử dụng</a></li>
+            <li class="ofl-rise"><a class="ofl-link" href="terms.html#open-source-licenses">Giấy phép mã nguồn mở</a></li>
+          </ul>
+        </nav>
       </div>
-      <nav class="site-footer__links" aria-label="Liên kết pháp lý và bản quyền">
-        <a href="privacy.html">Chính sách bảo mật</a>
-        <a href="terms.html">Điều khoản sử dụng</a>
-        <a href="terms.html#open-source-licenses">Giấy phép mã nguồn mở</a>
+      <nav class="ofl-col" aria-labelledby="ofl-h-learn">
+        <h2 id="ofl-h-learn" class="ofl-h ofl-rise">Học tập</h2>
+        <ul>
+          <li class="ofl-rise"><a class="ofl-link" href="visitor-course-overview.html">Chương trình 5 chương</a></li>
+          <li class="ofl-rise"><a class="ofl-link" href="../index.html#cach-hoc">Cách học</a></li>
+          <li class="ofl-rise"><a class="ofl-link" href="visitor-practice-preview.html">Học thử thực hành</a></li>
+          <li class="ofl-rise"><a class="ofl-link" href="visitor-topic-feedback.html">Góp ý chủ đề</a></li>
+        </ul>
       </nav>
+      <nav class="ofl-col" aria-labelledby="ofl-h-acc">
+        <h2 id="ofl-h-acc" class="ofl-h ofl-rise">Tài khoản</h2>
+        <ul>
+          <li class="ofl-rise"><a class="ofl-link" href="login.html">Đăng nhập</a></li>
+          <li class="ofl-rise"><a class="ofl-link" href="register.html">Đăng ký</a></li>
+          <li class="ofl-rise"><a class="ofl-link" href="forgot-password.html">Quên mật khẩu</a></li>
+          <li class="ofl-rise"><a class="ofl-link" href="settings.html">Cài đặt trải nghiệm</a></li>
+        </ul>
+      </nav>
+      <div class="ofl-col">
+        <h2 class="ofl-h ofl-rise">Chế độ học</h2>
+        <ul data-learning-mode-switch role="group" aria-label="Chọn chế độ học tập">
+          <li class="ofl-rise"><button type="button" class="ofl-link" data-mode="standard">Học thông thường</button></li>
+          <li class="ofl-rise"><button type="button" class="ofl-link" data-mode="ocean">Biển sâu 0–11.000m</button></li>
+          <li class="ofl-rise"><button type="button" class="ofl-link" data-theme-toggle>Giao diện Sáng / Tối</button></li>
+        </ul>
+      </div>
     </div>
+    <div class="ofl-scene" data-ofl-ocean-scene></div>
+    <div class="ofl-light-bloom" aria-hidden="true"></div>
   </footer>
 
 </body>

@@ -2,6 +2,20 @@
 
 Cổng học tập tĩnh (HTML/CSS/JS thuần, chạy trực tiếp trên GitHub Pages) cho học phần **CSE122 • Tin học đại cương**, hỗ trợ 2 chế độ trải nghiệm (**Học thông thường** & **Biển sâu 0–11.000m**), hệ thống phòng thí nghiệm tương tác và phương pháp học tập DEEP-CS v2.0.
 
+## Footer điện ảnh 'nút nguồn' (offline-footer)
+
+Thay thế chân trang tĩnh `site-footer` trên các trang công khai bằng footer toàn màn hình (`100svh`) lấy cảm hứng từ cảnh màn hình CRT cổ trên đồi cỏ, giữ nguyên đầy đủ nội dung và chức năng của TinHocPortal (liên kết pháp lý **Chính sách bảo mật / Điều khoản sử dụng / Giấy phép mã nguồn mở** ngay dưới dòng bản quyền, các liên kết điều hướng, chuyển đổi chế độ **Học thông thường / Biển sâu 0–11.000m**, bật/tắt **Sáng / Tối**, và đồng bộ dòng bản quyền `.site-footer__note`).
+
+- **Tệp mới:** `css/offline-footer.css`, `js/offline-footer.js`.
+- **Trang áp dụng (9 trang công khai):** `index.html`, `pages/index.html`, `pages/403.html`, `pages/404.html`, `pages/privacy.html`, `pages/terms.html`, `pages/visitor-course-overview.html`, `pages/visitor-practice-preview.html`, `pages/visitor-topic-feedback.html` (đồng bộ mẫu trong `design/snippet-shells.html`).
+- **Tương tác:**
+  - Khi cuộn thấy ≥ 35% footer, văn bản trượt nhẹ lên theo thứ tự (stagger 60 ms) và video phát từ `0.6 s`, dừng tại khung colour bars `2.3 s` kèm tia quét scanline và sao lấp lánh trên bầu trời.
+  - Chữ `o` trong wordmark `TinHocPortal` là nút nguồn SVG (`<button aria-pressed>`): bấm khi đang bật sẽ phát hết clip sang đêm, thu gọn CRT, bắn đốm sáng bay theo đường cong lên tâm chữ `o` và thắp sáng vòng halo `--lit`; bấm lại khi đang tắt sẽ cắt về `0.6 s` để khởi động lại.
+  - Hover vào liên kết có gạch chân quét từ trái sang phải; các nút cột **Chế độ học** dùng lại trực tiếp cơ chế của `js/theme.js` và `js/app-portal.js`.
+- **Mobile (`≤ 760 px`) & Giảm chuyển động (`prefers-reduced-motion`):**
+  - Trên điện thoại, lưới chuyển sang 2 cột (nhãn thương hiệu và liên kết pháp lý chiếm cả 2 cột), clip nằm ở đáy rộng `170%` với mặt nạ chuyển mềm vào nền trời vẽ bằng `<canvas class="ofl-sky">` mờ `18 px`.
+  - Khi bật `prefers-reduced-motion: reduce`, video không tải/phát, poster và văn bản hiển thị tĩnh ngay lập tức; bấm nút nguồn vẫn chuyển đổi bộ lọc sáng/đêm.
+
 ## Cấu trúc chính
 
 - `index.html` & `pages/` — Giao diện cho 4 vai trò: Khách, Sinh viên, Giảng viên, Quản trị viên.

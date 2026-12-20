@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hướng 2 · Đài Quan sát Phát quang Biển Sâu — CSE122 TinHocPortal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Palette derived from Beer-Lambert ocean light decay + deep-sea bioluminescence */
+      --abyss-0: #040B16;
+      --abyss-1: #071526;
+      --abyss-glass: rgba(8, 24, 44, 0.78);
+      --abyss-border: rgba(125, 211, 252, 0.18);
+      --text-hi: #F0F9FF;
+      --text-mid: #BAE6FD;
+      --text-dim: #7DA2BD;
+      --bio-cyan: #22D3EE;
+      --bio-emerald: #34D399;
+      --bio-amber: #F59E0B;
+      --bio-rose: #FB7185;
+      --font-display: "Space Grotesk", system-ui, sans-serif;
+      --font-sans: "Be Vietnam Pro", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--abyss-0);
+      color: var(--text-hi);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .obs-shell {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 12px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Top Minimal Observatory HUD */
+    .obs-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(12, 42, 72, 0.78), rgba(6, 18, 36, 0.92));
+      border: 1px solid var(--abyss-border);
+      flex-wrap: wrap;
+    }
+    .obs-hud__title h1 {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 2.2vw, 26px);
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+    .obs-hud__title p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+
+    .obs-telemetry {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .tele-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .tele-stat span { font-size: 11px; color: var(--text-dim); }
+    .tele-stat strong { font-family: var(--font-mono); font-size: 14px; color: var(--bio-cyan); }
+
+    .obs-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .region-tabs, .mode-toggles {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .obs-pill {
+      appearance: none;
+      border: 1px solid rgba(125, 211, 252, 0.22);
+      background: rgba(11, 29, 52, 0.7);
+      color: var(--text-mid);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      min-height: 36px;
+      transition: all 0.16s ease;
+    }
+    .obs-pill:hover { border-color: var(--bio-cyan); color: #fff; }
+    .obs-pill.is-on {
+      background: rgba(34, 211, 238, 0.18);
+      border-color: var(--bio-cyan);
+      color: #fff;
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.22);
+    }
+
+    /* Main Bioluminescent Dive Well (Real Light Attenuation 0m -> 11.000m) */
+    .dive-well {
+      position: relative;
+      border-radius: 16px;
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      overflow: hidden;
+      background: linear-gradient(
+        180deg,
+        #0A4A6E 0%,
+        #083657 18%,
+        #062544 42%,
+        #041730 70%,
+        #020A18 100%
+      );
+      box-shadow: inset 0 24px 60px rgba(56, 189, 248, 0.16), 0 18px 44px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Sunlit caustic shimmer strictly at surface 0-200m */
+    .dive-well::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 150px;
+      background:
+        radial-gradient(ellipse 35% 90% at 18% 0%, rgba(125, 211, 252, 0.22), transparent 72%),
+        radial-gradient(ellipse 30% 80% at 54% 0%, rgba(56, 189, 248, 0.16), transparent 70%),
+        radial-gradient(ellipse 28% 75% at 84% 0%, rgba(125, 211, 252, 0.14), transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Column headers inside well */
+    .well-head {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 112px 1.32fr repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      padding: 9px 14px 8px;
+      border-bottom: 1px solid rgba(186, 230, 253, 0.14);
+      background: rgba(3, 18, 34, 0.36);
+    }
+    .well-head__axis {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-mid);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .well-head__col {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 4px 6px;
+      border-radius: 8px;
+      transition: opacity 0.2s;
+    }
+    .well-head__col.is-dim { opacity: 0.28; }
+    .well-head__code { font-family: var(--font-mono); font-size: 11px; color: var(--bio-cyan); font-weight: 700; }
+    .well-head__name { font-size: 13px; font-weight: 700; color: #fff; line-height: 1.25; }
+
+    /* Interactive Zone Grid + SVG Currents Overlay */
+    .well-body {
+      position: relative;
+      padding: 8px 14px 14px;
+    }
+    .well-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .zone-band {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 112px 1.32fr repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      padding: 7px 0;
+      align-items: stretch;
+    }
+    .zone-gauge {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      padding-right: 8px;
+      border-right: 1px solid rgba(125, 211, 252, 0.16);
+      white-space: nowrap;
+    }
+    .zone-gauge__id { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: #fff; }
+    .zone-gauge__m { font-family: var(--font-mono); font-size: 10.5px; color: var(--bio-cyan); }
+    .zone-gauge__atm { font-family: var(--font-mono); font-size: 10px; color: var(--text-dim); }
+
+    .zone-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      justify-content: center;
+      min-width: 0;
+    }
+    .zone-cell--split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    /* Bioluminescent Station Capsule */
+    .bio-node {
+      position: relative;
+      text-align: left;
+      appearance: none;
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(6, 20, 38, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: var(--text-hi);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      backdrop-filter: blur(8px);
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.2s ease;
+    }
+    .bio-node:hover {
+      transform: translateY(-2px);
+      border-color: var(--bio-cyan);
+    }
+    .bio-node.is-selected {
+      border-color: #fff;
+      box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.45), 0 0 24px rgba(34, 211, 238, 0.28);
+      background: rgba(11, 37, 68, 0.92);
+    }
+    .bio-node.is-completed {
+      border-color: rgba(52, 211, 153, 0.48);
+      background: rgba(6, 36, 46, 0.72);
+    }
+    .bio-node.is-ready {
+      border-color: rgba(34, 211, 238, 0.6);
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.16);
+    }
+    .bio-node.is-haze {
+      border-color: rgba(245, 158, 11, 0.75);
+      background: rgba(45, 29, 10, 0.68);
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.18);
+    }
+    .bio-node.is-locked {
+      background: rgba(4, 12, 24, 0.56);
+      border-style: dashed;
+      border-color: rgba(148, 163, 184, 0.22);
+      opacity: 0.74;
+    }
+    .bio-node.is-dimmed { opacity: 0.18; }
+
+    .bio-node__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .bio-node__id {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-mid);
+      white-space: nowrap;
+    }
+    .bio-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .is-completed .bio-dot { background: var(--bio-emerald); box-shadow: 0 0 8px var(--bio-emerald); }
+    .is-ready .bio-dot { background: var(--bio-cyan); box-shadow: 0 0 10px var(--bio-cyan); animation: bioPulse 2s infinite; }
+    .is-haze .bio-dot { background: var(--bio-amber); box-shadow: 0 0 10px var(--bio-amber); }
+    .is-locked .bio-dot { background: #475569; }
+    @keyframes bioPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.75); }
+      50% { box-shadow: 0 0 0 6px rgba(34, 211, 238, 0); }
+    }
+
+    .bio-node__depth {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-dim);
+      white-space: nowrap;
+    }
+    .bio-node__title {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.32;
+      color: #F8FAFC;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .bio-node__foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+    .bio-bar {
+      flex: 1;
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(148, 163, 184, 0.2);
+      overflow: hidden;
+    }
+    .bio-bar > span {
+      display: block;
+      height: 100%;
+      background: var(--bio-emerald);
+    }
+    .is-ready .bio-bar > span { background: var(--bio-cyan); }
+    .is-haze .bio-bar > span { background: var(--bio-amber); }
+
+    .bio-route-num {
+      position: absolute;
+      top: -8px;
+      right: -6px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--bio-cyan);
+      color: #041322;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.7);
+    }
+
+    /* Acoustic Buoy Threshold Line */
+    .buoy-divider {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 1px 0;
+    }
+    .buoy-divider__line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.32), transparent);
+    }
+    .buoy-divider__btn {
+      appearance: none;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      background: #061C34;
+      color: var(--text-mid);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s;
+    }
+    .buoy-divider__btn:hover { border-color: var(--bio-cyan); color: #fff; }
+    .buoy-divider__btn.is-due { border-color: var(--bio-amber); color: #FDE68A; }
+    .buoy-divider__btn span.mono { font-family: var(--font-mono); font-size: 11px; }
+
+    /* Bottom Docked Dive Deck Briefing */
+    .dive-deck {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: center;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(10, 30, 56, 0.92), rgba(5, 16, 32, 0.96));
+      border: 1px solid rgba(34, 211, 238, 0.32);
+    }
+    .deck-main h2 {
+      font-family: var(--font-display);
+      font-size: 19px;
+      margin: 4px 0 6px;
+      color: #fff;
+    }
+    .deck-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--bio-cyan);
+    }
+    .deck-hook { margin: 0; font-size: 13.5px; color: var(--text-mid); }
+    .deck-lessons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .deck-chip {
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      background: rgba(148, 163, 184, 0.12);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: var(--text-hi);
+    }
+    .deck-chip.is-done {
+      background: rgba(52, 211, 153, 0.14);
+      border-color: rgba(52, 211, 153, 0.4);
+      color: #A7F3D0;
+    }
+    .deck-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 210px;
+    }
+    .obs-btn {
+      appearance: none;
+      border: none;
+      background: var(--bio-cyan);
+      color: #041322;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 9px;
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .obs-btn:hover { background: #67E8F9; }
+    .obs-btn--sec {
+      background: transparent;
+      color: var(--text-hi);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+    .obs-btn--sec:hover { border-color: var(--bio-cyan); }
+    .obs-btn--amber {
+      background: var(--bio-amber);
+      color: #1F1202;
+    }
+
+    .obs-foot {
+      font-size: 12px;
+      color: var(--text-dim);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .obs-toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0E2A47;
+      border: 1px solid var(--bio-cyan);
+      color: #F0F9FF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 40;
+    }
+    .obs-toast.is-show { opacity: 1; }
+
+    @media (max-width: 1040px) {
+      .dive-deck { grid-template-columns: 1fr; }
+      .deck-actions { flex-direction: row; flex-wrap: wrap; }
+    }
+    @media (max-width: 820px) {
+      .obs-shell { padding: 12px; }
+      .dive-well { overflow-x: auto; }
+      .well-head, .well-body { min-width: 760px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="obs-shell">
+    <header class="obs-hud">
+      <div class="obs-hud__title">
+        <h1>Đài Quan sát Biển Sâu CSE122</h1>
+        <p>Ánh sáng giảm dần theo độ sâu thực tế 0m → 11.000m · Lọc theo vùng hoặc nhấp trạm để đọc lệnh lặn ở thanh dưới</p>
+      </div>
+      <div class="obs-telemetry">
+        <div class="tele-stat"><span>TIẾN ĐỘ TRẠM</span><strong>4 / 16 TRẠM</strong></div>
+        <div class="tele-stat"><span>ĐỘ SÂU ĐÃ CHẠM</span><strong>1.000 m</strong></div>
+        <div class="tele-stat"><span>ÁP SUẤT TỐI ĐA</span><strong>101 atm</strong></div>
+      </div>
+    </header>
+
+    <div class="obs-toolbar">
+      <div class="region-tabs" id="region-tabs" role="tablist" aria-label="Lọc theo vùng biển"></div>
+      <div class="mode-toggles">
+        <button type="button" class="obs-pill" id="btn-soft">Hải lưu liên vùng</button>
+        <button type="button" class="obs-pill is-on" id="btn-route">Tuyến cáp lộ trình</button>
+        <button type="button" class="obs-pill" id="btn-focus">Chế độ tập trung</button>
+      </div>
+    </div>
+
+    <section class="dive-well" aria-label="Cột lặn biển sâu 5 vùng × 4 tầng">
+      <div class="well-head" id="well-head"></div>
+      <div class="well-body" id="well-body">
+        <svg class="well-svg" id="well-svg" aria-hidden="true"></svg>
+        <div id="well-zones"></div>
+      </div>
+    </section>
+
+    <section class="dive-deck" id="dive-deck" aria-live="polite" aria-label="Bảng thông tin trạm đang chọn"></section>
+
+    <footer class="obs-foot">
+      <span>Hướng 2 / 3 · Đài Quan sát Phát quang Biển Sâu (Studio Dumbar spirit) · Vật lý suy giảm ánh sáng &amp; áp suất thủy tĩnh</span>
+      <span>Tất cả 5 vùng R1–R5 co giãn 100% chiều ngang ở 1440px, không cắt mép phải.</span>
+    </footer>
+  </div>
+
+  <div class="obs-toast" id="obs-toast" role="status"></div>
+
+  <script>
+    (function () {
+      var REGIONS = [
+        { id: "R1", name: "Văn phòng & AI", zone: "Mặt Trời" },
+        { id: "R2", name: "Phần cứng & HĐH", zone: "Ánh Sáng Yếu" },
+        { id: "R3", name: "Mạng & Công sở Số", zone: "Vực Tối" },
+        { id: "R4", name: "Bảo mật & AI", zone: "Vực Sâu" },
+        { id: "R5", name: "Thuật toán & Test", zone: "Rãnh Mariana" }
+      ];
+
+      var ZONES = [
+        { id: "Z1", depth: "0–200m", atm: "1–21 atm", buoy: { depth: "200m", label: "Phao tự kiểm tra mốc 200m", due: 1 } },
+        { id: "Z2", depth: "200–1.000m", atm: "21–101 atm", buoy: { depth: "1.000m", label: "Phao tự kiểm tra mốc 1.000m", due: 0 } },
+        { id: "Z3", depth: "1.000–4.000m", atm: "101–401 atm", buoy: { depth: "4.000m", label: "Phao tự kiểm tra mốc 4.000m", due: 0 } },
+        { id: "Z4", depth: "4.000–11.000m", atm: "401–1.100 atm", buoy: null }
+      ];
+
+      var STATIONS = [
+        { id: "R1-Z1", region: "R1", zone: "Z1", depth: "0–90m", status: "completed", haze: false, done: 4, total: 4, min: 120, title: "Chuẩn hóa Văn bản & Mail Merge", hook: "Giải mã Styles, Section Break và trộn hàng trăm giấy mời không vỡ định dạng.", lessons: ["NĐ 30/2020", "Bảng biểu", "Mục lục TOC", "Mail Merge"], prereqs: [] },
+        { id: "R1-Z2", region: "R1", zone: "Z2", depth: "115–165m", status: "completed", haze: true, retention: 68, done: 3, total: 3, min: 95, title: "Excel, Làm sạch & XLOOKUP", hook: "Làm sạch tệp CSV thô, dựng Data Validation và tra cứu mảng động FILTER/UNIQUE/XLOOKUP.", lessons: ["SUM/IF/VLOOKUP", "Làm sạch ERP", "XLOOKUP/FILTER"], prereqs: ["R1-Z1"] },
+        { id: "R1-Z3a", region: "R1", zone: "Z3", depth: "150–200m", status: "ready", haze: false, done: 1, total: 3, min: 65, title: "PDF & Slide Master", hook: "Kiểm soát Track Changes, xóa siêu dữ liệu PDF và đồng bộ Slide Master.", lessons: ["Slide Master", "Track Changes", "Biểu mẫu PDF"], prereqs: ["R1-Z1"] },
+        { id: "R1-Z3b", region: "R1", zone: "Z3", depth: "170–185m", status: "ready", haze: false, done: 0, total: 2, min: 75, title: "Pivot & Dashboard", hook: "Hợp nhất dữ liệu Power Query và dựng bảng điều khiển KPI động với Pivot + Slicer.", lessons: ["Pivot & Chart", "Power Query KPI"], prereqs: ["R1-Z2"] },
+        { id: "R1-Z4", region: "R1", zone: "Z4", depth: "200m", status: "locked", haze: false, done: 0, total: 1, min: 45, title: "Đồng hành AI Văn phòng", hook: "Áp dụng khung CGSE, kiểm định công thức Excel do AI tạo và ẩn danh PII.", lessons: ["Prompt CGSE & PII"], prereqs: ["R1-Z3a", "R1-Z3b"] },
+
+        { id: "R2-Z1", region: "R2", zone: "Z1", depth: "200–440m", status: "completed", haze: false, done: 2, total: 2, min: 60, title: "Von Neumann & Nhị phân", hook: "Nhìn xuyên lớp phần mềm để thấy chu kỳ CPU–RAM và mã hóa nhị phân 8-bit/UTF-8.", lessons: ["Chu kỳ CPU–RAM", "8-Bit & GB/GiB"], prereqs: [] },
+        { id: "R2-Z2", region: "R2", zone: "Z2", depth: "580–720m", status: "completed", haze: false, done: 2, total: 2, min: 60, title: "Tiến trình HĐH & Tệp tin", hook: "Theo dõi nhân HĐH lập lịch tiến trình, Task Manager và cấu trúc cây thư mục.", lessons: ["Task Manager", "Cây thư mục & NTFS"], prereqs: ["R2-Z1"] },
+        { id: "R2-Z3", region: "R2", zone: "Z3", depth: "860–1.000m", status: "ready", haze: false, done: 1, total: 2, min: 60, title: "Dòng lệnh CLI & Ảo hóa", hook: "Điều khiển hệ thống bằng PowerShell/Bash, biến PATH và phân biệt VM với Container.", lessons: ["PowerShell CLI", "PATH & VM/Container"], prereqs: ["R2-Z2"] },
+
+        { id: "R3-Z1", region: "R3", zone: "Z1", depth: "1.000–2.000m", status: "ready", haze: false, done: 1, total: 2, min: 60, title: "Chuyển mạch gói & TCP/IP", hook: "Theo dấu gói tin xuyên cáp quang biển qua Switch, Router, IP và TCP/UDP.", lessons: ["LAN/WAN & Cáp quang", "TCP/UDP & NAT"], prereqs: ["R2-Z1"] },
+        { id: "R3-Z2", region: "R3", zone: "Z2", depth: "2.500–3.500m", status: "locked", haze: false, done: 0, total: 3, min: 90, title: "DNS, HTTP/HTTPS & Sonar", hook: "Bóc tách URL, bắt gói HTTP/HTTPS trên DevTools và khoanh vùng lỗi mạng bằng ping/tracert.", lessons: ["DNS & URL", "HTTP/TLS DevTools", "Chẩn đoán mạng"], prereqs: ["R3-Z1"] },
+        { id: "R3-Z3", region: "R3", zone: "Z3", depth: "4.000m", status: "locked", haze: false, done: 0, total: 2, min: 70, title: "Cloud & Công sở Số", hook: "Kết hợp Cloud IaaS/PaaS/SaaS với Email BLUF, họp trực tuyến và Kanban.", lessons: ["Search & Cloud", "Email BLUF & Kanban"], prereqs: ["R3-Z2"] },
+
+        { id: "R4-Z1", region: "R4", zone: "Z1", depth: "4.000–4.800m", status: "locked", haze: false, done: 0, total: 2, min: 60, title: "Tam giác CIA & Phishing", hook: "Phân tích rủi ro theo Tam giác CIA và vạch trần bẫy phát quang Phishing/Quishing.", lessons: ["Tam giác CIA", "Soi Email Phishing"], prereqs: ["R3-Z1"] },
+        { id: "R4-Z2", region: "R4", zone: "Z2", depth: "5.200–5.600m", status: "locked", haze: false, done: 0, total: 3, min: 90, title: "MFA, SHA-256 & Sao lưu 3-2-1", hook: "Trang bị Passkeys FIDO2, hàm băm SHA-256, đường hầm VPN và hộp đen 3-2-1.", lessons: ["Passphrase & MFA", "SHA-256 & VPN", "Sao lưu 3-2-1"], prereqs: ["R4-Z1"] },
+        { id: "R4-Z3", region: "R4", zone: "Z3", depth: "6.000m", status: "locked", haze: false, done: 0, total: 1, min: 45, title: "An toàn Dữ liệu AI & OOD", hook: "Phân loại dữ liệu 4 cấp NĐ 13/2023, ẩn danh PII và kiểm định thiên kiến ROV.", lessons: ["An toàn AI & OOD"], prereqs: ["R4-Z2"] },
+
+        { id: "R5-Z1", region: "R5", zone: "Z1", depth: "6.000–7.600m", status: "ready", haze: false, done: 0, total: 2, min: 60, title: "Tư duy Máy tính & IPO", hook: "Rèn 4 trụ cột Tư duy máy tính và biểu diễn thuật toán bằng Lưu đồ & Giả mã.", lessons: ["Mô hình IPO", "Lưu đồ & Giả mã"], prereqs: [] },
+        { id: "R5-Z2", region: "R5", zone: "Z2", depth: "8.400–9.200m", status: "locked", haze: false, done: 0, total: 2, min: 60, title: "Rẽ nhánh, Vòng lặp & Trace", hook: "Dò vết từng bước biến đổi bộ nhớ qua bảng vết Trace Table để kiểm soát luồng lặp.", lessons: ["Logic AND/OR/NOT", "Bảng vết Trace"], prereqs: ["R5-Z1"] },
+        { id: "R5-Z3", region: "R5", zone: "Z3", depth: "10.100–11.000m", status: "locked", haze: false, done: 0, total: 2, min: 60, title: "Binary Search, Big-O & Biên", hook: "Làm chủ tìm kiếm nhị phân, độ phức tạp Big-O và săn lỗi Off-by-one.", lessons: ["Linear vs Binary", "Ca biên & Big-O"], prereqs: ["R5-Z2"] }
+      ];
+
+      var SOFT_LINKS = [["R1-Z1", "R3-Z3"], ["R1-Z4", "R4-Z3"], ["R1-Z2", "R5-Z2"], ["R2-Z1", "R4-Z2"]];
+      var byId = {};
+      STATIONS.forEach(function (s) { byId[s.id] = s; });
+
+      var state = {
+        selectedId: "R2-Z3",
+        activeRegion: "ALL",
+        showSoft: false,
+        showRoute: true,
+        focusMode: false,
+        route: ["R1-Z1", "R1-Z2", "R1-Z3b", "R1-Z4"]
+      };
+
+      var toastEl = document.getElementById("obs-toast");
+      var toastTimer = null;
+      function toast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("is-show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove("is-show"); }, 2300);
+      }
+
+      function renderTabs() {
+        var host = document.getElementById("region-tabs");
+        var html = '<button type="button" class="obs-pill' + (state.activeRegion === "ALL" ? " is-on" : "") + '" data-reg="ALL">Toàn Đại Dương (5 vùng)</button>';
+        REGIONS.forEach(function (r) {
+          html += '<button type="button" class="obs-pill' + (state.activeRegion === r.id ? " is-on" : "") + '" data-reg="' + r.id + '">' + r.id + ' · ' + r.name + '</button>';
+        });
+        host.innerHTML = html;
+      }
+
+      function renderWell() {
+        var routeIdx = {};
+        state.route.forEach(function (id, i) { routeIdx[id] = i + 1; });
+
+        var headEl = document.getElementById("well-head");
+        headEl.innerHTML =
+          '<div class="well-head__axis"><span>ĐỘ SÂU</span><span>ÁP SUẤT</span></div>' +
+          REGIONS.map(function (r) {
+            var dim = state.activeRegion !== "ALL" && state.activeRegion !== r.id;
+            return '<div class="well-head__col' + (dim ? " is-dim" : "") + '"><span class="well-head__code">' + r.id + ' · ' + r.zone + '</span><span class="well-head__name">' + r.name + '</span></div>';
+          }).join("");
+
+        var zonesEl = document.getElementById("well-zones");
+        zonesEl.innerHTML = ZONES.map(function (z) {
+          var cells = REGIONS.map(function (r) {
+            var list = STATIONS.filter(function (s) { return s.region === r.id && s.zone === z.id; });
+            if (!list.length) return '<div class="zone-cell"></div>';
+            return '<div class="zone-cell' + (list.length > 1 ? " zone-cell--split" : "") + '">' +
+              list.map(function (st) {
+                var pct = Math.round((st.done / st.total) * 100);
+                var isSel = st.id === state.selectedId;
+                var rStep = state.showRoute ? routeIdx[st.id] : 0;
+                var dimByRegion = state.activeRegion !== "ALL" && st.region !== state.activeRegion;
+                var dimByFocus = state.focusMode && !routeIdx[st.id];
+                var cls = [
+                  "bio-node",
+                  "is-" + st.status,
+                  st.haze ? "is-haze" : "",
+                  isSel ? "is-selected" : "",
+                  (dimByRegion || dimByFocus) ? "is-dimmed" : ""
+                ].filter(Boolean).join(" ");
+                return (
+                  '<button type="button" class="' + cls + '" data-node="' + st.id + '">' +
+                    (rStep ? '<span class="bio-route-num">' + rStep + '</span>' : '') +
+                    '<div class="bio-node__top">' +
+                      '<span class="bio-node__id"><i class="bio-dot"></i>' + st.id + '</span>' +
+                      '<span class="bio-node__depth">' + st.depth + '</span>' +
+                    '</div>' +
+                    '<div class="bio-node__title">' + st.title + '</div>' +
+                    '<div class="bio-node__foot">' +
+                      '<span class="bio-bar"><span style="width:' + pct + '%"></span></span>' +
+                      '<span style="font-family:var(--font-mono)">' + st.done + '/' + st.total + '</span>' +
+                    '</div>' +
+                  '</button>'
+                );
+              }).join("") +
+            '</div>';
+          }).join("");
+
+          var buoyHtml = z.buoy
+            ? '<div class="buoy-divider">' +
+                '<span class="buoy-divider__line"></span>' +
+                '<button type="button" class="buoy-divider__btn' + (z.buoy.due ? " is-due" : "") + '" data-buoy="' + z.buoy.depth + '">' +
+                  '<span class="mono">' + z.buoy.depth + '</span>' +
+                  '<span>' + z.buoy.label + '</span>' +
+                  '<span class="mono">' + (z.buoy.due ? z.buoy.due + " mục cần ôn" : "Ổn định") + '</span>' +
+                '</button>' +
+                '<span class="buoy-divider__line"></span>' +
+              '</div>'
+            : "";
+
+          return (
+            '<div class="zone-band">' +
+              '<div class="zone-gauge">' +
+                '<span class="zone-gauge__id">' + z.id + '</span>' +
+                '<span class="zone-gauge__m">' + z.depth + '</span>' +
+                '<span class="zone-gauge__atm">' + z.atm + '</span>' +
+              '</div>' +
+              cells +
+            '</div>' + buoyHtml
+          );
+        }).join("");
+
+        requestAnimationFrame(drawEdges);
+      }
+
+      function drawEdges() {
+        var body = document.getElementById("well-body");
+        var svg = document.getElementById("well-svg");
+        var br = body.getBoundingClientRect();
+        if (!br.width || !br.height) return;
+        svg.setAttribute("viewBox", "0 0 " + Math.ceil(br.width) + " " + Math.ceil(br.height));
+
+        var rects = {};
+        body.querySelectorAll("[data-node]").forEach(function (el) {
+          rects[el.getAttribute("data-node")] = el.getBoundingClientRect();
+        });
+
+        function pathOf(aId, bId) {
+          var a = rects[aId], b = rects[bId];
+          if (!a || !b) return "";
+          var x1 = a.left - br.left + a.width / 2;
+          var y1 = a.top - br.top + a.height / 2;
+          var x2 = b.left - br.left + b.width / 2;
+          var y2 = b.top - br.top + b.height / 2;
+          if (Math.abs(y2 - y1) >= Math.abs(x2 - x1) * 0.5) {
+            y1 = a.bottom - br.top;
+            y2 = b.top - br.top;
+            var cy = (y1 + y2) / 2;
+            return "M " + x1.toFixed(1) + " " + y1.toFixed(1) + " C " + x1.toFixed(1) + " " + cy.toFixed(1) + ", " + x2.toFixed(1) + " " + cy.toFixed(1) + ", " + x2.toFixed(1) + " " + y2.toFixed(1);
+          }
+          x1 = x2 > x1 ? a.right - br.left : a.left - br.left;
+          x2 = x2 > x1 ? b.left - br.left : b.right - br.left;
+          var cx = (x1 + x2) / 2;
+          return "M " + x1.toFixed(1) + " " + y1.toFixed(1) + " C " + cx.toFixed(1) + " " + y1.toFixed(1) + ", " + cx.toFixed(1) + " " + y2.toFixed(1) + ", " + x2.toFixed(1) + " " + y2.toFixed(1);
+        }
+
+        var routeSet = {};
+        state.route.forEach(function (id) { routeSet[id] = true; });
+        var out = [];
+
+        STATIONS.forEach(function (st) {
+          st.prereqs.forEach(function (pid) {
+            var d = pathOf(pid, st.id);
+            if (!d) return;
+            var ok = byId[pid] && byId[pid].status === "completed";
+            var dim = (state.focusMode && (!routeSet[pid] || !routeSet[st.id])) ||
+              (state.activeRegion !== "ALL" && st.region !== state.activeRegion && byId[pid].region !== state.activeRegion);
+            out.push('<path d="' + d + '" fill="none" stroke="' + (ok ? "#34D399" : "#64748B") + '" stroke-width="' + (ok ? "2" : "1.4") + '" stroke-opacity="' + (dim ? "0.1" : (ok ? "0.65" : "0.35")) + '"/>');
+          });
+        });
+
+        if (state.showSoft) {
+          SOFT_LINKS.forEach(function (pair) {
+            var d = pathOf(pair[0], pair[1]);
+            if (d) out.push('<path d="' + d + '" fill="none" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="5 5" stroke-opacity="0.72"/>');
+          });
+        }
+
+        if (state.showRoute && state.route.length >= 2) {
+          for (var i = 0; i < state.route.length - 1; i++) {
+            var rd = pathOf(state.route[i], state.route[i + 1]);
+            if (rd) {
+              out.push('<path d="' + rd + '" fill="none" stroke="#22D3EE" stroke-width="6" stroke-opacity="0.22" stroke-linecap="round"/>');
+              out.push('<path d="' + rd + '" fill="none" stroke="#22D3EE" stroke-width="2.5" stroke-linecap="round"/>');
+            }
+          }
+        }
+        svg.innerHTML = out.join("");
+      }
+
+      function renderDeck() {
+        var st = byId[state.selectedId] || STATIONS[0];
+        var reg = REGIONS.find(function (r) { return r.id === st.region; });
+        var inRoute = state.route.indexOf(st.id) !== -1;
+        var stText = st.haze ? "Sương mù phù sa (" + st.retention + "%)" : st.status === "completed" ? "Đã hoàn thành" : st.status === "ready" ? "Sẵn sàng lặn" : "Đang khóa";
+
+        var deck = document.getElementById("dive-deck");
+        deck.innerHTML =
+          '<div class="deck-main">' +
+            '<div class="deck-meta"><span>' + st.id + '</span><span>·</span><span>' + st.depth + '</span><span>·</span><span>' + reg.name + '</span><span>·</span><span>' + stText + '</span></div>' +
+            '<h2>' + st.title + '</h2>' +
+            '<p class="deck-hook">' + st.hook + '</p>' +
+          '</div>' +
+          '<div class="deck-lessons">' +
+            st.lessons.map(function (l, i) {
+              return '<span class="deck-chip' + (i < st.done ? " is-done" : "") + '">' + (i < st.done ? "✓ " : "") + l + '</span>';
+            }).join("") +
+          '</div>' +
+          '<div class="deck-actions">' +
+            (st.haze
+              ? '<button type="button" class="obs-btn obs-btn--amber" id="deck-haze">Ôn nhanh 60 giây</button>'
+              : '<button type="button" class="obs-btn" id="deck-go">' + (st.status === "locked" ? "Kiểm tra nhanh 3 phút" : "Bắt đầu lặn trạm " + st.id) + '</button>') +
+            '<button type="button" class="obs-btn obs-btn--sec" id="deck-route">' + (inRoute ? "Gỡ khỏi lộ trình" : "Thêm vào lộ trình") + '</button>' +
+          '</div>';
+
+        var hz = document.getElementById("deck-haze");
+        if (hz) hz.addEventListener("click", function () {
+          st.haze = false;
+          toast("Đã làm trong sương mù cho trạm " + st.id + "!");
+          renderWell(); renderDeck();
+        });
+        var go = document.getElementById("deck-go");
+        if (go) go.addEventListener("click", function () {
+          toast(st.status === "locked" ? "Mở kiểm tra nhanh 3 phút cho " + st.id : "Mở bài giảng của trạm " + st.id);
+        });
+        document.getElementById("deck-route").addEventListener("click", function () {
+          var idx = state.route.indexOf(st.id);
+          if (idx === -1) { state.route.push(st.id); toast("Đã nối " + st.id + " vào tuyến cáp lộ trình"); }
+          else { state.route.splice(idx, 1); toast("Đã gỡ " + st.id + " khỏi tuyến lộ trình"); }
+          renderWell(); renderDeck();
+        });
+      }
+
+      document.getElementById("region-tabs").addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-reg]");
+        if (!btn) return;
+        state.activeRegion = btn.getAttribute("data-reg");
+        renderTabs(); renderWell();
+      });
+
+      document.getElementById("well-zones").addEventListener("click", function (e) {
+        var node = e.target.closest("[data-node]");
+        if (node) {
+          state.selectedId = node.getAttribute("data-node");
+          renderWell(); renderDeck();
+          return;
+        }
+        var b = e.target.closest("[data-buoy]");
+        if (b) toast("Mở Phao tự kiểm tra mốc " + b.getAttribute("data-buoy"));
+      });
+
+      document.getElementById("btn-soft").addEventListener("click", function () {
+        state.showSoft = !state.showSoft; this.classList.toggle("is-on", state.showSoft); drawEdges();
+      });
+      document.getElementById("btn-route").addEventListener("click", function () {
+        state.showRoute = !state.showRoute; this.classList.toggle("is-on", state.showRoute); renderWell();
+      });
+      document.getElementById("btn-focus").addEventListener("click", function () {
+        state.focusMode = !state.focusMode; this.classList.toggle("is-on", state.focusMode); renderWell();
+      });
+
+      window.addEventListener("resize", function () { requestAnimationFrame(drawEdges); });
+
+      renderTabs();
+      renderWell();
+      renderDeck();
+    })();
+  </script>
+</body>
+</html>
