@@ -28,7 +28,6 @@
   var DEFAULTS = {
     settings: {
       darkMode: true,
-      largeFont: false,
       notifyGrades: true,
       notifyLessons: true,
       notifyDeadlines: false

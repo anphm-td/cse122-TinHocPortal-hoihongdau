@@ -3063,7 +3063,85 @@
     }
     var subbarLeftToggle = document.getElementById("cr-subbar-left-toggle");
     var subbarTitleEl = document.getElementById("cr-subbar-title");
+    var fontDecBtn = document.getElementById("lesson-font-dec");
+    var fontIncBtn = document.getElementById("lesson-font-inc");
+    var fontResetBtn = document.getElementById("lesson-font-reset");
     var centerScrollEl = document.querySelector(".cr-center__scroll");
+
+    /* Điều chỉnh cỡ chữ trực tiếp trong bài học (áp dụng cho mọi bài của tất cả các chương) */
+    var LESSON_FONT_KEY = "thp-lesson-font-scale";
+    var LESSON_FONT_MIN = 80;
+    var LESSON_FONT_MAX = 150;
+    var LESSON_FONT_STEP = 10;
+    var LESSON_FONT_DEFAULT = 100;
+    var currentLessonFontPct = LESSON_FONT_DEFAULT;
+
+    function normalizeLessonFontPct(val) {
+      var n = Number(val);
+      if (!isFinite(n)) return LESSON_FONT_DEFAULT;
+      n = Math.round(n / LESSON_FONT_STEP) * LESSON_FONT_STEP;
+      if (n < LESSON_FONT_MIN) return LESSON_FONT_MIN;
+      if (n > LESSON_FONT_MAX) return LESSON_FONT_MAX;
+      return n;
+    }
+
+    function readSavedLessonFontPct() {
+      try {
+        var raw = localStorage.getItem(LESSON_FONT_KEY);
+        if (raw !== null && raw !== "") return normalizeLessonFontPct(raw);
+      } catch (e) {}
+      return LESSON_FONT_DEFAULT;
+    }
+
+    function applyLessonFontPct(pct, persist) {
+      var next = normalizeLessonFontPct(pct);
+      currentLessonFontPct = next;
+      var scaleStr = String(next / 100);
+      var stageWrap = stage ? stage.closest(".cr-stage--studio") : null;
+      if (stageWrap) {
+        stageWrap.style.setProperty("--lesson-font-scale", scaleStr);
+      }
+      if (stage) {
+        stage.style.setProperty("--lesson-font-scale", scaleStr);
+        if (next === LESSON_FONT_DEFAULT) {
+          stage.removeAttribute("data-lesson-font-scaled");
+        } else {
+          stage.setAttribute("data-lesson-font-scaled", "1");
+        }
+      }
+      if (fontResetBtn) {
+        fontResetBtn.textContent = next + "%";
+        fontResetBtn.setAttribute("aria-label", "Cỡ chữ " + next + "% — nhấn để đặt lại mặc định 100%");
+      }
+      if (fontDecBtn) fontDecBtn.disabled = next <= LESSON_FONT_MIN;
+      if (fontIncBtn) fontIncBtn.disabled = next >= LESSON_FONT_MAX;
+      if (persist !== false) {
+        try { localStorage.setItem(LESSON_FONT_KEY, String(next)); } catch (e) {}
+      }
+      return next;
+    }
+
+    applyLessonFontPct(readSavedLessonFontPct(), false);
+    if (fontDecBtn) {
+      fontDecBtn.addEventListener("click", function () {
+        applyLessonFontPct(currentLessonFontPct - LESSON_FONT_STEP, true);
+      });
+    }
+    if (fontIncBtn) {
+      fontIncBtn.addEventListener("click", function () {
+        applyLessonFontPct(currentLessonFontPct + LESSON_FONT_STEP, true);
+      });
+    }
+    if (fontResetBtn) {
+      fontResetBtn.addEventListener("click", function () {
+        applyLessonFontPct(LESSON_FONT_DEFAULT, true);
+      });
+    }
+    window.addEventListener("storage", function (e) {
+      if (e && e.key === LESSON_FONT_KEY) {
+        applyLessonFontPct(e.newValue || LESSON_FONT_DEFAULT, false);
+      }
+    });
     var sandboxToggleBtn = document.getElementById("lesson-sandbox-toggle");
     var sandboxCloseBtn = document.getElementById("lesson-sandbox-close");
     var noteNewBtn = document.getElementById("cr-note-new-btn");

@@ -471,7 +471,6 @@
     var st = S.load("settings");
 
     var fDark = form.querySelector('input[name="darkMode"]');
-    var fLarge = form.querySelector('input[name="largeFont"]');
     var fGrades = form.querySelector('input[name="notifyGrades"]');
     var fLessons = form.querySelector('input[name="notifyLessons"]');
     var fDeadlines = form.querySelector('input[name="notifyDeadlines"]');
@@ -494,7 +493,6 @@
 
     function applyToInputs(cfg, applyMode) {
       if (fDark) fDark.checked = !!cfg.darkMode;
-      if (fLarge) fLarge.checked = !!cfg.largeFont;
       if (fGrades) fGrades.checked = !!cfg.notifyGrades;
       if (fLessons) fLessons.checked = !!cfg.notifyLessons;
       if (fDeadlines) fDeadlines.checked = !!cfg.notifyDeadlines;
@@ -504,7 +502,6 @@
 
       if (window.THPTheme) {
         window.THPTheme.applyTheme(cfg.darkMode ? "dark" : "light", true);
-        window.THPTheme.applyLargeFont(cfg.largeFont, true);
         if (applyMode && typeof window.THPTheme.applyLearningMode === "function") {
           window.THPTheme.applyLearningMode(lm, true);
         }
@@ -513,7 +510,6 @@
 
     if (window.THPTheme) {
       st.darkMode = window.THPTheme.getSavedTheme() !== "light";
-      st.largeFont = window.THPTheme.getSavedLargeFont();
       st.learningMode = window.THPTheme.getLearningMode();
     } else {
       st.learningMode = st.learningMode === "ocean" ? "ocean" : "standard";
@@ -529,7 +525,6 @@
       e.preventDefault();
       var next = {
         darkMode: fDark ? fDark.checked : true,
-        largeFont: fLarge ? fLarge.checked : false,
         learningMode: getSelectedLearningMode(),
         notifyGrades: fGrades ? fGrades.checked : true,
         notifyLessons: fLessons ? fLessons.checked : true,

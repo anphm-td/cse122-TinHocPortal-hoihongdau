@@ -1151,12 +1151,22 @@
   }
 }
 
-/* Tránh cuộn ngang khi bật cỡ chữ lớn trên màn hình rất nhỏ */
-@media (max-width: 430px) {
-  html[data-font="large"] .page-title,
-  html[data-font="large"] .sdash-welcome,
-  html[data-font="large"] .h1 {
-    overflow-wrap: break-word;
+@media (max-width: 768px) {
+  .cr-font-label {
+    display: none;
+  }
+  .cr-font-ctrl {
+    padding-left: 4px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cr-font-val {
+    display: none;
+  }
+  .cr-subbar {
+    gap: 6px;
+    padding: 0 8px;
   }
 }
 

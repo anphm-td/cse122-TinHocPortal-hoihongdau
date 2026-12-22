@@ -187,12 +187,21 @@
 
               <p class="cr-subbar__title" id="cr-subbar-title">Đang tải bài học...</p>
 
-              <button type="button" class="cr-pane-toggle" id="lesson-sandbox-toggle" aria-expanded="false" aria-controls="lesson-sandbox-dock" aria-label="Mở hoặc thu gọn ngăn công cụ bên phải" title="Ẩn / hiện ngăn Sandbox &amp; Ghi chú bên phải">
-                <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="2.5" y="3.5" width="15" height="13" rx="2"/>
-                  <line x1="12.5" y1="3.5" x2="12.5" y2="16.5"/>
-                </svg>
-              </button>
+              <div class="cr-subbar__actions">
+                <div class="cr-font-ctrl" id="lesson-font-ctrl" role="group" aria-label="Điều chỉnh cỡ chữ bài học">
+                  <span class="cr-font-label" aria-hidden="true">Cỡ chữ</span>
+                  <button type="button" class="cr-font-btn" id="lesson-font-dec" aria-label="Giảm cỡ chữ bài học" title="Giảm cỡ chữ">A−</button>
+                  <button type="button" class="cr-font-val" id="lesson-font-reset" aria-label="Đặt lại cỡ chữ mặc định 100%" title="Nhấn để đặt lại cỡ chữ mặc định">100%</button>
+                  <button type="button" class="cr-font-btn" id="lesson-font-inc" aria-label="Tăng cỡ chữ bài học" title="Tăng cỡ chữ">A+</button>
+                </div>
+
+                <button type="button" class="cr-pane-toggle" id="lesson-sandbox-toggle" aria-expanded="false" aria-controls="lesson-sandbox-dock" aria-label="Mở hoặc thu gọn ngăn công cụ bên phải" title="Ẩn / hiện ngăn Sandbox &amp; Ghi chú bên phải">
+                  <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2.5" y="3.5" width="15" height="13" rx="2"/>
+                    <line x1="12.5" y1="3.5" x2="12.5" y2="16.5"/>
+                  </svg>
+                </button>
+              </div>
             </div>
 
             <div class="cr-center__scroll">

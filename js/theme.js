@@ -1,9 +1,8 @@
-/* TinHocPortal — Chuyển chế độ Sáng / Tối, Cỡ chữ lớn & 2 Chế độ Học tập (Standard / Ocean) */
+/* TinHocPortal — Chuyển chế độ Sáng / Tối & 2 Chế độ Học tập (Standard / Ocean) */
 (function () {
   "use strict";
 
   var STORAGE_KEY = "thp-theme";
-  var FONT_KEY = "thp-large-font";
   var MODE_KEY = "thp-learning-mode";
   var SETTINGS_KEY = "thp_settings_v2";
   var root = document.documentElement;
@@ -32,13 +31,6 @@
       if (saved === "light" || saved === "dark") return saved;
     } catch (e) {}
     return "dark";
-  }
-
-  function getSavedLargeFont() {
-    try {
-      return localStorage.getItem(FONT_KEY) === "1";
-    } catch (e) {}
-    return false;
   }
 
   function readSettingsLearningMode() {
@@ -121,23 +113,6 @@
       if (lbl) lbl.textContent = isLight ? "Sáng" : "Tối";
     });
     return next;
-  }
-
-  function applyLargeFont(enabled, persist) {
-    var isOn = !!enabled;
-    if (isOn) {
-      root.setAttribute("data-font", "large");
-    } else {
-      root.removeAttribute("data-font");
-    }
-    if (persist) {
-      try { localStorage.setItem(FONT_KEY, isOn ? "1" : "0"); } catch (e) {}
-    }
-    var fontSwitches = document.querySelectorAll('input[name="largeFont"]');
-    fontSwitches.forEach(function (fontSwitch) {
-      fontSwitch.checked = isOn;
-    });
-    return isOn;
   }
 
   function syncLearningModeControls(mode) {
@@ -231,7 +206,7 @@
 
   // Áp dụng sớm trước khi paint để tránh nhấp nháy
   applyTheme(getSavedTheme(), false);
-  applyLargeFont(getSavedLargeFont(), false);
+  root.removeAttribute("data-font");
 
   var initialUrlMode = getUrlModeOverride();
   var initialMode = initialUrlMode || getSavedLearningMode();
@@ -240,9 +215,7 @@
   window.THPTheme = {
     applyTheme: applyTheme,
     setTheme: applyTheme,
-    applyLargeFont: applyLargeFont,
     getSavedTheme: getSavedTheme,
-    getSavedLargeFont: getSavedLargeFont,
     getLearningMode: getLearningMode,
     getSavedLearningMode: getSavedLearningMode,
     applyLearningMode: applyLearningMode,
@@ -259,14 +232,6 @@
       darkSwitch.checked = root.getAttribute("data-theme") !== "light";
       darkSwitch.addEventListener("change", function () {
         applyTheme(darkSwitch.checked ? "dark" : "light", true);
-      });
-    });
-
-    var fontSwitches = document.querySelectorAll('input[name="largeFont"]');
-    fontSwitches.forEach(function (fontSwitch) {
-      fontSwitch.checked = root.getAttribute("data-font") === "large";
-      fontSwitch.addEventListener("change", function () {
-        applyLargeFont(fontSwitch.checked, true);
       });
     });
 
@@ -324,8 +289,6 @@
         }
       } else if (e.key === STORAGE_KEY && e.newValue) {
         applyTheme(e.newValue, false);
-      } else if (e.key === FONT_KEY) {
-        applyLargeFont(e.newValue === "1", false);
       }
     });
   }
