@@ -3005,27 +3005,347 @@
 
   function mountChapter4Lab(container, ctx) {
     var isOcean = ctx.mode === "ocean";
-    var lid = String(ctx.lessonId || "").toLowerCase();
-    var defaultTab = "phishing";
-    if (lid === "ch4-03" || lid === "ch4-04") defaultTab = "crypto";
-    else if (lid === "ch4-06" || lid.indexOf("rov-ai") !== -1) defaultTab = "rov-ai";
+    var lid = String(ctx.lessonId || "").toLowerCase().trim();
 
     var copy = isOcean ? {
-      eyebrow: "Thực hành tương tác ngay • Chặng 4",
-      title: "Phòng Thí Nghiệm An Toàn Số, Hàm Băm SHA-256 & Dữ Liệu AI (ROV)",
-      subtitle: "Phân tích tình huống giả mạo, kiểm chứng hiệu ứng tuyết lở SHA-256 và kiểm toán thiên kiến AI trên ROV AURA-05 qua 4 chặng.",
       quishContext: 'Email khẩn từ "trungtam-khao-sat@marine-verify-vn.xyz" đính kèm mã QR: "Quét ngay trong 15 phút và nhập mã OTP để giữ quyền truy cập nhật ký trạm".',
       hashA: "TramKhaoSat 2026",
       hashB: "TramKhaoSat 2027"
     } : {
-      eyebrow: "Thực hành tương tác ngay • Chương 4",
-      title: "Phòng Thí Nghiệm Phishing, Hàm Băm SHA-256 & Kiểm Toán AI",
-      subtitle: "Luyện phản xạ đọc tên miền gốc thật, kiểm chứng hiệu ứng tuyết lở SHA-256, đo Passphrase và thực hành kiểm toán thiên kiến + chốt an toàn AI.",
       quishContext: 'Email khẩn từ "phong-daotao@uni-support-vn.xyz" đính kèm mã QR: "Quét mã ngay trong 15 phút và nhập mã OTP ngân hàng để nhận hoàn học phí".',
       hashA: "TinHocPortal 2026",
       hashB: "TinHocPortal 2027"
     };
 
+    var lessonMeta = {
+      "ch4-01": {
+        eyebrow: isOcean ? "Thực hành tương tác ngay • Chặng 4 · Bài 4.1" : "Thực hành tương tác ngay • Chương 4 · Bài 4.1",
+        title: isOcean
+          ? "Phòng Tác Chiến CIA & Khoanh Vùng Mối Đe Dọa Số"
+          : "Phân Tích Sự Cố Theo Tam Giác CIA & Nhận Diện Mã Độc",
+        subtitle: "Chẩn đoán trụ cột CIA bị vi phạm (Bảo mật – Toàn vẹn – Sẵn sàng) và khoanh vùng nhanh các loại mã độc phổ biến.",
+        defaultTab: "cia-triage",
+        tabs: [
+          { id: "cia-triage", label: "Phân tích sự cố CIA" },
+          { id: "malware-lab", label: "Nhận diện & Khoanh vùng Mã độc" }
+        ]
+      },
+      "ch4-02": {
+        eyebrow: isOcean ? "Thực hành tương tác ngay • Chặng 4 · Bài 4.2" : "Thực hành tương tác ngay • Chương 4 · Bài 4.2",
+        title: isOcean
+          ? "Trạm Bóc Trần Phishing & Kỹ Nghệ Xã Hội"
+          : "Phòng Thí Nghiệm Soi Phishing & Phản Xạ Kỹ Nghệ Xã Hội",
+        subtitle: "Luyện phản xạ đọc tên miền gốc thật từ phải sang trái, phát hiện Quishing và hóa giải 4 kịch bản kỹ nghệ xã hội.",
+        defaultTab: "phishing",
+        tabs: [
+          { id: "phishing", label: "Soi URL & Email Lừa Đảo" },
+          { id: "social-eng", label: "Phản xạ Kỹ nghệ Xã hội" }
+        ]
+      },
+      "ch4-03": {
+        eyebrow: isOcean ? "Thực hành tương tác ngay • Chặng 4 · Bài 4.3" : "Thực hành tương tác ngay • Chương 4 · Bài 4.3",
+        title: isOcean
+          ? "Xưởng Chế Tạo Passphrase & Thiết Kế Khiên MFA"
+          : "Máy Đo Entropy Mật Khẩu & Thiết Kế Xác Thực Đa Yếu Tố (MFA)",
+        subtitle: "So sánh tốc độ bẻ khóa giữa mật khẩu ngắn và Passphrase dài, sau đó kết hợp các yếu tố MFA để chống chiếm đoạt tài khoản.",
+        defaultTab: "password-lab",
+        tabs: [
+          { id: "password-lab", label: "Đo Mật khẩu & Tạo Passphrase" },
+          { id: "mfa-lab", label: "Thiết kế Chuỗi MFA" }
+        ]
+      },
+      "ch4-04": {
+        eyebrow: isOcean ? "Thực hành tương tác ngay • Chặng 4 · Bài 4.4" : "Thực hành tương tác ngay • Chương 4 · Bài 4.4",
+        title: isOcean
+          ? "Hầm Mã Hóa SHA-256, Tường Lửa & Đường Hầm VPN"
+          : "Phòng Lab Hàm Băm SHA-256, Tường Lửa & Mạng Riêng Ảo (VPN)",
+        subtitle: "Kiểm chứng hiệu ứng tuyết lở SHA-256, quan sát gói tin trên Wi-Fi công cộng khi bật HTTPS/VPN và cấu hình luật Tường lửa.",
+        defaultTab: "sha256",
+        tabs: [
+          { id: "sha256", label: "Hiệu ứng Tuyết lở SHA-256" },
+          { id: "vpn-firewall", label: "Mô phỏng VPN & Tường lửa" }
+        ]
+      },
+      "ch4-05": {
+        eyebrow: isOcean ? "Thực hành tương tác ngay • Chặng 4 · Bài 4.5" : "Thực hành tương tác ngay • Chương 4 · Bài 4.5",
+        title: isOcean
+          ? "Kiểm Định Kho Sao Lưu 3-2-1 & Quyền Riêng Tư"
+          : "Kiểm Định Kế Hoạch Sao Lưu 3-2-1 & Kiểm Toán Quyền Riêng Tư",
+        subtitle: "Thiết kế chiến lược sao lưu 3-2-1, mô phỏng thảm họa để kiểm tra khả năng sống sót của dữ liệu và đánh giá tình huống đạo đức số.",
+        defaultTab: "backup-321",
+        tabs: [
+          { id: "backup-321", label: "Kiểm định Sao lưu 3-2-1" },
+          { id: "privacy-ethics", label: "Quyền riêng tư & Đạo đức số" }
+        ]
+      },
+      "ch4-06": {
+        eyebrow: isOcean ? "Thực hành tương tác ngay • Chặng 4 · Bài 4.6" : "Thực hành tương tác ngay • Chương 4 · Bài 4.6",
+        title: isOcean
+          ? "Phòng Lab Kiểm Toán AI (ROV) & Ẩn Danh Hóa Dữ Liệu PII"
+          : "Phòng Lab An Toàn Dữ Liệu AI & Ẩn Danh Hóa PII",
+        subtitle: "Thực hành ẩn danh hóa dữ liệu định danh (PII) trước khi gửi cho AI công cộng và kiểm toán thiên kiến + chốt an toàn OOD.",
+        defaultTab: "pii-redactor",
+        tabs: [
+          { id: "pii-redactor", label: "Ẩn danh hóa PII trước khi gửi AI" },
+          { id: "rov-ai", label: "Phòng Lab Dữ liệu & AI" }
+        ]
+      }
+    };
+
+    var fallbackMeta = {
+      eyebrow: isOcean ? "Thực hành tương tác ngay • Chặng 4" : "Thực hành tương tác ngay • Chương 4",
+      title: isOcean
+        ? "Phòng Thí Nghiệm An Toàn Số, Hàm Băm SHA-256 & Dữ Liệu AI (ROV)"
+        : "Phòng Thí Nghiệm Phishing, Hàm Băm SHA-256 & Kiểm Toán AI",
+      subtitle: isOcean
+        ? "Phân tích tình huống giả mạo, kiểm chứng hiệu ứng tuyết lở SHA-256 và kiểm toán thiên kiến AI trên ROV AURA-05."
+        : "Luyện phản xạ đọc tên miền gốc thật, kiểm chứng hiệu ứng tuyết lở SHA-256, đo Passphrase và kiểm toán an toàn AI.",
+      defaultTab: lid.indexOf("rov-ai") !== -1 ? "rov-ai" : "phishing",
+      tabs: [
+        { id: "phishing", label: "Soi URL & Email Lừa Đảo" },
+        { id: "crypto", label: "Hàm Băm SHA-256 & Mật khẩu" },
+        { id: "rov-ai", label: "Phòng Lab Dữ liệu & AI" }
+      ]
+    };
+
+    var activeMeta = lessonMeta[lid] || fallbackMeta;
+
+    /* ---- BÀI 4.1: CIA TRIAD & MALWARE LAB ---- */
+    var ciaCases = [
+      {
+        id: "leak",
+        title: "Sự cố 1: Rò rỉ danh sách điểm & CCCD sinh viên",
+        desc: "Một tệp Excel chứa họ tên, số điện thoại và số CCCD của 2.000 sinh viên bị chia sẻ công khai sai phân quyền trên Google Drive.",
+        pillar: "C",
+        action: "revoke",
+        actions: [
+          { id: "revoke", text: "Thu hồi ngay quyền truy cập công khai, đổi phân quyền theo nguyên tắc tối thiểu và thông báo sự cố." },
+          { id: "reboot", text: "Khởi động lại máy chủ để xóa bộ nhớ đệm." },
+          { id: "zip", text: "Nén tệp Excel thành file .zip nhưng vẫn để link công khai." }
+        ],
+        explain: "Dữ liệu nhạy cảm bị người không có thẩm quyền xem được là vi phạm tính Bảo mật (Confidentiality - C). Cần thu hồi quyền truy cập ngay lập tức."
+      },
+      {
+        id: "tamper",
+        title: "Sự cố 2: Sửa đổi số tiền trong giao dịch chuyển khoản",
+        desc: "Kẻ tấn công xen giữa (MITM) trên Wi-Fi công cộng không mã hóa đã thay đổi số tiền chuyển khoản từ 500.000đ thành 5.000.000đ trên đường truyền.",
+        pillar: "I",
+        action: "verify",
+        actions: [
+          { id: "verify", text: "Sử dụng kênh mã hóa đầu cuối (HTTPS/TLS), kiểm tra chữ ký số / mã băm và xác thực giao dịch qua ứng dụng ngân hàng." },
+          { id: "backup", text: "Chỉ cần tăng tốc độ đường truyền mạng Wi-Fi." },
+          { id: "ignore", text: "Xóa lịch sử trình duyệt là giao dịch sẽ tự quay về 500.000đ." }
+        ],
+        explain: "Dữ liệu bị chỉnh sửa trái phép trên đường truyền là vi phạm tính Toàn vẹn (Integrity - I)."
+      },
+      {
+        id: "ddos",
+        title: "Sự cố 3: Cổng đăng ký tín chỉ bị đánh sập giờ cao điểm",
+        desc: "Hàng trăm nghìn yêu cầu ảo từ mạng botnet (DDoS) dồn dập đổ vào máy chủ khiến sinh viên không thể truy cập cổng đăng ký học phần trong 3 giờ.",
+        pillar: "A",
+        action: "mitigate",
+        actions: [
+          { id: "mitigate", text: "Kích hoạt lọc lưu lượng DDoS (WAF/CDN), giới hạn tốc độ truy cập (Rate Limiting) và mở rộng băng thông dự phòng." },
+          { id: "encrypt", text: "Đổi mật khẩu tất cả tài khoản sinh viên." },
+          { id: "rename", text: "Đổi tên miền trang web sang một địa chỉ bí mật." }
+        ],
+        explain: "Hệ thống bị tê liệt khiến người dùng hợp lệ không thể truy cập đúng lúc là vi phạm tính Sẵn sàng (Availability - A)."
+      },
+      {
+        id: "ransom",
+        title: "Sự cố 4: Ransomware khóa toàn bộ dữ liệu phòng thí nghiệm",
+        desc: "Nhân viên mở tệp đính kèm giả mạo hóa đơn, mã độc lập tức mã hóa toàn bộ tài liệu trong máy và ổ đĩa dùng chung, đòi tiền chuộc Bitcoin.",
+        pillar: "A",
+        action: "isolate",
+        actions: [
+          { id: "isolate", text: "Ngắt kết nối mạng ngay lập tức để chặn lây lan, không trả tiền chuộc, và khôi phục từ bản sao lưu ngoại tuyến sạch." },
+          { id: "pay", text: "Chuyển ngay tiền chuộc cho kẻ tấn công để nhận khóa giải mã." },
+          { id: "copy", text: "Cắm thêm USB vào máy nhiễm mã độc để sao chép các file còn lại." }
+        ],
+        explain: "Ransomware tước quyền truy cập dữ liệu của chủ sở hữu (vi phạm nghiêm trọng tính Sẵn sàng - A). Cách ly mạng ngay và khôi phục từ backup sạch là quy trình chuẩn."
+      }
+    ];
+    var ciaState = { idx: 0, pillar: "", action: "", checked: false, solved: {} };
+
+    function renderCiaTriageTab(panel) {
+      var c = ciaCases[ciaState.idx];
+      var solvedCount = Object.keys(ciaState.solved).length;
+      var navBtns = ciaCases.map(function (item, idx) {
+        return '<button type="button" class="lab-btn lab-btn--sm' + (idx === ciaState.idx ? " is-active" : "") + '" data-cia-idx="' + idx + '">Sự cố ' + (idx + 1) + (ciaState.solved[item.id] ? " (Đạt)" : "") + "</button>";
+      }).join("");
+      var actHtml = c.actions.map(function (a) {
+        return '<button type="button" class="lab-choice' + (ciaState.action === a.id ? " is-selected" : "") + '" data-cia-act="' + a.id + '">' + escHtml(a.text) + "</button>";
+      }).join("");
+
+      var fbClass = "is-info";
+      var fbText = "Bước 1: Xác định trụ cột CIA bị vi phạm chính. Bước 2: Chọn biện pháp ứng phó phù hợp. Bước 3: Bấm Kiểm tra.";
+      if (ciaState.checked) {
+        if (!ciaState.pillar || !ciaState.action) {
+          fbClass = "is-warn";
+          fbText = "Hãy chọn đủ cả trụ cột CIA và biện pháp ứng phó trước khi kiểm tra.";
+        } else if (ciaState.pillar === c.pillar && ciaState.action === c.action) {
+          ciaState.solved[c.id] = true;
+          fbClass = "is-ok";
+          fbText = "Chính xác! " + c.explain;
+          notifyComplete(ctx, "ch4-01-cia-" + c.id, "cia-triage");
+        } else if (ciaState.pillar !== c.pillar) {
+          fbClass = "is-error";
+          fbText = "Trụ cột CIA chưa chính xác. Gợi ý: C (Bảo mật = lộ lọt), I (Toàn vẹn = bị sửa sai lệch), A (Sẵn sàng = không truy cập được).";
+        } else {
+          fbClass = "is-warn";
+          fbText = "Bạn đã xác định đúng trụ cột CIA, nhưng biện pháp xử lý chưa an toàn/hiệu quả nhất. Hãy chọn lại!";
+        }
+      }
+
+      panel.innerHTML =
+        '<div class="lab-controls">' + navBtns + "</div>" +
+        '<div class="lab-case-card">' +
+          '<div class="lab-label">' + escHtml(c.title) + " (" + solvedCount + "/" + ciaCases.length + " hoàn thành)</div>" +
+          "<p>" + escHtml(c.desc) + "</p>" +
+        "</div>" +
+        '<div class="lab-section">' +
+          '<div class="lab-label">1. Trụ cột CIA nào bị vi phạm trực tiếp nhất?</div>' +
+          '<div class="lab-controls">' +
+            '<button type="button" class="lab-btn' + (ciaState.pillar === "C" ? " is-active" : " lab-btn--ghost") + '" data-cia-p="C">C — Bảo mật (Confidentiality)</button>' +
+            '<button type="button" class="lab-btn' + (ciaState.pillar === "I" ? " is-active" : " lab-btn--ghost") + '" data-cia-p="I">I — Toàn vẹn (Integrity)</button>' +
+            '<button type="button" class="lab-btn' + (ciaState.pillar === "A" ? " is-active" : " lab-btn--ghost") + '" data-cia-p="A">A — Sẵn sàng (Availability)</button>' +
+          "</div>" +
+          '<div class="lab-label">2. Chọn biện pháp ứng phó đúng chuẩn:</div>' +
+          '<div class="lab-choice-list">' + actHtml + "</div>" +
+          '<div class="lab-actions">' +
+            '<button type="button" class="lab-btn lab-btn--primary" id="lab-cia-check">Kiểm tra</button>' +
+            '<button type="button" class="lab-btn lab-btn--secondary" id="lab-cia-next">Sự cố tiếp theo</button>' +
+          "</div>" +
+        "</div>" +
+        '<div class="lab-feedback ' + fbClass + '" aria-live="polite">' + escHtml(fbText) + "</div>";
+
+      panel.querySelectorAll("[data-cia-idx]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          ciaState.idx = parseInt(this.getAttribute("data-cia-idx"), 10);
+          ciaState.pillar = ""; ciaState.action = ""; ciaState.checked = false;
+          renderCiaTriageTab(panel);
+        });
+      });
+      panel.querySelectorAll("[data-cia-p]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          ciaState.pillar = this.getAttribute("data-cia-p"); ciaState.checked = false;
+          renderCiaTriageTab(panel);
+        });
+      });
+      panel.querySelectorAll("[data-cia-act]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          ciaState.action = this.getAttribute("data-cia-act"); ciaState.checked = false;
+          renderCiaTriageTab(panel);
+        });
+      });
+      panel.querySelector("#lab-cia-check").addEventListener("click", function () {
+        ciaState.checked = true; renderCiaTriageTab(panel);
+      });
+      panel.querySelector("#lab-cia-next").addEventListener("click", function () {
+        ciaState.idx = (ciaState.idx + 1) % ciaCases.length;
+        ciaState.pillar = ""; ciaState.action = ""; ciaState.checked = false;
+        renderCiaTriageTab(panel);
+      });
+    }
+
+    var malwareCases = [
+      {
+        id: "trojan",
+        title: "Mẫu 1: Phần mềm 'Crack Office 2026 Miễn Phí'",
+        symptom: "Người dùng tải bộ cài bẻ khóa từ trang web lạ. Sau khi cài, máy vẫn chạy bình thường nhưng âm thầm mở cổng hậu (backdoor) gửi dữ liệu ra ngoài.",
+        type: "trojan",
+        explain: "Trojan (Ngựa thành Troy) ngụy trang dưới vỏ bọc phần mềm hữu ích/miễn phí để lừa người dùng tự tay cài đặt, không tự nhân bản như Worm."
+      },
+      {
+        id: "worm",
+        title: "Mẫu 2: Lây lan hàng loạt trong mạng LAN phòng máy",
+        symptom: "Không cần ai bấm vào tệp đính kèm, mã độc tự động khai thác lỗ hổng dịch vụ mạng SMB chưa vá để lây sang 40 máy tính cùng mạng LAN trong 5 phút.",
+        type: "worm",
+        explain: "Worm (Sâu máy tính) có khả năng tự nhân bản và tự phát tán qua mạng nhờ lỗ hổng hệ điều hành mà không cần thao tác của người dùng."
+      },
+      {
+        id: "spyware",
+        title: "Mẫu 3: Tiện ích mở rộng trình duyệt ghi lại phím gõ",
+        symptom: "Sau khi cài tiện ích 'Tải video siêu tốc', mọi mật khẩu và số thẻ nhập trên trình duyệt đều bị ghi nhận (Keylogger) và gửi về máy chủ lạ.",
+        type: "spyware",
+        explain: "Spyware / Keylogger âm thầm theo dõi hành vi, ghi lại phím bấm và đánh cắp thông tin đăng nhập mà nạn nhân không hay biết."
+      },
+      {
+        id: "ransomware",
+        title: "Mẫu 4: Đổi đuôi toàn bộ tệp sang .locked",
+        symptom: "Màn hình hiện thông báo đếm ngược 48 giờ, toàn bộ ảnh và bài tiểu luận bị đổi đuôi .locked không mở được nếu không trả tiền chuộc.",
+        type: "ransomware",
+        explain: "Ransomware (Mã độc tống tiền) mã hóa dữ liệu nạn nhân và đòi tiền chuộc để lấy khóa giải mã."
+      }
+    ];
+    var mwState = { idx: 0, guess: "", checked: false, solved: {} };
+
+    function renderMalwareLabTab(panel) {
+      var c = malwareCases[mwState.idx];
+      var solvedCount = Object.keys(mwState.solved).length;
+      var navBtns = malwareCases.map(function (item, idx) {
+        return '<button type="button" class="lab-btn lab-btn--sm' + (idx === mwState.idx ? " is-active" : "") + '" data-mw-idx="' + idx + '">Mẫu ' + (idx + 1) + (mwState.solved[item.id] ? " (Đạt)" : "") + "</button>";
+      }).join("");
+
+      var fbClass = "is-info";
+      var fbText = "Đọc kỹ hành vi lây nhiễm và chọn đúng họ mã độc tương ứng.";
+      if (mwState.checked) {
+        if (!mwState.guess) {
+          fbClass = "is-warn"; fbText = "Hãy chọn một loại mã độc trước khi kiểm tra.";
+        } else if (mwState.guess === c.type) {
+          mwState.solved[c.id] = true;
+          fbClass = "is-ok"; fbText = "Chính xác! " + c.explain;
+          notifyComplete(ctx, "ch4-01-mw-" + c.id, "malware-lab");
+        } else {
+          fbClass = "is-error"; fbText = "Chưa đúng! Hãy chú ý cách mã độc xâm nhập (ngụy trang, tự lây qua mạng, nghe lén hay mã hóa tống tiền).";
+        }
+      }
+
+      panel.innerHTML =
+        '<div class="lab-controls">' + navBtns + "</div>" +
+        '<div class="lab-case-card">' +
+          '<div class="lab-label">' + escHtml(c.title) + " (" + solvedCount + "/" + malwareCases.length + " hoàn thành)</div>" +
+          "<p>" + escHtml(c.symptom) + "</p>" +
+        "</div>" +
+        '<div class="lab-section">' +
+          '<div class="lab-label">Phân loại họ mã độc:</div>' +
+          '<div class="lab-controls">' +
+            '<button type="button" class="lab-btn' + (mwState.guess === "trojan" ? " is-active" : " lab-btn--ghost") + '" data-mw-g="trojan">Trojan (Ngựa thành Troy)</button>' +
+            '<button type="button" class="lab-btn' + (mwState.guess === "worm" ? " is-active" : " lab-btn--ghost") + '" data-mw-g="worm">Worm (Sâu máy tính)</button>' +
+            '<button type="button" class="lab-btn' + (mwState.guess === "spyware" ? " is-active" : " lab-btn--ghost") + '" data-mw-g="spyware">Spyware / Keylogger</button>' +
+            '<button type="button" class="lab-btn' + (mwState.guess === "ransomware" ? " is-active" : " lab-btn--ghost") + '" data-mw-g="ransomware">Ransomware (Tống tiền)</button>' +
+          "</div>" +
+          '<div class="lab-actions">' +
+            '<button type="button" class="lab-btn lab-btn--primary" id="lab-mw-check">Kiểm tra</button>' +
+            '<button type="button" class="lab-btn lab-btn--secondary" id="lab-mw-next">Mẫu tiếp theo</button>' +
+          "</div>" +
+        "</div>" +
+        '<div class="lab-feedback ' + fbClass + '" aria-live="polite">' + escHtml(fbText) + "</div>";
+
+      panel.querySelectorAll("[data-mw-idx]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          mwState.idx = parseInt(this.getAttribute("data-mw-idx"), 10);
+          mwState.guess = ""; mwState.checked = false;
+          renderMalwareLabTab(panel);
+        });
+      });
+      panel.querySelectorAll("[data-mw-g]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          mwState.guess = this.getAttribute("data-mw-g"); mwState.checked = false;
+          renderMalwareLabTab(panel);
+        });
+      });
+      panel.querySelector("#lab-mw-check").addEventListener("click", function () {
+        mwState.checked = true; renderMalwareLabTab(panel);
+      });
+      panel.querySelector("#lab-mw-next").addEventListener("click", function () {
+        mwState.idx = (mwState.idx + 1) % malwareCases.length;
+        mwState.guess = ""; mwState.checked = false;
+        renderMalwareLabTab(panel);
+      });
+    }
+
+    /* ---- BÀI 4.2: PHISHING & SOCIAL ENGINEERING ---- */
     var phishingCases = [
       {
         id: "subdomain",
@@ -3184,9 +3504,138 @@
       });
     }
 
+    var seCases = [
+      {
+        id: "pretext",
+        title: "Kịch bản 1: Cuộc gọi giả danh bộ phận IT",
+        desc: "Một người tự xưng kỹ thuật viên IT gọi điện báo tài khoản email của bạn đang bị tấn công, yêu cầu đọc ngay mã OTP 6 số vừa gửi về điện thoại để 'khóa kẻ gian'.",
+        tech: "pretexting",
+        correctAction: "a",
+        actions: [
+          { id: "a", text: "Từ chối cung cấp OTP, cúp máy và gọi lại số hotline chính thức của phòng IT để xác minh." },
+          { id: "b", text: "Đọc ngay mã OTP vì người gọi biết rõ họ tên và lớp của mình." }
+        ],
+        explain: "Đây là Pretexting (dựng kịch bản giả danh). Bộ phận IT thật không bao giờ yêu cầu mật khẩu hay mã OTP của người dùng."
+      },
+      {
+        id: "baiting",
+        title: "Kịch bản 2: Chiếc USB rơi ở hành lang",
+        desc: "Bạn nhặt được một chiếc USB có dán nhãn 'Đề thi cuối kỳ & Đáp án 2026' ngay trước cửa phòng thực hành.",
+        tech: "baiting",
+        correctAction: "a",
+        actions: [
+          { id: "a", text: "Tuyệt đối không cắm vào máy tính cá nhân hay máy trường; bàn giao cho bộ phận quản lý/IT." },
+          { id: "b", text: "Cắm vào máy tính để xem bên trong là gì rồi mới trả lại." }
+        ],
+        explain: "Đây là Baiting (đặt mồi nhử đánh vào sự tò mò). USB lạ có thể chứa mã độc tự thực thi (BadUSB) ngay khi vừa cắm."
+      },
+      {
+        id: "tailgating",
+        title: "Kịch bản 3: Nhờ giữ cửa phòng máy chủ",
+        desc: "Khi bạn quẹt thẻ vào khu vực hạn chế, một người lạ mặc áo khoác giao hàng ôm thùng giấy nặng chạy theo nhờ bạn giữ cửa giúp vì 'quên thẻ ở xe'.",
+        tech: "tailgating",
+        correctAction: "a",
+        actions: [
+          { id: "a", text: "Lịch sự từ chối và hướng dẫn họ liên hệ lễ tân/bảo vệ để xác minh và cấp thẻ khách." },
+          { id: "b", text: "Giữ cửa cho họ vào vì thấy họ đang mang vác nặng." }
+        ],
+        explain: "Đây là Tailgating (bám đuôi vật lý) — lợi dụng phép lịch sự để vượt qua lớp kiểm soát ra vào."
+      },
+      {
+        id: "vishing",
+        title: "Kịch bản 4: Cuộc gọi video giả giọng người thân (Deepfake/Vishing)",
+        desc: "Tài khoản mạng xã hội của người thân gọi video chớp nhoáng 3 giây bị mờ, rồi nhắn tin gấp nhờ chuyển 5 triệu đồng vào một số tài khoản lạ.",
+        tech: "vishing",
+        correctAction: "a",
+        actions: [
+          { id: "a", text: "Gọi điện thoại trực tiếp (số di động thông thường) hoặc đặt câu hỏi riêng tư chỉ hai người biết để xác minh." },
+          { id: "b", text: "Chuyển khoản ngay vì vừa thấy mặt trên video call." }
+        ],
+        explain: "Kẻ gian dùng Vishing/Deepfake kết hợp tạo áp lực khẩn cấp. Luôn xác minh qua kênh liên lạc độc lập trước khi chuyển tiền."
+      }
+    ];
+    var seState = { idx: 0, tech: "", act: "", checked: false, solved: {} };
+
+    function renderSocialEngTab(panel) {
+      var c = seCases[seState.idx];
+      var solvedCount = Object.keys(seState.solved).length;
+      var navBtns = seCases.map(function (item, idx) {
+        return '<button type="button" class="lab-btn lab-btn--sm' + (idx === seState.idx ? " is-active" : "") + '" data-se-idx="' + idx + '">Kịch bản ' + (idx + 1) + (seState.solved[item.id] ? " (Đạt)" : "") + "</button>";
+      }).join("");
+      var actHtml = c.actions.map(function (a) {
+        return '<button type="button" class="lab-choice' + (seState.act === a.id ? " is-selected" : "") + '" data-se-act="' + a.id + '">' + escHtml(a.text) + "</button>";
+      }).join("");
+
+      var fbClass = "is-info";
+      var fbText = "Chọn đúng kỹ thuật xã hội đang được sử dụng và cách phản xạ an toàn.";
+      if (seState.checked) {
+        if (!seState.tech || !seState.act) {
+          fbClass = "is-warn"; fbText = "Hãy chọn đủ cả kỹ thuật tấn công và cách xử lý.";
+        } else if (seState.tech === c.tech && seState.act === c.correctAction) {
+          seState.solved[c.id] = true;
+          fbClass = "is-ok"; fbText = "Chính xác! " + c.explain;
+          notifyComplete(ctx, "ch4-02-se-" + c.id, "social-eng");
+        } else {
+          fbClass = "is-error"; fbText = "Chưa chính xác! Hãy xem lại đặc trưng của Pretexting (giả danh), Baiting (mồi nhử), Tailgating (bám đuôi), Vishing (gọi điện lừa đảo).";
+        }
+      }
+
+      panel.innerHTML =
+        '<div class="lab-controls">' + navBtns + "</div>" +
+        '<div class="lab-case-card">' +
+          '<div class="lab-label">' + escHtml(c.title) + " (" + solvedCount + "/" + seCases.length + " hoàn thành)</div>" +
+          "<p>" + escHtml(c.desc) + "</p>" +
+        "</div>" +
+        '<div class="lab-section">' +
+          '<div class="lab-label">1. Đây là kỹ thuật tấn công nào?</div>' +
+          '<div class="lab-controls">' +
+            '<button type="button" class="lab-btn' + (seState.tech === "pretexting" ? " is-active" : " lab-btn--ghost") + '" data-se-t="pretexting">Pretexting</button>' +
+            '<button type="button" class="lab-btn' + (seState.tech === "baiting" ? " is-active" : " lab-btn--ghost") + '" data-se-t="baiting">Baiting</button>' +
+            '<button type="button" class="lab-btn' + (seState.tech === "tailgating" ? " is-active" : " lab-btn--ghost") + '" data-se-t="tailgating">Tailgating</button>' +
+            '<button type="button" class="lab-btn' + (seState.tech === "vishing" ? " is-active" : " lab-btn--ghost") + '" data-se-t="vishing">Vishing / Deepfake</button>' +
+          "</div>" +
+          '<div class="lab-label">2. Cách xử lý an toàn:</div>' +
+          '<div class="lab-choice-list">' + actHtml + "</div>" +
+          '<div class="lab-actions">' +
+            '<button type="button" class="lab-btn lab-btn--primary" id="lab-se-check">Kiểm tra</button>' +
+            '<button type="button" class="lab-btn lab-btn--secondary" id="lab-se-next">Kịch bản tiếp theo</button>' +
+          "</div>" +
+        "</div>" +
+        '<div class="lab-feedback ' + fbClass + '" aria-live="polite">' + escHtml(fbText) + "</div>";
+
+      panel.querySelectorAll("[data-se-idx]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          seState.idx = parseInt(this.getAttribute("data-se-idx"), 10);
+          seState.tech = ""; seState.act = ""; seState.checked = false;
+          renderSocialEngTab(panel);
+        });
+      });
+      panel.querySelectorAll("[data-se-t]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          seState.tech = this.getAttribute("data-se-t"); seState.checked = false;
+          renderSocialEngTab(panel);
+        });
+      });
+      panel.querySelectorAll("[data-se-act]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          seState.act = this.getAttribute("data-se-act"); seState.checked = false;
+          renderSocialEngTab(panel);
+        });
+      });
+      panel.querySelector("#lab-se-check").addEventListener("click", function () {
+        seState.checked = true; renderSocialEngTab(panel);
+      });
+      panel.querySelector("#lab-se-next").addEventListener("click", function () {
+        seState.idx = (seState.idx + 1) % seCases.length;
+        seState.tech = ""; seState.act = ""; seState.checked = false;
+        renderSocialEngTab(panel);
+      });
+    }
+
+    /* ---- BÀI 4.3: PASSWORD ENTROPY & MFA BUILDER ---- */
     function evaluatePassword(pw) {
       var len = pw.length;
-      if (!len) return { score: 0, pct: 0, level: "Chưa nhập", cls: "is-weak", bits: 0, advice: "Hãy thử nhập một mật khẩu hoặc chọn mẫu bên trên để so sánh." };
+      if (!len) return { score: 0, pct: 0, level: "Chưa nhập", cls: "is-weak", bits: 0, crack: "0 giây", advice: "Hãy thử nhập một mật khẩu hoặc tạo Passphrase bên dưới để so sánh." };
       var pool = 0;
       if (/[a-z]/.test(pw)) pool += 26;
       if (/[A-Z]/.test(pw)) pool += 26;
@@ -3196,12 +3645,153 @@
       var bits = len * (Math.log(pool) / Math.LN2);
       if (/^(123456|password|qwerty|111111|admin|p@ssw0rd!?|abc123)$/i.test(pw)) bits = Math.min(bits, 18);
       var pct = Math.min(100, Math.round((bits / 96) * 100));
-      if (bits < 32) return { score: 1, pct: Math.max(12, pct), level: "Rất yếu", cls: "is-weak", bits: bits, advice: "Có thể bị dò ra trong vài giây. Tránh mật khẩu phổ biến hoặc quá ngắn." };
-      if (bits < 50) return { score: 2, pct: pct, level: "Trung bình thấp", cls: "is-weak", bits: bits, advice: "Tên + năm sinh hoặc dưới 12 ký tự vẫn dễ bị tấn công từ điển. Hãy tăng độ dài!" };
-      if (bits < 72) return { score: 3, pct: pct, level: "Khá", cls: "is-mid", bits: bits, advice: "Tạm ổn, nhưng ghép 3-4 từ ngẫu nhiên (Passphrase >= 16 ký tự) sẽ mạnh hơn rất nhiều." };
-      return { score: 4, pct: pct, level: "Rất mạnh (Passphrase chuẩn)", cls: "is-strong", bits: bits, advice: "Tuyệt vời! Độ dài lớn giúp tăng không gian tìm kiếm theo hàm mũ — vừa khó bẻ khóa vừa dễ nhớ." };
+      var crack = bits < 28 ? "Dưới 1 giây" : (bits < 44 ? "Vài phút – vài giờ" : (bits < 60 ? "Vài tháng – vài năm" : (bits < 76 ? "Hàng trăm năm" : "Hàng triệu năm+")));
+      if (bits < 32) return { score: 1, pct: Math.max(12, pct), level: "Rất yếu", cls: "is-weak", bits: bits, crack: crack, advice: "Có thể bị dò ra trong tích tắc. Tránh mật khẩu phổ biến hoặc quá ngắn." };
+      if (bits < 50) return { score: 2, pct: pct, level: "Trung bình thấp", cls: "is-weak", bits: bits, crack: crack, advice: "Tên + năm sinh hoặc dưới 12 ký tự vẫn dễ bị tấn công từ điển. Hãy tăng độ dài!" };
+      if (bits < 72) return { score: 3, pct: pct, level: "Khá", cls: "is-mid", bits: bits, crack: crack, advice: "Tạm ổn, nhưng ghép 3-4 từ ngẫu nhiên (Passphrase >= 16 ký tự) sẽ mạnh hơn rất nhiều." };
+      return { score: 4, pct: pct, level: "Rất mạnh (Passphrase chuẩn)", cls: "is-strong", bits: bits, crack: crack, advice: "Tuyệt vời! Độ dài lớn giúp tăng không gian tìm kiếm theo hàm mũ — vừa khó bẻ khóa vừa dễ nhớ." };
     }
 
+    var pwWordBank = ["SanHo", "HaiAu", "DenBien", "CaVoi", "SongXanh", "TauNgam", "TraSua", "MeoMuop", "SaoBang", "MayTrang", "CamNang", "LaBan"];
+    function generatePassphrase() {
+      var picked = [];
+      while (picked.length < 3) {
+        var w = pwWordBank[Math.floor(Math.random() * pwWordBank.length)];
+        if (picked.indexOf(w) === -1) picked.push(w);
+      }
+      var num = 10 + Math.floor(Math.random() * 89);
+      return picked.join("-") + "-" + num + "!";
+    }
+
+    function renderPasswordLabTab(panel) {
+      panel.innerHTML =
+        '<div class="lab-section">' +
+          '<div class="lab-label">Thử nghiệm độ mạnh Mật khẩu vs Passphrase (mô phỏng cục bộ, không nhập mật khẩu thật)</div>' +
+          '<div class="lab-controls">' +
+            '<button type="button" class="lab-btn lab-btn--ghost lab-btn--sm" data-pw="123456">123456</button>' +
+            '<button type="button" class="lab-btn lab-btn--ghost lab-btn--sm" data-pw="P@ssw0rd!">P@ssw0rd!</button>' +
+            '<button type="button" class="lab-btn lab-btn--ghost lab-btn--sm" data-pw="NguyenAn2006">NguyenAn2006</button>' +
+            '<button type="button" class="lab-btn lab-btn--primary lab-btn--sm" id="lab-pw-gen">Tạo Passphrase ngẫu nhiên</button>' +
+          "</div>" +
+          '<input id="lab-pw-input" type="text" class="lab-input" value="' + escHtml(cryptoState.password) + '" autocomplete="off" spellcheck="false">' +
+          '<div class="lab-bar-track"><div class="lab-bar-fill" id="lab-pw-bar"></div></div>' +
+          '<div class="lab-feedback is-info" id="lab-pw-fb" aria-live="polite"></div>' +
+        "</div>";
+
+      var pwIn = panel.querySelector("#lab-pw-input");
+      var pwBar = panel.querySelector("#lab-pw-bar");
+      var pwFb = panel.querySelector("#lab-pw-fb");
+
+      function updatePw() {
+        var res = evaluatePassword(cryptoState.password);
+        pwBar.style.width = res.pct + "%";
+        pwBar.className = "lab-bar-fill " + res.cls;
+        pwFb.className = "lab-feedback " + (res.score >= 4 ? "is-ok" : (res.score >= 3 ? "is-info" : "is-warn"));
+        pwFb.textContent = "Đánh giá: " + res.level + " (~" + Math.round(res.bits) + " bit entropy, dài " + cryptoState.password.length + " ký tự · Ước tính bẻ khóa: " + res.crack + "). " + res.advice;
+        if (res.score >= 4) notifyComplete(ctx, "ch4-03-passphrase", "password-lab");
+      }
+
+      pwIn.addEventListener("input", function () { cryptoState.password = this.value; updatePw(); });
+      panel.querySelectorAll("[data-pw]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          cryptoState.password = this.getAttribute("data-pw");
+          pwIn.value = cryptoState.password;
+          updatePw();
+        });
+      });
+      panel.querySelector("#lab-pw-gen").addEventListener("click", function () {
+        cryptoState.password = generatePassphrase();
+        pwIn.value = cryptoState.password;
+        updatePw();
+      });
+      updatePw();
+    }
+
+    var mfaState = { f1: "password", f2: "none", attack: "phish" };
+    function renderMfaLabTab(panel) {
+      var factors1 = [
+        { id: "password", label: "Mật khẩu (Biết)", cat: "know" },
+        { id: "pin", label: "Mã PIN 4 số (Biết)", cat: "know" }
+      ];
+      var factors2 = [
+        { id: "none", label: "Không dùng lớp 2", cat: "none" },
+        { id: "secq", label: "Câu hỏi bí mật (Biết)", cat: "know" },
+        { id: "sms", label: "SMS OTP (Có)", cat: "have" },
+        { id: "totp", label: "Ứng dụng Authenticator (Có)", cat: "have" },
+        { id: "fido2", label: "Khóa cứng FIDO2 / Passkey (Có + Là)", cat: "fido" }
+      ];
+      var attacks = [
+        { id: "phish", label: "Tấn công Phishing lấy mật khẩu" },
+        { id: "simswap", label: "Chiếm quyền SIM (SIM Swapping)" },
+        { id: "replay", label: "Trang giả mạo đánh cắp cả Mật khẩu + OTP" }
+      ];
+
+      var fbClass = "is-warn";
+      var fbText = "";
+      if (mfaState.f2 === "none") {
+        fbClass = "is-error";
+        fbText = "RỦI RO CAO (Chỉ 1 yếu tố): Kẻ tấn công chỉ cần lấy được mật khẩu/PIN là chiếm trọn tài khoản!";
+      } else if (mfaState.f2 === "secq") {
+        fbClass = "is-warn";
+        fbText = "KHÔNG PHẢI MFA THỰC THỤ: Cả mật khẩu và câu hỏi bí mật đều thuộc cùng nhóm 'Thứ bạn biết' (Knowledge). Cần kết hợp ít nhất 2 nhóm khác nhau!";
+      } else if (mfaState.f2 === "sms") {
+        if (mfaState.attack === "simswap" || mfaState.attack === "replay") {
+          fbClass = "is-warn";
+          fbText = "BỊ VƯỢT QUA: SMS OTP chặn được kẻ chỉ có mật khẩu, nhưng vẫn dễ tổn thương trước SIM Swapping hoặc trang Phishing chuyển tiếp mã OTP theo thời gian thực.";
+        } else {
+          fbClass = "is-ok";
+          fbText = "CHẶN THÀNH CÔNG (Mức cơ bản): Đã kết hợp 2 yếu tố khác nhóm (Biết + Có). Tuy nhiên nên nâng cấp lên Authenticator App hoặc Passkey/FIDO2.";
+        }
+      } else if (mfaState.f2 === "totp") {
+        if (mfaState.attack === "replay") {
+          fbClass = "is-warn";
+          fbText = "CẢNH BÁO PHISHING REALTIME: Authenticator App miễn nhiễm với SIM Swapping, nhưng nếu người dùng nhập mã 6 số vào trang giả mạo, kẻ gian vẫn có thể dùng ngay.";
+        } else {
+          fbClass = "is-ok";
+          fbText = "AN TOÀN CAO: Kết hợp Biết + Có (TOTP ngoại tuyến trên máy), chặn đứng cả lộ mật khẩu lẫn SIM Swapping!";
+          notifyComplete(ctx, "ch4-03-mfa-totp", "mfa-lab");
+        }
+      } else if (mfaState.f2 === "fido2") {
+        fbClass = "is-ok";
+        fbText = "MỨC BẢO VỆ TỐI ĐA (Phishing-Resistant MFA): Passkey / Khóa cứng FIDO2 xác thực mật mã gắn chặt với tên miền gốc thật — chặn đứng cả Phishing, SIM Swapping lẫn trang giả mạo!";
+        notifyComplete(ctx, "ch4-03-mfa-fido2", "mfa-lab");
+      }
+
+      panel.innerHTML =
+        '<div class="lab-section">' +
+          '<div class="lab-label">1. Chọn yếu tố thứ nhất:</div>' +
+          '<div class="lab-controls">' +
+            factors1.map(function (f) {
+              return '<button type="button" class="lab-btn' + (mfaState.f1 === f.id ? " is-active" : " lab-btn--ghost") + '" data-mfa-f1="' + f.id + '">' + escHtml(f.label) + "</button>";
+            }).join("") +
+          "</div>" +
+          '<div class="lab-label">2. Chọn yếu tố thứ hai:</div>' +
+          '<div class="lab-controls">' +
+            factors2.map(function (f) {
+              return '<button type="button" class="lab-btn' + (mfaState.f2 === f.id ? " is-active" : " lab-btn--ghost") + '" data-mfa-f2="' + f.id + '">' + escHtml(f.label) + "</button>";
+            }).join("") +
+          "</div>" +
+          '<div class="lab-label">3. Thử nghiệm dưới kịch bản tấn công:</div>' +
+          '<div class="lab-controls">' +
+            attacks.map(function (a) {
+              return '<button type="button" class="lab-btn lab-btn--sm' + (mfaState.attack === a.id ? " is-active" : " lab-btn--ghost") + '" data-mfa-atk="' + a.id + '">' + escHtml(a.label) + "</button>";
+            }).join("") +
+          "</div>" +
+        "</div>" +
+        '<div class="lab-feedback ' + fbClass + '" aria-live="polite">' + escHtml(fbText) + "</div>";
+
+      panel.querySelectorAll("[data-mfa-f1]").forEach(function (b) {
+        b.addEventListener("click", function () { mfaState.f1 = this.getAttribute("data-mfa-f1"); renderMfaLabTab(panel); });
+      });
+      panel.querySelectorAll("[data-mfa-f2]").forEach(function (b) {
+        b.addEventListener("click", function () { mfaState.f2 = this.getAttribute("data-mfa-f2"); renderMfaLabTab(panel); });
+      });
+      panel.querySelectorAll("[data-mfa-atk]").forEach(function (b) {
+        b.addEventListener("click", function () { mfaState.attack = this.getAttribute("data-mfa-atk"); renderMfaLabTab(panel); });
+      });
+    }
+
+    /* ---- BÀI 4.4: SHA-256 & VPN / FIREWALL ---- */
     function renderDigestWithDiff(hexA, hexB) {
       var out = "";
       for (var i = 0; i < hexB.length; i++) {
@@ -3211,10 +3801,10 @@
       return out;
     }
 
-    function renderCryptoTab(panel) {
+    function renderSha256OnlyTab(panel) {
       panel.innerHTML =
         '<div class="lab-section">' +
-          '<div class="lab-label">Phần 1: Hiệu ứng Tuyết lở SHA-256 (chỉ đổi 1 ký tự, ~50% bit đầu ra đảo lộn)</div>' +
+          '<div class="lab-label">Hiệu ứng Tuyết lở SHA-256 (chỉ đổi 1 ký tự, ~50% bit đầu ra đảo lộn)</div>' +
           '<div class="lab-controls">' +
             '<button type="button" class="lab-btn lab-btn--ghost lab-btn--sm" data-hp="char">Khác 1 ký tự cuối</button>' +
             '<button type="button" class="lab-btn lab-btn--ghost lab-btn--sm" data-hp="case">Đổi 1 chữ hoa/thường</button>' +
@@ -3234,18 +3824,6 @@
             "</div>" +
           "</div>" +
           '<div class="lab-feedback is-info" id="lab-sha-stat" aria-live="polite"></div>' +
-        "</div>" +
-        '<div class="lab-section">' +
-          '<div class="lab-label">Phần 2: Đo độ mạnh Mật khẩu vs Passphrase (mô phỏng cục bộ, không nhập mật khẩu thật)</div>' +
-          '<div class="lab-controls">' +
-            '<button type="button" class="lab-btn lab-btn--ghost lab-btn--sm" data-pw="123456">123456</button>' +
-            '<button type="button" class="lab-btn lab-btn--ghost lab-btn--sm" data-pw="P@ssw0rd!">P@ssw0rd!</button>' +
-            '<button type="button" class="lab-btn lab-btn--ghost lab-btn--sm" data-pw="NguyenAn2006">NguyenAn2006</button>' +
-            '<button type="button" class="lab-btn lab-btn--ghost lab-btn--sm" data-pw="ConMeo-UongTra-ThuBay-84!">Passphrase 4 từ</button>' +
-          "</div>" +
-          '<input id="lab-pw-input" type="text" class="lab-input" value="' + escHtml(cryptoState.password) + '" autocomplete="off" spellcheck="false">' +
-          '<div class="lab-bar-track"><div class="lab-bar-fill" id="lab-pw-bar"></div></div>' +
-          '<div class="lab-feedback is-info" id="lab-pw-fb" aria-live="polite"></div>' +
         "</div>";
 
       var inA = panel.querySelector("#lab-sha-a");
@@ -3253,9 +3831,6 @@
       var outA = panel.querySelector("#lab-sha-out-a");
       var outB = panel.querySelector("#lab-sha-out-b");
       var statEl = panel.querySelector("#lab-sha-stat");
-      var pwIn = panel.querySelector("#lab-pw-input");
-      var pwBar = panel.querySelector("#lab-pw-bar");
-      var pwFb = panel.querySelector("#lab-pw-fb");
 
       function updateHashes() {
         var a = cryptoState.textA;
@@ -3278,22 +3853,10 @@
         });
       }
 
-      function updatePw() {
-        var res = evaluatePassword(cryptoState.password);
-        pwBar.style.width = res.pct + "%";
-        pwBar.className = "lab-bar-fill " + res.cls;
-        pwFb.className = "lab-feedback " + (res.score >= 4 ? "is-ok" : (res.score >= 3 ? "is-info" : "is-warn"));
-        pwFb.textContent = "Đánh giá: " + res.level + " (~" + Math.round(res.bits) + " bit entropy, dài " + cryptoState.password.length + " ký tự). " + res.advice;
-        if (res.score >= 4) notifyComplete(ctx, "ch4-crypto", "crypto");
-      }
-
       inA.addEventListener("input", function () { cryptoState.textA = this.value; updateHashes(); });
       inB.addEventListener("input", function () { cryptoState.textB = this.value; updateHashes(); });
-      pwIn.addEventListener("input", function () { cryptoState.password = this.value; updatePw(); });
-
-      var hpBtns = panel.querySelectorAll("[data-hp]");
-      for (var i = 0; i < hpBtns.length; i++) {
-        hpBtns[i].addEventListener("click", function () {
+      panel.querySelectorAll("[data-hp]").forEach(function (b) {
+        b.addEventListener("click", function () {
           var kind = this.getAttribute("data-hp");
           cryptoState.textA = copy.hashA;
           if (kind === "char") cryptoState.textB = copy.hashB;
@@ -3303,35 +3866,313 @@
           inA.value = cryptoState.textA;
           inB.value = cryptoState.textB;
           updateHashes();
-          notifyComplete(ctx, "ch4-sha256", "crypto");
+          notifyComplete(ctx, "ch4-04-sha256", "sha256");
         });
-      }
-      var pwBtns = panel.querySelectorAll("[data-pw]");
-      for (var j = 0; j < pwBtns.length; j++) {
-        pwBtns[j].addEventListener("click", function () {
-          cryptoState.password = this.getAttribute("data-pw");
-          pwIn.value = cryptoState.password;
-          updatePw();
-        });
-      }
+      });
       updateHashes();
-      updatePw();
+    }
+
+    var netSecState = { https: false, vpn: false, fwIdx: 0, fwGuess: "", fwChecked: false, fwSolved: {} };
+    var fwRules = [
+      { id: "https", title: "Gói tin 1: Truy cập web cổng đào tạo", detail: "Chiều: Ra ngoài (Outbound) · Giao thức: TCP · Cổng đích: 443 (HTTPS)", verdict: "allow", explain: "Cổng 443 là lưu lượng web mã hóa HTTPS hợp lệ, cần cho phép (ALLOW)." },
+      { id: "ssh", title: "Gói tin 2: Kết nối điều khiển từ xa từ IP lạ", detail: "Chiều: Đi vào (Inbound) · Giao thức: TCP · Cổng đích: 22 (SSH) · Nguồn: 185.x.x.x (nước ngoài)", verdict: "deny", explain: "Kết nối SSH (cổng 22) đi vào từ IP lạ không nằm trong danh sách cho phép là nguy cơ dò mật khẩu — cần chặn (DENY)." },
+      { id: "rdp", title: "Gói tin 3: Quét cổng Remote Desktop hàng loạt", detail: "Chiều: Đi vào (Inbound) · Giao thức: TCP · Cổng đích: 3389 (RDP) · Tần suất: 120 lần/phút", verdict: "deny", explain: "Cổng 3389 (RDP) bị quét liên tục là dấu hiệu tấn công Brute-force — Tường lửa phải chặn ngay (DENY)." }
+    ];
+
+    function renderVpnFirewallTab(panel) {
+      var sniffView = !netSecState.https && !netSecState.vpn
+        ? 'GET /login?user=sv01&pass=123456 HTTP/1.1 → LỘ HOÀN TOÀN (Cả nội dung lẫn trang đích!)'
+        : (netSecState.https && !netSecState.vpn
+          ? 'TLS Encrypted Payload [a8f3...9c1e] → Nội dung ĐÃ MÃ HÓA, nhưng Wi-Fi/ISP vẫn thấy tên miền đích (portal.edu.vn).'
+          : 'VPN Tunnel [IPSec/WireGuard → Máy chủ VPN] → Cả nội dung lẫn trang web đích đều ĐƯỢC ẨN trước Wi-Fi công cộng!');
+      var sniffCls = (!netSecState.https && !netSecState.vpn) ? "is-error" : (netSecState.vpn ? "is-ok" : "is-info");
+
+      var r = fwRules[netSecState.fwIdx];
+      var fwFbCls = "is-info";
+      var fwFbTxt = "Quan sát chiều kết nối và số cổng (Port), sau đó chọn luật ALLOW hoặc DENY.";
+      if (netSecState.fwChecked) {
+        if (!netSecState.fwGuess) { fwFbCls = "is-warn"; fwFbTxt = "Hãy chọn ALLOW hoặc DENY trước khi kiểm tra."; }
+        else if (netSecState.fwGuess === r.verdict) {
+          netSecState.fwSolved[r.id] = true;
+          fwFbCls = "is-ok"; fwFbTxt = "Chính xác! " + r.explain;
+          notifyComplete(ctx, "ch4-04-fw-" + r.id, "vpn-firewall");
+        } else {
+          fwFbCls = "is-error"; fwFbTxt = "Chưa đúng! Hãy xem kỹ chiều đi vào (Inbound) từ IP lạ hay chiều ra ngoài hợp lệ.";
+        }
+      }
+
+      panel.innerHTML =
+        '<div class="lab-section">' +
+          '<div class="lab-label">Phần 1: Kẻ nghe lén trên Wi-Fi công cộng nhìn thấy gì?</div>' +
+          '<div class="lab-controls">' +
+            '<button type="button" class="lab-btn' + (netSecState.https ? " is-active" : " lab-btn--ghost") + '" id="lab-toggle-https">HTTPS (TLS): ' + (netSecState.https ? "BẬT" : "TẮT") + "</button>" +
+            '<button type="button" class="lab-btn' + (netSecState.vpn ? " is-active" : " lab-btn--ghost") + '" id="lab-toggle-vpn">Đường hầm VPN: ' + (netSecState.vpn ? "BẬT" : "TẮT") + "</button>" +
+          "</div>" +
+          '<div class="lab-feedback ' + sniffCls + '" aria-live="polite">' + escHtml(sniffView) + "</div>" +
+        "</div>" +
+        '<div class="lab-section">' +
+          '<div class="lab-label">Phần 2: Cấu hình Luật Tường lửa (' + Object.keys(netSecState.fwSolved).length + "/" + fwRules.length + " hoàn thành)</div>" +
+          '<div class="lab-controls">' +
+            fwRules.map(function (item, idx) {
+              return '<button type="button" class="lab-btn lab-btn--sm' + (idx === netSecState.fwIdx ? " is-active" : "") + '" data-fw-idx="' + idx + '">Gói tin ' + (idx + 1) + (netSecState.fwSolved[item.id] ? " (Đạt)" : "") + "</button>";
+            }).join("") +
+          "</div>" +
+          '<div class="lab-case-card">' +
+            '<div class="lab-label">' + escHtml(r.title) + "</div>" +
+            '<p><code class="lab-code">' + escHtml(r.detail) + "</code></p>" +
+          "</div>" +
+          '<div class="lab-controls">' +
+            '<button type="button" class="lab-btn' + (netSecState.fwGuess === "allow" ? " is-active" : " lab-btn--ghost") + '" data-fw-g="allow">ALLOW (Cho phép)</button>' +
+            '<button type="button" class="lab-btn' + (netSecState.fwGuess === "deny" ? " is-active" : " lab-btn--ghost") + '" data-fw-g="deny">DENY (Chặn)</button>' +
+            '<button type="button" class="lab-btn lab-btn--primary" id="lab-fw-check">Áp dụng luật</button>' +
+          "</div>" +
+          '<div class="lab-feedback ' + fwFbCls + '" aria-live="polite">' + escHtml(fwFbTxt) + "</div>" +
+        "</div>";
+
+      panel.querySelector("#lab-toggle-https").addEventListener("click", function () { netSecState.https = !netSecState.https; renderVpnFirewallTab(panel); });
+      panel.querySelector("#lab-toggle-vpn").addEventListener("click", function () { netSecState.vpn = !netSecState.vpn; renderVpnFirewallTab(panel); });
+      panel.querySelectorAll("[data-fw-idx]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          netSecState.fwIdx = parseInt(this.getAttribute("data-fw-idx"), 10);
+          netSecState.fwGuess = ""; netSecState.fwChecked = false;
+          renderVpnFirewallTab(panel);
+        });
+      });
+      panel.querySelectorAll("[data-fw-g]").forEach(function (b) {
+        b.addEventListener("click", function () { netSecState.fwGuess = this.getAttribute("data-fw-g"); netSecState.fwChecked = false; renderVpnFirewallTab(panel); });
+      });
+      panel.querySelector("#lab-fw-check").addEventListener("click", function () { netSecState.fwChecked = true; renderVpnFirewallTab(panel); });
+    }
+
+    /* ---- BÀI 4.5: BACKUP 3-2-1 & PRIVACY/ETHICS ---- */
+    var bkState = { copies: { ssd: true, hdd: false, cloud: false, usbOffsite: false }, disaster: "none" };
+    function renderBackup321Tab(panel) {
+      var c = bkState.copies;
+      var count = (c.ssd ? 1 : 0) + (c.hdd ? 1 : 0) + (c.cloud ? 1 : 0) + (c.usbOffsite ? 1 : 0);
+      var mediaTypes = (c.ssd ? 1 : 0) + (c.hdd || c.usbOffsite ? 1 : 0) + (c.cloud ? 1 : 0);
+      var hasOffsite = c.cloud || c.usbOffsite;
+      var pass321 = count >= 3 && mediaTypes >= 2 && hasOffsite;
+
+      var statusCls = pass321 ? "is-ok" : "is-warn";
+      var statusTxt = pass321
+        ? "ĐẠT CHUẨN 3-2-1! Bạn có " + count + " bản sao trên " + mediaTypes + " loại phương tiện và có bản lưu ngoại vị (Offsite)."
+        : "CHƯA ĐẠT 3-2-1: Hiện có " + count + "/3 bản sao, " + mediaTypes + "/2 loại phương tiện, Ngoại vị: " + (hasOffsite ? "Có" : "Chưa có") + ".";
+      if (pass321) notifyComplete(ctx, "ch4-05-backup321", "backup-321");
+
+      var disTxt = "";
+      var disCls = "is-info";
+      if (bkState.disaster === "ssd") {
+        disCls = (c.hdd || c.cloud || c.usbOffsite) ? "is-ok" : "is-error";
+        disTxt = (c.hdd || c.cloud || c.usbOffsite)
+          ? "Thảm họa Hỏng SSD: Dữ liệu SỐNG SÓT nhờ bản sao dự phòng bên ngoài!"
+          : "Thảm họa Hỏng SSD: MẤT TRẮNG DỮ LIỆU vì chỉ lưu 1 bản trên laptop!";
+      } else if (bkState.disaster === "fire") {
+        disCls = hasOffsite ? "is-ok" : "is-error";
+        disTxt = hasOffsite
+          ? "Thảm họa Cháy/Mất trộm tại nhà: Dữ liệu SỐNG SÓT nhờ bản lưu ngoại vị (Cloud / USB gửi nơi khác)!"
+          : "Thảm họa Cháy/Mất trộm tại nhà: MẤT HẾT cả laptop lẫn ổ cứng để cùng phòng vì thiếu bản Offsite!";
+      } else if (bkState.disaster === "ransom") {
+        disCls = (c.usbOffsite || c.cloud) ? "is-ok" : "is-error";
+        disTxt = (c.usbOffsite || c.cloud)
+          ? "Thảm họa Ransomware: Khôi phục an toàn từ bản lưu ngoại tuyến (USB ngắt kết nối) hoặc Cloud có lịch sử phiên bản!"
+          : "Thảm họa Ransomware: Ổ cứng gắn thường trực vào máy cũng bị mã hóa theo!";
+      }
+
+      panel.innerHTML =
+        '<div class="lab-section">' +
+          '<div class="lab-label">1. Chọn các nơi lưu trữ trong kế hoạch sao lưu của bạn:</div>' +
+          '<div class="lab-controls">' +
+            '<button type="button" class="lab-btn' + (c.ssd ? " is-active" : " lab-btn--ghost") + '" data-bk="ssd">Ổ cứng Laptop (Bản gốc)</button>' +
+            '<button type="button" class="lab-btn' + (c.hdd ? " is-active" : " lab-btn--ghost") + '" data-bk="hdd">Ổ cứng ngoài (Tại nhà)</button>' +
+            '<button type="button" class="lab-btn' + (c.cloud ? " is-active" : " lab-btn--ghost") + '" data-bk="cloud">Đám mây Cloud (Ngoại vị + Versioning)</button>' +
+            '<button type="button" class="lab-btn' + (c.usbOffsite ? " is-active" : " lab-btn--ghost") + '" data-bk="usbOffsite">USB ngoại tuyến (Cất ở nơi khác)</button>' +
+          "</div>" +
+          '<div class="lab-feedback ' + statusCls + '" aria-live="polite">' + escHtml(statusTxt) + "</div>" +
+        "</div>" +
+        '<div class="lab-section">' +
+          '<div class="lab-label">2. Giả lập thảm họa để kiểm chứng khả năng sống sót:</div>' +
+          '<div class="lab-controls">' +
+            '<button type="button" class="lab-btn lab-btn--sm' + (bkState.disaster === "ssd" ? " is-active" : " lab-btn--ghost") + '" data-dis="ssd">Hỏng ổ cứng Laptop</button>' +
+            '<button type="button" class="lab-btn lab-btn--sm' + (bkState.disaster === "fire" ? " is-active" : " lab-btn--ghost") + '" data-dis="fire">Cháy / Mất trộm tại nhà</button>' +
+            '<button type="button" class="lab-btn lab-btn--sm' + (bkState.disaster === "ransom" ? " is-active" : " lab-btn--ghost") + '" data-dis="ransom">Nhiễm Ransomware</button>' +
+          "</div>" +
+          (disTxt ? '<div class="lab-feedback ' + disCls + '" aria-live="polite">' + escHtml(disTxt) + "</div>" : "") +
+        "</div>";
+
+      panel.querySelectorAll("[data-bk]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var k = this.getAttribute("data-bk");
+          bkState.copies[k] = !bkState.copies[k];
+          renderBackup321Tab(panel);
+        });
+      });
+      panel.querySelectorAll("[data-dis]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          bkState.disaster = this.getAttribute("data-dis");
+          renderBackup321Tab(panel);
+        });
+      });
+    }
+
+    var privCases = [
+      {
+        id: "app-perm",
+        title: "Tình huống 1: Ứng dụng Đèn pin đòi quyền Danh bạ & Vị trí",
+        desc: "Một ứng dụng bật đèn pin miễn phí yêu cầu cấp quyền truy cập Danh bạ, Micro và Vị trí GPS liên tục mới cho sử dụng.",
+        verdict: "risk",
+        explain: "Vi phạm nguyên tắc tối thiểu quyền (Least Privilege). Ứng dụng đèn pin không cần Danh bạ hay GPS — nên từ chối và gỡ cài đặt."
+      },
+      {
+        id: "social-id",
+        title: "Tình huống 2: Đăng ảnh thẻ sinh viên / vé máy bay lên mạng",
+        desc: "Sinh viên chụp rõ mã vạch vé máy bay và thẻ căn cước đăng công khai trên mạng xã hội để check-in.",
+        verdict: "risk",
+        explain: "Thông tin định danh (PII) và mã vạch chứa mã đặt chỗ có thể bị kẻ xấu lợi dụng để đánh cắp danh tính hoặc hủy vé."
+      },
+      {
+        id: "cite",
+        title: "Tình huống 3: Trích dẫn nguồn ảnh Creative Commons (CC-BY)",
+        desc: "Khi làm slide thuyết trình, bạn tải ảnh giấy phép CC-BY từ kho mở và ghi rõ tên tác giả + đường dẫn nguồn ở góc slide.",
+        verdict: "safe",
+        explain: "Tuân thủ đúng bản quyền và đạo đức số: sử dụng tài nguyên có giấy phép mở và ghi nhận công sức tác giả đầy đủ."
+      }
+    ];
+    var privState = { idx: 0, guess: "", checked: false, solved: {} };
+
+    function renderPrivacyEthicsTab(panel) {
+      var c = privCases[privState.idx];
+      var fbCls = "is-info", fbTxt = "Đánh giá tình huống trên là An toàn hay Rủi ro quyền riêng tư / đạo đức số.";
+      if (privState.checked) {
+        if (!privState.guess) { fbCls = "is-warn"; fbTxt = "Hãy chọn An toàn hoặc Rủi ro trước khi kiểm tra."; }
+        else if (privState.guess === c.verdict) {
+          privState.solved[c.id] = true;
+          fbCls = "is-ok"; fbTxt = "Chính xác! " + c.explain;
+          notifyComplete(ctx, "ch4-05-priv-" + c.id, "privacy-ethics");
+        } else {
+          fbCls = "is-error"; fbTxt = "Chưa đúng! Hãy cân nhắc mức độ lộ lọt dữ liệu cá nhân và nguyên tắc tối thiểu quyền.";
+        }
+      }
+      panel.innerHTML =
+        '<div class="lab-controls">' +
+          privCases.map(function (item, idx) {
+            return '<button type="button" class="lab-btn lab-btn--sm' + (idx === privState.idx ? " is-active" : "") + '" data-pr-idx="' + idx + '">Tình huống ' + (idx + 1) + (privState.solved[item.id] ? " (Đạt)" : "") + "</button>";
+          }).join("") +
+        "</div>" +
+        '<div class="lab-case-card">' +
+          '<div class="lab-label">' + escHtml(c.title) + " (" + Object.keys(privState.solved).length + "/" + privCases.length + " hoàn thành)</div>" +
+          "<p>" + escHtml(c.desc) + "</p>" +
+        "</div>" +
+        '<div class="lab-controls">' +
+          '<button type="button" class="lab-btn' + (privState.guess === "safe" ? " is-active" : " lab-btn--ghost") + '" data-pr-g="safe">An toàn / Hợp lệ</button>' +
+          '<button type="button" class="lab-btn' + (privState.guess === "risk" ? " is-active" : " lab-btn--ghost") + '" data-pr-g="risk">Rủi ro / Vi phạm</button>' +
+          '<button type="button" class="lab-btn lab-btn--primary" id="lab-pr-check">Kiểm tra</button>' +
+        "</div>" +
+        '<div class="lab-feedback ' + fbCls + '" aria-live="polite">' + escHtml(fbTxt) + "</div>";
+
+      panel.querySelectorAll("[data-pr-idx]").forEach(function (b) {
+        b.addEventListener("click", function () { privState.idx = parseInt(this.getAttribute("data-pr-idx"), 10); privState.guess = ""; privState.checked = false; renderPrivacyEthicsTab(panel); });
+      });
+      panel.querySelectorAll("[data-pr-g]").forEach(function (b) {
+        b.addEventListener("click", function () { privState.guess = this.getAttribute("data-pr-g"); privState.checked = false; renderPrivacyEthicsTab(panel); });
+      });
+      panel.querySelector("#lab-pr-check").addEventListener("click", function () { privState.checked = true; renderPrivacyEthicsTab(panel); });
+    }
+
+    /* ---- BÀI 4.6: PII REDACTOR BEFORE AI ---- */
+    var piiItems = [
+      { id: "name", label: "Họ tên: Nguyễn Văn An", redacted: "[NHÂN_VIÊN_01]", sensitive: true },
+      { id: "cccd", label: "CCCD: 079204001234", redacted: "[ĐÃ_ẨN_CCCD]", sensitive: true },
+      { id: "phone", label: "SĐT: 0912-345-678", redacted: "[ĐÃ_ẨN_SĐT]", sensitive: true },
+      { id: "apikey", label: "API Key: sk-live-98a7f2...", redacted: "[ĐÃ_XÓA_SECRET]", sensitive: true },
+      { id: "dept", label: "Phòng ban: Kỹ thuật dữ liệu", redacted: "Phòng ban: Kỹ thuật dữ liệu", sensitive: false },
+      { id: "task", label: "Yêu cầu: Viết email mời họp dự án", redacted: "Yêu cầu: Viết email mời họp dự án", sensitive: false }
+    ];
+    var piiState = { hidden: {}, checked: false };
+
+    function renderPiiRedactorTab(panel) {
+      var preview = piiItems.map(function (it) {
+        return piiState.hidden[it.id] ? it.redacted : it.label;
+      }).join(" | ");
+
+      var missed = piiItems.filter(function (it) { return it.sensitive && !piiState.hidden[it.id]; });
+      var overHidden = piiItems.filter(function (it) { return !it.sensitive && piiState.hidden[it.id]; });
+
+      var fbCls = "is-info";
+      var fbTxt = "Bấm vào các trường chứa dữ liệu nhạy cảm (PII / Bí mật) để ẩn danh hóa trước khi gửi câu lệnh (Prompt) cho AI công cộng.";
+      if (piiState.checked) {
+        if (missed.length === 0 && overHidden.length === 0) {
+          fbCls = "is-ok";
+          fbTxt = "XUẤT SẮC! Bạn đã ẩn danh 100% thông tin định danh (PII) và khóa bí mật, đồng thời giữ lại đủ ngữ cảnh công việc để AI hỗ trợ hiệu quả!";
+          notifyComplete(ctx, "ch4-06-pii-redact", "pii-redactor");
+        } else if (missed.length > 0) {
+          fbCls = "is-error";
+          fbTxt = "CÒN RÒ RỈ DỮ LIỆU! Vẫn còn " + missed.length + " trường nhạy cảm chưa được ẩn (Họ tên, CCCD, SĐT, API Key).";
+        } else {
+          fbCls = "is-warn";
+          fbTxt = "Đã chặn được rò rỉ, nhưng bạn ẩn nhầm thông tin ngữ cảnh không nhạy cảm (Phòng ban / Yêu cầu công việc) khiến AI khó hiểu nhiệm vụ.";
+        }
+      }
+
+      panel.innerHTML =
+        '<div class="lab-section">' +
+          '<div class="lab-label">1. Chọn các thành phần cần Ẩn danh hóa (Redact) trong Prompt:</div>' +
+          '<div class="lab-controls">' +
+            piiItems.map(function (it) {
+              var isH = !!piiState.hidden[it.id];
+              return '<button type="button" class="lab-btn lab-btn--sm' + (isH ? " is-active" : " lab-btn--ghost") + '" data-pii="' + it.id + '">' + (isH ? "Đã ẩn: " : "") + escHtml(it.label) + "</button>";
+            }).join("") +
+          "</div>" +
+          '<div class="lab-case-card">' +
+            '<div class="lab-label">Prompt sẽ gửi tới AI công cộng:</div>' +
+            '<p><code class="lab-code">' + escHtml(preview) + "</code></p>" +
+          "</div>" +
+          '<div class="lab-actions">' +
+            '<button type="button" class="lab-btn lab-btn--primary" id="lab-pii-check">Kiểm tra An toàn Prompt</button>' +
+            '<button type="button" class="lab-btn lab-btn--secondary" id="lab-pii-reset">Đặt lại</button>' +
+          "</div>" +
+        "</div>" +
+        '<div class="lab-feedback ' + fbCls + '" aria-live="polite">' + escHtml(fbTxt) + "</div>";
+
+      panel.querySelectorAll("[data-pii]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var id = this.getAttribute("data-pii");
+          piiState.hidden[id] = !piiState.hidden[id];
+          piiState.checked = false;
+          renderPiiRedactorTab(panel);
+        });
+      });
+      panel.querySelector("#lab-pii-check").addEventListener("click", function () { piiState.checked = true; renderPiiRedactorTab(panel); });
+      panel.querySelector("#lab-pii-reset").addEventListener("click", function () { piiState.hidden = {}; piiState.checked = false; renderPiiRedactorTab(panel); });
+    }
+
+    /* ---- COMBINED CRYPTO TAB (FOR CHAPTER-LEVEL FALLBACK) ---- */
+    function renderCryptoTab(panel) {
+      panel.innerHTML = '<div id="lab-ch4-sha-slot"></div><div id="lab-ch4-pw-slot"></div>';
+      renderSha256OnlyTab(panel.querySelector("#lab-ch4-sha-slot"));
+      renderPasswordLabTab(panel.querySelector("#lab-ch4-pw-slot"));
     }
 
     return createLabShell(container, {
       chapterId: "ch4",
       mode: ctx.mode,
-      eyebrow: copy.eyebrow,
-      title: copy.title,
-      subtitle: copy.subtitle,
-      activeTabId: defaultTab,
-      tabs: [
-        { id: "phishing", label: "Soi URL & Email Lừa Đảo" },
-        { id: "crypto", label: "Hàm Băm SHA-256 & Mật khẩu" },
-        { id: "rov-ai", label: "Phòng Lab Dữ liệu & AI" }
-      ],
+      eyebrow: activeMeta.eyebrow,
+      title: activeMeta.title,
+      subtitle: activeMeta.subtitle,
+      activeTabId: activeMeta.defaultTab,
+      tabs: activeMeta.tabs,
       onTabChange: function (tabId, panel) {
-        if (tabId === "crypto") renderCryptoTab(panel);
+        if (tabId === "cia-triage") renderCiaTriageTab(panel);
+        else if (tabId === "malware-lab") renderMalwareLabTab(panel);
+        else if (tabId === "phishing") renderPhishingTab(panel);
+        else if (tabId === "social-eng") renderSocialEngTab(panel);
+        else if (tabId === "password-lab") renderPasswordLabTab(panel);
+        else if (tabId === "mfa-lab") renderMfaLabTab(panel);
+        else if (tabId === "sha256") renderSha256OnlyTab(panel);
+        else if (tabId === "vpn-firewall") renderVpnFirewallTab(panel);
+        else if (tabId === "backup-321") renderBackup321Tab(panel);
+        else if (tabId === "privacy-ethics") renderPrivacyEthicsTab(panel);
+        else if (tabId === "pii-redactor") renderPiiRedactorTab(panel);
+        else if (tabId === "crypto") renderCryptoTab(panel);
         else if (tabId === "rov-ai") renderRovAiTab(panel, ctx, rovState);
         else renderPhishingTab(panel);
       }
