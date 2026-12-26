@@ -4192,11 +4192,82 @@
 
   function mountChapter5Lab(container, ctx) {
     var isOcean = ctx.mode === "ocean";
-    var lid = String(ctx.lessonId || "").toLowerCase();
-    var defaultTab = "binary-search";
-    if (lid === "ch5-04") defaultTab = "parsons";
-    else if (lid === "ch5-06") defaultTab = "edge-chamber";
-    else if (lid === "ch5-07" || lid.indexOf("rov-ai") !== -1) defaultTab = "rov-ai";
+    var lid = String(ctx.lessonId || "").toLowerCase().trim();
+
+    var lessonMeta5 = {
+      "ch5-01": {
+        eyebrow: isOcean ? "Thực hành tương tác ngay • Chặng 5 · Bài 5.1" : "Thực hành tương tác ngay • Chương 5 · Bài 5.1",
+        title: isOcean
+          ? "Trạm Phân Rã Bài Toán IPO & 4 Trụ Cột Tư Duy Máy Tính"
+          : "Phân Rã Bài Toán IPO & 4 Trụ Cột Tư Duy Máy Tính",
+        subtitle: "Xác định đúng Đầu vào – Xử lý – Đầu ra (IPO) và nhận diện 4 trụ cột tư duy máy tính trong các bài toán thực tế.",
+        defaultTab: "ipo-decomp",
+        tabs: [
+          { id: "ipo-decomp", label: "Phân rã IPO (Input–Process–Output)" },
+          { id: "ct-pillars", label: "4 Trụ cột Tư duy Máy tính" }
+        ]
+      },
+      "ch5-02": {
+        eyebrow: isOcean ? "Thực hành tương tác ngay • Chặng 5 · Bài 5.2" : "Thực hành tương tác ngay • Chương 5 · Bài 5.2",
+        title: isOcean
+          ? "Bản Đồ Lưu Đồ Thuật Toán & Đọc Hiểu Giả Mã"
+          : "Nhận Diện Ký Hiệu Lưu Đồ & Dự Đoán Kết Quả Giả Mã",
+        subtitle: "Luyện ghép đúng 4 khối hình chuẩn của lưu đồ (Flowchart) và chạy tay dự đoán đầu ra của các đoạn giả mã kinh điển.",
+        defaultTab: "flowchart-sym",
+        tabs: [
+          { id: "flowchart-sym", label: "Ký hiệu Lưu đồ (Flowchart)" },
+          { id: "pseudo-trace", label: "Dự đoán Giả mã (Pseudocode)" }
+        ]
+      },
+      "ch5-03": {
+        eyebrow: isOcean ? "Thực hành tương tác ngay • Chặng 5 · Bài 5.3" : "Thực hành tương tác ngay • Chương 5 · Bài 5.3",
+        title: isOcean
+          ? "Xưởng Kiểu Dữ Liệu & Bộ Điều Phối Rẽ Nhánh if/elif/else"
+          : "Kiểu Dữ Liệu, Biểu Thức Logic & Mô Phỏng Rẽ Nhánh",
+        subtitle: "Phân biệt int, float, str, bool (đặc biệt phép chia / và //) và kéo thanh trượt quan sát luồng thực thi if / elif / else.",
+        defaultTab: "datatype-lab",
+        tabs: [
+          { id: "datatype-lab", label: "Kiểu dữ liệu & Logic" },
+          { id: "branch-sim", label: "Mô phỏng if / elif / else" }
+        ]
+      },
+      "ch5-04": {
+        eyebrow: isOcean ? "Thực hành tương tác ngay • Chặng 5 · Bài 5.4" : "Thực hành tương tác ngay • Chương 5 · Bài 5.4",
+        title: isOcean
+          ? "Bảng Theo Dõi Vòng Lặp & Ghép Khối Thuật Toán 2D"
+          : "Bảng Trace Table Vòng Lặp & Ghép Khối 2D (Thứ Tự – Thụt Lề)",
+        subtitle: "Chạy từng bước vòng lặp for/while với bảng theo dõi biến và tự tay lắp ghép cấu trúc vòng lặp 2D đúng thụt lề.",
+        defaultTab: "loop-trace",
+        tabs: [
+          { id: "loop-trace", label: "Bảng theo dõi Vòng lặp (Trace)" },
+          { id: "parsons", label: "Ghép Khối 2D (Thứ tự & Thụt lề)" }
+        ]
+      },
+      "ch5-05": {
+        eyebrow: isOcean ? "Thực hành tương tác ngay • Chặng 5 · Bài 5.5" : "Thực hành tương tác ngay • Chương 5 · Bài 5.5",
+        title: isOcean
+          ? "Quét Sonar Tìm Kiếm Nhị Phân & Sắp Xếp Nổi Bọt"
+          : "Phòng Lab Tìm Kiếm Nhị Phân & Sắp Xếp Nổi Bọt (Bubble Sort)",
+        subtitle: "Trải nghiệm chia đôi O(log n) với ngân sách 5/7 lượt quét và quan sát từng bước hoán đổi của thuật toán Bubble Sort.",
+        defaultTab: "binary-search",
+        tabs: [
+          { id: "binary-search", label: "Quét Sonar & Tìm Kiếm Nhị Phân" },
+          { id: "sort-sim", label: "Mô phỏng Sắp xếp Nổi bọt" }
+        ]
+      },
+      "ch5-06": {
+        eyebrow: isOcean ? "Thực hành tương tác ngay • Chặng 5 · Bài 5.6" : "Thực hành tương tác ngay • Chương 5 · Bài 5.6",
+        title: isOcean
+          ? "Buồng Kiểm Thử Biên, Tràn Số int32 & Phân Loại Lỗi"
+          : "Buồng Kiểm Thử Biên, Độ Phức Tạp & Gỡ Lỗi Thuật Toán",
+        subtitle: "Phá vỡ các bẫy biên (mảng lệch, tràn int32, đánh đổi O(n) vs O(log n)) và chẩn đoán nhanh lỗi Syntax, Runtime, Logic.",
+        defaultTab: "edge-chamber",
+        tabs: [
+          { id: "edge-chamber", label: "Buồng kiểm thử biên" },
+          { id: "bug-triage", label: "Phân loại Lỗi (Syntax / Runtime / Logic)" }
+        ]
+      }
+    };
 
     var copy = isOcean ? {
       eyebrow: "Thực hành tương tác ngay • Chặng 5",
@@ -4225,6 +4296,20 @@
       fnHeader: "def tim_kiem_nhi_phan(arr, target):",
       arrVar: "arr"
     };
+
+    var fallbackMeta5 = {
+      eyebrow: copy.eyebrow,
+      title: copy.title,
+      subtitle: copy.subtitle,
+      defaultTab: (lid === "ch5-07" || lid.indexOf("rov-ai") !== -1) ? "rov-ai" : "binary-search",
+      tabs: [
+        { id: "binary-search", label: "Quét Sonar & Tìm Kiếm Nhị Phân" },
+        { id: "parsons", label: "Ghép Khối 2D (Thứ tự & Thụt lề)" },
+        { id: "edge-chamber", label: "Buồng kiểm thử biên" },
+        { id: "rov-ai", label: "Phòng Lab Dữ liệu & AI" }
+      ]
+    };
+    var activeMeta5 = lessonMeta5[lid] || fallbackMeta5;
 
     var rovState = createRovAiState();
 
@@ -4914,21 +4999,356 @@
       });
     }
 
+    /* ---- BÀI 5.1: IPO DECOMPOSITION & 4 CT PILLARS ---- */
+    var ipoCases = [
+      { id: "gpa", title: "Bài toán 1: Xếp loại học lực sinh viên", item: "Điểm chuyên cần, giữa kỳ, cuối kỳ của sinh viên", ans: "I", explain: "Các điểm thành phần ban đầu là Đầu vào (Input) cần cung cấp cho chương trình." },
+      { id: "calc", title: "Bài toán 2: Tính tiền điện bậc thang", item: "Áp dụng công thức nhân số kWh theo từng mức giá bậc 1 → bậc 6 rồi cộng tổng", ans: "P", explain: "Các phép tính và quy tắc biến đổi dữ liệu thuộc bước Xử lý (Process)." },
+      { id: "out", title: "Bài toán 3: Hệ thống cảnh báo thời tiết", item: "Hiển thị thông báo 'Cảnh báo mưa lớn' kèm biểu đồ lượng mưa trên màn hình", ans: "O", explain: "Kết quả cuối cùng trả ra cho người dùng là Đầu ra (Output)." }
+    ];
+    var ipoState = { idx: 0, guess: "", checked: false, solved: {} };
+    function renderIpoDecompTab(panel) {
+      var c = ipoCases[ipoState.idx];
+      var fbCls = "is-info", fbTxt = "Phân loại thành phần dưới đây thuộc Input (Đầu vào), Process (Xử lý) hay Output (Đầu ra).";
+      if (ipoState.checked) {
+        if (!ipoState.guess) { fbCls = "is-warn"; fbTxt = "Hãy chọn I, P hoặc O trước khi kiểm tra."; }
+        else if (ipoState.guess === c.ans) {
+          ipoState.solved[c.id] = true; fbCls = "is-ok"; fbTxt = "Chính xác! " + c.explain;
+          notifyComplete(ctx, "ch5-01-ipo-" + c.id, "ipo-decomp");
+        } else { fbCls = "is-error"; fbTxt = "Chưa đúng! Gợi ý: Input = dữ liệu ban đầu, Process = tính toán/biến đổi, Output = kết quả hiển thị."; }
+      }
+      panel.innerHTML =
+        '<div class="lab-controls">' +
+          ipoCases.map(function (it, idx) {
+            return '<button type="button" class="lab-btn lab-btn--sm' + (idx === ipoState.idx ? " is-active" : "") + '" data-ipo-i="' + idx + '">Bài toán ' + (idx + 1) + (ipoState.solved[it.id] ? " (Đạt)" : "") + "</button>";
+          }).join("") +
+        "</div>" +
+        '<div class="lab-case-card"><div class="lab-label">' + escHtml(c.title) + " (" + Object.keys(ipoState.solved).length + "/" + ipoCases.length + " hoàn thành)</div><p><strong>Thành phần:</strong> " + escHtml(c.item) + "</p></div>" +
+        '<div class="lab-controls">' +
+          '<button type="button" class="lab-btn' + (ipoState.guess === "I" ? " is-active" : " lab-btn--ghost") + '" data-ipo-g="I">Input (Đầu vào)</button>' +
+          '<button type="button" class="lab-btn' + (ipoState.guess === "P" ? " is-active" : " lab-btn--ghost") + '" data-ipo-g="P">Process (Xử lý)</button>' +
+          '<button type="button" class="lab-btn' + (ipoState.guess === "O" ? " is-active" : " lab-btn--ghost") + '" data-ipo-g="O">Output (Đầu ra)</button>' +
+          '<button type="button" class="lab-btn lab-btn--primary" id="lab-ipo-check">Kiểm tra</button>' +
+        "</div>" +
+        '<div class="lab-feedback ' + fbCls + '" aria-live="polite">' + escHtml(fbTxt) + "</div>";
+      panel.querySelectorAll("[data-ipo-i]").forEach(function (b) { b.addEventListener("click", function () { ipoState.idx = parseInt(this.getAttribute("data-ipo-i"), 10); ipoState.guess = ""; ipoState.checked = false; renderIpoDecompTab(panel); }); });
+      panel.querySelectorAll("[data-ipo-g]").forEach(function (b) { b.addEventListener("click", function () { ipoState.guess = this.getAttribute("data-ipo-g"); ipoState.checked = false; renderIpoDecompTab(panel); }); });
+      panel.querySelector("#lab-ipo-check").addEventListener("click", function () { ipoState.checked = true; renderIpoDecompTab(panel); });
+    }
+
+    var ctCases = [
+      { id: "decomp", desc: "Chia dự án 'Xây dựng web quản lý thư viện' thành 4 mô-đun nhỏ: Đăng nhập, Tra cứu sách, Mượn/Trả, Thống kê.", ans: "decomp", explain: "Phân rã (Decomposition): chia bài toán lớn thành các bài toán con độc lập dễ giải quyết." },
+      { id: "pattern", desc: "Nhận thấy cả hóa đơn tiền điện, tiền nước và cước vận chuyển đều tính theo cùng quy luật 'bậc thang lũy tiến'.", ans: "pattern", explain: "Nhận dạng mẫu (Pattern Recognition): phát hiện điểm chung/quy luật lặp lại để tái sử dụng lời giải." },
+      { id: "abstract", desc: "Khi vẽ bản đồ tuyến xe buýt, chỉ giữ lại tên trạm và đường nối, bỏ qua hình dáng tòa nhà và màu sắc cây cối.", ans: "abstract", explain: "Trừu tượng hóa (Abstraction): lọc bỏ chi tiết thừa, chỉ giữ lại thông tin cốt lõi của bài toán." },
+      { id: "algo", desc: "Viết ra từng bước tuần tự, hữu hạn và rõ ràng để pha một tách trà hoặc tìm điểm cao nhất trong danh sách.", ans: "algo", explain: "Thiết kế thuật toán (Algorithm Design): xây dựng chuỗi bước thực thi chính xác để máy tính chạy được." }
+    ];
+    var ctState = { idx: 0, guess: "", checked: false, solved: {} };
+    function renderCtPillarsTab(panel) {
+      var c = ctCases[ctState.idx];
+      var fbCls = "is-info", fbTxt = "Chọn đúng trụ cột Tư duy Máy tính đang được áp dụng trong tình huống.";
+      if (ctState.checked) {
+        if (!ctState.guess) { fbCls = "is-warn"; fbTxt = "Hãy chọn một trụ cột trước khi kiểm tra."; }
+        else if (ctState.guess === c.ans) {
+          ctState.solved[c.id] = true; fbCls = "is-ok"; fbTxt = "Chính xác! " + c.explain;
+          notifyComplete(ctx, "ch5-01-ct-" + c.id, "ct-pillars");
+        } else { fbCls = "is-error"; fbTxt = "Chưa chính xác! Hãy đọc kỹ từ khóa: chia nhỏ (Phân rã), điểm chung (Mẫu), lọc bỏ thừa (Trừu tượng), chuỗi bước (Thuật toán)."; }
+      }
+      panel.innerHTML =
+        '<div class="lab-controls">' +
+          ctCases.map(function (it, idx) {
+            return '<button type="button" class="lab-btn lab-btn--sm' + (idx === ctState.idx ? " is-active" : "") + '" data-ct-i="' + idx + '">Tình huống ' + (idx + 1) + (ctState.solved[it.id] ? " (Đạt)" : "") + "</button>";
+          }).join("") +
+        "</div>" +
+        '<div class="lab-case-card"><div class="lab-label">Tình huống ' + (ctState.idx + 1) + " (" + Object.keys(ctState.solved).length + "/" + ctCases.length + " hoàn thành)</div><p>" + escHtml(c.desc) + "</p></div>" +
+        '<div class="lab-controls">' +
+          '<button type="button" class="lab-btn' + (ctState.guess === "decomp" ? " is-active" : " lab-btn--ghost") + '" data-ct-g="decomp">Phân rã</button>' +
+          '<button type="button" class="lab-btn' + (ctState.guess === "pattern" ? " is-active" : " lab-btn--ghost") + '" data-ct-g="pattern">Nhận dạng mẫu</button>' +
+          '<button type="button" class="lab-btn' + (ctState.guess === "abstract" ? " is-active" : " lab-btn--ghost") + '" data-ct-g="abstract">Trừu tượng hóa</button>' +
+          '<button type="button" class="lab-btn' + (ctState.guess === "algo" ? " is-active" : " lab-btn--ghost") + '" data-ct-g="algo">Thiết kế thuật toán</button>' +
+          '<button type="button" class="lab-btn lab-btn--primary" id="lab-ct-check">Kiểm tra</button>' +
+        "</div>" +
+        '<div class="lab-feedback ' + fbCls + '" aria-live="polite">' + escHtml(fbTxt) + "</div>";
+      panel.querySelectorAll("[data-ct-i]").forEach(function (b) { b.addEventListener("click", function () { ctState.idx = parseInt(this.getAttribute("data-ct-i"), 10); ctState.guess = ""; ctState.checked = false; renderCtPillarsTab(panel); }); });
+      panel.querySelectorAll("[data-ct-g]").forEach(function (b) { b.addEventListener("click", function () { ctState.guess = this.getAttribute("data-ct-g"); ctState.checked = false; renderCtPillarsTab(panel); }); });
+      panel.querySelector("#lab-ct-check").addEventListener("click", function () { ctState.checked = true; renderCtPillarsTab(panel); });
+    }
+
+    /* ---- BÀI 5.2: FLOWCHART SYMBOLS & PSEUDOCODE TRACE ---- */
+    var fcCases = [
+      { id: "oval", step: "BẮT ĐẦU / KẾT THÚC thuật toán", ans: "oval", explain: "Hình Oval (Elip) dùng để đánh dấu điểm Bắt đầu (Start) và Kết thúc (End) của lưu đồ." },
+      { id: "para", step: "NHẬP điểm số n từ bàn phím / IN kết quả ra màn hình", ans: "para", explain: "Hình Bình hành (Parallelogram) biểu diễn thao tác Nhập / Xuất dữ liệu (Input / Output)." },
+      { id: "rect", step: "Gán giá trị: tong = tong + i", ans: "rect", explain: "Hình Chữ nhật (Rectangle) biểu diễn thao tác xử lý, tính toán hoặc gán giá trị biến." },
+      { id: "diam", step: "Kiểm tra điều kiện: diem >= 5.0 ? (Đúng / Sai)", ans: "diam", explain: "Hình Thoi (Diamond) biểu diễn điểm quyết định / rẽ nhánh có 2 nhánh Đúng (Yes) và Sai (No)." }
+    ];
+    var fcState = { idx: 0, guess: "", checked: false, solved: {} };
+    function renderFlowchartSymTab(panel) {
+      var c = fcCases[fcState.idx];
+      var fbCls = "is-info", fbTxt = "Chọn đúng ký hiệu hình học chuẩn của lưu đồ (Flowchart) cho bước thao tác dưới đây.";
+      if (fcState.checked) {
+        if (!fcState.guess) { fbCls = "is-warn"; fbTxt = "Hãy chọn một hình khối trước khi kiểm tra."; }
+        else if (fcState.guess === c.ans) {
+          fcState.solved[c.id] = true; fbCls = "is-ok"; fbTxt = "Chính xác! " + c.explain;
+          notifyComplete(ctx, "ch5-02-fc-" + c.id, "flowchart-sym");
+        } else { fbCls = "is-error"; fbTxt = "Chưa đúng! Hãy nhớ: Oval = Bắt đầu/Kết thúc, Bình hành = Nhập/Xuất, Chữ nhật = Xử lý, Hình thoi = Điều kiện."; }
+      }
+      panel.innerHTML =
+        '<div class="lab-controls">' +
+          fcCases.map(function (it, idx) {
+            return '<button type="button" class="lab-btn lab-btn--sm' + (idx === fcState.idx ? " is-active" : "") + '" data-fc-i="' + idx + '">Bước ' + (idx + 1) + (fcState.solved[it.id] ? " (Đạt)" : "") + "</button>";
+          }).join("") +
+        "</div>" +
+        '<div class="lab-case-card"><div class="lab-label">Thao tác cần vẽ (' + Object.keys(fcState.solved).length + "/" + fcCases.length + " hoàn thành)</div><p><code class=\"lab-code\">" + escHtml(c.step) + "</code></p></div>" +
+        '<div class="lab-controls">' +
+          '<button type="button" class="lab-btn' + (fcState.guess === "oval" ? " is-active" : " lab-btn--ghost") + '" data-fc-g="oval">Hình Oval (Elip)</button>' +
+          '<button type="button" class="lab-btn' + (fcState.guess === "para" ? " is-active" : " lab-btn--ghost") + '" data-fc-g="para">Hình Bình hành</button>' +
+          '<button type="button" class="lab-btn' + (fcState.guess === "rect" ? " is-active" : " lab-btn--ghost") + '" data-fc-g="rect">Hình Chữ nhật</button>' +
+          '<button type="button" class="lab-btn' + (fcState.guess === "diam" ? " is-active" : " lab-btn--ghost") + '" data-fc-g="diam">Hình Thoi</button>' +
+          '<button type="button" class="lab-btn lab-btn--primary" id="lab-fc-check">Kiểm tra</button>' +
+        "</div>" +
+        '<div class="lab-feedback ' + fbCls + '" aria-live="polite">' + escHtml(fbTxt) + "</div>";
+      panel.querySelectorAll("[data-fc-i]").forEach(function (b) { b.addEventListener("click", function () { fcState.idx = parseInt(this.getAttribute("data-fc-i"), 10); fcState.guess = ""; fcState.checked = false; renderFlowchartSymTab(panel); }); });
+      panel.querySelectorAll("[data-fc-g]").forEach(function (b) { b.addEventListener("click", function () { fcState.guess = this.getAttribute("data-fc-g"); fcState.checked = false; renderFlowchartSymTab(panel); }); });
+      panel.querySelector("#lab-fc-check").addEventListener("click", function () { fcState.checked = true; renderFlowchartSymTab(panel); });
+    }
+
+    var psCases = [
+      { id: "swap", code: "a ← 5; b ← 9; temp ← a; a ← b; b ← temp; XUẤT (a, b)", choices: ["(9, 5)", "(5, 9)", "(5, 5)"], ans: "(9, 5)", explain: "Biến trung gian temp giữ giá trị 5 của a trước khi a bị ghi đè thành 9, sau đó gán 5 vào b → (9, 5)." },
+      { id: "even", code: "n ← 14; NẾU n mod 2 == 0 THÌ XUẤT 'Chẵn' NGƯỢC LẠI XUẤT 'Lẻ'", choices: ["Chẵn", "Lẻ", "0"], ans: "Chẵn", explain: "14 chia lấy dư (mod) cho 2 bằng 0 → điều kiện Đúng → xuất 'Chẵn'." },
+      { id: "max2", code: "x ← 7; y ← 12; m ← x; NẾU y > m THÌ m ← y; XUẤT m", choices: ["12", "7", "19"], ans: "12", explain: "Ban đầu m = 7, vì 12 > 7 nên m được cập nhật thành 12." }
+    ];
+    var psState = { idx: 0, guess: "", checked: false, solved: {} };
+    function renderPseudoTraceTab(panel) {
+      var c = psCases[psState.idx];
+      var fbCls = "is-info", fbTxt = "Chạy tay đoạn giả mã và chọn kết quả xuất ra chính xác.";
+      if (psState.checked) {
+        if (!psState.guess) { fbCls = "is-warn"; fbTxt = "Hãy chọn một kết quả trước khi kiểm tra."; }
+        else if (psState.guess === c.ans) {
+          psState.solved[c.id] = true; fbCls = "is-ok"; fbTxt = "Chính xác! " + c.explain;
+          notifyComplete(ctx, "ch5-02-ps-" + c.id, "pseudo-trace");
+        } else { fbCls = "is-error"; fbTxt = "Chưa đúng! Hãy theo dõi giá trị từng biến sau mỗi lệnh gán (←)."; }
+      }
+      panel.innerHTML =
+        '<div class="lab-controls">' +
+          psCases.map(function (it, idx) {
+            return '<button type="button" class="lab-btn lab-btn--sm' + (idx === psState.idx ? " is-active" : "") + '" data-ps-i="' + idx + '">Đoạn ' + (idx + 1) + (psState.solved[it.id] ? " (Đạt)" : "") + "</button>";
+          }).join("") +
+        "</div>" +
+        '<div class="lab-case-card"><div class="lab-label">Giả mã (' + Object.keys(psState.solved).length + "/" + psCases.length + " hoàn thành)</div><p><code class=\"lab-code\">" + escHtml(c.code) + "</code></p></div>" +
+        '<div class="lab-controls">' +
+          c.choices.map(function (ch) {
+            return '<button type="button" class="lab-btn' + (psState.guess === ch ? " is-active" : " lab-btn--ghost") + '" data-ps-g="' + escHtml(ch) + '">' + escHtml(ch) + "</button>";
+          }).join("") +
+          '<button type="button" class="lab-btn lab-btn--primary" id="lab-ps-check">Kiểm tra</button>' +
+        "</div>" +
+        '<div class="lab-feedback ' + fbCls + '" aria-live="polite">' + escHtml(fbTxt) + "</div>";
+      panel.querySelectorAll("[data-ps-i]").forEach(function (b) { b.addEventListener("click", function () { psState.idx = parseInt(this.getAttribute("data-ps-i"), 10); psState.guess = ""; psState.checked = false; renderPseudoTraceTab(panel); }); });
+      panel.querySelectorAll("[data-ps-g]").forEach(function (b) { b.addEventListener("click", function () { psState.guess = this.getAttribute("data-ps-g"); psState.checked = false; renderPseudoTraceTab(panel); }); });
+      panel.querySelector("#lab-ps-check").addEventListener("click", function () { psState.checked = true; renderPseudoTraceTab(panel); });
+    }
+
+    /* ---- BÀI 5.3: DATA TYPES & BRANCH SIMULATOR ---- */
+    var dtCases = [
+      { id: "str", expr: '"2026"', ans: "str", explain: 'Mọi ký tự đặt trong dấu ngoặc kép "..." hoặc nháy đơn đều thuộc kiểu chuỗi (str), không thể cộng trực tiếp với số nguyên.' },
+      { id: "floordiv", expr: "15 // 4", ans: "int", explain: "Phép chia lấy phần nguyên (//) trả về 3 thuộc kiểu số nguyên (int)." },
+      { id: "truediv", expr: "15 / 4", ans: "float", explain: "Trong Python, phép chia thường (/) luôn trả về số thực (float) là 3.75." },
+      { id: "bool", expr: "(8 >= 5) and (3 > 10)", ans: "bool", explain: "Biểu thức so sánh kết hợp toán tử logic 'and' trả về False — thuộc kiểu luận lý (bool)." }
+    ];
+    var dtState = { idx: 0, guess: "", checked: false, solved: {} };
+    function renderDatatypeLabTab(panel) {
+      var c = dtCases[dtState.idx];
+      var fbCls = "is-info", fbTxt = "Xác định kiểu dữ liệu kết quả của biểu thức Python dưới đây.";
+      if (dtState.checked) {
+        if (!dtState.guess) { fbCls = "is-warn"; fbTxt = "Hãy chọn một kiểu dữ liệu trước khi kiểm tra."; }
+        else if (dtState.guess === c.ans) {
+          dtState.solved[c.id] = true; fbCls = "is-ok"; fbTxt = "Chính xác! " + c.explain;
+          notifyComplete(ctx, "ch5-03-dt-" + c.id, "datatype-lab");
+        } else { fbCls = "is-error"; fbTxt = "Chưa đúng! Chú ý sự khác biệt giữa dấu ngoặc kép (str), // (int), / (float) và phép so sánh (bool)."; }
+      }
+      panel.innerHTML =
+        '<div class="lab-controls">' +
+          dtCases.map(function (it, idx) {
+            return '<button type="button" class="lab-btn lab-btn--sm' + (idx === dtState.idx ? " is-active" : "") + '" data-dt-i="' + idx + '">Biểu thức ' + (idx + 1) + (dtState.solved[it.id] ? " (Đạt)" : "") + "</button>";
+          }).join("") +
+        "</div>" +
+        '<div class="lab-case-card"><div class="lab-label">Biểu thức (' + Object.keys(dtState.solved).length + "/" + dtCases.length + " hoàn thành)</div><p><code class=\"lab-code\">" + escHtml(c.expr) + "</code></p></div>" +
+        '<div class="lab-controls">' +
+          ["int", "float", "str", "bool"].map(function (t) {
+            return '<button type="button" class="lab-btn' + (dtState.guess === t ? " is-active" : " lab-btn--ghost") + '" data-dt-g="' + t + '">' + t + "</button>";
+          }).join("") +
+          '<button type="button" class="lab-btn lab-btn--primary" id="lab-dt-check">Kiểm tra</button>' +
+        "</div>" +
+        '<div class="lab-feedback ' + fbCls + '" aria-live="polite">' + escHtml(fbTxt) + "</div>";
+      panel.querySelectorAll("[data-dt-i]").forEach(function (b) { b.addEventListener("click", function () { dtState.idx = parseInt(this.getAttribute("data-dt-i"), 10); dtState.guess = ""; dtState.checked = false; renderDatatypeLabTab(panel); }); });
+      panel.querySelectorAll("[data-dt-g]").forEach(function (b) { b.addEventListener("click", function () { dtState.guess = this.getAttribute("data-dt-g"); dtState.checked = false; renderDatatypeLabTab(panel); }); });
+      panel.querySelector("#lab-dt-check").addEventListener("click", function () { dtState.checked = true; renderDatatypeLabTab(panel); });
+    }
+
+    var brState = { score: 7.5 };
+    function renderBranchSimTab(panel) {
+      var s = brState.score;
+      var branch = s >= 8.5 ? "Giỏi (nhánh if diem >= 8.5)" : (s >= 7.0 ? "Khá (nhánh elif diem >= 7.0)" : (s >= 5.0 ? "Trung bình (nhánh elif diem >= 5.0)" : "Cần cải thiện (nhánh else)"));
+      var cls = s >= 7.0 ? "is-ok" : (s >= 5.0 ? "is-info" : "is-warn");
+      panel.innerHTML =
+        '<div class="lab-section">' +
+          '<div class="lab-label">Kéo thanh trượt điểm số để xem nhánh if / elif / else nào được kích hoạt:</div>' +
+          '<div class="lab-slider-row"><label for="lab-br-s">diem =</label><input id="lab-br-s" type="range" min="0" max="10" step="0.5" value="' + s + '"><span class="lab-code">' + s.toFixed(1) + "</span></div>" +
+          '<div class="lab-case-card"><pre style="margin:0;font-size:13px;line-height:1.6">' +
+            (s >= 8.5 ? "▶ " : "  ") + "if diem >= 8.5:    xep_loai = 'Giỏi'\n" +
+            (s < 8.5 && s >= 7.0 ? "▶ " : "  ") + "elif diem >= 7.0:  xep_loai = 'Khá'\n" +
+            (s < 7.0 && s >= 5.0 ? "▶ " : "  ") + "elif diem >= 5.0:  xep_loai = 'Trung bình'\n" +
+            (s < 5.0 ? "▶ " : "  ") + "else:              xep_loai = 'Cần cải thiện'" +
+          "</pre></div>" +
+          '<div class="lab-feedback ' + cls + '" aria-live="polite">Với diem = ' + s.toFixed(1) + " → Máy tính dừng ở nhánh đầu tiên thỏa mãn: <strong>" + escHtml(branch) + "</strong> (bỏ qua toàn bộ các nhánh bên dưới).</div>" +
+        "</div>";
+      panel.querySelector("#lab-br-s").addEventListener("input", function () {
+        brState.score = parseFloat(this.value);
+        notifyComplete(ctx, "ch5-03-branch", "branch-sim");
+        renderBranchSimTab(panel);
+      });
+    }
+
+    /* ---- BÀI 5.4: LOOP TRACE TABLE ---- */
+    var ltState = { step: 0, maxSteps: 5 };
+    function renderLoopTraceTab(panel) {
+      var rows = [];
+      var tong = 0;
+      for (var k = 1; k <= ltState.step; k++) {
+        tong += k;
+        rows.push("Vòng " + k + ": i = " + k + " | tong = tong + " + k + " → " + tong);
+      }
+      var done = ltState.step >= ltState.maxSteps;
+      if (done) notifyComplete(ctx, "ch5-04-loop-trace", "loop-trace");
+      panel.innerHTML =
+        '<div class="lab-section">' +
+          '<div class="lab-case-card"><div class="lab-label">Đoạn mã đang theo dõi:</div><p><code class="lab-code">tong = 0; for i in range(1, 6): tong = tong + i</code></p></div>' +
+          '<div class="lab-controls">' +
+            '<button type="button" class="lab-btn lab-btn--primary" id="lab-lt-step"' + (done ? " disabled" : "") + ">Chạy 1 vòng lặp (Step)</button>" +
+            '<button type="button" class="lab-btn lab-btn--secondary" id="lab-lt-reset">Đặt lại</button>' +
+          "</div>" +
+          '<div class="lab-stats-row">' +
+            '<div class="lab-stat"><span>Số vòng đã chạy</span><strong>' + ltState.step + " / " + ltState.maxSteps + "</strong></div>" +
+            '<div class="lab-stat"><span>Giá trị biến i</span><strong>' + (ltState.step === 0 ? "Chưa vào vòng" : ltState.step) + "</strong></div>" +
+            '<div class="lab-stat"><span>Giá trị biến tong</span><strong>' + tong + "</strong></div>" +
+          "</div>" +
+          '<div class="lab-feedback ' + (done ? "is-ok" : "is-info") + '" aria-live="polite">' +
+            (done ? "Hoàn tất vòng lặp! range(1, 6) chạy từ 1 đến 5 (không bao gồm 6), tổng cuối cùng = 15." : (rows.length ? rows[rows.length - 1] : "Bấm 'Chạy 1 vòng lặp' để quan sát biến i và tong thay đổi qua từng lượt.")) +
+          "</div>" +
+          (rows.length ? '<ol class="lab-log">' + rows.map(function (r) { return "<li>" + escHtml(r) + "</li>"; }).join("") + "</ol>" : "") +
+        "</div>";
+      panel.querySelector("#lab-lt-step").addEventListener("click", function () { if (ltState.step < ltState.maxSteps) ltState.step++; renderLoopTraceTab(panel); });
+      panel.querySelector("#lab-lt-reset").addEventListener("click", function () { ltState.step = 0; renderLoopTraceTab(panel); });
+    }
+
+    /* ---- BÀI 5.5: BUBBLE SORT SIMULATOR ---- */
+    var sortInit = [42, 17, 65, 23, 9, 51];
+    var sortState = { arr: sortInit.slice(), i: 0, j: 0, swaps: 0, comps: 0, done: false, lastMsg: "Bấm 'So sánh & Hoán đổi 1 bước' để xem phần tử lớn nhất nổi dần về cuối mảng." };
+    function resetSort() {
+      sortState.arr = sortInit.slice(); sortState.i = 0; sortState.j = 0; sortState.swaps = 0; sortState.comps = 0; sortState.done = false;
+      sortState.lastMsg = "Đã đặt lại mảng ban đầu [42, 17, 65, 23, 9, 51].";
+    }
+    function stepSort() {
+      if (sortState.done) return;
+      var n = sortState.arr.length;
+      var a = sortState.arr[sortState.j];
+      var b = sortState.arr[sortState.j + 1];
+      sortState.comps++;
+      if (a > b) {
+        sortState.arr[sortState.j] = b;
+        sortState.arr[sortState.j + 1] = a;
+        sortState.swaps++;
+        sortState.lastMsg = "So sánh " + a + " > " + b + " → HOÁN ĐỔI vị trí #" + sortState.j + " và #" + (sortState.j + 1) + ".";
+      } else {
+        sortState.lastMsg = "So sánh " + a + " <= " + b + " → Giữ nguyên vị trí.";
+      }
+      sortState.j++;
+      if (sortState.j >= n - 1 - sortState.i) {
+        sortState.j = 0;
+        sortState.i++;
+        if (sortState.i >= n - 1) {
+          sortState.done = true;
+          sortState.lastMsg = "Sắp xếp hoàn tất! Mảng đã tăng dần sau " + sortState.comps + " lần so sánh và " + sortState.swaps + " lần hoán đổi.";
+          notifyComplete(ctx, "ch5-05-bubble-sort", "sort-sim");
+        }
+      }
+    }
+    function renderSortSimTab(panel) {
+      var n = sortState.arr.length;
+      var cells = sortState.arr.map(function (v, idx) {
+        var cls = "lab-arr-cell";
+        if (sortState.done || idx >= n - sortState.i) cls += " is-found";
+        else if (idx === sortState.j || idx === sortState.j + 1) cls += " is-mid";
+        return '<div class="' + cls + '"><span class="lab-arr-idx">#' + idx + '</span><strong class="lab-arr-val">' + v + "</strong></div>";
+      }).join("");
+      panel.innerHTML =
+        '<div class="lab-controls">' +
+          '<button type="button" class="lab-btn lab-btn--primary" id="lab-sort-step"' + (sortState.done ? " disabled" : "") + ">So sánh & Hoán đổi 1 bước</button>" +
+          '<button type="button" class="lab-btn lab-btn--secondary" id="lab-sort-reset">Đặt lại</button>' +
+        "</div>" +
+        '<div class="lab-stats-row">' +
+          '<div class="lab-stat"><span>Lượt duyệt (Pass)</span><strong>' + (sortState.i + 1) + " / " + (n - 1) + "</strong></div>" +
+          '<div class="lab-stat"><span>Số lần so sánh</span><strong>' + sortState.comps + "</strong></div>" +
+          '<div class="lab-stat"><span>Số lần hoán đổi</span><strong>' + sortState.swaps + "</strong></div>" +
+        "</div>" +
+        '<div class="lab-arr-strip">' + cells + "</div>" +
+        '<div class="lab-feedback ' + (sortState.done ? "is-ok" : "is-info") + '" aria-live="polite">' + escHtml(sortState.lastMsg) + "</div>";
+      panel.querySelector("#lab-sort-step").addEventListener("click", function () { stepSort(); renderSortSimTab(panel); });
+      panel.querySelector("#lab-sort-reset").addEventListener("click", function () { resetSort(); renderSortSimTab(panel); });
+    }
+
+    /* ---- BÀI 5.6: BUG TRIAGE (SYNTAX / RUNTIME / LOGIC) ---- */
+    var bugCases = [
+      { id: "syn", code: "if diem = 10:\n    print('Tuyệt đối')", ans: "syntax", explain: "Syntax Error (Lỗi cú pháp): Dùng dấu '=' (gán) thay vì '==' (so sánh) trong câu lệnh if nên trình thông dịch báo lỗi ngay trước khi chạy." },
+      { id: "run", code: "tb = tong_diem / so_mon  # khi so_mon = 0", ans: "runtime", explain: "Runtime Error (Lỗi thực thi): Cú pháp hợp lệ nhưng khi chạy gặp phép chia cho 0 (ZeroDivisionError) làm dừng chương trình đột ngột." },
+      { id: "log", code: "tb = a + b / 2  # muốn tính trung bình cộng của a và b", ans: "logic", explain: "Logic Error (Lỗi lô-gic): Chương trình chạy không báo lỗi nhưng ra sai kết quả vì thiếu ngoặc (a + b) / 2." }
+    ];
+    var bugState = { idx: 0, guess: "", checked: false, solved: {} };
+    function renderBugTriageTab(panel) {
+      var c = bugCases[bugState.idx];
+      var fbCls = "is-info", fbTxt = "Đọc đoạn mã Python dưới đây và phân loại đúng nhóm lỗi (Syntax / Runtime / Logic).";
+      if (bugState.checked) {
+        if (!bugState.guess) { fbCls = "is-warn"; fbTxt = "Hãy chọn một nhóm lỗi trước khi kiểm tra."; }
+        else if (bugState.guess === c.ans) {
+          bugState.solved[c.id] = true; fbCls = "is-ok"; fbTxt = "Chính xác! " + c.explain;
+          notifyComplete(ctx, "ch5-06-bug-" + c.id, "bug-triage");
+        } else { fbCls = "is-error"; fbTxt = "Chưa đúng! Gợi ý: Syntax = sai chính tả/quy tắc viết; Runtime = sập khi chạy; Logic = chạy trơn tru nhưng sai đáp án."; }
+      }
+      panel.innerHTML =
+        '<div class="lab-controls">' +
+          bugCases.map(function (it, idx) {
+            return '<button type="button" class="lab-btn lab-btn--sm' + (idx === bugState.idx ? " is-active" : "") + '" data-bg-i="' + idx + '">Lỗi ' + (idx + 1) + (bugState.solved[it.id] ? " (Đạt)" : "") + "</button>";
+          }).join("") +
+        "</div>" +
+        '<div class="lab-case-card"><div class="lab-label">Đoạn mã có lỗi (' + Object.keys(bugState.solved).length + "/" + bugCases.length + " hoàn thành)</div><pre style=\"margin:0;font-size:13px\">" + escHtml(c.code) + "</pre></div>" +
+        '<div class="lab-controls">' +
+          '<button type="button" class="lab-btn' + (bugState.guess === "syntax" ? " is-active" : " lab-btn--ghost") + '" data-bg-g="syntax">Syntax Error (Cú pháp)</button>' +
+          '<button type="button" class="lab-btn' + (bugState.guess === "runtime" ? " is-active" : " lab-btn--ghost") + '" data-bg-g="runtime">Runtime Error (Thực thi)</button>' +
+          '<button type="button" class="lab-btn' + (bugState.guess === "logic" ? " is-active" : " lab-btn--ghost") + '" data-bg-g="logic">Logic Error (Lô-gic)</button>' +
+          '<button type="button" class="lab-btn lab-btn--primary" id="lab-bg-check">Kiểm tra</button>' +
+        "</div>" +
+        '<div class="lab-feedback ' + fbCls + '" aria-live="polite">' + escHtml(fbTxt) + "</div>";
+      panel.querySelectorAll("[data-bg-i]").forEach(function (b) { b.addEventListener("click", function () { bugState.idx = parseInt(this.getAttribute("data-bg-i"), 10); bugState.guess = ""; bugState.checked = false; renderBugTriageTab(panel); }); });
+      panel.querySelectorAll("[data-bg-g]").forEach(function (b) { b.addEventListener("click", function () { bugState.guess = this.getAttribute("data-bg-g"); bugState.checked = false; renderBugTriageTab(panel); }); });
+      panel.querySelector("#lab-bg-check").addEventListener("click", function () { bugState.checked = true; renderBugTriageTab(panel); });
+    }
+
     return createLabShell(container, {
       chapterId: "ch5",
       mode: ctx.mode,
-      eyebrow: copy.eyebrow,
-      title: copy.title,
-      subtitle: copy.subtitle,
-      activeTabId: defaultTab,
-      tabs: [
-        { id: "binary-search", label: "Quét Sonar & Tìm Kiếm Nhị Phân" },
-        { id: "parsons", label: "Ghép Khối 2D (Thứ tự & Thụt lề)" },
-        { id: "edge-chamber", label: "Buồng kiểm thử biên" },
-        { id: "rov-ai", label: "Phòng Lab Dữ liệu & AI" }
-      ],
+      eyebrow: activeMeta5.eyebrow,
+      title: activeMeta5.title,
+      subtitle: activeMeta5.subtitle,
+      activeTabId: activeMeta5.defaultTab,
+      tabs: activeMeta5.tabs,
       onTabChange: function (tabId, panel) {
-        if (tabId === "parsons") renderParsonsTab(panel);
+        if (tabId === "ipo-decomp") renderIpoDecompTab(panel);
+        else if (tabId === "ct-pillars") renderCtPillarsTab(panel);
+        else if (tabId === "flowchart-sym") renderFlowchartSymTab(panel);
+        else if (tabId === "pseudo-trace") renderPseudoTraceTab(panel);
+        else if (tabId === "datatype-lab") renderDatatypeLabTab(panel);
+        else if (tabId === "branch-sim") renderBranchSimTab(panel);
+        else if (tabId === "loop-trace") renderLoopTraceTab(panel);
+        else if (tabId === "sort-sim") renderSortSimTab(panel);
+        else if (tabId === "bug-triage") renderBugTriageTab(panel);
+        else if (tabId === "parsons") renderParsonsTab(panel);
         else if (tabId === "edge-chamber") renderEdgeChamberTab(panel);
         else if (tabId === "rov-ai") renderRovAiTab(panel, ctx, rovState);
         else renderBsTab(panel);
