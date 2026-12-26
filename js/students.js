@@ -44,6 +44,26 @@
     return "student-gpa student-gpa--low";
   }
 
+  function actionIconSvg(name) {
+    if (window.THPIcons && typeof window.THPIcons.svg === "function") {
+      var out = window.THPIcons.svg(name, { size: 17, strokeWidth: 1.75, className: "thp-icon--inherit" });
+      if (out) return out;
+    }
+    return '<svg class="thp-icon thp-icon--inherit" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg>';
+  }
+
+  function resolveWorkActionIcon(student) {
+    var label = String(student.actionLabel || "").toLowerCase();
+    var href = String(student.actionHref || "").toLowerCase();
+    if (label.indexOf("chấm") !== -1) return "check-square";
+    if (label.indexOf("phân tích") !== -1) return "trending-up";
+    if (label.indexOf("tiến độ") !== -1) return "bar-chart";
+    if (label.indexOf("bài nộp") !== -1) return "file-check";
+    if (href.indexOf("analysis") !== -1) return "trending-up";
+    if (href.indexOf("grading") !== -1) return "file-check";
+    return "file-text";
+  }
+
   function initStudentRoster() {
     var tbody = document.getElementById("students-tbody");
     if (!tbody || !window.THPAuth) return;
@@ -355,6 +375,8 @@
         tbody.innerHTML = pageItems.map(function (s) {
           var pct = Math.max(0, Math.min(100, Number(s.progress) || 0));
           var gpaStr = s.gpa && s.gpa > 0 ? Number(s.gpa).toFixed(1) : "—";
+          var workLabel = s.actionLabel || "Xem bài";
+          var workIcon = resolveWorkActionIcon(s);
           return (
             "<tr>" +
               '<td data-label="Mã SV"><span class="mono student-code">' + esc(s.code || "—") + "</span></td>" +
@@ -382,16 +404,22 @@
                 "</div>" +
               "</td>" +
               '<td data-label="Thao tác">' +
-                '<span class="table-actions">' +
-                  '<button type="button" class="table-action-link" data-view-student="' + esc(s.id) + '">Hồ sơ</button>' +
-                  '<span aria-hidden="true">•</span>' +
-                  '<a href="' + esc(s.actionHref || "teacher-grading.html") + '">' + esc(s.actionLabel || "Xem bài") + "</a>" +
+                '<div class="table-actions table-actions--icons">' +
+                  '<button type="button" class="table-action-btn table-action-btn--profile" data-view-student="' + esc(s.id) + '" data-tooltip="Hồ sơ sinh viên" aria-label="Hồ sơ sinh viên ' + esc(s.name) + '">' +
+                    actionIconSvg("user") +
+                  "</button>" +
+                  '<a class="table-action-btn table-action-btn--work" href="' + esc(s.actionHref || "teacher-grading.html") + '" data-tooltip="' + esc(workLabel) + '" aria-label="' + esc(workLabel) + " — " + esc(s.name) + '">' +
+                    actionIconSvg(workIcon) +
+                  "</a>" +
                   (state.classFilter !== "all"
-                    ? '<span aria-hidden="true">•</span><button type="button" class="table-action-link" data-remove-student="' + esc(s.id) + '">Gỡ lớp</button>'
+                    ? '<button type="button" class="table-action-btn table-action-btn--warning" data-remove-student="' + esc(s.id) + '" data-tooltip="Gỡ khỏi lớp" aria-label="Gỡ ' + esc(s.name) + ' khỏi lớp">' +
+                        actionIconSvg("user-minus") +
+                      "</button>"
                     : "") +
-                  '<span aria-hidden="true">•</span>' +
-                  '<button type="button" class="table-action-link table-action-link--danger" data-delete-student="' + esc(s.id) + '">Xóa</button>' +
-                "</span>" +
+                  '<button type="button" class="table-action-btn table-action-btn--danger" data-delete-student="' + esc(s.id) + '" data-tooltip="Xóa sinh viên" aria-label="Xóa sinh viên ' + esc(s.name) + '">' +
+                    actionIconSvg("trash") +
+                  "</button>" +
+                "</div>" +
               "</td>" +
             "</tr>"
           );
