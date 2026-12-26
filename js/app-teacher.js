@@ -1092,7 +1092,6 @@
 
     var filterWrap = document.querySelector(".filter-badges");
     var exportBtn = document.querySelector(".page-head__actions a");
-    var tbody = document.querySelector("#analysis-support-tbody, .table--light tbody");
     var stats = document.querySelectorAll("#analysis-stats-grid .stat-card, .grid--3 .stat-card");
     var clsFilter = "all";
 
@@ -1120,25 +1119,6 @@
         filterWrap.innerHTML = opts.map(function (o) {
           return '<button type="button" class="badge ' + (clsFilter === o.k ? "badge--info" : "badge--neutral") + '" data-an-cls="' + o.k + '">' + o.l + "</button>";
         }).join("");
-      }
-
-      if (tbody) {
-        if (!support.length) {
-          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:24px; color:#64748b;">Không có sinh viên nào dưới mức 6.0 trong lớp này.</td></tr>';
-        } else {
-          tbody.innerHTML = support.map(function (st) {
-            return (
-              "<tr>" +
-                '<td data-label="Sinh viên">' + S.esc(st.name) + ' <span class="mono" style="color:#64748b;">(' + S.esc(st.code) + ")</span></td>" +
-                '<td data-label="Chủ đề yếu">' + S.esc(st.tracking || "Cần ôn tập") + "</td>" +
-                '<td data-label="Điểm TB"><span class="mono" style="color:#be123c; font-weight:700;">' + Number(st.gpa || 0).toFixed(1) + "</span></td>" +
-                '<td data-label="Lớp">' + S.esc(st.unit) + "</td>" +
-                '<td data-label="Đề xuất">Giao bài bổ trợ &amp; nhắc tiến độ</td>' +
-                '<td data-label="Hành động"><a href="teacher-assign-practice.html">Giao bài</a></td>' +
-              "</tr>"
-            );
-          }).join("");
-        }
       }
     }
 
