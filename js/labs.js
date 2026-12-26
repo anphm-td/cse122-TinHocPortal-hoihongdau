@@ -5207,34 +5207,64 @@
     }
 
     /* ---- BÀI 5.4: LOOP TRACE TABLE ---- */
-    var ltState = { step: 0, maxSteps: 5 };
+    var ltState = { mode: "for", step: 0, maxSteps: 5 };
     function renderLoopTraceTab(panel) {
+      var isWhile = ltState.mode === "while";
+      var maxS = isWhile ? 3 : 5;
       var rows = [];
       var tong = 0;
-      for (var k = 1; k <= ltState.step; k++) {
-        tong += k;
-        rows.push("Vòng " + k + ": i = " + k + " | tong = tong + " + k + " → " + tong);
+      var curI = 0;
+      if (!isWhile) {
+        for (var k = 1; k <= ltState.step; k++) {
+          curI = k;
+          tong += k;
+          rows.push("Vòng " + k + ": i = " + k + " | tong = tong + " + k + " → " + tong);
+        }
+      } else {
+        for (var w = 1; w <= ltState.step; w++) {
+          curI = w * 2;
+          if (curI === 6) {
+            rows.push("Vòng " + w + ": n = 6 → gặp lệnh break, thoát vòng lặp ngay lập tức!");
+          } else {
+            tong += curI;
+            rows.push("Vòng " + w + ": n = " + curI + " (< 10) | tong = tong + " + curI + " → " + tong);
+          }
+        }
       }
-      var done = ltState.step >= ltState.maxSteps;
-      if (done) notifyComplete(ctx, "ch5-04-loop-trace", "loop-trace");
+      var done = ltState.step >= maxS;
+      if (done) notifyComplete(ctx, "ch5-04-loop-trace-" + ltState.mode, "loop-trace");
+      var codeTxt = isWhile
+        ? "n = 0; tong = 0; while n < 10: n += 2; if n == 6: break; tong += n"
+        : "tong = 0; for i in range(1, 6): tong = tong + i";
+      var doneMsg = isWhile
+        ? "Đã thoát vòng while bằng break khi n = 6! Tổng chỉ cộng 2 + 4 = 6 (không cộng 6, 8, 10)."
+        : "Hoàn tất vòng lặp! range(1, 6) chạy từ 1 đến 5 (không bao gồm 6), tổng cuối cùng = 15.";
+
       panel.innerHTML =
         '<div class="lab-section">' +
-          '<div class="lab-case-card"><div class="lab-label">Đoạn mã đang theo dõi:</div><p><code class="lab-code">tong = 0; for i in range(1, 6): tong = tong + i</code></p></div>' +
+          '<div class="lab-controls">' +
+            '<button type="button" class="lab-btn lab-btn--sm' + (!isWhile ? " is-active" : " lab-btn--ghost") + '" data-lt-m="for">Vòng lặp for (range)</button>' +
+            '<button type="button" class="lab-btn lab-btn--sm' + (isWhile ? " is-active" : " lab-btn--ghost") + '" data-lt-m="while">Vòng lặp while + break</button>' +
+          "</div>" +
+          '<div class="lab-case-card"><div class="lab-label">Đoạn mã đang theo dõi:</div><p><code class="lab-code">' + escHtml(codeTxt) + "</code></p></div>" +
           '<div class="lab-controls">' +
             '<button type="button" class="lab-btn lab-btn--primary" id="lab-lt-step"' + (done ? " disabled" : "") + ">Chạy 1 vòng lặp (Step)</button>" +
             '<button type="button" class="lab-btn lab-btn--secondary" id="lab-lt-reset">Đặt lại</button>' +
           "</div>" +
           '<div class="lab-stats-row">' +
-            '<div class="lab-stat"><span>Số vòng đã chạy</span><strong>' + ltState.step + " / " + ltState.maxSteps + "</strong></div>" +
-            '<div class="lab-stat"><span>Giá trị biến i</span><strong>' + (ltState.step === 0 ? "Chưa vào vòng" : ltState.step) + "</strong></div>" +
+            '<div class="lab-stat"><span>Số vòng đã chạy</span><strong>' + ltState.step + " / " + maxS + "</strong></div>" +
+            '<div class="lab-stat"><span>Giá trị biến ' + (isWhile ? "n" : "i") + "</span><strong>" + (ltState.step === 0 ? "Chưa vào vòng" : curI) + "</strong></div>" +
             '<div class="lab-stat"><span>Giá trị biến tong</span><strong>' + tong + "</strong></div>" +
           "</div>" +
           '<div class="lab-feedback ' + (done ? "is-ok" : "is-info") + '" aria-live="polite">' +
-            (done ? "Hoàn tất vòng lặp! range(1, 6) chạy từ 1 đến 5 (không bao gồm 6), tổng cuối cùng = 15." : (rows.length ? rows[rows.length - 1] : "Bấm 'Chạy 1 vòng lặp' để quan sát biến i và tong thay đổi qua từng lượt.")) +
+            (done ? doneMsg : (rows.length ? rows[rows.length - 1] : "Bấm 'Chạy 1 vòng lặp' để quan sát biến thay đổi qua từng lượt.")) +
           "</div>" +
           (rows.length ? '<ol class="lab-log">' + rows.map(function (r) { return "<li>" + escHtml(r) + "</li>"; }).join("") + "</ol>" : "") +
         "</div>";
-      panel.querySelector("#lab-lt-step").addEventListener("click", function () { if (ltState.step < ltState.maxSteps) ltState.step++; renderLoopTraceTab(panel); });
+      panel.querySelectorAll("[data-lt-m]").forEach(function (b) {
+        b.addEventListener("click", function () { ltState.mode = this.getAttribute("data-lt-m"); ltState.step = 0; renderLoopTraceTab(panel); });
+      });
+      panel.querySelector("#lab-lt-step").addEventListener("click", function () { if (ltState.step < maxS) ltState.step++; renderLoopTraceTab(panel); });
       panel.querySelector("#lab-lt-reset").addEventListener("click", function () { ltState.step = 0; renderLoopTraceTab(panel); });
     }
 
