@@ -2137,12 +2137,12 @@ body[data-role="admin"] .btn--outline:hover { background: var(--c-panel-2); }
   gap: 2px;
 }
 .user-cell__name {
-  font-weight: 500;
-  color: #0f172a;
+  font-weight: 600;
+  color: var(--c-text);
 }
 .user-cell__email {
   font-size: var(--fs-2xs);
-  color: #64748b;
+  color: var(--c-text-secondary);
 }
 .table-actions {
   display: inline-flex;
@@ -2802,6 +2802,10 @@ body[data-role="admin"] .assign-card__desc { font-size: var(--fs-base); color: v
   gap: var(--sp-3);
   align-items: center;
 }
+.student-code {
+  color: var(--c-accent);
+  font-weight: 600;
+}
 .student-cell {
   display: flex;
   align-items: center;
@@ -2812,13 +2816,19 @@ body[data-role="admin"] .assign-card__desc { font-size: var(--fs-base); color: v
   height: 34px;
   flex: none;
   border-radius: var(--r-pill);
-  background: #e0f2fe;
-  color: #0369a1;
+  background: var(--tint-sky);
+  border: 1px solid var(--c-border-sky);
+  color: var(--c-accent);
   font-size: var(--fs-xs);
   font-weight: 700;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+}
+[data-theme="light"] .student-cell__avatar {
+  background: #e0f2fe;
+  border-color: rgba(3, 105, 161, 0.22);
+  color: #0369a1;
 }
 .mini-prog {
   display: flex;
@@ -2830,20 +2840,42 @@ body[data-role="admin"] .assign-card__desc { font-size: var(--fs-base); color: v
   flex: 1;
   height: 7px;
   border-radius: var(--r-pill);
-  background: #e2e8f0;
+  background: var(--c-border);
   overflow: hidden;
+}
+[data-theme="light"] .mini-prog__track {
+  background: #e2e8f0;
 }
 .mini-prog__fill {
   display: block;
   height: 100%;
   border-radius: var(--r-pill);
+  background: var(--c-accent);
+}
+[data-theme="light"] .mini-prog__fill {
   background: #0284c7;
 }
 .mini-prog__label {
   font-size: 11px;
-  color: #475569;
+  color: var(--c-text-secondary);
   min-width: 32px;
   text-align: right;
+}
+.student-gpa {
+  font-weight: 700;
+}
+.student-gpa--none {
+  font-weight: 500;
+  color: var(--c-text-muted);
+}
+.student-gpa--high {
+  color: var(--c-success);
+}
+.student-gpa--mid {
+  color: var(--c-accent);
+}
+.student-gpa--low {
+  color: var(--c-error);
 }
 .student-track {
   display: flex;
@@ -2853,10 +2885,15 @@ body[data-role="admin"] .assign-card__desc { font-size: var(--fs-base); color: v
 }
 .student-track__note {
   font-size: var(--fs-2xs);
-  color: #475569;
+  color: var(--c-text-secondary);
+}
+.students-empty-cell {
+  text-align: center;
+  padding: 28px;
+  color: var(--c-text-muted);
 }
 .table-action-link {
-  color: #0369a1;
+  color: var(--c-accent);
   font-weight: 600;
   font-size: var(--fs-xs);
   padding: 0;
@@ -3289,7 +3326,7 @@ button.badge:hover {
   color: var(--c-text-muted);
 }
 .table-action-link--danger {
-  color: #be123c;
+  color: var(--c-error);
 }
 [data-theme="light"] .pick-sv-row { background: #f8fafc; }
 [data-theme="light"] .pick-sv-row--checked { background: #f0f9ff; }
