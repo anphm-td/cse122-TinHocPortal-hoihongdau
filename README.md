@@ -62,6 +62,7 @@ Nâng cấp trải nghiệm đọc bài giảng (`pages/student-lesson-view.html
 
 ### 3. Các tệp chính đã tạo / cập nhật
 - `js/ch1-widgets.js`, `js/ch23-widgets.js`, `js/ch45-widgets.js`: các module widget trực quan hóa cho 5 chương.
+- `js/labs.js`: thiết kế lại phần **Thực hành tương tác ngay** riêng biệt cho từng bài học của Chương 4 (`ch4-01` → `ch4-06`: CIA/Mã độc, Phishing/Kỹ nghệ xã hội, Passphrase/MFA, SHA-256/VPN-Tường lửa, Sao lưu 3-2-1/Quyền riêng tư, Ẩn danh hóa PII/Kiểm toán AI) và Chương 5 (`ch5-01` → `ch5-06`: IPO/4 trụ cột CT, Lưu đồ/Giả mã, Kiểu dữ liệu/`if-elif-else`, Trace Table `for`/`while-break` + Parsons 2D, Tìm kiếm nhị phân/Bubble Sort, Buồng kiểm thử biên/Phân loại lỗi).
 - `js/app-student.js`: chuẩn hóa trắc nghiệm Tự kiểm tra, gắn các module widget, tinh gọn 3 khối phụ & gỡ dòng Điều hướng Chương 4.
 - `pages/student-lesson-view.html`: nạp đủ 3 module widget và cập nhật cache-buster `?v=20261213c`.
-- `css/style.css`: bổ sung style `.l1-*` và `.vz-*` hỗ trợ Dark/Light mode & responsive mobile.
+- `css/style.css`: bổ sung style `.l1-*`, `.vz-*` và `.lab-case-card pre` hỗ trợ Dark/Light mode & responsive mobile.
