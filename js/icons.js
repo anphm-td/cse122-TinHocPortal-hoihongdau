@@ -1,6 +1,6 @@
 /* ============================================================
    TinHocPortal — icons.js
-   Bộ 48 icon nét đơn tối giản (24x24, stroke 1.5px, round)
+   Bộ 50 icon nét đơn tối giản (24x24, stroke 1.5px, round)
    - Hoạt động trên cả http://localhost lẫn mở file:/// trực tiếp
    - Khớp 1:1 với assets/icons.svg
    ============================================================ */
@@ -335,7 +335,7 @@
       body: '<circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><line x1="12" y1="8" x2="12.01" y2="8"/>'
     },
 
-    /* 7. Thao tác & Tiện ích (6) */
+    /* 7. Thao tác & Tiện ích (8) */
     {
       name: "search",
       group: "utils",
@@ -377,6 +377,20 @@
       label: "Giao diện tối",
       usage: "Biểu tượng chế độ tối trong trang Cài đặt",
       body: '<path d="M19.8 14.6A8 8 0 0 1 9.4 4.2a8.5 8.5 0 1 0 10.4 10.4z"/>'
+    },
+    {
+      name: "user-minus",
+      group: "utils",
+      label: "Gỡ khỏi lớp",
+      usage: "Gỡ sinh viên khỏi lớp học phần mà vẫn giữ tài khoản",
+      body: '<circle cx="9.5" cy="8" r="3.2"/><path d="M3.5 19.5a6 6 0 0 1 12 0"/><line x1="16" y1="11" x2="21" y2="11"/>'
+    },
+    {
+      name: "trash",
+      group: "utils",
+      label: "Xóa",
+      usage: "Xóa sinh viên, lớp học hoặc bản ghi trong bảng",
+      body: '<path d="M4.5 6.5h15"/><path d="M9.5 6.5V4.8A1.3 1.3 0 0 1 10.8 3.5h2.4a1.3 1.3 0 0 1 1.3 1.3v1.7"/><path d="M6.5 6.5l.8 12.2a1.8 1.8 0 0 0 1.8 1.8h5.8a1.8 1.8 0 0 0 1.8-1.8l.8-12.2"/><line x1="10" y1="10.5" x2="10" y2="16.5"/><line x1="14" y1="10.5" x2="14" y2="16.5"/>'
     }
   ];
 
