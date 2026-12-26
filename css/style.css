@@ -6186,6 +6186,17 @@ body.cr-drawer-collapsed .cr-drawer {
   font-size: 13.5px;
   line-height: 1.55;
 }
+.lab-case-card pre {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.08);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-x: auto;
+  white-space: pre;
+}
 .lab-choice-list {
   display: flex;
   flex-direction: column;
