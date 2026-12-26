@@ -37,11 +37,11 @@
     return '<span class="badge badge--neutral">Đang học</span>';
   }
 
-  function gpaTone(gpa) {
-    if (!gpa || gpa <= 0) return "color: #64748b;";
-    if (gpa >= 8.0) return "color: #047857; font-weight: 700;";
-    if (gpa >= 6.0) return "color: #0369a1; font-weight: 700;";
-    return "color: #be123c; font-weight: 700;";
+  function gpaClass(gpa) {
+    if (!gpa || gpa <= 0) return "student-gpa student-gpa--none";
+    if (gpa >= 8.0) return "student-gpa student-gpa--high";
+    if (gpa >= 6.0) return "student-gpa student-gpa--mid";
+    return "student-gpa student-gpa--low";
   }
 
   function initStudentRoster() {
@@ -350,14 +350,14 @@
       var pageItems = filtered.slice(start, start + PAGE_SIZE);
 
       if (pageItems.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding: 28px; color: #64748b;">Chưa có sinh viên phù hợp trong lớp này. Nhấn “+ Thêm sinh viên” để bổ sung.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" class="students-empty-cell">Chưa có sinh viên phù hợp trong lớp này. Nhấn “+ Thêm sinh viên” để bổ sung.</td></tr>';
       } else {
         tbody.innerHTML = pageItems.map(function (s) {
           var pct = Math.max(0, Math.min(100, Number(s.progress) || 0));
           var gpaStr = s.gpa && s.gpa > 0 ? Number(s.gpa).toFixed(1) : "—";
           return (
             "<tr>" +
-              '<td data-label="Mã SV"><span class="mono" style="color:#0369a1; font-weight:600;">' + esc(s.code || "—") + "</span></td>" +
+              '<td data-label="Mã SV"><span class="mono student-code">' + esc(s.code || "—") + "</span></td>" +
               '<td data-label="Sinh viên">' +
                 '<div class="student-cell">' +
                   '<span class="student-cell__avatar" aria-hidden="true">' + esc(initialOf(s.name)) + "</span>" +
@@ -374,7 +374,7 @@
                   '<span class="mono mini-prog__label">' + pct + "%</span>" +
                 "</div>" +
               "</td>" +
-              '<td data-label="Điểm TB"><span class="mono" style="' + gpaTone(s.gpa) + '">' + gpaStr + "</span></td>" +
+              '<td data-label="Điểm TB"><span class="mono ' + gpaClass(s.gpa) + '">' + gpaStr + "</span></td>" +
               '<td data-label="Theo dõi">' +
                 '<div class="student-track">' +
                   trackingBadge(s) +
