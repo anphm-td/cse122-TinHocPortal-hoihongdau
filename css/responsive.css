@@ -1139,6 +1139,41 @@
   }
 }
 
+/* Danh sách hộp chương bài tập sinh viên */
+@media (max-width: 768px) {
+  .bs .assign-ch-box__head,
+  .assign-ch-box__head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 14px 16px 14px 18px;
+  }
+  .assign-ch-box__right {
+    justify-content: space-between;
+  }
+  .assign-ch-box__stat {
+    align-items: flex-start;
+  }
+  .assign-ch-box__sub {
+    white-space: normal;
+  }
+  .assign-ch-box__body {
+    padding: 14px 16px 16px 18px;
+  }
+  .assign-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .assign-row__actions {
+    width: 100%;
+  }
+  .assign-row__actions .btn {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
 /* Nâng vùng chạm tối thiểu trên tablet/mobile (WCAG 2.2 SC 2.5.5) */
 @media (max-width: 1024px) {
   .nav-item,
