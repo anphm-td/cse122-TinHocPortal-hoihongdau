@@ -584,6 +584,11 @@
   }
   .student-cell { justify-content: flex-end; }
   .student-track { align-items: flex-end; }
+  .table-actions--icons { gap: 8px; }
+  .table-actions .table-action-btn {
+    width: 38px;
+    height: 38px;
+  }
 }
 
 @media (max-width: 640px) {

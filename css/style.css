@@ -2899,6 +2899,134 @@ body[data-role="admin"] .assign-card__desc { font-size: var(--fs-base); color: v
   padding: 0;
 }
 .table-action-link:hover { text-decoration: underline; }
+.table-actions--icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+.table-actions .table-action-btn {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid var(--c-border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--c-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.12s ease;
+}
+.table-actions .table-action-btn .thp-icon {
+  color: currentColor;
+  pointer-events: none;
+}
+.table-actions .table-action-btn:hover {
+  background: var(--c-panel-2);
+  border-color: var(--c-border-sky);
+  color: var(--c-text);
+  text-decoration: none;
+}
+.table-actions .table-action-btn:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+.table-actions .table-action-btn:active {
+  transform: translateY(1px);
+}
+.table-actions .table-action-btn--profile {
+  color: var(--c-accent);
+}
+.table-actions .table-action-btn--profile:hover {
+  background: var(--tint-sky);
+  border-color: var(--c-border-sky);
+  color: var(--c-accent-hover);
+}
+.table-actions .table-action-btn--work {
+  color: var(--c-teal-hover);
+}
+.table-actions .table-action-btn--work:hover {
+  background: var(--tint-teal);
+  border-color: rgba(84, 184, 174, 0.45);
+  color: #7ae2d7;
+}
+.table-actions .table-action-btn--warning {
+  color: var(--c-warning);
+}
+.table-actions .table-action-btn--warning:hover {
+  background: var(--tint-warning);
+  border-color: rgba(224, 168, 75, 0.45);
+  color: var(--c-warning);
+}
+.table-actions .table-action-btn--danger {
+  color: var(--c-error);
+}
+.table-actions .table-action-btn--danger:hover {
+  background: var(--tint-error);
+  border-color: rgba(235, 125, 133, 0.45);
+  color: var(--c-error);
+}
+.table-actions .table-action-btn[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 7px);
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: #0f172a;
+  border: 1px solid var(--c-border);
+  color: #f8fafc;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(3px);
+  transition: opacity 0.14s ease, transform 0.14s ease;
+  z-index: 30;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+.table-actions .table-action-btn[data-tooltip]:hover::after,
+.table-actions .table-action-btn[data-tooltip]:focus-visible::after {
+  opacity: 1;
+  transform: translateY(0);
+}
+tbody tr:first-child .table-actions .table-action-btn[data-tooltip]::after {
+  top: calc(100% + 7px);
+  bottom: auto;
+  transform: translateY(-3px);
+}
+tbody tr:first-child .table-actions .table-action-btn[data-tooltip]:hover::after,
+tbody tr:first-child .table-actions .table-action-btn[data-tooltip]:focus-visible::after {
+  transform: translateY(0);
+}
+[data-theme="light"] .table-actions .table-action-btn {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .table-actions .table-action-btn--work {
+  color: var(--c-teal);
+}
+[data-theme="light"] .table-actions .table-action-btn--work:hover {
+  color: var(--c-teal-hover);
+  border-color: rgba(15, 118, 110, 0.35);
+}
+[data-theme="light"] .table-actions .table-action-btn--warning:hover {
+  border-color: rgba(180, 83, 9, 0.35);
+}
+[data-theme="light"] .table-actions .table-action-btn--danger:hover {
+  border-color: rgba(190, 18, 60, 0.35);
+}
+[data-theme="light"] .table-actions .table-action-btn[data-tooltip]::after {
+  border-color: #1e293b;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
+}
 .roster-footer {
   display: flex;
   align-items: center;
