@@ -13019,6 +13019,423 @@ details.auth-demo[open] > summary.auth-demo__summary::after {
 }
 .storage-notice__btn:hover { background: var(--c-primary-hover); }
 
+/* ---------- Bài tập dạng danh sách hộp chương (student-my-assignments.html) ---------- */
+.assign-hero-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-4);
+}
+.assign-overview-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+.assign-overview-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--r-pill);
+  background: var(--c-panel);
+  border: 1px solid var(--c-border);
+  font-size: var(--fs-xs);
+  color: var(--c-text-secondary);
+}
+.assign-overview-pill strong {
+  font-family: var(--font-mono);
+  color: var(--c-text);
+  font-weight: 600;
+}
+.assign-overview-pill--accent strong {
+  color: var(--c-accent);
+}
+.assign-overview-pill--success strong {
+  color: var(--c-success);
+}
+
+.assign-chapter-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.assign-ch-box {
+  position: relative;
+  border-radius: 14px;
+  background: var(--c-panel);
+  border: 1px solid var(--c-border);
+  overflow: hidden;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.assign-ch-box::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 4px;
+  background: var(--ch-accent, var(--c-accent));
+  opacity: 0.72;
+  transition: opacity 0.16s ease;
+}
+.assign-ch-box--1 { --ch-accent: #38bdf8; }
+.assign-ch-box--2 { --ch-accent: #2dd4bf; }
+.assign-ch-box--3 { --ch-accent: #60a5fa; }
+.assign-ch-box--4 { --ch-accent: #f59e0b; }
+.assign-ch-box--5 { --ch-accent: #a78bfa; }
+
+.assign-ch-box:hover {
+  border-color: var(--c-border-sky);
+}
+.assign-ch-box:hover::before,
+.assign-ch-box.is-open::before {
+  opacity: 1;
+}
+.assign-ch-box.is-open {
+  border-color: var(--c-border-sky);
+  box-shadow: 0 10px 26px rgba(2, 8, 23, 0.24);
+}
+
+.bs .assign-ch-box__head,
+.assign-ch-box__head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: 16px 20px 16px 22px;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  color: var(--c-text);
+  transition: background 0.14s ease;
+}
+.bs .assign-ch-box__head:hover,
+.assign-ch-box__head:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+.bs .assign-ch-box__head:focus-visible,
+.assign-ch-box__head:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: -2px;
+}
+
+.assign-ch-box__left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  flex: 1;
+}
+.assign-ch-box__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--c-border);
+  color: var(--ch-accent, var(--c-accent));
+}
+.assign-ch-box.is-open .assign-ch-box__icon {
+  background: var(--tint-sky);
+  border-color: var(--c-border-sky);
+}
+.assign-ch-box__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.assign-ch-box__meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-2xs);
+  color: var(--c-text-muted);
+}
+.assign-ch-box__code {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ch-accent, var(--c-accent));
+}
+.assign-ch-box__title {
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--c-text);
+}
+.assign-ch-box__sub {
+  margin: 0;
+  font-size: var(--fs-xs);
+  color: var(--c-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.assign-ch-box__right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: none;
+}
+.assign-ch-box__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  min-width: 116px;
+}
+.assign-ch-box__count {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--c-text);
+}
+.assign-ch-box__mini-bar {
+  width: 116px;
+  height: 5px;
+  border-radius: var(--r-pill);
+  background: var(--c-border);
+  overflow: hidden;
+}
+.assign-ch-box__mini-fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--r-pill);
+  background: var(--ch-accent, var(--c-accent));
+  transition: width 0.25s ease;
+}
+.assign-ch-box__mini-fill--done {
+  background: var(--c-success);
+}
+.assign-ch-box__state-text {
+  font-size: 11px;
+  color: var(--c-text-secondary);
+}
+.assign-ch-box__chevron {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--c-border);
+  color: var(--c-text-secondary);
+  transition: transform 0.18s ease, background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+.assign-ch-box.is-open .assign-ch-box__chevron {
+  transform: rotate(180deg);
+  background: var(--tint-sky);
+  border-color: var(--c-border-sky);
+  color: var(--c-accent);
+}
+
+/* Nội dung xổ ra bên trong hộp chương */
+.assign-ch-box__body {
+  border-top: 1px solid var(--c-border);
+  background: var(--c-shell);
+  padding: 16px 20px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: assignListOpen 0.18s ease;
+}
+@keyframes assignListOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* Danh sách dòng bài tập trong từng hộp chương */
+.assign-row-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.assign-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: 13px 16px;
+  border-radius: 10px;
+  background: var(--c-panel);
+  border: 1px solid var(--c-border);
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+.assign-row:hover {
+  border-color: var(--c-border-sky);
+  background: var(--c-panel-2);
+}
+.assign-row__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+.assign-row__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.assign-row__id {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--c-accent);
+}
+.assign-row__soft {
+  font-size: 11.5px;
+  color: var(--c-text-muted);
+}
+.assign-row__title {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--c-text);
+}
+.assign-row__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  flex-wrap: wrap;
+}
+.assign-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--r-pill);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.assign-status-pill--todo {
+  background: var(--tint-sky);
+  color: var(--c-accent);
+}
+.assign-status-pill--waiting {
+  background: var(--tint-teal);
+  color: var(--c-teal-hover);
+}
+.assign-status-pill--rejected {
+  background: var(--tint-error);
+  color: var(--c-error);
+}
+.assign-status-pill--graded {
+  background: var(--tint-success);
+  color: var(--c-success);
+}
+.assign-score-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 7px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(82, 179, 110, 0.38);
+  background: var(--tint-success);
+  color: var(--c-success);
+  text-decoration: none;
+  transition: transform 0.12s ease, border-color 0.14s ease, background 0.14s ease;
+}
+.assign-score-chip:hover {
+  transform: translateY(-1px);
+  border-color: var(--c-success);
+  text-decoration: none;
+}
+.assign-score-chip--mid {
+  border-color: var(--c-border-sky);
+  background: var(--tint-sky);
+  color: var(--c-accent);
+}
+.assign-score-chip--mid:hover {
+  border-color: var(--c-accent);
+}
+.assign-score-chip--low {
+  border-color: rgba(235, 125, 133, 0.42);
+  background: var(--tint-error);
+  color: var(--c-error);
+}
+.assign-score-chip--low:hover {
+  border-color: var(--c-error);
+}
+.assign-score-chip__label {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--c-text-secondary);
+  margin-right: 2px;
+}
+.assign-score-chip__val {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+}
+.assign-score-chip__max {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.78;
+}
+
+[data-theme="light"] .assign-ch-box {
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+[data-theme="light"] .assign-ch-box--1 { --ch-accent: #0B6E99; }
+[data-theme="light"] .assign-ch-box--2 { --ch-accent: #0f766e; }
+[data-theme="light"] .assign-ch-box--3 { --ch-accent: #2563eb; }
+[data-theme="light"] .assign-ch-box--4 { --ch-accent: #d97706; }
+[data-theme="light"] .assign-ch-box--5 { --ch-accent: #7c3aed; }
+[data-theme="light"] .assign-ch-box.is-open {
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+}
+[data-theme="light"] .bs .assign-ch-box__head:hover,
+[data-theme="light"] .assign-ch-box__head:hover {
+  background: #f8fafc;
+}
+[data-theme="light"] .assign-ch-box__icon {
+  background: #f1f5f9;
+  border-color: #e2e8f0;
+}
+[data-theme="light"] .assign-ch-box__mini-bar {
+  background: #e2e8f0;
+}
+[data-theme="light"] .assign-ch-box__chevron {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .assign-ch-box__body {
+  background: #f8fafc;
+}
+[data-theme="light"] .assign-row {
+  background: #ffffff;
+}
+[data-theme="light"] .assign-row:hover {
+  background: #f1f5f9;
+}
+[data-theme="light"] .assign-status-pill--waiting {
+  color: var(--c-teal);
+}
+
 /* Vùng chạm tối ưu cho thiết bị cảm ứng (WCAG 2.2 SC 2.5.5) */
 @media (pointer: coarse) {
   .switch {
