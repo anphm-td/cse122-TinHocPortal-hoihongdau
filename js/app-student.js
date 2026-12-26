@@ -6143,33 +6143,49 @@
     });
   }
 
-  /* ---------- 4. Bài tập của tôi (student-my-assignments.html) ---------- */
+  /* ---------- 4. Bài tập của tôi dạng danh sách hộp chương (student-my-assignments.html) ---------- */
   function initStudentAssignments() {
-    var filterRow = document.querySelector(".filter-row");
-    var container = document.querySelector("#main .page-default");
-    if (!filterRow || !container) return;
+    var listEl = document.getElementById("assign-chapter-list");
+    if (!listEl) return;
 
     var S = window.THPStore;
     var s = currentStudent();
-    var filterBtns = filterRow.querySelectorAll("button");
-    var currentTab = "todo";
+    var overviewEl = document.getElementById("assign-overview-pills");
+    var eyebrowEl = document.getElementById("assign-page-eyebrow");
+    var titleEl = document.getElementById("assign-page-title");
+    var subEl = document.getElementById("assign-page-sub");
+
+    var params = new URLSearchParams(window.location.search);
+    var reqCh = String(params.get("chapter") || "").toLowerCase().trim();
+    if (/^[1-5]$/.test(reqCh)) reqCh = "ch" + reqCh;
+    var openChapters = {};
+    if (/^ch[1-5]$/.test(reqCh)) openChapters[reqCh] = true;
+    var currentCurriculum = null;
     var mergedPractices = [];
 
-    container.querySelectorAll("section.assign-card:not(.assign-card--column)").forEach(function (el) { el.remove(); });
-    var flowCard = container.querySelector("section.assign-card--column");
-    var listWrap = document.createElement("div");
-    listWrap.className = "stack";
-    listWrap.style.gap = "var(--sp-4)";
-    if (flowCard) container.insertBefore(listWrap, flowCard);
-    else container.appendChild(listWrap);
+    var CH_IDS = ["ch1", "ch2", "ch3", "ch4", "ch5"];
+    var CH_ICONS = {
+      ch1: "file-text",
+      ch2: "cpu",
+      ch3: "globe",
+      ch4: "shield-check",
+      ch5: "git-branch"
+    };
 
-    function getItems() {
-      var practices = mergedPractices.filter(function (p) {
-        return p.status !== "archived" && getChapterStatusSafe(p.chapterId).unlocked;
-      });
-      var subs = S.load("submissions");
+    function iconSvg(name, size, extraCls) {
+      if (window.THPIcons && typeof window.THPIcons.svg === "function") {
+        return window.THPIcons.svg(name, { size: size || 20, strokeWidth: 1.6, className: extraCls || "thp-icon--inherit" });
+      }
+      return "";
+    }
+
+    function buildItemsForAllChapters() {
+      var subs = S.load("submissions") || [];
       var stepsMap = S.load("practiceSteps") || {};
-      return practices.map(function (p) {
+      var activePractices = mergedPractices.filter(function (p) { return p.status !== "archived"; });
+
+      return activePractices.map(function (p) {
+        var chId = /^ch[1-5]$/.test(p.chapterId) ? p.chapterId : "ch1";
         var mySub = s ? subs.find(function (sub) {
           return sub && sub.practiceId === p.id && matchesStudentSubmission(sub, s);
         }) : null;
@@ -6180,94 +6196,203 @@
           else if (mySub.status === "rejected") status = "rejected";
           else status = "waiting";
         }
-        return { practice: p, sub: mySub, savedSteps: savedSteps, status: status };
+        return {
+          chapterId: chId,
+          practice: p,
+          sub: mySub,
+          savedSteps: savedSteps,
+          status: status
+        };
       });
     }
 
-    function render() {
-      var all = getItems();
-      var counts = {
-        todo: all.filter(function (x) { return x.status === "todo"; }).length,
-        waiting: all.filter(function (x) { return x.status === "waiting"; }).length,
-        rejected: all.filter(function (x) { return x.status === "rejected"; }).length,
-        graded: all.filter(function (x) { return x.status === "graded"; }).length
-      };
+    function buildChapterSummaries(allItems) {
+      var isOcean = getMode() === "ocean";
+      var chapters = (currentCurriculum && Array.isArray(currentCurriculum.chapters) && currentCurriculum.chapters.length)
+        ? currentCurriculum.chapters
+        : (S.load("chapters") || []);
 
-      var labels = [
-        { key: "todo", text: "Cần làm • " + counts.todo },
-        { key: "waiting", text: "Chờ chấm • " + counts.waiting },
-        { key: "rejected", text: "Cần sửa • " + counts.rejected },
-        { key: "graded", text: "Đã có điểm • " + counts.graded }
-      ];
-      filterBtns.forEach(function (btn, idx) {
-        if (!labels[idx]) return;
-        btn.textContent = labels[idx].text;
-        var active = currentTab === labels[idx].key;
-        btn.classList.toggle("is-on", active);
-        btn.setAttribute("aria-pressed", active ? "true" : "false");
+      return CH_IDS.map(function (chId, idx) {
+        var num = idx + 1;
+        var chObj = chapters.find(function (c) { return c.id === chId; }) || {};
+        var ocean = OCEAN_META[chId] || OCEAN_META.ch1;
+        var items = allItems.filter(function (x) { return x.chapterId === chId; });
+        var counts = {
+          all: items.length,
+          todo: items.filter(function (x) { return x.status === "todo"; }).length,
+          waiting: items.filter(function (x) { return x.status === "waiting"; }).length,
+          rejected: items.filter(function (x) { return x.status === "rejected"; }).length,
+          graded: items.filter(function (x) { return x.status === "graded"; }).length
+        };
+        var doneCount = counts.waiting + counts.graded;
+        var pct = counts.all > 0 ? Math.round((doneCount / counts.all) * 100) : 0;
+        var cleanTitle = cleanChapterTitle(chObj.shortTitle || chObj.title || CHAPTER_NAMES[chId]);
+        var descText = cleanLearnerText(
+          isOcean
+            ? (chObj.pedagogicalBridge || chObj.pedagogicalGoal || CHAPTER_FALLBACK_DESC[chId] || "")
+            : (chObj.pedagogicalGoal || CHAPTER_FALLBACK_DESC[chId] || "")
+        );
+
+        var softSet = [];
+        items.forEach(function (it) {
+          var label = it.practice.shortSoftware;
+          if (label && softSet.indexOf(label) === -1) softSet.push(label);
+        });
+
+        return {
+          id: chId,
+          num: num,
+          codeText: isOcean ? ocean.badge : ("CHƯƠNG 0" + num),
+          iconName: CH_ICONS[chId] || "clipboard-list",
+          title: cleanTitle,
+          topicsMeta: softSet.join(" • "),
+          desc: descText,
+          items: items,
+          counts: counts,
+          doneCount: doneCount,
+          pct: pct
+        };
       });
+    }
 
-      var shown = all.filter(function (x) { return x.status === currentTab; });
-      if (!shown.length) {
-        listWrap.innerHTML = '<div class="empty-state"><p class="empty-state__title">Không có bài tập nào ở trạng thái này</p><p class="empty-state__desc">Chuyển sang các mục khác để theo dõi bài làm của bạn.</p></div>';
-        return;
+    function renderAssignmentRow(item) {
+      var p = item.practice;
+      var detailHref = "student-practice-detail.html?id=" + encodeURIComponent(p.id);
+      var doHref = "student-practice-do.html?id=" + encodeURIComponent(p.id);
+      var actionsHtml = "";
+      var pillCls = "assign-status-pill--todo";
+      var pillLabel = "Cần làm";
+
+      if (item.status === "todo") {
+        pillCls = "assign-status-pill--todo";
+        pillLabel = item.savedSteps > 0 ? ("Đang làm • " + item.savedSteps + "/" + p.steps.length + " bước") : "Cần làm";
+        actionsHtml =
+          '<a class="btn btn--secondary btn--sm" href="' + detailHref + '">Xem đề bài</a>' +
+          '<a class="btn btn--primary btn--sm" href="' + doHref + '">' + (item.savedSteps > 0 ? "Làm tiếp" : "Bắt đầu làm") + "</a>";
+      } else if (item.status === "waiting") {
+        pillCls = "assign-status-pill--waiting";
+        pillLabel = "Chờ chấm";
+        actionsHtml =
+          '<a class="btn btn--secondary btn--sm" href="' + detailHref + '">Xem đề bài</a>' +
+          '<a class="btn btn--primary btn--sm" href="student-submission-result.html#state-waiting">Xem trạng thái</a>';
+      } else if (item.status === "rejected") {
+        pillCls = "assign-status-pill--rejected";
+        pillLabel = "Cần sửa";
+        actionsHtml =
+          '<a class="btn btn--secondary btn--sm" href="' + detailHref + '">Xem đề bài</a>' +
+          '<a class="btn btn--primary btn--sm" href="' + doHref + '">Sửa &amp; nộp lại</a>';
+      } else {
+        pillCls = "assign-status-pill--graded";
+        pillLabel = "Đã chấm điểm";
+        var scoreVal = Number(item.sub.score).toFixed(1);
+        var scoreToneCls = Number(item.sub.score) >= 8
+          ? " assign-score-chip--high"
+          : (Number(item.sub.score) >= 6 ? " assign-score-chip--mid" : " assign-score-chip--low");
+        actionsHtml =
+          '<a class="assign-score-chip' + scoreToneCls + '" href="student-submission-result.html" title="Xem nhận xét bài làm" aria-label="Điểm ' + scoreVal + ' trên 10 — Xem nhận xét">' +
+            '<span class="assign-score-chip__label">Điểm</span>' +
+            '<span class="assign-score-chip__val">' + scoreVal + '</span>' +
+            '<span class="assign-score-chip__max">/10</span>' +
+          "</a>";
       }
 
-      listWrap.innerHTML = shown.map(function (item) {
-        var p = item.practice;
-        var detailHref = "student-practice-detail.html?id=" + encodeURIComponent(p.id);
-        var doHref = "student-practice-do.html?id=" + encodeURIComponent(p.id);
-        var desc = "";
-        var actionsHtml = "";
-
-        if (item.status === "todo") {
-          desc = (item.savedSteps > 0 ? "Đã làm " + item.savedSteps + "/" + p.steps.length + " bước • Chưa nộp" : "Chưa bắt đầu") + " • " + p.chapter + " • " + p.estimatedMinutes + " phút";
-          if (item.savedSteps > 0) {
-            actionsHtml =
-              '<a class="btn btn--secondary btn--sm" href="' + detailHref + '">Xem đề bài</a>' +
-              '<a class="btn btn--primary btn--sm" href="' + doHref + '">Làm tiếp</a>';
-          } else {
-            actionsHtml = '<a class="btn btn--primary btn--sm" href="' + detailHref + '">Xem đề bài</a>';
-          }
-        } else if (item.status === "waiting") {
-          desc = "Đã nộp " + item.sub.submittedAt + " • Đang chờ giảng viên chấm";
-          actionsHtml =
-            '<a class="btn btn--secondary btn--sm" href="' + detailHref + '">Xem đề bài</a>' +
-            '<a class="btn btn--primary btn--sm" href="student-submission-result.html#state-waiting">Xem trạng thái</a>';
-        } else if (item.status === "rejected") {
-          desc = "Giảng viên yêu cầu chỉnh sửa: “" + (item.sub.feedback || "Vui lòng kiểm tra lại định dạng") + "”";
-          actionsHtml =
-            '<a class="btn btn--secondary btn--sm" href="' + detailHref + '">Xem đề bài</a>' +
-            '<a class="btn btn--primary btn--sm" href="' + doHref + '">Sửa &amp; nộp lại</a>';
-        } else {
-          desc = "Điểm: " + Number(item.sub.score).toFixed(1) + "/10 • Chấm " + (item.sub.gradedAt || "gần đây");
-          actionsHtml =
-            '<a class="btn btn--secondary btn--sm" href="' + detailHref + '">Xem đề bài</a>' +
-            '<a class="btn btn--primary btn--sm" href="student-submission-result.html">Xem nhận xét</a>';
-        }
-        return (
-          '<section class="assign-card">' +
-            '<div class="assign-card__copy">' +
-              '<p class="assign-card__meta">' + S.esc(p.id) + " • " + S.esc(p.shortSoftware) + "</p>" +
-              '<h2 class="assign-card__title">' + S.esc(p.title) + "</h2>" +
-              '<p class="assign-card__desc">' + S.esc(desc) + "</p>" +
+      return (
+        '<div class="assign-row">' +
+          '<div class="assign-row__copy">' +
+            '<div class="assign-row__top">' +
+              '<span class="assign-row__id">' + S.esc(p.id) + "</span>" +
+              '<span class="assign-row__soft">• ' + S.esc(p.shortSoftware) + "</span>" +
+              '<span class="assign-status-pill ' + pillCls + '">' + S.esc(pillLabel) + "</span>" +
             "</div>" +
-            '<div class="assign-card__actions">' + actionsHtml + "</div>" +
-          "</section>"
+            '<h3 class="assign-row__title">' + S.esc(p.title) + "</h3>" +
+          "</div>" +
+          '<div class="assign-row__actions">' + actionsHtml + "</div>" +
+        "</div>"
+      );
+    }
+
+    function renderChapterBody(ch) {
+      var rowsHtml = ch.items.length
+        ? '<div class="assign-row-list">' + ch.items.map(renderAssignmentRow).join("") + "</div>"
+        : '<div class="empty-state"><p class="empty-state__title">Chưa có bài tập nào trong chương này</p></div>';
+
+      return (
+        '<div class="assign-ch-box__body" id="assign-body-' + S.esc(ch.id) + '">' +
+          rowsHtml +
+        "</div>"
+      );
+    }
+
+    function render() {
+      var isOcean = getMode() === "ocean";
+      if (eyebrowEl) eyebrowEl.textContent = isOcean ? "Thực hành theo tầng biển sâu" : "Thực hành và bài nộp";
+      if (titleEl) titleEl.textContent = "Bài tập của tôi";
+      if (subEl) {
+        subEl.textContent = isOcean
+          ? "Bấm vào từng hộp tầng bên dưới để mở danh sách bài tập thực hành của tầng đó."
+          : "Bấm vào từng hộp chương bên dưới để mở danh sách bài tập thực hành của chương đó.";
+      }
+
+      var allItems = buildItemsForAllChapters();
+      var summaries = buildChapterSummaries(allItems);
+
+      if (overviewEl) {
+        var totalAll = allItems.length;
+        var totalDone = allItems.filter(function (x) { return x.status === "waiting" || x.status === "graded"; }).length;
+        var totalTodo = allItems.filter(function (x) { return x.status === "todo" || x.status === "rejected"; }).length;
+        overviewEl.innerHTML =
+          '<span class="assign-overview-pill"><strong>' + summaries.length + "</strong> chương</span>" +
+          '<span class="assign-overview-pill"><strong>' + totalAll + "</strong> bài tập</span>" +
+          '<span class="assign-overview-pill assign-overview-pill--accent"><strong>' + totalTodo + "</strong> cần làm</span>" +
+          '<span class="assign-overview-pill assign-overview-pill--success"><strong>' + totalDone + "</strong> đã nộp</span>";
+      }
+
+      listEl.innerHTML = summaries.map(function (ch) {
+        var isOpen = !!openChapters[ch.id];
+        var boxCls = "assign-ch-box assign-ch-box--" + ch.num + (isOpen ? " is-open" : "");
+        var stateText = "Đã nộp " + ch.doneCount + "/" + ch.counts.all + " • " + ch.pct + "%";
+
+        return (
+          '<article class="' + boxCls + '" data-chapter-item="' + S.esc(ch.id) + '">' +
+            '<button type="button" class="assign-ch-box__head" data-assign-toggle="' + S.esc(ch.id) + '" aria-expanded="' + (isOpen ? "true" : "false") + '" aria-controls="assign-body-' + S.esc(ch.id) + '">' +
+              '<div class="assign-ch-box__left">' +
+                '<span class="assign-ch-box__icon" aria-hidden="true">' + iconSvg(ch.iconName, 20) + "</span>" +
+                '<div class="assign-ch-box__copy">' +
+                  '<div class="assign-ch-box__meta-line">' +
+                    '<span class="assign-ch-box__code">' + S.esc(ch.codeText) + "</span>" +
+                    (ch.topicsMeta ? "<span>• " + S.esc(ch.topicsMeta) + "</span>" : "") +
+                  "</div>" +
+                  '<h2 class="assign-ch-box__title">' + S.esc(ch.title) + "</h2>" +
+                  '<p class="assign-ch-box__sub">' + S.esc(ch.desc) + "</p>" +
+                "</div>" +
+              "</div>" +
+              '<div class="assign-ch-box__right">' +
+                '<div class="assign-ch-box__stat">' +
+                  '<span class="assign-ch-box__count">' + ch.counts.all + " bài tập</span>" +
+                  '<div class="assign-ch-box__mini-bar"><span class="assign-ch-box__mini-fill' + (ch.pct === 100 && ch.counts.all > 0 ? " assign-ch-box__mini-fill--done" : "") + '" style="width:' + ch.pct + '%;"></span></div>' +
+                  '<span class="assign-ch-box__state-text">' + S.esc(stateText) + "</span>" +
+                "</div>" +
+                '<span class="assign-ch-box__chevron" aria-hidden="true">' + iconSvg("chevron-down", 18) + "</span>" +
+              "</div>" +
+            "</button>" +
+            (isOpen ? renderChapterBody(ch) : "") +
+          "</article>"
         );
       }).join("");
     }
 
-    var tabKeys = ["todo", "waiting", "rejected", "graded"];
-    filterBtns.forEach(function (btn, idx) {
-      btn.addEventListener("click", function () {
-        currentTab = tabKeys[idx] || "todo";
+    listEl.addEventListener("click", function (e) {
+      var toggleBtn = e.target.closest("[data-assign-toggle]");
+      if (toggleBtn) {
+        var cid = toggleBtn.getAttribute("data-assign-toggle");
+        openChapters[cid] = !openChapters[cid];
         render();
-      });
+      }
     });
 
     function loadAssignments(mode) {
       loadStudentCurriculum(mode).then(function (data) {
+        currentCurriculum = data;
         var map = {};
         var list = [];
         (Array.isArray(data.practices) ? data.practices : []).forEach(function (p) {
@@ -6290,6 +6415,9 @@
     loadAssignments(getMode());
     window.addEventListener("thp:modechange", function (e) {
       loadAssignments((e && e.detail && e.detail.mode) || getMode());
+    });
+    window.addEventListener("thp:deepcschange", function () {
+      render();
     });
   }
 
