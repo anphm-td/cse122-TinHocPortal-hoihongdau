@@ -2899,16 +2899,32 @@ body[data-role="admin"] .assign-card__desc { font-size: var(--fs-base); color: v
   padding: 0;
 }
 .table-action-link:hover { text-decoration: underline; }
+.bs .table.roster-table > :not(caption) > * > th,
+.bs .table.roster-table > :not(caption) > * > td {
+  padding-inline: var(--sp-3);
+}
+.bs .table.roster-table > :not(caption) > * > th:first-child,
+.bs .table.roster-table > :not(caption) > * > td:first-child {
+  padding-left: var(--sp-4);
+}
+.bs .table.roster-table > :not(caption) > * > th:last-child,
+.bs .table.roster-table > :not(caption) > * > td:last-child {
+  padding-right: var(--sp-4);
+}
+.roster-table .mini-prog {
+  min-width: 86px;
+  gap: 6px;
+}
 .table-actions--icons {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   flex-wrap: nowrap;
 }
 .table-actions .table-action-btn {
   position: relative;
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   padding: 0;
   border-radius: 8px;
   border: 1px solid var(--c-border);
