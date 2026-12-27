@@ -15,7 +15,7 @@
     assignments: "thp_class_assignments_v2",
     lessons: "thp_lessons_v2",
     completedLessons: "thp_completed_lessons_v2",
-    practices: "thp_practices_v2",
+    practices: "thp_practices_v3",
     practiceSteps: "thp_practice_steps_v2",
     submissions: "thp_submissions_v2",
     questions: "thp_question_bank_v3",
@@ -200,69 +200,747 @@
 
     practices: [
       {
-        id: "TH-W02",
-        software: "Word",
-        chapter: "Chương 1 • Tin học văn phòng",
-        title: "Tạo thư mời hàng loạt trong Word",
-        desc: "Sử dụng Mail Merge để tạo thư mời cá nhân hóa từ danh sách lớp.",
-        classCode: "CSE122.01",
-        due: "25/11/2026 • 23:59 (GMT+7)",
-        status: "open",
-        steps: [
-          { type: "Mở menu", text: "Mở Mailings và chọn Start Mail Merge." },
-          { type: "Chọn mục", text: "Chọn Letters, sau đó mở Select Recipients." },
-          { type: "Mở tệp", text: "Kết nối danh sách sinh viên từ tệp Excel." },
-          { type: "Chèn trường", text: "Chèn Merge Field cho Họ tên và Lớp." },
-          { type: "Hoàn tất trộn thư", text: "Xem Preview Results rồi chọn Finish & Merge." }
+        "id": "TH-AI01",
+        "chapterId": "ch1",
+        "software": "AI Văn phòng (Word · Excel · PowerPoint)",
+        "chapter": "Chương 1 • Tin học văn phòng",
+        "title": "Ứng dụng AI trong Word, Excel, PowerPoint kèm Nhật ký kiểm chứng",
+        "desc": "Thực hiện quy trình AI Văn phòng tách bạch 3 phần công cụ theo khung CGSE và bắt buộc ẩn danh PII ở Bước 1: Phần A (Excel + Ẩn danh PII gỡ lỗi công thức & kiểm thử mốc biên), Phần B (Word MoM & Action Items không ảo giác), Phần C (PowerPoint 6 Slide Action Titles khớp 100% số liệu) kèm Nhật ký kiểm chứng con người.",
+        "classCode": "CSE122.01",
+        "due": "30/11/2026 • 23:59 (GMT+7)",
+        "status": "published",
+        "steps": [
+          {
+            "type": "Bước 1",
+            "text": ""
+          },
+          {
+            "type": "Bước 2",
+            "text": ""
+          },
+          {
+            "type": "Bước 3",
+            "text": ""
+          },
+          {
+            "type": "Bước 4",
+            "text": ""
+          },
+          {
+            "type": "Bước 5",
+            "text": ""
+          }
         ]
       },
       {
-        id: "TH-E03",
-        software: "Excel",
-        chapter: "Chương 1 • Tin học văn phòng",
-        title: "Tạo biểu đồ doanh số theo quý",
-        desc: "Sử dụng hàm SUM, AVERAGE và biểu đồ cột để so sánh doanh số theo quý.",
-        classCode: "CSE122.01",
-        due: "28/11/2026 • 23:59 (GMT+7)",
-        status: "open",
-        steps: [
-          { type: "Nhập dữ liệu", text: "Kiểm tra bảng doanh số 4 quý và định dạng tiền tệ." },
-          { type: "Công thức", text: "Dùng hàm SUM và AVERAGE tính tổng & trung bình." },
-          { type: "Chọn vùng", text: "Chọn vùng bảng dữ liệu gồm cả nhãn tiêu đề." },
-          { type: "Chèn biểu đồ", text: "Mở Insert → Clustered Column Chart." },
-          { type: "Hoàn thiện", text: "Thêm tiêu đề biểu đồ, nhãn số liệu và kiểm tra lại." }
+        "id": "TH-E01",
+        "chapterId": "ch1",
+        "software": "Excel",
+        "chapter": "Chương 1 • Tin học văn phòng",
+        "title": "Lập bảng điểm và thống kê kết quả học tập",
+        "desc": "Xây dựng Bảng điểm sát hạch khóa lặn 12 học viên: tính điểm tổng kết bằng địa chỉ tuyệt đối $D$3:$F$3 và ROUND, bắt điểm liệt bằng IF + AND + MIN, phân hạng chứng chỉ 4 mức rõ ràng, xét học bổng và thống kê bằng COUNTIF.",
+        "classCode": "CSE122.01",
+        "due": "30/11/2026 • 23:59 (GMT+7)",
+        "status": "published",
+        "steps": [
+          {
+            "type": "Bước 1",
+            "text": ""
+          },
+          {
+            "type": "Bước 2",
+            "text": ""
+          },
+          {
+            "type": "Bước 3",
+            "text": ""
+          },
+          {
+            "type": "Bước 4",
+            "text": ""
+          },
+          {
+            "type": "Bước 5",
+            "text": ""
+          }
         ]
       },
       {
-        id: "TH-P01",
-        software: "PowerPoint",
-        chapter: "Chương 1 • Tin học văn phòng",
-        title: "Thiết kế slide giới thiệu nhóm",
-        desc: "Thiết lập Slide Master, bố cục 5 trang chiếu và hiệu ứng chuyển trang tinh gọn.",
-        classCode: "CSE122.01",
-        due: "30/11/2026 • 23:59 (GMT+7)",
-        status: "open",
-        steps: [
-          { type: "Slide Master", text: "Mở View → Slide Master để thiết lập font và màu chủ đạo." },
-          { type: "Trang bìa", text: "Tạo tiêu đề đề tài và danh sách thành viên nhóm." },
-          { type: "Nội dung", text: "Trình bày 3 slide nội dung theo bố cục cân đối." },
-          { type: "Hình ảnh", text: "Chèn minh họa rõ nét, căn đều bằng Align." },
-          { type: "Chuyển cảnh", text: "Áp dụng hiệu ứng Fade/Morph đồng nhất và chạy thử." }
+        "id": "TH-E02",
+        "chapterId": "ch1",
+        "software": "Excel",
+        "chapter": "Chương 1 • Tin học văn phòng",
+        "title": "Phân tích dữ liệu khảo sát với VLOOKUP và Pivot Table",
+        "desc": "Hoàn thiện nhật ký 16 chuyến quan trắc bằng VLOOKUP + LEFT + IFERROR, tính phụ phí lặn sâu và doanh thu bằng IF, tổng hợp bằng Pivot Table + Slicer (Average cho nhiệt độ, độ mặn) và vẽ Combo Chart có Secondary Axis.",
+        "classCode": "CSE122.01",
+        "due": "30/11/2026 • 23:59 (GMT+7)",
+        "status": "published",
+        "steps": [
+          {
+            "type": "Bước 1",
+            "text": ""
+          },
+          {
+            "type": "Bước 2",
+            "text": ""
+          },
+          {
+            "type": "Bước 3",
+            "text": ""
+          },
+          {
+            "type": "Bước 4",
+            "text": ""
+          },
+          {
+            "type": "Bước 5",
+            "text": ""
+          }
         ]
       },
       {
-        id: "TH-W01",
-        software: "Word",
-        chapter: "Chương 1 • Tin học văn phòng",
-        title: "Định dạng văn bản, Styles và mục lục tự động",
-        desc: "Áp dụng Heading 1–2, căn lề chuẩn và tạo Table of Contents tự động.",
-        classCode: "CSE122.01",
-        due: "18/11/2026 • 23:59 (GMT+7)",
-        status: "archived",
-        steps: [
-          { type: "Định dạng trang", text: "Thiết lập khổ giấy A4 và lề chuẩn báo cáo." },
-          { type: "Áp dụng Styles", text: "Gán Heading 1 cho tên chương và Heading 2 cho đề mục." },
-          { type: "Chèn mục lục", text: "Tạo mục lục tự động bằng References → Table of Contents." }
+        "id": "TH-E03",
+        "chapterId": "ch1",
+        "software": "Excel",
+        "chapter": "Chương 1 • Tin học văn phòng",
+        "title": "Làm sạch dữ liệu ERP, thiết lập Data Validation và lọc động XLOOKUP/FILTER",
+        "desc": "Làm sạch 14 dòng nhật ký thiết bị quan trắc bẩn (xóa trùng lặp, tách cột Text to Columns, TRIM/CLEAN/PROPER/UPPER/SUBSTITUTE/VALUE), chuyển Excel Table, thiết lập Data Validation + Protect Sheet khóa công thức và xây dựng bảng tra cứu mảng động XLOOKUP, UNIQUE, FILTER, SORT.",
+        "classCode": "CSE122.01",
+        "due": "30/11/2026 • 23:59 (GMT+7)",
+        "status": "published",
+        "steps": [
+          {
+            "type": "Bước 1",
+            "text": ""
+          },
+          {
+            "type": "Bước 2",
+            "text": ""
+          },
+          {
+            "type": "Bước 3",
+            "text": ""
+          },
+          {
+            "type": "Bước 4",
+            "text": ""
+          },
+          {
+            "type": "Bước 5",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "TH-E04",
+        "chapterId": "ch1",
+        "software": "Excel",
+        "chapter": "Chương 1 • Tin học văn phòng",
+        "title": "Gộp dữ liệu Power Query, dựng Dashboard KPI 1 trang và chuẩn hóa in ấn",
+        "desc": "Xây dựng đường ống Power Query gộp tự động thư mục CSV tháng từ các trạm biển (Combine Files) và xoay bảng định mức ngang (Unpivot), dựng Dashboard KPI 1 trang 3 tầng nối đồng bộ bằng Slicer + Timeline + Report Connections, kiểm thử 1-click Refresh All, thiết lập Print Titles và kiểm toán an toàn Macro (.xlsm).",
+        "classCode": "CSE122.01",
+        "due": "30/11/2026 • 23:59 (GMT+7)",
+        "status": "published",
+        "steps": [
+          {
+            "type": "Bước 1",
+            "text": ""
+          },
+          {
+            "type": "Bước 2",
+            "text": ""
+          },
+          {
+            "type": "Bước 3",
+            "text": ""
+          },
+          {
+            "type": "Bước 4",
+            "text": ""
+          },
+          {
+            "type": "Bước 5",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "TH-P01",
+        "chapterId": "ch1",
+        "software": "PowerPoint",
+        "chapter": "Chương 1 • Tin học văn phòng",
+        "title": "Xây dựng bộ Slide bảo vệ dự án với Slide Master",
+        "desc": "Thiết kế bộ Slide 8 trang 16:9 bảo vệ dự án 'Bản đồ số Hệ sinh thái Tầng Mặt Trời' bằng Slide Master, thẻ chỉ số lớn, SmartArt, biểu đồ từ TH-E02, chuyển cảnh Morph, Speaker Notes và Embed Fonts.",
+        "classCode": "CSE122.01",
+        "due": "30/11/2026 • 23:59 (GMT+7)",
+        "status": "published",
+        "steps": [
+          {
+            "type": "Bước 1",
+            "text": ""
+          },
+          {
+            "type": "Bước 2",
+            "text": ""
+          },
+          {
+            "type": "Bước 3",
+            "text": ""
+          },
+          {
+            "type": "Bước 4",
+            "text": ""
+          },
+          {
+            "type": "Bước 5",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "TH-W01",
+        "chapterId": "ch1",
+        "software": "Word",
+        "chapter": "Chương 1 • Tin học văn phòng",
+        "title": "Soạn thảo và chuẩn hóa văn bản hành chính",
+        "desc": "Chuẩn hóa bản nháp Thông báo tuyển thành viên Đoàn Thám hiểm CSE122 theo Nghị định 30/2020/NĐ-CP: khổ A4, lề chuẩn, Quốc hiệu bằng bảng ẩn viền, định dạng đoạn và Phiếu đăng ký dùng Right Tab + Leader.",
+        "classCode": "CSE122.01",
+        "due": "30/11/2026 • 23:59 (GMT+7)",
+        "status": "published",
+        "steps": [
+          {
+            "type": "Bước 1",
+            "text": ""
+          },
+          {
+            "type": "Bước 2",
+            "text": ""
+          },
+          {
+            "type": "Bước 3",
+            "text": ""
+          },
+          {
+            "type": "Bước 4",
+            "text": ""
+          },
+          {
+            "type": "Bước 5",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "TH-W02",
+        "chapterId": "ch1",
+        "software": "Word",
+        "chapter": "Chương 1 • Tin học văn phòng",
+        "title": "Thiết kế biểu mẫu và lịch trình bằng bảng biểu",
+        "desc": "Dựng Bảng Lịch trình 12 ca lặn khảo sát rạn san hô trên khổ A4 ngang từ văn bản thô bằng Convert Text to Table, tiêu đề 2 tầng gộp ô, căn 9 hướng và tự động lặp tiêu đề qua trang 2.",
+        "classCode": "CSE122.01",
+        "due": "30/11/2026 • 23:59 (GMT+7)",
+        "status": "published",
+        "steps": [
+          {
+            "type": "Bước 1",
+            "text": ""
+          },
+          {
+            "type": "Bước 2",
+            "text": ""
+          },
+          {
+            "type": "Bước 3",
+            "text": ""
+          },
+          {
+            "type": "Bước 4",
+            "text": ""
+          },
+          {
+            "type": "Bước 5",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "TH-W03",
+        "chapterId": "ch1",
+        "software": "Word",
+        "chapter": "Chương 1 • Tin học văn phòng",
+        "title": "Dàn trang báo cáo và tạo mục lục tự động",
+        "desc": "Dàn trang Báo cáo Đa dạng sinh học biển nông thành 3 Section: Bìa không số, Lời mở đầu & Mục lục đánh số La Mã, nội dung đánh số Ả Rập từ 1, kèm Heading Styles, Multilevel List và Mục lục tự động 3 cấp.",
+        "classCode": "CSE122.01",
+        "due": "30/11/2026 • 23:59 (GMT+7)",
+        "status": "published",
+        "steps": [
+          {
+            "type": "Bước 1",
+            "text": ""
+          },
+          {
+            "type": "Bước 2",
+            "text": ""
+          },
+          {
+            "type": "Bước 3",
+            "text": ""
+          },
+          {
+            "type": "Bước 4",
+            "text": ""
+          },
+          {
+            "type": "Bước 5",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "TH-W04",
+        "chapterId": "ch1",
+        "software": "Word & Excel",
+        "chapter": "Chương 1 • Tin học văn phòng",
+        "title": "Trộn thư mời và giấy chứng nhận hàng loạt",
+        "desc": "Kết hợp Excel (10 bản ghi Thợ lặn) với Word Mail Merge để xuất 10 Thư mời & Thẻ Thợ Lặn Đại dương số: tự đổi Anh/Chị bằng If...Then...Else, chuẩn hóa ngày, tiền, chữ IN HOA bằng Switches Alt+F9 và kiểm tra bằng Preview Results.",
+        "classCode": "CSE122.01",
+        "due": "30/11/2026 • 23:59 (GMT+7)",
+        "status": "published",
+        "steps": [
+          {
+            "type": "Bước 1",
+            "text": ""
+          },
+          {
+            "type": "Bước 2",
+            "text": ""
+          },
+          {
+            "type": "Bước 3",
+            "text": ""
+          },
+          {
+            "type": "Bước 4",
+            "text": ""
+          },
+          {
+            "type": "Bước 5",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "TH-W05",
+        "chapterId": "ch1",
+        "software": "Word & PDF",
+        "chapter": "Chương 1 • Tin học văn phòng",
+        "title": "Cộng tác rà soát hợp đồng, thiết kế biểu mẫu khóa và xuất PDF sạch",
+        "desc": "Dùng Review → Compare phát hiện 3 sửa đổi ngầm trong dự thảo thỏa thuận thuê thiết bị quan trắc biển, phản biện bằng Track Changes & Comments, tẩy sạch dấu vết bằng Document Inspector, xuất PDF có Bookmarks từ Heading và thiết kế biểu mẫu xuất bến Content Controls khóa bằng Restrict Editing (Filling in forms).",
+        "classCode": "CSE122.01",
+        "due": "30/11/2026 • 23:59 (GMT+7)",
+        "status": "published",
+        "steps": [
+          {
+            "type": "Bước 1",
+            "text": ""
+          },
+          {
+            "type": "Bước 2",
+            "text": ""
+          },
+          {
+            "type": "Bước 3",
+            "text": ""
+          },
+          {
+            "type": "Bước 4",
+            "text": ""
+          },
+          {
+            "type": "Bước 5",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "TH-OS01",
+        "chapterId": "ch2",
+        "software": "Windows Settings / Task Manager / Activity Monitor",
+        "chapter": "Chương 2 • Hệ điều hành & Máy tính",
+        "title": "Khảo sát cấu hình phần cứng và giám sát tiến trình",
+        "desc": "Thu thập đầy đủ thông số OS/Firmware, CPU (Cores/Threads/L1-L3 Cache), RAM và ổ đĩa của máy tính trạm Tầng Ánh Sáng Yếu, đối chiếu chênh lệch GB vs GiB, quy đổi cơ số 450 sang BIN/HEX và giám sát an toàn Top 3 tiến trình kèm mã PID.",
+        "classCode": "CSE122.01",
+        "due": "30/11/2026 • 23:59 (GMT+7)",
+        "status": "published",
+        "steps": [
+          {
+            "type": "Bước 1",
+            "text": ""
+          },
+          {
+            "type": "Bước 2",
+            "text": ""
+          },
+          {
+            "type": "Bước 3",
+            "text": ""
+          },
+          {
+            "type": "Bước 4",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "TH-OS02",
+        "chapterId": "ch2",
+        "software": "File Explorer / Finder / 7-Zip",
+        "chapter": "Chương 2 • Hệ điều hành & Máy tính",
+        "title": "Tổ chức cây thư mục và quản lý tệp tin khoa học",
+        "desc": "Bật hiển thị đuôi tệp để phát hiện và loại bỏ tệp giả mạo đuôi kép (.pdf.bat), xây dựng cây thư mục phân cấp 4 nhánh chuẩn hóa không dấu gạch ngang (kebab-case) theo ngày ISO-8601, lập bảng đường dẫn tương đối và đóng gói .zip.",
+        "classCode": "CSE122.01",
+        "due": "30/11/2026 • 23:59 (GMT+7)",
+        "status": "published",
+        "steps": [
+          {
+            "type": "Bước 1",
+            "text": ""
+          },
+          {
+            "type": "Bước 2",
+            "text": ""
+          },
+          {
+            "type": "Bước 3",
+            "text": ""
+          },
+          {
+            "type": "Bước 4",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "TH-OS03",
+        "chapterId": "ch2",
+        "software": "PowerShell / Terminal (Bash)",
+        "chapter": "Chương 2 • Hệ điều hành & Máy tính",
+        "title": "Tự động hóa thao tác tệp tin bằng dòng lệnh (CLI)",
+        "desc": "Điều hướng thư mục, khởi tạo hàng loạt phân khu lưu trữ, phân loại tệp bằng ký tự đại diện wildcard (*), lọc cảnh báo bằng đường ống pipe (|), xuất báo cáo bằng chuyển hướng (> / >>) hoàn toàn trên PowerShell/Terminal và nén nộp .zip.",
+        "classCode": "CSE122.01",
+        "due": "30/11/2026 • 23:59 (GMT+7)",
+        "status": "published",
+        "steps": [
+          {
+            "type": "Bước 1",
+            "text": ""
+          },
+          {
+            "type": "Bước 2",
+            "text": ""
+          },
+          {
+            "type": "Bước 3",
+            "text": ""
+          },
+          {
+            "type": "Bước 4",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "TH-NET01",
+        "chapterId": "ch3",
+        "software": "Command Prompt / PowerShell / Terminal (ipconfig, ping, nslookup, tracert)",
+        "chapter": "Chương 3 • Mạng máy tính & Internet",
+        "title": "Khám phá cấu hình IP và chẩn đoán đường truyền mạng",
+        "desc": "Đóng vai Kỹ sư Thông tin Hải dương trực ca tại trạm nghiên cứu ngầm Abyss-03 (2.200m), sinh viên sử dụng bộ lệnh ipconfig /all, ping, nslookup và tracert để thu thập hồ sơ card mạng nội bộ, đo độ trễ 4 cự ly, đối chiếu phân giải DNS và vẽ lộ trình qua các chặng Router trung gian ra tuyến cáp quang biển quốc tế.",
+        "classCode": "CSE122.01",
+        "due": "30/11/2026 • 23:59 (GMT+7)",
+        "status": "published",
+        "steps": [
+          {
+            "type": "Bước 1",
+            "text": ""
+          },
+          {
+            "type": "Bước 2",
+            "text": ""
+          },
+          {
+            "type": "Bước 3",
+            "text": ""
+          },
+          {
+            "type": "Bước 4",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "TH-NET02",
+        "chapterId": "ch3",
+        "software": "Google Chrome hoặc Microsoft Edge DevTools (F12 – Thẻ Network & Certificate Viewer)",
+        "chapter": "Chương 3 • Mạng máy tính & Internet",
+        "title": "Quan sát HTTP Request & Response với trình duyệt DevTools",
+        "desc": "Ở độ sâu 3.200m của Tầng Vực Tối, sinh viên mở 'hộp đen giao thức' Chrome/Edge DevTools (thẻ Network) để giải phẫu gói tin HTTP/HTTPS chuẩn tại example.com, bắt chuỗi chuyển hướng 301/307 và mã lỗi 404, phân tích biểu đồ thác nước Waterfall và kiểm định chứng chỉ số TLS trên Wikipedia.",
+        "classCode": "CSE122.01",
+        "due": "30/11/2026 • 23:59 (GMT+7)",
+        "status": "published",
+        "steps": [
+          {
+            "type": "Bước 1",
+            "text": ""
+          },
+          {
+            "type": "Bước 2",
+            "text": ""
+          },
+          {
+            "type": "Bước 3",
+            "text": ""
+          },
+          {
+            "type": "Bước 4",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "TH-NET03",
+        "chapterId": "ch3",
+        "software": "Google Search, Google Scholar & Google Drive (hoặc Microsoft OneDrive)",
+        "chapter": "Chương 3 • Mạng máy tính & Internet",
+        "title": "Tìm kiếm học thuật nâng cao và tổ chức không gian đám mây",
+        "desc": "Chạm mốc 4.000m đáy Tầng Vực Tối, sinh viên rèn kỹ năng dùng toán tử tìm kiếm nâng cao (Search Operators) và Google Scholar để thu thập học liệu chính thống có trích dẫn chuẩn APA, đồng thời xây dựng cây thư mục dự án trên Cloud với ma trận phân quyền tối thiểu Viewer/Commenter/Editor và kiểm soát Version History.",
+        "classCode": "CSE122.01",
+        "due": "30/11/2026 • 23:59 (GMT+7)",
+        "status": "published",
+        "steps": [
+          {
+            "type": "Bước 1",
+            "text": ""
+          },
+          {
+            "type": "Bước 2",
+            "text": ""
+          },
+          {
+            "type": "Bước 3",
+            "text": ""
+          },
+          {
+            "type": "Bước 4",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "TH-NET04",
+        "chapterId": "ch3",
+        "software": "Gmail / Outlook, Google Calendar / Microsoft Teams, Trello / Planner, Google Forms & Sheets",
+        "chapter": "Chương 3 • Mạng máy tính & Internet",
+        "title": "Giao tiếp Email chuẩn BLUF, Điều phối họp trực tuyến và Vận hành không gian số",
+        "desc": "Tại trạm 4.000m cuối Tầng Vực Tối, sinh viên đóng vai Điều phối viên Công sở Số soạn 2 email công việc chuẩn BLUF xử lý đúng To/CC/BCC cùng cấu hình Filter/Rule, Schedule Send và Out-of-Office; lập Meeting Agenda 30 phút, checklist chia sẻ 1 cửa sổ an toàn và Biên bản họp MoM Action Items kèm kiểm chứng đầu ra AI; đồng thời dựng bảng Kanban 3 cột và luồng tự động hóa Forms-to-Sheet.",
+        "classCode": "CSE122.01",
+        "due": "30/11/2026 • 23:59 (GMT+7)",
+        "status": "published",
+        "steps": [
+          {
+            "type": "Bước 1",
+            "text": ""
+          },
+          {
+            "type": "Bước 2",
+            "text": ""
+          },
+          {
+            "type": "Bước 3",
+            "text": ""
+          },
+          {
+            "type": "Bước 4",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "TH-SEC01",
+        "chapterId": "ch4",
+        "software": "Bitwarden / KeePassXC & Authenticator App (TOTP)",
+        "chapter": "Chương 4 • An toàn & Bảo mật",
+        "title": "Thiết lập lá chắn tài khoản với trình quản lý mật khẩu và 2FA",
+        "desc": "Kiểm toán rò rỉ email, thiết kế Master Passphrase an toàn, thiết lập kho mật khẩu bằng Bitwarden/KeePassXC, kích hoạt xác thực 2 yếu tố TOTP và phương án lưu Recovery Codes an toàn (che mờ thông tin nhạy cảm khi nộp minh chứng).",
+        "classCode": "CSE122.01",
+        "due": "30/11/2026 • 23:59 (GMT+7)",
+        "status": "published",
+        "steps": [
+          {
+            "type": "Bước 1",
+            "text": ""
+          },
+          {
+            "type": "Bước 2",
+            "text": ""
+          },
+          {
+            "type": "Bước 3",
+            "text": ""
+          },
+          {
+            "type": "Bước 4",
+            "text": ""
+          },
+          {
+            "type": "Bước 5",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "TH-SEC02",
+        "chapterId": "ch4",
+        "software": "Trình duyệt / Bảng tính / Google Drive hoặc OneDrive",
+        "chapter": "Chương 4 • An toàn & Bảo mật",
+        "title": "Phân tích tình huống Phishing và lập kế hoạch sao lưu 3-2-1",
+        "desc": "Giám định kỹ thuật 5 mẫu Email/SMS/QR tình huống để bóc trần Typosquatting, Subdomain Spoofing và kỹ nghệ xã hội, đồng thời xây dựng và diễn tập khôi phục phương án sao lưu 3-2-1 kháng Ransomware cho dữ liệu học kỳ.",
+        "classCode": "CSE122.01",
+        "due": "30/11/2026 • 23:59 (GMT+7)",
+        "status": "published",
+        "steps": [
+          {
+            "type": "Bước 1",
+            "text": ""
+          },
+          {
+            "type": "Bước 2",
+            "text": ""
+          },
+          {
+            "type": "Bước 3",
+            "text": ""
+          },
+          {
+            "type": "Bước 4",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "TH-SEC03",
+        "chapterId": "ch4",
+        "software": "Excel / Google Sheets, Trình soạn thảo Markdown/Word & Khung Nghị định 13/2023/NĐ-CP",
+        "chapter": "Chương 4 • An toàn & Bảo mật",
+        "title": "Phân loại dữ liệu doanh nghiệp, Ẩn danh PII trước khi dùng AI và Kiểm tra an toàn Shadow AI / Macro",
+        "desc": "Ở độ sâu 6.000m Tầng Vực Sâu, sinh viên đóng vai Chuyên viên Kiểm toán An toàn Dữ liệu AI phân loại 10 tài liệu doanh nghiệp vào 4 cấp độ nhạy cảm gắn với Nghị định 13/2023/NĐ-CP, ẩn danh hoàn toàn tập dữ liệu nhân sự/bảng lương trước khi viết Prompt CGSE phân tích, và xây dựng bộ Checklist 12 tiêu chí phòng vệ Shadow AI, Prompt Injection, Macro .xlsm và kiểm toán OOD ROV AURA-05.",
+        "classCode": "CSE122.01",
+        "due": "30/11/2026 • 23:59 (GMT+7)",
+        "status": "published",
+        "steps": [
+          {
+            "type": "Bước 1",
+            "text": ""
+          },
+          {
+            "type": "Bước 2",
+            "text": ""
+          },
+          {
+            "type": "Bước 3",
+            "text": ""
+          },
+          {
+            "type": "Bước 4",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "TH-ALG01",
+        "chapterId": "ch5",
+        "software": "draw.io / Mermaid / Python",
+        "chapter": "Chương 5 • Tư duy thuật toán",
+        "title": "Phân tích Input–Output và vẽ lưu đồ thuật toán thực tế",
+        "desc": "Lập bảng IPO, viết giả mã và vẽ lưu đồ khối chuẩn ISO 5807 cho 3 mô-đun an toàn tàu lặn Hadal Explorer ở 7.800m: tính thời gian oxy dự trữ, khóa liên động khoang mẫu và cảnh báo áp suất 4 mức.",
+        "classCode": "CSE122.01",
+        "due": "30/11/2026 • 23:59 (GMT+7)",
+        "status": "published",
+        "steps": [
+          {
+            "type": "Bước 1",
+            "text": ""
+          },
+          {
+            "type": "Bước 2",
+            "text": ""
+          },
+          {
+            "type": "Bước 3",
+            "text": ""
+          },
+          {
+            "type": "Bước 4",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "TH-ALG02",
+        "chapterId": "ch5",
+        "software": "draw.io / Mermaid / Python",
+        "chapter": "Chương 5 • Tư duy thuật toán",
+        "title": "Mô phỏng cấu trúc rẽ nhánh, vòng lặp và lập bảng vết",
+        "desc": "Lập Bảng vết (Trace Table) từng bước cho bộ lọc tín hiệu địa chấn rãnh sâu 9.500m, giải thích lỗi vòng lặp vô hạn và cài đặt chương trình Python thống kê tổng, trung bình, cực đại đầu tiên và đếm mức cảnh báo.",
+        "classCode": "CSE122.01",
+        "due": "30/11/2026 • 23:59 (GMT+7)",
+        "status": "published",
+        "steps": [
+          {
+            "type": "Bước 1",
+            "text": ""
+          },
+          {
+            "type": "Bước 2",
+            "text": ""
+          },
+          {
+            "type": "Bước 3",
+            "text": ""
+          },
+          {
+            "type": "Bước 4",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "TH-ALG03",
+        "chapterId": "ch5",
+        "software": "draw.io / Mermaid / Python",
+        "chapter": "Chương 5 • Tư duy thuật toán",
+        "title": "Thiết kế và kiểm thử thuật toán tìm kiếm & sắp xếp",
+        "desc": "Mô phỏng Selection Sort trên 7 mẫu trầm tích Challenger Deep 11.000m, lập bảng vết Binary Search, thiết kế 6 Test Cases 3 lớp bắt lỗi Off-by-one và sửa hàm chuẩn kèm kiểm thử hồi quy.",
+        "classCode": "CSE122.01",
+        "due": "30/11/2026 • 23:59 (GMT+7)",
+        "status": "published",
+        "steps": [
+          {
+            "type": "Bước 1",
+            "text": ""
+          },
+          {
+            "type": "Bước 2",
+            "text": ""
+          },
+          {
+            "type": "Bước 3",
+            "text": ""
+          },
+          {
+            "type": "Bước 4",
+            "text": ""
+          }
         ]
       }
     ],
