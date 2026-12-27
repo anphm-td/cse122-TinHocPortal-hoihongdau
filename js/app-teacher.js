@@ -37,92 +37,210 @@
     var A = window.THPAuth;
     if (!S || !A) return;
 
-    var students = A.getStudentsByClass("all");
-    var subs = S.load("submissions");
-    var pendingSubs = subs.filter(function (s) { return s.status === "waiting" || s.status === "resubmitted"; });
-    var openPractices = S.load("practices").filter(function (p) { return p.status !== "archived"; });
-    var gradedStudents = students.filter(function (s) { return s.gpa && s.gpa > 0; });
-    var avgGpa = gradedStudents.length
-      ? (gradedStudents.reduce(function (sum, s) { return sum + Number(s.gpa); }, 0) / gradedStudents.length).toFixed(1)
-      : "7.8";
-
+    var classTabsEl = document.getElementById("tdash-class-tabs");
+    var subtitleEl = document.getElementById("tdash-subtitle");
+    var gpaLabelEl = document.getElementById("tdash-gpa-label");
+    var pendingBadgeEl = document.getElementById("tdash-pending-badge");
+    var gradedSummaryEl = document.getElementById("tdash-graded-summary");
+    var tbody = document.querySelector("#teacher-grading-tbody, .table--light tbody");
     var stats = document.querySelectorAll("#teacher-stats-grid .stat-card, .grid--4 .stat-card");
-    if (stats[0]) {
-      stats[0].querySelector(".stat-card__value").textContent = String(students.length);
-      var classUnits = {};
-      students.forEach(function (st) { if (st.unit) classUnits[st.unit] = true; });
-      var unitCount = Object.keys(classUnits).length || 2;
-      stats[0].querySelector(".stat-card__meta").textContent = unitCount + " lớp đang giảng dạy";
+    var clsFilter = "all";
+
+    function getClassesData() {
+      var allStudents = A.getStudentsByClass("all");
+      var storedClasses = S.load("classes") || [];
+      var seen = {};
+      var list = [];
+
+      storedClasses.forEach(function (c) {
+        if (!c || !c.code) return;
+        var stList = A.getStudentsByClass(c.code);
+        if (c.status === "archived" && stList.length === 0) return;
+        seen[c.code] = true;
+        list.push({
+          code: c.code,
+          title: c.code,
+          subtitle: [c.schedule, c.room].filter(Boolean).join(" • ") || (c.name || "Tin học đại cương"),
+          term: c.term || "HK1 2026–2027",
+          count: stList.length
+        });
+      });
+
+      allStudents.forEach(function (st) {
+        if (!st.unit || seen[st.unit]) return;
+        seen[st.unit] = true;
+        list.push({
+          code: st.unit,
+          title: st.unit,
+          subtitle: "Tin học đại cương",
+          term: "HK1 2026–2027",
+          count: A.getStudentsByClass(st.unit).length
+        });
+      });
+
+      return {
+        all: {
+          code: "all",
+          title: "Tất cả lớp",
+          subtitle: "Tổng hợp " + list.length + " lớp đang giảng dạy",
+          term: "HK1 2026–2027",
+          count: allStudents.length
+        },
+        classes: list
+      };
     }
-    if (stats[1]) {
-      stats[1].querySelector(".stat-card__value").textContent = String(pendingSubs.length).padStart(2, "0");
-      var waitingCount = pendingSubs.filter(function (s) { return s.status === "waiting"; }).length;
-      var resubCount = pendingSubs.filter(function (s) { return s.status === "resubmitted"; }).length;
-      var meta1 = stats[1].querySelector(".stat-card__meta");
-      if (meta1) {
-        meta1.textContent = pendingSubs.length === 0
-          ? "Đã chấm hết bài nộp"
-          : (resubCount > 0 ? waitingCount + " chờ chấm · " + resubCount + " nộp lại" : waitingCount + " bài ưu tiên phản hồi");
+
+    function render() {
+      var classData = getClassesData();
+      var allItems = [classData.all].concat(classData.classes);
+      var activeClass = allItems.find(function (c) { return c.code === clsFilter; }) || classData.all;
+
+      var students = A.getStudentsByClass(clsFilter);
+      var allSubs = S.load("submissions") || [];
+      var scopedSubs = clsFilter === "all"
+        ? allSubs
+        : allSubs.filter(function (s) { return s.classCode === clsFilter; });
+      var pendingSubs = scopedSubs
+        .filter(function (s) { return s.status === "waiting" || s.status === "resubmitted"; })
+        .sort(function (a, b) {
+          if (a.status === b.status) return 0;
+          return a.status === "resubmitted" ? -1 : 1;
+        });
+      var gradedSubsCount = scopedSubs.filter(function (s) { return s.status === "graded"; }).length;
+
+      var allOpenPractices = (S.load("practices") || []).filter(function (p) { return p.status !== "archived"; });
+      var openPractices = clsFilter === "all"
+        ? allOpenPractices
+        : allOpenPractices.filter(function (p) { return !p.classCode || p.classCode === clsFilter; });
+
+      var gradedStudents = students.filter(function (s) { return s.gpa && Number(s.gpa) > 0; });
+      var avgGpa = gradedStudents.length
+        ? (gradedStudents.reduce(function (sum, s) { return sum + Number(s.gpa); }, 0) / gradedStudents.length).toFixed(1)
+        : "—";
+
+      if (subtitleEl) {
+        subtitleEl.textContent = clsFilter === "all"
+          ? "Tổng quan " + classData.classes.length + " lớp đang giảng dạy và các bài nộp cần xử lý hôm nay."
+          : "Tổng quan lớp " + clsFilter + " và các bài nộp cần xử lý hôm nay.";
       }
-    }
-    if (stats[2]) {
-      stats[2].querySelector(".stat-card__value").textContent = String(openPractices.length).padStart(2, "0");
-      var meta2 = stats[2].querySelector(".stat-card__meta");
-      if (meta2) meta2.textContent = "Đang mở cho sinh viên nộp";
-    }
-    if (stats[3]) {
-      stats[3].querySelector(".stat-card__value").textContent = avgGpa;
-      var meta3 = stats[3].querySelector(".stat-card__meta");
-      if (meta3) meta3.textContent = "Tính trên " + gradedStudents.length + " sinh viên";
-    }
 
-    var topbarPending = document.querySelector(".topbar__context .mono-sky");
-    if (topbarPending) {
-      topbarPending.textContent = pendingSubs.length + " bài";
-    }
-
-    var supportWrap = document.getElementById("teacher-support-list");
-    if (supportWrap) {
-      var needSupport = students.filter(function (st) {
-        return st.trackingType === "support" || (Number(st.gpa) > 0 && Number(st.gpa) < 6.0);
-      }).slice(0, 4);
-      if (needSupport.length) {
-        supportWrap.innerHTML = needSupport.map(function (st) {
+      if (classTabsEl) {
+        classTabsEl.innerHTML = allItems.map(function (item) {
+          var isActive = clsFilter === item.code;
+          var isAll = item.code === "all";
           return (
-            '<a class="action-tile support-tile" href="teacher-analysis.html">' +
-              '<div class="d-flex justify-content-between align-items-center w-100 gap-2">' +
-                '<span class="action-tile__title">' + S.esc(st.name) + "</span>" +
-                '<span class="badge badge-warning font-monospace">GPA ' + S.esc(String(st.gpa)) + "</span>" +
-              "</div>" +
-              '<span class="action-tile__desc">' + S.esc(st.unit || "CSE122") + " · " + S.esc(st.tracking || "Cần theo dõi thêm") + "</span>" +
-            "</a>"
+            '<button type="button" role="tab" class="analysis-class-tab' + (isActive ? " is-active" : "") + (isAll ? " analysis-class-tab--all" : "") + '"' +
+            ' data-tdash-cls="' + S.esc(item.code) + '" aria-selected="' + (isActive ? "true" : "false") + '">' +
+              '<span class="analysis-class-tab__name">' + S.esc(item.title) + '</span>' +
+              '<span class="analysis-class-tab__count">' + item.count + ' SV</span>' +
+            '</button>'
           );
         }).join("");
-      } else {
-        supportWrap.innerHTML =
-          '<div class="action-tile">' +
-            '<span class="action-tile__title">Không có cảnh báo học tập</span>' +
-            '<span class="action-tile__desc">Tất cả sinh viên đang đạt mức tiến độ ổn định.</span>' +
-          "</div>";
       }
+      if (stats[0]) {
+        stats[0].querySelector(".stat-card__value").textContent = String(students.length);
+        stats[0].querySelector(".stat-card__meta").textContent = clsFilter === "all"
+          ? classData.classes.length + " lớp đang giảng dạy"
+          : "Thuộc lớp " + clsFilter;
+      }
+      if (stats[1]) {
+        stats[1].querySelector(".stat-card__value").textContent = String(pendingSubs.length).padStart(2, "0");
+        var waitingCount = pendingSubs.filter(function (s) { return s.status === "waiting"; }).length;
+        var resubCount = pendingSubs.filter(function (s) { return s.status === "resubmitted"; }).length;
+        var meta1 = stats[1].querySelector(".stat-card__meta");
+        if (meta1) {
+          meta1.textContent = pendingSubs.length === 0
+            ? "Đã chấm hết bài nộp"
+            : (resubCount > 0 ? waitingCount + " chờ chấm • " + resubCount + " nộp lại" : waitingCount + " bài cần phản hồi");
+        }
+      }
+      if (stats[2]) {
+        stats[2].querySelector(".stat-card__value").textContent = String(openPractices.length).padStart(2, "0");
+        var swNames = [];
+        openPractices.forEach(function (p) {
+          if (p.software && swNames.indexOf(p.software) === -1) swNames.push(p.software);
+        });
+        var meta2 = stats[2].querySelector(".stat-card__meta");
+        if (meta2) {
+          meta2.textContent = swNames.length ? swNames.join(" • ") : "Chưa có bài đang mở";
+        }
+      }
+      if (stats[3]) {
+        if (gpaLabelEl) {
+          gpaLabelEl.textContent = clsFilter === "all" ? "Điểm TB chung" : "Điểm TB lớp";
+        }
+        stats[3].querySelector(".stat-card__value").textContent = avgGpa;
+        var meta3 = stats[3].querySelector(".stat-card__meta");
+        if (meta3) {
+          if (!students.length) {
+            meta3.textContent = "Chưa có sinh viên";
+          } else if (gradedStudents.length < students.length) {
+            meta3.textContent = "Tính trên " + gradedStudents.length + "/" + students.length + " SV có điểm";
+          } else {
+            meta3.textContent = "Tính trên " + gradedStudents.length + " sinh viên";
+          }
+        }
+      }
+
+      var totalPendingAll = allSubs.filter(function (s) {
+        return s.status === "waiting" || s.status === "resubmitted";
+      }).length;
+      var topbarPending = document.querySelector(".topbar__context .mono-sky");
+      if (topbarPending) {
+        topbarPending.textContent = totalPendingAll + " bài";
+      }
+
+      if (pendingBadgeEl) {
+        pendingBadgeEl.textContent = pendingSubs.length + " chờ chấm";
+        pendingBadgeEl.className = "tdash-count-pill " + (pendingSubs.length > 0 ? "tdash-count-pill--warn" : "tdash-count-pill--ok");
+      }
+      if (gradedSummaryEl) {
+        gradedSummaryEl.textContent = scopedSubs.length
+          ? "Đã chấm " + gradedSubsCount + "/" + scopedSubs.length + " bài nộp"
+          : "Chưa có bài nộp nào";
+      }
+
+      if (tbody) {
+        if (pendingSubs.length) {
+          tbody.innerHTML = pendingSubs.slice(0, 6).map(function (sub) {
+            var isResub = sub.status === "resubmitted";
+            var stLabel = isResub ? "Đã nộp lại" : "Chờ chấm";
+            var stClass = isResub ? "tdash-status--info" : "tdash-status--warn";
+            var clsTag = clsFilter === "all" && sub.classCode
+              ? '<span class="tdash-cls-tag">' + S.esc(sub.classCode) + "</span>"
+              : "";
+            return (
+              "<tr>" +
+                '<td data-label="Sinh viên"><div class="tdash-student-cell"><span>' + S.esc(sub.studentName) + "</span>" + clsTag + "</div></td>" +
+                '<td data-label="Bài" class="text-nowrap"><span class="mono" title="' + S.esc(sub.practiceTitle || "") + '">' + S.esc(sub.practiceId) + "</span></td>" +
+                '<td data-label="Thời gian nộp" class="text-nowrap text-body-secondary">' + S.esc(sub.submittedAt) + "</td>" +
+                '<td data-label="Trạng thái" class="text-nowrap"><span class="tdash-status ' + stClass + '">' + stLabel + "</span></td>" +
+                '<td data-label="Hành động" class="text-nowrap text-end"><a class="tdash-action-link" href="teacher-grading.html?sub=' + encodeURIComponent(sub.id) + '">Chấm bài →</a></td>' +
+              "</tr>"
+            );
+          }).join("");
+        } else {
+          tbody.innerHTML =
+            '<tr><td colspan="5" class="tdash-empty-cell">' +
+              (clsFilter === "all"
+                ? "Tất cả bài nộp đã được chấm xong."
+                : "Lớp " + S.esc(clsFilter) + " hiện không có bài nộp nào đang chờ chấm.") +
+            "</td></tr>";
+        }
+      }
+
     }
 
-    var tbody = document.querySelector("#teacher-grading-tbody, .table--light tbody");
-    if (tbody) {
-      var rows = subs.slice(0, 5);
-      tbody.innerHTML = rows.map(function (sub) {
-        var stLabel = sub.status === "graded" ? "Đã chấm (" + sub.score + ")" : sub.status === "rejected" ? "Yêu cầu sửa" : sub.status === "resubmitted" ? "Đã nộp lại" : "Chờ chấm";
-        return (
-          "<tr>" +
-            '<td data-label="Sinh viên">' + S.esc(sub.studentName) + "</td>" +
-            '<td data-label="Bài" class="text-nowrap"><span class="mono">' + S.esc(sub.practiceId) + "</span></td>" +
-            '<td data-label="Thời gian" class="text-nowrap">' + S.esc(sub.submittedAt) + "</td>" +
-            '<td data-label="Trạng thái" class="text-nowrap">' + S.esc(stLabel) + "</td>" +
-            '<td data-label="Hành động" class="text-nowrap"><a class="link-primary fw-medium" href="teacher-grading.html?sub=' + encodeURIComponent(sub.id) + '">' + (sub.status === "graded" ? "Xem điểm" : "Chấm") + "</a></td>" +
-          "</tr>"
-        );
-      }).join("");
+    if (classTabsEl) {
+      classTabsEl.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-tdash-cls]");
+        if (!btn) return;
+        clsFilter = btn.getAttribute("data-tdash-cls");
+        render();
+      });
     }
+
+    render();
   }
 
   /* ---------- 2. Quản lý bài thực hành (teacher-practice-manage.html) ---------- */
