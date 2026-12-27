@@ -508,7 +508,7 @@
     }
     if (!mount) return;
 
-    var activeTab = window.location.hash === "#recall" ? "recall" : "overview"; // overview | mismatches | breakpoints | recall
+    var activeTab = window.location.hash === "#recall" ? "recall" : "overview"; // overview | recall
     var openRecallLessonId = null;
     var recallPickMap = {};
     var recallConfMap = {};
@@ -666,20 +666,14 @@
 
       var cs = summary.calibrationStats;
       var counts = cs.counts || {};
-      var mismatches = summary.mismatches || [];
-      var breakpoints = summary.breakpoints || [];
       var recallQueue = summary.recallQueue || [];
 
       var panelTitle = "Nhật ký ôn tập";
-      var panelSub = isOcean
-        ? "Theo dõi mức độ hiểu đúng bản thân, câu dễ nhầm, điểm cốt lõi và bài ôn nhanh 60 giây."
-        : "Theo dõi mức độ hiểu đúng bản thân, câu dễ nhầm, điểm cốt lõi và bài ôn nhanh 60 giây.";
+      var panelSub = "Theo dõi mức độ hiểu đúng bản thân và lịch ôn nhanh 60 giây.";
 
       var tabsHtml =
-        '<div class="filter-row" role="group" aria-label="Mục Nhật ký ôn tập">' +
+        '<div class="filter-row" style="grid-template-columns: repeat(2, minmax(0, 1fr));" role="group" aria-label="Mục Nhật ký ôn tập">' +
           '<button type="button" class="btn btn--secondary btn--sm' + (activeTab === "overview" ? " is-on" : "") + '" data-dl-tab="overview">Tổng quan</button>' +
-          '<button type="button" class="btn btn--secondary btn--sm' + (activeTab === "mismatches" ? " is-on" : "") + '" data-dl-tab="mismatches">Câu dễ nhầm (' + mismatches.length + ")</button>" +
-          '<button type="button" class="btn btn--secondary btn--sm' + (activeTab === "breakpoints" ? " is-on" : "") + '" data-dl-tab="breakpoints">Điểm cốt lõi (' + breakpoints.length + ")</button>" +
           '<button type="button" class="btn btn--secondary btn--sm' + (activeTab === "recall" ? " is-on" : "") + '" data-dl-tab="recall">Lịch ôn tập (' + recallQueue.length + ")</button>" +
         "</div>";
 
@@ -755,81 +749,7 @@
             : '<span class="badge badge--success">Trí nhớ ổn định</span>') +
         "</div>";
 
-      // 2) Danh sách câu dễ nhầm cần xem lại
-      var mismatchesHtml = mismatches.length
-        ? '<div class="mismatch-list">' +
-            mismatches.slice(0, 12).map(function (m) {
-              var isHigh = !!m.isHighConfidenceError;
-              return (
-                '<article class="mismatch-card' + (isHigh ? " mismatch-card--high" : "") + '">' +
-                  '<div class="d-flex justify-content-between align-items-center flex-wrap" style="gap:8px;">' +
-                    '<div class="d-flex align-items-center flex-wrap" style="gap:6px;">' +
-                      '<span class="badge ' + (isHigh ? "badge--error" : "badge--warning") + '">' +
-                        (isHigh ? "Ưu tiên ôn lại • Tự tin " + m.confidence + "/5" : "Cần xem lại • Tự tin " + m.confidence + "/5") +
-                      "</span>" +
-                      '<strong style="font-size:var(--fs-sm);">' + esc(cleanLearnerText(m.lessonTitle || m.lessonId)) + "</strong>" +
-                    "</div>" +
-                    '<span class="mono text-muted">' + esc(formatShortDate(m.timestamp)) + "</span>" +
-                  "</div>" +
-                  (m.prompt ? '<p style="font-size:var(--fs-sm);">' + esc(cleanLearnerText(m.prompt)) + "</p>" : "") +
-                  '<div class="mismatch-diff">' +
-                    '<div class="mismatch-diff__box"><span class="mono text-muted">BẠN ĐÃ CHỌN</span><p style="margin-top:2px;">' + esc(cleanLearnerText(m.predicted || "—")) + "</p></div>" +
-                    '<div class="mismatch-diff__box"><span class="mono" style="color:var(--c-success);">ĐÁP ÁN ĐÚNG</span><p style="margin-top:2px;">' + esc(cleanLearnerText(m.actual || "—")) + "</p></div>" +
-                  "</div>" +
-                  (m.explain ? '<p class="text-secondary" style="font-size:var(--fs-xs);"><strong>Giải thích:</strong> ' + esc(cleanLearnerText(m.explain)) + "</p>" : "") +
-                  '<div class="d-flex justify-content-between align-items-center flex-wrap" style="gap:8px; margin-top:4px;">' +
-                    '<div class="d-flex" style="gap:6px; flex:1; min-width:220px;">' +
-                      '<input type="text" class="field__input" style="height:34px; font-size:var(--fs-xs);" placeholder="Mình vừa nhầm ở điểm nào?" value="' + esc(m.selfExplanation || "") + '" data-mismatch-note="' + esc(m.id) + '">' +
-                      '<button type="button" class="btn btn--secondary btn--sm" data-save-note="' + esc(m.id) + '">Lưu ghi chú</button>' +
-                    "</div>" +
-                    '<button type="button" class="btn btn--sm ' + (m.resolved ? "btn--secondary" : "btn--primary") + '" data-resolve-mismatch="' + esc(m.id) + '" data-resolved="' + (m.resolved ? "1" : "0") + '">' +
-                      (m.resolved ? "Đã hiểu rõ" : "Đánh dấu đã hiểu") +
-                    "</button>" +
-                  "</div>" +
-                "</article>"
-              );
-            }).join("") +
-          "</div>"
-        : '<div class="empty-state"><p class="empty-state__title">Chưa có câu dễ nhầm nào cần xem lại</p><p class="empty-state__desc">Khi bạn làm Thử đoán trong bài giảng hoặc làm bài kiểm tra kèm mức tự tin (1–5), các câu sai sẽ tự động được gom về đây để bạn ôn đúng trọng tâm.</p><a class="btn btn--primary btn--sm" href="student-lesson-view.html" style="margin-top:10px;">Vào bài giảng</a></div>';
-
-      // 3) Điểm cốt lõi & bản chất thật đã mở (chỉ nâng lên "Đã nắm vững" khi vượt qua câu ôn nhanh 60 giây!)
-      var breakpointsHtml = breakpoints.length
-        ? '<div class="breakpoint-atlas">' +
-            breakpoints.map(function (bp) {
-              var mastered = bp.status === "mastered";
-              return (
-                '<article class="breakpoint-card">' +
-                  '<div class="breakpoint-card__head">' +
-                    '<div class="d-flex align-items-center flex-wrap" style="gap:8px;">' +
-                      '<span class="editor-chip mono">' + esc(bp.lessonId) + "</span>" +
-                      '<strong style="font-size:var(--fs-sm);">' + esc(cleanLearnerText(bp.lessonTitle || bp.lessonId)) + "</strong>" +
-                      '<span class="badge ' + (mastered ? "badge--success" : "badge--info") + '">' + (mastered ? "Đã nắm vững" : "Đã xem") + "</span>" +
-                    "</div>" +
-                    (!mastered
-                      ? '<button type="button" class="btn btn--secondary btn--sm" data-bp-verify="' + esc(bp.lessonId) + '" data-bp-ch="' + esc(bp.chapterId || "") + '" data-bp-title="' + esc(bp.lessonTitle || bp.lessonId) + '">Ôn nhanh để xác nhận nắm vững</button>'
-                      : "") +
-                  "</div>" +
-                  '<div class="breakpoint-card__grid">' +
-                    '<div class="breakpoint-stage breakpoint-stage--metaphor">' +
-                      '<span class="breakpoint-stage__label">1. Cách hiểu phổ biến</span>' +
-                      '<p class="breakpoint-stage__text">' + esc(cleanLearnerText(bp.surfaceMetaphor)) + "</p>" +
-                    "</div>" +
-                    '<div class="breakpoint-stage breakpoint-stage--break">' +
-                      '<span class="breakpoint-stage__label">2. Điểm dễ hiểu nhầm</span>' +
-                      '<p class="breakpoint-stage__text">' + esc(cleanLearnerText(bp.breakpointScenario)) + "</p>" +
-                    "</div>" +
-                    '<div class="breakpoint-stage breakpoint-stage--machine">' +
-                      '<span class="breakpoint-stage__label">3. Bản chất thật</span>' +
-                      '<p class="breakpoint-stage__text">' + esc(cleanLearnerText(bp.notionalMachine)) + "</p>" +
-                    "</div>" +
-                  "</div>" +
-                "</article>"
-              );
-            }).join("") +
-          "</div>"
-        : '<div class="empty-state"><p class="empty-state__title">Chưa có điểm cốt lõi nào được lưu</p><p class="empty-state__desc">Mở mục <strong>Điểm dễ hiểu nhầm &amp; Bản chất thật</strong> trong bất kỳ bài giảng nào để lưu lại các kiến thức cốt lõi tại đây.</p><a class="btn btn--primary btn--sm" href="student-lesson-view.html" style="margin-top:10px;">Mở bài giảng</a></div>';
-
-      // 4) Hàng đợi ôn nhanh 60 giây (Câu hỏi tình huống vận dụng có chấm điểm thật)
+      // 2) Hàng đợi ôn nhanh 60 giây (Câu hỏi tình huống vận dụng có chấm điểm thật)
       var recallHtml = recallQueue.length
         ? '<div class="recall-queue">' +
             recallQueue.map(function (item) {
@@ -937,12 +857,7 @@
           diagnosticsHtml +
           matrixHtml +
           chipsSummaryHtml +
-          (mismatches.length ? ('<div class="stack" style="gap:var(--sp-3);"><h3 style="font-size:var(--fs-base);">Câu dễ nhầm gần nhất</h3>' + mismatchesHtml + "</div>") : "") +
           (recallQueue.length ? ('<div class="stack" style="gap:var(--sp-3);"><h3 style="font-size:var(--fs-base);">Lịch ôn nhanh 60 giây</h3>' + recallHtml + "</div>") : "");
-      } else if (activeTab === "mismatches") {
-        bodyHtml = mismatchesHtml;
-      } else if (activeTab === "breakpoints") {
-        bodyHtml = breakpointsHtml;
       } else {
         bodyHtml = recallHtml;
       }
@@ -963,45 +878,6 @@
       mount.querySelectorAll("[data-dl-tab]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           activeTab = btn.getAttribute("data-dl-tab");
-          render();
-        });
-      });
-
-      mount.querySelectorAll("[data-save-note]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          var id = btn.getAttribute("data-save-note");
-          var inp = mount.querySelector('[data-mismatch-note="' + id + '"]');
-          if (D && inp) {
-            D.updateMismatchReflection(id, inp.value);
-            if (window.THPStore) window.THPStore.toast("Đã lưu ghi chú", "Ghi chú của bạn đã được lưu vào Nhật ký ôn tập.");
-          }
-        });
-      });
-
-      mount.querySelectorAll("[data-resolve-mismatch]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          var id = btn.getAttribute("data-resolve-mismatch");
-          var nextVal = btn.getAttribute("data-resolved") !== "1";
-          if (D) {
-            D.resolveMismatch(id, nextVal);
-            render();
-          }
-        });
-      });
-
-      mount.querySelectorAll("[data-bp-verify]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          var lid = btn.getAttribute("data-bp-verify");
-          var chId = btn.getAttribute("data-bp-ch");
-          var title = btn.getAttribute("data-bp-title");
-          if (D && typeof D.scheduleRecall === "function") {
-            D.scheduleRecall(lid, { chapterId: chId, lessonTitle: title });
-          }
-          activeTab = "recall";
-          openRecallLessonId = lid;
-          delete recallPickMap[lid];
-          delete recallConfMap[lid];
-          delete recallGradedMap[lid];
           render();
         });
       });
