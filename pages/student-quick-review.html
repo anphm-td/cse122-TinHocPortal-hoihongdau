@@ -92,19 +92,17 @@
           </div>
         </section>
 
-        <!-- Thanh nhắc lịch ôn tập (Spaced Repetition) -->
+        <!-- Thanh nhắc lịch ôn tập & Thẻ đang giảm % mạnh nhất -->
         <section id="qr-reminder-card" class="card" aria-label="Nhắc lịch ôn tập">
-          <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
-            <div class="d-flex flex-column gap-1">
+          <div class="card-body d-flex flex-column gap-3">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
               <div class="d-flex flex-wrap align-items-center gap-2">
                 <span id="qr-due-badge" class="badge badge--warning">0 thẻ cần ôn ngay</span>
-                <span id="qr-next-review-text" class="text-body-secondary small">Đang tính lịch ôn tập...</span>
+                <span id="qr-next-review-text" class="text-body-secondary small">Mỗi tuần giữ 100% — từ ngày thứ 8 không ôn giảm 10%/ngày.</span>
               </div>
-              <p class="text-body-secondary small mb-0">Hệ thống tự động hẹn lịch ôn lại theo mức độ ghi nhớ: Chưa nhớ → 10 phút • Nhớ lần 1 → 1 ngày • Lần 2 → 3 ngày • Lần 3 → 7 ngày • Lần 4+ → 14 ngày.</p>
+              <button type="button" id="qr-btn-due" class="btn btn-outline-primary btn-sm">Lọc thẻ đang giảm %</button>
             </div>
-            <div class="d-flex align-items-center gap-2">
-              <button type="button" id="qr-btn-due" class="btn btn-outline-primary btn-sm">Ôn thẻ đến hạn</button>
-            </div>
+            <div id="qr-worst-host"></div>
           </div>
         </section>
 
@@ -137,17 +135,17 @@
           </div>
         </section>
 
-        <!-- Danh sách thẻ ôn tập theo chương -->
+        <!-- Danh sách thẻ ôn tập theo chương (dạng list) -->
         <section class="card" aria-label="Kho câu hỏi ôn nhanh theo chương">
           <div class="card-body">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
               <div>
-                <h2 id="qr-list-title" class="h5 fw-bold mb-0">Câu hỏi ôn tập</h2>
-                <p id="qr-list-sub" class="text-body-secondary small mb-0">Bấm "Xem đáp án" trên từng thẻ để tự kiểm tra kiến thức.</p>
+                <h2 id="qr-list-title" class="h5 fw-bold mb-0">Danh sách Flashcard theo chương</h2>
+                <p id="qr-list-sub" class="text-body-secondary small mb-0">Bấm "Xem đáp án" hoặc "Ôn thẻ này" trên từng dòng.</p>
               </div>
               <input type="search" id="qr-search" class="form-control form-control-sm" style="width: 240px;" placeholder="Tìm nhanh câu hỏi...">
             </div>
-            <div id="qr-cards-list" class="row g-3"></div>
+            <div id="qr-cards-list" class="list-group list-group-flush"></div>
           </div>
         </section>
       </div>
