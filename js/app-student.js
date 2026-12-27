@@ -6718,25 +6718,60 @@
       }
 
       var rules2 = (foundQuiz && foundQuiz.rules) || {};
-      var qCount = Math.min(bank.length, rules2.questionCount || 10);
-      var selected;
-      if (isRetry && bank.length > qCount) {
-        selected = shuffleCopy(bank).slice(0, qCount);
-      } else {
-        var defaults = bank.filter(function (q) { return q.inDefaultExam; });
-        selected = (defaults.length >= qCount ? defaults : bank).slice(0, qCount);
+      var isLessonUnlock = (params.get("scope") === "lesson") || /^quiz-lesson/i.test(quizId);
+      var targetCount = isLessonUnlock ? 10 : 30;
+
+      // Bổ sung đủ số câu từ toàn bộ ngân hàng câu hỏi nếu ngân hàng chương chưa đủ 30 câu
+      if (bank.length < targetCount) {
+        var seenIds = {};
+        bank.forEach(function (q) { seenIds[q.id] = true; });
+        var extraPool = [];
+        if (curriculum && Array.isArray(curriculum.quizzes)) {
+          curriculum.quizzes.forEach(function (qz) {
+            if (qz && Array.isArray(qz.questions)) {
+              qz.questions.forEach(function (q, i) {
+                var norm = normalizeQuestion(q, i, qz.chapterId || chId);
+                if (!seenIds[norm.id]) {
+                  seenIds[norm.id] = true;
+                  extraPool.push(norm);
+                }
+              });
+            }
+          });
+        }
+        (S.load("questions") || []).forEach(function (q, i) {
+          var norm = normalizeQuestion(q, i, q.chapter || chId);
+          if (!seenIds[norm.id]) {
+            seenIds[norm.id] = true;
+            extraPool.push(norm);
+          }
+        });
+        bank = bank.concat(shuffleCopy(extraPool));
+      }
+
+      var selected = [];
+      if (bank.length >= targetCount) {
+        selected = (isRetry ? shuffleCopy(bank) : bank).slice(0, targetCount);
+      } else if (bank.length > 0) {
+        var idxLoop = 0;
+        while (selected.length < targetCount) {
+          var base = bank[idxLoop % bank.length];
+          selected.push(Object.assign({}, base, { id: base.id + "-r" + selected.length }));
+          idxLoop += 1;
+        }
       }
 
       var chNum = chId.replace(/\D/g, "") || "1";
+      var passTarget = isLessonUnlock ? 7 : Math.ceil(selected.length * 0.7);
 
       return {
         quizId: "quiz-" + chId,
         chapterId: chId,
         isFinal: false,
-        titleStandard: "Kiểm tra cuối chương " + chNum,
+        titleStandard: isLessonUnlock ? ("Kiểm tra mở bài • Chương " + chNum) : ("Kiểm tra cuối chương " + chNum + " (30 câu)"),
         titleOcean: "Thử thách Tầng " + chNum + " • " + ocean.zone,
-        passScore: rules2.passScore || 7,
-        timeLimitMinutes: rules2.timeLimitMinutes || 15,
+        passScore: passTarget,
+        timeLimitMinutes: isLessonUnlock ? 15 : Math.max(30, rules2.timeLimitMinutes || 30),
         ocean: ocean,
         questions: selected
       };
@@ -6930,11 +6965,10 @@
 
     function renderGrid() {
       qGrid.innerHTML = questions.map(function (q, idx) {
-        var isConf = !!confirmedQuestions[idx];
-        var picked = isConf ? answers[idx] : null;
+        var picked = pendingAnswers[idx] || answers[idx] || null;
         var cls = "qnum";
         if (picked) {
-          cls += picked === q.correct ? " qnum--done" : " qnum--wrong";
+          cls += " qnum--done";
         }
         if (idx === currentIdx) cls += " qnum--current";
         return '<button type="button" class="' + cls + '" data-q-jump="' + idx + '">' + (idx + 1) + "</button>";
@@ -6967,15 +7001,12 @@
       ansList.innerHTML = ["A", "B", "C", "D"].map(function (letter) {
         var cls = "answer answer--btn";
         var inlineSel = "";
-        if (isConfirmed) {
-          if (letter === q.correct) cls += " answer--correct";
-          else if (letter === picked && picked !== q.correct) cls += " answer--picked-wrong";
-        } else if (letter === picked) {
+        if (letter === picked) {
           cls += " is-selected";
           inlineSel = ' style="border-color: var(--c-primary); background: var(--tint-sky);"';
         }
         return (
-          '<button type="button" class="' + cls + '"' + inlineSel + ' data-pick="' + letter + '"' + (isConfirmed ? " disabled" : "") + ">" +
+          '<button type="button" class="' + cls + '"' + inlineSel + ' data-pick="' + letter + '">' +
             '<span class="answer__letter">' + letter + ".</span> " + esc(cleanLearnerText(q.options[letter] || "")) +
           "</button>"
         );
@@ -6984,26 +7015,24 @@
       renderCalibrationBar();
 
       if (explainBox) {
-        if (!isConfirmed) {
-          explainBox.hidden = true;
-        } else {
-          var isRight = picked === q.correct;
-          explainBox.hidden = false;
-          explainBox.className = "alert " + (isRight ? "alert--success" : "alert--error");
-          explainBox.innerHTML =
-            '<p class="alert__title">' + (isRight ? "Chính xác!" : "Chưa chính xác (Đáp án đúng: " + q.correct + ")") + "</p>" +
-            '<p class="alert__desc">' + esc(cleanLearnerText(q.explain)) + "</p>";
-        }
+        explainBox.hidden = true;
+        explainBox.innerHTML = "";
       }
 
       if (actionsWrap) {
+        var answeredTotal = questions.reduce(function (acc, _, i) {
+          return acc + ((pendingAnswers[i] || answers[i]) ? 1 : 0);
+        }, 0);
+        var remaining = Math.max(0, questions.length - answeredTotal);
+        var allAnswered = remaining === 0 && questions.length > 0;
         var isLast = currentIdx === questions.length - 1;
+        var submitLabel = allAnswered
+          ? "Nộp bài &amp; xem điểm"
+          : ("Nộp bài (còn " + remaining + " câu chưa chọn)");
         actionsWrap.innerHTML =
           '<button type="button" class="btn btn--secondary btn--sm" data-q-nav="prev"' + (currentIdx === 0 ? " disabled" : "") + ">Câu trước</button>" +
-          (isLast
-            ? '<button type="button" class="btn btn--primary btn--sm" data-q-submit="1">Nộp &amp; xem điểm</button>'
-            : '<button type="button" class="btn btn--primary btn--sm" data-q-nav="next">Câu tiếp theo</button>' +
-              '<button type="button" class="btn btn--outline btn--sm" data-q-submit="1">Nộp bài sớm</button>');
+          (!isLast ? '<button type="button" class="btn btn--primary btn--sm" data-q-nav="next">Câu tiếp theo</button>' : "") +
+          '<button type="button" class="btn ' + (allAnswered ? "btn--primary" : "btn--outline") + ' btn--sm" data-q-submit="1"' + (!allAnswered ? " disabled" : "") + ">" + submitLabel + "</button>";
       }
 
       renderGrid();
@@ -7012,6 +7041,16 @@
     }
 
     function finishQuiz(timedOut) {
+      var answeredTotal = questions.reduce(function (acc, _, i) {
+        return acc + ((pendingAnswers[i] || answers[i]) ? 1 : 0);
+      }, 0);
+      if (!timedOut && answeredTotal < questions.length) {
+        var missing = questions.length - answeredTotal;
+        if (S && typeof S.toast === "function") {
+          S.toast("Chưa thể nộp bài", "Bạn còn " + missing + " câu chưa chọn đáp án. Vui lòng hoàn thành tất cả các câu trước khi nộp bài.", "warning");
+        }
+        return;
+      }
       if (timerId) clearInterval(timerId);
       questions.forEach(function (q, idx) {
         if (!confirmedQuestions[idx] && pendingAnswers[idx]) {
@@ -7136,22 +7175,17 @@
         }
 
         if (reviewPanel) {
-          var reviewHtml = wrongs.length
-            ? wrongs.slice(0, 4).map(function (w) {
-                var pText = w.picked ? ("Bạn chọn " + w.picked + ": " + stripEmoji(w.q.options[w.picked] || "")) : "Bạn bỏ trống câu này.";
-                return "Câu " + w.num + " • " + w.q.question + "\n" + pText + "\nĐáp án đúng " + w.q.correct + ": " + stripEmoji(w.q.options[w.q.correct] || "") + "\nGiải thích: " + w.q.explain;
-              }).join("\n\n")
-            : "Bạn đã trả lời chính xác 100% câu hỏi trong bài kiểm tra này!";
-
-          reviewPanel.querySelector(".state-panel__title").textContent = wrongs.length ? "Nội dung nên ôn lại (" + wrongs.length + " câu)" : "Hoàn hảo! Không có câu sai";
-          reviewPanel.querySelector(".state-panel__body").textContent = reviewHtml;
+          reviewPanel.querySelector(".state-panel__title").textContent = passed
+            ? "Đạt yêu cầu bài kiểm tra"
+            : "Bài kiểm tra chưa đạt yêu cầu — Cần làm lại";
+          reviewPanel.querySelector(".state-panel__body").textContent = passed
+            ? ("Bạn đã đạt " + correctCount + "/" + questions.length + " câu đúng (yêu cầu tối thiểu " + passScore + "/" + questions.length + " câu)." + (nextChId ? " " + CHAPTER_NAMES[nextChId] + " đã được mở khóa." : ""))
+            : ("Bạn đạt " + correctCount + "/" + questions.length + " câu đúng, chưa đạt mức yêu cầu tối thiểu " + passScore + "/" + questions.length + " câu. Vui lòng bấm \"Làm lại bài kiểm tra\" để thực hiện lại.");
           var noteEl = reviewPanel.querySelector(".state-panel__note");
           if (noteEl) {
-            noteEl.textContent = activeQuizMeta.isFinal && finalCombined
-              ? ("Điểm tổng kết hợp cuối kỳ: " + finalCombined.formulaText + ". Quay lại trang thi để hoàn thiện hoặc cập nhật Phần 2 Thực hành Capstone (40%).")
-              : (passed
-                  ? "Kết quả và trạng thái mở khóa chương đã được lưu tự động vào Kết quả học tập."
-                  : "Xem lại phần giải thích trên; các câu tự tin cao nhưng chọn sai đã được lưu vào Nhật ký ôn tập.");
+            noteEl.textContent = passed
+              ? "Kết quả đã được lưu tự động vào mục Kết quả học tập."
+              : "Hệ thống không hiển thị đáp án/giải thích từng câu sau khi nộp bài. Hãy ôn tập thêm và làm lại để đạt yêu cầu.";
           }
 
           var existingCapBtn = reviewPanel.querySelector("[data-goto-capstone]");
@@ -7251,11 +7285,10 @@
     }
 
     ansList.addEventListener("click", function (e) {
-      if (confirmedQuestions[currentIdx]) return;
       var btn = e.target.closest("[data-pick]");
       if (!btn) return;
       pendingAnswers[currentIdx] = btn.getAttribute("data-pick");
-      confirmCurrentQuestion();
+      renderQuestion();
     });
 
     qGrid.addEventListener("click", function (e) {
