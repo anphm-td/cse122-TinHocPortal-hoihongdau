@@ -7392,9 +7392,9 @@
         var st = getChapterStatusSafe(chId);
         var attempts = getAttemptsForQuiz(quizId, chId);
 
-        var totalQ = rules.examQuestionCount || 10;
-        var passScore = rules.passScore || 7;
-        var timeMin = rules.timeLimitMinutes || 15;
+        var totalQ = 30;
+        var passScore = 21;
+        var timeMin = 30;
         var best = null;
         var hasPassedAttempt = false;
         attempts.forEach(function (a) {
