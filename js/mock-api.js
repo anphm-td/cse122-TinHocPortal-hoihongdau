@@ -10,6 +10,8 @@
   var URL_KEY = "thp_mock_api_url_v1";
   var META_KEY = "thp_mock_api_meta_v1";
   var QUEUE_KEY = "thp_mock_api_queue_v1";
+  var DEFAULT_BASE_URL = "https://6b2b5627087af5a3abc9f85c.mockapi.io/api/v1";
+  var DISABLED_VALUE = "__disabled__";
   var REQUEST_TIMEOUT_MS = 8500;
   var DEBOUNCE_MS = 400;
 
@@ -109,9 +111,12 @@
       if (typeof window.THP_MOCK_API_URL === "string" && window.THP_MOCK_API_URL.trim()) {
         return normalizeBaseUrl(window.THP_MOCK_API_URL);
       }
-      return normalizeBaseUrl(localStorage.getItem(URL_KEY) || "");
+      var stored = localStorage.getItem(URL_KEY);
+      if (stored === DISABLED_VALUE) return "";
+      if (stored && stored.trim()) return normalizeBaseUrl(stored);
+      return DEFAULT_BASE_URL;
     } catch (_) {
-      return "";
+      return DEFAULT_BASE_URL;
     }
   }
 
@@ -137,7 +142,7 @@
 
   function clearBaseUrl() {
     try {
-      localStorage.removeItem(URL_KEY);
+      localStorage.setItem(URL_KEY, DISABLED_VALUE);
       localStorage.removeItem(QUEUE_KEY);
       saveMeta({
         status: "local",
@@ -195,6 +200,13 @@
     return fetch(base + path, opts)
       .then(function (res) {
         if (timer) clearTimeout(timer);
+        if (res.status === 429) {
+          return new Promise(function (resolve) {
+            setTimeout(resolve, 900);
+          }).then(function () {
+            return apiFetch(path, options, overrideBaseUrl);
+          });
+        }
         if (!res.ok) {
           throw new Error("HTTP " + res.status + " (" + path + ")");
         }
@@ -247,8 +259,10 @@
   }
 
   function serializeAccount(acc) {
+    var statusVal = acc.status || "active";
     return {
       appId: acc.id,
+      appID: acc.id,
       code: acc.code || "",
       name: acc.name || "",
       email: acc.email || "",
@@ -256,11 +270,12 @@
       role: acc.role || "student",
       unit: acc.unit || "",
       phone: acc.phone || "",
-      status: acc.status || "active",
+      status: statusVal,
+      startus: statusVal,
       fullAccess: Boolean(acc.fullAccess),
-      gpa: acc.gpa != null ? acc.gpa : null,
-      progress: acc.progress != null ? acc.progress : 0,
-      completedLessons: acc.completedLessons != null ? acc.completedLessons : 0,
+      gpa: acc.gpa != null ? Number(acc.gpa) : 0,
+      progress: acc.progress != null ? Number(acc.progress) : 0,
+      completedLessons: acc.completedLessons != null ? Number(acc.completedLessons) : 0,
       tracking: acc.tracking || "",
       trackingType: acc.trackingType || "normal",
       actionLabel: acc.actionLabel || "",
@@ -269,8 +284,15 @@
     };
   }
 
+  function isValidRemoteAccount(remote) {
+    if (!remote || typeof remote !== "object") return false;
+    var r = String(remote.role || "");
+    if (r !== "student" && r !== "teacher" && r !== "admin") return false;
+    return Boolean(remote.appId || remote.email);
+  }
+
   function deserializeAccount(remote) {
-    var appId = remote.appId || remote.id;
+    var appId = remote.appId || remote.appID || remote.id;
     return {
       id: String(appId),
       code: remote.code || "",
@@ -280,7 +302,7 @@
       role: remote.role || "student",
       unit: remote.unit || "",
       phone: remote.phone || "",
-      status: remote.status || "active",
+      status: remote.status || remote.startus || "active",
       fullAccess: Boolean(remote.fullAccess),
       gpa: remote.gpa != null ? Number(remote.gpa) : 0,
       progress: remote.progress != null ? Number(remote.progress) : 0,
@@ -299,7 +321,8 @@
       if (!Array.isArray(list)) return null;
       var emailLow = String(email || "").toLowerCase();
       var found = list.find(function (u) {
-        return String(u.appId || u.id) === String(appId) || (emailLow && String(u.email || "").toLowerCase() === emailLow);
+        if (!isValidRemoteAccount(u)) return false;
+        return String(u.appId || u.appID || u.id) === String(appId) || (emailLow && String(u.email || "").toLowerCase() === emailLow);
       });
       if (found) {
         meta.userIdMap[appId] = String(found.id);
@@ -492,15 +515,27 @@
         var remoteRecords = Array.isArray(results[1]) ? results[1] : [];
         var meta = loadMeta();
 
-        // Map and apply remote users if Cloud has been seeded
-        if (remoteUsers.length > 0) {
-          var mappedUsers = remoteUsers.map(function (u) {
+        var prevSnap = "";
+        try {
+          prevSnap = localStorage.getItem("thp_accounts_v2") || "";
+        } catch (_) {}
+
+        // Map and apply remote users if Cloud has valid TinHocPortal accounts
+        var changed = false;
+        var validRemoteUsers = remoteUsers.filter(isValidRemoteAccount);
+        if (validRemoteUsers.length > 0) {
+          var mappedUsers = validRemoteUsers.map(function (u) {
             var acc = deserializeAccount(u);
             meta.userIdMap[acc.id] = String(u.id);
             return acc;
           });
           if (window.THPAuth && typeof window.THPAuth.applyCloudAccounts === "function") {
             window.THPAuth.applyCloudAccounts(mappedUsers);
+            try {
+              if ((localStorage.getItem("thp_accounts_v2") || "") !== prevSnap) {
+                changed = true;
+              }
+            } catch (_) {}
           }
         }
 
@@ -511,8 +546,17 @@
           meta.recordIdMap[rec.collection] = String(rec.id);
           if (SYNCABLE_COLLECTIONS.indexOf(rec.collection) !== -1 && rec.payload !== undefined) {
             if (window.THPStore && typeof window.THPStore.applyCloudRecord === "function") {
+              var oldJson = "";
+              try {
+                oldJson = JSON.stringify(window.THPStore.load(rec.collection));
+              } catch (_) {}
               window.THPStore.applyCloudRecord(rec.collection, rec.payload);
               appliedCount += 1;
+              try {
+                if (JSON.stringify(rec.payload) !== oldJson) {
+                  changed = true;
+                }
+              } catch (_) {}
             }
           }
         });
@@ -527,13 +571,30 @@
         }
 
         var detail = {
-          usersCount: remoteUsers.length,
+          usersCount: validRemoteUsers.length,
           recordsCount: appliedCount,
+          changed: changed,
           syncedAt: meta.lastSyncAt
         };
         try {
           window.dispatchEvent(new CustomEvent("thp:apisynced", { detail: detail }));
         } catch (_) {}
+
+        // Auto-refresh read/dashboard views once if Cloud data updated localStorage after initial render
+        if (changed) {
+          try {
+            var p = String((window.location && window.location.pathname) || "").toLowerCase();
+            var skipReload = /(settings|login|register|forgot-password|reset-password|student-practice-do|student-quiz)\.html$/.test(p);
+            if (!skipReload) {
+              var guardKey = "thp_api_reload_" + p;
+              var lastAt = Number(sessionStorage.getItem(guardKey) || "0");
+              if (Date.now() - lastAt > 4000) {
+                sessionStorage.setItem(guardKey, String(Date.now()));
+                window.location.reload();
+              }
+            }
+          } catch (_) {}
+        }
 
         _syncPromise = null;
         return Object.assign({ ok: true }, detail);
@@ -595,13 +656,13 @@
       var usersSeeded = 0;
       var recordsSeeded = 0;
 
-      return runInChunks(accounts, 4, function (acc) {
+      return runInChunks(accounts, 1, function (acc) {
         return upsertUserImmediate(acc).then(function () {
           usersSeeded += 1;
         });
       })
         .then(function () {
-          return runInChunks(collections, 4, function (colName) {
+          return runInChunks(collections, 1, function (colName) {
             var val = window.THPStore.load(colName);
             return pushCollectionImmediate(colName, val).then(function () {
               recordsSeeded += 1;

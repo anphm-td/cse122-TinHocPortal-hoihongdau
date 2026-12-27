@@ -561,7 +561,7 @@
       }
     } catch (e) {}
     var def = clone(DEFAULTS[name]);
-    save(name, def);
+    save(name, def, { fromCloud: true });
     return def;
   }
 

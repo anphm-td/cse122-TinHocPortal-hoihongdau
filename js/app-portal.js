@@ -617,13 +617,18 @@
 
   /* ---------- 5. Trung tâm thông báo (notifications.html) ---------- */
   function initNotificationsPage() {
-    var main = document.querySelector("#main .page-default");
+    var main = document.querySelector("#main .page-default") || document.getElementById("state-unread");
     if (!main) return;
     var S = window.THPStore;
 
-    document.querySelectorAll("#state-unread, #state-read, #state-all-read").forEach(function (el) {
+    document.querySelectorAll("#state-read, #state-all-read").forEach(function (el) {
       el.remove();
     });
+    if (main.id === "state-unread") {
+      main.classList.remove("state");
+      main.classList.add("page-default");
+      main.removeAttribute("id");
+    }
 
     var filter = "all";
     var listWrap = main.querySelector(".notif-list");
@@ -680,6 +685,7 @@
         if (!btn) return;
         filter = btn.getAttribute("data-nf");
         render();
+    window.addEventListener("thp:apisynced", render);
       });
     }
 
@@ -709,6 +715,7 @@
     }
 
     render();
+    window.addEventListener("thp:apisynced", render);
   }
 
   /* ---------- 6. Hub tài khoản (*-account.html) ---------- */
