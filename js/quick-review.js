@@ -228,7 +228,6 @@
           "</div>" +
           '<div class="d-flex flex-wrap justify-content-center align-items-center gap-2">' +
             '<button type="button" class="btn btn-outline-secondary btn-sm" data-qr-prev>← Thẻ trước</button>' +
-            '<button type="button" class="btn btn-outline-primary btn-sm" data-qr-flip>Lật thẻ</button>' +
             '<button type="button" class="btn btn-outline-danger btn-sm" data-qr-again>Chưa nhớ (Ôn lại)</button>' +
             '<button type="button" class="btn btn-success btn-sm" data-qr-known>Đã nhớ ✓</button>' +
             '<button type="button" class="btn btn-outline-secondary btn-sm" data-qr-next>Thẻ sau →</button>' +
@@ -315,7 +314,7 @@
           stopSprint(false);
           return;
         }
-        if (e.target.closest("[data-qr-flip]") || e.target.closest("#qr-fc-card")) {
+        if (e.target.closest("#qr-fc-card")) {
           var card = document.getElementById("qr-fc-card");
           if (card) {
             state.flipped = !state.flipped;
