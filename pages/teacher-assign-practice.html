@@ -67,72 +67,204 @@
 
     <main id="main" class="page-content bs" tabindex="-1">
       <!-- D37 • teacher_assign_practice — vùng Bootstrap (.bs) -->
-      <div class="page-default d-flex flex-column gap-4">
-        <div class="d-flex flex-wrap gap-2" role="navigation" aria-label="Đi tới nhanh">
-          <a class="btn btn-secondary btn-sm" href="teacher-my-classes.html">Lớp của tôi</a>
-          <a class="btn btn-secondary btn-sm is-on" href="teacher-assign-practice.html" aria-current="page">Giao bài cho lớp</a>
-          <a class="btn btn-secondary btn-sm" href="teacher-question-bank.html">Ngân hàng câu hỏi</a>
+      <div class="tassign-shell d-flex flex-column gap-4">
+        <!-- Top Sub-nav -->
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+          <div class="d-flex flex-wrap gap-2" role="navigation" aria-label="Đi tới nhanh">
+            <a class="btn btn-secondary btn-sm" href="teacher-my-classes.html">Lớp của tôi</a>
+            <a class="btn btn-secondary btn-sm is-on" href="teacher-assign-practice.html" aria-current="page">Giao bài cho lớp</a>
+            <a class="btn btn-secondary btn-sm" href="teacher-assigned-list.html">Bài đã giao</a>
+            <a class="btn btn-secondary btn-sm" href="teacher-question-bank.html">Ngân hàng câu hỏi</a>
+          </div>
+          <a class="tdash-action-link" href="teacher-practice-manage.html">Quản lý kho bài thực hành →</a>
         </div>
 
-        <div>
-          <p class="page-head__eyebrow mb-2">Giao bài thực hành</p>
-          <h1 class="h2 mb-1">Chọn lớp và hạn nộp rõ ràng</h1>
-          <p class="text-body-secondary small mb-0">TH-W02 • Tạo thư mời hàng loạt trong Word</p>
-        </div>
-
-        <section class="card" aria-labelledby="assign-info-title">
-          <div class="card-body d-flex flex-column gap-3">
-            <h2 id="assign-info-title" class="h4 mb-0">Thông tin giao bài</h2>
-
-            <div class="row g-3">
-              <div class="col-12 col-md-6">
-                <label class="form-label" for="assign-class">Lớp nhận bài</label>
-                <select class="form-select" id="assign-class" name="assign-class">
-                  <option selected>CSE122.01 • 36 sinh viên</option>
-                  <option>CSE122.02 • 32 sinh viên</option>
-                </select>
-              </div>
-              <div class="col-12 col-md-6">
-                <label class="form-label" for="assign-due">Hạn nộp</label>
-                <input class="form-control" id="assign-due" name="assign-due" type="text" value="25/11/2026 • 23:59 (GMT+7)">
-              </div>
+        <!-- Compact Header -->
+        <section class="tdash-hero tassign-hero" aria-label="Tiêu đề giao bài thực hành">
+          <div class="tdash-hero__grid" aria-hidden="true"></div>
+          <div class="tdash-hero__main">
+            <div class="tdash-hero__eyebrow">
+              <span class="tdash-role-pill">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                Giao bài thực hành
+              </span>
+              <span id="assign-hero-badge" class="tdash-scope-tag">TH-W02</span>
             </div>
-
-            <div>
-              <label class="form-label" for="assign-material">Học liệu được giao</label>
-              <select class="form-select" id="assign-material" name="assign-material">
-                <option value="TH-W02" selected>TH-W02 • Tạo thư mời hàng loạt (Word) • Chương 1 • Tin học văn phòng</option>
-                <option value="TH-E03">TH-E03 • Biểu đồ doanh số (Excel) • Chương 1 • Tin học văn phòng</option>
-                <option value="TH-P01">TH-P01 • Thiết kế slide thuyết trình (PowerPoint) • Chương 1 • Tin học văn phòng</option>
-                <option value="TH-OS01">TH-OS01 • Quản lý tệp tin &amp; hệ thống • Chương 2 • Hệ điều hành &amp; Máy tính</option>
-                <option value="TH-NET01">TH-NET01 • Chẩn đoán mạng &amp; IP • Chương 3 • Mạng máy tính &amp; Internet</option>
-                <option value="TH-SEC01">TH-SEC01 • An toàn mật khẩu &amp; Phishing • Chương 4 • An toàn &amp; Bảo mật</option>
-                <option value="TH-ALG01">TH-ALG01 • Thiết kế lưu đồ thuật toán • Chương 5 • Tư duy thuật toán</option>
-              </select>
-            </div>
-
-            <div>
-              <label class="form-label" for="assign-note">Hướng dẫn cho sinh viên</label>
-              <input class="form-control" id="assign-note" name="assign-note" type="text" value="Kiểm tra dữ liệu và định dạng trước khi nộp.">
-            </div>
-
-            <div>
-              <h3 class="h5 mb-2">Quy định nộp bài</h3>
-              <ul class="text-body-secondary small mb-2 ps-3">
-                <li>Bài xuất hiện trong mục Bài tập của lớp sau khi giao.</li>
-                <li>Sinh viên được lưu và làm tiếp trước hạn.</li>
-                <li>Bài nộp muộn được gắn nhãn “Nộp muộn”.</li>
-                <li>Chỉ mở nộp lại khi giảng viên yêu cầu.</li>
-              </ul>
-              <p class="text-body-secondary small mb-0">Sau khi giao, lớp sẽ nhận thông báo và lời nhắc trước hạn 24 giờ.</p>
-            </div>
-
-            <div class="class-actions d-flex flex-wrap justify-content-end gap-2 mt-2">
-              <a class="btn btn-secondary" href="teacher-my-classes.html">Hủy, về danh sách lớp</a>
-              <a class="btn btn-primary" href="teacher-assigned-list.html">Giao bài cho 36 sinh viên</a>
-            </div>
+            <h1 class="tdash-hero__title page-head__title mb-1">Thiết lập và giao bài cho sinh viên</h1>
+            <p class="tdash-hero__subtitle mb-0">Chọn học liệu, chọn một hoặc nhiều lớp nhận bài, đặt hạn nộp nhanh và xem trước thẻ bài tập hiển thị phía sinh viên.</p>
           </div>
         </section>
+
+        <!-- 2-Column Practical Workspace -->
+        <div class="row g-4 align-items-start">
+          <!-- Left: 3-Step Configuration -->
+          <div class="col-12 col-xl-8 d-flex flex-column gap-4">
+            <!-- Step 1: Material -->
+            <section class="card tdash-panel" aria-labelledby="assign-step-1">
+              <div class="card-body d-flex flex-column gap-3">
+                <div class="tassign-step-head">
+                  <span class="tassign-step-num" aria-hidden="true">1</span>
+                  <div>
+                    <h2 id="assign-step-1" class="h5 mb-0">Chọn học liệu thực hành</h2>
+                    <p class="text-body-secondary small mb-0">Bài thực hành sẽ được đồng bộ trực tiếp vào mục Bài tập của sinh viên.</p>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="form-label" for="assign-material">Học liệu được giao</label>
+                  <select class="form-select" id="assign-material" name="assign-material">
+                    <option value="TH-W02" selected>TH-W02 • Tạo thư mời hàng loạt (Word) • Chương 1 • Tin học văn phòng</option>
+                  </select>
+                </div>
+
+                <div id="assign-mat-meta" class="tassign-mat-meta"></div>
+              </div>
+            </section>
+
+            <!-- Step 2: Classes & Deadline -->
+            <section class="card tdash-panel" aria-labelledby="assign-step-2">
+              <div class="card-body d-flex flex-column gap-3">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                  <div class="tassign-step-head">
+                    <span class="tassign-step-num" aria-hidden="true">2</span>
+                    <div>
+                      <h2 id="assign-step-2" class="h5 mb-0">Lớp nhận bài &amp; Hạn nộp</h2>
+                      <p class="text-body-secondary small mb-0">Có thể chọn nhiều lớp cùng lúc để giao chung một đợt.</p>
+                    </div>
+                  </div>
+                  <button type="button" id="assign-select-all-cls" class="tassign-text-btn">Chọn tất cả lớp</button>
+                </div>
+
+                <!-- Hidden select for legacy compatibility -->
+                <select class="visually-hidden" id="assign-class" name="assign-class" aria-hidden="true" tabindex="-1"></select>
+                <div id="assign-class-cards" class="tassign-class-grid" role="group" aria-label="Chọn lớp nhận bài"></div>
+
+                <div class="tassign-divider"></div>
+
+                <div class="d-flex flex-column gap-2">
+                  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <label class="form-label mb-0" for="assign-due-date">Hạn nộp bài (GMT+7)</label>
+                    <div class="tassign-presets" role="group" aria-label="Chọn nhanh hạn nộp">
+                      <button type="button" class="tassign-preset-btn" data-due-days="0">Hôm nay 23:59</button>
+                      <button type="button" class="tassign-preset-btn" data-due-days="3">+3 ngày</button>
+                      <button type="button" class="tassign-preset-btn is-active" data-due-days="7">+1 tuần</button>
+                      <button type="button" class="tassign-preset-btn" data-due-days="14">+2 tuần</button>
+                    </div>
+                  </div>
+                  <div class="row g-2">
+                    <div class="col-12 col-sm-7">
+                      <input class="form-control" id="assign-due-date" type="date" aria-label="Ngày hạn nộp">
+                    </div>
+                    <div class="col-12 col-sm-5">
+                      <input class="form-control" id="assign-due-time" type="time" value="23:59" aria-label="Giờ hạn nộp">
+                    </div>
+                  </div>
+                  <input id="assign-due" name="assign-due" type="hidden" value="">
+                </div>
+              </div>
+            </section>
+
+            <!-- Step 3: Instructions & Rules -->
+            <section class="card tdash-panel" aria-labelledby="assign-step-3">
+              <div class="card-body d-flex flex-column gap-3">
+                <div class="tassign-step-head">
+                  <span class="tassign-step-num" aria-hidden="true">3</span>
+                  <div>
+                    <h2 id="assign-step-3" class="h5 mb-0">Hướng dẫn &amp; Quy định nộp bài</h2>
+                    <p class="text-body-secondary small mb-0">Thêm ghi chú nhanh và bật/tắt các quy định áp dụng cho đợt giao này.</p>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="form-label" for="assign-note">Hướng dẫn cho sinh viên</label>
+                  <textarea class="form-control" id="assign-note" name="assign-note" rows="3" placeholder="Nhập yêu cầu cụ thể về định dạng, tên tệp hoặc tiêu chí chấm...">Kiểm tra kỹ dữ liệu, định dạng trang và lưu tệp đúng quy chuẩn trước khi nộp.</textarea>
+                  <div class="tassign-note-chips mt-2" aria-label="Mẫu ghi chú nhanh">
+                    <button type="button" class="tassign-chip" data-note-tpl="Đặt tên tệp theo cú pháp: MSSV_HoTen_MaBai.">+ Quy chuẩn tên tệp</button>
+                    <button type="button" class="tassign-chip" data-note-tpl="Xuất thêm bản PDF để giữ nguyên bố cục khi chấm.">+ Kèm bản PDF</button>
+                    <button type="button" class="tassign-chip" data-note-tpl="Không sao chép bài giữa các sinh viên, hệ thống sẽ đối chiếu.">+ Nhắc chống sao chép</button>
+                  </div>
+                </div>
+
+                <div class="tassign-rules-grid">
+                  <label class="tassign-toggle" for="rule-late">
+                    <div class="tassign-toggle__text">
+                      <span class="tassign-toggle__title">Cho phép nộp muộn</span>
+                      <span class="tassign-toggle__desc">Tự động gắn nhãn “Nộp muộn” sau hạn</span>
+                    </div>
+                    <input class="form-check-input" type="checkbox" id="rule-late" checked>
+                  </label>
+                  <label class="tassign-toggle" for="rule-remind">
+                    <div class="tassign-toggle__text">
+                      <span class="tassign-toggle__title">Nhắc hạn trước 24 giờ</span>
+                      <span class="tassign-toggle__desc">Gửi thông báo tự động cho SV chưa nộp</span>
+                    </div>
+                    <input class="form-check-input" type="checkbox" id="rule-remind" checked>
+                  </label>
+                  <label class="tassign-toggle" for="rule-draft">
+                    <div class="tassign-toggle__text">
+                      <span class="tassign-toggle__title">Lưu nháp &amp; làm tiếp</span>
+                      <span class="tassign-toggle__desc">Sinh viên có thể lưu tiến độ trước hạn</span>
+                    </div>
+                    <input class="form-check-input" type="checkbox" id="rule-draft" checked>
+                  </label>
+                  <label class="tassign-toggle" for="rule-resubmit">
+                    <div class="tassign-toggle__text">
+                      <span class="tassign-toggle__title">Mở nộp lại khi yêu cầu</span>
+                      <span class="tassign-toggle__desc">Cho phép chỉnh sửa sau khi GV phản hồi</span>
+                    </div>
+                    <input class="form-check-input" type="checkbox" id="rule-resubmit" checked>
+                  </label>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Right: Sticky Live Student Preview & Submit -->
+          <div class="col-12 col-xl-4">
+            <aside class="card tdash-panel tassign-preview-card" aria-labelledby="assign-preview-title">
+              <div class="card-body d-flex flex-column gap-3">
+                <div class="d-flex align-items-center justify-content-between gap-2">
+                  <span class="tassign-preview-eyebrow">Xem trước phía sinh viên</span>
+                  <span class="tdash-scope-tag" id="preview-mat-id">TH-W02</span>
+                </div>
+
+                <div class="tassign-student-mock">
+                  <div class="d-flex align-items-center gap-2 flex-wrap mb-2">
+                    <span id="preview-sw-badge" class="tdash-cls-tag">Word</span>
+                    <span id="preview-steps-badge" class="tdash-cls-tag">0 bước</span>
+                  </div>
+                  <h2 id="assign-preview-title" class="h5 mb-2">Tạo thư mời hàng loạt</h2>
+                  <p id="preview-note" class="tassign-preview-note mb-3">Kiểm tra kỹ dữ liệu, định dạng trang và lưu tệp đúng quy chuẩn trước khi nộp.</p>
+
+                  <div class="tassign-preview-meta">
+                    <div class="tassign-preview-row">
+                      <span>Lớp nhận bài</span>
+                      <strong id="preview-classes">—</strong>
+                    </div>
+                    <div class="tassign-preview-row">
+                      <span>Hạn nộp</span>
+                      <strong id="preview-due">—</strong>
+                    </div>
+                    <div class="tassign-preview-row">
+                      <span>Tổng sinh viên</span>
+                      <strong id="preview-total-sv">0 sinh viên</strong>
+                    </div>
+                  </div>
+
+                  <div id="preview-rules" class="tassign-preview-rules mt-3"></div>
+                </div>
+
+                <div class="class-actions d-flex flex-column gap-2 mt-1">
+                  <a id="assign-submit-btn" class="btn btn-primary w-100 d-inline-flex align-items-center justify-content-center gap-2" href="teacher-assigned-list.html">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                    <span id="assign-submit-label">Giao bài cho 0 sinh viên</span>
+                  </a>
+                  <a class="btn btn-secondary w-100" href="teacher-my-classes.html">Hủy, về danh sách lớp</a>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
       </div>
     </main>
   </div>
