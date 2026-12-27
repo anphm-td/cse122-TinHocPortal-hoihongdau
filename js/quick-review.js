@@ -67,7 +67,7 @@
         isUnstudied: true,
         badgeText: "Chưa học • 0%",
         cls: "badge--warning",
-        barCls: "bg-warning"
+        barColor: "#f59e0b"
       };
     }
     var daysSince = Math.max(0, Math.floor((Date.now() - rec.lastReviewedAt) / DAY_MS));
@@ -81,7 +81,7 @@
         isUnstudied: false,
         badgeText: "100% • Ổn định (còn " + daysLeft + " ngày)",
         cls: "badge--success",
-        barCls: "bg-success"
+        barColor: "#10b981"
       };
     }
     var extraDays = daysSince - 7; // ngày 8 => 1 (-10%), ngày 9 => 2 (-20%)...
@@ -94,8 +94,8 @@
       isDecaying: true,
       isUnstudied: false,
       badgeText: pct + "% • Giảm " + decayed + "% (" + daysSince + " ngày chưa ôn)",
-      cls: pct <= 50 ? "badge--error" : "badge--warning",
-      barCls: pct <= 50 ? "bg-danger" : "bg-warning"
+      cls: pct <= 60 ? "badge--error" : "badge--warning",
+      barColor: pct <= 60 ? "#ef4444" : "#f59e0b"
     };
   }
 
@@ -240,8 +240,8 @@
                 "</div>" +
                 '<div class="fw-semibold">' + S.esc(worst.q.question) + "</div>" +
                 '<div class="d-flex align-items-center gap-2" style="max-width: 320px;">' +
-                  '<div class="progress flex-grow-1" style="height: 6px;"><div class="progress-bar ' + worst.info.barCls + '" style="width:' + worst.info.pct + '%"></div></div>' +
-                  '<span class="small mono fw-semibold">' + worst.info.pct + "%</span>" +
+                  '<div class="progress flex-grow-1" style="height: 8px; background-color: rgba(148,163,184,0.22); border-radius: 999px; overflow: hidden;"><div class="progress-bar" style="width:' + worst.info.pct + "%; height:100%; background-color:" + worst.info.barColor + '; border-radius:999px;"></div></div>' +
+                  '<span class="small mono fw-semibold" style="color:' + worst.info.barColor + ';">' + worst.info.pct + "%</span>" +
                 "</div>" +
               "</div>" +
               '<button type="button" class="btn btn-primary btn-sm" data-qr-focus="' + S.esc(worst.q.id) + '">Ôn ngay thẻ này</button>' +
@@ -311,8 +311,8 @@
                 "</div>" +
                 '<div class="fw-semibold">' + S.esc(q.question) + "</div>" +
                 '<div class="d-flex align-items-center gap-2 mt-1" style="max-width: 280px;">' +
-                  '<div class="progress flex-grow-1" style="height: 6px;"><div class="progress-bar ' + info.barCls + '" style="width:' + info.pct + '%"></div></div>' +
-                  '<span class="small mono fw-semibold">' + info.pct + "%</span>" +
+                  '<div class="progress flex-grow-1" style="height: 8px; background-color: rgba(148,163,184,0.22); border-radius: 999px; overflow: hidden;"><div class="progress-bar" style="width:' + info.pct + "%; height:100%; background-color:" + info.barColor + '; border-radius:999px;"></div></div>' +
+                  '<span class="small mono fw-semibold" style="color:' + info.barColor + ';">' + info.pct + "%</span>" +
                 "</div>" +
               "</div>" +
               '<div class="d-flex align-items-center gap-2 flex-shrink-0">' +
@@ -407,8 +407,8 @@
                   "</ul>" +
                 "</div>" +
                 '<div class="d-flex align-items-center gap-2">' +
-                  '<div class="progress flex-grow-1" style="height: 6px;"><div class="progress-bar ' + info.barCls + '" style="width:' + info.pct + '%"></div></div>' +
-                  '<span class="small mono fw-semibold">' + info.pct + "%</span>" +
+                  '<div class="progress flex-grow-1" style="height: 8px; background-color: rgba(148,163,184,0.22); border-radius: 999px; overflow: hidden;"><div class="progress-bar" style="width:' + info.pct + "%; height:100%; background-color:" + info.barColor + '; border-radius:999px;"></div></div>' +
+                  '<span class="small mono fw-semibold" style="color:' + info.barColor + ';">' + info.pct + "%</span>" +
                 "</div>" +
                 '<div class="qr-fc-hint">Bấm trực tiếp vào thẻ hoặc nhấn phím Space để lật xem đáp án</div>' +
               "</div>" +
@@ -700,8 +700,8 @@
                 "</div>" +
                 '<div class="fw-semibold">' + S.esc(worst.q.question) + "</div>" +
                 '<div class="d-flex align-items-center gap-2" style="max-width: 300px;">' +
-                  '<div class="progress flex-grow-1" style="height: 6px;"><div class="progress-bar ' + worst.info.barCls + '" style="width:' + worst.info.pct + '%"></div></div>' +
-                  '<span class="small mono fw-semibold">' + worst.info.pct + "%</span>" +
+                  '<div class="progress flex-grow-1" style="height: 8px; background-color: rgba(148,163,184,0.22); border-radius: 999px; overflow: hidden;"><div class="progress-bar" style="width:' + worst.info.pct + "%; height:100%; background-color:" + worst.info.barColor + '; border-radius:999px;"></div></div>' +
+                  '<span class="small mono fw-semibold" style="color:' + worst.info.barColor + ';">' + worst.info.pct + "%</span>" +
                 "</div>" +
               "</div>" +
               '<a class="btn btn-primary btn-sm" href="student-quick-review.html?ch=' + encodeURIComponent(worst.q.chapter || "all") + "&qid=" + encodeURIComponent(worst.q.id) + '">Ôn ngay thẻ này →</a>' +
@@ -716,8 +716,8 @@
                           '<div class="small fw-semibold">' + S.esc(item.q.question) + "</div>" +
                           '<div class="d-flex align-items-center gap-2">' +
                             '<span class="badge badge--neutral">' + S.esc(chapterShortName(item.q.chapter).split("•")[0].trim()) + "</span>" +
-                            '<div class="progress" style="width: 110px; height: 5px;"><div class="progress-bar ' + item.info.barCls + '" style="width:' + item.info.pct + '%"></div></div>' +
-                            '<span class="small mono text-body-secondary">' + item.info.pct + "% (-" + item.info.decayed + "%)</span>" +
+                            '<div class="progress" style="width: 110px; height: 7px; background-color: rgba(148,163,184,0.22); border-radius: 999px; overflow: hidden;"><div class="progress-bar" style="width:' + item.info.pct + "%; height:100%; background-color:" + item.info.barColor + '; border-radius:999px;"></div></div>' +
+                            '<span class="small mono fw-semibold" style="color:' + item.info.barColor + ';">' + item.info.pct + "% (-" + item.info.decayed + "%)</span>" +
                           "</div>" +
                         "</div>" +
                         '<span class="small text-primary flex-shrink-0">Ôn ngay →</span>' +
