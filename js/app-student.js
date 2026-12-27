@@ -5790,8 +5790,9 @@
 
   /* ---------- 3b. Trang Đề bài thực hành & Thẻ trượt theo chương (student-practice-detail.html) ---------- */
   function initStudentPracticeDetail() {
+    var contentEl = document.getElementById("pdetail-content");
+    if (!contentEl) return;
     var track = document.getElementById("pdetail-track");
-    if (!track) return;
 
     var S = window.THPStore;
     var s = currentStudent();
@@ -5808,7 +5809,6 @@
     var titleEl = document.getElementById("pdetail-title");
     var subEl = document.getElementById("pdetail-sub");
     var stepsPreview = document.getElementById("pdetail-steps-preview");
-    var contentEl = document.getElementById("pdetail-content");
     var statusBadge = document.getElementById("pdetail-status-badge");
     var metaList = document.getElementById("pdetail-meta-list");
     var progLabel = document.getElementById("pdetail-prog-label");
@@ -5966,30 +5966,32 @@
 
       renderChapterTabs();
 
-      track.innerHTML = chPractices.map(function (p) {
-        var st = getPracticeProgress(p);
-        var active = p.id === current.id;
-        return (
-          '<button type="button" class="pdetail-card' + (active ? " is-active" : "") + (st.isDone ? " is-done" : "") + '" data-pdetail-id="' + esc(p.id) + '" aria-pressed="' + (active ? "true" : "false") + '">' +
-            '<div class="pdetail-card__top">' +
-              '<span class="pdetail-card__code">' + esc(p.id) + "</span>" +
-              '<span class="pdetail-card__sw">' + esc(p.shortSoftware) + "</span>" +
-            "</div>" +
-            '<span class="pdetail-card__title">' + esc(p.title) + "</span>" +
-            '<div class="pdetail-card__foot">' +
-              '<div class="pdetail-card__meta">' +
-                "<span>" + esc(st.badgeText) + "</span>" +
-                '<span class="mono">' + p.estimatedMinutes + "p</span>" +
+      if (track) {
+        track.innerHTML = chPractices.map(function (p) {
+          var st = getPracticeProgress(p);
+          var active = p.id === current.id;
+          return (
+            '<button type="button" class="pdetail-card' + (active ? " is-active" : "") + (st.isDone ? " is-done" : "") + '" data-pdetail-id="' + esc(p.id) + '" aria-pressed="' + (active ? "true" : "false") + '">' +
+              '<div class="pdetail-card__top">' +
+                '<span class="pdetail-card__code">' + esc(p.id) + "</span>" +
+                '<span class="pdetail-card__sw">' + esc(p.shortSoftware) + "</span>" +
               "</div>" +
-              '<span class="pdetail-card__bar"><span class="pdetail-card__fill" style="width:' + st.pct + '%;"></span></span>' +
-            "</div>" +
-          "</button>"
-        );
-      }).join("");
+              '<span class="pdetail-card__title">' + esc(p.title) + "</span>" +
+              '<div class="pdetail-card__foot">' +
+                '<div class="pdetail-card__meta">' +
+                  "<span>" + esc(st.badgeText) + "</span>" +
+                  '<span class="mono">' + p.estimatedMinutes + "p</span>" +
+                "</div>" +
+                '<span class="pdetail-card__bar"><span class="pdetail-card__fill" style="width:' + st.pct + '%;"></span></span>' +
+              "</div>" +
+            "</button>"
+          );
+        }).join("");
 
-      var activeCard = track.querySelector(".pdetail-card.is-active");
-      if (activeCard && typeof activeCard.scrollIntoView === "function") {
-        activeCard.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
+        var activeCard = track.querySelector(".pdetail-card.is-active");
+        if (activeCard && typeof activeCard.scrollIntoView === "function") {
+          activeCard.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
+        }
       }
 
       var curState = getPracticeProgress(current);
@@ -6083,19 +6085,21 @@
       });
     }
 
-    track.addEventListener("click", function (e) {
-      var card = e.target.closest("[data-pdetail-id]");
-      if (!card) return;
-      activePracticeId = card.getAttribute("data-pdetail-id") || "";
-      renderDetail();
-    });
+    if (track) {
+      track.addEventListener("click", function (e) {
+        var card = e.target.closest("[data-pdetail-id]");
+        if (!card) return;
+        activePracticeId = card.getAttribute("data-pdetail-id") || "";
+        renderDetail();
+      });
+    }
 
-    if (prevScroll) {
+    if (prevScroll && track) {
       prevScroll.addEventListener("click", function () {
         track.scrollBy({ left: -300, behavior: "smooth" });
       });
     }
-    if (nextScroll) {
+    if (nextScroll && track) {
       nextScroll.addEventListener("click", function () {
         track.scrollBy({ left: 300, behavior: "smooth" });
       });
