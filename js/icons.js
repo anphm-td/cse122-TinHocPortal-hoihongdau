@@ -475,6 +475,7 @@
     "teacher-practice-manage.html": "clipboard-list",
     "student-quiz-list.html": "file-check",
     "student-quiz.html": "file-check",
+    "student-quick-review.html": "clock",
     "student-learning-results.html": "bar-chart",
     "teacher-my-classes.html": "users",
     "teacher-grading.html": "check-square",
