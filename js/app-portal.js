@@ -473,6 +473,117 @@
     }
     updatePrivacySummary();
 
+    // Kết nối Mock API (MockAPI.io — kiến trúc 2-Resource /users & /records)
+    var apiUrlInput = document.getElementById("mock-api-url-input");
+    var apiBadgeEl = document.getElementById("mock-api-status-badge");
+    var apiMetaEl = document.getElementById("mock-api-status-meta");
+    var apiTestBtn = document.getElementById("btn-mock-api-test");
+    var apiPullBtn = document.getElementById("btn-mock-api-pull");
+    var apiSeedBtn = document.getElementById("btn-mock-api-seed");
+    var apiDisconnectBtn = document.getElementById("btn-mock-api-disconnect");
+    var Api = window.THPMockApi;
+
+    function renderApiStatus(customMsg) {
+      if (!Api || !apiBadgeEl || !apiMetaEl) return;
+      var stApi = Api.getStatus();
+      if (apiUrlInput && !apiUrlInput.value && stApi.baseUrl) {
+        apiUrlInput.value = stApi.baseUrl;
+      }
+      if (!stApi.enabled) {
+        apiBadgeEl.className = "badge badge--neutral";
+        apiBadgeEl.textContent = "Chưa cấu hình (Local)";
+        apiMetaEl.textContent = customMsg || "Đang dùng bộ nhớ cục bộ localStorage. Dán Base URL của MockAPI.io để bật đồng bộ Cloud.";
+      } else if (stApi.status === "connected") {
+        apiBadgeEl.className = "badge badge--success";
+        apiBadgeEl.textContent = "Đã kết nối Cloud";
+        var syncStr = stApi.lastSyncAt ? new Date(stApi.lastSyncAt).toLocaleTimeString("vi-VN") : "vừa xong";
+        apiMetaEl.textContent = customMsg || ("Đồng bộ gần nhất lúc " + syncStr + (stApi.pendingQueue ? (" • Hàng đợi chờ: " + stApi.pendingQueue) : "") + ".");
+      } else if (stApi.status === "error") {
+        apiBadgeEl.className = "badge badge--warning";
+        apiBadgeEl.textContent = "Lỗi kết nối (Fallback Local)";
+        apiMetaEl.textContent = customMsg || ("Chi tiết: " + (stApi.lastError || "Không thể kết nối MockAPI.io") + ". Dữ liệu vẫn được lưu an toàn cục bộ.");
+      } else {
+        apiBadgeEl.className = "badge badge--info";
+        apiBadgeEl.textContent = "Đã lưu URL";
+        apiMetaEl.textContent = customMsg || "Nhấn 'Lưu & Kiểm tra' để xác nhận kết nối tới /users và /records.";
+      }
+      if (apiPullBtn) apiPullBtn.disabled = !stApi.enabled;
+      if (apiSeedBtn) apiSeedBtn.disabled = !stApi.enabled;
+      if (apiDisconnectBtn) apiDisconnectBtn.disabled = !stApi.enabled;
+    }
+
+    if (Api && apiUrlInput) {
+      apiUrlInput.value = Api.getBaseUrl();
+      renderApiStatus();
+
+      window.addEventListener("thp:apisynced", function () {
+        renderApiStatus();
+        updatePrivacySummary();
+      });
+
+      apiTestBtn?.addEventListener("click", function () {
+        var raw = (apiUrlInput.value || "").trim();
+        var clean = Api.setBaseUrl(raw);
+        if (!clean) {
+          S.toast("URL chưa hợp lệ", "Vui lòng nhập đầy đủ Base URL bắt đầu bằng https:// (vd: https://xxxx.mockapi.io/api/v1).", "error");
+          return;
+        }
+        apiUrlInput.value = clean;
+        apiTestBtn.disabled = true;
+        apiBadgeEl.className = "badge badge--info";
+        apiBadgeEl.textContent = "Đang kiểm tra...";
+        Api.testConnection(clean).then(function (res) {
+          apiTestBtn.disabled = false;
+          if (res.ok) {
+            renderApiStatus("Kết nối thành công (" + res.latencyMs + "ms) • /users: " + res.usersCount + " bản ghi • /records: " + res.recordsCount + " bản ghi.");
+            S.toast("Đã kết nối MockAPI.io", "/users (" + res.usersCount + ") & /records (" + res.recordsCount + ") phản hồi trong " + res.latencyMs + "ms.", "success");
+          } else {
+            renderApiStatus("Không kết nối được: " + res.error + ". Hãy kiểm tra đã tạo đủ 2 resource 'users' và 'records' trên MockAPI.io.");
+            S.toast("Kiểm tra kết nối thất bại", res.error, "error");
+          }
+        });
+      });
+
+      apiPullBtn?.addEventListener("click", function () {
+        apiPullBtn.disabled = true;
+        Api.syncFromCloud().then(function (res) {
+          apiPullBtn.disabled = false;
+          if (res && res.ok) {
+            renderApiStatus("Đã kéo dữ liệu từ Cloud • " + res.usersCount + " tài khoản • " + res.recordsCount + " nhóm dữ liệu.");
+            updatePrivacySummary();
+            S.toast("Đồng bộ từ Cloud thành công", "Đã cập nhật " + res.usersCount + " tài khoản và " + res.recordsCount + " nhóm dữ liệu.", "success");
+          } else {
+            renderApiStatus("Lỗi đồng bộ: " + (res && res.error ? res.error : "Không xác định"));
+            S.toast("Đồng bộ thất bại", (res && res.error) || "Vui lòng kiểm tra kết nối mạng.", "error");
+          }
+        });
+      });
+
+      apiSeedBtn?.addEventListener("click", function () {
+        apiSeedBtn.disabled = true;
+        apiMetaEl.textContent = "Đang đẩy dữ liệu mẫu lên /users và /records...";
+        Api.seedToCloud()
+          .then(function (res) {
+            apiSeedBtn.disabled = false;
+            renderApiStatus("Đã đẩy dữ liệu mẫu lên Cloud: " + res.usersSeeded + " tài khoản và " + res.recordsSeeded + " nhóm dữ liệu.");
+            S.toast("Seed dữ liệu thành công", "Đã đẩy " + res.usersSeeded + " tài khoản & " + res.recordsSeeded + " nhóm dữ liệu lên MockAPI.io.", "success");
+          })
+          .catch(function (err) {
+            apiSeedBtn.disabled = false;
+            var msg = String(err && err.message ? err.message : err);
+            renderApiStatus("Lỗi đẩy dữ liệu: " + msg);
+            S.toast("Không thể đẩy dữ liệu mẫu", msg, "error");
+          });
+      });
+
+      apiDisconnectBtn?.addEventListener("click", function () {
+        Api.clearBaseUrl();
+        apiUrlInput.value = "";
+        renderApiStatus("Đã ngắt kết nối MockAPI.io. Hệ thống quay về chế độ cục bộ localStorage.");
+        S.toast("Đã ngắt kết nối Mock API", "Mọi thao tác hiện lưu trên trình duyệt (localStorage).", "info");
+      });
+    }
+
     if (exportBtn && typeof S.exportUserData === "function") {
       exportBtn.addEventListener("click", function () {
         var payload = S.exportUserData();

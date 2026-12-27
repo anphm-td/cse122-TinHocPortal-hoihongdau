@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="../css/bs-bridge.css?v=20261213-brand">
   <script src="../js/theme.js?v=20261211"></script>
   <script src="../js/icons.js" defer></script>
+  <script src="../js/mock-api.js?v=20261227a" defer></script>
   <script src="../js/store.js" defer></script>
   <script src="../js/deep-cs.js" defer></script>
   <script src="../vendor/bootstrap/5.3.9/bootstrap.bundle.min.js" defer></script>
@@ -179,6 +180,39 @@
             <button class="btn btn-primary" type="submit">Lưu cài đặt</button>
           </div>
         </form>
+
+        <section class="card" id="mock-api-settings" aria-labelledby="mock-api-heading">
+          <div class="card-body d-flex flex-column gap-3">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+              <div>
+                <h2 id="mock-api-heading" class="h4 mb-1">Kết nối Mock API (MockAPI.io)</h2>
+                <p id="mock-api-status-meta" class="text-body-secondary small mb-0">Đang dùng bộ nhớ cục bộ localStorage. Dán Base URL của MockAPI.io để đồng bộ Cloud cho cả 4 vai trò.</p>
+              </div>
+              <span id="mock-api-status-badge" class="badge badge--neutral">Chưa cấu hình (Local)</span>
+            </div>
+
+            <div class="d-flex flex-column gap-1">
+              <label for="mock-api-url-input" class="small fw-semibold">MockAPI.io Base URL</label>
+              <input id="mock-api-url-input" type="url" class="form-control" placeholder="https://xxxxxxxx.mockapi.io/api/v1" autocomplete="off">
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+              <button class="btn btn-primary btn-sm" id="btn-mock-api-test" type="button">Lưu &amp; Kiểm tra kết nối</button>
+              <button class="btn btn-secondary btn-sm" id="btn-mock-api-pull" type="button" disabled>Đồng bộ từ Cloud</button>
+              <button class="btn btn-secondary btn-sm" id="btn-mock-api-seed" type="button" disabled>Đẩy dữ liệu mẫu (Seed)</button>
+              <button class="btn btn-outline-danger btn-sm" id="btn-mock-api-disconnect" type="button" disabled>Ngắt kết nối</button>
+            </div>
+
+            <details class="small text-body-secondary">
+              <summary class="fw-semibold" style="cursor:pointer;">Hướng dẫn tạo MockAPI.io miễn phí trong 1 phút (2 Resources)</summary>
+              <ol class="mt-2 mb-0 ps-3 d-flex flex-column gap-1">
+                <li>Truy cập <a class="prose-link" href="https://mockapi.io" target="_blank" rel="noopener">mockapi.io</a> → đăng nhập → tạo 1 Project mới và sao chép <b>API Endpoint</b> (dạng <code>https://&lt;id&gt;.mockapi.io/api/v1</code>).</li>
+                <li>Tạo 2 Resource trong project: <code>users</code> (tài khoản) và <code>records</code> (bài nộp, điểm quiz, thông báo, lớp học, góp ý). Không cần định nghĩa field thủ công vì MockAPI.io tự nhận JSON.</li>
+                <li>Dán URL vào ô trên → nhấn <b>Lưu &amp; Kiểm tra kết nối</b> → nhấn <b>Đẩy dữ liệu mẫu (Seed)</b> lần đầu. Chỉ dùng mật khẩu thử nghiệm khi dùng MockAPI.io công khai.</li>
+              </ol>
+            </details>
+          </div>
+        </section>
 
         <section class="card" aria-labelledby="privacy-data-heading">
           <div class="card-body d-flex flex-column gap-3">

@@ -565,12 +565,20 @@
     return def;
   }
 
-  function save(name, value) {
+  function save(name, value, opts) {
     var key = KEYS[name];
     if (!key) return;
     try {
       localStorage.setItem(key, JSON.stringify(value));
     } catch (e) {}
+    if ((!opts || !opts.fromCloud) && window.THPMockApi && typeof window.THPMockApi.pushCollection === "function") {
+      window.THPMockApi.pushCollection(name, value);
+    }
+  }
+
+  function applyCloudRecord(name, value) {
+    if (!KEYS[name] || value === undefined || value === null) return;
+    save(name, value, { fromCloud: true });
   }
 
   function nowTime() {
@@ -1205,6 +1213,7 @@
   window.THPStore = {
     load: load,
     save: save,
+    applyCloudRecord: applyCloudRecord,
     defaults: DEFAULTS,
     nowTime: nowTime,
     nowDateTime: nowDateTime,
@@ -1235,5 +1244,10 @@
     loadCurriculumForMode(nextMode);
   });
 
-  document.addEventListener("DOMContentLoaded", syncUnreadBadges);
+  document.addEventListener("DOMContentLoaded", function () {
+    syncUnreadBadges();
+    if (window.THPMockApi && typeof window.THPMockApi.isEnabled === "function" && window.THPMockApi.isEnabled()) {
+      window.THPMockApi.syncFromCloud();
+    }
+  });
 })();

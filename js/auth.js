@@ -414,6 +414,9 @@
     };
     accounts.unshift(newUser);
     saveAccounts(accounts);
+    if (window.THPMockApi && typeof window.THPMockApi.upsertUser === "function") {
+      window.THPMockApi.upsertUser(newUser);
+    }
     saveSession(newUser, true);
     return { ok: true, user: newUser };
   }
@@ -460,6 +463,9 @@
     };
     accounts.unshift(created);
     saveAccounts(accounts);
+    if (window.THPMockApi && typeof window.THPMockApi.upsertUser === "function") {
+      window.THPMockApi.upsertUser(created);
+    }
     return { ok: true, user: created };
   }
 
@@ -479,6 +485,9 @@
 
     accounts[idx] = Object.assign({}, accounts[idx], patch);
     saveAccounts(accounts);
+    if (window.THPMockApi && typeof window.THPMockApi.upsertUser === "function") {
+      window.THPMockApi.upsertUser(accounts[idx]);
+    }
 
     var current = getSession();
     if (current && current.id === id) {
@@ -502,6 +511,9 @@
     }
     var next = accounts.filter(function (u) { return u.id !== id; });
     saveAccounts(next);
+    if (window.THPMockApi && typeof window.THPMockApi.deleteUserByAppId === "function") {
+      window.THPMockApi.deleteUserByAppId(id);
+    }
     return { ok: true, user: target };
   }
 
@@ -1607,9 +1619,27 @@
     }
   }
 
+  function applyCloudAccounts(remoteList) {
+    if (!Array.isArray(remoteList) || !remoteList.length) return;
+    saveAccounts(remoteList);
+    var current = getSession();
+    if (current) {
+      var updated = remoteList.find(function (u) { return u.id === current.id; });
+      if (updated) {
+        var isRemembered = !!localStorage.getItem(SESSION_KEY);
+        if (updated.status === "disabled") {
+          clearSession();
+        } else {
+          saveSession(updated, isRemembered);
+        }
+      }
+    }
+  }
+
   window.THPAuth = {
     getAccounts: getAccounts,
     saveAccounts: saveAccounts,
+    applyCloudAccounts: applyCloudAccounts,
     findByEmail: findByEmail,
     findById: findById,
     getSession: getSession,
