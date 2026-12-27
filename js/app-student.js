@@ -6431,6 +6431,90 @@
     var qGrid = document.querySelector(".qnum-grid");
     if (!quizCard || !qGrid) return;
 
+    /* --- Cơ chế bắt buộc Fullscreen khi làm Kiểm tra cuối chương --- */
+    (function initQuizFullscreenGuard() {
+      var gate = document.getElementById("quiz-fullscreen-gate");
+      var badge = document.getElementById("qfs-badge");
+      var title = document.getElementById("qfs-title");
+      var desc = document.getElementById("qfs-desc");
+      var countEl = document.getElementById("qfs-count");
+      var enterBtn = document.getElementById("qfs-enter-btn");
+      if (!gate || !enterBtn) return;
+
+      var hasEntered = false;
+      var exitCount = 0;
+
+      function isFsActive() {
+        return !!(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
+      }
+
+      function isQuizEnded() {
+        var h = window.location.hash || "";
+        return h === "#state-result" || h === "#state-timeup";
+      }
+
+      function requestFs() {
+        var el = document.documentElement;
+        var fn = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+        if (typeof fn === "function") {
+          try {
+            var p = fn.call(el);
+            if (p && typeof p.catch === "function") {
+              p.catch(function () {});
+            }
+          } catch (e) {}
+        }
+      }
+
+      function syncGate(fromFsChange) {
+        if (isQuizEnded()) {
+          gate.style.display = "none";
+          return;
+        }
+        if (isFsActive()) {
+          hasEntered = true;
+          gate.style.display = "none";
+          return;
+        }
+        if (fromFsChange && hasEntered) {
+          exitCount += 1;
+        }
+        gate.style.display = "flex";
+        if (hasEntered) {
+          if (badge) {
+            badge.textContent = "CẢNH BÁO THOÁT TOÀN MÀN HÌNH";
+            badge.className = "badge badge--error";
+          }
+          if (title) title.textContent = "Bạn vừa thoát chế độ toàn màn hình!";
+          if (desc) desc.textContent = "Bài làm đang tạm khóa. Vui lòng quay lại chế độ toàn màn hình (Fullscreen) để tiếp tục làm bài.";
+          if (countEl) {
+            countEl.textContent = "Số lần thoát toàn màn hình: " + exitCount;
+            countEl.style.display = "block";
+          }
+          enterBtn.textContent = "Quay lại toàn màn hình để làm tiếp";
+        } else {
+          if (badge) {
+            badge.textContent = "CHẾ ĐỘ THI TOÀN MÀN HÌNH";
+            badge.className = "badge badge--info";
+          }
+          if (title) title.textContent = "Bật toàn màn hình để làm bài kiểm tra";
+          if (desc) desc.textContent = "Để đảm bảo tính nghiêm túc cho bài Kiểm tra cuối chương, vui lòng bật chế độ toàn màn hình (Fullscreen) để bắt đầu làm bài.";
+          if (countEl) countEl.style.display = "none";
+          enterBtn.textContent = "Vào toàn màn hình & Làm bài";
+        }
+      }
+
+      enterBtn.addEventListener("click", function () {
+        requestFs();
+      });
+
+      document.addEventListener("fullscreenchange", function () { syncGate(true); });
+      document.addEventListener("webkitfullscreenchange", function () { syncGate(true); });
+      window.addEventListener("hashchange", function () { syncGate(false); });
+
+      syncGate(false);
+    })();
+
     var S = window.THPStore;
     var params = new URLSearchParams(window.location.search);
     var initQuizId = params.get("quiz") || params.get("id") || (params.get("chapter") ? ("quiz-" + params.get("chapter")) : "quiz-ch1");

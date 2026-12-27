@@ -319,5 +319,19 @@ Bạn chọn A: Finish &amp; Merge ngay.
 </div>
 
 <div id="deepcs-modal-host"></div>
+<!-- Lớp khóa toàn màn hình (Fullscreen) cho Kiểm tra cuối chương -->
+<div id="quiz-fullscreen-gate" role="dialog" aria-modal="true" aria-labelledby="qfs-title" style="position:fixed;inset:0;z-index:2000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(15,23,42,0.88);backdrop-filter:blur(6px);">
+  <div style="max-width:480px;width:100%;border-radius:16px;padding:28px 24px;background:var(--c-surface,#1e293b);border:1px solid var(--c-border,rgba(148,163,184,0.25));box-shadow:0 20px 50px rgba(0,0,0,0.45);display:flex;flex-direction:column;gap:14px;text-align:center;">
+    <div><span id="qfs-badge" class="badge badge--info">CHẾ ĐỘ THI TOÀN MÀN HÌNH</span></div>
+    <h2 id="qfs-title" style="margin:0;font-size:20px;font-weight:700;color:var(--c-text,#f8fafc);">Bật toàn màn hình để làm bài kiểm tra</h2>
+    <p id="qfs-desc" style="margin:0;font-size:14px;line-height:1.55;color:var(--c-text-muted,#cbd5e1);">Để đảm bảo tính nghiêm túc cho bài Kiểm tra cuối chương, vui lòng bật chế độ toàn màn hình (Fullscreen) trước khi làm bài.</p>
+    <p id="qfs-count" style="margin:0;font-size:13px;font-weight:600;color:#ef4444;display:none;"></p>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px;">
+      <button type="button" id="qfs-enter-btn" class="btn btn--primary" style="width:100%;justify-content:center;">Vào toàn màn hình &amp; Làm bài</button>
+      <a class="btn btn--secondary" href="student-quiz-list.html" style="width:100%;justify-content:center;">Quay lại danh sách kiểm tra</a>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>
