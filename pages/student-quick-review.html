@@ -16,6 +16,23 @@
   <link rel="stylesheet" href="../css/responsive.css">
   <link rel="stylesheet" href="../vendor/bootstrap/5.3.9/bootstrap.scoped.min.css">
   <link rel="stylesheet" href="../css/bs-bridge.css?v=20261213-brand">
+  <style>
+    .qr-fc-stage { perspective: 1200px; max-width: 760px; margin: 0 auto; width: 100%; }
+    .qr-fc-card {
+      position: relative; width: 100%; min-height: 290px; cursor: pointer;
+      transform-style: preserve-3d; transition: transform 0.48s cubic-bezier(.22,.61,.36,1);
+    }
+    .qr-fc-card.is-flipped { transform: rotateY(180deg); }
+    .qr-fc-face {
+      position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      border-radius: 16px; border: 1px solid var(--c-border, rgba(148,163,184,0.25));
+      background: var(--c-surface, #fff); padding: 24px 28px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    .qr-fc-face--back { transform: rotateY(180deg); border-color: rgba(11, 110, 153, 0.45); }
+    .qr-fc-hint { font-size: 12px; color: var(--c-text-muted, #64748b); text-align: center; }
+  </style>
   <script src="../js/theme.js"></script>
   <script src="../vendor/bootstrap/5.3.9/bootstrap.bundle.min.js" defer></script>
   <script src="../js/icons.js" defer></script>
@@ -82,17 +99,17 @@
           </div>
         </section>
 
-        <!-- Khu vực thi đấu 60 giây -->
-        <section id="qr-sprint-card" class="card" hidden aria-label="Phiên ôn nhanh 60 giây">
+        <!-- Khu vực Flashcard 60 giây -->
+        <section id="qr-sprint-card" class="card" aria-label="Thẻ ghi nhớ Flashcard 60 giây">
           <div class="card-body d-flex flex-column gap-3">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pb-2 border-bottom">
               <div class="d-flex align-items-center gap-2">
                 <span id="qr-timer-badge" class="badge badge--warning mono">60s</span>
-                <span id="qr-progress-text" class="text-body-secondary small">Câu 1 / 10</span>
+                <span id="qr-progress-text" class="text-body-secondary small">Thẻ 1 / 10</span>
               </div>
               <div class="d-flex align-items-center gap-2">
-                <span id="qr-score-badge" class="badge badge--success">Đúng: 0</span>
-                <button type="button" id="qr-btn-stop" class="btn btn-outline-secondary btn-sm">Dừng phiên</button>
+                <span id="qr-score-badge" class="badge badge--success">Đã nhớ: 0</span>
+                <button type="button" id="qr-btn-stop" class="btn btn-outline-secondary btn-sm">Đặt lại</button>
               </div>
             </div>
 
