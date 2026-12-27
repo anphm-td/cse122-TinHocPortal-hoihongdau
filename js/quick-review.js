@@ -298,8 +298,6 @@
       }
 
       cardsEl.innerHTML = filtered.map(function (q, idx) {
-        var opts = q.options || {};
-        var correctKey = q.correct || "A";
         var info = getRetentionInfo(srsMap[q.id]);
         return (
           '<div class="list-group-item bg-transparent px-0 py-3">' +
@@ -316,18 +314,8 @@
                 "</div>" +
               "</div>" +
               '<div class="d-flex align-items-center gap-2 flex-shrink-0">' +
-                '<button type="button" class="btn btn-outline-secondary btn-sm" data-qr-toggle="' + S.esc(q.id) + '">Xem đáp án</button>' +
                 '<button type="button" class="btn btn-outline-primary btn-sm" data-qr-focus="' + S.esc(q.id) + '">Ôn thẻ này</button>' +
               "</div>" +
-            "</div>" +
-            '<div class="mt-2 p-3 rounded-3 border bg-body-tertiary small" data-qr-ans="' + S.esc(q.id) + '" hidden>' +
-              '<ul class="list-unstyled mb-2 d-flex flex-column gap-1">' +
-                ["A", "B", "C", "D"].map(function (k) {
-                  return '<li><strong class="mono">' + k + ".</strong> " + S.esc(opts[k] || "") + "</li>";
-                }).join("") +
-              "</ul>" +
-              '<div class="fw-bold text-success mb-1">Đáp án đúng: ' + S.esc(correctKey) + " — " + S.esc(opts[correctKey] || "") + "</div>" +
-              '<div class="text-body-secondary">' + S.esc(q.explain || "") + "</div>" +
             "</div>" +
           "</div>"
         );
