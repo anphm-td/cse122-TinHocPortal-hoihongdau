@@ -94,9 +94,13 @@
 
     var srsMap = loadSrsMap();
 
+    var params = new URLSearchParams(window.location.search);
+    var initCh = params.get("ch") || "all";
+    var initDue = params.get("due") === "1";
+
     var state = {
-      chapter: "all",
-      onlyDue: false,
+      chapter: CHAPTERS.some(function (c) { return c.id === initCh; }) ? initCh : "all",
+      onlyDue: initDue,
       search: "",
       running: false,
       timeLeft: 60,
@@ -507,5 +511,96 @@
     loadDeck(false);
   }
 
-  document.addEventListener("DOMContentLoaded", initQuickReview);
+  function initDashboardDueFlashcards() {
+    var host = document.getElementById("sdash-due-flashcards");
+    if (!host) return;
+    var S = window.THPStore;
+    if (!S) return;
+
+    function renderWidget() {
+      var all = S.load("questions");
+      if (!Array.isArray(all) || !all.length) {
+        host.hidden = true;
+        return;
+      }
+      var srsMap = loadSrsMap();
+      var dueList = all.filter(function (q) {
+        var rec = srsMap[q.id];
+        return !rec || !rec.nextReviewAt || rec.nextReviewAt <= Date.now();
+      });
+      var upcoming = all
+        .map(function (q) { return srsMap[q.id] && srsMap[q.id].nextReviewAt; })
+        .filter(function (ts) { return ts && ts > Date.now(); })
+        .sort(function (a, b) { return a - b; });
+
+      var chapterLabelOf = function (chId) {
+        var found = CHAPTERS.find(function (c) { return c.id === chId; });
+        return found ? found.label.split("•")[0].trim() : chId;
+      };
+
+      host.hidden = false;
+      if (dueList.length === 0) {
+        host.innerHTML =
+          '<div class="sdash-sec-head">' +
+            '<h2 class="sdash-sec-title">Flashcard đến hạn ôn tập</h2>' +
+            '<a class="sdash-sec-link" href="student-quick-review.html">Mở Ôn nhanh 60s</a>' +
+          "</div>" +
+          '<div class="card">' +
+            '<div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-2">' +
+              '<div class="d-flex flex-wrap align-items-center gap-2">' +
+                '<span class="badge badge--success">Đã hoàn thành</span>' +
+                '<span class="text-body-secondary small">' +
+                  (upcoming.length
+                    ? "Không còn thẻ đến hạn. Lần ôn tiếp theo: " + formatDateTimeVi(upcoming[0]) + "."
+                    : "Bạn đã ôn xong toàn bộ thẻ hiện có.") +
+                "</span>" +
+              "</div>" +
+              '<a class="btn btn-outline-primary btn-sm" href="student-quick-review.html">Ôn tự do</a>' +
+            "</div>" +
+          "</div>";
+        return;
+      }
+
+      var preview = dueList.slice(0, 4);
+      host.innerHTML =
+        '<div class="sdash-sec-head">' +
+          '<div class="d-flex align-items-center gap-2">' +
+            '<h2 class="sdash-sec-title mb-0">Flashcard đến hạn ôn tập</h2>' +
+            '<span class="badge badge--warning">' + dueList.length + " thẻ cần ôn</span>" +
+          "</div>" +
+          '<a class="btn btn-primary btn-sm" href="student-quick-review.html?due=1">Ôn nhanh 60s ngay</a>' +
+        "</div>" +
+        '<div class="row g-3">' +
+          preview.map(function (q) {
+            var dueInfo = formatRelativeDue(srsMap[q.id] && srsMap[q.id].nextReviewAt);
+            return (
+              '<div class="col-12 col-md-6">' +
+                '<a class="card h-100 text-decoration-none text-reset" href="student-quick-review.html?due=1&ch=' + encodeURIComponent(q.chapter || "all") + '">' +
+                  '<div class="card-body d-flex flex-column gap-2">' +
+                    '<div class="d-flex justify-content-between align-items-center gap-2">' +
+                      '<span class="badge badge--info">' + S.esc(chapterLabelOf(q.chapter)) + "</span>" +
+                      '<span class="badge ' + dueInfo.cls + '">' + S.esc(dueInfo.text) + "</span>" +
+                    "</div>" +
+                    '<div class="fw-semibold small">' + S.esc(q.question) + "</div>" +
+                    '<div class="text-primary small mt-auto">Lật thẻ ôn ngay →</div>' +
+                  "</div>" +
+                "</a>" +
+              "</div>"
+            );
+          }).join("") +
+        "</div>";
+    }
+
+    renderWidget();
+    window.addEventListener("storage", function (e) {
+      if (e && e.key && (e.key.indexOf("questions") !== -1 || e.key === SRS_KEY)) {
+        renderWidget();
+      }
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    initQuickReview();
+    initDashboardDueFlashcards();
+  });
 })();
