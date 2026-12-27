@@ -67,62 +67,143 @@
 
     <main id="main" class="page-content bs" tabindex="-1">
       <!-- D18 • teacher_dashboard — vùng Bootstrap (.bs) -->
-      <div class="d-flex flex-column gap-4">
-        <div>
-          <h1 class="page-head__title h2 mb-1">Chào Trần Thu Hà</h1>
-          <p id="tdash-subtitle" class="text-body-secondary small mb-0">Tổng quan các lớp đang giảng dạy và bài nộp cần xử lý hôm nay.</p>
-        </div>
+      <div class="tdash-shell d-flex flex-column gap-4">
+        <!-- Executive Hero Banner -->
+        <section class="tdash-hero" aria-label="Chào mừng giảng viên">
+          <div class="tdash-hero__grid" aria-hidden="true"></div>
+          <div class="tdash-hero__main">
+            <div class="tdash-hero__eyebrow">
+              <span class="tdash-role-pill">
+                <span class="tdash-live-dot" aria-hidden="true"></span>
+                Giảng viên • HK1 2026–2027
+              </span>
+              <span id="tdash-active-scope" class="tdash-scope-tag">Tất cả lớp</span>
+            </div>
+            <h1 class="tdash-hero__title page-head__title mb-1">Chào Trần Thu Hà</h1>
+            <p id="tdash-subtitle" class="tdash-hero__subtitle mb-0">Tổng quan các lớp đang giảng dạy và bài nộp cần xử lý hôm nay.</p>
+          </div>
+          <div class="tdash-hero__actions">
+            <a class="tdash-cta tdash-cta--primary" href="teacher-grading.html">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              <span>Chấm bài ngay</span>
+            </a>
+            <a class="tdash-cta tdash-cta--secondary" href="teacher-assign-practice.html">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              <span>Giao bài mới</span>
+            </a>
+            <a class="tdash-cta tdash-cta--ghost" href="teacher-analysis.html">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              <span>Phân tích</span>
+            </a>
+          </div>
+        </section>
 
-        <div class="analysis-class-toolbar" aria-label="Chọn lớp học phần">
+        <!-- Class filter bar -->
+        <div class="analysis-class-toolbar tdash-toolbar" aria-label="Chọn lớp học phần">
           <div id="tdash-class-tabs" class="analysis-class-tabs" role="tablist" aria-label="Danh sách lớp học phần"></div>
         </div>
 
-        <div id="teacher-stats-grid" class="row g-3">
+        <!-- Bento KPI Strip -->
+        <div id="teacher-stats-grid" class="row g-3 tdash-kpi-grid">
           <div class="col-12 col-sm-6 col-xl-3">
-            <div class="stat-card stat-card--panel h-100">
-              <span class="stat-card__label-row">Sinh viên <span class="stat-dot stat-dot--sky" aria-hidden="true"></span></span>
-              <p class="stat-card__value stat-card__value--plain">—</p>
-              <p class="stat-card__meta">Đang tải dữ liệu...</p>
+            <div class="stat-card stat-card--panel tdash-kpi tdash-kpi--sky h-100">
+              <div class="tdash-kpi__head">
+                <span class="stat-card__label-row tdash-kpi__label">Sinh viên</span>
+                <span class="tdash-kpi__icon tdash-kpi__icon--sky" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </span>
+              </div>
+              <div class="tdash-kpi__body">
+                <p class="stat-card__value stat-card__value--plain tdash-kpi__value">—</p>
+                <svg class="tdash-spark" viewBox="0 0 64 24" fill="none" aria-hidden="true">
+                  <path d="M2 18L14 14L26 16L38 9L50 11L62 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <p class="stat-card__meta tdash-kpi__meta">Đang tải dữ liệu...</p>
             </div>
           </div>
           <div class="col-12 col-sm-6 col-xl-3">
-            <div class="stat-card stat-card--panel h-100">
-              <span class="stat-card__label-row">Bài chờ chấm <span class="stat-dot stat-dot--warning" aria-hidden="true"></span></span>
-              <p class="stat-card__value stat-card__value--plain">—</p>
-              <p class="stat-card__meta">Đang tải dữ liệu...</p>
+            <div class="stat-card stat-card--panel tdash-kpi tdash-kpi--warn h-100">
+              <div class="tdash-kpi__head">
+                <span class="stat-card__label-row tdash-kpi__label">Bài chờ chấm</span>
+                <span class="tdash-kpi__icon tdash-kpi__icon--warn" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </span>
+              </div>
+              <div class="tdash-kpi__body">
+                <p class="stat-card__value stat-card__value--plain tdash-kpi__value">—</p>
+                <span class="tdash-kpi__pulse-tag">Cần xử lý</span>
+              </div>
+              <p class="stat-card__meta tdash-kpi__meta">Đang tải dữ liệu...</p>
             </div>
           </div>
           <div class="col-12 col-sm-6 col-xl-3">
-            <div class="stat-card stat-card--panel h-100">
-              <span class="stat-card__label-row">Bài đang mở <span class="stat-dot stat-dot--teal" aria-hidden="true"></span></span>
-              <p class="stat-card__value stat-card__value--plain">—</p>
-              <p class="stat-card__meta">Word • Excel • PowerPoint</p>
+            <div class="stat-card stat-card--panel tdash-kpi tdash-kpi--teal h-100">
+              <div class="tdash-kpi__head">
+                <span class="stat-card__label-row tdash-kpi__label">Bài đang mở</span>
+                <span class="tdash-kpi__icon tdash-kpi__icon--teal" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                </span>
+              </div>
+              <div class="tdash-kpi__body">
+                <p class="stat-card__value stat-card__value--plain tdash-kpi__value">—</p>
+                <svg class="tdash-spark tdash-spark--teal" viewBox="0 0 64 24" fill="none" aria-hidden="true">
+                  <rect x="4" y="12" width="8" height="10" rx="2" fill="currentColor" opacity="0.45"/>
+                  <rect x="18" y="8" width="8" height="14" rx="2" fill="currentColor" opacity="0.7"/>
+                  <rect x="32" y="10" width="8" height="12" rx="2" fill="currentColor" opacity="0.55"/>
+                  <rect x="46" y="4" width="8" height="18" rx="2" fill="currentColor"/>
+                </svg>
+              </div>
+              <p class="stat-card__meta tdash-kpi__meta">Word • Excel • PowerPoint</p>
             </div>
           </div>
           <div class="col-12 col-sm-6 col-xl-3">
-            <div class="stat-card stat-card--panel h-100">
-              <span class="stat-card__label-row"><span id="tdash-gpa-label">Điểm TB chung</span> <span class="stat-dot stat-dot--teal" aria-hidden="true"></span></span>
-              <p class="stat-card__value stat-card__value--plain">—</p>
-              <p class="stat-card__meta">Đang tải dữ liệu...</p>
+            <div class="stat-card stat-card--panel tdash-kpi tdash-kpi--success h-100">
+              <div class="tdash-kpi__head">
+                <span class="stat-card__label-row tdash-kpi__label"><span id="tdash-gpa-label">Điểm TB chung</span></span>
+                <span class="tdash-kpi__icon tdash-kpi__icon--success" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                </span>
+              </div>
+              <div class="tdash-kpi__body">
+                <p class="stat-card__value stat-card__value--plain tdash-kpi__value">—</p>
+                <span class="tdash-kpi__scale">/ 10</span>
+              </div>
+              <p class="stat-card__meta tdash-kpi__meta">Đang tải dữ liệu...</p>
             </div>
           </div>
         </div>
 
-        <section class="card" aria-labelledby="grading-queue-title">
+        <!-- Full-width Grading Queue -->
+        <section class="card tdash-panel tdash-queue-card" aria-labelledby="grading-queue-title">
           <div class="card-body d-flex flex-column gap-3">
-            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+            <div class="tdash-panel__head">
               <div>
-                <h2 id="grading-queue-title" class="h4 mb-1">Bài nộp cần chấm</h2>
-                <p class="text-body-secondary small mb-0">Chỉ hiển thị bài chờ chấm và bài nộp lại cần phản hồi.</p>
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                  <h2 id="grading-queue-title" class="h4 mb-0">Bài nộp cần chấm</h2>
+                  <span id="tdash-pending-badge" class="tdash-count-pill tdash-count-pill--warn">0 chờ chấm</span>
+                </div>
+                <p class="text-body-secondary small mb-0 mt-1">Ưu tiên hiển thị bài nộp lại và bài chờ phản hồi mới nhất.</p>
               </div>
-              <span id="tdash-pending-badge" class="tdash-count-pill tdash-count-pill--warn">0 chờ chấm</span>
+              <div class="tdash-queue-controls">
+                <label class="tdash-search" for="tdash-queue-search">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <input id="tdash-queue-search" type="search" class="tdash-search__input" placeholder="Tìm sinh viên, mã bài..." autocomplete="off">
+                </label>
+                <div class="tdash-queue-filters" role="group" aria-label="Lọc trạng thái bài nộp">
+                  <button type="button" class="tdash-filter-chip is-active" data-tdash-status="all">Tất cả</button>
+                  <button type="button" class="tdash-filter-chip" data-tdash-status="resubmitted">Nộp lại</button>
+                  <button type="button" class="tdash-filter-chip" data-tdash-status="waiting">Chờ chấm</button>
+                </div>
+              </div>
             </div>
-            <div class="table-responsive">
-              <table class="table table-hover align-middle mb-0">
+
+            <div class="table-responsive tdash-table-wrap">
+              <table class="table table-hover align-middle mb-0 tdash-table">
                 <thead>
                   <tr>
                     <th scope="col">Sinh viên</th>
-                    <th scope="col">Bài</th>
+                    <th scope="col">Bài thực hành</th>
                     <th scope="col">Thời gian nộp</th>
                     <th scope="col">Trạng thái</th>
                     <th scope="col" class="text-end"><span class="visually-hidden">Hành động</span></th>
@@ -131,11 +212,59 @@
                 <tbody id="teacher-grading-tbody"></tbody>
               </table>
             </div>
+
             <div class="tdash-card-foot">
-              <a class="btn btn-primary btn-sm" href="teacher-grading.html">Mở hàng đợi chấm bài</a>
+              <a class="btn btn-primary btn-sm d-inline-flex align-items-center gap-2" href="teacher-grading.html">
+                <span>Mở hàng đợi chấm bài</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
               <span id="tdash-graded-summary" class="tdash-card-foot__note"></span>
             </div>
           </div>
+        </section>
+
+        <!-- Horizontal 4-Column Quick-Launch Dock -->
+        <section class="tdash-dock" aria-label="Lối tắt điều hướng nhanh">
+          <a class="tdash-dock-card" href="teacher-practice-manage.html">
+            <span class="tdash-dock-card__icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 7h10"/><path d="M7 12h10"/><path d="M7 17h6"/></svg>
+            </span>
+            <div class="tdash-dock-card__body">
+              <span class="tdash-dock-card__title">Bài thực hành</span>
+              <span class="tdash-dock-card__desc">Tạo, chỉnh sửa đề và mở bài</span>
+            </div>
+            <svg class="tdash-dock-card__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a class="tdash-dock-card" href="teacher-lesson-manage.html">
+            <span class="tdash-dock-card__icon tdash-dock-card__icon--teal" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+            </span>
+            <div class="tdash-dock-card__body">
+              <span class="tdash-dock-card__title">Bài giảng</span>
+              <span class="tdash-dock-card__desc">Quản lý nội dung các chương</span>
+            </div>
+            <svg class="tdash-dock-card__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a class="tdash-dock-card" href="teacher-question-bank.html">
+            <span class="tdash-dock-card__icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+            </span>
+            <div class="tdash-dock-card__body">
+              <span class="tdash-dock-card__title">Ngân hàng câu hỏi</span>
+              <span class="tdash-dock-card__desc">Kho câu hỏi trắc nghiệm</span>
+            </div>
+            <svg class="tdash-dock-card__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a class="tdash-dock-card" href="teacher-assigned-list.html">
+            <span class="tdash-dock-card__icon tdash-dock-card__icon--teal" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
+            </span>
+            <div class="tdash-dock-card__body">
+              <span class="tdash-dock-card__title">Bài đã giao</span>
+              <span class="tdash-dock-card__desc">Theo dõi hạn nộp các lớp</span>
+            </div>
+            <svg class="tdash-dock-card__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
         </section>
       </div>
     </main>
