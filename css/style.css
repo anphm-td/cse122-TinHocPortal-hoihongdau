@@ -13758,6 +13758,118 @@ details.auth-demo[open] > summary.auth-demo__summary::after {
   }
 }
 
+/* ============================================================
+   Teacher Dashboard — Queue Pills, High-Contrast Links & Footer
+   ============================================================ */
+.tdash-count-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.tdash-count-pill--warn {
+  background: rgba(224, 168, 75, 0.16);
+  color: var(--c-warning);
+}
+.tdash-count-pill--ok {
+  background: rgba(82, 179, 110, 0.16);
+  color: var(--c-success);
+}
+.tdash-student-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.tdash-cls-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(143, 157, 179, 0.14);
+  color: var(--c-text-secondary);
+}
+.tdash-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: var(--r-pill);
+  font-size: 12px;
+  font-weight: 600;
+}
+.tdash-status--warn {
+  background: rgba(224, 168, 75, 0.16);
+  color: var(--c-warning);
+}
+.tdash-status--info {
+  background: rgba(76, 195, 240, 0.16);
+  color: var(--c-accent);
+}
+.bs .tdash-action-link,
+.bs .teacher-side-links__item {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--c-accent);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.bs .tdash-action-link:hover,
+.bs .teacher-side-links__item:hover {
+  color: var(--c-accent-hover);
+  text-decoration: underline;
+}
+.tdash-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  border-top: 1px solid var(--c-border);
+}
+.tdash-card-foot__note {
+  font-size: var(--fs-xs);
+  color: var(--c-text-muted);
+}
+.tdash-empty-cell {
+  text-align: center;
+  padding: 28px 16px !important;
+  color: var(--c-text-secondary);
+  font-size: var(--fs-sm);
+}
+
+/* Light theme overrides for teacher dashboard */
+[data-theme="light"] .tdash-count-pill--warn,
+[data-theme="light"] .tdash-status--warn {
+  background: #fef3c7;
+  color: #b45309;
+}
+[data-theme="light"] .tdash-count-pill--ok {
+  background: #dcfce7;
+  color: #15803d;
+}
+[data-theme="light"] .tdash-status--info {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+[data-theme="light"] .tdash-cls-tag {
+  background: #f1f5f9;
+  color: #475569;
+}
+[data-theme="light"] .bs .tdash-action-link,
+[data-theme="light"] .bs .teacher-side-links__item {
+  color: var(--c-primary);
+}
+[data-theme="light"] .bs .tdash-action-link:hover,
+[data-theme="light"] .bs .teacher-side-links__item:hover {
+  color: var(--c-primary-hover);
+}
+
 /* Vùng chạm tối ưu cho thiết bị cảm ứng (WCAG 2.2 SC 2.5.5) */
 @media (pointer: coarse) {
   .switch {
