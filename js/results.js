@@ -669,13 +669,9 @@
       var recallQueue = summary.recallQueue || [];
 
       var panelTitle = "Nhật ký ôn tập";
-      var panelSub = "Theo dõi mức độ hiểu đúng bản thân và lịch ôn nhanh 60 giây.";
+      var panelSub = "Theo dõi mức độ hiểu đúng bản thân và các điểm kiến thức cốt lõi.";
 
-      var tabsHtml =
-        '<div class="filter-row" style="grid-template-columns: repeat(2, minmax(0, 1fr));" role="group" aria-label="Mục Nhật ký ôn tập">' +
-          '<button type="button" class="btn btn--secondary btn--sm' + (activeTab === "overview" ? " is-on" : "") + '" data-dl-tab="overview">Tổng quan</button>' +
-          '<button type="button" class="btn btn--secondary btn--sm' + (activeTab === "recall" ? " is-on" : "") + '" data-dl-tab="recall">Lịch ôn tập (' + recallQueue.length + ")</button>" +
-        "</div>";
+      var tabsHtml = "";
 
       // 0) Gợi ý tự nhận thức & khoảng trống kỹ năng (tiếng Việt dễ hiểu, không thuật ngữ học thuật)
       var skillRowsHtml = (diag.skillBreakdown || []).map(function (sk) {
@@ -851,16 +847,10 @@
           "</div>"
         : '<div class="empty-state"><p class="empty-state__title">Chưa có bài nào trong lịch ôn tập</p><p class="empty-state__desc">Hoàn thành bài giảng để hệ thống tự động nhắc bạn ôn nhanh sau 1, 3, 7 và 21 ngày.</p><a class="btn btn--primary btn--sm" href="student-lesson-view.html" style="margin-top:10px;">Vào bài giảng</a></div>';
 
-      var bodyHtml = "";
-      if (activeTab === "overview") {
-        bodyHtml =
-          diagnosticsHtml +
-          matrixHtml +
-          chipsSummaryHtml +
-          (recallQueue.length ? ('<div class="stack" style="gap:var(--sp-3);"><h3 style="font-size:var(--fs-base);">Lịch ôn nhanh 60 giây</h3>' + recallHtml + "</div>") : "");
-      } else {
-        bodyHtml = recallHtml;
-      }
+      var bodyHtml =
+        diagnosticsHtml +
+        matrixHtml +
+        chipsSummaryHtml;
 
       mount.innerHTML =
         '<div class="divelog-panel__head">' +
