@@ -1562,6 +1562,102 @@
     }
   }
 
+  /* ---------- Bộ lọc tìm kiếm trực tiếp cho tất cả các danh sách dài ---------- */
+  function normalizeVi(str) {
+    return String(str || "")
+      .toLowerCase()
+      .replace(/đ/g, "d")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .trim();
+  }
+
+  function attachListSearch(cfg) {
+    var container = document.querySelector(cfg.container);
+    if (!container || container.getAttribute("data-thp-search-ready") === "1") return;
+    container.setAttribute("data-thp-search-ready", "1");
+
+    var anchor = cfg.insertBefore ? container.closest(cfg.insertBefore) || document.querySelector(cfg.insertBefore) || container : container;
+    if (!anchor || !anchor.parentNode) return;
+
+    var bar = document.createElement("div");
+    bar.className = "thp-list-search-bar";
+    bar.innerHTML =
+      '<input type="search" class="thp-list-search-input" placeholder="' + cfg.placeholder + '" aria-label="' + cfg.placeholder + '" autocomplete="off">' +
+      '<span class="thp-list-search-count" aria-live="polite"></span>';
+    anchor.parentNode.insertBefore(bar, anchor);
+
+    var input = bar.querySelector("input");
+    var countEl = bar.querySelector(".thp-list-search-count");
+
+    function applyFilter() {
+      var q = normalizeVi(input.value);
+      var items = Array.prototype.slice.call(container.querySelectorAll(cfg.itemSelector));
+      if (!items.length) {
+        countEl.textContent = "";
+        return;
+      }
+      var shown = 0;
+      items.forEach(function (item) {
+        var matched = !q || normalizeVi(item.textContent).indexOf(q) !== -1;
+        item.hidden = !matched;
+        item.style.display = matched ? "" : "none";
+        if (matched) shown += 1;
+      });
+      countEl.textContent = q ? (shown + "/" + items.length + " kết quả") : "";
+    }
+
+    input.addEventListener("input", applyFilter);
+    if (typeof MutationObserver === "function") {
+      var obs = new MutationObserver(function () {
+        if (input.value.trim()) applyFilter();
+      });
+      obs.observe(container, { childList: true, subtree: false });
+    }
+  }
+
+  function initGlobalListEnhancers(f) {
+    var map = {
+      "notifications.html": [
+        { container: ".notif-list", itemSelector: ".notif-item", placeholder: "Tìm thông báo theo tiêu đề, nội dung..." }
+      ],
+      "admin-dashboard.html": [
+        { container: "#admin-feedback-tbody", itemSelector: "tr", insertBefore: ".table-wrap", placeholder: "Tìm góp ý theo họ tên, chủ đề, trạng thái..." },
+        { container: "#admin-sent-notifs", itemSelector: "li", placeholder: "Tìm thông báo đã gửi..." }
+      ],
+      "admin-curriculum-config.html": [
+        { container: "#admin-assignments-tbody", itemSelector: "tr", insertBefore: ".table-wrap", placeholder: "Tìm lớp học hoặc giảng viên phụ trách..." }
+      ],
+      "teacher-dashboard.html": [
+        { container: "#teacher-grading-tbody", itemSelector: "tr", insertBefore: ".table-responsive", placeholder: "Tìm bài nộp theo tên sinh viên, mã bài..." },
+        { container: "#teacher-support-list", itemSelector: "li, .list-group-item, .support-item", placeholder: "Tìm sinh viên cần hỗ trợ..." }
+      ],
+      "teacher-grading.html": [
+        { container: ".plist", itemSelector: ".pitem, button, a, article", placeholder: "Tìm bài nộp theo sinh viên, mã bài..." }
+      ],
+      "teacher-question-bank.html": [
+        { container: "#qbank-list", itemSelector: ".qbank-item, [role='option'], button, article", placeholder: "Tìm câu hỏi theo nội dung, đáp án..." }
+      ],
+      "teacher-practice-manage.html": [
+        { container: ".plist", itemSelector: ".pitem, button, a, article", placeholder: "Tìm bài thực hành theo mã, tên, phần mềm..." }
+      ],
+      "teacher-lesson-manage.html": [
+        { container: ".plist", itemSelector: ".pitem, button, a, article", placeholder: "Tìm bài giảng theo chương, tiêu đề..." }
+      ],
+      "teacher-my-classes.html": [
+        { container: "#pick-sv-list", itemSelector: "label, .list-group-item, .pick-sv-row", placeholder: "Tìm sinh viên theo tên, mã SV để thêm vào lớp..." }
+      ],
+      "student-my-assignments.html": [
+        { container: "#assign-chapter-list", itemSelector: ".assign-chapter-box, .assign-chapter-card, details, article", placeholder: "Tìm bài tập theo mã bài, chủ đề (vd: TH-E01, Word, Excel)..." }
+      ]
+    };
+
+    var list = map[f];
+    if (Array.isArray(list)) {
+      list.forEach(attachListSearch);
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initLearningModeGlobal();
     initStorageNotice();
@@ -1574,5 +1670,6 @@
     else if (f === "student-account.html" || f === "teacher-account.html" || f === "admin-account.html") initRoleAccountHub();
     else if (f === "admin-dashboard.html") initAdminDashboard();
     else if (f === "admin-curriculum-config.html") initAdminCurriculum();
+    initGlobalListEnhancers(f);
   });
 })();
