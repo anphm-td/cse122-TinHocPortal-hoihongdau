@@ -74,21 +74,15 @@
           <a class="btn btn-secondary btn-sm" href="teacher-question-bank.html">Ngân hàng câu hỏi</a>
         </div>
 
-        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
-          <div>
-            <p class="page-head__eyebrow mb-2">Báo cáo lớp CSE122.01</p>
-            <h1 class="h2 mb-1">Phân tích năng lực theo chủ đề</h1>
-            <p class="text-body-secondary small mb-0">Tổng hợp từ bài trắc nghiệm và bài nộp • 36 sinh viên.</p>
-          </div>
-          <div class="page-head__actions d-flex gap-2">
-            <a class="btn btn-secondary" href="#">Xuất báo cáo</a>
-          </div>
+        <div>
+          <p id="analysis-eyebrow" class="page-head__eyebrow mb-2">Báo cáo tổng hợp tất cả lớp</p>
+          <h1 class="h2 mb-1">Phân tích năng lực theo chương</h1>
+          <p id="analysis-subtitle" class="text-body-secondary small mb-0">Tổng hợp từ bài trắc nghiệm và bài nộp theo từng chương học.</p>
         </div>
 
-        <div class="filter-badges d-flex flex-wrap gap-2" role="group" aria-label="Bộ lọc báo cáo">
-          <span class="badge badge-info">Học kỳ này</span>
-          <span class="badge badge-neutral">Tất cả chủ đề</span>
-          <span class="badge badge-neutral">36 sinh viên</span>
+        <div class="analysis-class-toolbar" aria-label="Chọn lớp học phần">
+          <div id="analysis-class-tabs" class="analysis-class-tabs" role="tablist" aria-label="Danh sách lớp học phần"></div>
+          <span id="analysis-class-meta" class="analysis-class-toolbar__meta"></span>
         </div>
 
         <div id="analysis-stats-grid" class="row g-3">
@@ -118,31 +112,11 @@
         <section class="card" aria-labelledby="chart-title">
           <div class="card-body d-flex flex-column gap-3">
             <div>
-              <h2 id="chart-title" class="h4 mb-1">Điểm trung bình theo chủ đề</h2>
-              <p class="text-body-secondary small mb-0">Thang điểm 10 • Kết hợp bài thực hành và trắc nghiệm.</p>
+              <h2 id="chart-title" class="h4 mb-1">Điểm trung bình theo chương</h2>
+              <p id="chart-subtitle" class="text-body-secondary small mb-0">Thang điểm 10 • Kết hợp bài thực hành và trắc nghiệm của 5 chương học.</p>
             </div>
-            <div class="bars" role="img" aria-label="Điểm trung bình theo chủ đề: Word 8.4, Excel 6.8, PowerPoint 7.6, Nền tảng 8.8">
-              <div class="bars__col">
-                <span class="bars__value">8.4</span>
-                <div class="bars__fill bars__fill--sky" style="height: 84%;"></div>
-                <span class="bars__label">Word</span>
-              </div>
-              <div class="bars__col">
-                <span class="bars__value">6.8</span>
-                <div class="bars__fill bars__fill--teal" style="height: 68%;"></div>
-                <span class="bars__label">Excel</span>
-              </div>
-              <div class="bars__col">
-                <span class="bars__value">7.6</span>
-                <div class="bars__fill bars__fill--orange" style="height: 76%;"></div>
-                <span class="bars__label">PowerPoint</span>
-              </div>
-              <div class="bars__col">
-                <span class="bars__value">8.8</span>
-                <div class="bars__fill bars__fill--pale" style="height: 88%;"></div>
-                <span class="bars__label">Nền tảng</span>
-              </div>
-            </div>
+            <div id="analysis-chapter-chart" class="chapter-chart" role="img" aria-label="Biểu đồ điểm trung bình theo chương"></div>
+            <div id="analysis-chapter-footer" class="chapter-chart-footer"></div>
           </div>
         </section>
       </div>
