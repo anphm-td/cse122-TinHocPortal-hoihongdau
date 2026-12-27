@@ -6923,13 +6923,8 @@
         calWrap.hidden = true;
       }
       if (confirmBar) {
-        if (isConfirmed) {
-          confirmBar.innerHTML = "";
-        } else {
-          var canConfirm = !!pendingAnswers[currentIdx];
-          confirmBar.innerHTML =
-            '<button type="button" class="btn btn--primary btn--sm" data-quiz-confirm="1"' + (!canConfirm ? " disabled" : "") + ">Xác nhận câu trả lời</button>";
-        }
+        confirmBar.innerHTML = "";
+        confirmBar.hidden = true;
       }
     }
 
@@ -7260,7 +7255,7 @@
       var btn = e.target.closest("[data-pick]");
       if (!btn) return;
       pendingAnswers[currentIdx] = btn.getAttribute("data-pick");
-      renderQuestion();
+      confirmCurrentQuestion();
     });
 
     qGrid.addEventListener("click", function (e) {
