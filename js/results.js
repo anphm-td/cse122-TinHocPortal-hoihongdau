@@ -410,7 +410,7 @@
         dateLabel: att.date || "Gần đây",
         actionLabel: att.passed ? "Xem bài giảng" : "Làm lại kiểm tra",
         actionHref: att.passed
-          ? (isFinal ? "student-lesson-view.html#state-chapter-list" : ("student-lesson-view.html?chapter=" + encodeURIComponent(chId)))
+          ? (att.isFinal ? "student-lesson-view.html#state-chapter-list" : ("student-lesson-view.html?chapter=" + encodeURIComponent(att.chapterId)))
           : quizHref,
         actionVariant: att.passed ? "secondary" : "primary",
         timestamp: att.timestamp || 0
