@@ -1099,7 +1099,8 @@
 
   function initResultsList() {
     var listEl = document.getElementById("results-list-body");
-    if (!listEl) return;
+    var resultsRoot = document.getElementById("results-banner-title") || document.getElementById("res-kpi-avg");
+    if (!listEl && !resultsRoot) return;
 
     var S = window.THPStore;
     var loadedCurriculum = (S && typeof S.getCurrentCurriculum === "function") ? S.getCurrentCurriculum() : null;
@@ -1410,7 +1411,7 @@
     }
 
     function renderTable() {
-      if (!currentModel) return;
+      if (!currentModel || !listEl) return;
       var itemsAll = currentModel.items;
       var q = (searchInput ? searchInput.value : "").trim().toLowerCase();
       var items = itemsAll.filter(function (item) {

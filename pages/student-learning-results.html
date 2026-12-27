@@ -24,7 +24,7 @@
   <script src="../js/auth.js?v=20261215b" defer></script>
   <script src="../js/app-student.js?v=20261215b" defer></script>
   <script src="../js/app-portal.js" defer></script>
-  <script src="../js/results.js?v=20261215b" defer></script>
+  <script src="../js/results.js?v=20261227-fix-kpi" defer></script>
 </head>
 <body data-role="student">
   <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
@@ -130,84 +130,6 @@
 
         <!-- Nhật ký ôn tập và các chủ đề cần củng cố -->
         <section id="deepcs-divelog-panel" class="divelog-panel" aria-label="Nhật ký ôn tập và các chủ đề cần củng cố"></section>
-
-        <!-- Bảng điểm & Bộ lọc tương tác -->
-        <section class="card stack" style="gap: var(--sp-4);" aria-labelledby="results-table-title">
-          <div class="results-toolbar">
-            <div class="section-heading">
-              <h2 id="results-table-title" class="section-heading__title">Chi tiết điểm từng bài</h2>
-              <p class="section-heading__desc">Lọc theo loại bài tập hoặc tìm theo mã bài, phần mềm và nhận xét.</p>
-            </div>
-            <div class="field results-toolbar__search">
-              <label class="sr-only" for="results-search">Tìm kiếm bài làm</label>
-              <input class="form-control" id="results-search" type="search" placeholder="Tìm mã bài, tên bài hoặc phần mềm...">
-            </div>
-          </div>
-
-          <div class="filter-row results-tabs" role="group" aria-label="Lọc kết quả theo nhóm">
-            <button class="btn btn--secondary btn--sm is-on" type="button" data-result-filter="all" aria-pressed="true">Tất cả (0)</button>
-            <button class="btn btn--secondary btn--sm" type="button" data-result-filter="practice" aria-pressed="false">Thực hành (0)</button>
-            <button class="btn btn--secondary btn--sm" type="button" data-result-filter="quiz" aria-pressed="false">Kiểm tra (0)</button>
-            <button class="btn btn--secondary btn--sm" type="button" data-result-filter="todo" aria-pressed="false">Cần hoàn thành (0)</button>
-          </div>
-
-          <div id="results-list-body" class="results-list"></div>
-
-          <div id="results-empty" class="empty-state" hidden>
-            <p id="results-empty-title" class="empty-state__title">Chưa có bài nộp nào — hãy bắt đầu từ Thực hành Chương 1</p>
-            <p id="results-empty-desc" class="empty-state__desc">Khi bạn nộp bài thực hành hoặc hoàn thành bài kiểm tra trắc nghiệm, điểm số và nhận xét sẽ hiển thị tại đây.</p>
-            <a id="results-empty-cta" class="btn btn--primary btn--sm" href="student-my-assignments.html" style="margin-top: 10px;">Bắt đầu Thực hành Chương 1</a>
-          </div>
-        </section>
-
-        <!-- Năng lực theo chủ đề + Lịch sử chấm bài -->
-        <div class="result-grid">
-          <section class="card stack" style="gap: var(--sp-4);" aria-labelledby="competency-title">
-            <div class="section-heading">
-              <h2 id="competency-title" class="section-heading__title">Năng lực theo nhóm kỹ năng</h2>
-              <p class="section-heading__desc">Tổng hợp tự động từ bài thực hành đã chấm và bài trắc nghiệm của bạn.</p>
-            </div>
-            <div id="results-competency-list" class="stack" style="gap: var(--sp-3);">
-              <div class="prog-row">
-                <div class="prog-row__head"><span>Word • Soạn thảo &amp; Mail Merge</span><span class="prog-row__value text-secondary">Chưa có điểm</span></div>
-                <div class="prog-row__track"><span class="prog-row__fill prog-row__fill--sky" style="width: 0%;"></span></div>
-              </div>
-              <div class="prog-row">
-                <div class="prog-row__head"><span>Excel • Công thức &amp; Xử lý dữ liệu</span><span class="prog-row__value text-secondary">Chưa có điểm</span></div>
-                <div class="prog-row__track"><span class="prog-row__fill prog-row__fill--teal" style="width: 0%;"></span></div>
-              </div>
-              <div class="prog-row">
-                <div class="prog-row__head"><span>PowerPoint • Bố cục &amp; Trình chiếu</span><span class="prog-row__value text-secondary">Chưa có điểm</span></div>
-                <div class="prog-row__track"><span class="prog-row__fill prog-row__fill--blue" style="width: 0%;"></span></div>
-              </div>
-              <div class="prog-row">
-                <div class="prog-row__head"><span>Kiến thức trắc nghiệm</span><span class="prog-row__value text-secondary">Chưa có điểm</span></div>
-                <div class="prog-row__track"><span class="prog-row__fill prog-row__fill--purple" style="width: 0%;"></span></div>
-              </div>
-            </div>
-            <div id="results-competency-advice" class="alert alert--info" role="note">
-              <p class="alert__title">Gợi ý bước tiếp theo</p>
-              <p class="alert__desc">Hãy bắt đầu với các bài Thực hành Chương 1 hoặc làm bài kiểm tra trắc nghiệm để hệ thống ghi nhận điểm và phân tích kỹ năng cho bạn.</p>
-            </div>
-          </section>
-
-          <aside class="card stack" style="gap: var(--sp-4);" aria-labelledby="history-title">
-            <div class="section-heading">
-              <h2 id="history-title" class="section-heading__title">Lịch sử nộp &amp; chấm gần nhất</h2>
-              <p class="section-heading__desc">Cập nhật tự động theo bài nộp thực hành và lượt kiểm tra của bạn.</p>
-            </div>
-            <div id="results-history-timeline" class="timeline">
-              <div class="timeline__item">
-                <span class="timeline__num" aria-hidden="true">01</span>
-                <div>
-                  <p class="timeline__title">Chưa có bài nộp nào</p>
-                  <p class="timeline__meta">Hãy bắt đầu từ Thực hành Chương 1 hoặc Kiểm tra trắc nghiệm.</p>
-                </div>
-              </div>
-            </div>
-            <a id="results-history-cta" class="btn btn--secondary w-full" href="student-my-assignments.html">Bắt đầu Thực hành Chương 1</a>
-          </aside>
-        </div>
       </div>
     </main>
   </div>
