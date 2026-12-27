@@ -14023,3 +14023,30 @@ details.auth-demo[open] > summary.auth-demo__summary::after {
   .oma-dossier { grid-template-columns: 1fr; gap: 12px; }
   .oma-svg { min-width: 680px; }
 }
+
+/* Direct numeric & MS Office dropdown controls (replaces all range sliders) */
+.thp-num-input,
+.thp-num-select {
+  width: 96px;
+  min-width: 80px;
+  max-width: 140px;
+  height: 32px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--c-border, #364156);
+  background: var(--c-surface, #161a24);
+  color: var(--c-text, #eceff4);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.thp-num-input:focus,
+.thp-num-select:focus {
+  outline: 2px solid var(--c-primary, #0b6e99);
+  outline-offset: 1px;
+}
+
+.lab-slider-row .thp-num-input {
+  width: 110px;
+}

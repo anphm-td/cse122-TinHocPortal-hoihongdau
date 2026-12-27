@@ -111,8 +111,8 @@ const PPT_STEP_GUIDES = [
   },
   {
     target: '[data-guide-id="export-file"]',
-    title: "Bước 5/5: Bật Embed Fonts & Xuất tệp .pptx thật",
-    description: "Tích 'Embed fonts in the file' và bấm 'Xuất .pptx' để tải bộ 8 slide PowerPoint thật bằng PptxGenJS."
+    title: "Bước 5/5: Bật Embed Fonts & Xuất .pptx",
+    description: "Tích 'Embed fonts' rồi bấm Tệp ▾ → Xuất PowerPoint (.pptx)."
   }
 ];
 
@@ -132,6 +132,7 @@ export async function createSlidePptAdapter({
   const verified = initialSteps.slice();
   const slides = createInitialDeck();
   let activeIdx = 0;
+  let bodyFontPt = 18;
   let masterApplied = false;
   let morphTested = false;
   let embedFonts = true;
@@ -347,7 +348,7 @@ export async function createSlidePptAdapter({
           y: 96,
           width: width - 56,
           text: s.bullets.map((b) => `• ${b}`).join("\n\n"),
-          fontSize: 14,
+          fontSize: Math.max(11, Math.round(bodyFontPt * 0.78)),
           fill: "#e2e8f0",
           draggable: true
         })
@@ -380,30 +381,55 @@ export async function createSlidePptAdapter({
   });
 
   if (helperEl) {
+    const ptOptions = [12, 14, 16, 18, 20, 24, 28, 32, 36, 44];
     helperEl.hidden = false;
     helperEl.innerHTML = `
       <div class="thp-shell__helper-left">
-        <button type="button" class="thp-shell__btn thp-shell__btn--primary" data-guide-id="ppt-master" data-ppt-master>Áp dụng Slide Master 16:9</button>
-        <button type="button" class="thp-shell__btn" data-ppt-check-layout>Kiểm tra bố cục 8 Slide (1-6-6)</button>
-        <button type="button" class="thp-shell__btn thp-shell__btn--accent" data-guide-id="ppt-morph" data-ppt-morph>Chạy thử Morph (Slide 4 → 5)</button>
-      </div>
-      <div class="thp-shell__helper-right">
-        <span style="color:var(--c-text-muted,#475569);">Kéo-thả trực tiếp đối tượng trên Canvas Konva 16:9; bấm <b>Xuất .pptx</b> để tạo tệp PowerPoint thật.</span>
+        <button type="button" class="thp-shell__btn thp-shell__btn--primary" data-guide-id="ppt-master" data-ppt-master>Slide Master 16:9</button>
+        <button type="button" class="thp-shell__btn" data-ppt-check-layout>Kiểm tra 1-6-6</button>
+        <button type="button" class="thp-shell__btn thp-shell__btn--accent" data-guide-id="ppt-morph" data-ppt-morph>Morph (4 → 5)</button>
+        <div class="thp-num-ctrl" title="Cỡ chữ nội dung (pt)" data-guide-id="ppt-fontsize">
+          <button type="button" data-ppt-pt-dec aria-label="Giảm cỡ chữ">−</button>
+          <select data-ppt-pt-select aria-label="Cỡ chữ">
+            ${ptOptions.map((pt) => `<option value="${pt}"${pt === bodyFontPt ? " selected" : ""}>${pt} pt</option>`).join("")}
+          </select>
+          <button type="button" data-ppt-pt-inc aria-label="Tăng cỡ chữ">+</button>
+        </div>
       </div>
     `;
+
+    const ptSelect = helperEl.querySelector("[data-ppt-pt-select]");
+    const syncFontPt = (nextPt) => {
+      bodyFontPt = Math.max(12, Math.min(44, Number(nextPt) || 18));
+      if (ptSelect) {
+        if (!ptOptions.includes(bodyFontPt)) {
+          const closest = ptOptions.reduce((a, b) => (Math.abs(b - bodyFontPt) < Math.abs(a - bodyFontPt) ? b : a), 18);
+          bodyFontPt = closest;
+        }
+        ptSelect.value = String(bodyFontPt);
+      }
+      renderSlideCanvas();
+    };
+    ptSelect?.addEventListener("change", () => syncFontPt(ptSelect.value));
+    helperEl.querySelector("[data-ppt-pt-dec]")?.addEventListener("click", () => {
+      const idx = ptOptions.indexOf(bodyFontPt);
+      if (idx > 0) syncFontPt(ptOptions[idx - 1]);
+    });
+    helperEl.querySelector("[data-ppt-pt-inc]")?.addEventListener("click", () => {
+      const idx = ptOptions.indexOf(bodyFontPt);
+      if (idx >= 0 && idx < ptOptions.length - 1) syncFontPt(ptOptions[idx + 1]);
+    });
 
     helperEl.querySelector("[data-ppt-master]")?.addEventListener("click", () => {
       masterApplied = true;
       renderSlideCanvas();
-      if (!isMicro) markStep(0, "Đã áp dụng Slide Master 16:9 (#0F172A, Segoe UI, huy hiệu CSE122, Hide Background Graphics cho bìa).");
-      else markMicro("Đã áp dụng Slide Master 16:9.");
-      onStatus?.("✓ Đã đồng bộ Slide Master 16:9 cho toàn bộ 8 slide.");
+      if (!isMicro) markStep(0, "Slide Master 16:9 (#0F172A)");
+      else markMicro("Slide Master 16:9");
     });
 
     helperEl.querySelector("[data-ppt-check-layout]")?.addEventListener("click", () => {
-      if (!isMicro) markStep(1, "Đã xác thực đủ 8 slide (KPI 3 thẻ, SmartArt 4 bước, Two Content, Q&A) theo quy tắc 1-6-6.");
-      else markMicro("Đã kiểm tra bố cục 8 slide.");
-      onStatus?.("✓ Đủ 8 slide chuẩn 16:9, cỡ chữ >= 18 pt, tuân thủ quy tắc 1-6-6.");
+      if (!isMicro) markStep(1, "Bố cục 8 slide chuẩn 1-6-6");
+      else markMicro("Bố cục 8 slide");
     });
 
     helperEl.querySelector("[data-ppt-morph]")?.addEventListener("click", () => {
@@ -411,9 +437,8 @@ export async function createSlidePptAdapter({
       activeIdx = 4; // Slide 5
       renderThumbs();
       renderSlideCanvas(true);
-      if (!isMicro) markStep(2, "Đã kiểm chứng chuyển cảnh Morph 1.25s (Slide 4 → 5) và biểu đồ nền tối Slide 6.");
-      else markMicro("Đã chạy thử chuyển cảnh Morph 1.25s.");
-      onStatus?.("✓ Đang chạy hiệu ứng Morph 1.25s phóng to Phân hệ 2 (Slide 4 → Slide 5).");
+      if (!isMicro) markStep(2, "Morph 1.25s (Slide 4 → 5)");
+      else markMicro("Morph 1.25s");
     });
   }
 
@@ -437,7 +462,7 @@ export async function createSlidePptAdapter({
             y: 2.1,
             w: 8.6,
             h: 2.8,
-            fontSize: 18,
+            fontSize: bodyFontPt,
             color: "E2E8F0"
           });
         }

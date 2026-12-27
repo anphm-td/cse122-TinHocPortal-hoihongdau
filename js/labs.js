@@ -1038,14 +1038,14 @@
                 '<label for="ppt-font-range">Cỡ chữ thân slide</label>' +
                 '<strong class="mono">' + slideState.fontSize + "pt</strong>" +
               "</div>" +
-              '<input id="ppt-font-range" type="range" min="12" max="28" step="2" value="' + slideState.fontSize + '">' +
+              '<input id="ppt-font-range" type="number" class="thp-num-input" min="12" max="28" step="2" value="' + slideState.fontSize + '">' +
             "</div>" +
             '<div class="ppt-lab__range">' +
               '<div class="d-flex justify-content-between align-items-center">' +
                 '<label for="ppt-bullet-range">Số dòng nội dung trên 1 slide</label>' +
                 '<strong class="mono">' + slideState.bulletCount + " dòng</strong>" +
               "</div>" +
-              '<input id="ppt-bullet-range" type="range" min="3" max="9" step="1" value="' + slideState.bulletCount + '">' +
+              '<input id="ppt-bullet-range" type="number" class="thp-num-input" min="3" max="9" step="1" value="' + slideState.bulletCount + '">' +
             "</div>" +
             '<div class="d-flex flex-wrap" style="gap:var(--sp-3);margin-top:var(--sp-2);">' +
               '<button type="button" class="btn btn--primary" id="ppt-check-btn">Kiểm tra chuẩn trình chiếu</button>' +
@@ -1302,7 +1302,7 @@
           '<div class="lab-label">Chọn dung lượng ổ SSD ghi trên vỏ hộp:</div>' +
           '<div class="lab-controls">' + presetBtns + "</div>" +
           '<div class="lab-row">' +
-            '<input id="lab-gb-range" type="range" class="lab-range" min="64" max="2000" step="8" value="' + gb + '" aria-label="Dung lượng GB">' +
+            '<input id="lab-gb-range" type="number" class="thp-num-input" class="lab-range" min="64" max="2000" step="8" value="' + gb + '" aria-label="Dung lượng GB">' +
             '<span class="lab-code">' + gb + " GB</span>" +
           "</div>" +
         "</div>" +
@@ -2157,9 +2157,9 @@
             '<button type="button" class="lab-btn lab-btn--ghost lab-btn--sm" data-bw="100">Băng thông 100 Mbps</button>' +
             '<button type="button" class="lab-btn lab-btn--ghost lab-btn--sm" data-bw="10000">Nâng 100x -> 10 Gbps</button>' +
           "</div>" +
-          '<div class="lab-slider-row"><label for="lab-t-dist">Chiều dài cáp (km)</label><input id="lab-t-dist" type="range" min="500" max="20000" step="500" value="' + transState.distanceKm + '"><span class="lab-code">' + formatInt(transState.distanceKm) + " km</span></div>" +
-          '<div class="lab-slider-row"><label for="lab-t-bw">Băng thông (Mbps)</label><input id="lab-t-bw" type="range" min="10" max="10000" step="10" value="' + transState.bandwidthMbps + '"><span class="lab-code">' + formatInt(transState.bandwidthMbps) + " Mbps</span></div>" +
-          '<div class="lab-slider-row"><label for="lab-t-loss">Tỷ lệ mất gói (%)</label><input id="lab-t-loss" type="range" min="0" max="15" step="1" value="' + transState.lossPct + '"><span class="lab-code">' + transState.lossPct + "%</span></div>" +
+          '<div class="lab-slider-row"><label for="lab-t-dist">Chiều dài cáp (km)</label><input id="lab-t-dist" type="number" class="thp-num-input" min="500" max="20000" step="500" value="' + transState.distanceKm + '"><span class="lab-code">' + formatInt(transState.distanceKm) + " km</span></div>" +
+          '<div class="lab-slider-row"><label for="lab-t-bw">Băng thông (Mbps)</label><input id="lab-t-bw" type="number" class="thp-num-input" min="10" max="10000" step="10" value="' + transState.bandwidthMbps + '"><span class="lab-code">' + formatInt(transState.bandwidthMbps) + " Mbps</span></div>" +
+          '<div class="lab-slider-row"><label for="lab-t-loss">Tỷ lệ mất gói (%)</label><input id="lab-t-loss" type="number" class="thp-num-input" min="0" max="15" step="1" value="' + transState.lossPct + '"><span class="lab-code">' + transState.lossPct + "%</span></div>" +
           '<div class="lab-readout-grid">' +
             '<div class="lab-readout"><span class="lab-readout__label">Lan truyền ánh sáng (1 chiều)</span><strong class="lab-readout__val">' + formatDec(phys.propOneWay, 2) + " ms</strong></div>" +
             '<div class="lab-readout"><span class="lab-readout__label">Thời gian đẩy gói (1200B)</span><strong class="lab-readout__val">' + formatDec(phys.transMs, 4) + " ms</strong></div>" +
@@ -2794,10 +2794,10 @@
             '<button type="button" class="lab-btn lab-btn--ghost lab-btn--sm" id="lab-z3-v2">Nạp cấu hình v2 chuẩn (0.15 biolum, ngưỡng 0.12)</button>' +
           "</div>" +
           '<p class="lab-hint">Công thức trực tiếp: <code class="lab-code">score = (' + formatDec(state.z3WEdge, 2) + ' × edge) - (' + formatDec(state.z3WMotion, 2) + ' × motion) - (' + formatDec(state.z3WBiolum, 2) + ' × biolum) &gt;= ' + formatDec(state.z3Thresh, 2) + "</code></p>" +
-          '<div class="lab-slider-row"><label for="lab-z3-we">Trọng số sắc cạnh (w_edge)</label><input id="lab-z3-we" type="range" min="0" max="2" step="0.05" value="' + state.z3WEdge + '"><span class="lab-code">' + formatDec(state.z3WEdge, 2) + "</span></div>" +
-          '<div class="lab-slider-row"><label for="lab-z3-wm">Trọng số vận tốc (-w_motion)</label><input id="lab-z3-wm" type="range" min="0" max="2" step="0.05" value="' + state.z3WMotion + '"><span class="lab-code">-' + formatDec(state.z3WMotion, 2) + "</span></div>" +
-          '<div class="lab-slider-row"><label for="lab-z3-wb">Trọng số phát quang (-w_biolum)</label><input id="lab-z3-wb" type="range" min="0" max="0.5" step="0.01" value="' + state.z3WBiolum + '"><span class="lab-code">-' + formatDec(state.z3WBiolum, 2) + "</span></div>" +
-          '<div class="lab-slider-row"><label for="lab-z3-th">Ngưỡng phân loại (threshold)</label><input id="lab-z3-th" type="range" min="-0.2" max="0.6" step="0.01" value="' + state.z3Thresh + '"><span class="lab-code">' + formatDec(state.z3Thresh, 2) + "</span></div>" +
+          '<div class="lab-slider-row"><label for="lab-z3-we">Trọng số sắc cạnh (w_edge)</label><input id="lab-z3-we" type="number" class="thp-num-input" min="0" max="2" step="0.05" value="' + state.z3WEdge + '"><span class="lab-code">' + formatDec(state.z3WEdge, 2) + "</span></div>" +
+          '<div class="lab-slider-row"><label for="lab-z3-wm">Trọng số vận tốc (-w_motion)</label><input id="lab-z3-wm" type="number" class="thp-num-input" min="0" max="2" step="0.05" value="' + state.z3WMotion + '"><span class="lab-code">-' + formatDec(state.z3WMotion, 2) + "</span></div>" +
+          '<div class="lab-slider-row"><label for="lab-z3-wb">Trọng số phát quang (-w_biolum)</label><input id="lab-z3-wb" type="number" class="thp-num-input" min="0" max="0.5" step="0.01" value="' + state.z3WBiolum + '"><span class="lab-code">-' + formatDec(state.z3WBiolum, 2) + "</span></div>" +
+          '<div class="lab-slider-row"><label for="lab-z3-th">Ngưỡng phân loại (threshold)</label><input id="lab-z3-th" type="number" class="thp-num-input" min="-0.2" max="0.6" step="0.01" value="' + state.z3Thresh + '"><span class="lab-code">' + formatDec(state.z3Thresh, 2) + "</span></div>" +
         "</div>" +
         '<div class="lab-split">' +
           '<div class="lab-card">' +
@@ -3963,8 +3963,8 @@
         "</div>" +
         '<div class="lab-card">' +
           '<div class="lab-card__title">Thí nghiệm 2: Tràn số nguyên có dấu 32-bit (lỗi lịch sử 9 năm trong thư viện Java)</div>' +
-          '<div class="lab-slider-row"><label for="lab-ec-low">Chỉ số low</label><input id="lab-ec-low" type="range" min="0" max="2100000000" step="50000000" value="' + edgeState.intLow + '"><span class="lab-code">' + formatInt(edgeState.intLow) + "</span></div>" +
-          '<div class="lab-slider-row"><label for="lab-ec-high">Chỉ số high</label><input id="lab-ec-high" type="range" min="0" max="2147483647" step="50000000" value="' + edgeState.intHigh + '"><span class="lab-code">' + formatInt(edgeState.intHigh) + "</span></div>" +
+          '<div class="lab-slider-row"><label for="lab-ec-low">Chỉ số low</label><input id="lab-ec-low" type="number" class="thp-num-input" min="0" max="2100000000" step="50000000" value="' + edgeState.intLow + '"><span class="lab-code">' + formatInt(edgeState.intLow) + "</span></div>" +
+          '<div class="lab-slider-row"><label for="lab-ec-high">Chỉ số high</label><input id="lab-ec-high" type="number" class="thp-num-input" min="0" max="2147483647" step="50000000" value="' + edgeState.intHigh + '"><span class="lab-code">' + formatInt(edgeState.intHigh) + "</span></div>" +
           '<div class="lab-readout-grid">' +
             '<div class="lab-readout"><span class="lab-readout__label">Tổng thật (low + high)</span><strong class="lab-readout__val">' + formatInt(rawSum) + "</strong></div>" +
             '<div class="lab-readout"><span class="lab-readout__label">Tổng trong int32 (&lt;= 2.147 tỷ)</span><strong class="lab-readout__val" style="color:' + (overflowed ? "var(--c-error)" : "var(--c-success)") + '">' + formatInt(int32Sum) + "</strong></div>" +
@@ -3995,7 +3995,7 @@
             '<div class="lab-kv-bar"><span class="lab-kv-bar__name">O(n) tuần tự</span><div class="lab-bar-track"><div class="lab-bar-fill is-weak" style="width:100%"></div></div><span class="lab-kv-bar__val">' + formatInt(n) + "</span></div>" +
             '<div class="lab-kv-bar"><span class="lab-kv-bar__name">O(log n) nhị phân</span><div class="lab-bar-track"><div class="lab-bar-fill is-strong" style="width:' + Math.max(1.5, (logSteps / n) * 100) + '%"></div></div><span class="lab-kv-bar__val">' + logSteps + "</span></div>" +
           "</div>" +
-          '<div class="lab-slider-row"><label for="lab-ec-q">Số lần truy vấn (q) trên mảng CHƯA sắp xếp</label><input id="lab-ec-q" type="range" min="1" max="40" step="1" value="' + q + '"><span class="lab-code">q = ' + q + "</span></div>" +
+          '<div class="lab-slider-row"><label for="lab-ec-q">Số lần truy vấn (q) trên mảng CHƯA sắp xếp</label><input id="lab-ec-q" type="number" class="thp-num-input" min="1" max="40" step="1" value="' + q + '"><span class="lab-code">q = ' + q + "</span></div>" +
           '<div class="lab-feedback ' + (bsWorthIt ? "is-ok" : "is-warn") + '" aria-live="polite">' +
             "Nếu dữ liệu ban đầu CHƯA sắp xếp và chỉ tìm q = " + q + " lần: Tìm tuần tự tốn " + formatInt(linearQ) + " bước, còn Sắp xếp O(n log n) + " + q + " lần Nhị phân tốn ~" + formatInt(sortPlusBsQ) + " bước -> " +
             (bsWorthIt ? "ĐÁNG ĐỂ SẮP XẾP RỒI TÌM NHỊ PHÂN!" : "TÌM TUẦN TỰ RẺ HƠN vì số lần tìm q quá ít so với chi phí sắp xếp lại toàn mảng!") +

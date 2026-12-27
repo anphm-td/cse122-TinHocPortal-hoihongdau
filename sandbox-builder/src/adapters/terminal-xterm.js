@@ -388,9 +388,6 @@ export async function createTerminalXtermAdapter({
           )
           .join("")}
       </div>
-      <div class="thp-shell__helper-right">
-        <span style="color:var(--c-text-muted,#475569);">Gõ lệnh trực tiếp vào Terminal Xterm.js (Tab hoàn tất, ↑/↓ lịch sử).</span>
-      </div>
     `;
 
     helperEl.querySelectorAll("[data-cli-run]").forEach((btn) => {

@@ -524,9 +524,6 @@ export async function createWordSuperdocAdapter({
 
     helperEl.innerHTML = `
       <div class="thp-shell__helper-left">${buttonsHtml}</div>
-      <div class="thp-shell__helper-right">
-        <span style="color:var(--c-text-muted,#475569);">${esc(hintText)}</span>
-      </div>
     `;
 
     // Wire TH-W01 actions

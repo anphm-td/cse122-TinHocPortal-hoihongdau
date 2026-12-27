@@ -738,13 +738,10 @@ export async function createExcelUniverAdapter({
         <button type="button" class="thp-shell__btn thp-shell__btn--primary" data-guide-id="check-formulas" data-ex-check>Kiểm tra công thức</button>
         ${
           pid !== "TH-E04"
-            ? '<button type="button" class="thp-shell__btn" data-guide-id="formula-helper" data-ex-starter>Chèn công thức mẫu bước hiện tại</button>'
+            ? '<button type="button" class="thp-shell__btn" data-guide-id="formula-helper" data-ex-starter>Chèn công thức mẫu</button>'
             : ""
         }
         ${extraBtns.join("")}
-      </div>
-      <div class="thp-shell__helper-right">
-        <span style="color:var(--c-text-muted,#475569);">Gõ trực tiếp công thức (vd <code>=SUM(...)</code>, <code>=IF(...)</code>) trên thanh Formula Bar và nhấn <b>Enter</b>.</span>
       </div>
     `;
 

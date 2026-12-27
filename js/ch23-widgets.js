@@ -285,7 +285,7 @@
           '<div class="vz-kpi-4" style="margin-top:10px;" data-b-kpis></div>' +
           '<div style="margin-top:12px; padding-top:10px; border-top:1px dashed #cbd5e1;">' +
             '<div class="l1-ctrl__head"><span>Dung lượng ghi trên vỏ hộp SSD (hệ cơ số 10 — GB)</span><span class="l1-ctrl__val" data-gb-v>1000 GB (1 TB)</span></div>' +
-            '<input type="range" min="128" max="2048" step="128" value="1000" style="width:100%;" data-gb-in>' +
+            '<input type="number" class="thp-num-input" min="128" max="2048" step="128" value="1000" style="width:100%;" data-gb-in>' +
             '<p class="vz-caption" style="margin-top:6px;" data-gb-out></p>' +
           '</div>' +
         '</div>';
@@ -327,9 +327,9 @@
       w2.innerHTML =
         '<div class="l1-widget__head"><div><p class="l1-widget__eyebrow">Trực quan hóa • Mục 2.4</p><h4 class="l1-widget__title">Bộ pha màu Pixel RGB 24-bit trực tiếp</h4></div></div>' +
         '<div class="l1-controls-grid">' +
-          '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Đỏ (Red — 8 bit)</span><span class="l1-ctrl__val" data-rv>37</span></div><input type="range" min="0" max="255" value="37" data-ri="r"></div>' +
-          '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Lục (Green — 8 bit)</span><span class="l1-ctrl__val" data-gv>99</span></div><input type="range" min="0" max="255" value="99" data-ri="g"></div>' +
-          '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Lam (Blue — 8 bit)</span><span class="l1-ctrl__val" data-bv>235</span></div><input type="range" min="0" max="255" value="235" data-ri="b"></div>' +
+          '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Đỏ (Red — 8 bit)</span><span class="l1-ctrl__val" data-rv>37</span></div><input type="number" class="thp-num-input" min="0" max="255" value="37" data-ri="r"></div>' +
+          '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Lục (Green — 8 bit)</span><span class="l1-ctrl__val" data-gv>99</span></div><input type="number" class="thp-num-input" min="0" max="255" value="99" data-ri="g"></div>' +
+          '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Lam (Blue — 8 bit)</span><span class="l1-ctrl__val" data-bv>235</span></div><input type="number" class="thp-num-input" min="0" max="255" value="235" data-ri="b"></div>' +
         '</div>' +
         '<div class="l1-paper" style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; font-family:\'Segoe UI\',sans-serif;" data-rgb-out></div>';
 
@@ -462,7 +462,7 @@
       w2.innerHTML =
         '<div class="l1-widget__head"><div><p class="l1-widget__eyebrow">Trực quan hóa • Mục 4.3</p><h4 class="l1-widget__title">Kiểm tra tương thích Hệ thống tệp (FAT32 / exFAT / NTFS / APFS)</h4></div></div>' +
         '<div class="l1-controls-grid">' +
-          '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Kích thước tệp video cần chép vào USB</span><span class="l1-ctrl__val" data-fgv>6 GB</span></div><input type="range" min="1" max="12" step="1" value="6" data-fgi></div>' +
+          '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Kích thước tệp video cần chép vào USB</span><span class="l1-ctrl__val" data-fgv>6 GB</span></div><input type="number" class="thp-num-input" min="1" max="12" step="1" value="6" data-fgi></div>' +
           '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Máy tính cần đọc/ghi USB</span><span class="l1-ctrl__val" data-osv>Win + Mac</span></div><select data-osi><option value="both">Cả Windows &amp; macOS</option><option value="win">Chỉ Windows</option><option value="mac">Chỉ macOS</option></select></div>' +
         '</div>' +
         '<div class="l1-paper" style="overflow-x:auto;" data-fs-out></div>';
@@ -729,7 +729,7 @@
         '<div class="l1-widget__head"><div><p class="l1-widget__eyebrow">Trực quan hóa • Mục 2.3 &amp; 2.4</p><h4 class="l1-widget__title">Kiểm định địa chỉ IPv4 hợp lệ &amp; Phân loại IP Private vs Public (NAT)</h4></div></div>' +
         '<div class="l1-controls-grid">' +
           octs.map(function (v, i) {
-            return '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Octet ' + (i + 1) + '</span><span class="l1-ctrl__val" data-ov="' + i + '">' + v + '</span></div><input type="range" min="0" max="300" step="1" value="' + v + '" data-oi="' + i + '"></div>';
+            return '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Octet ' + (i + 1) + '</span><span class="l1-ctrl__val" data-ov="' + i + '">' + v + '</span></div><input type="number" class="thp-num-input" min="0" max="300" step="1" value="' + v + '" data-oi="' + i + '"></div>';
           }).join("") +
         '</div>' +
         '<div class="l1-paper" style="font-family:\'Segoe UI\',sans-serif; font-size:13px;" data-ip-out></div>';

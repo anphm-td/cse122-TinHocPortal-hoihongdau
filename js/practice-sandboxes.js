@@ -345,7 +345,9 @@
         '</div>' +
         '<div class="sb-slider-row">' +
           '<span>Cỡ chữ nội dung (≥ 18 pt): <b data-p-pt-val>14 pt</b></span>' +
-          '<input type="range" min="12" max="24" step="1" value="14" data-p-pt aria-label="Cỡ chữ nội dung Slide">' +
+          '<select class="thp-num-select" data-p-pt aria-label="Cỡ chữ nội dung Slide">' +
+            '<option value="12">12 pt</option><option value="14" selected>14 pt</option><option value="16">16 pt</option><option value="18">18 pt</option><option value="20">20 pt</option><option value="22">22 pt</option><option value="24">24 pt</option>' +
+          '</select>' +
         '</div>' +
         '<div class="sb-ppt-canvas" data-p-stage></div>' +
         '<div data-p-goals></div>' +
@@ -1890,8 +1892,10 @@
             '<button type="button" class="sb-btn" data-p-act="embedFonts">Embed Fonts</button>' +
           '</div>' +
           '<div class="sb-slider-row">' +
-            '<span>Cỡ chữ nội dung (khuyến nghị ≥ 18 pt): <b data-p-pt-val>14 pt</b></span>' +
-            '<input type="range" min="12" max="28" step="1" value="14" data-p-pt aria-label="Thanh trượt cỡ chữ pt">' +
+            '<span>Cỡ chữ nội dung (≥ 18 pt): <b data-p-pt-val>14 pt</b></span>' +
+            '<select class="thp-num-select" data-p-pt aria-label="Chọn cỡ chữ pt">' +
+              '<option value="12">12 pt</option><option value="14" selected>14 pt</option><option value="16">16 pt</option><option value="18">18 pt</option><option value="20">20 pt</option><option value="22">22 pt</option><option value="24">24 pt</option><option value="28">28 pt</option>' +
+            '</select>' +
           '</div>' +
         '</div>' +
         '<div class="sb-ws-banner" data-p-banner></div>' +

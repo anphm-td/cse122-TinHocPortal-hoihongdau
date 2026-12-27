@@ -124,12 +124,11 @@ END</pre>
     helperEl.hidden = false;
     helperEl.innerHTML = `
       <div class="thp-shell__helper-left">
-        <button type="button" class="thp-shell__btn" data-lf-add="ellipse">+ Oval (Start/End)</button>
-        <button type="button" class="thp-shell__btn" data-lf-add="rect">+ Rect (Process)</button>
-        <button type="button" class="thp-shell__btn" data-lf-add="diamond">+ Diamond (Decision)</button>
-        <button type="button" class="thp-shell__btn thp-shell__btn--primary" data-lf-grade>Kiểm định lưu đồ (Bước 3)</button>
+        <button type="button" class="thp-shell__btn" data-lf-add="ellipse">+ Oval</button>
+        <button type="button" class="thp-shell__btn" data-lf-add="rect">+ Rect</button>
+        <button type="button" class="thp-shell__btn" data-lf-add="diamond">+ Diamond</button>
+        <button type="button" class="thp-shell__btn thp-shell__btn--primary" data-lf-grade>Kiểm định lưu đồ</button>
       </div>
-      <div class="thp-shell__helper-right"><span style="color:var(--c-text-muted,#475569);">Kéo-thả khối và nối mũi tên trực tiếp trên LogicFlow Canvas.</span></div>
     `;
     helperEl.querySelectorAll("[data-lf-add]").forEach((b) => {
       b.addEventListener("click", () => {

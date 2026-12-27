@@ -4320,19 +4320,19 @@
             '</div>' +
             '<div class="l1-ctrl">' +
               '<div class="l1-ctrl__head"><span>Độ thụt (By)</span><span class="l1-ctrl__val" data-val="indentCm">0.00 cm</span></div>' +
-              '<input type="range" min="0" max="3" step="0.05" value="0" data-w2-input="indentCm" aria-label="Độ thụt lề cm">' +
+              '<input type="number" class="thp-num-input" min="0" max="3" step="0.05" value="0" data-w2-input="indentCm" aria-label="Độ thụt lề cm">' +
             '</div>' +
             '<div class="l1-ctrl">' +
               '<div class="l1-ctrl__head"><span>Giãn dòng (Line Spacing)</span><span class="l1-ctrl__val" data-val="lineSpacing">1.00</span></div>' +
-              '<input type="range" min="1" max="2.2" step="0.05" value="1" data-w2-input="lineSpacing" aria-label="Giãn dòng">' +
+              '<input type="number" class="thp-num-input" min="1" max="2.2" step="0.05" value="1" data-w2-input="lineSpacing" aria-label="Giãn dòng">' +
             '</div>' +
             '<div class="l1-ctrl">' +
               '<div class="l1-ctrl__head"><span>Spacing Before</span><span class="l1-ctrl__val" data-val="beforePt">0 pt</span></div>' +
-              '<input type="range" min="0" max="24" step="1" value="0" data-w2-input="beforePt" aria-label="Khoảng cách trước đoạn">' +
+              '<input type="number" class="thp-num-input" min="0" max="24" step="1" value="0" data-w2-input="beforePt" aria-label="Khoảng cách trước đoạn">' +
             '</div>' +
             '<div class="l1-ctrl">' +
               '<div class="l1-ctrl__head"><span>Spacing After</span><span class="l1-ctrl__val" data-val="afterPt">0 pt</span></div>' +
-              '<input type="range" min="0" max="24" step="1" value="0" data-w2-input="afterPt" aria-label="Khoảng cách sau đoạn">' +
+              '<input type="number" class="thp-num-input" min="0" max="24" step="1" value="0" data-w2-input="afterPt" aria-label="Khoảng cách sau đoạn">' +
             '</div>' +
           '</div>' +
           '<div class="l1-paper is-marks" data-w2-paper>' +
@@ -4524,7 +4524,7 @@
             '</div>' +
             '<div class="l1-ctrl">' +
               '<div class="l1-ctrl__head"><span>Vị trí mốc Right Tab trên thước (8.0 → 16.0 cm)</span><span class="l1-ctrl__val" data-w3-cm2>14.0 cm</span></div>' +
-              '<input type="range" min="8" max="16" step="0.2" value="14" data-w3-range aria-label="Vị trí mốc Right Tab trên thước cm">' +
+              '<input type="number" class="thp-num-input" min="8" max="16" step="0.2" value="14" data-w3-range aria-label="Vị trí mốc Right Tab trên thước cm">' +
             '</div>' +
           '</div>';
 
@@ -4781,23 +4781,7 @@
             }
           });
           enhanceLessonSelfCheckQuiz(readingCard, lesson);
-          enhanceCh1InteractiveWidgets(readingCard, lesson);
-          if (window.THPCh1Widgets && typeof window.THPCh1Widgets.mount === "function") {
-            window.THPCh1Widgets.mount(readingCard, lesson);
-          }
-          if (window.THPCh23Widgets && typeof window.THPCh23Widgets.mount === "function") {
-            window.THPCh23Widgets.mount(readingCard, lesson);
-          }
-          if (window.THPCh45Widgets && typeof window.THPCh45Widgets.mount === "function") {
-            window.THPCh45Widgets.mount(readingCard, lesson);
-          }
-
-          /* Gom toàn bộ widget mô phỏng sang Cột Phải (Live Practice Dock) để cột đọc thoáng và sạch tường chữ */
-          if (widgetsDockEl) {
-            Array.prototype.slice.call(readingCard.querySelectorAll(".l1-widget")).forEach(function (wEl) {
-              widgetsDockEl.appendChild(wEl);
-            });
-          }
+          /* Toàn bộ thực hành được gom thống nhất vào Ngăn Sandbox bên phải (#lesson-sandbox-dock) */
 
           if (window.THPLessonVisuals && typeof window.THPLessonVisuals.enhanceLesson === "function") {
             var stepCtrl = window.THPLessonVisuals.enhanceLesson(readingCard, overviewCardEl, lesson, {

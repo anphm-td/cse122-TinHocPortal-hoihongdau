@@ -241,52 +241,52 @@ export function createPracticeShell(container, practice, opts = {}) {
   };
   const appLabel = APP_LABELS[adapterKey] || practice?.shortSoftware || "Sandbox Thực hành";
 
+  const hasFileActions = Boolean(adapterKey);
+  const fileMenuItems = [];
+  if (isExcel) {
+    fileMenuItems.push(`<button type="button" class="thp-file-menu__item" data-shell-import data-guide-id="import-file">Nhập tệp (.xlsx/.csv)</button>`);
+    fileMenuItems.push(`<button type="button" class="thp-file-menu__item" data-shell-export>Xuất tệp Excel (.xlsx)</button>`);
+  } else if (isWord) {
+    fileMenuItems.push(`<button type="button" class="thp-file-menu__item" data-shell-import data-guide-id="import-file">Nhập tệp (.docx)</button>`);
+    fileMenuItems.push(`<button type="button" class="thp-file-menu__item" data-shell-export>Xuất tệp Word (.docx)</button>`);
+    fileMenuItems.push(`<button type="button" class="thp-file-menu__item" data-shell-export-pdf data-guide-id="export-pdf">In / Lưu PDF</button>`);
+  } else if (isPpt) {
+    fileMenuItems.push(`<button type="button" class="thp-file-menu__item" data-shell-export>Xuất PowerPoint (.pptx)</button>`);
+  } else if (isZipExport) {
+    fileMenuItems.push(`<button type="button" class="thp-file-menu__item" data-shell-export>Xuất gói (.zip)</button>`);
+  }
+  if (hasFileActions) {
+    if (fileMenuItems.length) {
+      fileMenuItems.push(`<div class="thp-file-menu__sep" role="separator"></div>`);
+    }
+    fileMenuItems.push(`<button type="button" class="thp-file-menu__item" data-shell-reset>Đặt lại mẫu</button>`);
+  }
+
   container.innerHTML = `
     <div class="thp-shell${opts.compact ? " is-compact" : ""}" data-thp-shell>
       <div class="thp-shell__bar" role="toolbar" aria-label="Điều khiển không gian thực hành">
         <div class="thp-shell__brand">
           <span class="thp-shell__app-pill${pillClass}">${esc(appLabel)}</span>
-          <p class="thp-shell__title" title="${esc(practice?.title || "")}">${esc(practice?.id ? `${practice.id} • ${practice.title}` : practice?.title || "")}</p>
+          ${opts.compact ? "" : `<p class="thp-shell__title" title="${esc(practice?.title || "")}">${esc(practice?.id ? `${practice.id} • ${practice.title}` : practice?.title || "")}</p>`}
         </div>
         <div class="thp-shell__controls">
           <div class="thp-mode-switch" role="group" aria-label="Chọn chế độ thực hành" data-guide-id="mode-switch">
             <button type="button" class="thp-mode-btn is-active" data-shell-mode="learn" aria-pressed="true">Chế độ Học</button>
             <button type="button" class="thp-mode-btn" data-shell-mode="self" aria-pressed="false">Tự làm</button>
           </div>
-          <button type="button" class="thp-shell__btn thp-shell__btn--accent" data-shell-guide title="Bật chỉ dẫn spotlight cho bước hiện tại">Chỉ dẫn bước</button>
           ${
-            isExcel
+            hasFileActions
               ? `
-            <input type="file" accept=".xlsx,.xls,.csv" hidden data-shell-import-input />
-            <button type="button" class="thp-shell__btn" data-shell-import data-guide-id="import-file" title="Mở tệp Excel/CSV từ máy">Nhập tệp</button>
-            <button type="button" class="thp-shell__btn" data-shell-export data-guide-id="export-file" title="Tải xuống tệp Excel .xlsx thật">Xuất .xlsx</button>
-            <button type="button" class="thp-shell__btn" data-shell-reset title="Khôi phục dữ liệu mẫu ban đầu">Đặt lại</button>
-          `
-              : isWord
-              ? `
-            <input type="file" accept=".docx" hidden data-shell-import-input />
-            <button type="button" class="thp-shell__btn" data-shell-import data-guide-id="import-file" title="Mở tệp Word .docx từ máy">Nhập .docx</button>
-            <button type="button" class="thp-shell__btn" data-shell-export data-guide-id="export-file" title="Tải xuống tệp Word .docx thật">Xuất .docx</button>
-            <button type="button" class="thp-shell__btn" data-shell-export-pdf data-guide-id="export-pdf" title="In hoặc lưu thành tệp PDF">In / PDF</button>
-            <button type="button" class="thp-shell__btn" data-shell-reset title="Khôi phục văn bản mẫu ban đầu">Đặt lại</button>
-          `
-              : isPpt
-              ? `
-            <button type="button" class="thp-shell__btn" data-shell-export data-guide-id="export-file" title="Tải xuống tệp PowerPoint .pptx thật">Xuất .pptx</button>
-            <button type="button" class="thp-shell__btn" data-shell-reset title="Khôi phục bộ 8 slide mẫu">Đặt lại</button>
-          `
-              : isZipExport
-              ? `
-            <button type="button" class="thp-shell__btn" data-shell-export data-guide-id="export-file" title="Tải gói kết quả .zip">Xuất .zip</button>
-            <button type="button" class="thp-shell__btn" data-shell-reset title="Khôi phục trạng thái mẫu">Đặt lại</button>
-          `
-              : adapterKey
-              ? `
-            <button type="button" class="thp-shell__btn" data-shell-reset title="Khôi phục trạng thái mẫu">Đặt lại</button>
-          `
+          <div class="thp-file-menu" data-shell-file-menu>
+            ${isExcel ? `<input type="file" accept=".xlsx,.xls,.csv" hidden data-shell-import-input />` : isWord ? `<input type="file" accept=".docx" hidden data-shell-import-input />` : ""}
+            <button type="button" class="thp-shell__btn" data-shell-file-trigger data-guide-id="export-file" aria-haspopup="menu" aria-expanded="false">Tệp ▾</button>
+            <div class="thp-file-menu__dropdown" role="menu" data-shell-file-dropdown hidden>
+              ${fileMenuItems.join("")}
+            </div>
+          </div>`
               : ""
           }
-          <button type="button" class="thp-shell__btn" data-shell-fullscreen data-guide-id="fullscreen-btn" aria-pressed="false" title="Mở rộng toàn màn hình (Esc để thoát)">Toàn màn hình</button>
+          <button type="button" class="thp-shell__btn thp-shell__btn--icon" data-shell-fullscreen data-guide-id="fullscreen-btn" aria-pressed="false" aria-label="Toàn màn hình" title="Toàn màn hình (Esc để thoát)">⛶</button>
         </div>
       </div>
 
@@ -295,10 +295,7 @@ export function createPracticeShell(container, practice, opts = {}) {
           <span class="thp-shell__fs-badge" data-fs-badge>Bước 1/${steps.length || 1}</span>
           <span data-fs-text>${esc(getStepLabel(steps[activeStepIdx], activeStepIdx))}</span>
         </div>
-        <div style="display:flex;gap:6px;flex-shrink:0;">
-          <button type="button" class="thp-shell__btn thp-shell__btn--accent" data-fs-guide>Chỉ dẫn</button>
-          <button type="button" class="thp-shell__btn" data-fs-exit>Thoát toàn màn hình (Esc)</button>
-        </div>
+        <button type="button" class="thp-shell__btn thp-shell__btn--icon" data-fs-exit aria-label="Thoát toàn màn hình" title="Thoát toàn màn hình (Esc)">✕</button>
       </div>
 
       <div class="thp-shell__helper" data-shell-helper hidden></div>
@@ -306,14 +303,8 @@ export function createPracticeShell(container, practice, opts = {}) {
       <div class="thp-sandbox-host" data-shell-host>
         <div class="thp-shell__loading" data-shell-loading>
           <div class="thp-shell__spinner" aria-hidden="true"></div>
-          <p style="margin:0;font-weight:600;font-size:14px;">Đang khởi động môi trường ${esc(appLabel)}...</p>
-          <p style="margin:0;font-size:12.5px;color:var(--c-text-muted,#64748b);">Nạp cục bộ theo yêu cầu (lazy-load) và chuẩn bị dữ liệu mẫu.</p>
+          <p style="margin:0;font-weight:600;font-size:13.5px;">Đang khởi động ${esc(appLabel)}...</p>
         </div>
-      </div>
-
-      <div class="thp-shell__status" data-shell-status>
-        <span data-status-left>Chế độ Học: Bấm “Chỉ dẫn bước” để spotlight đúng vị trí cần thao tác.</span>
-        <span data-status-right>Đã xác nhận: ${stepChecks.filter(Boolean).length}/${steps.length} bước</span>
       </div>
     </div>
   `;
@@ -322,26 +313,29 @@ export function createPracticeShell(container, practice, opts = {}) {
   const hostEl = container.querySelector("[data-shell-host]");
   const helperEl = container.querySelector("[data-shell-helper]");
   const loadingEl = container.querySelector("[data-shell-loading]");
-  const statusLeftEl = container.querySelector("[data-status-left]");
-  const statusRightEl = container.querySelector("[data-status-right]");
   const fsBadgeEl = container.querySelector("[data-fs-badge]");
   const fsTextEl = container.querySelector("[data-fs-text]");
   const fsBtn = container.querySelector("[data-shell-fullscreen]");
   const importInput = container.querySelector("[data-shell-import-input]");
+  const fileMenuEl = container.querySelector("[data-shell-file-menu]");
+  const fileTrigger = container.querySelector("[data-shell-file-trigger]");
+  const fileDropdown = container.querySelector("[data-shell-file-dropdown]");
+  let autoGuideTimer = null;
+
+  function closeFileMenu() {
+    if (fileDropdown) fileDropdown.hidden = true;
+    if (fileTrigger) fileTrigger.setAttribute("aria-expanded", "false");
+  }
 
   function updateStatusUi() {
-    const doneCnt = stepChecks.filter(Boolean).length;
     const nextUnfinished = stepChecks.indexOf(false);
     if (nextUnfinished !== -1) {
       activeStepIdx = nextUnfinished;
     }
-    if (statusRightEl) {
-      statusRightEl.textContent = `Đã xác nhận: ${doneCnt}/${steps.length} bước`;
-    }
     if (fsBadgeEl && fsTextEl) {
       if (nextUnfinished === -1 && steps.length > 0) {
         fsBadgeEl.textContent = `Hoàn thành ${steps.length}/${steps.length}`;
-        fsTextEl.textContent = "Tất cả bước đã đạt chuẩn! Thoát toàn màn hình để kiểm tra & nộp bài.";
+        fsTextEl.textContent = "Đã đạt toàn bộ bước.";
       } else {
         fsBadgeEl.textContent = `Bước ${activeStepIdx + 1}/${steps.length || 1}`;
         fsTextEl.textContent = getStepLabel(steps[activeStepIdx], activeStepIdx);
@@ -349,35 +343,62 @@ export function createPracticeShell(container, practice, opts = {}) {
     }
   }
 
-  function setStatusMessage(msg) {
-    if (statusLeftEl && msg) statusLeftEl.textContent = msg;
+  function setStatusMessage() {
+    // Intentionally silent: bottom status text strip removed per UX overhaul.
   }
 
   function spotlightStep(stepIndex) {
-    if (guide.getMode() !== "learn") {
-      setStatusMessage("Bạn đang ở Chế độ Tự làm (tắt gợi ý). Chuyển sang Chế độ Học để bật spotlight.");
-      return;
-    }
+    if (destroyed || guide.getMode() !== "learn") return;
+    if (!shellEl || shellEl.offsetParent === null) return;
     const idx = typeof stepIndex === "number" ? stepIndex : activeStepIdx;
+    const isLast = idx >= steps.length - 1;
+    const guideOpts = {
+      isLast,
+      onSkip: () => {
+        const nextIdx = idx + 1;
+        if (nextIdx < steps.length) {
+          activeStepIdx = nextIdx;
+          updateStatusUi();
+          spotlightStep(nextIdx);
+        }
+      }
+    };
+
     if (currentAdapter && typeof currentAdapter.getGuideStepTarget === "function") {
       const target = currentAdapter.getGuideStepTarget(idx, shellEl);
       if (target) {
-        guide.highlightStep(target);
+        guide.highlightStep(target, guideOpts);
         return;
       }
     }
-    // Generic fallback target for legacy sandboxes
     const fallbackEl =
       hostEl.querySelector("[data-guide-step='" + (idx + 1) + "']") ||
       hostEl.querySelector(".sb-toolbar, .sb-cli-form, .sb-card") ||
       hostEl;
-    guide.highlightStep({
-      selector: fallbackEl,
-      title: `Bước ${idx + 1}/${steps.length || 1}`,
-      description: getStepLabel(steps[idx], idx),
-      side: "top",
-      align: "center"
-    });
+    guide.highlightStep(
+      {
+        selector: fallbackEl,
+        title: `Bước ${idx + 1}/${steps.length || 1}`,
+        description: getStepLabel(steps[idx], idx),
+        side: "top",
+        align: "center"
+      },
+      guideOpts
+    );
+  }
+
+  function scheduleAutoSpotlight(idx, delayMs = 320) {
+    if (autoGuideTimer) {
+      clearTimeout(autoGuideTimer);
+      autoGuideTimer = null;
+    }
+    if (destroyed || guide.getMode() !== "learn") return;
+    autoGuideTimer = setTimeout(() => {
+      autoGuideTimer = null;
+      if (!destroyed && guide.getMode() === "learn" && stepChecks.indexOf(false) !== -1) {
+        spotlightStep(typeof idx === "number" ? idx : activeStepIdx);
+      }
+    }, delayMs);
   }
 
   function setFullscreen(next) {
@@ -385,7 +406,8 @@ export function createPracticeShell(container, practice, opts = {}) {
     shellEl.classList.toggle("is-fullscreen", isFullscreen);
     if (fsBtn) {
       fsBtn.setAttribute("aria-pressed", isFullscreen ? "true" : "false");
-      fsBtn.textContent = isFullscreen ? "Thu nhỏ" : "Toàn màn hình";
+      fsBtn.textContent = isFullscreen ? "⤡" : "⛶";
+      fsBtn.title = isFullscreen ? "Thu nhỏ (Esc)" : "Toàn màn hình (Esc để thoát)";
     }
     document.body.style.overflow = isFullscreen ? "hidden" : "";
     window.dispatchEvent(new Event("resize"));
@@ -395,12 +417,33 @@ export function createPracticeShell(container, practice, opts = {}) {
   }
 
   function handleKeyDown(e) {
-    if (e.key === "Escape" && isFullscreen) {
-      e.preventDefault();
-      setFullscreen(false);
+    if (e.key === "Escape") {
+      if (fileDropdown && !fileDropdown.hidden) {
+        closeFileMenu();
+        return;
+      }
+      if (isFullscreen) {
+        e.preventDefault();
+        setFullscreen(false);
+      }
     }
   }
   document.addEventListener("keydown", handleKeyDown);
+
+  function handleDocClick(e) {
+    if (fileMenuEl && fileDropdown && !fileDropdown.hidden && !fileMenuEl.contains(e.target)) {
+      closeFileMenu();
+    }
+  }
+  document.addEventListener("click", handleDocClick);
+
+  fileTrigger?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (!fileDropdown) return;
+    const willOpen = fileDropdown.hidden;
+    fileDropdown.hidden = !willOpen;
+    fileTrigger.setAttribute("aria-expanded", willOpen ? "true" : "false");
+  });
 
   // Mode toggle (Chế độ Học / Tự làm)
   shellEl.querySelectorAll("[data-shell-mode]").forEach((btn) => {
@@ -412,22 +455,18 @@ export function createPracticeShell(container, practice, opts = {}) {
         b.classList.toggle("is-active", active);
         b.setAttribute("aria-pressed", active ? "true" : "false");
       });
-      if (nextMode === "learn") {
-        setStatusMessage("Chế độ Học: Đã bật hướng dẫn spotlight từng bước.");
-      } else {
-        setStatusMessage("Chế độ Tự làm: Đã tắt gợi ý spotlight, hệ thống vẫn tự động chấm điểm thao tác.");
+      if (nextMode === "learn" && stepChecks.indexOf(false) !== -1) {
+        spotlightStep(activeStepIdx);
       }
     });
   });
 
-  // Guide buttons
-  shellEl.querySelector("[data-shell-guide]")?.addEventListener("click", () => spotlightStep(activeStepIdx));
-  shellEl.querySelector("[data-fs-guide]")?.addEventListener("click", () => spotlightStep(activeStepIdx));
   shellEl.querySelector("[data-fs-exit]")?.addEventListener("click", () => setFullscreen(false));
   fsBtn?.addEventListener("click", () => setFullscreen(!isFullscreen));
 
-  // Import / Export / Reset (for SDKs that support real files)
+  // File menu actions (Import / Export / PDF / Reset)
   shellEl.querySelector("[data-shell-import]")?.addEventListener("click", () => {
+    closeFileMenu();
     if (importInput) importInput.click();
   });
   importInput?.addEventListener("change", async () => {
@@ -435,14 +474,11 @@ export function createPracticeShell(container, practice, opts = {}) {
     importInput.value = "";
     if (!file || !currentAdapter || typeof currentAdapter.importFile !== "function") return;
     try {
-      setStatusMessage(`Đang nạp tệp ${file.name}...`);
       await currentAdapter.importFile(file);
-      setStatusMessage(`Đã nạp thành công tệp ${file.name}.`);
       if (window.THPStore?.toast) {
         window.THPStore.toast("Đã nhập tệp vào Sandbox", file.name, "success");
       }
     } catch (err) {
-      setStatusMessage(`Lỗi nhập tệp: ${err.message || err}`);
       if (window.THPStore?.toast) {
         window.THPStore.toast("Không đọc được tệp", String(err.message || err), "error");
       }
@@ -450,35 +486,38 @@ export function createPracticeShell(container, practice, opts = {}) {
   });
 
   shellEl.querySelector("[data-shell-export]")?.addEventListener("click", async () => {
+    closeFileMenu();
     if (!currentAdapter || typeof currentAdapter.exportFile !== "function") return;
     const fmt = isWord ? "docx" : isPpt ? "pptx" : isZipExport ? "zip" : "xlsx";
     const label = isWord ? "Word (.docx)" : isPpt ? "PowerPoint (.pptx)" : isZipExport ? "Gói (.zip)" : "Excel (.xlsx)";
     try {
       const fileName = await currentAdapter.exportFile(fmt);
-      setStatusMessage(`Đã xuất tệp thật: ${fileName}`);
       if (window.THPStore?.toast) {
         window.THPStore.toast(`Đã xuất tệp ${label}`, fileName, "success");
       }
     } catch (err) {
-      setStatusMessage(`Lỗi xuất tệp: ${err.message || err}`);
+      if (window.THPStore?.toast) {
+        window.THPStore.toast("Lỗi xuất tệp", String(err.message || err), "error");
+      }
     }
   });
 
   shellEl.querySelector("[data-shell-export-pdf]")?.addEventListener("click", async () => {
+    closeFileMenu();
     if (!currentAdapter || typeof currentAdapter.exportFile !== "function") return;
     try {
-      const fileName = await currentAdapter.exportFile("pdf");
-      setStatusMessage(`Đã mở hộp thoại In / Lưu PDF: ${fileName}`);
+      await currentAdapter.exportFile("pdf");
     } catch (err) {
-      setStatusMessage(`Lỗi xuất PDF: ${err.message || err}`);
+      if (window.THPStore?.toast) {
+        window.THPStore.toast("Lỗi xuất PDF", String(err.message || err), "error");
+      }
     }
   });
 
   shellEl.querySelector("[data-shell-reset]")?.addEventListener("click", async () => {
+    closeFileMenu();
     if (!currentAdapter || typeof currentAdapter.resetSample !== "function") return;
-    setStatusMessage("Đang khôi phục dữ liệu mẫu gốc...");
     await currentAdapter.resetSample();
-    setStatusMessage("Đã khôi phục dữ liệu mẫu ban đầu.");
     if (window.THPStore?.toast) {
       window.THPStore.toast("Đã đặt lại dữ liệu mẫu", practice?.id || "", "info");
     }
@@ -492,10 +531,11 @@ export function createPracticeShell(container, practice, opts = {}) {
     if (typeof opts.onStepVerified === "function") {
       opts.onStepVerified(idx, note);
     }
-    if (!wasDone) {
-      setStatusMessage(`✓ Đã xác nhận Bước ${idx + 1}: ${note || getStepLabel(steps[idx], idx)}`);
-      // Auto-advance spotlight in Learning mode if a spotlight was active
-      if (guide.getMode() === "learn") {
+    if (!wasDone && guide.getMode() === "learn") {
+      const nextIdx = stepChecks.indexOf(false);
+      if (nextIdx !== -1) {
+        scheduleAutoSpotlight(nextIdx, 280);
+      } else {
         guide.destroy();
       }
     }
@@ -524,7 +564,6 @@ export function createPracticeShell(container, practice, opts = {}) {
           requestSpotlight: (idx) => spotlightStep(idx)
         });
       } else {
-        // Legacy fallback wrapped inside THPPracticeShell (gives Driver.js 2-mode + Fullscreen immediately!)
         if (loadingEl) loadingEl.remove();
         hostEl.style.height = "auto";
         hostEl.style.minHeight = "0";
@@ -539,6 +578,9 @@ export function createPracticeShell(container, practice, opts = {}) {
         }
       }
       updateStatusUi();
+      if (!opts.suppressAutoGuide && guide.getMode() === "learn" && stepChecks.indexOf(false) !== -1) {
+        scheduleAutoSpotlight(activeStepIdx, 450);
+      }
     } catch (err) {
       if (destroyed) return;
       hostEl.innerHTML = `
@@ -562,7 +604,9 @@ export function createPracticeShell(container, practice, opts = {}) {
     },
     destroy() {
       destroyed = true;
+      if (autoGuideTimer) clearTimeout(autoGuideTimer);
       document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("click", handleDocClick);
       if (isFullscreen) {
         document.body.style.overflow = "";
       }

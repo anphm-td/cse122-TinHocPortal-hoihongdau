@@ -439,8 +439,8 @@
     w.innerHTML =
       '<div class="l1-widget__head"><div><p class="l1-widget__eyebrow">Trực quan hóa • Mục 6.5</p><h4 class="l1-widget__title">Mô phỏng chốt chặn an toàn AI Ngoài phân phối (OOD) &amp; Human-in-the-Loop</h4><p class="l1-widget__sub">Kéo độ sâu vượt quá <code>4.000 m</code> (ngoài miền huấn luyện) hoặc hạ độ chênh ngưỡng xuống dưới <code>0.15</code> để thấy lớp bảo vệ <code>classify_v3_safe</code> kích hoạt!</p></div></div>' +
       '<div class="l1-controls-grid">' +
-        '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Độ sâu mẫu đo (depth_m)</span><span class="l1-ctrl__val" data-d46v>2500 m</span></div><input type="range" min="500" max="6000" step="100" value="2500" data-d46i aria-label="Độ sâu mẫu đo"></div>' +
-        '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Độ cách biên quyết định |score - th|</span><span class="l1-ctrl__val" data-m46v>0.25</span></div><input type="range" min="0.02" max="0.50" step="0.02" value="0.25" data-m46i aria-label="Độ cách biên quyết định"></div>' +
+        '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Độ sâu mẫu đo (depth_m)</span><span class="l1-ctrl__val" data-d46v>2500 m</span></div><input type="number" class="thp-num-input" min="500" max="6000" step="100" value="2500" data-d46i aria-label="Độ sâu mẫu đo"></div>' +
+        '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Độ cách biên quyết định |score - th|</span><span class="l1-ctrl__val" data-m46v>0.25</span></div><input type="number" class="thp-num-input" min="0.02" max="0.50" step="0.02" value="0.25" data-m46i aria-label="Độ cách biên quyết định"></div>' +
       '</div>' +
       '<div class="l1-paper" style="font-family:\'Segoe UI\',sans-serif; font-size:13px;" data-c46-out></div>';
 
@@ -517,9 +517,9 @@
       w.innerHTML =
         '<div class="l1-widget__head"><div><p class="l1-widget__eyebrow">Trực quan hóa • Mục 1.3</p><h4 class="l1-widget__title">Mô phỏng mô hình Input – Process – Output (IPO) tính điểm học phần</h4></div></div>' +
         '<div class="l1-controls-grid">' +
-          '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Chuyên cần (10%)</span><span class="l1-ctrl__val" data-i1v>9.0</span></div><input type="range" min="0" max="10" step="0.5" value="9" data-i1></div>' +
-          '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Giữa kỳ (30%)</span><span class="l1-ctrl__val" data-i2v>8.0</span></div><input type="range" min="0" max="10" step="0.5" value="8" data-i2></div>' +
-          '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Cuối kỳ (60%)</span><span class="l1-ctrl__val" data-i3v>7.5</span></div><input type="range" min="0" max="10" step="0.5" value="7.5" data-i3></div>' +
+          '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Chuyên cần (10%)</span><span class="l1-ctrl__val" data-i1v>9.0</span></div><input type="number" class="thp-num-input" min="0" max="10" step="0.5" value="9" data-i1></div>' +
+          '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Giữa kỳ (30%)</span><span class="l1-ctrl__val" data-i2v>8.0</span></div><input type="number" class="thp-num-input" min="0" max="10" step="0.5" value="8" data-i2></div>' +
+          '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Cuối kỳ (60%)</span><span class="l1-ctrl__val" data-i3v>7.5</span></div><input type="number" class="thp-num-input" min="0" max="10" step="0.5" value="7.5" data-i3></div>' +
         '</div>' +
         '<div class="l1-paper" style="font-family:\'Segoe UI\',sans-serif;" data-ipo-out></div>';
 
@@ -576,8 +576,8 @@
     w.innerHTML =
       '<div class="l1-widget__head"><div><p class="l1-widget__eyebrow">Trực quan hóa • Mục 2.2 – 2.4</p><h4 class="l1-widget__title">Mô phỏng Lưu đồ rẽ nhánh &amp; Giả mã giải phương trình ax + b = 0</h4><p class="l1-widget__sub">Thử kéo <code>a = 0</code> với <code>b = 0</code> và <code>b ≠ 0</code> để xem nhánh rẽ tương ứng sáng lên!</p></div></div>' +
       '<div class="l1-controls-grid">' +
-        '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Hệ số a</span><span class="l1-ctrl__val" data-av>2</span></div><input type="range" min="-5" max="5" step="1" value="2" data-ai></div>' +
-        '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Hệ số b</span><span class="l1-ctrl__val" data-bv>-6</span></div><input type="range" min="-6" max="6" step="1" value="-6" data-bi></div>' +
+        '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Hệ số a</span><span class="l1-ctrl__val" data-av>2</span></div><input type="number" class="thp-num-input" min="-5" max="5" step="1" value="2" data-ai></div>' +
+        '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Hệ số b</span><span class="l1-ctrl__val" data-bv>-6</span></div><input type="number" class="thp-num-input" min="-6" max="6" step="1" value="-6" data-bi></div>' +
       '</div>' +
       '<div class="l1-paper" style="font-family:\'Segoe UI\',sans-serif;" data-eq-out></div>';
 
@@ -763,7 +763,7 @@
       w2.className = "l1-widget";
       w2.innerHTML =
         '<div class="l1-widget__head"><div><p class="l1-widget__eyebrow">Trực quan hóa • Mục 5.4</p><h4 class="l1-widget__title">Biểu đồ bùng nổ chi phí Big-O: O(1) vs O(log n) vs O(n) vs O(n²)</h4></div></div>' +
-        '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Kích thước dữ liệu đầu vào (n)</span><span class="l1-ctrl__val" data-nv>200 phần tử</span></div><input type="range" min="10" max="1000" step="10" value="200" data-ni></div>' +
+        '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Kích thước dữ liệu đầu vào (n)</span><span class="l1-ctrl__val" data-nv>200 phần tử</span></div><input type="number" class="thp-num-input" min="10" max="1000" step="10" value="200" data-ni></div>' +
         '<div class="l1-paper" style="font-family:\'Segoe UI\',sans-serif;" data-bigo-out></div>';
 
       function renderBigO() {
@@ -814,7 +814,7 @@
         '<div data-tc-out></div>' +
         '<div style="margin-top:10px; padding-top:10px; border-top:1px dashed #cbd5e1;">' +
           '<div class="l1-ctrl__head"><span>Tính tổng 1 + 2 + ... + N với N =</span><span class="l1-ctrl__val" data-g56v>10,000</span></div>' +
-          '<input type="range" min="100" max="100000" step="100" value="10000" style="width:100%;" data-g56i>' +
+          '<input type="number" class="thp-num-input" min="100" max="100000" step="100" value="10000" style="width:100%;" data-g56i>' +
           '<p class="vz-caption" style="margin-top:6px;" data-g56-out></p>' +
         '</div>' +
       '</div>';

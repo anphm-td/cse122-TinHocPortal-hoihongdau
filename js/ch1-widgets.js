@@ -198,7 +198,7 @@
           '</div>' +
           '<div class="l1-ctrl">' +
             '<div class="l1-ctrl__head"><span>Khoảng đệm ô (Cell Margins)</span><span class="l1-ctrl__val" data-tv="padPx">6 px</span></div>' +
-            '<input type="range" min="2" max="18" step="2" value="6" data-t-in="padPx" aria-label="Khoảng đệm ô">' +
+            '<input type="number" class="thp-num-input" min="2" max="18" step="2" value="6" data-t-in="padPx" aria-label="Khoảng đệm ô">' +
           '</div>' +
         '</div>' +
         '<div class="l1-paper" style="overflow-x:auto;">' +
@@ -537,9 +537,9 @@
         '</div>' +
         '<div class="l1-controls-grid">' +
           scores.map(function (v, i) {
-            return '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Điểm B' + (i + 2) + '</span><span class="l1-ctrl__val" data-s5v="' + i + '">' + v.toFixed(1) + '</span></div><input type="range" min="0" max="10" step="0.1" value="' + v + '" data-s5i="' + i + '"></div>';
+            return '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Điểm B' + (i + 2) + '</span><span class="l1-ctrl__val" data-s5v="' + i + '">' + v.toFixed(1) + '</span></div><input type="number" class="thp-num-input" min="0" max="10" step="0.1" value="' + v + '" data-s5i="' + i + '"></div>';
           }).join("") +
-          '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>ROUND chữ số</span><span class="l1-ctrl__val" data-s5r>1</span></div><input type="range" min="0" max="2" step="1" value="1" data-s5ri></div>' +
+          '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>ROUND chữ số</span><span class="l1-ctrl__val" data-s5r>1</span></div><input type="number" class="thp-num-input" min="0" max="2" step="1" value="1" data-s5ri></div>' +
         '</div>' +
         '<div class="l1-goals" data-s5-out></div>';
 
@@ -587,8 +587,8 @@
           '</div>' +
         '</div>' +
         '<div class="l1-controls-grid">' +
-          '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Điểm TB (B2)</span><span class="l1-ctrl__val" data-c6d>7.5</span></div><input type="range" min="0" max="10" step="0.1" value="7.5" data-c6di aria-label="Điểm trung bình B2"></div>' +
-          '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Số buổi nghỉ (C2)</span><span class="l1-ctrl__val" data-c6n>1 buổi</span></div><input type="range" min="0" max="6" step="1" value="1" data-c6ni aria-label="Số buổi nghỉ C2"></div>' +
+          '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Điểm TB (B2)</span><span class="l1-ctrl__val" data-c6d>7.5</span></div><input type="number" class="thp-num-input" min="0" max="10" step="0.1" value="7.5" data-c6di aria-label="Điểm trung bình B2"></div>' +
+          '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Số buổi nghỉ (C2)</span><span class="l1-ctrl__val" data-c6n>1 buổi</span></div><input type="number" class="thp-num-input" min="0" max="6" step="1" value="1" data-c6ni aria-label="Số buổi nghỉ C2"></div>' +
         '</div>' +
         '<div class="l1-paper" style="font-family:\'Segoe UI\',sans-serif; font-size:13.5px;" data-c6-out></div>';
 
@@ -685,7 +685,7 @@
           '<button type="button" class="l1-tool-btn" data-c7r="Nam">Lọc: Nam</button>' +
           '<button type="button" class="l1-tool-btn" data-c7s>Sắp xếp: Cao → Thấp</button>' +
         '</div>' +
-        '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Ngưỡng Conditional Formatting (Xanh ≥ KPI / Đỏ &lt; KPI)</span><span class="l1-ctrl__val" data-c7kv>100 tr</span></div><input type="range" min="60" max="170" step="10" value="100" data-c7ki></div>' +
+        '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Ngưỡng Conditional Formatting (Xanh ≥ KPI / Đỏ &lt; KPI)</span><span class="l1-ctrl__val" data-c7kv>100 tr</span></div><input type="number" class="thp-num-input" min="60" max="170" step="10" value="100" data-c7ki></div>' +
         '<div class="l1-paper" style="overflow-x:auto;" data-c7-tbl></div>';
 
       function render7() {
@@ -759,7 +759,7 @@
         '<button type="button" class="l1-tool-btn" data-s8c>Tương phản cao (≥ 4.5:1)</button>' +
         '<button type="button" class="l1-tool-btn" data-s8t="highlight">Highlight số liệu lớn</button>' +
       '</div>' +
-      '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Cỡ chữ nội dung Slide (khuyên dùng ≥ 18 pt)</span><span class="l1-ctrl__val" data-s8fv>13 pt</span></div><input type="range" min="12" max="26" step="1" value="13" data-s8fi aria-label="Cỡ chữ nội dung Slide theo đơn vị pt"></div>' +
+      '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Cỡ chữ nội dung Slide (≥ 18 pt)</span><span class="l1-ctrl__val" data-s8fv>14 pt</span></div><select class="thp-num-select" data-s8fi aria-label="Cỡ chữ nội dung Slide theo đơn vị pt"><option value="12">12 pt</option><option value="14" selected>14 pt</option><option value="16">16 pt</option><option value="18">18 pt</option><option value="20">20 pt</option><option value="24">24 pt</option><option value="26">26 pt</option></select></div>' +
       '<div class="l1-slide-stage" data-s8-stage></div>';
 
     function render8() {

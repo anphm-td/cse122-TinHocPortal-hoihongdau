@@ -194,9 +194,8 @@ export async function createOsAppsAdapter({
       helperEl.hidden = false;
       helperEl.innerHTML = `
         <div class="thp-shell__helper-left">
-          <button type="button" class="thp-shell__btn thp-shell__btn--primary" data-os01-zip>Đóng gói báo cáo CSE122_TH-OS01.zip</button>
+          <button type="button" class="thp-shell__btn thp-shell__btn--primary" data-os01-zip>Xuất gói .zip</button>
         </div>
-        <div class="thp-shell__helper-right"><span style="color:var(--c-text-muted,#475569);">Windows 11 Task Manager & Programmer Calculator.</span></div>
       `;
       helperEl.querySelector("[data-os01-zip]")?.addEventListener("click", async () => {
         const zip = new JSZip();
@@ -358,9 +357,8 @@ export async function createOsAppsAdapter({
     helperEl.hidden = false;
     helperEl.innerHTML = `
       <div class="thp-shell__helper-left">
-        <button type="button" class="thp-shell__btn thp-shell__btn--primary" data-os02-zip>Nén & Kiểm thử .zip (JSZip)</button>
+        <button type="button" class="thp-shell__btn thp-shell__btn--primary" data-os02-zip>Nén & Xuất .zip</button>
       </div>
-      <div class="thp-shell__helper-right"><span style="color:var(--c-text-muted,#475569);">Bật File name extensions → Xóa .pdf.bat → Chuẩn hóa kebab-case → Xuất .zip thật.</span></div>
     `;
     helperEl.querySelector("[data-os02-zip]")?.addEventListener("click", async () => {
       const { blob, zipName, fileCount } = await vfs.exportZipBlob("CSE122_TH-OS02_TinHocPortal.zip");

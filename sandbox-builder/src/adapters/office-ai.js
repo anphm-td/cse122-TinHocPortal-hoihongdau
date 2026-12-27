@@ -320,11 +320,8 @@ export async function createOfficeAiAdapter({
     helperEl.hidden = false;
     helperEl.innerHTML = `
       <div class="thp-shell__helper-left">
-        <button type="button" class="thp-shell__btn thp-shell__btn--primary" data-ai-quick-redact>Ẩn danh PII (Bước 1)</button>
-        <button type="button" class="thp-shell__btn thp-shell__btn--accent" data-ai-verify-hitl>Xác nhận Nhật ký HITL 5 cột</button>
-      </div>
-      <div class="thp-shell__helper-right">
-        <span style="color:var(--c-text-muted,#475569);">Quy tắc bắt buộc: Ẩn danh PII trước → Soạn Prompt CGSE → Con người kiểm chứng (HITL).</span>
+        <button type="button" class="thp-shell__btn thp-shell__btn--primary" data-ai-quick-redact>Ẩn danh PII</button>
+        <button type="button" class="thp-shell__btn thp-shell__btn--accent" data-ai-verify-hitl>Xác nhận Nhật ký HITL</button>
       </div>
     `;
     helperEl.querySelector("[data-ai-quick-redact]")?.addEventListener("click", () => {

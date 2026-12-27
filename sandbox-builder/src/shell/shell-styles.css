@@ -31,8 +31,8 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px 12px;
-  padding: 10px 14px;
+  gap: 8px 10px;
+  padding: 7px 12px;
   background: var(--c-panel, #262e3e);
   color: var(--c-text, #eceff4);
   border-bottom: 1px solid var(--c-border, #364156);
@@ -210,26 +210,134 @@
   color: #ffffff;
 }
 
-/* Action helper strip (for Excel tools: Auto-Grade, Starter Formula, Pivot Builder, Power Query) */
+.thp-shell__btn--icon {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  justify-content: center;
+  font-size: 14px;
+  line-height: 1;
+}
+
+/* Compact File dropdown menu ([Tệp ▾]) */
+.thp-file-menu {
+  position: relative;
+  display: inline-flex;
+}
+
+.thp-file-menu__dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  min-width: 170px;
+  padding: 4px;
+  border-radius: 8px;
+  background: var(--c-panel, #262e3e);
+  border: 1px solid var(--c-border, #364156);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.thp-file-menu__dropdown[hidden] {
+  display: none;
+}
+
+.thp-file-menu__item {
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: transparent;
+  color: var(--c-text, #eceff4);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 7px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.thp-file-menu__item:hover {
+  background: var(--c-panel-2, #2f394c);
+}
+
+.thp-file-menu__sep {
+  height: 1px;
+  background: var(--c-border, #364156);
+  margin: 3px 4px;
+}
+
+/* Direct numeric stepper control (replaces range sliders) */
+.thp-num-ctrl {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--c-border, #cbd5e1);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--c-surface, #ffffff);
+}
+
+.thp-num-ctrl button {
+  width: 24px;
+  height: 26px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.thp-num-ctrl button:hover {
+  background: rgba(11, 110, 153, 0.14);
+}
+
+.thp-num-ctrl input[type="number"],
+.thp-num-ctrl select {
+  border: none;
+  border-left: 1px solid var(--c-border, #cbd5e1);
+  border-right: 1px solid var(--c-border, #cbd5e1);
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  height: 26px;
+  padding: 0 4px;
+  outline: none;
+}
+
+/* Action helper strip (action buttons only, no prose clutter) */
 .thp-shell__helper {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 8px 14px;
+  justify-content: flex-start;
+  gap: 6px;
+  padding: 6px 12px;
   background: var(--c-surface, #161a24);
   color: var(--c-text-secondary, #adb7c7);
   border-bottom: 1px solid var(--c-border, #364156);
   font-size: 12.5px;
 }
 
-.thp-shell__helper-left,
-.thp-shell__helper-right {
+.thp-shell__helper-left {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
+}
+
+.thp-shell__helper-right {
+  display: none !important;
 }
 
 /* Isolated SDK host stage (white canvas for real Office apps) */
@@ -419,20 +527,6 @@
 .thp-field select option {
   background: var(--c-surface, #161a24);
   color: var(--c-text, #eceff4);
-}
-
-/* Status strip at bottom of sandbox */
-.thp-shell__status {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 8px 14px;
-  font-size: 12px;
-  color: var(--c-text-secondary, #adb7c7);
-  background: var(--c-panel, #262e3e);
-  border-top: 1px solid var(--c-border, #364156);
 }
 
 /* Driver.js Popover — SOLID opaque surface with crisp contrast matching Brand Kit (#0B6E99) */
