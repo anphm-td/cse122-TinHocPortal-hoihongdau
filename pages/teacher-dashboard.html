@@ -21,6 +21,7 @@
   <script src="../js/store.js" defer></script>
   <script src="../js/deep-cs.js" defer></script>
   <script src="../vendor/bootstrap/5.3.9/bootstrap.bundle.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
   <script src="../js/auth.js?v=20261211" defer></script>
   <script src="../js/app-teacher.js?v=20261211" defer></script>
   <script src="../js/app-portal.js?v=20261211" defer></script>
@@ -220,6 +221,58 @@
               </a>
               <span id="tdash-graded-summary" class="tdash-card-foot__note"></span>
             </div>
+          </div>
+        </section>
+
+        <!-- Biểu đồ phân tích Lớp (từ CalculusLab) -->
+        <section class="row g-4" aria-label="Phân tích kết quả lớp học">
+          <div class="col-12">
+            <div class="tdash-card h-100">
+              <div class="tdash-card__head">
+                <div>
+                  <h2 id="tdash-chart-title" class="tdash-card__title mb-0">Thống kê kết quả học tập theo lớp</h2>
+                  <p class="tdash-card__sub mb-0">Tự động cập nhật khi chuyển lớp học phần</p>
+                </div>
+                <span id="tdash-chart-badge" class="tdash-scope-tag">Tất cả lớp</span>
+              </div>
+              <div class="p-3" style="height: 300px;">
+                <canvas id="tdash-overview-chart"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bảng Danh sách Sinh viên Lớp học phần (Tìm kiếm Tên/MSV + Lọc Trạng thái) -->
+        <section class="tdash-card" aria-label="Danh sách sinh viên lớp học phần">
+          <div class="tdash-card__head flex-wrap gap-2">
+            <div>
+              <h2 class="tdash-card__title mb-0">Danh sách Sinh viên Lớp học phần</h2>
+              <p id="tdash-roster-sub" class="tdash-card__sub mb-0">Hiển thị toàn bộ sinh viên</p>
+            </div>
+            <div class="d-flex flex-wrap gap-2 align-items-center">
+              <input type="search" id="tdash-roster-search" class="form-control form-control-sm" style="width: 230px;" placeholder="Tìm theo tên hoặc MSV..." aria-label="Tìm sinh viên">
+              <select id="tdash-roster-status" class="form-select form-select-sm" style="width: 175px;" aria-label="Lọc trạng thái học tập">
+                <option value="all">Tất cả trạng thái</option>
+                <option value="Xuất sắc">Xuất sắc</option>
+                <option value="Đạt">Đạt</option>
+                <option value="Cần hỗ trợ">Cần hỗ trợ</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead>
+                <tr>
+                  <th>Sinh viên</th>
+                  <th>Lớp</th>
+                  <th>Tiến độ học liệu</th>
+                  <th>ĐTB</th>
+                  <th>Trạng thái</th>
+                  <th class="text-end">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="tdash-roster-tbody"></tbody>
+            </table>
           </div>
         </section>
 

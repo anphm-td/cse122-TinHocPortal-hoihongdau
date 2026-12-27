@@ -54,9 +54,32 @@
     var queueSearchEl = document.getElementById("tdash-queue-search");
     var tbody = document.querySelector("#teacher-grading-tbody, .table--light tbody");
     var stats = document.querySelectorAll("#teacher-stats-grid .stat-card, .grid--4 .stat-card");
+    var chartCanvasEl = document.getElementById("tdash-overview-chart");
+    var chartTitleEl = document.getElementById("tdash-chart-title");
+    var chartBadgeEl = document.getElementById("tdash-chart-badge");
+    var rosterSubEl = document.getElementById("tdash-roster-sub");
+    var rosterSearchEl = document.getElementById("tdash-roster-search");
+    var rosterStatusEl = document.getElementById("tdash-roster-status");
+    var rosterTbodyEl = document.getElementById("tdash-roster-tbody");
+    var overviewChart = null;
     var clsFilter = "all";
     var statusFilter = "all";
     var searchQuery = "";
+    var rosterSearch = "";
+    var rosterStatus = "all";
+
+    function getAcademicStatus(st) {
+      var gpa = Number(st.gpa || 0);
+      if (st.trackingType === "support" || (gpa > 0 && gpa < 6.0)) return "Cần hỗ trợ";
+      if (gpa >= 8.5) return "Xuất sắc";
+      return "Đạt";
+    }
+
+    function renderAcademicBadge(label) {
+      if (label === "Xuất sắc") return '<span class="badge text-bg-success">Xuất sắc</span>';
+      if (label === "Cần hỗ trợ") return '<span class="badge text-bg-danger">Cần hỗ trợ</span>';
+      return '<span class="badge text-bg-primary">Đạt</span>';
+    }
 
     function getClassesData() {
       var allStudents = A.getStudentsByClass("all");
@@ -206,13 +229,9 @@
       }
       if (stats[2]) {
         stats[2].querySelector(".stat-card__value").textContent = String(openPractices.length).padStart(2, "0");
-        var swNames = [];
-        openPractices.forEach(function (p) {
-          if (p.software && swNames.indexOf(p.software) === -1) swNames.push(p.software);
-        });
         var meta2 = stats[2].querySelector(".stat-card__meta");
         if (meta2) {
-          meta2.textContent = swNames.length ? swNames.join(" • ") : "Chưa có bài đang mở";
+          meta2.textContent = openPractices.length ? "Đang mở cho sinh viên nộp" : "Chưa có bài đang mở";
         }
       }
       if (stats[3]) {
@@ -303,6 +322,161 @@
         }
       }
 
+      /* --- Biểu đồ Chart.js + Bảng danh sách SV --- */
+      var weakStudents = students.filter(function (st) { return getAcademicStatus(st) === "Cần hỗ trợ"; });
+
+      if (chartBadgeEl) {
+        chartBadgeEl.textContent = clsFilter === "all" ? "Tất cả " + classData.classes.length + " lớp" : "Lớp " + clsFilter;
+      }
+      if (chartCanvasEl && typeof window.Chart === "function") {
+        if (overviewChart) {
+          overviewChart.destroy();
+          overviewChart = null;
+        }
+        var isLight = document.documentElement.getAttribute("data-theme") === "light" ||
+          document.documentElement.getAttribute("data-bs-theme") === "light";
+        var tickColor = isLight ? "#334155" : "#e2e8f0";
+        var gridColor = isLight ? "rgba(15, 23, 42, 0.08)" : "rgba(148, 163, 184, 0.16)";
+        var tooltipBg = isLight ? "#0f172a" : "#1e293b";
+
+        if (clsFilter === "all" && classData.classes.length > 0) {
+          if (chartTitleEl) chartTitleEl.textContent = "Điểm trung bình theo từng lớp học phần";
+          var labels = classData.classes.map(function (c) { return c.code; });
+          var avgData = classData.classes.map(function (c) {
+            var list = A.getStudentsByClass(c.code).filter(function (s) { return Number(s.gpa) > 0; });
+            if (!list.length) return 0;
+            return Number((list.reduce(function (acc, s) { return acc + Number(s.gpa); }, 0) / list.length).toFixed(2));
+          });
+          var barPalette = ["#38bdf8", "#2dd4bf", "#818cf8", "#fbbf24", "#34d399", "#f472b6"];
+          overviewChart = new window.Chart(chartCanvasEl, {
+            type: "bar",
+            data: {
+              labels: labels,
+              datasets: [{
+                label: "Điểm TB lớp",
+                data: avgData,
+                backgroundColor: labels.map(function (_, i) { return barPalette[i % barPalette.length]; }),
+                borderRadius: 8,
+                borderSkipped: false,
+                maxBarThickness: 56
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              layout: { padding: { top: 10, right: 12, bottom: 4, left: 4 } },
+              plugins: {
+                legend: { display: false },
+                tooltip: {
+                  backgroundColor: tooltipBg,
+                  titleColor: "#f8fafc",
+                  bodyColor: "#e2e8f0",
+                  padding: 10,
+                  cornerRadius: 8,
+                  callbacks: {
+                    label: function (ctx) { return " Điểm TB: " + ctx.parsed.y + " / 10"; }
+                  }
+                }
+              },
+              scales: {
+                x: {
+                  grid: { display: false },
+                  ticks: { color: tickColor, font: { size: 13, weight: "600" } }
+                },
+                y: {
+                  beginAtZero: true,
+                  max: 10,
+                  grid: { color: gridColor },
+                  ticks: { stepSize: 2, color: tickColor, font: { size: 12 } }
+                }
+              }
+            }
+          });
+        } else {
+          if (chartTitleEl) chartTitleEl.textContent = "Phân bố học lực lớp " + clsFilter;
+          var excCnt = students.filter(function (s) { return getAcademicStatus(s) === "Xuất sắc"; }).length;
+          var okCnt = students.filter(function (s) { return getAcademicStatus(s) === "Đạt"; }).length;
+          var weakCnt = weakStudents.length;
+          overviewChart = new window.Chart(chartCanvasEl, {
+            type: "bar",
+            data: {
+              labels: ["Xuất sắc (≥ 8.5)", "Đạt (6.0 – 8.4)", "Cần hỗ trợ (< 6.0)"],
+              datasets: [{
+                label: "Số sinh viên",
+                data: [excCnt, okCnt, weakCnt],
+                backgroundColor: ["#22c55e", "#38bdf8", "#f87171"],
+                borderRadius: 8,
+                borderSkipped: false,
+                maxBarThickness: 64
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              layout: { padding: { top: 10, right: 12, bottom: 4, left: 4 } },
+              plugins: {
+                legend: { display: false },
+                tooltip: {
+                  backgroundColor: tooltipBg,
+                  titleColor: "#f8fafc",
+                  bodyColor: "#e2e8f0",
+                  padding: 10,
+                  cornerRadius: 8,
+                  callbacks: {
+                    label: function (ctx) { return " " + ctx.parsed.y + " sinh viên"; }
+                  }
+                }
+              },
+              scales: {
+                x: {
+                  grid: { display: false },
+                  ticks: { color: tickColor, font: { size: 13, weight: "600" } }
+                },
+                y: {
+                  beginAtZero: true,
+                  grid: { color: gridColor },
+                  ticks: { precision: 0, color: tickColor, font: { size: 12 } }
+                }
+              }
+            }
+          });
+        }
+      }
+
+      if (rosterTbodyEl) {
+        var rq = rosterSearch.toLowerCase();
+        var filteredRoster = students.filter(function (st) {
+          var stLabel = getAcademicStatus(st);
+          if (rosterStatus !== "all" && stLabel !== rosterStatus) return false;
+          if (rq) {
+            var hay = ((st.name || "") + " " + (st.code || "") + " " + (st.unit || "")).toLowerCase();
+            if (hay.indexOf(rq) === -1) return false;
+          }
+          return true;
+        });
+        if (rosterSubEl) {
+          rosterSubEl.textContent = "Hiển thị " + filteredRoster.length + " / " + students.length + " sinh viên";
+        }
+        if (filteredRoster.length === 0) {
+          rosterTbodyEl.innerHTML = '<tr><td colspan="6" class="text-center text-body-secondary py-4">Không tìm thấy sinh viên phù hợp.</td></tr>';
+        } else {
+          rosterTbodyEl.innerHTML = filteredRoster.map(function (st) {
+            var stLabel = getAcademicStatus(st);
+            var prog = Math.max(0, Math.min(100, Number(st.progress) || 0));
+            return (
+              "<tr>" +
+                '<td><div class="fw-semibold">' + S.esc(st.name) + '</div><div class="text-body-secondary small mono">' + S.esc(st.code || "") + "</div></td>" +
+                '<td class="text-nowrap"><span class="mono">' + S.esc(st.unit || "—") + "</span></td>" +
+                '<td style="min-width:140px;"><div class="d-flex align-items-center gap-2"><div class="progress flex-grow-1" style="height:6px;"><div class="progress-bar" style="width:' + prog + '%"></div></div><span class="small mono">' + prog + "%</span></div></td>" +
+                '<td class="fw-semibold mono">' + (st.gpa ? Number(st.gpa).toFixed(1) : "—") + "</td>" +
+                "<td>" + renderAcademicBadge(stLabel) + "</td>" +
+                '<td class="text-end text-nowrap"><a class="btn btn-sm btn-outline-secondary" href="' + S.esc(st.actionHref || "teacher-grading.html") + '">' + S.esc(st.actionLabel || "Chi tiết") + "</a></td>" +
+              "</tr>"
+            );
+          }).join("");
+        }
+      }
+
     }
 
     if (classTabsEl) {
@@ -339,6 +513,20 @@
     if (queueSearchEl) {
       queueSearchEl.addEventListener("input", function () {
         searchQuery = queueSearchEl.value.trim();
+        render();
+      });
+    }
+
+    if (rosterSearchEl) {
+      rosterSearchEl.addEventListener("input", function () {
+        rosterSearch = rosterSearchEl.value.trim();
+        render();
+      });
+    }
+
+    if (rosterStatusEl) {
+      rosterStatusEl.addEventListener("change", function () {
+        rosterStatus = rosterStatusEl.value || "all";
         render();
       });
     }
