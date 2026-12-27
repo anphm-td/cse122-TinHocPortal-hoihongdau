@@ -6823,58 +6823,26 @@
     function confirmCurrentQuestion() {
       if (confirmedQuestions[currentIdx]) return;
       var pendPick = pendingAnswers[currentIdx];
-      var pendConf = pendingConfidences[currentIdx];
-      if (!pendPick || !pendConf) return;
+      if (!pendPick) return;
       confirmedQuestions[currentIdx] = true;
       answers[currentIdx] = pendPick;
-      confidences[currentIdx] = pendConf;
+      confidences[currentIdx] = pendingConfidences[currentIdx] || 3;
       maybeRecordQuestionCalibration(currentIdx);
       renderQuestion();
     }
 
     function renderCalibrationBar() {
-      if (!calWrap || !questions[currentIdx]) return;
+      if (!questions[currentIdx]) return;
       var isConfirmed = !!confirmedQuestions[currentIdx];
-      var conf = isConfirmed ? confidences[currentIdx] : (pendingConfidences[currentIdx] || null);
-      var picked = isConfirmed ? answers[currentIdx] : (pendingAnswers[currentIdx] || null);
-      var q = questions[currentIdx];
-      var labels = ["", "Đoán", "Ít chắc", "Bình thường", "Khá chắc", "Rất chắc"];
-
-      var pillsHtml = [1, 2, 3, 4, 5].map(function (c) {
-        return (
-          '<button type="button" class="cal-pill' + (conf === c ? " is-selected" : "") + '" data-quiz-conf="' + c + '"' + (isConfirmed ? " disabled" : "") + ">" +
-            "<strong>" + c + "</strong>" +
-            "<span>" + labels[c] + "</span>" +
-          "</button>"
-        );
-      }).join("");
-
-      var statusHtml = "";
-      if (isConfirmed && picked && conf && window.THPDeepCS) {
-        var calState = window.THPDeepCS.classifyCalibration(conf, picked === q.correct);
-        var stateText = calState === "illusion-of-competence"
-          ? "Câu sai khi tự tin cao (" + conf + "/5) — Đã tự động lưu vào Nhật ký ôn tập."
-          : calState === "calibrated-mastery"
-            ? "Tự tin cao và trả lời chính xác."
-            : calState === "fragile-competence"
-              ? "Trả lời đúng nhưng còn phân vân — đọc thêm giải thích để nắm chắc."
-              : "Đã ghi nhận phần kiến thức cần ôn thêm — xem giải thích bên dưới.";
-        statusHtml = '<div class="cal-result cal-result--' + calState + '"><p style="font-size:var(--fs-xs);">' + esc(stateText) + "</p></div>";
+      if (calWrap) {
+        calWrap.innerHTML = "";
+        calWrap.hidden = true;
       }
-
-      calWrap.innerHTML =
-        '<div class="calibration-bar__head">' +
-          '<span class="calibration-bar__label">' + (isConfirmed ? "Mức độ tự tin đã khóa:" : "Chọn mức độ tự tin trước khi xác nhận (bắt buộc):") + "</span>" +
-          '<span class="mono text-muted">' + (conf ? ("Đã chọn: " + conf + "/5") : "Chưa chọn") + "</span>" +
-        "</div>" +
-        '<div class="cal-scale">' + pillsHtml + "</div>" +
-        statusHtml;
-
       if (confirmBar) {
         if (isConfirmed) {
           confirmBar.innerHTML = "";
         } else {
-          var canConfirm = !!(pendingAnswers[currentIdx] && pendingConfidences[currentIdx]);
+          var canConfirm = !!pendingAnswers[currentIdx];
           confirmBar.innerHTML =
             '<button type="button" class="btn btn--primary btn--sm" data-quiz-confirm="1"' + (!canConfirm ? " disabled" : "") + ">Xác nhận câu trả lời</button>";
         }
