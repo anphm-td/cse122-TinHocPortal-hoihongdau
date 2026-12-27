@@ -1567,11 +1567,26 @@ body[data-role="teacher"] .main-area { background: #06182b; }
 .plist-card {
   background: var(--c-panel); border: 1px solid var(--c-border); border-radius: var(--r-control);
   padding: var(--sp-4); display: flex; flex-direction: column; gap: var(--sp-2);
+  min-width: 0; overflow: hidden;
 }
 .plist-card--selected { background: var(--tint-sky); border-color: var(--c-primary); }
-.plist-card__badges { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; }
-.plist-card__title { margin: 0; font-size: var(--fs-base); font-weight: 600; }
-.plist-card__meta { margin: 0; font-size: var(--fs-xs); color: var(--c-text-muted); }
+.plist-card__badges {
+  display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap;
+  min-width: 0; max-width: 100%;
+}
+.plist-card__badges .badge,
+.bs .plist-card__badges .badge {
+  white-space: normal;
+  text-align: left;
+  justify-content: flex-start;
+  flex-shrink: 1;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+.plist-card__title { margin: 0; font-size: var(--fs-base); font-weight: 600; overflow-wrap: anywhere; }
+.plist-card__meta { margin: 0; font-size: var(--fs-xs); color: var(--c-text-muted); overflow-wrap: anywhere; }
 
 .editor-card { background: var(--c-panel); border-radius: var(--r-card); padding: var(--sp-6); display: flex; flex-direction: column; gap: var(--sp-5); }
 .editor-card__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-4); }
@@ -11680,12 +11695,15 @@ body.cr-drawer-collapsed .cr-drawer {
   color: var(--c-text-muted);
 }
 .mermaid-card__canvas {
-  padding: 14px;
+  padding: 16px;
   overflow-x: auto;
-  display: flex;
-  justify-content: center;
+  display: block;
+  text-align: center;
 }
 .mermaid-card__canvas svg {
+  display: block;
+  margin: 0 auto;
+  width: 100%;
   max-width: 100%;
   height: auto;
 }

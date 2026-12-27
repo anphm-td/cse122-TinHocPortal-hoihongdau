@@ -344,7 +344,15 @@
             canvas.innerHTML = svg;
             var svgEl = canvas.querySelector("svg");
             if (svgEl) {
-              svgEl.style.maxWidth = "100%";
+              var vb = (svgEl.getAttribute("viewBox") || "").trim().split(/[\s,]+/);
+              var vbW = vb.length === 4 ? parseFloat(vb[2]) : 0;
+              svgEl.removeAttribute("width");
+              svgEl.removeAttribute("height");
+              svgEl.setAttribute("preserveAspectRatio", "xMidYMid meet");
+              svgEl.style.display = "block";
+              svgEl.style.margin = "0 auto";
+              svgEl.style.width = "100%";
+              svgEl.style.maxWidth = vbW > 0 ? Math.min(vbW, 960) + "px" : "100%";
               svgEl.style.height = "auto";
             }
           }
