@@ -87,7 +87,7 @@
         var active = state.chapter === c.id;
         return (
           '<button type="button" class="btn btn-sm ' + (active ? "btn-primary" : "btn-outline-secondary") + '" data-qr-ch="' + S.esc(c.id) + '">' +
-            S.esc(c.label) + ' <span class="badge ' + (active ? "text-bg-light text-dark" : "text-bg-secondary") + ' ms-1">' + count + "</span>" +
+            S.esc(c.label) + " (" + count + ")" +
           "</button>"
         );
       }).join("");
@@ -123,7 +123,7 @@
             '<div class="card h-100">' +
               '<div class="card-body d-flex flex-column gap-2">' +
                 '<div class="d-flex justify-content-between align-items-center gap-2">' +
-                  '<span class="badge text-bg-secondary">' + S.esc(chapterShortName(q.chapter).split("•")[0].trim()) + " • Câu " + (idx + 1) + "</span>" +
+                  '<span class="badge badge--neutral">' + S.esc(chapterShortName(q.chapter).split("•")[0].trim()) + " • Câu " + (idx + 1) + "</span>" +
                   '<button type="button" class="btn btn-outline-primary btn-sm" data-qr-toggle="' + S.esc(q.id) + '">Xem đáp án</button>' +
                 "</div>" +
                 '<div class="fw-semibold">' + S.esc(q.question) + "</div>" +
@@ -157,7 +157,7 @@
       if (qHostEl) {
         qHostEl.innerHTML =
           '<div class="text-center py-4 d-flex flex-column align-items-center gap-2">' +
-            '<span class="badge text-bg-primary px-3 py-2">HOÀN THÀNH PHIÊN ÔN NHANH 60 GIÂY</span>' +
+            '<span class="badge badge--info">HOÀN THÀNH PHIÊN ÔN NHANH 60 GIÂY</span>' +
             '<h3 class="h4 fw-bold mb-0">Kết quả: ' + state.correctCount + " / " + state.answeredCount + " câu đúng (" + pct + "%)</h3>" +
             '<p class="text-body-secondary mb-2">Phạm vi: ' + S.esc(chapterShortName(state.chapter)) + "</p>" +
             '<div class="d-flex gap-2">' +
