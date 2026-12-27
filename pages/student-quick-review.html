@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ôn nhanh 60 giây • TinHocPortal</title>
+  <link rel="icon" href="../assets/brand/favicons/favicon.ico" sizes="any">
+  <link rel="icon" href="../assets/brand/favicons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/brand/favicons/apple-touch-icon.png">
+  <link rel="manifest" href="../assets/brand/favicons/site.webmanifest">
+  <meta name="theme-color" content="#0B6E99">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css?v=20261213-roboto">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../vendor/bootstrap/5.3.9/bootstrap.scoped.min.css">
+  <link rel="stylesheet" href="../css/bs-bridge.css?v=20261213-brand">
+  <script src="../js/theme.js"></script>
+  <script src="../vendor/bootstrap/5.3.9/bootstrap.bundle.min.js" defer></script>
+  <script src="../js/icons.js" defer></script>
+  <script src="../js/store.js?v=20261215b" defer></script>
+  <script src="../js/auth.js?v=20261215b" defer></script>
+  <script src="../js/app-student.js?v=20261215b" defer></script>
+  <script src="../js/quick-review.js?v=20261227" defer></script>
+  <script src="../js/app-portal.js" defer></script>
+</head>
+<body data-role="student">
+  <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
+<div class="app-shell">
+  <aside class="sidebar">
+    <nav class="sidebar__nav" aria-label="Điều hướng sinh viên">
+      <a class="nav-item" href="student-dashboard.html"><span class="nav-item__dot"></span><span class="nav-item__label">Tổng quan</span></a>
+      <a class="nav-item" href="student-lesson-view.html#state-chapter-list"><span class="nav-item__dot"></span><span class="nav-item__label">Bài giảng</span></a>
+      <a class="nav-item" href="student-my-assignments.html"><span class="nav-item__dot"></span><span class="nav-item__label">Bài tập</span></a>
+      <a class="nav-item" href="student-quiz-list.html"><span class="nav-item__dot"></span><span class="nav-item__label">Kiểm tra</span></a>
+      <a class="nav-item nav-item--active" href="student-quick-review.html" aria-current="page"><span class="nav-item__dot"></span><span class="nav-item__label">Ôn nhanh 60s</span></a>
+      <a class="nav-item" href="student-learning-results.html"><span class="nav-item__dot"></span><span class="nav-item__label">Kết quả</span></a>
+    </nav>
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar">
+      <div class="topbar__brand">
+        <a class="logo logo--sm" href="../index.html">
+          <img class="logo__img logo__img--dark" src="../assets/brand/logos/logo-horizontal-dark-mode-sm.png" alt="TinHocPortal" height="36">
+          <img class="logo__img logo__img--light" src="../assets/brand/logos/logo-horizontal-light-mode-sm.png" alt="TinHocPortal" height="36">
+        </a>
+      </div>
+      <div class="topbar__context">
+        <span class="topbar__course">CSE122 • Tin học đại cương</span>
+      </div>
+      <div class="topbar__account">
+        <a class="topbar__user" href="#account-menu" aria-haspopup="true">
+          <span class="avatar">A</span>
+          <span class="topbar__name">Nguyễn Minh An</span>
+          <span class="topbar__chevron" aria-hidden="true">▼</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="main" class="page-content bs" tabindex="-1">
+      <div class="d-flex flex-column gap-4">
+        <section class="card">
+          <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+              <p class="page-head__eyebrow mb-1">LUYỆN PHẢN XẠ • ĐỒNG BỘ NGÂN HÀNG ĐỀ</p>
+              <h1 class="h3 fw-bold mb-1">Lịch ôn nhanh 60 giây theo chương</h1>
+              <p class="text-body-secondary mb-0">Chọn chương để ôn tập nhanh trong 60 giây hoặc lật thẻ kiến thức. Câu hỏi tự động cập nhật khi giảng viên chỉnh sửa Ngân hàng đề.</p>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <span id="qr-sync-badge" class="badge text-bg-info">0 câu hỏi</span>
+              <button type="button" id="qr-btn-start" class="btn btn-primary">Bắt đầu 60 giây</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Thanh chọn chương -->
+        <section class="card" aria-label="Chọn chương ôn tập">
+          <div class="card-body">
+            <div id="qr-chapter-tabs" class="d-flex flex-wrap gap-2" role="tablist"></div>
+          </div>
+        </section>
+
+        <!-- Khu vực thi đấu 60 giây -->
+        <section id="qr-sprint-card" class="card" hidden aria-label="Phiên ôn nhanh 60 giây">
+          <div class="card-body d-flex flex-column gap-3">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pb-2 border-bottom">
+              <div class="d-flex align-items-center gap-2">
+                <span id="qr-timer-badge" class="badge text-bg-warning fs-6 mono">60s</span>
+                <span id="qr-progress-text" class="text-body-secondary small">Câu 1 / 10</span>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <span id="qr-score-badge" class="badge text-bg-success">Đúng: 0</span>
+                <button type="button" id="qr-btn-stop" class="btn btn-outline-secondary btn-sm">Dừng phiên</button>
+              </div>
+            </div>
+
+            <div class="progress" style="height: 6px;">
+              <div id="qr-timer-bar" class="progress-bar" role="progressbar" style="width: 100%"></div>
+            </div>
+
+            <div id="qr-question-host"></div>
+          </div>
+        </section>
+
+        <!-- Danh sách thẻ ôn tập theo chương -->
+        <section class="card" aria-label="Kho câu hỏi ôn nhanh theo chương">
+          <div class="card-body">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <div>
+                <h2 id="qr-list-title" class="h5 fw-bold mb-0">Câu hỏi ôn tập</h2>
+                <p id="qr-list-sub" class="text-body-secondary small mb-0">Bấm "Xem đáp án" trên từng thẻ để tự kiểm tra kiến thức.</p>
+              </div>
+              <input type="search" id="qr-search" class="form-control form-control-sm" style="width: 240px;" placeholder="Tìm nhanh câu hỏi...">
+            </div>
+            <div id="qr-cards-list" class="row g-3"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Menu tài khoản -->
+<div id="account-menu" class="overlay overlay--menu">
+  <a class="overlay__backdrop" href="#" aria-label="Đóng menu tài khoản"></a>
+  <div class="account-menu" role="dialog" aria-label="Menu tài khoản Nguyễn Minh An">
+    <div class="account-menu__head">
+      <div>
+        <p class="account-menu__name">Nguyễn Minh An</p>
+        <p class="account-menu__meta">Sinh viên • CSE122.01</p>
+        <p class="account-menu__meta">minhan@example.com</p>
+      </div>
+      <a class="account-menu__close" href="#" aria-label="Đóng menu tài khoản">×</a>
+    </div>
+    <div class="account-menu__sep" role="separator"></div>
+    <a class="account-menu__item" href="profile.html">Hồ sơ cá nhân</a>
+    <a class="account-menu__item" href="settings.html">Cài đặt trải nghiệm</a>
+    <a class="account-menu__item" href="student-account.html">Trợ giúp</a>
+    <div class="account-menu__sep" role="separator"></div>
+    <a class="account-menu__item account-menu__item--danger" href="#logout-confirm">Đăng xuất</a>
+  </div>
+</div>
+
+<!-- Xác nhận đăng xuất -->
+<div id="logout-confirm" class="overlay">
+  <a class="overlay__backdrop" href="#" aria-label="Đóng hộp thoại"></a>
+  <div class="modal modal--logout" role="dialog" aria-modal="true" aria-labelledby="logout-title">
+    <div class="modal__head">
+      <h2 id="logout-title" class="modal__title">Đăng xuất khỏi tài khoản?</h2>
+      <p class="modal__name">Nguyễn Minh An • Sinh viên</p>
+      <p class="modal__text">Hãy lưu bài đang làm trước khi đăng xuất.</p>
+    </div>
+    <div class="modal__actions modal__actions--column">
+      <a class="btn btn--primary w-full" href="login.html">Đăng xuất</a>
+      <a class="btn btn--secondary w-full" href="#">Ở lại</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>
