@@ -15,6 +15,48 @@
     { id: "ch5", label: "Chương 5 • Tư duy thuật toán" }
   ];
 
+  var SRS_KEY = "thp_quick_review_srs_v1";
+  var SRS_INTERVALS_MS = [
+    10 * 60 * 1000,          // Chưa nhớ: 10 phút
+    24 * 60 * 60 * 1000,     // Nhớ lần 1: 1 ngày
+    3 * 24 * 60 * 60 * 1000, // Nhớ lần 2: 3 ngày
+    7 * 24 * 60 * 60 * 1000, // Nhớ lần 3: 7 ngày
+    14 * 24 * 60 * 60 * 1000 // Nhớ lần 4+: 14 ngày
+  ];
+
+  function loadSrsMap() {
+    try {
+      var raw = localStorage.getItem(SRS_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveSrsMap(map) {
+    try {
+      localStorage.setItem(SRS_KEY, JSON.stringify(map || {}));
+    } catch (e) {}
+  }
+
+  function formatRelativeDue(nextReviewAt) {
+    if (!nextReviewAt) return { text: "Chưa ôn • Cần ôn ngay", isDue: true, cls: "badge--warning" };
+    var diff = nextReviewAt - Date.now();
+    if (diff <= 0) return { text: "Đến hạn ôn ngay", isDue: true, cls: "badge--warning" };
+    var mins = Math.round(diff / 60000);
+    if (mins < 60) return { text: "Ôn lại sau " + Math.max(1, mins) + " phút", isDue: false, cls: "badge--info" };
+    var hours = Math.round(mins / 60);
+    if (hours < 24) return { text: "Ôn lại sau " + hours + " giờ", isDue: false, cls: "badge--info" };
+    var days = Math.round(hours / 24);
+    return { text: "Ôn lại sau " + days + " ngày", isDue: false, cls: "badge--success" };
+  }
+
+  function formatDateTimeVi(ts) {
+    var d = new Date(ts);
+    var pad = function (n) { return n < 10 ? "0" + n : String(n); };
+    return pad(d.getDate()) + "/" + pad(d.getMonth() + 1) + "/" + d.getFullYear() + " lúc " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+  }
+
   function shuffle(arr) {
     var copy = arr.slice();
     for (var i = copy.length - 1; i > 0; i--) {
@@ -46,9 +88,15 @@
     var listTitleEl = document.getElementById("qr-list-title");
     var listSubEl = document.getElementById("qr-list-sub");
     var searchEl = document.getElementById("qr-search");
+    var dueBadgeEl = document.getElementById("qr-due-badge");
+    var nextReviewTextEl = document.getElementById("qr-next-review-text");
+    var btnDueEl = document.getElementById("qr-btn-due");
+
+    var srsMap = loadSrsMap();
 
     var state = {
       chapter: "all",
+      onlyDue: false,
       search: "",
       running: false,
       timeLeft: 60,
@@ -59,6 +107,56 @@
       reviewedCount: 0,
       flipped: false
     };
+
+    function isQuestionDue(qid) {
+      var rec = srsMap[qid];
+      return !rec || !rec.nextReviewAt || rec.nextReviewAt <= Date.now();
+    }
+
+    function recordReview(qid, remembered) {
+      var prev = srsMap[qid] || { level: 0 };
+      var nextLevel = remembered ? Math.min(prev.level + 1, SRS_INTERVALS_MS.length - 1) : 0;
+      var intervalMs = SRS_INTERVALS_MS[nextLevel];
+      var nextAt = Date.now() + intervalMs;
+      srsMap[qid] = {
+        level: nextLevel,
+        lastReviewedAt: Date.now(),
+        nextReviewAt: nextAt
+      };
+      saveSrsMap(srsMap);
+      return nextAt;
+    }
+
+    function renderReminderBar() {
+      var scoped = getScopedQuestions();
+      var dueList = scoped.filter(function (q) { return isQuestionDue(q.id); });
+      var upcoming = scoped
+        .map(function (q) { return srsMap[q.id] && srsMap[q.id].nextReviewAt; })
+        .filter(function (ts) { return ts && ts > Date.now(); })
+        .sort(function (a, b) { return a - b; });
+
+      if (dueBadgeEl) {
+        dueBadgeEl.textContent = dueList.length > 0
+          ? dueList.length + " thẻ cần ôn ngay"
+          : "Đã hoàn thành lịch ôn hiện tại";
+        dueBadgeEl.className = "badge " + (dueList.length > 0 ? "badge--warning" : "badge--success");
+      }
+      if (nextReviewTextEl) {
+        if (dueList.length > 0) {
+          nextReviewTextEl.textContent = "Nên ôn ngay hôm nay để không quên kiến thức.";
+        } else if (upcoming.length > 0) {
+          nextReviewTextEl.textContent = "Lần ôn tiếp theo được hẹn vào " + formatDateTimeVi(upcoming[0]) + ".";
+        } else {
+          nextReviewTextEl.textContent = "Chưa có thẻ nào trong phạm vi đang chọn.";
+        }
+      }
+      if (btnDueEl) {
+        btnDueEl.disabled = dueList.length === 0;
+        btnDueEl.textContent = state.onlyDue
+          ? "Đang lọc thẻ đến hạn (" + dueList.length + ")"
+          : "Ôn ngay " + dueList.length + " thẻ đến hạn";
+      }
+    }
 
     function getAllQuestions() {
       var list = S.load("questions");
@@ -118,12 +216,16 @@
       cardsEl.innerHTML = filtered.map(function (q, idx) {
         var opts = q.options || {};
         var correctKey = q.correct || "A";
+        var dueInfo = formatRelativeDue(srsMap[q.id] && srsMap[q.id].nextReviewAt);
         return (
           '<div class="col-12 col-md-6">' +
             '<div class="card h-100">' +
               '<div class="card-body d-flex flex-column gap-2">' +
-                '<div class="d-flex justify-content-between align-items-center gap-2">' +
-                  '<span class="badge badge--neutral">' + S.esc(chapterShortName(q.chapter).split("•")[0].trim()) + " • Câu " + (idx + 1) + "</span>" +
+                '<div class="d-flex flex-wrap justify-content-between align-items-center gap-2">' +
+                  '<div class="d-flex flex-wrap align-items-center gap-1">' +
+                    '<span class="badge badge--neutral">' + S.esc(chapterShortName(q.chapter).split("•")[0].trim()) + " • Câu " + (idx + 1) + "</span>" +
+                    '<span class="badge ' + dueInfo.cls + '">' + S.esc(dueInfo.text) + "</span>" +
+                  "</div>" +
                   '<button type="button" class="btn btn-outline-primary btn-sm" data-qr-toggle="' + S.esc(q.id) + '">Xem đáp án</button>' +
                 "</div>" +
                 '<div class="fw-semibold">' + S.esc(q.question) + "</div>" +
@@ -185,6 +287,7 @@
       var q = state.queue[state.index];
       var opts = q.options || {};
       var correctKey = q.correct || "A";
+      var dueInfo = formatRelativeDue(srsMap[q.id] && srsMap[q.id].nextReviewAt);
       state.flipped = false;
 
       if (progressTextEl) {
@@ -199,9 +302,12 @@
           '<div class="qr-fc-stage">' +
             '<div id="qr-fc-card" class="qr-fc-card" role="button" tabindex="0" aria-label="Bấm để lật thẻ Flashcard">' +
               '<div class="qr-fc-face qr-fc-face--front">' +
-                '<div class="d-flex justify-content-between align-items-center">' +
+                '<div class="d-flex flex-wrap justify-content-between align-items-center gap-2">' +
                   '<span class="badge badge--neutral">Mặt trước • Câu hỏi</span>' +
-                  '<span class="badge badge--info">' + S.esc(chapterShortName(q.chapter).split("•")[0].trim()) + "</span>" +
+                  '<div class="d-flex align-items-center gap-1">' +
+                    '<span class="badge ' + dueInfo.cls + '">' + S.esc(dueInfo.text) + "</span>" +
+                    '<span class="badge badge--info">' + S.esc(chapterShortName(q.chapter).split("•")[0].trim()) + "</span>" +
+                  "</div>" +
                 "</div>" +
                 '<div class="d-flex flex-column gap-2 my-auto">' +
                   '<h3 class="h5 fw-bold mb-1">' + S.esc(q.question) + "</h3>" +
@@ -237,13 +343,16 @@
 
     function loadDeck(startTimer) {
       var scoped = getScopedQuestions();
+      var deckSource = state.onlyDue
+        ? scoped.filter(function (q) { return isQuestionDue(q.id); })
+        : scoped;
       if (state.timerId) {
         clearInterval(state.timerId);
         state.timerId = null;
       }
       state.running = !!startTimer;
       state.timeLeft = 60;
-      state.queue = startTimer ? shuffle(scoped) : scoped.slice();
+      state.queue = startTimer ? shuffle(deckSource) : deckSource.slice();
       state.index = 0;
       state.knownCount = 0;
       state.reviewedCount = 0;
@@ -252,9 +361,10 @@
       if (timerBadgeEl) timerBadgeEl.textContent = "60s";
       if (timerBarEl) timerBarEl.style.width = "100%";
 
+      renderReminderBar();
       renderFlashcard();
 
-      if (startTimer && scoped.length) {
+      if (startTimer && deckSource.length) {
         state.timerId = setInterval(function () {
           state.timeLeft -= 1;
           if (timerBadgeEl) timerBadgeEl.textContent = Math.max(0, state.timeLeft) + "s";
@@ -303,6 +413,13 @@
 
     if (btnStartEl) btnStartEl.addEventListener("click", startSprint);
     if (btnStopEl) btnStopEl.addEventListener("click", function () { stopSprint(false); });
+    if (btnDueEl) {
+      btnDueEl.addEventListener("click", function () {
+        state.onlyDue = !state.onlyDue;
+        loadDeck(false);
+        renderCardsList();
+      });
+    }
 
     if (qHostEl) {
       qHostEl.addEventListener("click", function (e) {
@@ -335,18 +452,30 @@
           return;
         }
         if (e.target.closest("[data-qr-known]")) {
+          var curKnown = state.queue[state.index];
+          if (curKnown) {
+            var nextAtKnown = recordReview(curKnown.id, true);
+            S.toast("Đã lên lịch ôn lại", "Thẻ này sẽ được nhắc ôn lại vào " + formatDateTimeVi(nextAtKnown), "success");
+          }
           state.reviewedCount += 1;
           state.knownCount += 1;
           state.index += 1;
+          renderReminderBar();
+          renderCardsList();
           renderFlashcard();
           return;
         }
         if (e.target.closest("[data-qr-again]")) {
-          state.reviewedCount += 1;
-          if (state.queue[state.index]) {
-            state.queue.push(state.queue[state.index]);
+          var curAgain = state.queue[state.index];
+          if (curAgain) {
+            recordReview(curAgain.id, false);
+            S.toast("Đã hẹn ôn lại sau 10 phút", "Thẻ đã được đẩy về cuối hàng đợi để ôn lại ngay.", "warning");
+            state.queue.push(curAgain);
           }
+          state.reviewedCount += 1;
           state.index += 1;
+          renderReminderBar();
+          renderCardsList();
           renderFlashcard();
           return;
         }
