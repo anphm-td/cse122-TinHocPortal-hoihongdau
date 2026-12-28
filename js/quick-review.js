@@ -674,7 +674,6 @@
             '<h2 class="sdash-sec-title mb-0">Flashcard đang giảm % trí nhớ</h2>' +
             '<span class="badge badge--warning">' + decaying.length + " thẻ</span>" +
           "</div>" +
-          '<a class="btn btn-primary btn-sm" href="student-quick-review.html?due=1">Ôn nhanh 60s</a>' +
         "</div>" +
         '<div class="card">' +
           '<div class="card-body d-flex flex-column gap-3">' +
