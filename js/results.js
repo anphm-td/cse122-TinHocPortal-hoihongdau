@@ -1825,10 +1825,18 @@
       var scoreVal = document.getElementById("subres-score-value");
       var scoreLbl = document.getElementById("subres-score-label");
 
+      var hasSplit = activeSub && (activeSub.scoringModel === "50-50" || (activeSub.sandboxScore !== null && activeSub.sandboxScore !== undefined));
+      var sbScore5 = hasSplit ? Number(activeSub.sandboxScore || 0) : (stepsTotal ? Math.round((stepsDone / stepsTotal) * 50) / 10 : 0);
+      var fScore5 = (activeSub && activeSub.fileScore !== null && activeSub.fileScore !== undefined) ? Number(activeSub.fileScore) : null;
+
       if (status === "graded") {
         if (statusBadge) { statusBadge.className = "badge badge--success"; statusBadge.textContent = "ĐÃ CHẤM"; }
         if (heroTitle) heroTitle.textContent = "Bài làm đã được chấm";
-        if (heroSub) heroSub.textContent = "Giảng viên " + grader + " đã chấm" + (activeSub.gradedAt ? (" lúc " + activeSub.gradedAt) : "") + ".";
+        if (heroSub) {
+          heroSub.textContent = hasSplit && fScore5 !== null
+            ? ("Hệ số 50/50: Sandbox " + sbScore5.toFixed(1) + "/5.0đ + Tệp bài nộp " + fScore5.toFixed(1) + "/5.0đ • GV " + grader + (activeSub.gradedAt ? (" lúc " + activeSub.gradedAt) : "") + ".")
+            : ("Giảng viên " + grader + " đã chấm" + (activeSub.gradedAt ? (" lúc " + activeSub.gradedAt) : "") + ".");
+        }
         if (scoreVal) scoreVal.textContent = scoreStr ? (scoreStr + "/10") : "—";
         if (scoreLbl) scoreLbl.textContent = scoreStr ? (Number(activeSub.score) >= 5 ? "Đạt yêu cầu" : "Cần cải thiện") : "Đã chấm";
       } else if (status === "rejected") {
@@ -1840,9 +1848,9 @@
       } else if (status === "waiting" || status === "resubmitted") {
         if (statusBadge) { statusBadge.className = "badge badge--warning"; statusBadge.textContent = status === "resubmitted" ? "ĐÃ NỘP LẠI • CHỜ CHẤM" : "CHỜ CHẤM"; }
         if (heroTitle) heroTitle.textContent = "Bài làm đang chờ giảng viên chấm";
-        if (heroSub) heroSub.textContent = "Đã nộp lúc " + submittedAt + " (" + stepsDone + "/" + stepsTotal + " bước). Giảng viên sẽ phản hồi trong 48 giờ.";
-        if (scoreVal) scoreVal.textContent = "—";
-        if (scoreLbl) scoreLbl.textContent = "Chờ chấm điểm";
+        if (heroSub) heroSub.textContent = "Đã nộp lúc " + submittedAt + " • Sandbox (50%): " + sbScore5.toFixed(1) + "/5.0đ + Tệp bài nộp (50%): chờ GV chấm.";
+        if (scoreVal) scoreVal.textContent = sbScore5.toFixed(1) + "+?";
+        if (scoreLbl) scoreLbl.textContent = "Chờ chấm tệp (50%)";
       } else {
         if (statusBadge) { statusBadge.className = "badge badge--neutral"; statusBadge.textContent = "CHƯA NỘP"; }
         if (heroTitle) heroTitle.textContent = "Chưa có bài nộp nào được ghi nhận";
@@ -1957,7 +1965,9 @@
             "Mã bài nộp: " + subId,
             "Bài thực hành: " + displayCode + " (" + displaySoftware + ")",
             "Đã nộp: " + submittedAt,
-            stepsDone + "/" + stepsTotal + " bước đã gửi • " + scoreNote
+            "Thực hành Sandbox (50%): " + sbScore5.toFixed(1) + "/5.0đ (" + stepsDone + "/" + stepsTotal + " mốc)",
+            "Tệp bài nộp (50%): " + (status === "graded" && fScore5 !== null ? (fScore5.toFixed(1) + "/5.0đ") : "Chờ giảng viên chấm"),
+            scoreNote
           ];
           if (attachInfo.name) {
             lines.push("Tệp đính kèm: " + attachInfo.name + (attachInfo.sizeText ? (" (" + attachInfo.sizeText + ")") : ""));

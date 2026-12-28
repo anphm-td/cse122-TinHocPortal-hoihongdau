@@ -143,11 +143,6 @@
               </section>
 
               <section id="practice-sandbox-mount" class="practice-sandbox-mount" aria-label="Không gian thực hành tương tác"></section>
-
-              <div id="practice-done-alert" class="alert alert--success" hidden>
-                <p class="alert__title">Các bước đã hoàn thành</p>
-                <p class="alert__text">Chọn Kiểm tra &amp; nộp bài để xem lại trước khi gửi.</p>
-              </div>
             </div>
 
             <aside class="practice-panel" aria-label="Nộp bài thực hành">
@@ -159,12 +154,30 @@
                 <div id="practice-samples-list" class="practice-samples-list"></div>
               </section>
 
-              <section id="practice-upload-box" class="practice-upload-box" aria-label="Đính kèm tệp bài làm tùy chọn">
-                <p class="practice-box__title">Đính kèm tệp bài làm <span class="text-muted">(tùy chọn)</span></p>
-                <p class="practice-box__desc">Chấp nhận tệp <code>.docx</code>, <code>.xlsx</code>, <code>.pptx</code>, <code>.pdf</code>, <code>.zip</code>.</p>
+              <section id="practice-upload-box" class="practice-upload-box" aria-label="Đính kèm tệp bài làm">
+                <p class="practice-box__title">Đính kèm tệp bài làm <span class="badge badge--info" style="font-size:11px;">50% điểm</span></p>
+                <p class="practice-box__desc">Bắt buộc đính kèm tệp hoàn chỉnh (<code>.docx</code>, <code>.xlsx</code>, <code>.pptx</code>, <code>.pdf</code>, <code>.zip</code>) để giảng viên chấm 50% điểm bài nộp.</p>
                 <label class="btn btn--secondary btn--sm practice-upload-label" for="practice-file-input">Chọn tệp bài làm</label>
                 <input id="practice-file-input" class="sr-only" type="file" accept=".docx,.xlsx,.pptx,.pdf,.zip">
                 <p id="practice-file-name" class="practice-file-name text-secondary">Chưa chọn tệp đính kèm.</p>
+              </section>
+
+              <section id="practice-score-split" class="practice-samples-box" aria-label="Cách tính điểm hệ số 50/50">
+                <p class="practice-box__title">Cơ cấu điểm bài thực hành (50 / 50)</p>
+                <div style="display:flex;flex-direction:column;gap:6px;font-size:var(--fs-sm);">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span>Thực hành Sandbox (50%)</span>
+                    <strong id="practice-sb-score" class="mono">0.0 / 5.0đ</strong>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span>Bài nộp tệp thật (50%)</span>
+                    <strong id="practice-file-score-note" class="mono text-secondary">Chờ nộp tệp</strong>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;padding-top:6px;border-top:1px solid var(--c-border);">
+                    <span style="font-weight:600;">Tổng tối đa</span>
+                    <strong class="mono value--sky">10.0 điểm</strong>
+                  </div>
+                </div>
               </section>
 
               <div id="practice-saved-alert" class="alert alert--success">

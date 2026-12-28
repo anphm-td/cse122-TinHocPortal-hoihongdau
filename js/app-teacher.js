@@ -898,6 +898,11 @@
     var statusBadge = editor.querySelector(".editor-card__head .badge");
     var subMeta = editor.querySelector(".editor-card__sub");
     var scoreInput = document.getElementById("grade-score");
+    var sandboxScoreInput = document.getElementById("grade-sandbox-score");
+    var sandboxMetaEl = document.getElementById("grade-sandbox-meta");
+    var fileScoreInput = document.getElementById("grade-file-score");
+    var attachMetaEl = document.getElementById("grade-attachment-meta");
+    var totalBadgeEl = document.getElementById("grade-total-badge");
     var statusSelect = document.getElementById("grade-status");
     var feedbackInput = document.getElementById("grade-feedback");
     var rejectBtn = editor.querySelector(".editor-card__actions a.btn-danger, .editor-card__actions a.btn--danger");
@@ -927,15 +932,55 @@
       return { cls: "badge--warning", text: "Chờ chấm" };
     }
 
+    function computeSandboxScore5(sub) {
+      if (!sub) return 0;
+      if (sub.sandboxScore !== null && sub.sandboxScore !== undefined && !isNaN(Number(sub.sandboxScore))) {
+        return Math.max(0, Math.min(5, Math.round(Number(sub.sandboxScore) * 10) / 10));
+      }
+      var done = Number(sub.stepsDone || sub.doneSteps || 0);
+      var tot = Number(sub.stepsTotal || sub.totalSteps || 5) || 5;
+      return Math.max(0, Math.min(5, Math.round((done / tot) * 50) / 10));
+    }
+
+    function syncTotalPreview(sbScore5) {
+      var raw = fileScoreInput ? String(fileScoreInput.value || "").trim().replace(",", ".") : "";
+      var fNum = parseFloat(raw);
+      if (!isNaN(fNum) && fNum >= 0 && fNum <= 5) {
+        var total = Math.round((sbScore5 + fNum) * 10) / 10;
+        if (scoreInput) scoreInput.value = total.toFixed(1);
+        if (totalBadgeEl) totalBadgeEl.textContent = "Tổng: " + total.toFixed(1) + " / 10";
+      } else {
+        if (scoreInput) scoreInput.value = "";
+        if (totalBadgeEl) totalBadgeEl.textContent = "Sandbox: " + sbScore5.toFixed(1) + "/5.0 • Chờ chấm tệp";
+      }
+    }
+
     function loadDetail(sub) {
       if (!sub) return;
       selectedSubId = sub.id;
       var sm = statusMeta(sub.status);
+      var sbScore5 = computeSandboxScore5(sub);
+      var done = Number(sub.stepsDone || sub.doneSteps || 0);
+      var tot = Number(sub.stepsTotal || sub.totalSteps || 5) || 5;
       if (codeChip) codeChip.textContent = sub.id;
       if (stuHeading) stuHeading.textContent = sub.studentName;
       if (statusBadge) { statusBadge.textContent = sm.text; statusBadge.className = "badge " + sm.cls; }
       if (subMeta) subMeta.textContent = sub.practiceId + " • Nộp " + sub.submittedAt + " • " + (sub.classCode || "CSE122.01");
-      if (scoreInput) scoreInput.value = sub.score !== null && sub.score !== undefined ? String(sub.score) : "";
+      if (sandboxScoreInput) sandboxScoreInput.value = sbScore5.toFixed(1) + " / 5.0";
+      if (sandboxMetaEl) sandboxMetaEl.textContent = "Tự động từ " + done + "/" + tot + " mốc hoàn thành.";
+      if (attachMetaEl) {
+        attachMetaEl.textContent = sub.attachmentName ? ("Tệp: " + sub.attachmentName) : "Sinh viên chưa đính kèm tệp.";
+      }
+      if (fileScoreInput) {
+        if (sub.fileScore !== null && sub.fileScore !== undefined && !isNaN(Number(sub.fileScore))) {
+          fileScoreInput.value = Number(sub.fileScore).toFixed(1);
+        } else if (sub.score !== null && sub.score !== undefined && !isNaN(Number(sub.score))) {
+          fileScoreInput.value = Math.max(0, Math.min(5, Math.round((Number(sub.score) - sbScore5) * 10) / 10)).toFixed(1);
+        } else {
+          fileScoreInput.value = "";
+        }
+      }
+      syncTotalPreview(sbScore5);
       if (statusSelect) statusSelect.selectedIndex = sub.status === "rejected" ? 1 : 0;
       if (feedbackInput) feedbackInput.value = sub.feedback || "";
     }
@@ -1007,14 +1052,21 @@
         return;
       }
 
-      var scoreNum = parseFloat(String(scoreInput ? scoreInput.value : "").replace(",", "."));
-      if (isNaN(scoreNum) || scoreNum < 0 || scoreNum > 10) {
-        S.toast("Điểm chưa hợp lệ", "Vui lòng nhập điểm số từ 0 đến 10.", "error");
+      var sbScore5 = computeSandboxScore5(subs[idx]);
+      var fScoreRaw = fileScoreInput ? String(fileScoreInput.value || "").replace(",", ".") : "";
+      var fileScoreNum = parseFloat(fScoreRaw);
+      if (isNaN(fileScoreNum) || fileScoreNum < 0 || fileScoreNum > 5) {
+        S.toast("Điểm tệp nộp chưa hợp lệ", "Vui lòng nhập điểm phần tệp bài nộp (50%) từ 0 đến 5.0.", "error");
         return;
       }
+      fileScoreNum = Math.round(fileScoreNum * 10) / 10;
+      var totalScore = Math.round((sbScore5 + fileScoreNum) * 10) / 10;
 
       subs[idx].status = "graded";
-      subs[idx].score = Math.round(scoreNum * 10) / 10;
+      subs[idx].scoringModel = "50-50";
+      subs[idx].sandboxScore = sbScore5;
+      subs[idx].fileScore = fileScoreNum;
+      subs[idx].score = totalScore;
       subs[idx].feedback = feedback || "Bài làm đạt yêu cầu.";
       subs[idx].gradedAt = S.nowDateTime();
       subs[idx].grader = graderName;
@@ -1029,10 +1081,10 @@
         });
       }
 
-      S.pushNotification("Đã có điểm " + subs[idx].practiceId + " (" + subs[idx].score + "/10)", "Giảng viên " + graderName + " đã chấm bài của bạn.", "student-submission-result.html");
-      S.pushActivity(graderName + " chấm " + subs[idx].studentName + " (" + subs[idx].practiceId + ": " + subs[idx].score + "/10)");
+      S.pushNotification("Đã có điểm " + subs[idx].practiceId + " (" + subs[idx].score + "/10)", "Sandbox " + sbScore5.toFixed(1) + "/5.0 + Tệp nộp " + fileScoreNum.toFixed(1) + "/5.0 • GV " + graderName, "student-submission-result.html");
+      S.pushActivity(graderName + " chấm " + subs[idx].studentName + " (" + subs[idx].practiceId + ": " + subs[idx].score + "/10 = " + sbScore5.toFixed(1) + "+" + fileScoreNum.toFixed(1) + ")");
       renderQueue();
-      S.toast("Đã lưu điểm " + subs[idx].score + "/10", "Điểm và nhận xét của " + subs[idx].studentName + " đã được đồng bộ.");
+      S.toast("Đã lưu tổng điểm " + subs[idx].score + "/10", "Sandbox " + sbScore5.toFixed(1) + "/5.0 + Tệp nộp " + fileScoreNum.toFixed(1) + "/5.0 đã đồng bộ.");
     }
 
     if (filterWrap) {
@@ -1051,6 +1103,14 @@
       selectedSubId = card.getAttribute("data-select-sub");
       renderQueue();
     });
+
+    if (fileScoreInput) {
+      fileScoreInput.addEventListener("input", function () {
+        var subs = S.load("submissions");
+        var cur = subs.find(function (s) { return s.id === selectedSubId; });
+        syncTotalPreview(computeSandboxScore5(cur));
+      });
+    }
 
     if (rejectBtn) rejectBtn.addEventListener("click", function (e) { e.preventDefault(); gradeCurrent(true); });
     if (saveBtn) saveBtn.addEventListener("click", function (e) { e.preventDefault(); gradeCurrent(false); });

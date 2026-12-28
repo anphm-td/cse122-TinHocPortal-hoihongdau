@@ -112,12 +112,30 @@
                   <p class="subm-step"><span class="subm-step__check" aria-hidden="true">✓</span> 5. Xem Preview Results rồi chọn Finish &amp; Merge.</p>
                 </div>
 
-                <div class="row g-3">
-                  <div class="col-12 col-md-6">
-                    <label class="form-label" for="grade-score">Điểm (0–10)</label>
-                    <input class="form-control" id="grade-score" name="grade-score" type="text" inputmode="decimal" value="9">
-                    <p class="form-text text-body-tertiary mt-1 mb-0">Điểm hợp lệ từ 0 đến 10.</p>
+                <div class="p-3 rounded-3 border bg-body-tertiary d-flex flex-column gap-2" id="grade-split-box">
+                  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <span class="fw-semibold small">Cơ cấu chấm điểm hệ số 50 / 50</span>
+                    <span id="grade-total-badge" class="badge badge-info mono">Tổng: — / 10</span>
                   </div>
+                  <div class="row g-3 align-items-end">
+                    <div class="col-12 col-md-4">
+                      <label class="form-label small mb-1" for="grade-sandbox-score">Thực hành Sandbox (50%)</label>
+                      <input class="form-control mono" id="grade-sandbox-score" type="text" readonly value="5.0 / 5.0">
+                      <p id="grade-sandbox-meta" class="form-text text-body-tertiary mt-1 mb-0">Tự động từ số mốc hoàn thành.</p>
+                    </div>
+                    <div class="col-12 col-md-4">
+                      <label class="form-label small mb-1" for="grade-file-score">Điểm tệp bài nộp (0–5.0)</label>
+                      <input class="form-control mono" id="grade-file-score" type="text" inputmode="decimal" placeholder="0.0 – 5.0">
+                      <p id="grade-attachment-meta" class="form-text text-body-tertiary mt-1 mb-0">Tệp đính kèm của sinh viên.</p>
+                    </div>
+                    <div class="col-12 col-md-4">
+                      <label class="form-label small mb-1" for="grade-score">Tổng điểm (0–10)</label>
+                      <input class="form-control mono fw-semibold" id="grade-score" name="grade-score" type="text" inputmode="decimal" readonly value="">
+                      <p class="form-text text-body-tertiary mt-1 mb-0">= Sandbox (50%) + Tệp nộp (50%).</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="row g-3">
                   <div class="col-12 col-md-6">
                     <label class="form-label" for="grade-status">Trạng thái</label>
                     <select class="form-select" id="grade-status" name="grade-status">

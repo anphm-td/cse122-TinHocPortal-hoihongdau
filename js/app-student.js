@@ -5349,6 +5349,16 @@
           onStateChange: function (summaryText) {
             sandboxSummary = String(summaryText || "");
             if (confirmList && practice) updateConfirmAndFailStates();
+          },
+          onResetSteps: function () {
+            if (!practice) return;
+            stepChecks = practice.steps.map(function () { return false; });
+            stepNotes = practice.steps.map(function () { return ""; });
+            focusedStepIdx = null;
+            sandboxSummary = "";
+            persistSteps();
+            renderProgressAndPanels();
+            S.toast("Đã làm mới toàn bộ bài thực hành", "Tiến độ Sandbox đã được đặt lại về 0/" + practice.steps.length + " mốc.", "info");
           }
         });
       } else {
@@ -5422,7 +5432,8 @@
       var total = practice.steps.length;
       var doneCount = stepChecks.filter(Boolean).length;
       var pct = total ? Math.round((doneCount / total) * 100) : 0;
-      var canSubmit = doneCount >= 1;
+      var canSubmit = doneCount >= 1 && !!attachedFile.name;
+      var sandboxScore5 = total ? Math.round((doneCount / total) * 50) / 10 : 0;
       var sizeStr = formatAttachmentSize(attachedFile.size);
 
       if (confirmEyebrow) {
@@ -5430,13 +5441,15 @@
       }
       if (confirmSub) {
         confirmSub.textContent = canSubmit
-          ? (practice.id + " • " + practice.title + " (" + practice.shortSoftware + ")")
-          : EMPTY_BLOCK_MSG + ".";
+          ? (practice.id + " • " + practice.title + " • Hệ số 50/50 (Sandbox " + sandboxScore5.toFixed(1) + "/5.0đ + Tệp nộp GV chấm /5.0đ)")
+          : (doneCount < 1 ? EMPTY_BLOCK_MSG + "." : "Vui lòng đính kèm tệp bài làm để tính 50% điểm bài nộp.");
       }
       if (confirmTitle) {
         confirmTitle.textContent = canSubmit
-          ? (doneCount + "/" + total + " bước đã hoàn thành (" + pct + "%)")
-          : ("Chưa có bước thực hành nào được xác nhận (0/" + total + " bước)");
+          ? ("Thực hành Sandbox: " + sandboxScore5.toFixed(1) + "/5.0đ (" + doneCount + "/" + total + " mốc) + Tệp nộp chờ GV chấm (/5.0đ)")
+          : (doneCount < 1
+              ? ("Chưa có bước thực hành nào được xác nhận (0/" + total + " bước)")
+              : "Chưa đính kèm tệp bài làm (bắt buộc 50% điểm)");
       }
       if (confirmList) {
         var lines = practice.steps.map(function (st, i) {
@@ -5486,17 +5499,27 @@
       var activeIdx = (focusedStepIdx !== null && focusedStepIdx >= 0 && focusedStepIdx < total)
         ? focusedStepIdx
         : (nextIdx === -1 ? total - 1 : nextIdx);
-      var canSubmit = doneCount >= 1;
+      var sandboxScore5 = total ? Math.round((doneCount / total) * 50) / 10 : 0;
+      var hasFile = !!attachedFile.name;
+      var canSubmit = doneCount >= 1 && hasFile;
 
       document.title = practice.id + " • " + practice.title + " • TinHocPortal";
 
-      if (eyebrow) eyebrow.textContent = practice.id + " • " + practice.shortSoftware + " • " + practice.estimatedMinutes + " phút";
+      if (eyebrow) eyebrow.textContent = practice.id + " • " + practice.shortSoftware + " • " + practice.estimatedMinutes + " phút • Hệ số 50/50";
       if (titleEl) titleEl.textContent = practice.title;
-      if (subEl) subEl.textContent = practice.chapter + " • " + practice.shortSoftware + " • " + doneCount + "/" + total + " bước đã kiểm chứng";
+      if (subEl) subEl.textContent = practice.chapter + " • Sandbox: " + sandboxScore5.toFixed(1) + "/5.0đ (" + doneCount + "/" + total + " mốc) + Tệp nộp: chờ chấm (/5.0đ)";
       if (briefLink) briefLink.setAttribute("href", "student-practice-detail.html?id=" + encodeURIComponent(practice.id));
-      if (progHead) progHead.textContent = "Đã hoàn thành " + doneCount + "/" + total + " bước";
+      if (progHead) progHead.textContent = "Thực hành Sandbox: " + doneCount + "/" + total + " mốc (" + sandboxScore5.toFixed(1) + "/5.0 điểm)";
       if (progVal) progVal.textContent = pct + "%";
       if (progFill) progFill.style.width = pct + "%";
+
+      var sbScoreEl = document.getElementById("practice-sb-score");
+      var fileScoreNoteEl = document.getElementById("practice-file-score-note");
+      if (sbScoreEl) sbScoreEl.textContent = sandboxScore5.toFixed(1) + " / 5.0đ";
+      if (fileScoreNoteEl) {
+        fileScoreNoteEl.textContent = hasFile ? "Đã đính kèm (GV chấm /5.0đ)" : "Chưa đính kèm tệp";
+        fileScoreNoteEl.className = "mono " + (hasFile ? "value--sky" : "text-secondary");
+      }
 
       if (curBadge) {
         if (nextIdx === -1 && focusedStepIdx === null) {
@@ -5558,23 +5581,28 @@
       }
 
       if (savedAlert) {
-        if (!canSubmit) {
+        if (doneCount < 1) {
           savedAlert.className = "alert alert--warning practice-lock-hint";
           savedAlert.innerHTML =
-            '<p class="alert__title">Chưa thể nộp bài trống</p>' +
-            '<p class="alert__text">' + EMPTY_BLOCK_MSG + ".</p>";
+            '<p class="alert__title">Chưa hoàn thành thực hành Sandbox</p>' +
+            '<p class="alert__text">' + EMPTY_BLOCK_MSG + " (chiếm 50% điểm — tối đa 5.0đ).</p>";
+        } else if (!hasFile) {
+          savedAlert.className = "alert alert--warning practice-lock-hint";
+          savedAlert.innerHTML =
+            '<p class="alert__title">Thiếu tệp bài làm (50% điểm còn lại)</p>' +
+            '<p class="alert__text">Đã ghi nhận ' + sandboxScore5.toFixed(1) + '/5.0đ từ Sandbox. Vui lòng đính kèm tệp bài làm ở trên để nộp bài và tính đủ thang 10.</p>';
         } else {
           savedAlert.className = "alert alert--success";
           savedAlert.innerHTML =
-            '<p class="alert__title">Đã lưu tiến độ (' + doneCount + "/" + total + " bước)</p>" +
-            '<p class="alert__text">Bạn đã đủ điều kiện nộp bài hoặc có thể hoàn thành tiếp các bước còn lại.</p>';
+            '<p class="alert__title">Sẵn sàng nộp bài (Hệ số 50/50)</p>' +
+            '<p class="alert__text">Sandbox: ' + sandboxScore5.toFixed(1) + '/5.0đ • Tệp bài làm đã đính kèm (GV chấm tối đa 5.0đ).</p>';
         }
       }
 
       if (submitOpenBtn) {
         submitOpenBtn.classList.toggle("is-locked", !canSubmit);
         submitOpenBtn.setAttribute("aria-disabled", canSubmit ? "false" : "true");
-        submitOpenBtn.setAttribute("title", canSubmit ? "Xem lại và nộp bài thực hành" : EMPTY_BLOCK_MSG);
+        submitOpenBtn.setAttribute("title", canSubmit ? "Xem lại và nộp bài thực hành" : (doneCount < 1 ? EMPTY_BLOCK_MSG : "Vui lòng đính kèm tệp bài làm để nộp bài."));
       }
 
       updateConfirmAndFailStates();
@@ -5694,6 +5722,12 @@
           if (sandboxMount) sandboxMount.scrollIntoView({ behavior: "smooth", block: "center" });
           return;
         }
+        if (!attachedFile.name) {
+          e.preventDefault();
+          S.toast("Thiếu tệp bài làm (50%)", "Vui lòng đính kèm tệp bài làm thật trước khi nộp để tính đủ hệ số 50/50.", "warning");
+          if (fileInput) fileInput.scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
         updateConfirmAndFailStates();
       });
     }
@@ -5708,8 +5742,16 @@
         if (sandboxMount) sandboxMount.scrollIntoView({ behavior: "smooth", block: "center" });
         return;
       }
+      if (!attachedFile.name) {
+        S.toast("Thiếu tệp bài làm (50%)", "Vui lòng đính kèm tệp bài làm thật trước khi nộp để tính đủ hệ số 50/50.", "warning");
+        try { window.location.hash = ""; } catch (err) {}
+        if (fileInput) fileInput.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
 
       persistSteps();
+      var totalSteps = practice.steps.length || 1;
+      var sandboxScore5 = Math.round((doneCount / totalSteps) * 50) / 10;
       var s = currentStudent() || { id: "sv-01", name: "Nguyễn Minh An", unit: "CSE122.01" };
       var subs = S.load("submissions") || [];
       var existingIdx = subs.findIndex(function (sub) {
@@ -5735,6 +5777,9 @@
         attachmentName: attachedFile.name || "",
         attachmentSize: attachedFile.size || 0,
         sandboxSummary: sandboxSummary || "",
+        scoringModel: "50-50",
+        sandboxScore: sandboxScore5,
+        fileScore: null,
         status: "waiting",
         score: null,
         feedback: ""
@@ -5744,8 +5789,8 @@
       S.save("submissions", subs);
 
       var targetUrl = "student-submission-result.html?sub=" + encodeURIComponent(newRecord.id) + "&id=" + encodeURIComponent(practice.id) + "#state-waiting";
-      S.pushNotification("Đã nộp bài " + practice.id, practice.title + " (" + doneCount + "/" + practice.steps.length + " bước) • Chờ giảng viên chấm", targetUrl);
-      S.pushActivity(s.name + " đã nộp bài " + practice.id + " (" + doneCount + "/" + practice.steps.length + " bước)");
+      S.pushNotification("Đã nộp bài " + practice.id, practice.title + " • Sandbox: " + sandboxScore5.toFixed(1) + "/5.0đ + Tệp nộp chờ GV chấm (/5.0đ)", targetUrl);
+      S.pushActivity(s.name + " đã nộp bài " + practice.id + " (Sandbox " + sandboxScore5.toFixed(1) + "/5.0đ + tệp " + attachedFile.name + ")");
       window.location.href = targetUrl;
     }
 
