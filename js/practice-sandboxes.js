@@ -51,6 +51,293 @@
   }
 
   /* ============================================================
+     SHARED EXCEL FLUENT / WPS RIBBON ICON & HTML BUILDER
+     (Home | Insert | Page Layout — khớp 3 ảnh mẫu)
+     ============================================================ */
+  function mseSvg(inner, sz) {
+    var s = sz || 20;
+    return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + "</svg>";
+  }
+
+  var MSE_ICO = {
+    // Home — Clipboard
+    formatPainter: mseSvg('<path d="M5 10h14v3H5z"/><path d="M7 10V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v4"/><path d="M12 13v4a2 2 0 0 1-2 2h0a2 2 0 0 1-2-2v-1" stroke="#ea580c"/><path d="M5 13l1 5h12l1-5"/>', 21),
+    paste: mseSvg('<rect x="5" y="4" width="11" height="14" rx="1.5"/><path d="M8 4V3a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1"/><rect x="11" y="9" width="8" height="11" rx="1" fill="#dbeafe" stroke="#2563eb"/>', 21),
+    cut: mseSvg('<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 7.5L19 18M8 16.5L19 6" stroke="#2563eb"/>', 15),
+    copy: mseSvg('<rect x="4" y="4" width="10" height="12" rx="1.5"/><rect x="9" y="8" width="10" height="12" rx="1.5" fill="#dbeafe" stroke="#2563eb"/>', 15),
+    // Home — Font
+    borders: mseSvg('<rect x="4" y="4" width="16" height="16" rx="1"/><path d="M12 4v16M4 12h16"/>', 15),
+    fillColor: mseSvg('<path d="M5 11l6-6 7 7-5 5a2 2 0 0 1-2.8 0L5 11z"/><path d="M18 13s2 2 2 3.2a2 2 0 0 1-4 0C16 15 18 13 18 13z"/><rect x="3" y="19.5" width="18" height="3" rx="1" fill="#eab308" stroke="none"/>', 16),
+    fontColor: mseSvg('<path d="M6 16l6-12 6 12M8.2 12h7.6" stroke-width="1.7"/><rect x="3" y="19.5" width="18" height="3" rx="1" fill="#dc2626" stroke="none"/>', 16),
+    clearFmt: mseSvg('<path d="M4 16l8-9 7 6-5 6H7l-3-3z"/><path d="M10 19h10"/>', 15),
+    // Home — Alignment
+    vTop: mseSvg('<path d="M4 5h16M7 9h10"/>', 15),
+    vMid: mseSvg('<path d="M4 10h16M7 14h10"/>', 15),
+    vBot: mseSvg('<path d="M4 19h16M7 15h10"/>', 15),
+    decInd: mseSvg('<path d="M10 6h10M10 10h10M10 14h10M4 18h16"/><path d="M7 9l-3 3 3 3" stroke="#2563eb"/>', 15),
+    incInd: mseSvg('<path d="M10 6h10M10 10h10M10 14h10M4 18h16"/><path d="M4 9l3 3-3 3" stroke="#2563eb"/>', 15),
+    hLeft: mseSvg('<path d="M4 6h16M4 12h11M4 18h14"/>', 15),
+    hCenter: mseSvg('<path d="M4 6h16M7 12h10M5 18h14"/>', 15),
+    hRight: mseSvg('<path d="M4 6h16M9 12h11M6 18h14"/>', 15),
+    hJustify: mseSvg('<path d="M4 6h16M4 12h16M4 18h16"/>', 15),
+    textDir: mseSvg('<path d="M4 5v14M20 5v14"/><path d="M9 12h6M10 9l-2 3 2 3M14 9l2 3-2 3" stroke="#2563eb"/>', 15),
+    orient: mseSvg('<text x="5" y="14" font-size="10" font-family="Segoe UI,sans-serif" fill="#334155" stroke="none" transform="rotate(-32 10 12)">ab</text><path d="M6 19l11-8" stroke="#2563eb"/><path d="M14 10h4v4" stroke="#2563eb"/>', 21),
+    wrapText: mseSvg('<path d="M4 6h16M4 11h13a3 3 0 0 1 0 6h-4"/><path d="M15 14l-3 3 3 3" stroke="#107c41"/><path d="M4 17h5"/>', 21),
+    merge: mseSvg('<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 10h18M9 4v6M15 4v6"/><path d="M8 15h8" stroke="#107c41" stroke-width="1.8"/>', 21),
+    // Home — Number
+    fmtConv: mseSvg('<path d="M4 9h14l-3-3M20 15H6l3 3"/>', 14),
+    coins: mseSvg('<ellipse cx="12" cy="7" rx="6" ry="2.5"/><path d="M6 7v5c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V7"/><path d="M6 12v5c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-5"/>', 15),
+    // Home — Cells & Styles
+    rowsCols: mseSvg('<rect x="3" y="4" width="18" height="16" rx="1"/><rect x="3" y="4" width="18" height="5" fill="#bbf7d0" stroke="#107c41"/><path d="M9 4v16M15 9v11M3 14h18"/>', 16),
+    sheets: mseSvg('<rect x="3" y="4" width="18" height="14" rx="1"/><path d="M3 9h18M9 4v14"/><path d="M5 18h6v2.5H5z" fill="#bbf7d0" stroke="#107c41"/>', 16),
+    condFmt: mseSvg('<rect x="3" y="4" width="18" height="16" rx="1.5"/><rect x="4" y="5" width="8" height="5" fill="#bbf7d0" stroke="none"/><rect x="12" y="10" width="8" height="5" fill="#86efac" stroke="none"/><path d="M3 10h18M3 15h18M12 4v16"/>', 21),
+    tblStyles: mseSvg('<rect x="3" y="4" width="14" height="13" rx="1"/><path d="M3 9h14M9 4v13"/><path d="M14 19l5-5" stroke="#ea580c" stroke-width="1.8"/>', 16),
+    cellStyles: mseSvg('<path d="M7 4v16M17 4v16M4 8h16M4 16h16"/>', 15),
+    // Home — Editing
+    fill: mseSvg('<rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 9h16"/><path d="M12 11v6M9.5 14.5L12 17l2.5-2.5" stroke="#107c41" stroke-width="1.8"/>', 21),
+    autoSum: mseSvg('<path d="M18 5H7l6 7-6 7h11" stroke-width="1.7"/>', 21),
+    sort: mseSvg('<path d="M4 7h9M4 12h7M4 17h5"/><path d="M17 5v14M14 16l3 3 3-3"/>', 21),
+    filter: mseSvg('<path d="M4 5h16l-6.5 7.5V19l-3-1.5v-5L4 5z"/>', 21),
+    freeze: mseSvg('<rect x="4" y="4" width="16" height="16" rx="1.5"/><rect x="4" y="4" width="8" height="8" fill="#bbf7d0" stroke="#107c41"/><path d="M12 4v16M4 12h16"/>', 21),
+    find: mseSvg('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>', 21),
+    // Insert
+    pivotTable: mseSvg('<rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 9h16M9 4v16"/><path d="M17 12v5h-5" stroke="#107c41" stroke-width="1.8"/><path d="M15 14l2-2 2 2M14 15l-2 2 2 2" stroke="#107c41"/>', 21),
+    pivotChart: mseSvg('<rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 9h16M9 4v16"/><path d="M12 17v-3M15 17v-5M18 17v-2" stroke="#107c41" stroke-width="1.8"/>', 21),
+    table: mseSvg('<rect x="4" y="4" width="16" height="16" rx="1.5"/><rect x="4" y="10" width="16" height="10" fill="#d1fae5" stroke="none"/><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 9h16M4 14.5h16M10 9v11M15 9v11"/>', 21),
+    pictures: mseSvg('<rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="8.5" cy="9.5" r="1.5" fill="#f97316" stroke="#f97316"/><path d="M4 18l5-5 3 3 4-5 5 7" fill="#ffedd5" stroke="#ea580c"/>', 21),
+    doc: mseSvg('<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 15h6"/>', 21),
+    watermark: mseSvg('<path d="M12 3.5C12 3.5 6.5 10 6.5 14a5.5 5.5 0 0 0 11 0c0-4-5.5-10.5-5.5-10.5z"/><path d="M9.5 13c1 .8 2 .8 3 0s2-.8 3 0M9.5 16c1 .8 2 .8 3 0s2-.8 3 0"/>', 21),
+    screenshot: mseSvg('<rect x="4" y="4" width="13" height="12" rx="1" stroke-dasharray="3 2"/><circle cx="15" cy="18" r="2" stroke="#2563eb"/><circle cx="19" cy="18" r="2" stroke="#2563eb"/><path d="M15.5 16.5L19 11M18.5 16.5L15 11" stroke="#2563eb"/>', 21),
+    shapes: mseSvg('<rect x="4" y="4" width="10" height="10" rx="1"/><circle cx="15" cy="15" r="5" fill="#ffedd5" stroke="#ea580c"/>', 21),
+    icons: mseSvg('<circle cx="8" cy="8" r="3"/><path d="M15 5l4 6h-8z"/><path d="M8 13l3 3-3 3-3-3z"/><rect x="14" y="14" width="5" height="5" rx=".5"/>', 21),
+    wordArt: mseSvg('<path d="M6 19l6-14 6 14M8.5 14h7" stroke-width="1.8"/><path d="M14 5l6 14" stroke="#93c5fd" stroke-width="1.5"/>', 21),
+    textBox: mseSvg('<rect x="4" y="5" width="16" height="14" rx="1" stroke-dasharray="3 2"/><rect x="3" y="4" width="2.5" height="2.5" fill="#2563eb" stroke="none"/><rect x="18.5" y="4" width="2.5" height="2.5" fill="#2563eb" stroke="none"/><rect x="3" y="17.5" width="2.5" height="2.5" fill="#2563eb" stroke="none"/><rect x="18.5" y="17.5" width="2.5" height="2.5" fill="#2563eb" stroke="none"/><path d="M9.5 15.5L12 9l2.5 6.5M10.3 13.5h3.4"/>', 21),
+    chart: mseSvg('<path d="M4 19h16"/><rect x="5.5" y="11" width="3.5" height="8"/><rect x="10.5" y="6" width="3.5" height="13"/><rect x="15.5" y="9" width="3.5" height="10"/>', 21),
+    chartCol: mseSvg('<path d="M4 19h16"/><rect x="6" y="11" width="3" height="8"/><rect x="11" y="6" width="3" height="13"/><rect x="16" y="13" width="3" height="6"/>', 15),
+    chartLine: mseSvg('<path d="M4 19h16M4 5v14"/><path d="M6 15l4-5 4 3 5-7"/>', 15),
+    chartPie: mseSvg('<circle cx="12" cy="12" r="7.5"/><path d="M12 4.5V12h7.5"/>', 15),
+    chartScatter: mseSvg('<path d="M4 19h16M4 5v14"/><circle cx="9" cy="14" r="1.2" fill="#334155"/><circle cx="13" cy="10" r="1.2" fill="#334155"/><circle cx="17" cy="12" r="1.2" fill="#334155"/>', 15),
+    sparklines: mseSvg('<path d="M4 19h16M4 5v14"/><path d="M6 16l4-5 3 2 6-7" stroke="#107c41" stroke-width="1.8"/>', 21),
+    link: mseSvg('<path d="M10 14a4 4 0 0 1 0-5.7l3-3a4 4 0 0 1 5.7 5.7l-1.5 1.5"/><path d="M14 10a4 4 0 0 1 0 5.7l-3 3a4 4 0 0 1-5.7-5.7l1.5-1.5"/>', 21),
+    equation: mseSvg('<path d="M4 13l2.5 5L10 6h10"/><path d="M13 11l5 6M18 11l-5 6"/>', 21),
+    symbol: mseSvg('<path d="M5 18h4.5c-2-1.5-3-3.6-3-6a5.5 5.5 0 1 1 11 0c0 2.4-1 4.5-3 6H19"/>', 21),
+    attach: mseSvg('<path d="M15.5 6.5l-7 7a3 3 0 0 0 4.2 4.2l7-7a4.5 4.5 0 0 0-6.4-6.4l-7 7a6 6 0 0 0 8.5 8.5l5-5"/>', 21),
+    form: mseSvg('<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M9 5v14M13 10l2-2 2 2M13 14l2 2 2-2"/>', 15),
+    camera: mseSvg('<rect x="3" y="7" width="18" height="12" rx="2"/><path d="M8 7l1.5-2h5L16 7"/><circle cx="12" cy="13" r="3"/>', 15),
+    resources: mseSvg('<path d="M5 6h14v13H5z"/><path d="M5 6l2-2h10l2 2"/><path d="M13 17c1-3 3-5 5-5-1 3-3 5-5 5z" fill="#fecaca" stroke="#dc2626"/>', 21),
+    // Page Layout
+    printPreview: mseSvg('<path d="M6 9V4h12v5"/><rect x="4" y="9" width="16" height="8" rx="1.5"/><circle cx="14" cy="16" r="3" fill="#fff"/><path d="M16.2 18.2L19 21"/>', 21),
+    margins: mseSvg('<rect x="5" y="3.5" width="14" height="17" rx="1"/><path d="M9 3.5v17M15 3.5v17M5 7.5h14M5 16.5h14" stroke="#2563eb" stroke-width="1.2"/>', 21),
+    pageOrient: mseSvg('<rect x="4" y="4" width="8" height="11" rx="1"/><rect x="9" y="11" width="11" height="8" rx="1" fill="#fff"/><path d="M15 5l3 3-3 3M18 8h-3" stroke="#2563eb"/>', 21),
+    pageSize: mseSvg('<rect x="7" y="7" width="12" height="13" rx="1"/><path d="M7 4h12M4 7v13" stroke="#2563eb"/>', 21),
+    printArea: mseSvg('<rect x="4" y="4" width="13" height="13" rx="1" stroke-dasharray="3 2"/><rect x="12" y="13" width="8" height="6" rx="1" fill="#fff"/><path d="M14 13v-2h4v2"/>', 21),
+    printScale: mseSvg('<path d="M6 3h9l4 4v14H6z"/><path d="M10 11h4v4h-4z"/><path d="M10 11l-1.5-1.5M14 11l1.5-1.5M10 15l-1.5 1.5M14 15l1.5 1.5"/>', 21),
+    printTitles: mseSvg('<rect x="4" y="4" width="12" height="15" rx="1"/><path d="M7 8h6M7 11h4"/><rect x="12" y="13" width="8" height="6" rx="1" fill="#fff"/>', 15),
+    hdrFtr: mseSvg('<rect x="5" y="3" width="14" height="18" rx="1"/><rect x="7" y="5" width="10" height="3" fill="#dbeafe" stroke="#2563eb"/><rect x="7" y="16" width="10" height="3" fill="#dbeafe" stroke="#2563eb"/>', 15),
+    pageBreakPrev: mseSvg('<rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 13h16M13 4v16" stroke="#107c41" stroke-width="1.6"/>', 21),
+    insPageBreak: mseSvg('<path d="M6 5h12v4H6zM6 15h12v4H6z"/><path d="M3 12h18" stroke="#2563eb" stroke-dasharray="3 2"/>', 15),
+    themes: mseSvg('<text x="5" y="12" font-size="11" font-weight="700" font-family="Segoe UI,sans-serif" fill="#334155" stroke="none">Aa</text><rect x="4" y="15" width="5" height="4" fill="#dbeafe" stroke="#2563eb"/><rect x="9.5" y="15" width="5" height="4" fill="#bbf7d0" stroke="#107c41"/><rect x="15" y="15" width="5" height="4" fill="#ffedd5" stroke="#ea580c"/>', 21),
+    enhanceTbl: mseSvg('<rect x="3" y="4" width="15" height="14" rx="1"/><path d="M3 9h15M9 4v14"/><path d="M16 12l1.2 2.6 2.8.4-2 2 .5 2.8-2.5-1.4-2.5 1.4.5-2.8-2-2 2.8-.4z" fill="#ffedd5" stroke="#ea580c"/>', 21)
+  };
+
+  function renderExcelRibbonHtml(activeTab, st) {
+    var boldOn = st.bold ? " is-on" : "";
+    var italicOn = st.italic ? " is-on" : "";
+    var underOn = st.underline ? " is-on" : "";
+    var wrapOn = st.wrapText ? " is-on" : "";
+    var cfOn = st.condFmt ? " is-on" : "";
+    var cleanOn = st.cleaned ? " is-on" : "";
+    var freezeOn = st.freezePanes ? " is-on" : "";
+    var chartOn = st.showChart ? " is-on" : "";
+    var enhOn = st.enhanceTable ? " is-on" : "";
+    var pbOn = st.pageBreakPreview ? " is-on" : "";
+    var orientOn = st.landscape ? " is-on" : "";
+    var align = st.align || "left";
+    var numFmt = st.numFmt || "General";
+
+    if (activeTab === "insert") {
+      return (
+        '<div class="mse-group">' +
+          '<button type="button" class="mse-vbtn" data-x-rib="pivot" title="PivotTable"><span class="mse-vbtn__ico">' + MSE_ICO.pivotTable + '</span><span class="mse-vbtn__lbl">PivotTable</span></button>' +
+          '<button type="button" class="mse-vbtn" data-x-rib="pivotChart" title="PivotChart"><span class="mse-vbtn__ico">' + MSE_ICO.pivotChart + '</span><span class="mse-vbtn__lbl">PivotChart</span></button>' +
+          '<button type="button" class="mse-vbtn' + enhOn + '" data-x-rib="enhance" title="Table"><span class="mse-vbtn__ico">' + MSE_ICO.table + '</span><span class="mse-vbtn__lbl">Table</span></button>' +
+        "</div>" +
+        '<div class="mse-group">' +
+          '<button type="button" class="mse-vbtn" data-x-rib="noop" title="Pictures"><span class="mse-vbtn__ico">' + MSE_ICO.pictures + '</span><span class="mse-vbtn__lbl">Pictures<span class="mse-caret">▾</span></span></button>' +
+          '<button type="button" class="mse-vbtn" data-x-rib="noop" title="Document"><span class="mse-vbtn__ico">' + MSE_ICO.doc + '</span><span class="mse-vbtn__lbl">Document</span></button>' +
+          '<button type="button" class="mse-vbtn" data-x-rib="noop" title="Watermark"><span class="mse-vbtn__ico">' + MSE_ICO.watermark + '</span><span class="mse-vbtn__lbl">Watermark<span class="mse-caret">▾</span></span></button>' +
+          '<button type="button" class="mse-vbtn" data-x-rib="noop" title="Screenshot"><span class="mse-vbtn__ico">' + MSE_ICO.screenshot + '</span><span class="mse-vbtn__lbl">Screenshot<span class="mse-caret">▾</span></span></button>' +
+          '<button type="button" class="mse-vbtn" data-x-rib="noop" title="Shapes"><span class="mse-vbtn__ico">' + MSE_ICO.shapes + '</span><span class="mse-vbtn__lbl">Shapes<span class="mse-caret">▾</span></span></button>' +
+          '<button type="button" class="mse-vbtn" data-x-rib="noop" title="Icons"><span class="mse-vbtn__ico">' + MSE_ICO.icons + '</span><span class="mse-vbtn__lbl">Icons</span></button>' +
+          '<button type="button" class="mse-vbtn" data-x-rib="noop" title="WordArt"><span class="mse-vbtn__ico">' + MSE_ICO.wordArt + '</span><span class="mse-vbtn__lbl">WordArt<span class="mse-caret">▾</span></span></button>' +
+          '<button type="button" class="mse-vbtn" data-x-rib="noop" title="Text Box"><span class="mse-vbtn__ico">' + MSE_ICO.textBox + '</span><span class="mse-vbtn__lbl">Text Box<span class="mse-caret">▾</span></span></button>' +
+        "</div>" +
+        '<div class="mse-group">' +
+          '<button type="button" class="mse-vbtn' + chartOn + '" data-x-chart title="Tạo biểu đồ cột trực tiếp"><span class="mse-vbtn__ico">' + MSE_ICO.chart + '</span><span class="mse-vbtn__lbl">Chart</span></button>' +
+          '<div class="mse-stack2">' +
+            '<div class="mse-row">' +
+              '<button type="button" class="mse-ibtn' + (st.showChart ? " is-green" : "") + '" data-x-chart title="Column Chart">' + MSE_ICO.chartCol + '<span class="mse-caret">▾</span></button>' +
+              '<button type="button" class="mse-ibtn" data-x-chart title="Line Chart">' + MSE_ICO.chartLine + '<span class="mse-caret">▾</span></button>' +
+            "</div>" +
+            '<div class="mse-row">' +
+              '<button type="button" class="mse-ibtn" data-x-chart title="Pie Chart">' + MSE_ICO.chartPie + '<span class="mse-caret">▾</span></button>' +
+              '<button type="button" class="mse-ibtn" data-x-chart title="Scatter Chart">' + MSE_ICO.chartScatter + '<span class="mse-caret">▾</span></button>' +
+            "</div>" +
+          "</div>" +
+        "</div>" +
+        '<div class="mse-group">' +
+          '<button type="button" class="mse-vbtn" data-x-chart title="Sparklines"><span class="mse-vbtn__ico">' + MSE_ICO.sparklines + '</span><span class="mse-vbtn__lbl">Sparklines<span class="mse-caret">▾</span></span></button>' +
+        "</div>" +
+        '<div class="mse-group">' +
+          '<button type="button" class="mse-vbtn" data-x-rib="noop" title="Link"><span class="mse-vbtn__ico">' + MSE_ICO.link + '</span><span class="mse-vbtn__lbl">Link</span></button>' +
+        "</div>" +
+        '<div class="mse-group">' +
+          '<button type="button" class="mse-vbtn" data-x-rib="noop" title="Equation"><span class="mse-vbtn__ico">' + MSE_ICO.equation + '</span><span class="mse-vbtn__lbl">Equation<span class="mse-caret">▾</span></span></button>' +
+          '<button type="button" class="mse-vbtn" data-x-rib="noop" title="Symbol"><span class="mse-vbtn__ico">' + MSE_ICO.symbol + '</span><span class="mse-vbtn__lbl">Symbol<span class="mse-caret">▾</span></span></button>' +
+        "</div>" +
+        '<div class="mse-group">' +
+          '<button type="button" class="mse-vbtn" data-x-rib="noop" title="Attachments"><span class="mse-vbtn__ico">' + MSE_ICO.attach + '</span><span class="mse-vbtn__lbl">Attachments<span class="mse-caret">▾</span></span></button>' +
+          '<div class="mse-stack2">' +
+            '<button type="button" class="mse-hbtn" data-x-rib="noop">' + MSE_ICO.form + '<span>Form<span class="mse-caret">▾</span></span></button>' +
+            '<button type="button" class="mse-hbtn" data-x-rib="noop">' + MSE_ICO.camera + '<span>Camera</span></button>' +
+          "</div>" +
+          '<button type="button" class="mse-vbtn" data-x-rib="noop" title="Resources"><span class="mse-vbtn__ico">' + MSE_ICO.resources + '</span><span class="mse-vbtn__lbl">Resources</span></button>' +
+        "</div>"
+      );
+    }
+
+    if (activeTab === "layout") {
+      return (
+        '<div class="mse-group has-launcher">' +
+          '<button type="button" class="mse-vbtn" data-x-rib="printPreview" title="Print Preview"><span class="mse-vbtn__ico">' + MSE_ICO.printPreview + '</span><span class="mse-vbtn__lbl">Print Preview</span></button>' +
+          '<button type="button" class="mse-vbtn" data-x-rib="noop" title="Margins"><span class="mse-vbtn__ico">' + MSE_ICO.margins + '</span><span class="mse-vbtn__lbl">Margins<span class="mse-caret">▾</span></span></button>' +
+          '<button type="button" class="mse-vbtn' + orientOn + '" data-x-rib="orientation" title="Chuyển hướng giấy Portrait / Landscape"><span class="mse-vbtn__ico">' + MSE_ICO.pageOrient + '</span><span class="mse-vbtn__lbl">Orientation<span class="mse-caret">▾</span></span></button>' +
+          '<button type="button" class="mse-vbtn" data-x-rib="noop" title="Size (A4)"><span class="mse-vbtn__ico">' + MSE_ICO.pageSize + '</span><span class="mse-vbtn__lbl">Size<span class="mse-caret">▾</span></span></button>' +
+          '<button type="button" class="mse-vbtn" data-x-rib="noop" title="Print Area"><span class="mse-vbtn__ico">' + MSE_ICO.printArea + '</span><span class="mse-vbtn__lbl">Print<br>Area<span class="mse-caret">▾</span></span></button>' +
+          '<button type="button" class="mse-vbtn" data-x-rib="noop" title="Print Scaling"><span class="mse-vbtn__ico">' + MSE_ICO.printScale + '</span><span class="mse-vbtn__lbl">Print Scaling<span class="mse-caret">▾</span></span></button>' +
+          '<div class="mse-stack2">' +
+            '<button type="button" class="mse-hbtn" data-x-rib="printTitles">' + MSE_ICO.printTitles + '<span>Print Titles</span></button>' +
+            '<button type="button" class="mse-hbtn" data-x-rib="noop">' + MSE_ICO.hdrFtr + '<span>Header &amp; Footer</span></button>' +
+          "</div>" +
+          '<div class="mse-stack2">' +
+            '<label class="mse-check"><input type="checkbox" data-x-chk="gridlines"' + (st.gridlines !== false ? " checked" : "") + '><span>Print Gridlines</span></label>' +
+            '<label class="mse-check"><input type="checkbox" data-x-chk="headings"' + (st.headings !== false ? " checked" : "") + '><span>Print Headings</span></label>' +
+          "</div>" +
+          '<span class="mse-launcher" aria-hidden="true">↘</span>' +
+        "</div>" +
+        '<div class="mse-group">' +
+          '<button type="button" class="mse-vbtn' + pbOn + '" data-x-rib="pageBreak" title="Page Break Preview"><span class="mse-vbtn__ico">' + MSE_ICO.pageBreakPrev + '</span><span class="mse-vbtn__lbl">Page Break<br>Preview</span></button>' +
+          '<div class="mse-stack2">' +
+            '<label class="mse-check"><input type="checkbox" data-x-chk="pageBreak"' + (st.pageBreakPreview ? " checked" : "") + '><span>View Page Break</span></label>' +
+            '<button type="button" class="mse-hbtn" data-x-rib="pageBreak">' + MSE_ICO.insPageBreak + '<span>Insert Page Break<span class="mse-caret">▾</span></span></button>' +
+          "</div>" +
+        "</div>" +
+        '<div class="mse-group">' +
+          '<button type="button" class="mse-vbtn" data-x-rib="noop" title="Themes"><span class="mse-vbtn__ico">' + MSE_ICO.themes + '</span><span class="mse-vbtn__lbl">Themes<span class="mse-caret">▾</span></span></button>' +
+          '<button type="button" class="mse-vbtn" data-x-rib="noop" title="Background"><span class="mse-vbtn__ico">' + MSE_ICO.pictures + '</span><span class="mse-vbtn__lbl">Background</span></button>' +
+          '<button type="button" class="mse-vbtn" data-x-rib="noop" title="Watermark"><span class="mse-vbtn__ico">' + MSE_ICO.watermark + '</span><span class="mse-vbtn__lbl">Watermark<span class="mse-caret">▾</span></span></button>' +
+        "</div>" +
+        '<div class="mse-group">' +
+          '<button type="button" class="mse-vbtn' + enhOn + '" data-x-rib="enhance" title="Enhance Table"><span class="mse-vbtn__ico">' + MSE_ICO.enhanceTbl + '</span><span class="mse-vbtn__lbl">Enhance Table</span></button>' +
+        "</div>"
+      );
+    }
+
+    // Default: Home tab (khớp ảnh 1)
+    return (
+      '<div class="mse-group has-launcher">' +
+        '<button type="button" class="mse-vbtn" data-x-rib="noop" title="Format Painter"><span class="mse-vbtn__ico">' + MSE_ICO.formatPainter + '</span><span class="mse-vbtn__lbl">Format<br>Painter</span></button>' +
+        '<button type="button" class="mse-vbtn" data-x-rib="noop" title="Paste"><span class="mse-vbtn__ico">' + MSE_ICO.paste + '</span><span class="mse-vbtn__lbl">Paste<span class="mse-caret">▾</span></span></button>' +
+        '<div class="mse-stack2">' +
+          '<button type="button" class="mse-ibtn" data-x-rib="noop" title="Cut">' + MSE_ICO.cut + "</button>" +
+          '<button type="button" class="mse-ibtn" data-x-rib="noop" title="Copy">' + MSE_ICO.copy + '<span class="mse-caret">▾</span></button>' +
+        "</div>" +
+        '<span class="mse-launcher" aria-hidden="true">↘</span>' +
+      "</div>" +
+      '<div class="mse-group has-launcher">' +
+        '<div class="mse-stack2">' +
+          '<div class="mse-row">' +
+            '<span class="mse-select-pill" style="min-width:70px;"><span>Calibri</span><span class="mse-caret">▾</span></span>' +
+            '<span class="mse-select-pill" style="min-width:34px;"><span>' + (st.fontSize || 11) + '</span><span class="mse-caret">▾</span></span>' +
+            '<button type="button" class="mse-ibtn" data-x-rib="fontUp" title="Increase Font Size">A⁺</button>' +
+            '<button type="button" class="mse-ibtn" data-x-rib="fontDown" title="Decrease Font Size">A⁻</button>' +
+          "</div>" +
+          '<div class="mse-row">' +
+            '<button type="button" class="mse-ibtn' + boldOn + '" data-x-fmt="bold" title="Bold (Ctrl+B)"><b>B</b></button>' +
+            '<button type="button" class="mse-ibtn' + italicOn + '" data-x-fmt="italic" title="Italic (Ctrl+I)"><i>I</i></button>' +
+            '<button type="button" class="mse-ibtn' + underOn + '" data-x-fmt="underline" title="Underline (Ctrl+U)"><u>U</u><span class="mse-caret">▾</span></button>' +
+            '<button type="button" class="mse-ibtn" data-x-rib="noop" title="Strikethrough"><s>ab</s></button>' +
+            '<button type="button" class="mse-ibtn" data-x-rib="noop" title="Borders">' + MSE_ICO.borders + '<span class="mse-caret">▾</span></button>' +
+            '<button type="button" class="mse-ibtn" data-x-rib="noop" title="Fill Color">' + MSE_ICO.fillColor + '<span class="mse-caret">▾</span></button>' +
+            '<button type="button" class="mse-ibtn" data-x-rib="noop" title="Font Color">' + MSE_ICO.fontColor + '<span class="mse-caret">▾</span></button>' +
+            '<button type="button" class="mse-ibtn" data-x-rib="clearFmt" title="Clear Formatting">' + MSE_ICO.clearFmt + "</button>" +
+          "</div>" +
+        "</div>" +
+        '<span class="mse-launcher" aria-hidden="true">↘</span>' +
+      "</div>" +
+      '<div class="mse-group has-launcher">' +
+        '<div class="mse-stack2">' +
+          '<div class="mse-row">' +
+            '<button type="button" class="mse-ibtn" data-x-rib="noop" title="Top Align">' + MSE_ICO.vTop + "</button>" +
+            '<button type="button" class="mse-ibtn is-on" data-x-rib="noop" title="Middle Align">' + MSE_ICO.vMid + "</button>" +
+            '<button type="button" class="mse-ibtn" data-x-rib="noop" title="Bottom Align">' + MSE_ICO.vBot + "</button>" +
+            '<button type="button" class="mse-ibtn" data-x-rib="noop" title="Decrease Indent">' + MSE_ICO.decInd + "</button>" +
+            '<button type="button" class="mse-ibtn" data-x-rib="noop" title="Increase Indent">' + MSE_ICO.incInd + "</button>" +
+          "</div>" +
+          '<div class="mse-row">' +
+            '<button type="button" class="mse-ibtn' + (align === "left" ? " is-on" : "") + '" data-x-align="left" title="Align Left">' + MSE_ICO.hLeft + "</button>" +
+            '<button type="button" class="mse-ibtn' + (align === "center" ? " is-on" : "") + '" data-x-align="center" title="Center">' + MSE_ICO.hCenter + "</button>" +
+            '<button type="button" class="mse-ibtn' + (align === "right" ? " is-on" : "") + '" data-x-align="right" title="Align Right">' + MSE_ICO.hRight + "</button>" +
+            '<button type="button" class="mse-ibtn" data-x-rib="noop" title="Justify">' + MSE_ICO.hJustify + "</button>" +
+            '<button type="button" class="mse-ibtn" data-x-rib="noop" title="Text Direction">' + MSE_ICO.textDir + "</button>" +
+          "</div>" +
+        "</div>" +
+        '<button type="button" class="mse-vbtn" data-x-rib="noop" title="Orientation"><span class="mse-vbtn__ico">' + MSE_ICO.orient + '</span><span class="mse-vbtn__lbl">Orientation<span class="mse-caret">▾</span></span></button>' +
+        '<button type="button" class="mse-vbtn' + wrapOn + '" data-x-rib="wrap" title="Wrap Text"><span class="mse-vbtn__ico">' + MSE_ICO.wrapText + '</span><span class="mse-vbtn__lbl">Wrap Text<span class="mse-caret">▾</span></span></button>' +
+        '<button type="button" class="mse-vbtn" data-x-rib="noop" title="Merge & Center"><span class="mse-vbtn__ico">' + MSE_ICO.merge + '</span><span class="mse-vbtn__lbl">Merge<span class="mse-caret">▾</span></span></button>' +
+        '<span class="mse-launcher" aria-hidden="true">↘</span>' +
+      "</div>" +
+      '<div class="mse-group has-launcher">' +
+        '<div class="mse-stack2">' +
+          '<div class="mse-row">' +
+            '<span class="mse-select-pill" style="min-width:68px;"><span>' + esc(numFmt) + '</span><span class="mse-caret">▾</span></span>' +
+            '<button type="button" class="mse-hbtn' + cleanOn + '" data-x-clean title="Chuẩn hóa dữ liệu (TRIM / UNIQUE)">' + MSE_ICO.fmtConv + '<span>Format Conversion<span class="mse-caret">▾</span></span></button>' +
+          "</div>" +
+          '<div class="mse-row">' +
+            '<button type="button" class="mse-ibtn" data-x-rib="numCurr" title="Currency">' + MSE_ICO.coins + '<span class="mse-caret">▾</span></button>' +
+            '<button type="button" class="mse-ibtn' + (numFmt === "Percent" ? " is-green" : "") + '" data-x-rib="numPct" title="Percent Style">%</button>' +
+            '<button type="button" class="mse-ibtn' + (numFmt === "Comma" ? " is-green" : "") + '" data-x-rib="numComma" title="Comma Style" style="font-size:10px;font-weight:700;">000,</button>' +
+            '<button type="button" class="mse-ibtn" data-x-rib="noop" title="Increase Decimal" style="font-size:10px;">←.0</button>' +
+            '<button type="button" class="mse-ibtn" data-x-rib="noop" title="Decrease Decimal" style="font-size:10px;">.00→</button>' +
+          "</div>" +
+        "</div>" +
+        '<span class="mse-launcher" aria-hidden="true">↘</span>' +
+      "</div>" +
+      '<div class="mse-group">' +
+        '<div class="mse-stack2">' +
+          '<button type="button" class="mse-hbtn" data-x-rib="noop">' + MSE_ICO.rowsCols + '<span>Rows and Columns<span class="mse-caret">▾</span></span></button>' +
+          '<button type="button" class="mse-hbtn" data-x-rib="noop">' + MSE_ICO.sheets + '<span>Sheets<span class="mse-caret">▾</span></span></button>' +
+        "</div>" +
+      "</div>" +
+      '<div class="mse-group">' +
+        '<button type="button" class="mse-vbtn' + cfOn + '" data-x-rib="condFmt" title="Conditional Formatting (Tô màu điểm <5 và >=8)"><span class="mse-vbtn__ico">' + MSE_ICO.condFmt + '</span><span class="mse-vbtn__lbl">Conditional<br>Formatting<span class="mse-caret">▾</span></span></button>' +
+        '<div class="mse-stack2">' +
+          '<button type="button" class="mse-hbtn' + enhOn + '" data-x-rib="enhance">' + MSE_ICO.tblStyles + '<span>Table Styles<span class="mse-caret">▾</span></span></button>' +
+          '<button type="button" class="mse-hbtn" data-x-rib="noop">' + MSE_ICO.cellStyles + '<span>Cell Styles<span class="mse-caret">▾</span></span></button>' +
+        "</div>" +
+      "</div>" +
+      '<div class="mse-group">' +
+        '<button type="button" class="mse-vbtn" data-x-fill title="Fill Down (Kéo Fill Handle ↓)"><span class="mse-vbtn__ico">' + MSE_ICO.fill + '</span><span class="mse-vbtn__lbl">Fill<span class="mse-caret">▾</span></span></button>' +
+        '<button type="button" class="mse-vbtn" data-x-autosum title="AutoSum (SUM / AVERAGE tại D8)"><span class="mse-vbtn__ico">' + MSE_ICO.autoSum + '</span><span class="mse-vbtn__lbl">AutoSum<span class="mse-caret">▾</span></span></button>' +
+        '<button type="button" class="mse-vbtn" data-x-rib="sort" title="Sort A-Z"><span class="mse-vbtn__ico">' + MSE_ICO.sort + '</span><span class="mse-vbtn__lbl">Sort<span class="mse-caret">▾</span></span></button>' +
+        '<button type="button" class="mse-vbtn' + cleanOn + '" data-x-clean title="Filter & Lọc trùng TRIM/UNIQUE"><span class="mse-vbtn__ico">' + MSE_ICO.filter + '</span><span class="mse-vbtn__lbl">Filter<span class="mse-caret">▾</span></span></button>' +
+        '<button type="button" class="mse-vbtn' + freezeOn + '" data-x-rib="freeze" title="Freeze Panes"><span class="mse-vbtn__ico">' + MSE_ICO.freeze + '</span><span class="mse-vbtn__lbl">Freeze Panes<span class="mse-caret">▾</span></span></button>' +
+        '<button type="button" class="mse-vbtn" data-x-rib="noop" title="Find & Select"><span class="mse-vbtn__ico">' + MSE_ICO.find + '</span><span class="mse-vbtn__lbl">Find<span class="mse-caret">▾</span></span></button>' +
+      "</div>"
+    );
+  }
+
+  /* ============================================================
      1. MINI WORD SANDBOX
      ============================================================ */
   function mountWordSandbox(host, lesson, opts) {
@@ -159,20 +446,40 @@
   }
 
   /* ============================================================
-     2. MINI EXCEL SANDBOX (Real Formula Evaluator + $ Lock Demo)
+     2. MINI EXCEL SANDBOX (Fluent Ribbon + Real Formula Evaluator)
      ============================================================ */
   function mountExcelSandbox(host, lesson, opts) {
+    ensurePracticeWorkspaceStyles();
     var rows = [
       { name: "Minh An", score: 8.5, baseBonus: 2000 },
       { name: "Bảo Ngọc", score: 9.2, baseBonus: 2000 },
       { name: "Hoàng Nam", score: 6.4, baseBonus: 2000 }
     ];
     var rateVal = 1.5; // E2 = 1.5 (hệ số thưởng)
-    var formulaText = "=C2*$E$2";
-    var filledDown = false;
-    var usedIf = false;
-    var usedSum = false;
-    var lockedOk = false;
+    var st = {
+      activeTab: "home",
+      formulaText: "=C2*$E$2",
+      filledDown: false,
+      usedIf: false,
+      usedSum: false,
+      lockedOk: false,
+      bold: false,
+      italic: false,
+      underline: false,
+      fontSize: 11,
+      align: "left",
+      wrapText: false,
+      numFmt: "General",
+      condFmt: false,
+      freezePanes: true,
+      gridlines: true,
+      headings: true,
+      pageBreakPreview: false,
+      landscape: false,
+      enhanceTable: false,
+      showChart: false,
+      zoom: 100
+    };
 
     function evalFormulaForRow(rawFormula, rowIdx) {
       var f = String(rawFormula || "").trim();
@@ -181,23 +488,19 @@
       var up = f.toUpperCase().replace(/\s+/g, "");
       var r = rows[rowIdx];
 
-      // SUM(B2:B4)
       if (/^=SUM\(B2:B4\)$/.test(up)) {
         var s = rows.reduce(function (acc, x) { return acc + x.score; }, 0);
         return { val: s.toFixed(1), err: false };
       }
-      // AVERAGE(B2:B4)
       if (/^=AVERAGE\(B2:B4\)$/.test(up)) {
         var avg = rows.reduce(function (acc, x) { return acc + x.score; }, 0) / rows.length;
         return { val: avg.toFixed(2), err: false };
       }
-      // IF(B2>=8,"Giỏi","Đạt")
       var mIf = up.match(/^=IF\(B2>=(\d+(?:\.\d+)?),"([^"]+)","([^"]+)"\)$/);
       if (mIf) {
         var th = parseFloat(mIf[1]);
         return { val: r.score >= th ? mIf[2] : mIf[3], err: false };
       }
-      // Absolute vs Relative multiply: =C2*$E$2 vs =C2*E2
       if (/^=C2\*\$E\$2$/.test(up) || /^=\$E\$2\*C2$/.test(up)) {
         return { val: (r.baseBonus * rateVal).toLocaleString("vi-VN"), err: false };
       }
@@ -205,7 +508,6 @@
         if (rowIdx === 0) return { val: (r.baseBonus * rateVal).toLocaleString("vi-VN"), err: false };
         return { val: "0 (Trượt sang E" + (rowIdx + 2) + " rỗng!)", err: true };
       }
-      // XLOOKUP / VLOOKUP demo
       if (/VLOOKUP|XLOOKUP/.test(up)) {
         return { val: r.score >= 8.5 ? "Xuất sắc" : r.score >= 7 ? "Khá" : "Trung bình", err: false };
       }
@@ -213,108 +515,220 @@
     }
 
     host.innerHTML =
-      '<div class="sb-card">' +
-        '<div class="sb-card__head">' +
-          '<div>' +
-            '<span class="sb-eyebrow">MICROSOFT EXCEL SANDBOX</span>' +
-            '<h3 class="sb-title">Bảng tính trực tiếp: Gõ công thức fx &amp; Kéo Fill Handle</h3>' +
-          '</div>' +
-          '<button type="button" class="btn btn--primary btn--sm" data-x-fill>Kéo công thức xuống ↓</button>' +
-        '</div>' +
-        '<div class="sb-fx-bar">' +
-          '<span class="sb-fx-tag">fx</span>' +
-          '<input type="text" class="sb-fx-input" data-x-input value="=C2*$E$2" aria-label="Thanh công thức Excel cho ô D2">' +
-          '<button type="button" class="btn btn--secondary btn--sm" data-x-run>Chạy</button>' +
-        '</div>' +
-        '<div class="sb-toolbar">' +
-          '<button type="button" class="sb-btn" data-x-preset="=C2*E2">Thử lỗi quên $: =C2*E2</button>' +
-          '<button type="button" class="sb-btn is-on" data-x-preset="=C2*$E$2">Khóa $ chuẩn: =C2*$E$2</button>' +
-          '<button type="button" class="sb-btn" data-x-preset=\'==IF(B2>=8,"GIOI","DAT")\'>Hàm IF</button>' +
-          '<button type="button" class="sb-btn" data-x-preset="=AVERAGE(B2:B4)">Hàm AVERAGE</button>' +
-        '</div>' +
-        '<div class="sb-sheet-wrap" data-x-grid></div>' +
-        '<div data-x-note class="sb-note"></div>' +
-        '<div data-x-goals></div>' +
-      '</div>';
+      '<div class="mse-app" data-x-app>' +
+        '<div class="mse-topbar">' +
+          '<div class="mse-topbar__left">' +
+            '<span class="mse-file-btn">≡ File</span>' +
+          "</div>" +
+          '<div class="mse-tabs" role="tablist" aria-label="Thẻ Ribbon Excel">' +
+            '<button type="button" class="mse-tab is-active" data-x-tab="home">Home</button>' +
+            '<button type="button" class="mse-tab" data-x-tab="insert">Insert</button>' +
+            '<button type="button" class="mse-tab" data-x-tab="layout">Page Layout</button>' +
+          "</div>" +
+          '<div class="mse-topbar__right">' +
+            '<button type="button" class="mse-reset-btn" data-x-reset title="Đặt lại bảng tính">↻ Đặt lại</button>' +
+          "</div>" +
+        "</div>" +
+        '<div class="mse-ribbon-shell"><div class="mse-ribbon" role="toolbar" aria-label="Thanh Ribbon Excel" data-x-ribbon></div></div>' +
+        '<div class="mse-fxbar">' +
+          '<span class="mse-namebox" style="min-width:60px;cursor:default;"><span>D2</span><span class="mse-caret">▾</span></span>' +
+          '<div class="mse-fxwrap">' +
+            '<button type="button" class="mse-fx-act mse-fx-act--ok" data-x-run title="Chạy công thức">✓</button>' +
+            '<span class="mse-fx-ico">fx</span>' +
+            '<input type="text" class="mse-fx-input" data-x-input value="=C2*$E$2" aria-label="Thanh công thức Excel cho ô D2">' +
+            '<button type="button" class="mse-fx-go mse-fx-go--ghost" data-x-run>Chạy</button>' +
+            '<button type="button" class="mse-fx-go" data-x-fill>Fill ↓</button>' +
+          "</div>" +
+        "</div>" +
+        '<div class="mse-presets">' +
+          '<span class="mse-presets__lbl">Mẫu fx:</span>' +
+          '<button type="button" class="mse-pill" data-x-preset="=C2*E2">Quên $: =C2*E2</button>' +
+          '<button type="button" class="mse-pill is-on" data-x-preset="=C2*$E$2">Khóa $: =C2*$E$2</button>' +
+          '<button type="button" class="mse-pill" data-x-preset="==IF">Hàm IF</button>' +
+          '<button type="button" class="mse-pill" data-x-preset="=AVERAGE(B2:B4)">Hàm AVERAGE</button>' +
+        "</div>" +
+        '<div data-x-note class="mse-toast"></div>' +
+        '<div class="mse-sheet-wrap" style="min-height:160px;" data-x-grid></div>' +
+        '<div data-x-chart-slot></div>' +
+        '<div class="mse-sheetbar" data-x-status></div>' +
+      "</div>" +
+      '<div data-x-goals style="margin-top:8px;"></div>';
 
-    // Fix preset double-equals typo cleanly
-    var ifBtn = host.querySelector('[data-x-preset^="==IF"]');
+    var ifBtn = host.querySelector('[data-x-preset="==IF"]');
     if (ifBtn) ifBtn.setAttribute("data-x-preset", '=IF(B2>=8,"Giỏi","Đạt")');
 
     function render() {
+      host.querySelectorAll("[data-x-tab]").forEach(function (t) {
+        t.classList.toggle("is-active", t.getAttribute("data-x-tab") === st.activeTab);
+      });
+      var ribEl = host.querySelector("[data-x-ribbon]");
+      if (ribEl) ribEl.innerHTML = renderExcelRibbonHtml(st.activeTab, st);
+
       var inp = host.querySelector("[data-x-input]");
-      if (inp && inp.value !== formulaText) inp.value = formulaText;
-      var up = formulaText.toUpperCase().replace(/\s+/g, "");
-      if (/\$E\$2/.test(up) && filledDown) lockedOk = true;
-      if (/^=IF\(/.test(up)) usedIf = true;
-      if (/^=(SUM|AVERAGE)\(/.test(up)) usedSum = true;
+      if (inp && document.activeElement !== inp) inp.value = st.formulaText;
+      var up = st.formulaText.toUpperCase().replace(/\s+/g, "");
+      if (/\$E\$2/.test(up) && st.filledDown) st.lockedOk = true;
+      if (/^=IF\(/.test(up)) st.usedIf = true;
+      if (/^=(SUM|AVERAGE)\(/.test(up)) st.usedSum = true;
+
+      var cellStyle =
+        "text-align:" + st.align + ";" +
+        (st.bold ? "font-weight:700;" : "") +
+        (st.italic ? "font-style:italic;" : "") +
+        (st.underline ? "text-decoration:underline;" : "");
 
       var bodyRows = rows.map(function (r, idx) {
-        var showFormula = idx === 0 || filledDown;
-        var res = showFormula ? evalFormulaForRow(formulaText, idx) : { val: "— (bấm Kéo xuống)", err: false };
-        var eCell = idx === 0 ? '<td class="sb-cell-const"><b>' + rateVal + '</b> <small>($E$2)</small></td>' : '<td class="sb-cell-empty">(trống)</td>';
+        var showFormula = idx === 0 || st.filledDown;
+        var res = showFormula ? evalFormulaForRow(st.formulaText, idx) : { val: "— (bấm Fill ↓)", err: false };
+        var eCell = idx === 0
+          ? '<td class="mse-cell-const"><b>' + rateVal + '</b> <small>($E$2)</small></td>'
+          : '<td class="mse-cell-empty">(trống)</td>';
+        var cfB = st.condFmt ? (r.score < 7 ? " mse-cf-low" : r.score >= 8.5 ? " mse-cf-high" : "") : "";
         return (
           "<tr>" +
-            '<td class="sb-row-num">' + (idx + 2) + "</td>" +
-            "<td>" + esc(r.name) + "</td>" +
-            '<td class="sb-num">' + r.score.toFixed(1) + "</td>" +
-            '<td class="sb-num">' + r.baseBonus.toLocaleString("vi-VN") + "</td>" +
-            '<td class="sb-cell-res' + (res.err ? " is-err" : showFormula ? " is-ok" : "") + '">' + esc(res.val) + "</td>" +
+            '<td class="mse-rh' + (idx === 0 ? " is-row-active" : "") + '">' + (idx + 2) + "</td>" +
+            '<td style="' + cellStyle + '">' + esc(r.name) + "</td>" +
+            '<td class="mse-num' + cfB + '">' + r.score.toFixed(1) + "</td>" +
+            '<td class="mse-num">' + r.baseBonus.toLocaleString("vi-VN") + "</td>" +
+            '<td class="' + (idx === 0 ? "mse-cell-selected " : "") + (res.err ? "mse-cell-err" : showFormula ? "mse-cell-ok" : "mse-cell-empty") + '">' +
+              esc(res.val) +
+              (idx === 0 ? '<span class="mse-fill-handle" data-x-fill title="Kéo Fill Handle xuống"></span>' : "") +
+            "</td>" +
             eCell +
           "</tr>"
         );
       }).join("");
 
+      var gridCls = "mse-grid" +
+        (st.wrapText ? " is-wrap" : "") +
+        (!st.gridlines ? " no-gridlines" : "") +
+        (!st.headings ? " no-headings" : "") +
+        (st.enhanceTable ? " is-enhanced" : "") +
+        (st.pageBreakPreview ? " is-pagebreak" : "");
+
       host.querySelector("[data-x-grid]").innerHTML =
-        '<table class="sb-excel-tbl">' +
-          "<thead><tr><th></th><th>A (Sinh viên)</th><th>B (Điểm)</th><th>C (Mức gốc)</th><th>D (Công thức)</th><th>E (Hệ số)</th></tr></thead>" +
+        '<table class="' + gridCls + '" style="font-size:' + Math.round(((st.fontSize || 11) + 1.5) * (st.zoom / 100) * 10) / 10 + 'px;">' +
+          '<thead><tr><th class="mse-corner"></th><th>A (Sinh viên)</th><th>B (Điểm)</th><th>C (Mức gốc)</th><th class="is-col-active">D (Công thức)</th><th>E (Hệ số)</th></tr></thead>' +
           "<tbody>" + bodyRows + "</tbody>" +
         "</table>";
 
+      var chartSlot = host.querySelector("[data-x-chart-slot]");
+      if (chartSlot) {
+        if (st.showChart) {
+          chartSlot.innerHTML =
+            '<div class="mse-chart-wrap">' +
+              '<div style="font-size:11.5px;font-weight:700;color:#0f172a;margin-bottom:4px;">Biểu đồ điểm số (Column Chart)</div>' +
+              '<div class="sb-ws-chart-bars" style="height:95px;border-bottom-color:#cbd5e1;">' +
+                rows.map(function (r) {
+                  return '<div class="sb-ws-chart-col"><span class="sb-ws-chart-val" style="color:#0f172a;">' + r.score.toFixed(1) + '</span><div class="sb-ws-chart-bar" style="height:' + Math.round((r.score / 10) * 65) + 'px;background:linear-gradient(180deg,#22c55e,#107c41);"></div><span class="sb-ws-chart-lbl" style="color:#475569;">' + esc(r.name) + "</span></div>";
+                }).join("") +
+              "</div>" +
+            "</div>";
+        } else {
+          chartSlot.innerHTML = "";
+        }
+      }
+
       var noteEl = host.querySelector("[data-x-note]");
-      if (filledDown && /^=C2\*E2$/i.test(up)) {
-        noteEl.className = "sb-note is-warn";
-        noteEl.innerHTML = "⚠ <b>Phát hiện lỗi tham chiếu tương đối:</b> D3 và D4 tự trượt sang ô E3, E4 (trống) nên ra 0! Bấm <b>=C2*$E$2</b> rồi kéo lại để khóa ô hệ số.";
-      } else if (filledDown && /\$E\$2/.test(up)) {
-        noteEl.className = "sb-note is-ok";
-        noteEl.innerHTML = "✓ <b>Chuẩn xác!</b> Ký hiệu <code>$E$2</code> (nhấn F4) giữ cố định ô hệ số 1.5 cho toàn bộ cột khi kéo Fill Handle.";
+      if (st.filledDown && /^=C2\*E2$/i.test(up)) {
+        noteEl.className = "mse-toast is-warn";
+        noteEl.innerHTML = "⚠ <b>Lỗi tham chiếu tương đối:</b> D3 và D4 tự trượt sang ô E3, E4 (trống) nên ra 0! Chọn <b>=C2*$E$2</b> rồi bấm <b>Fill ↓</b> để khóa ô hệ số.";
+      } else if (st.filledDown && /\$E\$2/.test(up)) {
+        noteEl.className = "mse-toast is-ok";
+        noteEl.innerHTML = "✓ <b>Chuẩn xác!</b> Ký hiệu <code>$E$2</code> (F4) giữ cố định ô hệ số 1.5 cho toàn bộ cột khi kéo Fill Handle.";
       } else {
-        noteEl.className = "sb-note";
-        noteEl.innerHTML = "Gõ công thức vào thanh <code>fx</code> hoặc chọn nút mẫu rồi nhấn <b>Kéo công thức xuống ↓</b> để quan sát kết quả từng dòng.";
+        noteEl.className = "mse-toast";
+        noteEl.innerHTML = "Gõ công thức vào thanh <code>fx</code> hoặc chọn mẫu rồi bấm <b>Fill ↓</b> trên Ribbon / Formula Bar.";
+      }
+
+      var statusEl = host.querySelector("[data-x-status]");
+      if (statusEl) {
+        statusEl.innerHTML =
+          '<div class="mse-sheet-tabs"><span class="mse-sheet-tab">Sheet1</span><span class="mse-sheet-tab--add">+</span></div>' +
+          '<div class="mse-sheetbar__right"><span>Ready</span><span class="msw-zoom-ctrl"><button type="button" class="msw-zoom-btn" data-x-zoom="-10">−</button><span class="mono" style="min-width:34px;text-align:center;">' + st.zoom + '%</span><button type="button" class="msw-zoom-btn" data-x-zoom="10">+</button></span></div>';
       }
 
       var goals = [
-        { label: "Kéo công thức có khóa $E$2", done: lockedOk },
-        { label: "Thử hàm điều kiện IF()", done: usedIf },
-        { label: "Thử hàm tổng hợp SUM/AVERAGE", done: usedSum }
+        { label: "Kéo công thức có khóa $E$2", done: st.lockedOk },
+        { label: "Thử hàm điều kiện IF()", done: st.usedIf },
+        { label: "Thử hàm tổng hợp SUM/AVERAGE", done: st.usedSum }
       ];
       host.querySelector("[data-x-goals]").innerHTML = renderGoalsHtml(goals);
       notifyProgress(opts, goals);
     }
 
+    host.addEventListener("change", function (e) {
+      var chk = e.target.closest("[data-x-chk]");
+      if (!chk) return;
+      var k = chk.getAttribute("data-x-chk");
+      if (k === "gridlines") st.gridlines = chk.checked;
+      else if (k === "headings") st.headings = chk.checked;
+      else if (k === "pageBreak") st.pageBreakPreview = chk.checked;
+      render();
+    });
+
     host.addEventListener("click", function (e) {
+      var tabBtn = e.target.closest("[data-x-tab]");
+      if (tabBtn) { st.activeTab = tabBtn.getAttribute("data-x-tab") || "home"; render(); return; }
+      var zoomBtn = e.target.closest("[data-x-zoom]");
+      if (zoomBtn) { st.zoom = Math.max(80, Math.min(130, st.zoom + (Number(zoomBtn.getAttribute("data-x-zoom")) || 0))); render(); return; }
+      if (e.target.closest("[data-x-reset]")) {
+        st.activeTab = "home"; st.formulaText = "=C2*$E$2"; st.filledDown = false; st.usedIf = false; st.usedSum = false; st.lockedOk = false;
+        st.bold = false; st.italic = false; st.underline = false; st.condFmt = false; st.enhanceTable = false; st.showChart = false;
+        render(); return;
+      }
+      var fmtBtn = e.target.closest("[data-x-fmt]");
+      if (fmtBtn) {
+        var fk = fmtBtn.getAttribute("data-x-fmt");
+        if (fk === "bold") st.bold = !st.bold;
+        if (fk === "italic") st.italic = !st.italic;
+        if (fk === "underline") st.underline = !st.underline;
+        render(); return;
+      }
+      var alignBtn = e.target.closest("[data-x-align]");
+      if (alignBtn) { st.align = alignBtn.getAttribute("data-x-align") || "left"; render(); return; }
+      var ribBtn = e.target.closest("[data-x-rib]");
+      if (ribBtn) {
+        var rk = ribBtn.getAttribute("data-x-rib");
+        if (rk === "fontUp") st.fontSize = Math.min(15, st.fontSize + 1);
+        else if (rk === "fontDown") st.fontSize = Math.max(9, st.fontSize - 1);
+        else if (rk === "clearFmt") { st.bold = false; st.italic = false; st.underline = false; st.condFmt = false; }
+        else if (rk === "wrap") st.wrapText = !st.wrapText;
+        else if (rk === "condFmt") st.condFmt = !st.condFmt;
+        else if (rk === "enhance") st.enhanceTable = !st.enhanceTable;
+        else if (rk === "pageBreak") st.pageBreakPreview = !st.pageBreakPreview;
+        else if (rk === "orientation") st.landscape = !st.landscape;
+        render(); return;
+      }
+      if (e.target.closest("[data-x-chart]")) { st.showChart = !st.showChart; render(); return; }
+      if (e.target.closest("[data-x-autosum]")) {
+        st.formulaText = "=AVERAGE(B2:B4)";
+        var inpA = host.querySelector("[data-x-input]");
+        if (inpA) inpA.value = st.formulaText;
+        render(); return;
+      }
       var pre = e.target.closest("[data-x-preset]");
       if (pre) {
-        formulaText = pre.getAttribute("data-x-preset");
+        st.formulaText = pre.getAttribute("data-x-preset");
         host.querySelectorAll("[data-x-preset]").forEach(function (b) { b.classList.toggle("is-on", b === pre); });
         render();
         return;
       }
       if (e.target.closest("[data-x-run]")) {
-        formulaText = host.querySelector("[data-x-input]").value;
+        st.formulaText = host.querySelector("[data-x-input]").value;
         render();
         return;
       }
       if (e.target.closest("[data-x-fill]")) {
-        formulaText = host.querySelector("[data-x-input]").value;
-        filledDown = true;
+        st.formulaText = host.querySelector("[data-x-input]").value;
+        st.filledDown = true;
         render();
       }
     });
     host.addEventListener("keydown", function (e) {
       if (e.target.matches("[data-x-input]") && e.key === "Enter") {
         e.preventDefault();
-        formulaText = e.target.value;
+        st.formulaText = e.target.value;
         render();
       }
     });
@@ -903,7 +1317,114 @@
       ".msw-zoom-ctrl{display:inline-flex;align-items:center;gap:4px}" +
       ".msw-zoom-btn{width:20px;height:20px;border-radius:4px;border:1px solid #cbd5e1;background:#fff;color:#334155;font-size:12px;font-weight:700;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}" +
       ".msw-zoom-btn:hover{background:#eff6ff;border-color:#93c5fd;color:#1d4ed8}" +
-      "@media (max-width:640px){.sb-ws-cgse-grid{grid-template-columns:1fr}.sb-ws-ppt-thumbs{grid-template-columns:1fr}.sb-ws-ppt-16x9{aspect-ratio:auto}.msw-page{padding:18px 16px}.msw-page.is-nd30{padding:20px 18px 20px 26px}}";
+      /* Modern Fluent / WPS Spreadsheets Excel Ribbon UI */
+      ".mse-app{border-radius:12px;overflow:visible;border:1px solid #e2e8f0;background:#f3f4f6;color:#1e293b;box-shadow:0 8px 24px rgba(15,23,42,.08);font-family:'Segoe UI',Roboto,sans-serif;display:flex;flex-direction:column}" +
+      ".mse-app.is-maximized{position:fixed;inset:14px;z-index:1600;border-radius:14px;box-shadow:0 24px 64px rgba(15,23,42,.45);max-height:calc(100vh - 28px);overflow:hidden}" +
+      ".mse-app.is-maximized .mse-sheet-wrap{flex:1;overflow:auto}" +
+      ".mse-topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:7px 14px 4px;border-radius:11px 11px 0 0;background:#f3f4f6;font-size:12.5px;color:#334155}" +
+      ".mse-topbar__left{display:flex;align-items:center;gap:10px}" +
+      ".mse-file-btn{display:inline-flex;align-items:center;gap:5px;font-weight:600;color:#1e293b;padding:3px 6px;border-radius:5px}" +
+      ".mse-autosave{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:#64748b}" +
+      ".mse-switch{width:28px;height:15px;border-radius:999px;background:#cbd5e1;position:relative;display:inline-block}" +
+      ".mse-switch::after{content:'';position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2)}" +
+      ".mse-tabs{display:flex;align-items:center;gap:4px;flex-wrap:wrap}" +
+      ".mse-tab{position:relative;padding:5px 12px 7px;border:0;background:transparent;color:#475569;font-size:12.5px;font-weight:500;cursor:pointer;transition:color .12s}" +
+      ".mse-tab:hover{color:#107c41}" +
+      ".mse-tab.is-active{color:#107c41;font-weight:700}" +
+      ".mse-tab.is-active::before{content:'';position:absolute;left:10px;right:10px;bottom:0;height:2.5px;border-radius:2px;background:#107c41}" +
+      ".mse-topbar__right{display:flex;align-items:center;gap:8px;flex-shrink:0}" +
+      ".mse-docname{font-size:11.5px;color:#64748b;font-weight:500;max-width:170px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
+      ".mse-reset-btn{padding:4px 11px;border-radius:6px;border:1px solid #cbd5e1;background:#fff;color:#1e293b;font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap;flex-shrink:0;box-shadow:0 1px 2px rgba(15,23,42,.04)}" +
+      ".mse-reset-btn:hover{background:#ecfdf5;border-color:#6ee7b7;color:#107c41}" +
+      ".mse-ribbon-shell{margin:2px 10px 8px;padding:6px 10px;border-radius:10px;background:#fff;border:1px solid #e5e7eb;box-shadow:0 2px 8px rgba(15,23,42,.06);overflow:visible}" +
+      ".mse-ribbon{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;overflow:visible}" +
+      ".mse-group{position:relative;display:flex;align-items:center;gap:2px;padding:2px 7px;border-right:1px solid #e5e7eb;flex-shrink:0}" +
+      ".mse-group:first-child{padding-left:0}" +
+      ".mse-group:last-child{border-right:0;padding-right:0}" +
+      ".mse-group.has-launcher{padding-right:12px}" +
+      ".mse-launcher{position:absolute;right:2px;bottom:0;font-size:8.5px;color:#94a3b8;line-height:1;pointer-events:none;user-select:none}" +
+      ".mse-stack2{display:flex;flex-direction:column;justify-content:center;gap:3px}" +
+      ".mse-row{display:flex;align-items:center;gap:1px;flex-wrap:nowrap}" +
+      ".mse-vbtn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:36px;padding:3px 4px;border-radius:5px;border:1px solid transparent;background:transparent;color:#1f2937;font-size:10px;font-weight:400;line-height:1.12;cursor:pointer;text-align:center;transition:background .12s,border-color .12s;white-space:nowrap}" +
+      ".mse-vbtn:hover{background:#f1f5f9;border-color:#e2e8f0}" +
+      ".mse-vbtn.is-on{background:#e8f5ee;border-color:#107c41;color:#0d6534;font-weight:600}" +
+      ".mse-vbtn__ico{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;flex-shrink:0}" +
+      ".mse-vbtn__ico svg{width:18px;height:18px}" +
+      ".mse-vbtn__lbl{display:inline-block;line-height:1.1}" +
+      ".mse-caret{font-size:8px;color:#64748b;margin-left:1px}" +
+      ".mse-ibtn{display:inline-flex;align-items:center;justify-content:center;gap:1px;min-width:21px;height:22px;padding:0 3px;border-radius:4px;border:1px solid transparent;background:transparent;color:#1f2937;font-size:11px;font-weight:500;cursor:pointer;transition:background .12s,border-color .12s;white-space:nowrap}" +
+      ".mse-ibtn:hover{background:#f1f5f9;border-color:#e2e8f0}" +
+      ".mse-ibtn.is-on{background:#e5e7eb;border-color:#cbd5e1;color:#111827;font-weight:700}" +
+      ".mse-ibtn.is-green{background:#e8f5ee;border-color:#107c41;color:#0d6534;font-weight:700}" +
+      ".mse-hbtn{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 5px;border-radius:4px;border:1px solid transparent;background:transparent;color:#1f2937;font-size:10.5px;font-weight:400;cursor:pointer;transition:background .12s,border-color .12s;white-space:nowrap}" +
+      ".mse-hbtn:hover{background:#f1f5f9;border-color:#e2e8f0}" +
+      ".mse-hbtn.is-on{background:#e8f5ee;border-color:#107c41;color:#0d6534;font-weight:600}" +
+      ".mse-check{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 4px;border-radius:4px;font-size:10.5px;color:#1f2937;cursor:pointer;user-select:none;white-space:nowrap}" +
+      ".mse-check:hover{background:#f1f5f9}" +
+      ".mse-check input{width:12px;height:12px;accent-color:#107c41;cursor:pointer;margin:0}" +
+      ".mse-select-pill{display:inline-flex;align-items:center;justify-content:space-between;gap:4px;height:22px;padding:0 6px;border-radius:4px;border:1px solid #d1d5db;background:#fff;color:#1f2937;font-size:10.5px;user-select:none;white-space:nowrap}" +
+      ".mse-fxbar{display:flex;align-items:center;gap:8px;padding:4px 10px 8px;background:#f3f4f6}" +
+      ".mse-namebox{display:inline-flex;align-items:center;justify-content:space-between;gap:6px;min-width:82px;height:30px;padding:0 10px;border-radius:7px;border:1px solid #d1d5db;background:#fff;color:#111827;font-family:Consolas,monospace;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 1px 2px rgba(15,23,42,.03)}" +
+      ".mse-namebox:hover{border-color:#107c41}" +
+      ".mse-fxwrap{flex:1;min-width:0;display:flex;align-items:center;gap:6px;height:30px;padding:0 6px 0 8px;border-radius:7px;border:1px solid #d1d5db;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.03)}" +
+      ".mse-fxwrap:focus-within{border-color:#107c41;box-shadow:0 0 0 2px rgba(16,124,65,.14)}" +
+      ".mse-fx-ico{font-family:Georgia,serif;font-style:italic;font-weight:700;font-size:13px;color:#475569;padding:0 6px;border-right:1px solid #e5e7eb;user-select:none}" +
+      ".mse-fx-act{width:22px;height:22px;border:0;border-radius:4px;background:transparent;color:#64748b;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}" +
+      ".mse-fx-act:hover{background:#f1f5f9;color:#111827}" +
+      ".mse-fx-act--ok:hover{color:#107c41;background:#e8f5ee}" +
+      ".mse-fx-input{flex:1;min-width:0;border:0;outline:none;background:transparent;color:#0f172a;font-family:Consolas,monospace;font-size:12.5px}" +
+      ".mse-fx-go{height:24px;padding:0 10px;border-radius:5px;border:1px solid #107c41;background:#107c41;color:#fff;font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap}" +
+      ".mse-fx-go:hover{background:#0d6534}" +
+      ".mse-fx-go--ghost{border-color:#cbd5e1;background:#fff;color:#1f2937}" +
+      ".mse-fx-go--ghost:hover{background:#ecfdf5;border-color:#6ee7b7;color:#107c41}" +
+      ".mse-presets{display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:6px 12px;background:#f8fafc;border-top:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb;font-size:11.5px}" +
+      ".mse-presets__lbl{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#64748b;margin-right:4px}" +
+      ".mse-pill{padding:3px 9px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;color:#334155;font-size:11px;font-family:Consolas,monospace;cursor:pointer;transition:all .12s}" +
+      ".mse-pill:hover{border-color:#107c41;color:#107c41;background:#f0fdf4}" +
+      ".mse-pill.is-on{background:#107c41;border-color:#107c41;color:#fff;font-weight:700}" +
+      ".mse-guide{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:7px 14px;background:#ecfdf5;border-top:1px solid #d1fae5;border-bottom:1px solid #a7f3d0;color:#065f46;font-size:12.5px}" +
+      ".mse-guide.is-done{background:#dcfce7;border-top-color:#86efac;border-bottom-color:#86efac;color:#166534}" +
+      ".mse-guide__step{display:inline-flex;align-items:center;gap:6px;font-weight:700}" +
+      ".mse-guide__path{font-family:Consolas,monospace;font-size:11.5px;padding:2px 7px;border-radius:4px;background:#fff;border:1px solid #6ee7b7;color:#047857;font-weight:600}" +
+      ".mse-guide__btn{padding:4px 10px;border-radius:6px;border:1px solid #107c41;background:#107c41;color:#fff;font-size:11.5px;font-weight:600;cursor:pointer}" +
+      ".mse-guide__btn:hover{background:#0d6534}" +
+      ".mse-toast{padding:6px 14px;font-size:12px;background:#fff;border-bottom:1px solid #e5e7eb;color:#334155}" +
+      ".mse-toast.is-ok{background:#ecfdf5;color:#065f46;border-bottom-color:#a7f3d0}" +
+      ".mse-toast.is-warn{background:#fffbeb;color:#92400e;border-bottom-color:#fde68a}" +
+      ".mse-spotlight{position:relative;z-index:30;outline:2px solid #f59e0b !important;outline-offset:2px;background:#fef3c7 !important;color:#92400e !important;animation:mswPulse 1.4s infinite}" +
+      ".mse-spotlight::after{content:'▲ Bấm vào đây';position:absolute;left:50%;top:calc(100% + 7px);transform:translate(-50%,0);white-space:nowrap;padding:3px 8px;border-radius:6px;background:#dc2626;color:#fff;font-family:'Segoe UI',Roboto,sans-serif;font-size:11px;font-weight:700;line-height:1.2;box-shadow:0 4px 12px rgba(220,38,38,.38);pointer-events:none;z-index:40;animation:mswBounce 1s ease-in-out infinite}" +
+      ".mse-sheet-wrap{background:#fff;overflow:visible;min-height:240px;position:relative}" +
+      ".mse-grid{width:100%;border-collapse:collapse;font-family:'Calibri','Segoe UI',sans-serif;font-size:12.5px;color:#111827;background:#fff;table-layout:auto}" +
+      ".mse-grid th,.mse-grid td{border:1px solid #d4d4d8;padding:5px 7px;text-align:left;vertical-align:middle}" +
+      ".mse-grid.is-wrap td{white-space:normal}" +
+      ".mse-grid.no-gridlines td{border-color:transparent}" +
+      ".mse-grid.no-headings thead,.mse-grid.no-headings .mse-rh{display:none}" +
+      ".mse-grid.is-enhanced tbody tr:nth-child(even) td:not(.mse-rh){background:#f0fdf4}" +
+      ".mse-grid.is-pagebreak td{border-right-style:solid}" +
+      ".mse-grid.is-pagebreak tr td:nth-child(6){border-right:2px dashed #2563eb !important}" +
+      ".mse-grid thead th{background:#f3f4f6;color:#374151;font-weight:600;text-align:center;font-size:12px;user-select:none;position:sticky;top:0;z-index:2;border-bottom:1px solid #cbd5e1}" +
+      ".mse-grid thead th.is-col-active{background:#e8f5ee;color:#107c41;border-bottom:2px solid #107c41}" +
+      ".mse-rh{background:#f3f4f6 !important;color:#4b5563;text-align:center !important;font-size:11.5px;width:36px;min-width:36px;user-select:none;font-weight:600}" +
+      ".mse-rh.is-row-active{background:#e8f5ee !important;color:#107c41;border-right:2px solid #107c41 !important}" +
+      ".mse-corner{width:36px;background:#e5e7eb !important}" +
+      ".mse-num{text-align:right !important;font-variant-numeric:tabular-nums}" +
+      ".mse-cell-target{cursor:pointer;position:relative;transition:background .1s}" +
+      ".mse-cell-target:hover{background:#f0fdf4}" +
+      ".mse-cell-selected{outline:2px solid #107c41;outline-offset:-2px;background:#f0fdf4 !important;position:relative;z-index:1}" +
+      ".mse-fill-handle{position:absolute;right:-3px;bottom:-3px;width:8px;height:8px;background:#107c41;border:1.5px solid #fff;cursor:crosshair;z-index:3}" +
+      ".mse-cell-const{background:#f8fafc;color:#1e3a8a}" +
+      ".mse-cell-empty{color:#9ca3af;font-style:italic;font-size:11.5px}" +
+      ".mse-cell-ok{color:#047857;font-weight:600;background:#ecfdf5}" +
+      ".mse-cell-err{color:#b91c1c;font-weight:700;background:#fef2f2}" +
+      ".mse-cf-low{background:#fee2e2 !important;color:#b91c1c !important;font-weight:700}" +
+      ".mse-cf-high{background:#dcfce7 !important;color:#15803d !important;font-weight:700}" +
+      ".mse-chart-wrap{margin:12px;padding:12px 14px;border-radius:8px;border:1px solid #d1d5db;background:#fff;box-shadow:0 2px 8px rgba(15,23,42,.05)}" +
+      ".mse-sheetbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:0 12px;min-height:30px;background:#f3f4f6;border-top:1px solid #e2e8f0;font-size:11.5px;color:#475569;border-radius:0 0 11px 11px}" +
+      ".mse-sheet-tabs{display:flex;align-items:stretch;gap:2px}" +
+      ".mse-sheet-tab{padding:5px 14px;background:#fff;color:#107c41;font-weight:700;border-top:2px solid #107c41;border-left:1px solid #e2e8f0;border-right:1px solid #e2e8f0;font-size:11.5px}" +
+      ".mse-sheet-tab--add{padding:5px 9px;background:transparent;color:#64748b;border:0;font-weight:700;cursor:default}" +
+      ".mse-sheetbar__right{display:flex;align-items:center;gap:10px;padding:3px 0}" +
+      "@media (max-width:640px){.sb-ws-cgse-grid{grid-template-columns:1fr}.sb-ws-ppt-thumbs{grid-template-columns:1fr}.sb-ws-ppt-16x9{aspect-ratio:auto}.msw-page{padding:18px 16px}.msw-page.is-nd30{padding:20px 18px 20px 26px}.mse-fxbar{flex-wrap:wrap}}";
     document.head.appendChild(style);
   }
 
@@ -1730,32 +2251,33 @@
     function buildExcelDefs() {
       if (pid === "TH-E02") {
         return [
-          { key: "clean", label: "Làm sạch TRIM/UNIQUE", hint: "Bấm 'Lọc dữ liệu bẩn (TRIM/UNIQUE)' để xóa khoảng trắng thừa và dòng trùng lặp." },
-          { key: "lockFill", label: "Công thức khóa $ + Fill", hint: "Nhập công thức có khóa tuyệt đối $ (vd: =B2*$F$3+C2*$F$2) ở ô D2 rồi bấm 'Kéo Fill Handle ↓'." },
-          { key: "cond", label: "Hàm IF / VLOOKUP / XLOOKUP", hint: "Chọn ô E2 và chạy công thức =IF(D2>=8,\"Giỏi\",\"Đạt\") hoặc VLOOKUP/XLOOKUP rồi kéo Fill Handle." },
-          { key: "agg", label: "Tổng hợp SUM / AVERAGE", hint: "Chọn ô tổng kết D8 và nhập =SUM(D2:D6) hoặc =AVERAGE(D2:D6)." },
-          { key: "chart", label: "Tạo biểu đồ cột", hint: "Bấm 'Tạo biểu đồ cột trực tiếp' sau khi đã có dữ liệu chuẩn." }
+          { key: "clean", tab: "home", spotSel: "[data-x-clean]", path: "Home → Filter / Format Conversion", label: "Làm sạch TRIM/UNIQUE", hint: "Ở thẻ Home, bấm 'Filter' (hoặc 'Format Conversion') để xóa khoảng trắng thừa và dòng trùng lặp." },
+          { key: "lockFill", tab: "home", spotSel: "[data-x-fill]", path: "Ô D2 → thanh fx → Home → Fill ▾", label: "Công thức khóa $ + Fill", hint: "Chọn ô D2, nhập công thức có khóa tuyệt đối $ (vd: =B2*$F$3+C2*$F$2) rồi bấm 'Fill' (hoặc 'Kéo Fill Handle ↓')." },
+          { key: "cond", tab: "home", spotSel: "[data-x-fill]", path: "Ô E2 → thanh fx (=IF/VLOOKUP/XLOOKUP) → Fill ▾", label: "Hàm IF / VLOOKUP / XLOOKUP", hint: "Chọn ô E2, chạy =IF(D2>=5,\"Đạt\",\"Học lại\") hoặc VLOOKUP/XLOOKUP rồi bấm 'Fill' để kéo xuống." },
+          { key: "agg", tab: "home", spotSel: "[data-x-autosum]", path: "Ô D8 → Home → AutoSum (Σ)", label: "Tổng hợp SUM / AVERAGE", hint: "Chọn ô D8 và bấm 'AutoSum' (Σ) hoặc nhập =SUM(D2:D6) / =AVERAGE(D2:D6)." },
+          { key: "chart", tab: "insert", spotSel: "[data-x-chart]", path: "Insert → Chart", label: "Tạo biểu đồ cột", hint: "Mở thẻ Insert và bấm 'Chart' để dựng biểu đồ cột trực tiếp." }
         ];
       }
       if (pid === "TH-E03") {
         return [
-          { key: "agg", label: "Tính SUM / AVERAGE", hint: "Chọn ô D8 và chạy công thức =SUM(C2:C6) hoặc =AVERAGE(C2:C6)." },
-          { key: "lockFill", label: "Khóa $ + Kéo Fill Handle", hint: "Chọn ô D2, gõ công thức khóa tuyệt đối (vd: =B2*$F$3+C2*$F$2) và bấm 'Kéo Fill Handle ↓'." },
-          { key: "chart", label: "Vẽ biểu đồ cột", hint: "Bấm 'Tạo biểu đồ cột trực tiếp' để trực quan hóa số liệu." },
-          { key: "cond", label: "Phân loại IF / XLOOKUP", hint: "Chọn ô E2, gõ =IF(D2>=8,\"Giỏi\",\"Đạt\") hoặc =XLOOKUP(...) rồi kéo xuống." },
-          { key: "clean", label: "Chuẩn hóa TRIM/UNIQUE", hint: "Bấm 'Lọc dữ liệu bẩn (TRIM/UNIQUE)' để loại bỏ dòng trùng & khoảng trắng thừa." }
+          { key: "agg", tab: "home", spotSel: "[data-x-autosum]", path: "Ô D8 → Home → AutoSum (Σ)", label: "Tính SUM / AVERAGE", hint: "Chọn ô D8 và bấm 'AutoSum' (Σ) hoặc nhập =SUM(C2:C6) / =AVERAGE(C2:C6)." },
+          { key: "lockFill", tab: "home", spotSel: "[data-x-fill]", path: "Ô D2 → thanh fx → Home → Fill ▾", label: "Khóa $ + Kéo Fill Handle", hint: "Chọn ô D2, gõ =B2*$F$3+C2*$F$2 và bấm 'Fill' (hoặc 'Kéo Fill Handle ↓')." },
+          { key: "chart", tab: "insert", spotSel: "[data-x-chart]", path: "Insert → Chart", label: "Vẽ biểu đồ cột", hint: "Mở thẻ Insert và bấm 'Chart' để trực quan hóa số liệu." },
+          { key: "cond", tab: "home", spotSel: "[data-x-fill]", path: "Ô E2 → thanh fx (=IF/XLOOKUP) → Fill ▾", label: "Phân loại IF / XLOOKUP", hint: "Chọn ô E2, gõ =IF(D2>=8,\"Giỏi\",\"Đạt\") hoặc =XLOOKUP(...) rồi bấm 'Fill' để kéo xuống." },
+          { key: "clean", tab: "home", spotSel: "[data-x-clean]", path: "Home → Filter / Format Conversion", label: "Chuẩn hóa TRIM/UNIQUE", hint: "Ở thẻ Home, bấm 'Filter' (hoặc 'Format Conversion') để loại bỏ dòng trùng & khoảng trắng thừa." }
         ];
       }
       return [
-        { key: "clean", label: "Làm sạch TRIM/UNIQUE", hint: "Bấm 'Lọc dữ liệu bẩn (TRIM/UNIQUE)' để chuẩn hóa cột tên và loại bỏ dòng trùng." },
-        { key: "lockFill", label: "Khóa $ & Kéo Fill Handle", hint: "Tại ô D2 nhập công thức khóa tuyệt đối (vd: =B2*$F$3+C2*$F$2) rồi bấm 'Kéo Fill Handle ↓'." },
-        { key: "cond", label: "Hàm IF / VLOOKUP / XLOOKUP", hint: "Tại ô E2 nhập =IF(D2>=5,\"Đạt\",\"Học lại\") hoặc =VLOOKUP(D2,$G$2:$H$5,2,TRUE) / =XLOOKUP(...) rồi kéo xuống." },
-        { key: "agg", label: "Thống kê SUM / AVERAGE", hint: "Tại ô tổng kết D8 nhập =SUM(D2:D6) hoặc =AVERAGE(D2:D6)." },
-        { key: "chart", label: "Tạo biểu đồ cột", hint: "Bấm 'Tạo biểu đồ cột trực tiếp' để dựng biểu đồ từ cột kết quả." }
+        { key: "clean", tab: "home", spotSel: "[data-x-clean]", path: "Home → Filter / Format Conversion", label: "Làm sạch TRIM/UNIQUE", hint: "Ở thẻ Home, bấm 'Filter' (hoặc 'Format Conversion') để chuẩn hóa cột tên và loại bỏ dòng trùng." },
+        { key: "lockFill", tab: "home", spotSel: "[data-x-fill]", path: "Ô D2 → thanh fx → Home → Fill ▾", label: "Khóa $ & Kéo Fill Handle", hint: "Tại ô D2 nhập công thức khóa tuyệt đối (=B2*$F$3+C2*$F$2) rồi bấm 'Fill' (hoặc 'Kéo Fill Handle ↓')." },
+        { key: "cond", tab: "home", spotSel: "[data-x-fill]", path: "Ô E2 → thanh fx (=IF/VLOOKUP/XLOOKUP) → Fill ▾", label: "Hàm IF / VLOOKUP / XLOOKUP", hint: "Tại ô E2 nhập =IF(D2>=5,\"Đạt\",\"Học lại\") hoặc =VLOOKUP(D2,$G$2:$H$5,2,TRUE) rồi bấm 'Fill' để kéo xuống." },
+        { key: "agg", tab: "home", spotSel: "[data-x-autosum]", path: "Ô D8 → Home → AutoSum (Σ)", label: "Thống kê SUM / AVERAGE", hint: "Tại ô D8 bấm 'AutoSum' (Σ) hoặc nhập =SUM(D2:D6) / =AVERAGE(D2:D6)." },
+        { key: "chart", tab: "insert", spotSel: "[data-x-chart]", path: "Insert → Chart", label: "Tạo biểu đồ cột", hint: "Mở thẻ Insert và bấm 'Chart' để dựng biểu đồ từ cột kết quả." }
       ].slice(0, stepsLen);
     }
 
-    var tracker = createMilestoneTracker(practice, opts, buildExcelDefs());
+    var excelDefs = buildExcelDefs();
+    var tracker = createMilestoneTracker(practice, opts, excelDefs);
     var INITIAL_ROWS = [
       { name: "  Nguyễn Minh An  ", b: 8.5, c: 9.0, dirty: true },
       { name: "  Trần Bảo Ngọc", b: 9.0, c: 9.4, dirty: true },
@@ -1774,6 +2296,7 @@
     ];
 
     var st = {
+      activeTab: "home",
       rows: INITIAL_ROWS.map(function (r) { return { name: r.name, b: r.b, c: r.c, dup: !!r.dup, dirty: !!r.dirty }; }),
       cleaned: false,
       activeTarget: "D2", // D2 | E2 | D8
@@ -1786,8 +2309,26 @@
       filledE: false,
       appliedAgg: false,
       showChart: false,
-      banner: { type: "", text: "Chọn ô mục tiêu (D2, E2 hoặc D8), gõ công thức vào thanh fx rồi bấm 'Áp dụng fx' và 'Kéo Fill Handle ↓'." }
+      bold: false,
+      italic: false,
+      underline: false,
+      fontSize: 11,
+      align: "left",
+      wrapText: false,
+      numFmt: "General",
+      condFmt: false,
+      freezePanes: true,
+      gridlines: true,
+      headings: true,
+      pageBreakPreview: false,
+      landscape: false,
+      enhanceTable: false,
+      maximized: false,
+      zoom: 100,
+      banner: { type: "", text: "Sử dụng thanh Ribbon Excel (Home · Insert · Page Layout) và thanh công thức fx bên dưới để hoàn thành các mốc." }
     };
+
+    var bookFileName = pid + "_BaiLam.xlsx";
 
     function getActiveFormula() {
       if (st.activeTarget === "E2") return st.formulaE;
@@ -1808,12 +2349,10 @@
       var r = st.rows[rowIdx];
       if (!r) return { val: "", num: NaN, err: false };
 
-      // Weighted with absolute lock: =B2*$F$3+C2*$F$2 or =C2*$F$2+B2*$F$3
       if (/^=(B2\*\$F\$3\+C2\*\$F\$2|C2\*\$F\$2\+B2\*\$F\$3|\$F\$3\*B2\+\$F\$2\*C2|\$F\$2\*C2\+\$F\$3\*B2)$/.test(up)) {
         var v = r.b * WEIGHT_QT + r.c * WEIGHT_CK;
         return { val: v.toFixed(1), num: Number(v.toFixed(1)), err: false, locked: true };
       }
-      // Weighted missing $ lock: =B2*F3+C2*F2
       if (/^=(B2\*F3\+C2\*F2|C2\*F2\+B2\*F3)$/.test(up)) {
         if (rowIdx === 0) {
           var v0 = r.b * WEIGHT_QT + r.c * WEIGHT_CK;
@@ -1821,14 +2360,12 @@
         }
         return { val: "0 (Trượt ô F" + (rowIdx + 2) + "!)", num: 0, err: true, missingLock: true };
       }
-      // Simple absolute multiply: =C2*$F$2 or =B2*$F$2
       if (/^=([BC])2\*\$F\$([23])$/.test(up) || /^=\$F\$([23])\*([BC])2$/.test(up)) {
         var col = up.indexOf("B2") !== -1 ? "b" : "c";
         var w = up.indexOf("$F$3") !== -1 ? WEIGHT_QT : WEIGHT_CK;
         var res = r[col] * w;
         return { val: res.toFixed(1), num: Number(res.toFixed(1)), err: false, locked: true };
       }
-      // Simple relative multiply missing $: =C2*F2
       if (/^=([BC])2\*F([23])$/.test(up)) {
         if (rowIdx === 0) {
           var col0 = up.indexOf("B2") !== -1 ? "b" : "c";
@@ -1838,7 +2375,6 @@
         }
         return { val: "0 (Quên khóa $!)", num: 0, err: true, missingLock: true };
       }
-      // SUM/AVERAGE on row B2:C2
       if (/^=SUM\(B2:C2\)$/.test(up)) {
         var s = r.b + r.c;
         return { val: s.toFixed(1), num: Number(s.toFixed(1)), err: false, isAgg: true };
@@ -1866,7 +2402,6 @@
       var r = st.rows[rowIdx];
       var score = !isNaN(dNum) ? dNum : r.c;
 
-      // IF(col2 op num, "a", "b")
       var mIf = f.trim().match(/^=\s*IF\s*\(\s*([BCD])2\s*(>=|<=|>|<|=)\s*(\d+(?:\.\d+)?)\s*,\s*"([^"]+)"\s*,\s*"([^"]+)"\s*\)$/i);
       if (mIf) {
         var cName = mIf[1].toUpperCase();
@@ -1876,7 +2411,6 @@
         var cond = op === ">=" ? lhs >= rhs : op === "<=" ? lhs <= rhs : op === ">" ? lhs > rhs : op === "<" ? lhs < rhs : lhs === rhs;
         return { val: cond ? mIf[4] : mIf[5], err: false, isCond: true };
       }
-      // VLOOKUP(D2, $G$2:$H$5, 2, TRUE/1)
       if (/^=VLOOKUP\([BCD]2,/.test(up)) {
         var hasLock = /\$G\$2:\$H\$5/.test(up);
         if (!hasLock && rowIdx > 0) {
@@ -1884,7 +2418,6 @@
         }
         return { val: lookupRank(score), err: false, isCond: true, locked: hasLock };
       }
-      // XLOOKUP(D2, $G$2:$G$5, $H$2:$H$5, ...)
       if (/^=XLOOKUP\([BCD]2,/.test(up)) {
         var hasXLock = /\$G\$2:\$G\$5/.test(up) && /\$H\$2:\$H\$5/.test(up);
         if (!hasXLock && rowIdx > 0) {
@@ -1921,48 +2454,56 @@
     }
 
     root.innerHTML =
-      '<div class="sb-card sb-ws">' +
-        '<div class="sb-card__head">' +
-          '<div>' +
-            '<span class="sb-eyebrow">MICROSOFT EXCEL PRACTICE WORKSPACE • ' + esc(pid) + '</span>' +
-            '<h3 class="sb-title">' + esc((practice && practice.title) || "Bảng tính Excel tương tác") + '</h3>' +
-          '</div>' +
-          '<button type="button" class="btn btn--secondary btn--sm" data-x-reset>Làm mới phiên</button>' +
-        '</div>' +
-        '<div class="sb-ws-ribbon">' +
-          '<div class="sb-ws-ribbon__row">' +
-            '<span class="sb-ws-ribbon__lbl">Ô đang chọn</span>' +
-            '<button type="button" class="sb-btn is-on" data-x-target="D2">D2 (Điểm TK / Khóa $)</button>' +
-            '<button type="button" class="sb-btn" data-x-target="E2">E2 (IF / VLOOKUP / XLOOKUP)</button>' +
-            '<button type="button" class="sb-btn" data-x-target="D8">D8 (SUM / AVERAGE)</button>' +
-          '</div>' +
-          '<div class="sb-fx-bar">' +
-            '<span class="sb-fx-tag" data-x-celltag>D2 | fx</span>' +
-            '<input type="text" class="sb-fx-input" data-x-input value="=B2*$F$3+C2*$F$2" aria-label="Thanh công thức Excel fx">' +
-            '<button type="button" class="btn btn--secondary btn--sm" data-x-apply>Áp dụng fx</button>' +
-            '<button type="button" class="btn btn--primary btn--sm" data-x-fill>Kéo Fill Handle ↓</button>' +
-          '</div>' +
-          '<div class="sb-ws-ribbon__row">' +
-            '<span class="sb-ws-ribbon__lbl">Công thức mẫu</span>' +
-            '<button type="button" class="sb-btn" data-x-preset-t="D2" data-x-preset="=B2*F3+C2*F2">Thử quên $: =B2*F3+C2*F2</button>' +
-            '<button type="button" class="sb-btn" data-x-preset-t="D2" data-x-preset="=B2*$F$3+C2*$F$2">Khóa $: =B2*$F$3+C2*$F$2</button>' +
-            '<button type="button" class="sb-btn" data-x-preset-t="E2" data-x-preset=\'=IF(D2>=5,"Đạt","Học lại")\'>=IF(...)</button>' +
-            '<button type="button" class="sb-btn" data-x-preset-t="E2" data-x-preset="=VLOOKUP(D2,$G$2:$H$5,2,TRUE)">=VLOOKUP(...)</button>' +
-            '<button type="button" class="sb-btn" data-x-preset-t="E2" data-x-preset=\'==XLOOKUP\'>=XLOOKUP(...)</button>' +
-            '<button type="button" class="sb-btn" data-x-preset-t="D8" data-x-preset="=AVERAGE(D2:D6)">=AVERAGE(...)</button>' +
-            '<button type="button" class="sb-btn" data-x-preset-t="D8" data-x-preset="=SUM(D2:D6)">=SUM(...)</button>' +
-          '</div>' +
-          '<div class="sb-ws-ribbon__row">' +
-            '<span class="sb-ws-ribbon__lbl">Dữ liệu &amp; Trực quan</span>' +
-            '<button type="button" class="sb-btn" data-x-clean>Lọc dữ liệu bẩn (TRIM / UNIQUE)</button>' +
-            '<button type="button" class="sb-btn" data-x-chart>Tạo biểu đồ cột trực tiếp</button>' +
-          '</div>' +
-        '</div>' +
-        '<div class="sb-ws-banner" data-x-banner></div>' +
-        '<div class="sb-sheet-wrap" data-x-grid></div>' +
+      '<div class="mse-app" data-x-app>' +
+        '<div class="mse-topbar">' +
+          '<div class="mse-topbar__left">' +
+            '<span class="mse-file-btn">≡ File</span>' +
+            '<span class="mse-autosave">AutoSave <span class="mse-switch" aria-hidden="true"></span></span>' +
+          "</div>" +
+          '<div class="mse-tabs" role="tablist" aria-label="Thẻ Ribbon Excel">' +
+            '<button type="button" class="mse-tab is-active" data-x-tab="home">Home</button>' +
+            '<button type="button" class="mse-tab" data-x-tab="insert">Insert</button>' +
+            '<button type="button" class="mse-tab" data-x-tab="layout">Page Layout</button>' +
+          "</div>" +
+          '<div class="mse-topbar__right">' +
+            '<span class="mse-docname" title="' + esc(bookFileName) + '">' + esc(bookFileName) + "</span>" +
+            '<button type="button" class="mse-reset-btn" data-x-max title="Phóng to / Thu nhỏ khung Excel">⛶ Phóng to</button>' +
+            '<button type="button" class="mse-reset-btn" data-x-reset title="Làm mới toàn bộ phiên Excel">↻ Làm mới</button>' +
+          "</div>" +
+        "</div>" +
+        '<div class="mse-ribbon-shell"><div class="mse-ribbon" role="toolbar" aria-label="Thanh Ribbon Excel" data-x-ribbon></div></div>' +
+        '<div class="mse-fxbar">' +
+          '<button type="button" class="mse-namebox" data-x-cycle-target title="Bấm để chuyển nhanh ô mục tiêu (D2 / E2 / D8)"><span data-x-celltag>D2</span><span class="mse-caret">▾</span></button>' +
+          '<div class="mse-fxwrap">' +
+            '<button type="button" class="mse-fx-act" data-x-cancel title="Hủy nhập">✕</button>' +
+            '<button type="button" class="mse-fx-act mse-fx-act--ok" data-x-apply title="Áp dụng công thức (Enter)">✓</button>' +
+            '<span class="mse-fx-ico">fx</span>' +
+            '<input type="text" class="mse-fx-input" data-x-input value="=B2*$F$3+C2*$F$2" aria-label="Thanh công thức Excel fx">' +
+            '<button type="button" class="mse-fx-go mse-fx-go--ghost" data-x-apply>Áp dụng fx</button>' +
+            '<button type="button" class="mse-fx-go" data-x-fill>Fill Handle ↓</button>' +
+          "</div>" +
+        "</div>" +
+        '<div class="mse-presets">' +
+          '<span class="mse-presets__lbl">Ô:</span>' +
+          '<button type="button" class="mse-pill is-on" data-x-target="D2">D2</button>' +
+          '<button type="button" class="mse-pill" data-x-target="E2">E2</button>' +
+          '<button type="button" class="mse-pill" data-x-target="D8">D8</button>' +
+          '<span class="mse-presets__lbl" style="margin-left:6px;">Mẫu fx:</span>' +
+          '<button type="button" class="mse-pill" data-x-preset-t="D2" data-x-preset="=B2*F3+C2*F2">Quên $: =B2*F3+C2*F2</button>' +
+          '<button type="button" class="mse-pill" data-x-preset-t="D2" data-x-preset="=B2*$F$3+C2*$F$2">Khóa $: =B2*$F$3+C2*$F$2</button>' +
+          '<button type="button" class="mse-pill" data-x-preset-t="E2" data-x-preset=\'=IF(D2>=5,"Đạt","Học lại")\'>=IF(...)</button>' +
+          '<button type="button" class="mse-pill" data-x-preset-t="E2" data-x-preset="=VLOOKUP(D2,$G$2:$H$5,2,TRUE)">=VLOOKUP(...)</button>' +
+          '<button type="button" class="mse-pill" data-x-preset-t="E2" data-x-preset="==XLOOKUP">=XLOOKUP(...)</button>' +
+          '<button type="button" class="mse-pill" data-x-preset-t="D8" data-x-preset="=AVERAGE(D2:D6)">=AVERAGE(...)</button>' +
+          '<button type="button" class="mse-pill" data-x-preset-t="D8" data-x-preset="=SUM(D2:D6)">=SUM(...)</button>' +
+        "</div>" +
+        '<div class="mse-guide" data-x-guide></div>' +
+        '<div class="mse-toast" data-x-banner></div>' +
+        '<div class="mse-sheet-wrap" data-x-grid></div>' +
         '<div data-x-chart-slot></div>' +
-        '<div data-x-footer></div>' +
-      '</div>';
+        '<div class="mse-sheetbar" data-x-status></div>' +
+      "</div>" +
+      '<div data-x-footer style="margin-top:10px;"></div>';
 
     var xlBtn = root.querySelector('[data-x-preset="==XLOOKUP"]');
     if (xlBtn) xlBtn.setAttribute("data-x-preset", '=XLOOKUP(D2,$G$2:$G$5,$H$2:$H$5,"Chưa xếp",-1)');
@@ -1977,72 +2518,173 @@
       tracker.emitState(parts.length ? parts.join(" • ") : "Đang mở bảng tính Excel");
     }
 
+    function getNextGuideStep() {
+      for (var i = 0; i < excelDefs.length; i++) {
+        if (!tracker.verified[i]) {
+          return { idx: i, def: excelDefs[i] };
+        }
+      }
+      return null;
+    }
+
+    function fmtNumDisplay(n) {
+      if (st.numFmt === "Percent") return (n * 10).toFixed(0) + "%";
+      if (st.numFmt === "Comma") return n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      return n.toFixed(1);
+    }
+
     function render() {
+      var nextStep = getNextGuideStep();
+      var spotTab = nextStep && nextStep.def ? nextStep.def.tab : "";
+      var spotSel = nextStep && nextStep.def ? nextStep.def.spotSel : "";
+
+      var appEl = root.querySelector("[data-x-app]");
+      if (appEl) appEl.classList.toggle("is-maximized", !!st.maximized);
+      var maxBtn = root.querySelector("[data-x-max]");
+      if (maxBtn) maxBtn.textContent = st.maximized ? "✕ Thu nhỏ" : "⛶ Phóng to";
+
+      root.querySelectorAll("[data-x-tab]").forEach(function (t) {
+        var tName = t.getAttribute("data-x-tab");
+        t.classList.toggle("is-active", tName === st.activeTab);
+        t.classList.toggle("mse-spotlight", !!(spotTab && tName === spotTab && st.activeTab !== spotTab));
+      });
+
+      var ribbonEl = root.querySelector("[data-x-ribbon]");
+      if (ribbonEl) {
+        ribbonEl.innerHTML = renderExcelRibbonHtml(st.activeTab, st);
+        if (spotSel && st.activeTab === spotTab) {
+          var spotBtn = ribbonEl.querySelector(spotSel);
+          if (spotBtn) spotBtn.classList.add("mse-spotlight");
+        }
+      }
+
       root.querySelectorAll("[data-x-target]").forEach(function (b) {
         b.classList.toggle("is-on", b.getAttribute("data-x-target") === st.activeTarget);
       });
-      var cleanBtn = root.querySelector("[data-x-clean]");
-      if (cleanBtn) cleanBtn.classList.toggle("is-on", st.cleaned);
-      var chartBtn = root.querySelector("[data-x-chart]");
-      if (chartBtn) chartBtn.classList.toggle("is-on", st.showChart);
 
-      root.querySelector("[data-x-celltag]").textContent = st.activeTarget + " | fx";
+      var cellTag = root.querySelector("[data-x-celltag]");
+      if (cellTag) cellTag.textContent = st.activeTarget;
       var inp = root.querySelector("[data-x-input]");
       if (inp && document.activeElement !== inp) inp.value = getActiveFormula();
 
+      var guideEl = root.querySelector("[data-x-guide]");
+      if (guideEl) {
+        if (!nextStep) {
+          guideEl.className = "mse-guide is-done";
+          guideEl.innerHTML =
+            '<span class="mse-guide__step">✓ Hoàn thành toàn bộ hướng dẫn thực hành Excel (' + excelDefs.length + "/" + excelDefs.length + " mốc) — Sẵn sàng nộp bài.</span>";
+        } else {
+          guideEl.className = "mse-guide";
+          guideEl.innerHTML =
+            '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">' +
+              '<span class="mse-guide__step">Hướng dẫn Bước ' + (nextStep.idx + 1) + "/" + excelDefs.length + ":</span>" +
+              "<span>" + esc(nextStep.def.label) + "</span>" +
+              '<span class="mse-guide__path">' + esc(nextStep.def.path || "") + "</span>" +
+            "</div>" +
+            '<button type="button" class="mse-guide__btn" data-x-locate>Mở thẻ &amp; chỉ nút</button>';
+        }
+      }
+
       var bEl = root.querySelector("[data-x-banner]");
-      bEl.className = "sb-ws-banner" + (st.banner.type ? " is-" + st.banner.type : "");
-      bEl.textContent = st.banner.text;
+      if (bEl) {
+        bEl.className = "mse-toast" + (st.banner.type ? " is-" + st.banner.type : "");
+        bEl.textContent = st.banner.text;
+      }
+
+      var activeCol = st.activeTarget.charAt(0);
+      var activeRowNum = Number(st.activeTarget.slice(1));
+      var cellStyle =
+        "text-align:" + st.align + ";" +
+        (st.bold ? "font-weight:700;" : "") +
+        (st.italic ? "font-style:italic;" : "") +
+        (st.underline ? "text-decoration:underline;" : "");
 
       var dNums = [];
       var bodyHtml = st.rows.map(function (r, idx) {
+        var rowNum = idx + 2;
         var showD = st.appliedD && (idx === 0 || st.filledD);
-        var resD = showD ? evalNumericD(st.formulaD, idx) : { val: idx === 0 ? "(chạy fx D2)" : "—", num: NaN, err: false };
+        var resD = showD ? evalNumericD(st.formulaD, idx) : { val: idx === 0 ? "(nhấp D2 → chạy fx)" : "—", num: NaN, err: false };
         dNums.push(resD.num);
 
         var showE = st.appliedE && (idx === 0 || st.filledE);
-        var resE = showE ? evalCondE(st.formulaE, idx, resD.num) : { val: idx === 0 ? "(chạy fx E2)" : "—", err: false };
+        var resE = showE ? evalCondE(st.formulaE, idx, resD.num) : { val: idx === 0 ? "(nhấp E2 → chạy fx)" : "—", err: false };
 
         var fCell = idx === 0
-          ? '<td class="sb-cell-const"><b>0.7</b> <small>($F$2 CK)</small></td>'
+          ? '<td class="mse-cell-const"><b>0.7</b> <small>($F$2 CK)</small></td>'
           : idx === 1
-            ? '<td class="sb-cell-const"><b>0.3</b> <small>($F$3 QT)</small></td>'
-            : '<td class="sb-cell-empty">(trống)</td>';
+            ? '<td class="mse-cell-const"><b>0.3</b> <small>($F$3 QT)</small></td>'
+            : '<td class="mse-cell-empty"></td>';
 
         var gCell = idx < LOOKUP_TBL.length
-          ? '<td class="sb-cell-const">' + LOOKUP_TBL[idx].min + " → " + LOOKUP_TBL[idx].label + "</td>"
-          : '<td class="sb-cell-empty"></td>';
+          ? '<td class="mse-cell-const">' + LOOKUP_TBL[idx].min + " → " + LOOKUP_TBL[idx].label + "</td>"
+          : '<td class="mse-cell-empty"></td>';
 
         var nameDisp = r.dirty
-          ? '<span class="sb-bad-sp">' + esc(r.name).replace(/ /g, "·") + "</span>" + (r.dup ? ' <small style="color:#dc2626;">(Trùng!)</small>' : "")
+          ? '<span class="sb-bad-sp">' + esc(r.name).replace(/ /g, "·") + "</span>" + (r.dup ? ' <small style="color:#dc2626;font-weight:700;">(Trùng!)</small>' : "")
           : esc(r.name);
+
+        var cfB = st.condFmt ? (r.b < 5 ? " mse-cf-low" : r.b >= 8.5 ? " mse-cf-high" : "") : "";
+        var cfC = st.condFmt ? (r.c < 5 ? " mse-cf-low" : r.c >= 8.5 ? " mse-cf-high" : "") : "";
+        var cfD = st.condFmt && !isNaN(resD.num) ? (resD.num < 5 ? " mse-cf-low" : resD.num >= 8 ? " mse-cf-high" : "") : "";
+
+        var selD = idx === 0 && st.activeTarget === "D2";
+        var selE = idx === 0 && st.activeTarget === "E2";
+
+        var dDisp = showD && !resD.err && !isNaN(resD.num) ? fmtNumDisplay(resD.num) : resD.val;
 
         return (
           "<tr>" +
-            '<td class="sb-row-num">' + (idx + 2) + "</td>" +
-            "<td>" + nameDisp + "</td>" +
-            '<td class="sb-num">' + r.b.toFixed(1) + "</td>" +
-            '<td class="sb-num">' + r.c.toFixed(1) + "</td>" +
-            '<td class="sb-cell-res' + (resD.err ? " is-err" : showD ? " is-ok" : "") + '">' + esc(resD.val) + "</td>" +
-            '<td class="sb-cell-res' + (resE.err ? " is-err" : showE ? " is-ok" : "") + '">' + esc(resE.val) + "</td>" +
+            '<td class="mse-rh' + (activeRowNum === rowNum ? " is-row-active" : "") + '">' + rowNum + "</td>" +
+            '<td style="' + cellStyle + '">' + nameDisp + "</td>" +
+            '<td class="mse-num' + cfB + '">' + fmtNumDisplay(r.b) + "</td>" +
+            '<td class="mse-num' + cfC + '">' + fmtNumDisplay(r.c) + "</td>" +
+            '<td class="' + (idx === 0 ? "mse-cell-target " : "") + (selD ? "mse-cell-selected " : "") + (resD.err ? "mse-cell-err" : showD ? "mse-cell-ok" : "mse-cell-empty") + cfD + '"' + (idx === 0 ? ' data-x-target="D2" title="Nhấp chọn ô D2"' : "") + ">" +
+              esc(dDisp) +
+              (selD ? '<span class="mse-fill-handle" data-x-fill title="Kéo Fill Handle xuống toàn cột D"></span>' : "") +
+            "</td>" +
+            '<td class="' + (idx === 0 ? "mse-cell-target " : "") + (selE ? "mse-cell-selected " : "") + (resE.err ? "mse-cell-err" : showE ? "mse-cell-ok" : "mse-cell-empty") + '"' + (idx === 0 ? ' data-x-target="E2" title="Nhấp chọn ô E2"' : "") + ">" +
+              esc(resE.val) +
+              (selE ? '<span class="mse-fill-handle" data-x-fill title="Kéo Fill Handle xuống toàn cột E"></span>' : "") +
+            "</td>" +
             fCell +
             gCell +
           "</tr>"
         );
       }).join("");
 
-      var aggRes = st.appliedAgg ? evalAgg(st.formulaAgg, dNums) : { val: "(chọn D8 gõ SUM/AVERAGE)", err: false };
+      var aggRes = st.appliedAgg ? evalAgg(st.formulaAgg, dNums) : { val: "(nhấp D8 → AutoSum / SUM / AVERAGE)", err: false };
+      var selD8 = st.activeTarget === "D8";
       var sumRow =
         '<tr style="background:#f8fafc;font-weight:700;">' +
-          '<td class="sb-row-num">8</td>' +
-          '<td colspan="3">Tổng hợp lớp (Ô D8)</td>' +
-          '<td colspan="2" class="sb-cell-res' + (aggRes.err ? " is-err" : st.appliedAgg ? " is-ok" : "") + '">' + esc(aggRes.val) + "</td>" +
-          '<td colspan="2" class="sb-cell-empty">Bảng tra G2:H5</td>' +
+          '<td class="mse-rh' + (activeRowNum === 8 ? " is-row-active" : "") + '">8</td>' +
+          '<td colspan="3" style="' + cellStyle + '">Tổng hợp lớp (Ô D8)</td>' +
+          '<td colspan="2" data-x-target="D8" title="Nhấp chọn ô D8" class="mse-cell-target ' + (selD8 ? "mse-cell-selected " : "") + (aggRes.err ? "mse-cell-err" : st.appliedAgg ? "mse-cell-ok" : "mse-cell-empty") + '">' +
+            esc(aggRes.val) +
+          "</td>" +
+          '<td colspan="2" class="mse-cell-empty">Bảng tra G2:H5</td>' +
         "</tr>";
 
+      var gridCls = "mse-grid" +
+        (st.wrapText ? " is-wrap" : "") +
+        (!st.gridlines ? " no-gridlines" : "") +
+        (!st.headings ? " no-headings" : "") +
+        (st.enhanceTable ? " is-enhanced" : "") +
+        (st.pageBreakPreview ? " is-pagebreak" : "");
+      var scale = st.zoom / 100;
+      var gridFontPx = Math.round(((st.fontSize || 11) + 2) * scale * 10) / 10;
+
       root.querySelector("[data-x-grid]").innerHTML =
-        '<table class="sb-excel-tbl">' +
-          "<thead><tr><th></th><th>A (Họ tên)</th><th>B (QT)</th><th>C (CK)</th><th>D (Tổng kết)</th><th>E (Xếp loại)</th><th>F (Trọng số)</th><th>G:H (Bảng tra)</th></tr></thead>" +
+        '<table class="' + gridCls + '" style="font-size:' + gridFontPx + 'px;">' +
+          "<thead><tr>" +
+            '<th class="mse-corner"></th>' +
+            '<th' + (activeCol === "A" ? ' class="is-col-active"' : "") + '>A (Họ tên)</th>' +
+            '<th' + (activeCol === "B" ? ' class="is-col-active"' : "") + '>B (QT)</th>' +
+            '<th' + (activeCol === "C" ? ' class="is-col-active"' : "") + '>C (CK)</th>' +
+            '<th' + (activeCol === "D" ? ' class="is-col-active"' : "") + '>D (Tổng kết)</th>' +
+            '<th' + (activeCol === "E" ? ' class="is-col-active"' : "") + '>E (Xếp loại)</th>' +
+            '<th' + (activeCol === "F" ? ' class="is-col-active"' : "") + '>F (Trọng số)</th>' +
+            '<th>G:H (Bảng tra)</th>' +
+          "</tr></thead>" +
           "<tbody>" + bodyHtml + sumRow + "</tbody>" +
         "</table>";
 
@@ -2054,22 +2696,39 @@
           var shortName = r.name.trim().split(" ").slice(-2).join(" ");
           return (
             '<div class="sb-ws-chart-col">' +
-              '<span class="sb-ws-chart-val">' + v.toFixed(1) + "</span>" +
-              '<div class="sb-ws-chart-bar" style="height:' + h + 'px;"></div>' +
-              '<span class="sb-ws-chart-lbl">' + esc(shortName) + "</span>" +
+              '<span class="sb-ws-chart-val" style="color:#0f172a;">' + v.toFixed(1) + "</span>" +
+              '<div class="sb-ws-chart-bar" style="height:' + h + 'px;background:linear-gradient(180deg,#22c55e,#107c41);"></div>' +
+              '<span class="sb-ws-chart-lbl" style="color:#475569;">' + esc(shortName) + "</span>" +
             "</div>"
           );
         }).join("");
         chartSlot.innerHTML =
-          '<div class="sb-ws-chart-box">' +
-            '<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:4px;">' +
+          '<div class="mse-chart-wrap">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:4px;color:#0f172a;">' +
               '<b>Biểu đồ cột (Clustered Column) — Kết quả học tập CSE122</b>' +
-              '<small style="color:var(--c-text-muted);">Đơn vị: Điểm (thang 10) • Có Data Labels</small>' +
-            '</div>' +
-            '<div class="sb-ws-chart-bars">' + barsHtml + "</div>" +
+              '<small style="color:#64748b;">Đơn vị: Điểm (thang 10) • Data Labels</small>' +
+            "</div>" +
+            '<div class="sb-ws-chart-bars" style="border-bottom-color:#cbd5e1;">' + barsHtml + "</div>" +
           "</div>";
       } else {
         chartSlot.innerHTML = "";
+      }
+
+      var statusEl = root.querySelector("[data-x-status]");
+      if (statusEl) {
+        statusEl.innerHTML =
+          '<div class="mse-sheet-tabs">' +
+            '<span class="mse-sheet-tab">Sheet1</span>' +
+            '<span class="mse-sheet-tab--add" aria-hidden="true">+</span>' +
+          "</div>" +
+          '<div class="mse-sheetbar__right">' +
+            '<span>Ready &nbsp;|&nbsp; ' + st.rows.length + ' dòng &nbsp;|&nbsp; ' + (st.landscape ? "Landscape" : "Portrait") + (st.freezePanes ? " • Freeze" : "") + "</span>" +
+            '<span class="msw-zoom-ctrl">' +
+              '<button type="button" class="msw-zoom-btn" data-x-zoom="-10" title="Thu nhỏ bảng tính">−</button>' +
+              '<span class="mono" style="min-width:36px;text-align:center;">' + st.zoom + "%</span>" +
+              '<button type="button" class="msw-zoom-btn" data-x-zoom="10" title="Phóng to bảng tính">+</button>' +
+            "</span>" +
+          "</div>";
       }
 
       root.querySelector("[data-x-footer]").innerHTML = tracker.renderFooterHtml();
@@ -2089,14 +2748,14 @@
           st.banner = {
             type: "warn",
             text: r1.missingLock
-              ? "⚠ Lỗi quên khóa tham chiếu tuyệt đối ($)! Khi kéo xuống dòng 3+, ô F2 bị trượt sang ô rỗng. Hãy thêm $ (vd: =B2*$F$3+C2*$F$2) rồi kéo Fill Handle lại."
+              ? "⚠ Lỗi quên khóa tham chiếu tuyệt đối ($)! Khi kéo xuống dòng 3+, ô F2 bị trượt sang ô rỗng. Hãy thêm $ (vd: =B2*$F$3+C2*$F$2) rồi bấm Fill / Kéo Fill Handle lại."
               : "⚠ Công thức ô D2 chưa hợp lệ (" + r0.val + "). Thử =B2*$F$3+C2*$F$2 hoặc =SUM(B2:C2)."
           };
         } else if (st.filledD && r0.locked) {
           tracker.verifyByKey("lockFill", "Đã chạy công thức khóa $ (" + raw + ") và kéo Fill Handle 0 lỗi");
           st.banner = { type: "ok", text: "✓ Chuẩn xác! Công thức khóa tuyệt đối " + raw + " đã kéo Fill Handle xuống toàn bộ bảng không lỗi." };
         } else if (!st.filledD) {
-          st.banner = { type: "", text: "Ô D2 tính ra " + r0.val + ". Hãy bấm 'Kéo Fill Handle ↓' để kiểm tra tham chiếu khi sao chép xuống các dòng dưới!" };
+          st.banner = { type: "", text: "Ô D2 tính ra " + r0.val + ". Hãy bấm nút 'Fill' trên Ribbon hoặc 'Fill Handle ↓' để sao chép xuống các dòng dưới!" };
         } else if (r0.isAgg) {
           tracker.verifyByKey("agg", "Đã áp dụng công thức tổng hợp " + raw);
           st.banner = { type: "ok", text: "✓ Đã áp dụng " + raw + " cho cột D." };
@@ -2119,7 +2778,7 @@
           tracker.verifyByKey("cond", "Đã chạy hàm điều kiện/tra cứu " + raw + " và kéo Fill Handle");
           st.banner = { type: "ok", text: "✓ Chuẩn xác! Đã thực thi và kéo Fill Handle công thức " + raw + " cho cột Xếp loại." };
         } else if (e0.isCond) {
-          st.banner = { type: "", text: "Ô E2 ra kết quả '" + e0.val + "'. Hãy bấm 'Kéo Fill Handle ↓' để áp dụng cho toàn bộ danh sách!" };
+          st.banner = { type: "", text: "Ô E2 ra kết quả '" + e0.val + "'. Hãy bấm 'Fill' trên Ribbon hoặc 'Fill Handle ↓' để áp dụng cho toàn bộ danh sách!" };
         }
       } else {
         st.appliedAgg = true;
@@ -2136,7 +2795,115 @@
       emitExcelSummary();
     }
 
+    root.addEventListener("change", function (e) {
+      var chk = e.target.closest("[data-x-chk]");
+      if (!chk) return;
+      var k = chk.getAttribute("data-x-chk");
+      if (k === "gridlines") {
+        st.gridlines = chk.checked;
+        st.banner = { type: "", text: st.gridlines ? "Đã bật Print Gridlines (hiển thị đường lưới ô)." : "Đã tắt Print Gridlines (ẩn đường lưới khi in)." };
+      } else if (k === "headings") {
+        st.headings = chk.checked;
+        st.banner = { type: "", text: st.headings ? "Đã bật Print Headings (hiển thị tiêu đề cột A,B,C và dòng 1,2,3)." : "Đã tắt Print Headings." };
+      } else if (k === "pageBreak") {
+        st.pageBreakPreview = chk.checked;
+        st.banner = { type: "", text: st.pageBreakPreview ? "Đã bật đường ngắt trang (Page Break Preview)." : "Đã tắt đường ngắt trang." };
+      }
+      render();
+    });
+
     root.addEventListener("click", function (e) {
+      if (e.target.closest("[data-x-max]")) {
+        st.maximized = !st.maximized;
+        if (st.maximized && st.zoom <= 100) st.zoom = 110;
+        else if (!st.maximized && st.zoom === 110) st.zoom = 100;
+        render();
+        return;
+      }
+      var zoomBtn = e.target.closest("[data-x-zoom]");
+      if (zoomBtn) {
+        var delta = Number(zoomBtn.getAttribute("data-x-zoom")) || 0;
+        st.zoom = Math.max(80, Math.min(140, st.zoom + delta));
+        render();
+        return;
+      }
+      if (e.target.closest("[data-x-locate]")) {
+        var ns = getNextGuideStep();
+        if (ns && ns.def) {
+          if (ns.def.tab) st.activeTab = ns.def.tab;
+          if (ns.def.key === "lockFill") st.activeTarget = "D2";
+          else if (ns.def.key === "cond") st.activeTarget = "E2";
+          else if (ns.def.key === "agg") st.activeTarget = "D8";
+          st.banner = { type: "", text: "👉 " + ns.def.hint };
+          render();
+        }
+        return;
+      }
+      var tabBtn = e.target.closest("[data-x-tab]");
+      if (tabBtn) {
+        st.activeTab = tabBtn.getAttribute("data-x-tab") || "home";
+        render();
+        return;
+      }
+      if (e.target.closest("[data-x-cycle-target]")) {
+        var order = ["D2", "E2", "D8"];
+        st.activeTarget = order[(order.indexOf(st.activeTarget) + 1) % order.length];
+        var inpC = root.querySelector("[data-x-input]");
+        if (inpC) inpC.value = getActiveFormula();
+        render();
+        return;
+      }
+      if (e.target.closest("[data-x-cancel]")) {
+        var inpX = root.querySelector("[data-x-input]");
+        if (inpX) inpX.value = getActiveFormula();
+        return;
+      }
+      var fmtBtn = e.target.closest("[data-x-fmt]");
+      if (fmtBtn) {
+        var fk = fmtBtn.getAttribute("data-x-fmt");
+        if (fk === "bold") st.bold = !st.bold;
+        if (fk === "italic") st.italic = !st.italic;
+        if (fk === "underline") st.underline = !st.underline;
+        render();
+        return;
+      }
+      var alignBtn = e.target.closest("[data-x-align]");
+      if (alignBtn) {
+        st.align = alignBtn.getAttribute("data-x-align") || "left";
+        render();
+        return;
+      }
+      var ribBtn = e.target.closest("[data-x-rib]");
+      if (ribBtn) {
+        var rk = ribBtn.getAttribute("data-x-rib");
+        if (rk === "fontUp") st.fontSize = Math.min(16, (st.fontSize || 11) + 1);
+        else if (rk === "fontDown") st.fontSize = Math.max(9, (st.fontSize || 11) - 1);
+        else if (rk === "clearFmt") { st.bold = false; st.italic = false; st.underline = false; st.condFmt = false; st.numFmt = "General"; st.align = "left"; }
+        else if (rk === "wrap") st.wrapText = !st.wrapText;
+        else if (rk === "condFmt") { st.condFmt = !st.condFmt; st.banner = { type: "ok", text: st.condFmt ? "✓ Đã bật Conditional Formatting (tô đỏ điểm < 5.0, tô xanh điểm ≥ 8.0)." : "Đã tắt Conditional Formatting." }; }
+        else if (rk === "numPct") st.numFmt = st.numFmt === "Percent" ? "General" : "Percent";
+        else if (rk === "numComma") st.numFmt = st.numFmt === "Comma" ? "General" : "Comma";
+        else if (rk === "numCurr") st.numFmt = st.numFmt === "Currency" ? "General" : "Currency";
+        else if (rk === "sort") { st.rows.sort(function (a, b) { return a.name.trim().localeCompare(b.name.trim(), "vi"); }); st.banner = { type: "", text: "Đã sắp xếp danh sách theo cột Họ tên (A → Z)." }; }
+        else if (rk === "freeze") { st.freezePanes = !st.freezePanes; st.banner = { type: "", text: st.freezePanes ? "Đã bật Freeze Panes (cố định hàng tiêu đề)." : "Đã tắt Freeze Panes." }; }
+        else if (rk === "enhance") { st.enhanceTable = !st.enhanceTable; st.banner = { type: "", text: st.enhanceTable ? "Đã áp dụng Enhance Table / Table Styles (tô xen kẽ dòng)." : "Đã tắt tô xen kẽ bảng." }; }
+        else if (rk === "orientation") { st.landscape = !st.landscape; st.banner = { type: "", text: "Hướng giấy in: " + (st.landscape ? "Landscape (Ngang)" : "Portrait (Dọc)") + "." }; }
+        else if (rk === "pageBreak") { st.pageBreakPreview = !st.pageBreakPreview; st.banner = { type: "", text: st.pageBreakPreview ? "Đã bật Page Break Preview (đường ngắt trang nét đứt xanh)." : "Đã tắt Page Break Preview." }; }
+        else if (rk === "printTitles" || rk === "printPreview") { st.banner = { type: "ok", text: "✓ Đã xem trước cấu hình in: Khổ A4, " + (st.landscape ? "Landscape" : "Portrait") + ", Print Titles = $1:$1." }; }
+        else if (rk === "pivot" || rk === "pivotChart") { st.banner = { type: "ok", text: "✓ Sẵn sàng dựng PivotTable từ vùng A1:E7 (hãy hoàn thiện công thức cột D, E và bấm Chart để trực quan hóa)." }; }
+        render();
+        return;
+      }
+      if (e.target.closest("[data-x-autosum]")) {
+        st.activeTarget = "D8";
+        var fSum = st.formulaAgg || "=AVERAGE(D2:D6)";
+        if (!/^=(SUM|AVERAGE)\(/i.test(fSum)) fSum = "=AVERAGE(D2:D6)";
+        st.formulaAgg = fSum;
+        var inpS = root.querySelector("[data-x-input]");
+        if (inpS) inpS.value = fSum;
+        runApply(false);
+        return;
+      }
       var msBtn = e.target.closest("[data-ws-ms]");
       if (msBtn) {
         st.banner = { type: "", text: tracker.getHintForIndex(Number(msBtn.getAttribute("data-ws-ms"))) };
@@ -2144,13 +2911,18 @@
         return;
       }
       if (e.target.closest("[data-x-reset]")) {
+        st.activeTab = "home";
         st.rows = INITIAL_ROWS.map(function (r) { return { name: r.name, b: r.b, c: r.c, dup: !!r.dup, dirty: !!r.dirty }; });
         st.cleaned = false; st.appliedD = false; st.filledD = false; st.appliedE = false; st.filledE = false; st.appliedAgg = false; st.showChart = false;
-        st.banner = { type: "", text: "Đã đặt lại bảng tính về dữ liệu thô ban đầu." };
+        st.bold = false; st.italic = false; st.underline = false; st.condFmt = false; st.enhanceTable = false; st.pageBreakPreview = false; st.numFmt = "General"; st.align = "left";
+        tracker.resetAll();
+        st.banner = { type: "", text: "Đã làm mới toàn bộ phiên Excel và đặt lại tiến độ về Bước 1." };
         render();
         emitExcelSummary();
         return;
       }
+      if (e.target.closest("[data-x-fill]")) { runApply(true); return; }
+      if (e.target.closest("[data-x-apply]")) { runApply(false); return; }
       var tgt = e.target.closest("[data-x-target]");
       if (tgt) {
         st.activeTarget = tgt.getAttribute("data-x-target");
@@ -2166,12 +2938,10 @@
         setActiveFormula(fVal);
         var inp2 = root.querySelector("[data-x-input]");
         if (inp2) inp2.value = fVal;
-        st.banner = { type: "", text: "Đã điền mẫu " + fVal + " vào thanh fx ô " + st.activeTarget + ". Bấm 'Áp dụng fx' hoặc 'Kéo Fill Handle ↓' để chạy!" };
+        st.banner = { type: "", text: "Đã điền mẫu " + fVal + " vào thanh fx ô " + st.activeTarget + ". Bấm 'Áp dụng fx' hoặc 'Fill Handle ↓' để chạy!" };
         render();
         return;
       }
-      if (e.target.closest("[data-x-apply]")) { runApply(false); return; }
-      if (e.target.closest("[data-x-fill]")) { runApply(true); return; }
       if (e.target.closest("[data-x-clean]")) {
         var seen = {};
         var cleanList = [];
