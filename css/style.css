@@ -6940,7 +6940,7 @@ body.cr-drawer-collapsed .cr-drawer {
 /* Bố cục 2 cột bên dưới: 65% Đề bài dịu mắt | 35% Sticky Tóm tắt + Rubric */
 .pdetail-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+  grid-template-columns: minmax(0, 1fr) 300px;
   gap: var(--sp-5);
   align-items: start;
   min-width: 0;
