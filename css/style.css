@@ -1280,7 +1280,7 @@ body[data-role="student"] { --c-shell: #091b30; }
 .chapter-card--locked .chapter-card__desc { color: var(--c-text-muted); }
 
 /* Practice (D15 + D29 + D35) */
-.practice-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-4); align-items: start; }
+.practice-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); align-items: start; }
 .practice-work { display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0; }
 .step-current {
   background: var(--tint-sky);
@@ -12069,7 +12069,7 @@ body.cr-drawer-collapsed .cr-drawer {
    Chặng 2 — Phòng thực hành tương tác, Tệp mẫu 1-nhấp & Đính kèm
    ============================================================ */
 .cr-stage:has(.practice-layout) {
-  max-width: 1180px;
+  max-width: 1360px;
   padding-bottom: 84px;
 }
 

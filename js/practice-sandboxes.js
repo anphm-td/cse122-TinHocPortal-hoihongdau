@@ -832,7 +832,78 @@
       ".sb-ws-ms{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;font-size:11.5px;font-weight:600;border:1px solid var(--c-border);background:transparent;color:var(--c-text-muted);cursor:pointer;transition:border-color .15s,background .15s}" +
       ".sb-ws-ms:hover{border-color:var(--c-teal);color:var(--c-text)}" +
       ".sb-ws-ms.is-done{border-color:rgba(16,185,129,.48);background:rgba(16,185,129,.14);color:#10b981}" +
-      "@media (max-width:640px){.sb-ws-cgse-grid{grid-template-columns:1fr}.sb-ws-ppt-thumbs{grid-template-columns:1fr}.sb-ws-ppt-16x9{aspect-ratio:auto}}";
+      /* Modern Fluent / WPS Office Word Ribbon UI */
+      ".msw-app{border-radius:12px;overflow:visible;border:1px solid #e2e8f0;background:#f3f4f6;color:#1e293b;box-shadow:0 8px 24px rgba(15,23,42,.08);font-family:'Segoe UI',Roboto,sans-serif;display:flex;flex-direction:column}" +
+      ".msw-app.is-maximized{position:fixed;inset:14px;z-index:1600;border-radius:14px;box-shadow:0 24px 64px rgba(15,23,42,.45);max-height:calc(100vh - 28px);overflow:hidden}" +
+      ".msw-app.is-maximized .msw-desk{flex:1;overflow-y:auto;padding:28px 24px}" +
+      ".msw-app.is-maximized .msw-page{max-width:794px;min-height:820px}" +
+      ".msw-topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:7px 14px 4px;border-radius:11px 11px 0 0;background:#f3f4f6;font-size:12.5px;color:#334155}" +
+      ".msw-topbar__left{display:flex;align-items:center;gap:10px}" +
+      ".msw-file-btn{display:inline-flex;align-items:center;gap:5px;font-weight:600;color:#1e293b;padding:3px 6px;border-radius:5px}" +
+      ".msw-autosave{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:#64748b}" +
+      ".msw-switch{width:28px;height:15px;border-radius:999px;background:#cbd5e1;position:relative;display:inline-block}" +
+      ".msw-switch::after{content:'';position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2)}" +
+      ".msw-tabs{display:flex;align-items:center;gap:4px;flex-wrap:wrap}" +
+      ".msw-tab{position:relative;padding:5px 11px 7px;border:0;background:transparent;color:#475569;font-size:12.5px;font-weight:500;cursor:pointer;transition:color .12s}" +
+      ".msw-tab:hover{color:#1a73e8}" +
+      ".msw-tab.is-active{color:#1a73e8;font-weight:700}" +
+      ".msw-tab.is-active::before{content:'';position:absolute;left:10px;right:10px;bottom:0;height:2.5px;border-radius:2px;background:#1a73e8}" +
+      ".msw-topbar__right{display:flex;align-items:center;gap:8px;flex-shrink:0}" +
+      ".msw-docname{font-size:11.5px;color:#64748b;font-weight:500;max-width:170px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
+      ".msw-reset-btn{padding:4px 11px;border-radius:6px;border:1px solid #cbd5e1;background:#fff;color:#1e293b;font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap;flex-shrink:0;box-shadow:0 1px 2px rgba(15,23,42,.04)}" +
+      ".msw-reset-btn:hover{background:#eff6ff;border-color:#93c5fd;color:#1d4ed8}" +
+      ".msw-ribbon-shell{margin:2px 10px 8px;padding:8px 14px;border-radius:10px;background:#fff;border:1px solid #e2e8f0;box-shadow:0 2px 8px rgba(15,23,42,.06);overflow:visible}" +
+      ".msw-ribbon{display:flex;flex-wrap:nowrap;align-items:center;gap:2px;overflow-x:auto;overflow-y:visible;padding-bottom:2px}" +
+      ".msw-group{display:flex;align-items:center;gap:6px;padding:2px 12px;border-right:1px solid #e5e7eb;flex-shrink:0}" +
+      ".msw-group:first-child{padding-left:0}" +
+      ".msw-group:last-child{border-right:0}" +
+      ".msw-stack2{display:flex;flex-direction:column;gap:4px}" +
+      ".msw-row{display:flex;align-items:center;gap:3px;flex-wrap:wrap}" +
+      ".msw-vbtn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:52px;padding:5px 7px;border-radius:6px;border:1px solid transparent;background:transparent;color:#1e293b;font-size:11px;font-weight:500;line-height:1.15;cursor:pointer;text-align:center;transition:background .12s,border-color .12s}" +
+      ".msw-vbtn:hover{background:#f1f5f9;border-color:#e2e8f0}" +
+      ".msw-vbtn.is-on{background:#eff6ff;border-color:#3b82f6;color:#1d4ed8;font-weight:700}" +
+      ".msw-vbtn__ico{font-size:17px;line-height:1;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px}" +
+      ".msw-ibtn{display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:26px;height:26px;padding:0 6px;border-radius:5px;border:1px solid transparent;background:transparent;color:#1e293b;font-size:12px;font-weight:500;cursor:pointer;transition:background .12s,border-color .12s}" +
+      ".msw-ibtn:hover{background:#f1f5f9;border-color:#e2e8f0}" +
+      ".msw-ibtn.is-on{background:#eff6ff;border-color:#3b82f6;color:#1d4ed8;font-weight:700}" +
+      ".msw-select-pill{display:inline-flex;align-items:center;justify-content:space-between;gap:8px;height:26px;padding:0 8px;border-radius:5px;border:1px solid #cbd5e1;background:#fff;color:#1e293b;font-size:12px;user-select:none}" +
+      ".msw-styles-box{display:flex;align-items:center;gap:6px;padding:3px;border-radius:8px;background:#f8fafc;border:1px solid #e2e8f0}" +
+      ".msw-style-card{display:inline-flex;align-items:center;justify-content:center;min-width:74px;height:48px;padding:0 10px;border-radius:6px;border:1.5px solid #e2e8f0;background:#fff;color:#0f172a;cursor:pointer;transition:border-color .12s,background .12s}" +
+      ".msw-style-card:hover{border-color:#93c5fd}" +
+      ".msw-style-card.is-on{border-color:#2563eb;background:#eff6ff;box-shadow:0 0 0 1px rgba(37,99,235,.15)}" +
+      ".msw-style-card--h1{font-size:15px;font-weight:700}" +
+      ".msw-style-card--h2{font-size:13px;font-weight:700;color:#1e3a8a}" +
+      ".msw-margin-grid{display:grid;grid-template-columns:repeat(2,auto);gap:4px 8px;align-items:center;font-size:11.5px;color:#475569}" +
+      ".msw-margin-box{display:inline-flex;align-items:center;gap:4px}" +
+      ".msw-margin-val{padding:2px 7px;border-radius:5px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;font-family:Consolas,monospace;font-size:11.5px;min-width:62px;text-align:center}" +
+      ".msw-toast{padding:6px 14px;font-size:12px;background:#fff;border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0;color:#334155}" +
+      ".msw-toast.is-ok{background:#ecfdf5;color:#065f46;border-bottom-color:#a7f3d0}" +
+      ".msw-toast.is-warn{background:#fffbeb;color:#92400e;border-bottom-color:#fde68a}" +
+      ".msw-guide{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px;background:#eff6ff;border-top:1px solid #dbeafe;border-bottom:1px solid #bfdbfe;color:#1e3a8a;font-size:12.5px}" +
+      ".msw-guide.is-done{background:#ecfdf5;border-top-color:#a7f3d0;border-bottom-color:#a7f3d0;color:#065f46}" +
+      ".msw-guide__step{display:inline-flex;align-items:center;gap:6px;font-weight:700}" +
+      ".msw-guide__path{font-family:Consolas,monospace;font-size:11.5px;padding:2px 7px;border-radius:4px;background:#fff;border:1px solid #93c5fd;color:#1d4ed8;font-weight:600}" +
+      ".msw-guide__btn{padding:4px 10px;border-radius:6px;border:1px solid #1a73e8;background:#1a73e8;color:#fff;font-size:11.5px;font-weight:600;cursor:pointer}" +
+      ".msw-guide__btn:hover{background:#1558b0}" +
+      "@keyframes mswPulse{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,.75)}50%{box-shadow:0 0 0 6px rgba(245,158,11,0)}}" +
+      "@keyframes mswBounce{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,4px)}}" +
+      ".msw-spotlight{position:relative;z-index:30;outline:2px solid #f59e0b !important;outline-offset:2px;background:#fef3c7 !important;color:#92400e !important;animation:mswPulse 1.4s infinite}" +
+      ".msw-spotlight::after{content:'▲ Bấm vào đây';position:absolute;left:50%;top:calc(100% + 7px);transform:translate(-50%,0);white-space:nowrap;padding:3px 8px;border-radius:6px;background:#dc2626;color:#fff;font-family:'Segoe UI',Roboto,sans-serif;font-size:11px;font-weight:700;line-height:1.2;box-shadow:0 4px 12px rgba(220,38,38,.38);pointer-events:none;z-index:40;animation:mswBounce 1s ease-in-out infinite}" +
+      ".msw-editable.msw-spotlight::after{content:'▲ Nhấp vào đây để sửa văn bản';top:calc(100% + 6px)}" +
+      ".msw-ruler{display:flex;align-items:center;justify-content:center;background:#eceef2;border-bottom:1px solid #dde1e7;padding:3px 16px}" +
+      ".msw-ruler__track{width:100%;max-width:680px;height:16px;background:#fff;border:1px solid #d1d5db;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:9.5px;color:#64748b;font-family:Consolas,monospace;user-select:none}" +
+      ".msw-desk{background:#eceef2;padding:24px 16px;display:flex;justify-content:center;align-items:flex-start;min-height:580px;overflow-x:auto}" +
+      ".msw-page{width:100%;max-width:680px;min-height:580px;background:#fff;color:#111827;box-shadow:0 3px 14px rgba(15,23,42,.14);border:1px solid #d1d5db;padding:36px 40px;font-family:'Times New Roman',Times,serif;font-size:14.5px;line-height:1.65;transition:padding .2s ease,transform .15s ease;transform-origin:top center}" +
+      ".msw-page.is-nd30{padding:42px 42px 42px 60px;text-align:justify}" +
+      ".msw-editable{min-height:240px;padding:6px 8px;border-radius:3px;outline:none;border:1px solid transparent;transition:border-color .15s,background .15s}" +
+      ".msw-editable:hover{border-color:#e2e8f0}" +
+      ".msw-editable:focus{border-color:#93c5fd;background:#fafcff}" +
+      ".msw-editable[contenteditable='false']{background:#f8fafc;cursor:not-allowed;opacity:.85}" +
+      ".msw-statusbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:5px 14px;border-radius:0 0 11px 11px;background:#f3f4f6;border-top:1px solid #e2e8f0;color:#475569;font-size:11px}" +
+      ".msw-zoom-ctrl{display:inline-flex;align-items:center;gap:4px}" +
+      ".msw-zoom-btn{width:20px;height:20px;border-radius:4px;border:1px solid #cbd5e1;background:#fff;color:#334155;font-size:12px;font-weight:700;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}" +
+      ".msw-zoom-btn:hover{background:#eff6ff;border-color:#93c5fd;color:#1d4ed8}" +
+      "@media (max-width:640px){.sb-ws-cgse-grid{grid-template-columns:1fr}.sb-ws-ppt-thumbs{grid-template-columns:1fr}.sb-ws-ppt-16x9{aspect-ratio:auto}.msw-page{padding:18px 16px}.msw-page.is-nd30{padding:20px 18px 20px 26px}}";
     document.head.appendChild(style);
   }
 
@@ -1010,11 +1081,12 @@
 
     function renderFooterHtml() {
       var dc = doneCount();
+      var sbScore = count ? Math.round((dc / count) * 50) / 10 : 0;
       return (
         '<div class="sb-ws-footer" data-ws-footer>' +
           '<div class="sb-ws-footer__head">' +
-            '<span><b>Tiến độ kiểm chứng từ thao tác thật</b> <small style="color:var(--c-text-muted);">(bấm từng mốc để xem gợi ý thao tác)</small></span>' +
-            '<span class="badge ' + (dc === count ? "badge--success" : "badge--info") + '">' + dc + "/" + count + " mốc đạt chuẩn</span>" +
+            '<span><b>Tiến độ thực hành Sandbox (50% điểm)</b> <small style="color:var(--c-text-muted);">(bấm từng mốc để xem gợi ý)</small></span>' +
+            '<span class="badge ' + (dc === count ? "badge--success" : "badge--info") + '">' + dc + "/" + count + " mốc • " + sbScore.toFixed(1) + "/5.0đ</span>" +
           "</div>" +
           '<div class="sb-ws-milestones">' +
             mappedDefs.map(function (m, idx) {
@@ -1038,12 +1110,23 @@
       return statusTxt;
     }
 
+    function resetAll() {
+      for (var r = 0; r < count; r++) {
+        verified[r] = false;
+        notes[r] = "";
+      }
+      if (opts && typeof opts.onResetSteps === "function") {
+        try { opts.onResetSteps(); } catch (err) {}
+      }
+    }
+
     return {
       count: count,
       defs: mappedDefs,
       verified: verified,
       verifyByIndex: verifyByIndex,
       verifyByKey: verifyByKey,
+      resetAll: resetAll,
       doneCount: doneCount,
       emitState: emitState,
       renderFooterHtml: renderFooterHtml,
@@ -1056,44 +1139,70 @@
      ------------------------------------------------------------ */
   function mountWordPracticeWorkspace(root, practice, opts) {
     var pid = String((practice && practice.id) || "TH-W01").toUpperCase();
+    var pTitle = String((practice && practice.title) || "Thực hành Microsoft Word chuẩn NĐ 30");
     var stepsLen = (practice && Array.isArray(practice.steps) && practice.steps.length) ? practice.steps.length : 5;
+    var isMailMergeMode = pid === "TH-W04" || (pid === "TH-W02" && /thư mời|mail merge/i.test(pTitle));
+    var isReportTocMode = pid === "TH-W03";
+    var isContractMode = pid === "TH-W05";
+    var isTableMode = pid === "TH-W02" && !isMailMergeMode;
 
     function buildWordDefs() {
-      if (pid === "TH-W02") {
+      if (isMailMergeMode) {
         return [
-          { key: "nd30", label: "Chuẩn hóa mẫu thư A4", hint: "Bấm nút 'Khổ A4 NĐ 30' trên thanh Ribbon để thiết lập khổ giấy và xóa khoảng trắng thừa." },
-          { key: "heading", label: "Áp Heading & trường trộn", hint: "Bấm 'Heading 1/2' để chuẩn hóa tiêu đề thư mời trước khi trộn." },
-          { key: "mergePreview", label: "Xem Preview Mail Merge", hint: "Bấm 'Mail Merge Preview' và bấm 'Người tiếp theo →' để kiểm tra bản ghi trộn thư." },
-          { key: "userEdit", label: "Soạn/kiểm tra nội dung A4", hint: "Chỉnh sửa trực tiếp nội dung trong khung giấy A4 (khi chưa khóa Restrict Editing) hoặc chấp nhận Track Changes." },
-          { key: "finalize", label: "Duyệt & khóa hoàn thiện", hint: "Bấm 'Track Changes Accept' hoặc bật 'Restrict Editing' để kiểm duyệt và khóa tệp trước khi nộp." }
+          { key: "nd30", tab: "layout", act: "nd30", path: "Layout → Page Setup → Khổ A4 NĐ 30", label: "Chuẩn hóa mẫu thư A4", hint: "Mở thẻ Layout, nhóm Page Setup và bấm 'Khổ A4 NĐ 30'." },
+          { key: "heading", tab: "home", act: "heading", path: "Home → Styles → Heading 1 / 2", label: "Áp Heading & trường trộn", hint: "Mở thẻ Home, nhóm Styles và bấm 'Heading 1 / 2'." },
+          { key: "mergePreview", tab: "mailings", act: "mergePreview", path: "Mailings → Mail Merge → Preview Results", label: "Xem Preview Mail Merge", hint: "Mở thẻ Mailings, bấm 'Preview Results' rồi bấm 'Người tiếp theo →' trên trang thư." },
+          { key: "userEdit", tab: "home", act: "editable", path: "Trang giấy A4 → Nhấp vào đoạn văn để sửa", label: "Kiểm tra nội dung thư", hint: "Nhấp trực tiếp vào đoạn văn bản trên trang A4 và chỉnh sửa nội dung." },
+          { key: "finalize", tab: "review", act: "trackAccept", path: "Review → Tracking & Protect → Accept Track Changes", label: "Duyệt & khóa hoàn thiện", hint: "Mở thẻ Review và bấm 'Accept Track Changes' (hoặc 'Restrict Editing')." }
         ];
       }
-      if (pid === "TH-W03") {
+      if (isReportTocMode) {
         return [
-          { key: "secBreak", label: "Ngắt Section Break", hint: "Bấm 'Section Break' trên thanh Ribbon để tách trang bìa và đánh số trang độc lập." },
-          { key: "nd30", label: "Khổ A4 NĐ 30", hint: "Bấm 'Khổ A4 NĐ 30' để đặt lề chuẩn hành chính và căn đều văn bản." },
-          { key: "heading", label: "Áp Heading 1/2", hint: "Bấm 'Heading 1/2' để gắn cấp đề mục cho báo cáo." },
-          { key: "toc", label: "Tạo Mục lục tự động", hint: "Sau khi áp Heading 1/2, bấm 'Tạo Mục lục' để sinh bảng mục lục tự động." },
-          { key: "finalize", label: "Chấp nhận sửa / Khóa", hint: "Bấm 'Track Changes Accept' và kiểm tra bằng '¶ Show/Hide' hoặc 'Restrict Editing'." }
+          { key: "secBreak", tab: "layout", act: "secBreak", path: "Layout → Page Setup → Section Break", label: "Ngắt 3 Section Break", hint: "Mở thẻ Layout, nhóm Page Setup và bấm 'Section Break' để tách 3 Section." },
+          { key: "nd30", tab: "layout", act: "nd30", path: "Layout → Page Setup → Khổ A4 NĐ 30", label: "Khổ A4 NĐ 30", hint: "Ở thẻ Layout, bấm 'Khổ A4 NĐ 30' để đặt lề chuẩn báo cáo." },
+          { key: "heading", tab: "home", act: "heading", path: "Home → Styles → Heading 1 / 2", label: "Áp Heading 1/2", hint: "Mở thẻ Home, nhóm Styles và bấm 'Heading 1 / 2' để gắn cấp đề mục." },
+          { key: "toc", tab: "references", act: "toc", path: "References → Table of Contents → Mục lục", label: "Tạo Mục lục tự động", hint: "Mở thẻ References và bấm 'Table of Contents (Mục lục)'." },
+          { key: "finalize", tab: "review", act: "trackAccept", path: "Review → Tracking → Accept Track Changes", label: "Duyệt sửa đổi cuối", hint: "Mở thẻ Review và bấm 'Accept Track Changes' để chốt bản báo cáo sạch." }
+        ];
+      }
+      if (isContractMode) {
+        return [
+          { key: "nd30", tab: "layout", act: "nd30", path: "Layout → Page Setup → Khổ A4 NĐ 30", label: "Khổ A4 NĐ 30", hint: "Mở thẻ Layout, bấm 'Khổ A4 NĐ 30' để chuẩn hóa khổ giấy." },
+          { key: "heading", tab: "home", act: "heading", path: "Home → Styles → Heading 1 / 2", label: "Áp Heading điều khoản", hint: "Mở thẻ Home, nhóm Styles và bấm 'Heading 1 / 2'." },
+          { key: "userEdit", tab: "home", act: "editable", path: "Trang giấy A4 → Nhấp vào điều khoản để sửa", label: "Rà soát nội dung", hint: "Nhấp vào khung văn bản trên trang A4 để rà soát nội dung." },
+          { key: "trackDone", tab: "review", act: "trackAccept", path: "Review → Tracking → Accept Track Changes", label: "Chấp nhận Track Changes", hint: "Mở thẻ Review và bấm 'Accept Track Changes'." },
+          { key: "restrictDone", tab: "review", act: "restrict", path: "Review → Protect → Restrict Editing", label: "Khóa Restrict Editing", hint: "Ở thẻ Review, bấm 'Restrict Editing' để khóa biểu mẫu chỉ đọc." }
         ];
       }
       var base = [
-        { key: "nd30", label: "Khổ A4 NĐ 30", hint: "Bấm 'Khổ A4 NĐ 30' trên Ribbon để áp khổ A4, lề chuẩn 2–3–2–2 cm và xóa dấu cách thừa." },
-        { key: "heading", label: "Áp Heading 1/2", hint: "Bấm 'Heading 1/2' để định dạng tiêu đề chính và đề mục con." },
-        { key: "toc", label: "Tạo Mục lục tự động", hint: "Bấm 'Tạo Mục lục' sau khi đã áp Heading 1/2." },
-        { key: "secOrMerge", label: "Section Break / Mail Merge", hint: "Thao tác 'Section Break' hoặc 'Mail Merge Preview' trên Ribbon." },
-        { key: "finalize", label: "Soát ¶ / Track / Restrict", hint: "Chỉnh nội dung trên giấy A4, chấp nhận 'Track Changes Accept' hoặc bật 'Restrict Editing' để khóa bảo vệ." }
+        { key: "nd30", tab: "layout", act: "nd30", path: "Layout → Page Setup → Khổ A4 NĐ 30", label: "Khổ A4 NĐ 30", hint: "Mở thẻ Layout, nhóm Page Setup và bấm 'Khổ A4 NĐ 30'." },
+        { key: "heading", tab: "home", act: "heading", path: "Home → Styles → Heading 1 / 2", label: "Áp Heading 1/2", hint: "Mở thẻ Home, nhóm Styles và bấm 'Heading 1 / 2'." },
+        { key: "userEdit", tab: "home", act: "editable", path: "Trang giấy A4 → Nhấp vào đoạn văn để sửa", label: isTableMode ? "Soạn/soát nội dung bảng" : "Soạn/soát nội dung A4", hint: "Nhấp trực tiếp vào văn bản trên trang A4 và chỉnh sửa nội dung." },
+        { key: "trackDone", tab: "review", act: "trackAccept", path: "Review → Tracking → Accept Track Changes", label: "Chấp nhận Track Changes", hint: "Mở thẻ Review và bấm 'Accept Track Changes'." },
+        { key: "finalize", tab: "review", act: "restrict", path: "Review → Protect → Restrict Editing", label: "Khóa & hoàn thiện", hint: "Ở thẻ Review, bấm 'Restrict Editing' để bảo vệ tài liệu trước khi nộp." }
       ];
       return base.slice(0, stepsLen);
     }
 
-    var tracker = createMilestoneTracker(practice, opts, buildWordDefs());
+    var wordDefs = buildWordDefs();
+    var tracker = createMilestoneTracker(practice, opts, wordDefs);
     var records = [
       { name: "Nguyễn Minh An", cls: "CSE122.01", room: "P.304-B1" },
       { name: "Trần Bảo Ngọc", cls: "CSE122.02", room: "P.305-B1" },
       { name: "Lê Hoàng Nam", cls: "CSE122.01", room: "P.304-B1" }
     ];
+    var defaultDocBody = isMailMergeMode
+      ? "Trân trọng kính mời bạn tham dự buổi thực hành học phần Tin học đại cương (CSE122) vào lúc 19:00 thứ Sáu tại phòng máy B1. Vui lòng mang theo thẻ sinh viên và chuẩn bị báo cáo đúng thể thức."
+      : isReportTocMode
+        ? "Báo cáo tổng hợp kết quả khảo sát đa dạng sinh học biển nông. Cấu trúc gồm 3 Section: Trang bìa (không số trang), Mục lục tự động (đánh số La Mã i, ii) và Nội dung chính (đánh số Ả Rập 1, 2, 3)."
+        : isContractMode
+          ? "Điều 1. Bên A đồng ý cho Bên B thuê thiết bị quan trắc biển theo đúng danh mục kiểm kê. Các điều khoản đã được rà soát bằng Compare & Track Changes trước khi xuất PDF có Bookmarks."
+          : isTableMode
+            ? "Lịch trình khảo sát gồm 12 ca làm việc được trình bày bằng bảng 2 tầng tiêu đề trên khổ A4 ngang, tự động lặp lại hàng tiêu đề khi tràn sang trang 2."
+            : "Thông báo tuyển thành viên Đoàn Thám hiểm CSE122 được chuẩn hóa theo Nghị định 30/2020/NĐ-CP: khổ A4, lề chuẩn 2–3–2–2 cm, Quốc hiệu bằng bảng ẩn viền và phiếu đăng ký căn Tab Leader.";
+
     var st = {
+      activeTab: "home",
       marks: true,
       nd30: false,
       heading: false,
@@ -1105,41 +1214,187 @@
       trackAccepted: false,
       restricted: false,
       userEdited: false,
-      docBodyText: pid === "TH-W02"
-        ? "Trân trọng kính mời bạn tham dự buổi thực hành học phần Tin học đại cương (CSE122) vào lúc 19:00 thứ Sáu tại phòng máy B1. Vui lòng mang theo thẻ sinh viên và chuẩn bị báo cáo đúng thể thức."
-        : "Tôi viết văn bản này nhằm trình bày kết quả học tập, kỹ năng tin học văn phòng chuẩn Nghị định 30/2020/NĐ-CP và khả năng ứng dụng công cụ số trong học phần CSE122.",
-      banner: { type: "", text: "Sử dụng thanh Ribbon phía trên và soạn thảo trực tiếp trên khung giấy A4 bên dưới. Mỗi thao tác đúng chuẩn sẽ tự động xác nhận mốc tương ứng." }
+      bold: false,
+      italic: false,
+      underline: false,
+      align: "left",
+      maximized: false,
+      zoom: 100,
+      docBodyText: defaultDocBody,
+      banner: { type: "", text: "Sử dụng thanh công cụ Word phía trên và soạn thảo trực tiếp trên trang giấy A4 bên dưới." }
     };
 
+    var docFileName = pid + "_BaiLam.docx";
+
     root.innerHTML =
-      '<div class="sb-card sb-ws">' +
-        '<div class="sb-card__head">' +
-          '<div>' +
-            '<span class="sb-eyebrow">MICROSOFT WORD PRACTICE WORKSPACE • ' + esc(pid) + '</span>' +
-            '<h3 class="sb-title">' + esc((practice && practice.title) || "Thực hành Microsoft Word chuẩn NĐ 30") + '</h3>' +
-          '</div>' +
-          '<button type="button" class="btn btn--secondary btn--sm" data-w-reset>Làm mới phiên</button>' +
-        '</div>' +
-        '<div class="sb-ws-ribbon" role="toolbar" aria-label="Thanh Ribbon Word thực hành">' +
-          '<div class="sb-ws-ribbon__row">' +
-            '<span class="sb-ws-ribbon__lbl">Home &amp; Layout</span>' +
-            '<button type="button" class="sb-btn is-on" data-w-act="marks">¶ Show/Hide</button>' +
-            '<button type="button" class="sb-btn" data-w-act="nd30">Khổ A4 NĐ 30</button>' +
-            '<button type="button" class="sb-btn" data-w-act="heading">Heading 1/2</button>' +
-            '<button type="button" class="sb-btn" data-w-act="toc">Tạo Mục lục</button>' +
-          '</div>' +
-          '<div class="sb-ws-ribbon__row">' +
-            '<span class="sb-ws-ribbon__lbl">Mailings &amp; Review</span>' +
-            '<button type="button" class="sb-btn" data-w-act="secBreak">Section Break</button>' +
-            '<button type="button" class="sb-btn" data-w-act="mergePreview">Mail Merge Preview</button>' +
-            '<button type="button" class="sb-btn" data-w-act="trackAccept">Track Changes Accept</button>' +
-            '<button type="button" class="sb-btn" data-w-act="restrict">Restrict Editing</button>' +
-          '</div>' +
-        '</div>' +
-        '<div class="sb-ws-banner" data-w-banner></div>' +
-        '<div class="sb-paper" data-w-paper></div>' +
-        '<div data-w-footer></div>' +
-      '</div>';
+      '<div class="msw-app">' +
+        '<div class="msw-topbar">' +
+          '<div class="msw-topbar__left">' +
+            '<span class="msw-file-btn">≡ File</span>' +
+            '<span class="msw-autosave">AutoSave <span class="msw-switch" aria-hidden="true"></span></span>' +
+          "</div>" +
+          '<div class="msw-tabs" role="tablist" aria-label="Thẻ Ribbon">' +
+            '<button type="button" class="msw-tab is-active" data-w-tab="home">Home</button>' +
+            '<button type="button" class="msw-tab" data-w-tab="insert">Insert</button>' +
+            '<button type="button" class="msw-tab" data-w-tab="layout">Page Layout</button>' +
+            (isReportTocMode ? '<button type="button" class="msw-tab" data-w-tab="references">References</button>' : "") +
+            (isMailMergeMode ? '<button type="button" class="msw-tab" data-w-tab="mailings">Mailings</button>' : "") +
+            '<button type="button" class="msw-tab" data-w-tab="review">Review</button>' +
+          "</div>" +
+          '<div class="msw-topbar__right">' +
+            '<span class="msw-docname" title="' + esc(docFileName) + '">' + esc(docFileName) + "</span>" +
+            '<button type="button" class="msw-reset-btn" data-w-max title="Phóng to / Thu nhỏ khung làm bài">⛶ Phóng to</button>' +
+            '<button type="button" class="msw-reset-btn" data-w-reset title="Làm mới toàn bộ phiên Word">↻ Làm mới</button>' +
+          "</div>" +
+        "</div>" +
+        '<div class="msw-ribbon-shell"><div class="msw-ribbon" role="toolbar" aria-label="Thanh Ribbon Word" data-w-ribbon></div></div>' +
+        '<div class="msw-guide" data-w-guide></div>' +
+        '<div class="msw-toast" data-w-banner></div>' +
+        '<div class="msw-ruler" aria-hidden="true"><div class="msw-ruler__track"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span></div></div>' +
+        '<div class="msw-desk"><div class="msw-page" data-w-paper></div></div>' +
+        '<div class="msw-statusbar" data-w-status></div>' +
+      "</div>";
+
+    function renderRibbonHtml() {
+      var topM = st.nd30 ? "2,00 cm" : "2,54 cm";
+      var botM = st.nd30 ? "2,00 cm" : "2,54 cm";
+      var leftM = st.nd30 ? "3,00 cm" : "3,18 cm";
+      var rightM = st.nd30 ? "2,00 cm" : "3,18 cm";
+
+      if (st.activeTab === "insert") {
+        return (
+          '<div class="msw-group">' +
+            '<button type="button" class="msw-vbtn" title="Blank Page"><span class="msw-vbtn__ico">📄</span><span>Blank Page</span></button>' +
+            '<button type="button" class="msw-vbtn" title="Cover Page"><span class="msw-vbtn__ico">📑</span><span>Cover Page</span></button>' +
+            '<button type="button" class="msw-vbtn' + (st.secBreak ? " is-on" : "") + '" data-w-act="secBreak" title="Section Break (Next Page)"><span class="msw-vbtn__ico">⫯</span><span>Breaks ▾</span></button>' +
+            '<div class="msw-stack2">' +
+              '<button type="button" class="msw-ibtn" data-w-act="secBreak">Page Number ▾</button>' +
+              '<button type="button" class="msw-ibtn" data-w-act="secBreak">Header &amp; Footer</button>' +
+            "</div>" +
+          "</div>" +
+          '<div class="msw-group">' +
+            '<button type="button" class="msw-vbtn" title="Table"><span class="msw-vbtn__ico">▦</span><span>Table ▾</span></button>' +
+            '<button type="button" class="msw-vbtn" title="Pictures"><span class="msw-vbtn__ico">🖼</span><span>Pictures</span></button>' +
+            '<button type="button" class="msw-vbtn" title="Shapes"><span class="msw-vbtn__ico">◇</span><span>Shapes ▾</span></button>' +
+            '<button type="button" class="msw-vbtn" title="Text Box"><span class="msw-vbtn__ico">⌸</span><span>Text Box ▾</span></button>' +
+          "</div>" +
+          '<div class="msw-group">' +
+            '<button type="button" class="msw-vbtn" title="Comment"><span class="msw-vbtn__ico">💬</span><span>Comment</span></button>' +
+            '<button type="button" class="msw-vbtn" title="Bookmark"><span class="msw-vbtn__ico">🔖</span><span>Bookmark</span></button>' +
+          "</div>"
+        );
+      }
+
+      if (st.activeTab === "layout") {
+        return (
+          '<div class="msw-group">' +
+            '<button type="button" class="msw-vbtn' + (st.nd30 ? " is-on" : "") + '" data-w-act="nd30" title="Chuẩn hóa lề Nghị định 30"><span class="msw-vbtn__ico">⊞</span><span>Margins ▾</span></button>' +
+            '<div class="msw-margin-grid">' +
+              '<span class="msw-margin-box">Top: <span class="msw-margin-val">' + topM + "</span></span>" +
+              '<span class="msw-margin-box">Bottom: <span class="msw-margin-val">' + botM + "</span></span>" +
+              '<span class="msw-margin-box">Left: <span class="msw-margin-val">' + leftM + "</span></span>" +
+              '<span class="msw-margin-box">Right: <span class="msw-margin-val">' + rightM + "</span></span>" +
+            "</div>" +
+          "</div>" +
+          '<div class="msw-group">' +
+            '<button type="button" class="msw-vbtn" title="Orientation"><span class="msw-vbtn__ico">▭</span><span>Orientation ▾</span></button>' +
+            '<button type="button" class="msw-vbtn' + (st.nd30 ? " is-on" : "") + '" data-w-act="nd30" title="Khổ giấy A4 NĐ 30"><span class="msw-vbtn__ico">📏</span><span>Size (A4) ▾</span></button>' +
+            '<button type="button" class="msw-vbtn" title="Columns"><span class="msw-vbtn__ico">⦀</span><span>Columns ▾</span></button>' +
+          "</div>" +
+          '<div class="msw-group">' +
+            '<button type="button" class="msw-vbtn" title="Page Borders"><span class="msw-vbtn__ico">▣</span><span>Page Borders</span></button>' +
+            '<button type="button" class="msw-vbtn' + (st.secBreak ? " is-on" : "") + '" data-w-act="secBreak" title="Section Break (Next Page)"><span class="msw-vbtn__ico">⫯</span><span>Breaks ▾</span></button>' +
+            '<button type="button" class="msw-vbtn" title="Header &amp; Footer"><span class="msw-vbtn__ico">▤</span><span>Header &amp; Footer</span></button>' +
+            '<button type="button" class="msw-vbtn" title="Page Number"><span class="msw-vbtn__ico">#</span><span>Page Number</span></button>' +
+          "</div>"
+        );
+      }
+
+      if (st.activeTab === "references") {
+        return (
+          '<div class="msw-group">' +
+            '<button type="button" class="msw-vbtn' + (st.toc ? " is-on" : "") + '" data-w-act="toc" title="Chèn Mục lục tự động"><span class="msw-vbtn__ico">☰</span><span>Table of Contents ▾</span></button>' +
+            '<div class="msw-stack2">' +
+              '<button type="button" class="msw-ibtn' + (st.heading ? " is-on" : "") + '" data-w-act="heading">Add Text (Heading) ▾</button>' +
+              '<button type="button" class="msw-ibtn" data-w-act="toc">Update Table</button>' +
+            "</div>" +
+          "</div>" +
+          '<div class="msw-group">' +
+            '<button type="button" class="msw-vbtn" title="Insert Footnote"><span class="msw-vbtn__ico">AB¹</span><span>Insert Footnote</span></button>' +
+            '<button type="button" class="msw-vbtn" title="Insert Caption"><span class="msw-vbtn__ico">🖺</span><span>Insert Caption</span></button>' +
+          "</div>"
+        );
+      }
+
+      if (st.activeTab === "mailings") {
+        return (
+          '<div class="msw-group">' +
+            '<button type="button" class="msw-vbtn" title="Start Mail Merge"><span class="msw-vbtn__ico">✉</span><span>Start Mail Merge</span></button>' +
+            '<button type="button" class="msw-vbtn" title="Select Recipients"><span class="msw-vbtn__ico">👥</span><span>Select Recipients</span></button>' +
+            '<button type="button" class="msw-vbtn' + (st.mergePreview ? " is-on" : "") + '" data-w-act="mergePreview" title="Xem trước kết quả trộn thư"><span class="msw-vbtn__ico">🔎</span><span>Preview Results</span></button>' +
+          "</div>"
+        );
+      }
+
+      if (st.activeTab === "review") {
+        return (
+          '<div class="msw-group">' +
+            '<button type="button" class="msw-vbtn' + (st.trackAccepted ? " is-on" : "") + '" data-w-act="trackAccept" title="Chấp nhận chỉnh sửa Track Changes"><span class="msw-vbtn__ico">✓</span><span>Accept Changes</span></button>' +
+            '<button type="button" class="msw-vbtn" title="Track Changes"><span class="msw-vbtn__ico">📝</span><span>Track Changes</span></button>' +
+          "</div>" +
+          '<div class="msw-group">' +
+            '<button type="button" class="msw-vbtn' + (st.restricted ? " is-on" : "") + '" data-w-act="restrict" title="Khóa chỉnh sửa tài liệu"><span class="msw-vbtn__ico">🔒</span><span>Restrict Editing</span></button>' +
+          "</div>"
+        );
+      }
+
+      // Tab Home (khớp sát ảnh 1: Clipboard | Font 2 hàng | Paragraph 2 hàng | Styles Gallery Normal / Heading 1 / Heading 2)
+      return (
+        '<div class="msw-group">' +
+          '<button type="button" class="msw-vbtn" title="Format Painter"><span class="msw-vbtn__ico">🖌</span><span>Format Painter</span></button>' +
+          '<button type="button" class="msw-vbtn" title="Paste"><span class="msw-vbtn__ico">📋</span><span>Paste ▾</span></button>' +
+        "</div>" +
+        '<div class="msw-group">' +
+          '<div class="msw-stack2">' +
+            '<div class="msw-row">' +
+              '<span class="msw-select-pill" style="min-width:128px;"><span>Times New Roman</span><span>▾</span></span>' +
+              '<span class="msw-select-pill" style="min-width:46px;"><span>13</span><span>▾</span></span>' +
+              '<button type="button" class="msw-ibtn" title="Increase Font Size">A⁺</button>' +
+              '<button type="button" class="msw-ibtn" title="Decrease Font Size">A⁻</button>' +
+            "</div>" +
+            '<div class="msw-row">' +
+              '<button type="button" class="msw-ibtn' + (st.bold ? " is-on" : "") + '" data-w-fmt="bold" title="Bold (Ctrl+B)"><b>B</b></button>' +
+              '<button type="button" class="msw-ibtn' + (st.italic ? " is-on" : "") + '" data-w-fmt="italic" title="Italic (Ctrl+I)"><i>I</i></button>' +
+              '<button type="button" class="msw-ibtn' + (st.underline ? " is-on" : "") + '" data-w-fmt="underline" title="Underline (Ctrl+U)"><u>U</u></button>' +
+              '<button type="button" class="msw-ibtn" title="Strikethrough"><s>ab</s></button>' +
+              '<button type="button" class="msw-ibtn" title="Superscript">X²</button>' +
+              '<button type="button" class="msw-ibtn" title="Font Color"><span style="border-bottom:2.5px solid #2563eb;line-height:1;">A</span></button>' +
+            "</div>" +
+          "</div>" +
+        "</div>" +
+        '<div class="msw-group">' +
+          '<div class="msw-stack2">' +
+            '<div class="msw-row">' +
+              '<button type="button" class="msw-ibtn" title="Bullets">•≡</button>' +
+              '<button type="button" class="msw-ibtn" title="Numbering">1≡</button>' +
+              '<button type="button" class="msw-ibtn' + (st.marks ? " is-on" : "") + '" data-w-act="marks" title="Show/Hide ¶">¶</button>' +
+            "</div>" +
+            '<div class="msw-row">' +
+              '<button type="button" class="msw-ibtn' + (st.align === "left" ? " is-on" : "") + '" data-w-align="left" title="Align Left">≡</button>' +
+              '<button type="button" class="msw-ibtn' + (st.align === "center" ? " is-on" : "") + '" data-w-align="center" title="Center">≣</button>' +
+              '<button type="button" class="msw-ibtn' + (st.align === "justify" ? " is-on" : "") + '" data-w-align="justify" title="Justify">▤</button>' +
+            "</div>" +
+          "</div>" +
+        "</div>" +
+        '<div class="msw-group">' +
+          '<div class="msw-styles-box" role="group" aria-label="Styles">' +
+            '<button type="button" class="msw-style-card' + (!st.heading ? " is-on" : "") + '" data-w-act="heading">Normal</button>' +
+            '<button type="button" class="msw-style-card msw-style-card--h1' + (st.heading ? " is-on" : "") + '" data-w-act="heading">Heading 1</button>' +
+            '<button type="button" class="msw-style-card msw-style-card--h2' + (st.heading ? " is-on" : "") + '" data-w-act="heading">Heading 2</button>' +
+          "</div>" +
+        "</div>"
+      );
+    }
 
     function emitWordSummary() {
       var flags = [];
@@ -1154,25 +1409,59 @@
       tracker.emitState(flags.length ? flags.join(", ") : "Đã mở phiên Word thực hành");
     }
 
+    function getNextGuideStep() {
+      for (var i = 0; i < wordDefs.length; i++) {
+        if (!tracker.verified[i]) {
+          return { idx: i, def: wordDefs[i] };
+        }
+      }
+      return null;
+    }
+
     function render() {
-      var actMap = {
-        marks: st.marks,
-        nd30: st.nd30,
-        heading: st.heading,
-        toc: st.toc,
-        secBreak: st.secBreak,
-        mergePreview: st.mergePreview,
-        trackAccept: st.trackAccepted,
-        restrict: st.restricted
-      };
-      root.querySelectorAll("[data-w-act]").forEach(function (b) {
-        var k = b.getAttribute("data-w-act");
-        b.classList.toggle("is-on", !!actMap[k]);
+      var nextStep = getNextGuideStep();
+      var spotTab = nextStep && nextStep.def ? nextStep.def.tab : "";
+      var spotAct = nextStep && nextStep.def ? nextStep.def.act : "";
+
+      root.querySelectorAll("[data-w-tab]").forEach(function (t) {
+        var tName = t.getAttribute("data-w-tab");
+        t.classList.toggle("is-active", tName === st.activeTab);
+        t.classList.toggle("msw-spotlight", !!(spotTab && tName === spotTab && st.activeTab !== spotTab));
       });
+      var ribbonEl = root.querySelector("[data-w-ribbon]");
+      if (ribbonEl) {
+        ribbonEl.innerHTML = renderRibbonHtml();
+        if (spotAct && spotAct !== "editable") {
+          var targetBtn = spotAct === "heading"
+            ? (ribbonEl.querySelector('.msw-style-card--h1[data-w-act="heading"]') || ribbonEl.querySelector('[data-w-act="heading"]'))
+            : ribbonEl.querySelector('[data-w-act="' + spotAct + '"]');
+          if (targetBtn) targetBtn.classList.add("msw-spotlight");
+        }
+      }
+
+      var guideEl = root.querySelector("[data-w-guide]");
+      if (guideEl) {
+        if (!nextStep) {
+          guideEl.className = "msw-guide is-done";
+          guideEl.innerHTML =
+            '<span class="msw-guide__step">✓ Hoàn thành toàn bộ hướng dẫn thao tác (' + wordDefs.length + "/" + wordDefs.length + " bước) — Hãy đính kèm tệp .docx ở bảng bên phải để nộp bài.</span>";
+        } else {
+          guideEl.className = "msw-guide";
+          guideEl.innerHTML =
+            '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">' +
+              '<span class="msw-guide__step">Hướng dẫn Bước ' + (nextStep.idx + 1) + "/" + wordDefs.length + ":</span>" +
+              "<span>" + esc(nextStep.def.label) + "</span>" +
+              '<span class="msw-guide__path">' + esc(nextStep.def.path || "") + "</span>" +
+            "</div>" +
+            '<button type="button" class="msw-guide__btn" data-w-locate>Mở thẻ &amp; chỉ nút</button>';
+        }
+      }
 
       var bannerEl = root.querySelector("[data-w-banner]");
-      bannerEl.className = "sb-ws-banner" + (st.banner.type ? " is-" + st.banner.type : "");
-      bannerEl.textContent = st.banner.text;
+      if (bannerEl) {
+        bannerEl.className = "msw-toast" + (st.banner.type ? " is-" + st.banner.type : "");
+        bannerEl.textContent = st.banner.text;
+      }
 
       var rec = records[st.mergeIdx];
       var markSym = st.marks ? '<span class="sb-mark">¶</span>' : "";
@@ -1187,11 +1476,12 @@
         ? '<b class="sb-merge-live">' + esc(rec.room) + "</b>"
         : '<code class="sb-merge-field">«Phong»</code>';
 
-      var tocHtml = st.toc
+      var tocHtml = (isReportTocMode && st.toc)
         ? (st.heading
-            ? '<div class="sb-toc-box"><b>MỤC LỤC TỰ ĐỘNG (Table of Contents)</b>' +
-                '<div class="sb-toc-row"><span>1. ' + esc((practice && practice.title) || "Nội dung chính") + '</span><span>Trang 1</span></div>' +
-                '<div class="sb-toc-row"><span style="padding-left:14px;">1.1. Thông tin chi tiết &amp; Trộn thư</span><span>Trang ' + (st.secBreak ? "1 (S2)" : "1") + '</span></div>' +
+            ? '<div class="sb-toc-box"><b>MỤC LỤC TỰ ĐỘNG (Table of Contents — 3 cấp)</b>' +
+                '<div class="sb-toc-row"><span>CHƯƠNG 1. ' + esc(pTitle) + '</span><span>' + (st.secBreak ? "1" : "1") + '</span></div>' +
+                '<div class="sb-toc-row"><span style="padding-left:14px;">1.1. Bối cảnh &amp; dữ liệu khảo sát</span><span>' + (st.secBreak ? "2" : "1") + '</span></div>' +
+                '<div class="sb-toc-row"><span style="padding-left:14px;">1.2. Kết quả &amp; kết luận</span><span>' + (st.secBreak ? "3" : "1") + '</span></div>' +
               '</div>'
             : '<div class="sb-toc-box is-warn">⚠ Chưa áp dụng Style <b>Heading 1/2</b> nên Mục lục đang trống! Hãy bấm nút "Heading 1/2" trước rồi tạo lại Mục lục.</div>')
         : "";
@@ -1202,35 +1492,70 @@
 
       var redlineHtml = st.trackAccepted
         ? '<div class="sb-toc-box" style="background:#ecfdf5;border-color:#6ee7b7;color:#065f46;">✓ Track Changes: Đã chấp nhận bản sửa đổi "Chuẩn thể thức NĐ 30/2020/NĐ-CP — Học kỳ 2026".</div>'
-        : '<div class="sb-ws-redline"><b>Track Changes (Chờ duyệt):</b> Áp dụng thể thức <del>TCVN cũ 2011</del><ins>Nghị định 30/2020/NĐ-CP — Học kỳ 2026</ins> cho toàn bộ báo cáo.</div>';
+        : '<div class="sb-ws-redline"><b>Track Changes (Chờ duyệt):</b> Áp dụng thể thức <del>TCVN cũ 2011</del><ins>Nghị định 30/2020/NĐ-CP — Học kỳ 2026</ins> cho toàn bộ văn bản.</div>';
 
-      var secHtml = st.secBreak
-        ? '<div class="sb-sec-break">════ Section Break (Next Page) • Link to Previous: OFF → Đánh số trang 1 độc lập ════</div>'
+      var secHtml = (isReportTocMode && st.secBreak)
+        ? '<div class="sb-sec-break">════ Section Break (Next Page) • Trang bìa (không số) → Mục lục (i, ii) → Nội dung (1, 2, 3) ════</div>'
         : "";
 
-      var mergeNav = st.mergePreview
+      var mergeNav = (isMailMergeMode && st.mergePreview)
         ? '<div class="sb-mini-pager"><span>Đang Preview bản ghi <b>' + (st.mergeIdx + 1) + "/" + records.length + '</b> (' + esc(rec.name) + ' • ' + esc(rec.cls) + ')</span><button type="button" class="sb-btn" data-w-next-rec>Người tiếp theo →</button></div>'
         : "";
 
+      var leadParaHtml = isMailMergeMode
+        ? '<p class="sb-para">' + spaceJunk + "Kính gửi: " + mergeName + " — Lớp: " + mergeCls + " — Phòng: " + mergeRoom + "." + markSym + "</p>"
+        : isReportTocMode
+          ? '<p class="sb-para">' + spaceJunk + (st.secBreak ? "Section 2: Mục lục (số La Mã i, ii) • Section 3: Nội dung chính (số Ả Rập 1, 2, 3 — Link to Previous: OFF)." : "Chưa tách Section Break: toàn bộ Trang bìa, Mục lục và Nội dung đang đánh số liên tiếp.") + markSym + "</p>"
+          : isContractMode
+            ? '<p class="sb-para">' + spaceJunk + "Số hợp đồng: 04/2026/HĐ-CSE122 — Bên A: Phòng Thí nghiệm Số • Bên B: Nhóm Thực hành." + markSym + "</p>"
+            : '<p class="sb-para">' + spaceJunk + (isTableMode ? "Bảng Lịch trình 12 ca khảo sát (Khổ A4 ngang — Lặp dòng tiêu đề qua trang)." : "Cơ quan ban hành: Trường ĐH Thủy lợi • Học phần CSE122 (Chuẩn Nghị định 30/2020/NĐ-CP).") + markSym + "</p>";
+
+      var editStyle =
+        "text-align:" + (st.nd30 ? "justify" : st.align) + ";" +
+        (st.bold ? "font-weight:700;" : "") +
+        (st.italic ? "font-style:italic;" : "") +
+        (st.underline ? "text-decoration:underline;" : "");
+
+      var appEl = root.querySelector(".msw-app");
+      if (appEl) appEl.classList.toggle("is-maximized", !!st.maximized);
+      var maxBtn = root.querySelector("[data-w-max]");
+      if (maxBtn) maxBtn.textContent = st.maximized ? "✕ Thu nhỏ" : "⛶ Phóng to";
+
+      var scale = st.zoom / 100;
+      var baseW = st.maximized ? 840 : 680;
+      var baseH = st.maximized ? 860 : 580;
+      var rulerTrack = root.querySelector(".msw-ruler__track");
+      if (rulerTrack) rulerTrack.style.maxWidth = Math.round(baseW * scale) + "px";
+
       var paper = root.querySelector("[data-w-paper]");
-      paper.className = "sb-paper" + (st.nd30 ? " is-nd30" : "");
+      paper.className = "msw-page" + (st.nd30 ? " is-nd30" : "");
+      paper.style.maxWidth = Math.round(baseW * scale) + "px";
+      paper.style.minHeight = Math.round(baseH * scale) + "px";
+      paper.style.fontSize = Math.round(14.5 * scale * 10) / 10 + "px";
+      paper.style.zoom = String(scale);
       paper.innerHTML =
         lockHtml +
         tocHtml +
-        '<div class="' + (st.heading ? "sb-h1-styled" : "sb-h1-raw") + '">1. ' + esc((practice && practice.title) || "Văn bản thực hành CSE122") + markSym + "</div>" +
-        '<div class="' + (st.heading ? "sb-ws-h2-styled" : "sb-ws-h2-raw") + '">1.1. Thông tin người nhận &amp; Nội dung chính' + markSym + "</div>" +
-        '<p class="sb-para">' + spaceJunk + "Kính gửi: " + mergeName + " — Lớp: " + mergeCls + " — Phòng: " + mergeRoom + "." + markSym + "</p>" +
-        '<div class="sb-ws-doc-edit" data-w-editable contenteditable="' + (st.restricted ? "false" : "true") + '" aria-label="Khung soạn thảo văn bản A4">' + esc(st.docBodyText) + "</div>" +
+        '<div class="' + (st.heading ? "sb-h1-styled" : "sb-h1-raw") + '">1. ' + esc(pTitle) + markSym + "</div>" +
+        '<div class="' + (st.heading ? "sb-ws-h2-styled" : "sb-ws-h2-raw") + '">1.1. ' + (isMailMergeMode ? "Thông tin người nhận &amp; Nội dung thư mời" : isReportTocMode ? "Bối cảnh &amp; Cấu trúc báo cáo" : isContractMode ? "Điều khoản rà soát &amp; Phê duyệt" : "Nội dung chính") + markSym + "</div>" +
+        leadParaHtml +
+        '<div class="msw-editable" data-w-editable spellcheck="false" contenteditable="' + (st.restricted ? "false" : "true") + '" style="' + editStyle + '" aria-label="Khung soạn thảo văn bản A4">' + esc(st.docBodyText) + "</div>" +
         redlineHtml +
         secHtml +
-        mergeNav +
-        '<div class="sb-paper__foot">' +
-          (st.nd30 ? "Khổ A4 (21×29.7cm) • Lề 2–3–2–2cm • " : "Khổ mặc định • ") +
-          (st.secBreak ? "Section 2 • Trang 1 (Độc lập)" : "Trang 1 (Chưa tách Section)") +
-          (st.userEdited ? " • Đã chỉnh sửa nội dung ✓" : "") +
-        "</div>";
+        mergeNav;
 
-      root.querySelector("[data-w-footer]").innerHTML = tracker.renderFooterHtml();
+      var wordsCount = (st.docBodyText || "").trim().split(/\s+/).filter(Boolean).length;
+      var statusEl = root.querySelector("[data-w-status]");
+      if (statusEl) {
+        statusEl.innerHTML =
+          '<span>' + (isReportTocMode && st.secBreak ? "Page 1 of 3 • Section 3" : "Page 1 of 1") + " &nbsp;|&nbsp; " + wordsCount + " words &nbsp;|&nbsp; Vietnamese (Vietnam)</span>" +
+          '<span class="msw-zoom-ctrl">' +
+            '<span>' + (st.nd30 ? "A4 (21×29.7cm) • NĐ 30" : "Khổ mặc định") + " &nbsp;|&nbsp;</span>" +
+            '<button type="button" class="msw-zoom-btn" data-w-zoom="-10" title="Thu nhỏ trang giấy">−</button>' +
+            '<span class="mono" style="min-width:38px;text-align:center;">' + st.zoom + "%</span>" +
+            '<button type="button" class="msw-zoom-btn" data-w-zoom="10" title="Phóng to trang giấy">+</button>' +
+          "</span>";
+      }
     }
 
     root.addEventListener("input", function (e) {
@@ -1240,28 +1565,75 @@
         if (!st.userEdited && txt.trim().length >= 12) {
           st.userEdited = true;
           tracker.verifyByKey("userEdit", "Đã soạn/chỉnh sửa trực tiếp văn bản trên khung giấy A4");
-          st.banner = { type: "ok", text: "✓ Đã ghi nhận thao tác soạn thảo trực tiếp trên khung giấy A4 (contenteditable)." };
-          root.querySelector("[data-w-footer]").innerHTML = tracker.renderFooterHtml();
+          st.banner = { type: "ok", text: "✓ Đã ghi nhận thao tác soạn thảo trực tiếp trên trang giấy A4." };
           var bEl = root.querySelector("[data-w-banner]");
-          if (bEl) { bEl.className = "sb-ws-banner is-ok"; bEl.textContent = st.banner.text; }
+          if (bEl) { bEl.className = "msw-toast is-ok"; bEl.textContent = st.banner.text; }
           emitWordSummary();
         }
       }
     });
 
     root.addEventListener("click", function (e) {
-      var msBtn = e.target.closest("[data-ws-ms]");
-      if (msBtn) {
-        var idx = Number(msBtn.getAttribute("data-ws-ms"));
-        st.banner = { type: "", text: tracker.getHintForIndex(idx) };
+      if (e.target.closest("[data-w-max]")) {
+        st.maximized = !st.maximized;
+        if (st.maximized && st.zoom <= 100) st.zoom = 115;
+        else if (!st.maximized && st.zoom === 115) st.zoom = 100;
+        render();
+        return;
+      }
+      var zoomBtn = e.target.closest("[data-w-zoom]");
+      if (zoomBtn) {
+        var delta = Number(zoomBtn.getAttribute("data-w-zoom")) || 0;
+        st.zoom = Math.max(80, Math.min(150, st.zoom + delta));
+        render();
+        return;
+      }
+      if (e.target.closest("[data-w-locate]")) {
+        var ns = getNextGuideStep();
+        if (ns && ns.def) {
+          if (ns.def.tab) st.activeTab = ns.def.tab;
+          st.banner = { type: "", text: "👉 " + ns.def.hint };
+          render();
+          if (ns.def.act === "editable") {
+            var ed = root.querySelector("[data-w-editable]");
+            if (ed) {
+              ed.classList.add("msw-spotlight");
+              ed.focus();
+            }
+          }
+        }
+        return;
+      }
+      var tabBtn = e.target.closest("[data-w-tab]");
+      if (tabBtn) {
+        st.activeTab = tabBtn.getAttribute("data-w-tab") || "home";
+        render();
+        return;
+      }
+      var fmtBtn = e.target.closest("[data-w-fmt]");
+      if (fmtBtn) {
+        var fk = fmtBtn.getAttribute("data-w-fmt");
+        if (fk === "bold") st.bold = !st.bold;
+        if (fk === "italic") st.italic = !st.italic;
+        if (fk === "underline") st.underline = !st.underline;
+        render();
+        return;
+      }
+      var alignBtn = e.target.closest("[data-w-align]");
+      if (alignBtn) {
+        st.align = alignBtn.getAttribute("data-w-align") || "left";
         render();
         return;
       }
       if (e.target.closest("[data-w-reset]")) {
+        st.activeTab = "home";
         st.marks = true; st.nd30 = false; st.heading = false; st.toc = false;
         st.secBreak = false; st.mergePreview = false; st.mergeIdx = 0; st.mergeVisited = 0;
         st.trackAccepted = false; st.restricted = false; st.userEdited = false;
-        st.banner = { type: "", text: "Đã đặt lại trang giấy A4 về trạng thái ban đầu." };
+        st.bold = false; st.italic = false; st.underline = false; st.align = "left";
+        st.docBodyText = defaultDocBody;
+        tracker.resetAll();
+        st.banner = { type: "", text: "Đã làm mới toàn bộ phiên Word và đặt lại tiến độ về Bước 1." };
         render();
         emitWordSummary();
         return;
@@ -1327,12 +1699,14 @@
         }
       } else if (k === "trackAccept") {
         st.trackAccepted = true;
+        tracker.verifyByKey("trackDone", "Đã chấp nhận chỉnh sửa Track Changes");
         tracker.verifyByKey("finalize", "Đã chấp nhận chỉnh sửa Track Changes");
         tracker.verifyByKey("userEdit", "Đã rà soát và chấp nhận Track Changes");
         st.banner = { type: "ok", text: "✓ Đã chấp nhận (Accept) đề xuất sửa đổi trong Track Changes." };
       } else if (k === "restrict") {
         st.restricted = !st.restricted;
         if (st.restricted) {
+          tracker.verifyByKey("restrictDone", "Đã bật Restrict Editing bảo vệ tài liệu chỉ đọc");
           tracker.verifyByKey("finalize", "Đã bật Restrict Editing bảo vệ tài liệu chỉ đọc");
           st.banner = { type: "ok", text: "🔒 Đã kích hoạt Restrict Editing — khung giấy A4 chuyển sang chế độ Read-Only." };
         } else {
