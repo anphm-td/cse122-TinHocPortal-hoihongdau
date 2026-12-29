@@ -473,6 +473,117 @@
     }
     updatePrivacySummary();
 
+    // Kết nối Mock API (MockAPI.io — kiến trúc 2-Resource /users & /records)
+    var apiUrlInput = document.getElementById("mock-api-url-input");
+    var apiBadgeEl = document.getElementById("mock-api-status-badge");
+    var apiMetaEl = document.getElementById("mock-api-status-meta");
+    var apiTestBtn = document.getElementById("btn-mock-api-test");
+    var apiPullBtn = document.getElementById("btn-mock-api-pull");
+    var apiSeedBtn = document.getElementById("btn-mock-api-seed");
+    var apiDisconnectBtn = document.getElementById("btn-mock-api-disconnect");
+    var Api = window.THPMockApi;
+
+    function renderApiStatus(customMsg) {
+      if (!Api || !apiBadgeEl || !apiMetaEl) return;
+      var stApi = Api.getStatus();
+      if (apiUrlInput && !apiUrlInput.value && stApi.baseUrl) {
+        apiUrlInput.value = stApi.baseUrl;
+      }
+      if (!stApi.enabled) {
+        apiBadgeEl.className = "badge badge--neutral";
+        apiBadgeEl.textContent = "Chưa cấu hình (Local)";
+        apiMetaEl.textContent = customMsg || "Đang dùng bộ nhớ cục bộ localStorage. Dán Base URL của MockAPI.io để bật đồng bộ Cloud.";
+      } else if (stApi.status === "connected") {
+        apiBadgeEl.className = "badge badge--success";
+        apiBadgeEl.textContent = "Đã kết nối Cloud";
+        var syncStr = stApi.lastSyncAt ? new Date(stApi.lastSyncAt).toLocaleTimeString("vi-VN") : "vừa xong";
+        apiMetaEl.textContent = customMsg || ("Đồng bộ gần nhất lúc " + syncStr + (stApi.pendingQueue ? (" • Hàng đợi chờ: " + stApi.pendingQueue) : "") + ".");
+      } else if (stApi.status === "error") {
+        apiBadgeEl.className = "badge badge--warning";
+        apiBadgeEl.textContent = "Lỗi kết nối (Fallback Local)";
+        apiMetaEl.textContent = customMsg || ("Chi tiết: " + (stApi.lastError || "Không thể kết nối MockAPI.io") + ". Dữ liệu vẫn được lưu an toàn cục bộ.");
+      } else {
+        apiBadgeEl.className = "badge badge--info";
+        apiBadgeEl.textContent = "Đã lưu URL";
+        apiMetaEl.textContent = customMsg || "Nhấn 'Lưu & Kiểm tra' để xác nhận kết nối tới /users và /records.";
+      }
+      if (apiPullBtn) apiPullBtn.disabled = !stApi.enabled;
+      if (apiSeedBtn) apiSeedBtn.disabled = !stApi.enabled;
+      if (apiDisconnectBtn) apiDisconnectBtn.disabled = !stApi.enabled;
+    }
+
+    if (Api && apiUrlInput) {
+      apiUrlInput.value = Api.getBaseUrl();
+      renderApiStatus();
+
+      window.addEventListener("thp:apisynced", function () {
+        renderApiStatus();
+        updatePrivacySummary();
+      });
+
+      apiTestBtn?.addEventListener("click", function () {
+        var raw = (apiUrlInput.value || "").trim();
+        var clean = Api.setBaseUrl(raw);
+        if (!clean) {
+          S.toast("URL chưa hợp lệ", "Vui lòng nhập đầy đủ Base URL bắt đầu bằng https:// (vd: https://xxxx.mockapi.io/api/v1).", "error");
+          return;
+        }
+        apiUrlInput.value = clean;
+        apiTestBtn.disabled = true;
+        apiBadgeEl.className = "badge badge--info";
+        apiBadgeEl.textContent = "Đang kiểm tra...";
+        Api.testConnection(clean).then(function (res) {
+          apiTestBtn.disabled = false;
+          if (res.ok) {
+            renderApiStatus("Kết nối thành công (" + res.latencyMs + "ms) • /users: " + res.usersCount + " bản ghi • /records: " + res.recordsCount + " bản ghi.");
+            S.toast("Đã kết nối MockAPI.io", "/users (" + res.usersCount + ") & /records (" + res.recordsCount + ") phản hồi trong " + res.latencyMs + "ms.", "success");
+          } else {
+            renderApiStatus("Không kết nối được: " + res.error + ". Hãy kiểm tra đã tạo đủ 2 resource 'users' và 'records' trên MockAPI.io.");
+            S.toast("Kiểm tra kết nối thất bại", res.error, "error");
+          }
+        });
+      });
+
+      apiPullBtn?.addEventListener("click", function () {
+        apiPullBtn.disabled = true;
+        Api.syncFromCloud().then(function (res) {
+          apiPullBtn.disabled = false;
+          if (res && res.ok) {
+            renderApiStatus("Đã kéo dữ liệu từ Cloud • " + res.usersCount + " tài khoản • " + res.recordsCount + " nhóm dữ liệu.");
+            updatePrivacySummary();
+            S.toast("Đồng bộ từ Cloud thành công", "Đã cập nhật " + res.usersCount + " tài khoản và " + res.recordsCount + " nhóm dữ liệu.", "success");
+          } else {
+            renderApiStatus("Lỗi đồng bộ: " + (res && res.error ? res.error : "Không xác định"));
+            S.toast("Đồng bộ thất bại", (res && res.error) || "Vui lòng kiểm tra kết nối mạng.", "error");
+          }
+        });
+      });
+
+      apiSeedBtn?.addEventListener("click", function () {
+        apiSeedBtn.disabled = true;
+        apiMetaEl.textContent = "Đang đẩy dữ liệu mẫu lên /users và /records...";
+        Api.seedToCloud()
+          .then(function (res) {
+            apiSeedBtn.disabled = false;
+            renderApiStatus("Đã đẩy dữ liệu mẫu lên Cloud: " + res.usersSeeded + " tài khoản và " + res.recordsSeeded + " nhóm dữ liệu.");
+            S.toast("Seed dữ liệu thành công", "Đã đẩy " + res.usersSeeded + " tài khoản & " + res.recordsSeeded + " nhóm dữ liệu lên MockAPI.io.", "success");
+          })
+          .catch(function (err) {
+            apiSeedBtn.disabled = false;
+            var msg = String(err && err.message ? err.message : err);
+            renderApiStatus("Lỗi đẩy dữ liệu: " + msg);
+            S.toast("Không thể đẩy dữ liệu mẫu", msg, "error");
+          });
+      });
+
+      apiDisconnectBtn?.addEventListener("click", function () {
+        Api.clearBaseUrl();
+        apiUrlInput.value = "";
+        renderApiStatus("Đã ngắt kết nối MockAPI.io. Hệ thống quay về chế độ cục bộ localStorage.");
+        S.toast("Đã ngắt kết nối Mock API", "Mọi thao tác hiện lưu trên trình duyệt (localStorage).", "info");
+      });
+    }
+
     if (exportBtn && typeof S.exportUserData === "function") {
       exportBtn.addEventListener("click", function () {
         var payload = S.exportUserData();
@@ -506,13 +617,18 @@
 
   /* ---------- 5. Trung tâm thông báo (notifications.html) ---------- */
   function initNotificationsPage() {
-    var main = document.querySelector("#main .page-default");
+    var main = document.querySelector("#main .page-default") || document.getElementById("state-unread");
     if (!main) return;
     var S = window.THPStore;
 
-    document.querySelectorAll("#state-unread, #state-read, #state-all-read").forEach(function (el) {
+    document.querySelectorAll("#state-read, #state-all-read").forEach(function (el) {
       el.remove();
     });
+    if (main.id === "state-unread") {
+      main.classList.remove("state");
+      main.classList.add("page-default");
+      main.removeAttribute("id");
+    }
 
     var filter = "all";
     var listWrap = main.querySelector(".notif-list");
@@ -569,6 +685,7 @@
         if (!btn) return;
         filter = btn.getAttribute("data-nf");
         render();
+    window.addEventListener("thp:apisynced", render);
       });
     }
 
@@ -598,6 +715,7 @@
     }
 
     render();
+    window.addEventListener("thp:apisynced", render);
   }
 
   /* ---------- 6. Hub tài khoản (*-account.html) ---------- */
@@ -1444,6 +1562,102 @@
     }
   }
 
+  /* ---------- Bộ lọc tìm kiếm trực tiếp cho tất cả các danh sách dài ---------- */
+  function normalizeVi(str) {
+    return String(str || "")
+      .toLowerCase()
+      .replace(/đ/g, "d")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .trim();
+  }
+
+  function attachListSearch(cfg) {
+    var container = document.querySelector(cfg.container);
+    if (!container || container.getAttribute("data-thp-search-ready") === "1") return;
+    container.setAttribute("data-thp-search-ready", "1");
+
+    var anchor = cfg.insertBefore ? container.closest(cfg.insertBefore) || document.querySelector(cfg.insertBefore) || container : container;
+    if (!anchor || !anchor.parentNode) return;
+
+    var bar = document.createElement("div");
+    bar.className = "thp-list-search-bar";
+    bar.innerHTML =
+      '<input type="search" class="thp-list-search-input" placeholder="' + cfg.placeholder + '" aria-label="' + cfg.placeholder + '" autocomplete="off">' +
+      '<span class="thp-list-search-count" aria-live="polite"></span>';
+    anchor.parentNode.insertBefore(bar, anchor);
+
+    var input = bar.querySelector("input");
+    var countEl = bar.querySelector(".thp-list-search-count");
+
+    function applyFilter() {
+      var q = normalizeVi(input.value);
+      var items = Array.prototype.slice.call(container.querySelectorAll(cfg.itemSelector));
+      if (!items.length) {
+        countEl.textContent = "";
+        return;
+      }
+      var shown = 0;
+      items.forEach(function (item) {
+        var matched = !q || normalizeVi(item.textContent).indexOf(q) !== -1;
+        item.hidden = !matched;
+        item.style.display = matched ? "" : "none";
+        if (matched) shown += 1;
+      });
+      countEl.textContent = q ? (shown + "/" + items.length + " kết quả") : "";
+    }
+
+    input.addEventListener("input", applyFilter);
+    if (typeof MutationObserver === "function") {
+      var obs = new MutationObserver(function () {
+        if (input.value.trim()) applyFilter();
+      });
+      obs.observe(container, { childList: true, subtree: false });
+    }
+  }
+
+  function initGlobalListEnhancers(f) {
+    var map = {
+      "notifications.html": [
+        { container: ".notif-list", itemSelector: ".notif-item", placeholder: "Tìm thông báo theo tiêu đề, nội dung..." }
+      ],
+      "admin-dashboard.html": [
+        { container: "#admin-feedback-tbody", itemSelector: "tr", insertBefore: ".table-wrap", placeholder: "Tìm góp ý theo họ tên, chủ đề, trạng thái..." },
+        { container: "#admin-sent-notifs", itemSelector: "li", placeholder: "Tìm thông báo đã gửi..." }
+      ],
+      "admin-curriculum-config.html": [
+        { container: "#admin-assignments-tbody", itemSelector: "tr", insertBefore: ".table-wrap", placeholder: "Tìm lớp học hoặc giảng viên phụ trách..." }
+      ],
+      "teacher-dashboard.html": [
+        { container: "#teacher-grading-tbody", itemSelector: "tr", insertBefore: ".table-responsive", placeholder: "Tìm bài nộp theo tên sinh viên, mã bài..." },
+        { container: "#teacher-support-list", itemSelector: "li, .list-group-item, .support-item", placeholder: "Tìm sinh viên cần hỗ trợ..." }
+      ],
+      "teacher-grading.html": [
+        { container: ".plist", itemSelector: ".pitem, button, a, article", placeholder: "Tìm bài nộp theo sinh viên, mã bài..." }
+      ],
+      "teacher-question-bank.html": [
+        { container: "#qbank-list", itemSelector: ".qbank-item, [role='option'], button, article", placeholder: "Tìm câu hỏi theo nội dung, đáp án..." }
+      ],
+      "teacher-practice-manage.html": [
+        { container: ".plist", itemSelector: ".pitem, button, a, article", placeholder: "Tìm bài thực hành theo mã, tên, phần mềm..." }
+      ],
+      "teacher-lesson-manage.html": [
+        { container: ".plist", itemSelector: ".pitem, button, a, article", placeholder: "Tìm bài giảng theo chương, tiêu đề..." }
+      ],
+      "teacher-my-classes.html": [
+        { container: "#pick-sv-list", itemSelector: "label, .list-group-item, .pick-sv-row", placeholder: "Tìm sinh viên theo tên, mã SV để thêm vào lớp..." }
+      ],
+      "student-my-assignments.html": [
+        { container: "#assign-chapter-list", itemSelector: ".assign-chapter-box, .assign-chapter-card, details, article", placeholder: "Tìm bài tập theo mã bài, chủ đề (vd: TH-E01, Word, Excel)..." }
+      ]
+    };
+
+    var list = map[f];
+    if (Array.isArray(list)) {
+      list.forEach(attachListSearch);
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initLearningModeGlobal();
     initStorageNotice();
@@ -1456,5 +1670,6 @@
     else if (f === "student-account.html" || f === "teacher-account.html" || f === "admin-account.html") initRoleAccountHub();
     else if (f === "admin-dashboard.html") initAdminDashboard();
     else if (f === "admin-curriculum-config.html") initAdminCurriculum();
+    initGlobalListEnhancers(f);
   });
 })();

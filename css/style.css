@@ -14918,3 +14918,131 @@ details.auth-demo[open] > summary.auth-demo__summary::after {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ============================================================
+   Global Vertical Scrollbars & Live Search for All Lists/Tables
+   ============================================================ */
+.table-wrap,
+.table-wrap--light,
+.table-responsive,
+.notif-list,
+.activity-list,
+.chapter-list__items,
+.software-list__items,
+.plist,
+.qbank-list,
+.assign-chapter-list,
+#teacher-support-list,
+#pick-sv-list,
+#admin-sent-notifs {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-border, #364156) transparent;
+}
+
+.table-wrap,
+.table-wrap--light,
+.table-responsive {
+  max-height: min(540px, 64vh);
+  overflow-x: auto;
+}
+
+.table-wrap thead th,
+.table-wrap--light thead th,
+.table-responsive thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--c-panel-2, #253447);
+}
+
+[data-theme="light"] .table-wrap thead th,
+[data-theme="light"] .table-wrap--light thead th,
+[data-theme="light"] .table-responsive thead th {
+  background: var(--c-panel-2, #f1f5f9);
+}
+
+.notif-list,
+.plist,
+.qbank-list {
+  max-height: min(540px, 64vh);
+  padding-right: 4px;
+}
+
+.assign-chapter-list {
+  max-height: min(680px, 72vh);
+  padding-right: 4px;
+}
+
+.activity-list,
+.chapter-list__items,
+.software-list__items,
+#teacher-support-list,
+#pick-sv-list,
+#admin-sent-notifs {
+  max-height: 360px;
+  padding-right: 4px;
+}
+
+.table-wrap::-webkit-scrollbar,
+.table-responsive::-webkit-scrollbar,
+.notif-list::-webkit-scrollbar,
+.activity-list::-webkit-scrollbar,
+.chapter-list__items::-webkit-scrollbar,
+.software-list__items::-webkit-scrollbar,
+.plist::-webkit-scrollbar,
+.qbank-list::-webkit-scrollbar,
+.assign-chapter-list::-webkit-scrollbar,
+#teacher-support-list::-webkit-scrollbar,
+#pick-sv-list::-webkit-scrollbar,
+#admin-sent-notifs::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.table-wrap::-webkit-scrollbar-thumb,
+.table-responsive::-webkit-scrollbar-thumb,
+.notif-list::-webkit-scrollbar-thumb,
+.activity-list::-webkit-scrollbar-thumb,
+.chapter-list__items::-webkit-scrollbar-thumb,
+.software-list__items::-webkit-scrollbar-thumb,
+.plist::-webkit-scrollbar-thumb,
+.qbank-list::-webkit-scrollbar-thumb,
+.assign-chapter-list::-webkit-scrollbar-thumb,
+#teacher-support-list::-webkit-scrollbar-thumb,
+#pick-sv-list::-webkit-scrollbar-thumb,
+#admin-sent-notifs::-webkit-scrollbar-thumb {
+  background: var(--c-border, #364156);
+  border-radius: 999px;
+}
+
+.thp-list-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.thp-list-search-input {
+  flex: 1 1 220px;
+  min-width: 0;
+  height: 36px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--c-border, #364156);
+  background: var(--c-surface, #161a24);
+  color: var(--c-text, #eceff4);
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.thp-list-search-input:focus {
+  border-color: var(--c-primary, #0b6e99);
+}
+
+.thp-list-search-count {
+  font-size: 12px;
+  color: var(--c-text-secondary, #94a3b8);
+  white-space: nowrap;
+}
