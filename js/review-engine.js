@@ -131,31 +131,40 @@
   function pickRecommendedMode(card, state, availableModes) {
     var st = state ? normalizeCardState(state) : getCardState(card && card.cardId);
     var modesObj = (card && card.modes) ? card.modes : {};
+    var allModes = ["match", "cloze", "pipeline", "spot_error", "rapid_contrast", "feynman"];
     var allowed = Array.isArray(availableModes) && availableModes.length
       ? availableModes
-      : ["match", "cloze", "pipeline", "spot_error", "rapid_contrast"];
+      : allModes;
+
+    function isCardModeAvailable(m) {
+      if (allowed.indexOf(m) === -1) return false;
+      if (m === "feynman") {
+        return Boolean(card && card.feynmanPrompt && card.feynmanRef);
+      }
+      return Boolean(modesObj[m]);
+    }
 
     var preferred;
     if (st.intervalDays <= 1) {
-      preferred = ["match", "rapid_contrast", "cloze"];
+      preferred = ["match", "rapid_contrast"];
     } else if (st.intervalDays <= 3) {
-      preferred = ["cloze", "pipeline", "match"];
+      preferred = ["cloze", "pipeline"];
     } else if (st.intervalDays <= 7) {
-      preferred = ["spot_error", "cloze", "pipeline", "match"];
+      preferred = ["spot_error"];
     } else {
-      preferred = ["cloze", "spot_error", "match"];
+      preferred = ["cloze", "feynman"];
     }
 
-    var candidates = preferred.filter(function (m) {
-      return allowed.indexOf(m) !== -1 && Boolean(modesObj[m]);
-    });
+    var candidates = preferred.filter(isCardModeAvailable);
     if (!candidates.length) {
-      candidates = allowed.filter(function (m) { return Boolean(modesObj[m]); });
+      candidates = allModes.filter(isCardModeAvailable);
     }
     if (!candidates.length) return allowed[0] || "match";
 
-    if (candidates.length > 1 && st.lastMode && candidates[0] === st.lastMode) {
-      return candidates[1];
+    if (candidates.length > 1 && st.lastMode && candidates.indexOf(st.lastMode) !== -1) {
+      for (var i = 0; i < candidates.length; i++) {
+        if (candidates[i] !== st.lastMode) return candidates[i];
+      }
     }
     return candidates[0];
   }
@@ -361,9 +370,16 @@
 
     var syncRes = null;
     if (typeof D.completeRecallReview === "function") {
-      var modeLabel = reviewResult.state && reviewResult.state.lastMode === "cloze"
-        ? "Điền chỗ trống"
-        : "Nối cặp";
+      var modeLabelMap = {
+        match: "Nối cặp",
+        cloze: "Điền chỗ trống",
+        pipeline: "Lắp quy trình",
+        spot_error: "Bắt lỗi",
+        rapid_contrast: "Phản xạ nhanh",
+        feynman: "Mini-Feynman"
+      };
+      var lastM = (reviewResult.state && reviewResult.state.lastMode) || "match";
+      var modeLabel = modeLabelMap[lastM] || lastM;
       syncRes = D.completeRecallReview(
         lessonCode,
         reviewResult.confidence,

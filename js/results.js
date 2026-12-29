@@ -1008,7 +1008,7 @@
                       '<div class="d-flex align-items-center flex-wrap" style="gap:8px;" data-rg-actions="' + esc(item.lessonId) + '">' +
                         (!gradedGame
                           ? '<button type="button" class="btn btn--primary btn--sm" data-rc-grade="' + esc(item.lessonId) + '" disabled>' +
-                              (activeMode === "cloze" ? "Kiểm tra điền từ" : "Chốt & kiểm tra") +
+                              esc(window.ReviewGames.getGradeLabel(activeMode)) +
                             "</button>"
                           : '<button type="button" class="btn btn--secondary btn--sm" data-rg-replay="' + esc(item.lessonId) + '">Làm lại thẻ này</button>') +
                         '<button type="button" class="btn btn--secondary btn--sm" data-rc-close="' + esc(item.lessonId) + '">Đóng thẻ ôn</button>' +
@@ -1183,16 +1183,19 @@
         var gameCard = getActiveCardForLesson(openRecallLessonId);
         var gameMode = getActiveModeForCard(gameCard);
         if (stageMount && gameCard) {
+          var cardStNow = window.ReviewEngine.getCardState(gameCard.cardId);
           activeGameSession = window.ReviewGames.mount(stageMount, gameCard, gameMode, {
             onStateChange: function (status) {
               activeGameStatus = status;
               syncGameGradeBar(openRecallLessonId, gameCard.cardId);
             },
             onSubmitShortcut: function () {
+              if (!activeGameStatus || !activeGameStatus.canGrade) return;
+              if (!recallConfMap[gameCard.cardId] || gameGradedMap[gameCard.cardId]) return;
               var gBtn = mount.querySelector('[data-rc-grade="' + openRecallLessonId + '"]');
               if (gBtn && !gBtn.disabled) gBtn.click();
             }
-          });
+          }, { intervalDays: cardStNow.intervalDays });
           if (gameGradedMap[gameCard.cardId] && activeGameSession) {
             activeGameSession.revealResult();
           }
@@ -1230,6 +1233,7 @@
           if (!cardObj) return;
           delete gameGradedMap[cardObj.cardId];
           delete recallConfMap[cardObj.cardId];
+          delete activeGameModeMap[cardObj.cardId];
           render();
         });
       });
@@ -1273,6 +1277,7 @@
               if (openCard) {
                 delete gameGradedMap[openCard.cardId];
                 delete recallConfMap[openCard.cardId];
+                delete activeGameModeMap[openCard.cardId];
               }
             }
           }
@@ -1364,6 +1369,7 @@
                 rpl.addEventListener("click", function () {
                   delete gameGradedMap[activeCard.cardId];
                   delete recallConfMap[activeCard.cardId];
+                  delete activeGameModeMap[activeCard.cardId];
                   render();
                 });
               }
@@ -1440,6 +1446,20 @@
       if (ev.key === "Escape") {
         openRecallLessonId = null;
         render();
+        return;
+      }
+      if (activeGameSession && typeof activeGameSession.handleKeydown === "function") {
+        if (activeGameSession.handleKeydown(ev)) return;
+      }
+      if (ev.key === "Enter") {
+        var enterCard = getActiveCardForLesson(openRecallLessonId);
+        if (enterCard && !gameGradedMap[enterCard.cardId] && recallConfMap[enterCard.cardId] && activeGameStatus && activeGameStatus.canGrade) {
+          var enterBtn = mount.querySelector('[data-rc-grade="' + openRecallLessonId + '"]');
+          if (enterBtn && !enterBtn.disabled) {
+            ev.preventDefault();
+            enterBtn.click();
+          }
+        }
         return;
       }
       if (/^[1-5]$/.test(ev.key)) {

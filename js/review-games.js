@@ -1,17 +1,33 @@
 /* ============================================================
    TinHocPortal — review-games.js
    Gắn toàn cục vào window.ReviewGames.
-   Nhịp 1: hoàn thiện đầy đủ 2 mini-game tương tác:
+   Đầy đủ 5 mini-game + khung Mini-Feynman:
      - match (Nối cặp 2 cột: bấm chọn 2 lần + thẻ bẫy + combo + rung nhẹ khi sai)
-     - cloze (Điền chỗ trống + Gợi ý 1 + Gợi ý 2 word bank + hệ số 100% / 70% / 40%)
+     - cloze (Điền chỗ trống + Gợi ý 1/2 + hệ số 100%/70%/40%; mốc 14+ ẩn wordBank mặc định)
+     - pipeline (Lắp 4 bước 1→2→3→4: kéo-thả & bấm chọn, nút Chạy thử tô đúng/lệch)
+     - spot_error (Bắt lỗi nhật ký 4 dòng: bấm chọn dòng lỗi + 1 dòng giải thích cốt lõi)
+     - rapid_contrast (Phản xạ 3 tình huống giữa 2 lựa chọn: click, phím ←/→, gạt cảm ứng)
+     - feynman (Mini-Feynman: tự diễn đạt 1 câu rồi mở câu chốt chuẩn tự đối chiếu)
    ============================================================ */
 (function (global) {
   "use strict";
 
-  var SUPPORTED_MODES = ["match", "cloze"];
+  var SUPPORTED_MODES = ["match", "cloze", "pipeline", "spot_error", "rapid_contrast", "feynman"];
   var MODE_LABELS = {
     match: "Nối cặp",
-    cloze: "Điền chỗ trống"
+    cloze: "Điền chỗ trống",
+    pipeline: "Lắp quy trình",
+    spot_error: "Bắt lỗi",
+    rapid_contrast: "Phản xạ nhanh",
+    feynman: "Mini-Feynman"
+  };
+  var GRADE_LABELS = {
+    match: "Chốt & kiểm tra",
+    cloze: "Kiểm tra điền từ",
+    pipeline: "Kiểm tra thứ tự",
+    spot_error: "Kiểm tra dòng lỗi",
+    rapid_contrast: "Chốt phản xạ",
+    feynman: "Xác nhận đối chiếu"
   };
 
   function esc(str) {
@@ -47,12 +63,21 @@
   }
 
   function getSupportedModesForCard(card) {
-    if (!card || !card.modes) return [];
+    if (!card) return [];
+    var modesObj = card.modes || {};
     return SUPPORTED_MODES.filter(function (m) {
-      return Boolean(card.modes[m]);
+      if (m === "feynman") {
+        return Boolean(card.feynmanPrompt && card.feynmanRef);
+      }
+      return Boolean(modesObj[m]);
     });
   }
 
+  function getGradeLabel(mode) {
+    return GRADE_LABELS[mode] || "Kiểm tra câu trả lời";
+  }
+
+  /* ---------- 1. Match (Nối cặp 2 cột) ---------- */
   function createMatchSession(container, card, callbacks) {
     var data = card.modes.match;
     var pairs = Array.isArray(data.pairs) ? data.pairs : [];
@@ -269,7 +294,6 @@
             detail: "Hãy nối đủ cả " + pairs.length + " cặp trước khi kiểm tra."
           };
         }
-        // 0 lần nhầm -> Đúng 100%; 1 lần nhầm -> Đúng 70%; >= 2 lần nhầm -> Tính là sai để phản ánh đúng mức nhớ & kích hoạt Hypercorrection khi tự tin 4–5
         var isCorrect = wrongCount <= 1;
         var hintLevel = wrongCount === 0 ? 0 : 1;
         var hintFactor = wrongCount === 0 ? 1.0 : 0.7;
@@ -293,15 +317,18 @@
     };
   }
 
-  function createClozeSession(container, card, callbacks) {
+  /* ---------- 2. Cloze (Điền chỗ trống) ---------- */
+  function createClozeSession(container, card, callbacks, options) {
     var data = card.modes.cloze;
     var answers = Array.isArray(data.answers) ? data.answers : [];
     var values = answers.map(function () { return ""; });
     var activeBlank = 0;
     var hintLevel = 0;
     var locked = false;
-    var gradedStates = null; // array of booleans
+    var gradedStates = null;
     var wordBank = shuffle(Array.isArray(data.wordBank) ? data.wordBank : []);
+    var intervalDays = (options && Number(options.intervalDays)) || 1;
+    var hideWordBankDefault = intervalDays >= 14;
 
     function getHintFactor() {
       if (hintLevel >= 2) return 0.4;
@@ -390,7 +417,11 @@
       container.innerHTML =
         '<div class="rg-stage">' +
           '<div class="rg-stage-head">' +
-            '<p class="rg-instruction">Tự gõ từ khóa vào ô trống (ít gợi ý = điểm nhớ cao hơn).</p>' +
+            '<p class="rg-instruction">' +
+              (hideWordBankDefault
+                ? "Mốc 14+ ngày: tự truy xuất từ khóa (ẩn mặc định ngân hàng từ)."
+                : "Tự gõ từ khóa vào ô trống (ít gợi ý = điểm nhớ cao hơn).") +
+            "</p>" +
             '<span class="rg-pill ' + factorCls + '">Hệ số ' + factorPct + "%</span>" +
           "</div>" +
           '<p class="rg-cloze-sentence">' + buildSentenceHtml() + "</p>" +
@@ -399,10 +430,12 @@
               (locked || hintLevel >= 1 ? " disabled" : "") + ">" +
               (hintLevel >= 1 ? "✓ Đã mở Gợi ý 1 (70%)" : "Gợi ý 1 (hệ số 70%)") +
             "</button>" +
-            '<button type="button" class="rg-hint-btn' + (hintLevel >= 2 ? " is-used" : "") + '" data-rg-hint="2"' +
-              (locked || hintLevel >= 2 ? " disabled" : "") + ">" +
-              (hintLevel >= 2 ? "✓ Đã mở Gợi ý 2 (40%)" : "Gợi ý 2: Thẻ từ (40%)") +
-            "</button>" +
+            (!hideWordBankDefault || hintLevel >= 2
+              ? '<button type="button" class="rg-hint-btn' + (hintLevel >= 2 ? " is-used" : "") + '" data-rg-hint="2"' +
+                  (locked || hintLevel >= 2 ? " disabled" : "") + ">" +
+                  (hintLevel >= 2 ? "✓ Đã mở Gợi ý 2 (40%)" : "Gợi ý 2: Thẻ từ (40%)") +
+                "</button>"
+              : "") +
           "</div>" +
           (hintLevel >= 1 && data.hint1
             ? '<p class="rg-inline-hint" role="status" aria-live="polite"><strong>Gợi ý 1:</strong> ' + esc(data.hint1) + "</p>"
@@ -461,7 +494,6 @@
             if (firstEmpty !== -1) targetIdx = firstEmpty;
           }
           values[targetIdx] = word;
-          // Tự chuyển tiêu điểm sang ô trống kế tiếp
           for (var k = 0; k < values.length; k++) {
             if (!String(values[k] || "").trim()) {
               activeBlank = k;
@@ -502,12 +534,748 @@
           hintFactor: factor,
           detail: isCorrect
             ? ("Điền chính xác (hệ số " + Math.round(factor * 100) + "%).")
-            : ("Chưa khớp đáp án chuẩn — xem lại phần tô đỏ.")
+            : "Chưa khớp đáp án chuẩn — xem lại phần tô đỏ."
         };
       },
       revealResult: function () {
         locked = true;
         renderCloze();
+      }
+    };
+  }
+
+  /* ---------- 3. Pipeline (Lắp ghép 4 bước 1 → 2 → 3 → 4) ---------- */
+  function createPipelineSession(container, card, callbacks) {
+    var data = card.modes.pipeline;
+    var expectedSteps = Array.isArray(data.steps) ? data.steps : [];
+    var poolItems = shuffle(expectedSteps.map(function (text, idx) {
+      return { id: "st-" + idx, text: text };
+    }));
+    var slots = expectedSteps.map(function () { return null; });
+    var slotChecks = null; // chỉ tính & tô màu sau khi bấm [data-rc-grade]
+    var locked = false;
+    var dragPayload = null;
+
+    function isInSlot(itemId) {
+      for (var i = 0; i < slots.length; i++) {
+        if (slots[i] && slots[i].id === itemId) return true;
+      }
+      return false;
+    }
+
+    function allFilled() {
+      return expectedSteps.length > 0 && slots.every(function (s) { return s !== null; });
+    }
+
+    function notify() {
+      if (callbacks && typeof callbacks.onStateChange === "function") {
+        callbacks.onStateChange({
+          mode: "pipeline",
+          canGrade: allFilled(),
+          hintLevel: 0,
+          hintFactor: 1.0
+        });
+      }
+    }
+
+    function placeItemInSlot(itemObj, targetIdx) {
+      if (locked || !itemObj || targetIdx < 0 || targetIdx >= slots.length) return;
+      var existingIdx = -1;
+      for (var i = 0; i < slots.length; i++) {
+        if (slots[i] && slots[i].id === itemObj.id) {
+          existingIdx = i;
+          break;
+        }
+      }
+      var displaced = slots[targetIdx];
+      if (existingIdx !== -1) {
+        slots[existingIdx] = displaced || null;
+      }
+      slots[targetIdx] = itemObj;
+      slotChecks = null;
+      renderPipeline();
+      notify();
+    }
+
+    function renderPipeline() {
+      var filledCount = slots.filter(Boolean).length;
+      var readyAll = allFilled();
+
+      var slotsHtml = slots.map(function (item, idx) {
+        var cls = "rg-slot";
+        var statusTag = "";
+        if (item) cls += " is-filled";
+        // CHỈ hiện ✓ Đúng / ✕ Lệch sau khi locked (đã bấm nút kiểm tra chính [data-rc-grade])
+        if (locked && slotChecks && item) {
+          if (slotChecks[idx]) {
+            cls += " is-correct";
+            statusTag = '<span class="rg-slot-mark rg-slot-mark--ok">✓ Đúng</span>';
+          } else {
+            cls += " is-wrong";
+            statusTag = '<span class="rg-slot-mark rg-slot-mark--err">✕ Lệch</span>';
+          }
+        }
+        return (
+          '<button type="button" class="' + cls + '" data-rg-slot="' + idx + '"' +
+          (locked ? " disabled" : "") +
+          (item && !locked ? ' draggable="true"' : "") +
+          ' aria-label="Khe số ' + (idx + 1) + (item ? (": " + item.text + (locked ? "" : ". Bấm để hoàn tác")) : ": trống") + '">' +
+            '<span class="rg-slot-num">Bước ' + (idx + 1) + "</span>" +
+            '<span class="rg-slot-text">' + (item ? esc(item.text) : "Thả hoặc bấm thẻ bước...") + "</span>" +
+            statusTag +
+          "</button>"
+        );
+      }).join("");
+
+      var trayHtml = poolItems.map(function (item) {
+        var used = isInSlot(item.id);
+        return (
+          '<button type="button" class="rg-pipe-chip' + (used ? " is-used" : "") + '"' +
+          ' data-rg-chip="' + item.id + '"' +
+          (used || locked ? " disabled" : ' draggable="true"') + ">" +
+            esc(item.text) +
+          "</button>"
+        );
+      }).join("");
+
+      var infoHtml = "";
+      if (locked && slotChecks) {
+        var okCount = slotChecks.filter(Boolean).length;
+        if (okCount === expectedSteps.length) {
+          infoHtml =
+            '<p class="rg-inline-hint rg-inline-hint--success" role="status" aria-live="polite">' +
+              "✓ Thứ tự chuẩn xác cả " + expectedSteps.length + " bước." +
+            "</p>";
+        } else {
+          infoHtml =
+            '<p class="rg-inline-hint rg-inline-hint--warning" role="status" aria-live="polite">' +
+              "✕ Có " + (expectedSteps.length - okCount) + " bước chưa đúng vị trí. Gợi ý: " +
+              esc(data.hint || "Kiểm tra lại logic phụ thuộc giữa các bước.") +
+            "</p>";
+        }
+      } else {
+        infoHtml =
+          '<p class="rg-feedback-meta">' +
+            (readyAll
+              ? "Đã xếp đủ " + expectedSteps.length + " bước. Hãy chọn Mức tự tin (1–5) rồi bấm Kiểm tra thứ tự."
+              : "Hãy xếp đủ " + expectedSteps.length + " bước và chọn Mức tự tin (1–5) trước khi kiểm tra.") +
+          "</p>";
+      }
+
+      container.innerHTML =
+        '<div class="rg-stage">' +
+          '<div class="rg-stage-head">' +
+            '<p class="rg-instruction">' + esc(data.prompt || "Kéo-thả hoặc bấm từng thẻ bước để xếp thứ tự 1 → 4. Bấm lại khe để hoàn tác.") + "</p>" +
+            '<div class="rg-match-status">' +
+              '<span class="rg-pill rg-pill--accent">Đã xếp ' + filledCount + "/" + expectedSteps.length + "</span>" +
+              (locked && slotChecks
+                ? '<span class="rg-pill ' + (slotChecks.every(Boolean) ? "rg-pill--success" : "rg-pill--error") + '">Đúng ' + slotChecks.filter(Boolean).length + "/" + expectedSteps.length + "</span>"
+                : "") +
+            "</div>" +
+          "</div>" +
+          '<div class="rg-pipeline-slots" role="list" aria-label="4 khe thứ tự quy trình">' +
+            slotsHtml +
+          "</div>" +
+          '<div class="rg-pipeline-tray" role="group" aria-label="Các bước đã xáo trộn">' +
+            trayHtml +
+          "</div>" +
+          '<div class="rg-match-status">' +
+            infoHtml +
+            (!locked && filledCount > 0
+              ? '<button type="button" class="rg-reset-btn" data-rg-pipe-reset>Xếp lại</button>'
+              : "") +
+          "</div>" +
+        "</div>";
+
+      container.querySelectorAll("[data-rg-chip]").forEach(function (btn) {
+        var itemId = btn.getAttribute("data-rg-chip");
+        var itemObj = poolItems.find(function (x) { return x.id === itemId; });
+        btn.addEventListener("click", function () {
+          if (locked || !itemObj || isInSlot(itemId)) return;
+          var emptyIdx = slots.indexOf(null);
+          if (emptyIdx === -1) return;
+          placeItemInSlot(itemObj, emptyIdx);
+        });
+        btn.addEventListener("dragstart", function (ev) {
+          if (locked || !itemObj) return;
+          dragPayload = { source: "pool", itemId: itemId, slotIdx: -1 };
+          if (ev.dataTransfer) {
+            ev.dataTransfer.effectAllowed = "move";
+            try { ev.dataTransfer.setData("text/plain", itemId); } catch (e) {}
+          }
+        });
+      });
+
+      container.querySelectorAll("[data-rg-slot]").forEach(function (slotEl) {
+        var idx = Number(slotEl.getAttribute("data-rg-slot"));
+        slotEl.addEventListener("click", function () {
+          if (locked || !slots[idx]) return;
+          slots[idx] = null;
+          slotChecks = null;
+          renderPipeline();
+          notify();
+        });
+        slotEl.addEventListener("dragstart", function (ev) {
+          if (locked || !slots[idx]) return;
+          dragPayload = { source: "slot", itemId: slots[idx].id, slotIdx: idx };
+          if (ev.dataTransfer) {
+            ev.dataTransfer.effectAllowed = "move";
+            try { ev.dataTransfer.setData("text/plain", slots[idx].id); } catch (e) {}
+          }
+        });
+        slotEl.addEventListener("dragover", function (ev) {
+          if (locked) return;
+          ev.preventDefault();
+          slotEl.classList.add("is-dragover");
+        });
+        slotEl.addEventListener("dragleave", function () {
+          slotEl.classList.remove("is-dragover");
+        });
+        slotEl.addEventListener("drop", function (ev) {
+          if (locked) return;
+          ev.preventDefault();
+          slotEl.classList.remove("is-dragover");
+          var itemId = dragPayload && dragPayload.itemId;
+          if (!itemId && ev.dataTransfer) {
+            try { itemId = ev.dataTransfer.getData("text/plain"); } catch (e) {}
+          }
+          var itemObj = poolItems.find(function (x) { return x.id === itemId; });
+          dragPayload = null;
+          if (itemObj) placeItemInSlot(itemObj, idx);
+        });
+      });
+
+      var resetBtn = container.querySelector("[data-rg-pipe-reset]");
+      if (resetBtn) {
+        resetBtn.addEventListener("click", function () {
+          if (locked) return;
+          slots = expectedSteps.map(function () { return null; });
+          slotChecks = null;
+          renderPipeline();
+          notify();
+        });
+      }
+    }
+
+    renderPipeline();
+    notify();
+
+    return {
+      mode: "pipeline",
+      evaluate: function () {
+        if (!allFilled()) {
+          return {
+            ready: false,
+            isCorrect: false,
+            hintLevel: 0,
+            hintFactor: 1.0,
+            detail: "Hãy xếp đủ cả " + expectedSteps.length + " bước trước khi kiểm tra."
+          };
+        }
+        slotChecks = slots.map(function (item, idx) {
+          return Boolean(item && item.text === expectedSteps[idx]);
+        });
+        var isCorrect = slotChecks.every(Boolean);
+        return {
+          ready: true,
+          isCorrect: isCorrect,
+          hintLevel: 0,
+          hintFactor: 1.0,
+          detail: isCorrect
+            ? "Lắp đúng toàn bộ thứ tự quy trình."
+            : "Còn bước lệch vị trí — xem lại dấu ✓/✕ trên từng khe."
+        };
+      },
+      revealResult: function () {
+        locked = true;
+        if (!slotChecks && allFilled()) {
+          slotChecks = slots.map(function (item, idx) {
+            return Boolean(item && item.text === expectedSteps[idx]);
+          });
+        }
+        renderPipeline();
+      }
+    };
+  }
+
+  /* ---------- 4. Spot Error (Bắt lỗi thực chiến) ---------- */
+  function createSpotErrorSession(container, card, callbacks) {
+    var data = card.modes.spot_error;
+    var lines = Array.isArray(data.lines) ? data.lines : [];
+    var selectedIdx = null;
+    var locked = false;
+
+    function notify() {
+      if (callbacks && typeof callbacks.onStateChange === "function") {
+        callbacks.onStateChange({
+          mode: "spot_error",
+          canGrade: selectedIdx !== null,
+          hintLevel: 0,
+          hintFactor: 1.0
+        });
+      }
+    }
+
+    function renderSpot() {
+      var linesHtml = lines.map(function (ln, idx) {
+        var isSel = selectedIdx === idx;
+        var cls = "rg-log-line";
+        var badge = "";
+        if (locked) {
+          if (ln.isError && isSel) {
+            cls += " is-correct";
+            badge = '<span class="rg-slot-mark rg-slot-mark--ok">✓ Bắt trúng lỗi</span>';
+          } else if (ln.isError && !isSel) {
+            cls += " is-target-error";
+            badge = '<span class="rg-slot-mark rg-slot-mark--err">⚠ Dòng lỗi thật</span>';
+          } else if (!ln.isError && isSel) {
+            cls += " is-wrong";
+            badge = '<span class="rg-slot-mark rg-slot-mark--err">✕ Không phải lỗi</span>';
+          }
+        } else if (isSel) {
+          cls += " is-selected";
+          badge = '<span class="rg-match-tag">Đã chọn</span>';
+        }
+        return (
+          '<button type="button" class="' + cls + '" data-rg-log="' + idx + '"' +
+          (locked ? " disabled" : "") +
+          ' aria-pressed="' + (isSel ? "true" : "false") + '">' +
+            '<span class="rg-log-text">' + esc(ln.text) + "</span>" +
+            badge +
+          "</button>"
+        );
+      }).join("");
+
+      var explainHtml = "";
+      if (locked && data.errorExplain) {
+        var pickedRight = selectedIdx !== null && lines[selectedIdx] && lines[selectedIdx].isError;
+        explainHtml =
+          '<p class="rg-inline-hint ' + (pickedRight ? "rg-inline-hint--success" : "rg-inline-hint--error") + '" role="status" aria-live="polite">' +
+            (pickedRight ? "✓ " : "⚠ ") + esc(data.errorExplain) +
+          "</p>";
+      }
+
+      container.innerHTML =
+        '<div class="rg-stage">' +
+          '<div class="rg-stage-head">' +
+            '<p class="rg-instruction">' + esc(data.prompt || "Bấm trực tiếp vào dòng thao tác gây lỗi rồi bấm kiểm tra.") + "</p>" +
+            '<span class="rg-pill rg-pill--accent">Nhật ký 4 bước</span>' +
+          "</div>" +
+          '<div class="rg-log-box" role="group" aria-label="Nhật ký thao tác">' +
+            linesHtml +
+          "</div>" +
+          explainHtml +
+        "</div>";
+
+      container.querySelectorAll("[data-rg-log]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (locked) return;
+          selectedIdx = Number(btn.getAttribute("data-rg-log"));
+          renderSpot();
+          notify();
+        });
+      });
+    }
+
+    renderSpot();
+    notify();
+
+    return {
+      mode: "spot_error",
+      evaluate: function () {
+        if (selectedIdx === null || !lines[selectedIdx]) {
+          return {
+            ready: false,
+            isCorrect: false,
+            hintLevel: 0,
+            hintFactor: 1.0,
+            detail: "Hãy chọn 1 dòng trong nhật ký trước khi kiểm tra."
+          };
+        }
+        var isCorrect = Boolean(lines[selectedIdx].isError);
+        return {
+          ready: true,
+          isCorrect: isCorrect,
+          hintLevel: 0,
+          hintFactor: 1.0,
+          detail: isCorrect ? "Bắt đúng dòng gây lỗi." : "Chọn nhầm dòng an toàn — xem giải thích bên dưới."
+        };
+      },
+      revealResult: function () {
+        locked = true;
+        renderSpot();
+      }
+    };
+  }
+
+  /* ---------- 5. Rapid Contrast (Phản xạ phân biệt nhanh) ---------- */
+  function createRapidContrastSession(container, card, callbacks) {
+    var items = Array.isArray(card.modes.rapid_contrast) ? card.modes.rapid_contrast : [];
+    var responses = items.map(function () { return null; }); // { chosen } trước khi chấm; chỉ so đáp án khi evaluate/reveal
+    var editingIdx = null;
+    var locked = false;
+    var touchStartX = null;
+    var touchStartY = null;
+
+    function answeredCount() {
+      return responses.filter(Boolean).length;
+    }
+
+    function isDone() {
+      return items.length > 0 && answeredCount() === items.length && editingIdx === null;
+    }
+
+    function getActiveIdx() {
+      if (editingIdx !== null) return editingIdx;
+      for (var i = 0; i < responses.length; i++) {
+        if (!responses[i]) return i;
+      }
+      return -1;
+    }
+
+    function notify() {
+      if (callbacks && typeof callbacks.onStateChange === "function") {
+        callbacks.onStateChange({
+          mode: "rapid_contrast",
+          canGrade: isDone(),
+          hintLevel: 0,
+          hintFactor: 1.0
+        });
+      }
+    }
+
+    function chooseOption(optionIdx) {
+      if (locked) return;
+      var activeIdx = getActiveIdx();
+      if (activeIdx < 0 || activeIdx >= items.length) return;
+      var q = items[activeIdx];
+      if (!q || !Array.isArray(q.options) || !q.options[optionIdx]) return;
+      responses[activeIdx] = { chosen: q.options[optionIdx] };
+      editingIdx = null;
+      renderRapid();
+      notify();
+    }
+
+    function renderRapid() {
+      var doneCount = answeredCount();
+      var activeIdx = getActiveIdx();
+      var showSummary = locked || isDone();
+      var correctCount = 0;
+      if (locked) {
+        items.forEach(function (q, idx) {
+          if (responses[idx] && responses[idx].chosen === q.answer) correctCount += 1;
+        });
+      }
+
+      // Chấm tiến độ: CHỈ trung tính trước khi bấm [data-rc-grade]
+      var dotsHtml = items.map(function (q, idx) {
+        var r = responses[idx];
+        var cls = "rg-rapid-dot";
+        if (locked) {
+          cls += (r && r.chosen === q.answer) ? " is-ok" : " is-err";
+        } else if (idx === activeIdx) {
+          cls += " is-now";
+        } else if (r) {
+          cls += " is-answered";
+        }
+        return '<span class="' + cls + '" aria-label="Tình huống ' + (idx + 1) + '"></span>';
+      }).join("");
+
+      if (showSummary) {
+        var summaryRows = items.map(function (q, idx) {
+          var r = responses[idx] || { chosen: "" };
+          if (locked) {
+            var isRight = r.chosen === q.answer;
+            return (
+              '<div class="rg-rapid-row ' + (isRight ? "is-ok" : "is-err") + '">' +
+                '<span class="rg-rapid-row__prompt">' + (idx + 1) + ". " + esc(q.prompt) + "</span>" +
+                '<span class="rg-slot-mark ' + (isRight ? "rg-slot-mark--ok" : "rg-slot-mark--err") + '">' +
+                  (isRight ? ("✓ " + esc(r.chosen)) : ("✕ " + esc(r.chosen) + " → " + esc(q.answer))) +
+                "</span>" +
+              "</div>"
+            );
+          }
+          // Trước khi chốt kiểm tra: CHỈ hiện lựa chọn trung tính, cho bấm để đổi lại
+          return (
+            '<button type="button" class="rg-rapid-row rg-rapid-row--editable" data-rg-rapid-edit="' + idx + '"' +
+              ' aria-label="Đổi lựa chọn cho tình huống ' + (idx + 1) + '">' +
+              '<span class="rg-rapid-row__prompt">' + (idx + 1) + ". " + esc(q.prompt) + "</span>" +
+              '<span class="rg-rapid-choice-pill">' + esc(r.chosen) + "</span>" +
+            "</button>"
+          );
+        }).join("");
+
+        container.innerHTML =
+          '<div class="rg-stage">' +
+            '<div class="rg-stage-head">' +
+              '<p class="rg-instruction">' +
+                (locked
+                  ? ("Kết quả lượt phản xạ " + items.length + " tình huống.")
+                  : "Đã ghi nhận đủ " + items.length + "/" + items.length + " lựa chọn. Bấm vào dòng bất kỳ nếu muốn đổi lại.") +
+              "</p>" +
+              '<div class="rg-match-status">' +
+                '<div class="rg-rapid-dots">' + dotsHtml + "</div>" +
+                (locked
+                  ? '<span class="rg-pill ' + (correctCount === items.length ? "rg-pill--success" : (correctCount >= 2 ? "rg-pill--warning" : "rg-pill--error")) + '">Đúng ' + correctCount + "/" + items.length + "</span>"
+                  : '<span class="rg-pill rg-pill--accent">Đã chọn ' + doneCount + "/" + items.length + "</span>") +
+              "</div>" +
+            "</div>" +
+            '<div class="rg-rapid-summary">' + summaryRows + "</div>" +
+            (!locked
+              ? '<div class="rg-match-status"><span class="rg-feedback-meta">Hãy chọn Mức tự tin (1–5) rồi bấm Chốt phản xạ.</span><button type="button" class="rg-reset-btn" data-rg-rapid-reset>Chọn lại</button></div>'
+              : "") +
+          "</div>";
+
+        if (!locked) {
+          container.querySelectorAll("[data-rg-rapid-edit]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              editingIdx = Number(btn.getAttribute("data-rg-rapid-edit"));
+              renderRapid();
+              notify();
+            });
+          });
+          var resetBtn = container.querySelector("[data-rg-rapid-reset]");
+          if (resetBtn) {
+            resetBtn.addEventListener("click", function () {
+              responses = items.map(function () { return null; });
+              editingIdx = null;
+              renderRapid();
+              notify();
+            });
+          }
+        }
+        return;
+      }
+
+      var cur = items[activeIdx];
+      var leftOpt = cur.options[0] || "";
+      var rightOpt = cur.options[1] || "";
+      var prevChosen = responses[activeIdx] ? responses[activeIdx].chosen : null;
+
+      container.innerHTML =
+        '<div class="rg-stage">' +
+          '<div class="rg-stage-head">' +
+            '<p class="rg-instruction">Bấm trái/phải, dùng phím ← / → hoặc gạt nhẹ để phân loại nhanh.</p>' +
+            '<div class="rg-match-status">' +
+              '<div class="rg-rapid-dots">' + dotsHtml + "</div>" +
+              '<span class="rg-pill rg-pill--accent">Thẻ ' + (activeIdx + 1) + "/" + items.length + "</span>" +
+            "</div>" +
+          "</div>" +
+          '<div class="rg-rapid-card" data-rg-swipe-area>' +
+            '<p class="rg-rapid-prompt">' + esc(cur.prompt) + "</p>" +
+            '<p class="rg-rapid-swipe-hint">← Gạt trái hoặc phải để chọn →</p>' +
+          "</div>" +
+          '<div class="rg-rapid-choices" role="group" aria-label="Hai lựa chọn phân biệt">' +
+            '<button type="button" class="rg-rapid-btn' + (prevChosen === leftOpt ? " is-selected" : "") + '" data-rg-rapid="0">' +
+              '<span class="rg-rapid-arrow" aria-hidden="true">←</span>' +
+              "<span>" + esc(leftOpt) + "</span>" +
+            "</button>" +
+            '<button type="button" class="rg-rapid-btn' + (prevChosen === rightOpt ? " is-selected" : "") + '" data-rg-rapid="1">' +
+              "<span>" + esc(rightOpt) + "</span>" +
+              '<span class="rg-rapid-arrow" aria-hidden="true">→</span>' +
+            "</button>" +
+          "</div>" +
+          '<div class="rg-match-status">' +
+            '<span class="rg-feedback-meta">Đã chọn ' + doneCount + "/" + items.length + " • Kết quả chỉ hiện sau khi chọn Mức tự tin và chốt.</span>" +
+            (editingIdx !== null
+              ? '<button type="button" class="rg-reset-btn" data-rg-rapid-cancel-edit>Quay lại tóm tắt</button>'
+              : "") +
+          "</div>" +
+        "</div>";
+
+      container.querySelectorAll("[data-rg-rapid]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          chooseOption(Number(btn.getAttribute("data-rg-rapid")));
+        });
+      });
+
+      var cancelEdit = container.querySelector("[data-rg-rapid-cancel-edit]");
+      if (cancelEdit) {
+        cancelEdit.addEventListener("click", function () {
+          editingIdx = null;
+          renderRapid();
+          notify();
+        });
+      }
+
+      var swipeArea = container.querySelector("[data-rg-swipe-area]");
+      if (swipeArea) {
+        swipeArea.addEventListener("touchstart", function (ev) {
+          if (!ev.touches || !ev.touches.length) return;
+          touchStartX = ev.touches[0].clientX;
+          touchStartY = ev.touches[0].clientY;
+        }, { passive: true });
+        swipeArea.addEventListener("touchend", function (ev) {
+          if (touchStartX === null || !ev.changedTouches || !ev.changedTouches.length) return;
+          var dx = ev.changedTouches[0].clientX - touchStartX;
+          var dy = ev.changedTouches[0].clientY - touchStartY;
+          touchStartX = null;
+          touchStartY = null;
+          if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) {
+            chooseOption(dx < 0 ? 0 : 1);
+          }
+        }, { passive: true });
+      }
+    }
+
+    renderRapid();
+    notify();
+
+    return {
+      mode: "rapid_contrast",
+      handleKeydown: function (ev) {
+        if (locked || isDone() || isTypingTarget(ev.target)) return false;
+        if (ev.key === "ArrowLeft") {
+          ev.preventDefault();
+          chooseOption(0);
+          return true;
+        }
+        if (ev.key === "ArrowRight") {
+          ev.preventDefault();
+          chooseOption(1);
+          return true;
+        }
+        return false;
+      },
+      evaluate: function () {
+        if (!isDone()) {
+          return {
+            ready: false,
+            isCorrect: false,
+            hintLevel: 0,
+            hintFactor: 1.0,
+            detail: "Hãy trả lời hết " + items.length + " tình huống trước khi chốt."
+          };
+        }
+        var correctCount = 0;
+        items.forEach(function (q, idx) {
+          if (responses[idx] && responses[idx].chosen === q.answer) correctCount += 1;
+        });
+        var isCorrect = correctCount >= Math.max(1, items.length - 1);
+        var hintLevel = correctCount === items.length ? 0 : 1;
+        var hintFactor = correctCount === items.length ? 1.0 : 0.7;
+        return {
+          ready: true,
+          isCorrect: isCorrect,
+          hintLevel: hintLevel,
+          hintFactor: hintFactor,
+          detail: "Đúng " + correctCount + "/" + items.length + " tình huống phản xạ nhanh."
+        };
+      },
+      revealResult: function () {
+        locked = true;
+        editingIdx = null;
+        renderRapid();
+      }
+    };
+  }
+
+  /* ---------- 6. Mini-Feynman (Tự diễn đạt 1 câu — mốc 14+ ngày) ---------- */
+  function createFeynmanSession(container, card, callbacks) {
+    var textValue = "";
+    var revealed = false;
+    var selfMatch = null; // true | false
+    var locked = false;
+
+    function notify() {
+      if (callbacks && typeof callbacks.onStateChange === "function") {
+        callbacks.onStateChange({
+          mode: "feynman",
+          canGrade: revealed && selfMatch !== null,
+          hintLevel: 0,
+          hintFactor: 1.0
+        });
+      }
+    }
+
+    function renderFeynman() {
+      var enoughText = textValue.trim().length >= 8;
+
+      container.innerHTML =
+        '<div class="rg-stage">' +
+          '<div class="rg-stage-head">' +
+            '<p class="rg-instruction"><strong>Tự giải thích:</strong> ' + esc(card.feynmanPrompt || "Diễn đạt lại quy tắc này trong 1 câu ngắn.") + "</p>" +
+            '<span class="rg-pill rg-pill--teal">Mini-Feynman</span>' +
+          "</div>" +
+          '<textarea class="rg-feynman-input" rows="3" data-rg-feynman-text' +
+            ' placeholder="Viết 1 câu bằng lời của bạn (ít nhất 8 ký tự) rồi mở câu chốt chuẩn..."' +
+            ' aria-label="Diễn đạt lại quy tắc trong 1 câu"' +
+            (locked ? " disabled" : "") + ">" + esc(textValue) + "</textarea>" +
+          (!revealed
+            ? '<div class="rg-hint-actions">' +
+                '<button type="button" class="rg-hint-btn" data-rg-feynman-reveal' + (enoughText && !locked ? "" : " disabled") + ">" +
+                  "Hiện câu chốt chuẩn để đối chiếu" +
+                "</button>" +
+                '<span class="rg-feedback-meta" data-rg-feynman-count>' + textValue.trim().length + "/8 ký tự tối thiểu</span>" +
+              "</div>"
+            : '<div class="rg-feynman-ref" role="status" aria-live="polite">' +
+                '<span class="rg-concept-label">Câu chốt chuẩn</span>' +
+                '<p class="rg-feynman-ref__text">' + esc(card.feynmanRef || card.explanation || "") + "</p>" +
+              "</div>" +
+              '<div class="rg-feynman-self" role="group" aria-label="Tự đánh giá mức khớp">' +
+                '<button type="button" class="rg-self-btn' + (selfMatch === true ? " is-ok" : "") + '" data-rg-feynman-self="1"' + (locked ? " disabled" : "") + ' aria-pressed="' + (selfMatch === true ? "true" : "false") + '">✓ Khớp ý lõi</button>' +
+                '<button type="button" class="rg-self-btn' + (selfMatch === false ? " is-err" : "") + '" data-rg-feynman-self="0"' + (locked ? " disabled" : "") + ' aria-pressed="' + (selfMatch === false ? "true" : "false") + '">✕ Còn thiếu ý</button>' +
+              "</div>") +
+        "</div>";
+
+      var ta = container.querySelector("[data-rg-feynman-text]");
+      if (ta) {
+        ta.addEventListener("input", function () {
+          textValue = ta.value;
+          var btn = container.querySelector("[data-rg-feynman-reveal]");
+          var cnt = container.querySelector("[data-rg-feynman-count]");
+          var len = textValue.trim().length;
+          if (btn) btn.disabled = len < 8 || locked;
+          if (cnt) cnt.textContent = len >= 8 ? "Sẵn sàng đối chiếu!" : (len + "/8 ký tự tối thiểu");
+        });
+      }
+
+      var revBtn = container.querySelector("[data-rg-feynman-reveal]");
+      if (revBtn) {
+        revBtn.addEventListener("click", function () {
+          if (locked || textValue.trim().length < 8) return;
+          revealed = true;
+          renderFeynman();
+          notify();
+        });
+      }
+
+      container.querySelectorAll("[data-rg-feynman-self]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (locked) return;
+          selfMatch = btn.getAttribute("data-rg-feynman-self") === "1";
+          renderFeynman();
+          notify();
+        });
+      });
+    }
+
+    renderFeynman();
+    notify();
+
+    return {
+      mode: "feynman",
+      evaluate: function () {
+        if (!revealed || selfMatch === null) {
+          return {
+            ready: false,
+            isCorrect: false,
+            hintLevel: 0,
+            hintFactor: 1.0,
+            detail: "Hãy mở câu chốt chuẩn và chọn mức tự đối chiếu trước."
+          };
+        }
+        return {
+          ready: true,
+          isCorrect: Boolean(selfMatch),
+          hintLevel: 0,
+          hintFactor: 1.0,
+          detail: selfMatch ? "Diễn đạt khớp ý lõi." : "Cần củng cố thêm ý cốt lõi."
+        };
+      },
+      revealResult: function () {
+        locked = true;
+        renderFeynman();
       }
     };
   }
@@ -546,14 +1314,25 @@
     );
   }
 
-  function mount(container, card, mode, callbacks) {
+  function mount(container, card, mode, callbacks, options) {
     if (!container || !card) return null;
-    var activeMode = SUPPORTED_MODES.indexOf(mode) !== -1 && card.modes && card.modes[mode]
-      ? mode
-      : (getSupportedModesForCard(card)[0] || "match");
+    var supported = getSupportedModesForCard(card);
+    var activeMode = supported.indexOf(mode) !== -1 ? mode : (supported[0] || "match");
 
     if (activeMode === "cloze") {
-      return createClozeSession(container, card, callbacks);
+      return createClozeSession(container, card, callbacks, options);
+    }
+    if (activeMode === "pipeline") {
+      return createPipelineSession(container, card, callbacks);
+    }
+    if (activeMode === "spot_error") {
+      return createSpotErrorSession(container, card, callbacks);
+    }
+    if (activeMode === "rapid_contrast") {
+      return createRapidContrastSession(container, card, callbacks);
+    }
+    if (activeMode === "feynman") {
+      return createFeynmanSession(container, card, callbacks);
     }
     return createMatchSession(container, card, callbacks);
   }
@@ -561,6 +1340,7 @@
   global.ReviewGames = {
     SUPPORTED_MODES: SUPPORTED_MODES,
     MODE_LABELS: MODE_LABELS,
+    getGradeLabel: getGradeLabel,
     isTypingTarget: isTypingTarget,
     getSupportedModesForCard: getSupportedModesForCard,
     mount: mount,

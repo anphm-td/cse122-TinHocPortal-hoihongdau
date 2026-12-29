@@ -534,6 +534,443 @@
   color: var(--c-text-muted);
 }
 
+/* ---------- Game 3: Pipeline (Lắp ghép 4 bước 1 → 4) ---------- */
+.rg-pipeline-slots {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.rg-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  min-height: 82px;
+  padding: 10px;
+  border-radius: var(--r-control);
+  border: 1.5px dashed var(--c-border-control);
+  background: var(--c-deep);
+  color: var(--c-text-muted);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.rg-slot.is-filled {
+  border-style: solid;
+  border-color: var(--c-border-sky);
+  background: var(--c-panel);
+  color: var(--c-text);
+}
+
+.rg-slot.is-dragover {
+  border-color: var(--c-accent);
+  background: var(--tint-sky);
+}
+
+.rg-slot.is-correct {
+  border-color: var(--c-success);
+  background: var(--tint-success);
+  color: var(--c-text);
+}
+
+.rg-slot.is-wrong {
+  border-color: var(--c-error);
+  background: var(--tint-error);
+  color: var(--c-text);
+}
+
+.rg-slot:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
+.rg-slot-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--c-accent);
+}
+
+.rg-slot-text {
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+}
+
+.rg-slot-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.rg-slot-mark--ok {
+  color: var(--c-success);
+}
+
+.rg-slot-mark--err {
+  color: var(--c-error);
+}
+
+.rg-pipeline-tray {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.rg-pipe-chip {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: var(--r-control);
+  border: 1px solid var(--c-border-sky);
+  background: var(--c-panel);
+  color: var(--c-text);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease, opacity 0.14s ease;
+}
+
+.rg-pipe-chip:hover:not(:disabled) {
+  background: var(--tint-sky);
+  border-color: var(--c-accent);
+}
+
+.rg-pipe-chip.is-used {
+  opacity: 0.4;
+  border-style: dashed;
+  cursor: default;
+}
+
+.rg-pipe-chip:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Game 4: Spot Error (Bắt lỗi nhật ký 4 dòng) ---------- */
+.rg-log-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border-radius: var(--r-control);
+  background: var(--c-deep);
+  border: 1px solid var(--c-border);
+}
+
+.rg-log-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: var(--r-control);
+  border: 1px solid var(--c-border);
+  background: var(--c-panel);
+  color: var(--c-text);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.rg-log-line:hover:not(:disabled) {
+  border-color: var(--c-border-sky);
+  background: var(--c-panel-2);
+}
+
+.rg-log-line.is-selected {
+  border-color: var(--c-accent);
+  background: var(--tint-sky);
+}
+
+.rg-log-line.is-correct {
+  border-color: var(--c-success);
+  background: var(--tint-success);
+}
+
+.rg-log-line.is-wrong,
+.rg-log-line.is-target-error {
+  border-color: var(--c-error);
+  background: var(--tint-error);
+}
+
+.rg-log-line:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
+.rg-log-text {
+  flex: 1;
+  min-width: 180px;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Game 5: Rapid Contrast (Phản xạ phân biệt nhanh) ---------- */
+.rg-rapid-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.rg-rapid-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--r-pill);
+  background: var(--c-border);
+}
+
+.rg-rapid-dot.is-now {
+  background: var(--c-accent);
+  box-shadow: 0 0 0 3px var(--tint-sky);
+}
+
+.rg-rapid-dot.is-answered {
+  background: var(--c-border-sky);
+}
+
+.rg-rapid-dot.is-ok {
+  background: var(--c-success);
+}
+
+.rg-rapid-dot.is-err {
+  background: var(--c-error);
+}
+
+.rg-rapid-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 108px;
+  padding: 18px 16px;
+  border-radius: var(--r-card);
+  border: 1.5px solid var(--c-border-sky);
+  background: var(--c-deep);
+  text-align: center;
+  touch-action: pan-y;
+}
+
+.rg-rapid-prompt {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--c-text);
+}
+
+.rg-rapid-swipe-hint {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--c-text-muted);
+}
+
+.rg-rapid-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.rg-rapid-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: var(--r-control);
+  border: 1.5px solid var(--c-border-sky);
+  background: var(--c-panel);
+  color: var(--c-text);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.rg-rapid-btn:hover,
+.rg-rapid-btn.is-selected {
+  border-color: var(--c-accent);
+  background: var(--tint-sky);
+}
+
+.rg-rapid-btn:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
+.rg-rapid-arrow {
+  color: var(--c-accent);
+  font-weight: 700;
+}
+
+.rg-rapid-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rg-rapid-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--r-control);
+  border: 1px solid var(--c-border);
+  background: var(--c-panel);
+  font-size: 12.5px;
+}
+
+.rg-rapid-row.is-ok {
+  border-color: var(--c-success);
+  background: var(--tint-success);
+}
+
+.rg-rapid-row.is-err {
+  border-color: var(--c-error);
+  background: var(--tint-error);
+}
+
+.rg-rapid-row--editable {
+  width: 100%;
+  min-height: 44px;
+  font-family: var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.rg-rapid-row--editable:hover {
+  border-color: var(--c-accent);
+  background: var(--tint-sky);
+}
+
+.rg-rapid-row--editable:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
+.rg-rapid-choice-pill {
+  flex: none;
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--c-border-sky);
+  background: var(--tint-sky);
+  color: var(--c-accent);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.rg-rapid-row__prompt {
+  color: var(--c-text);
+  flex: 1;
+  min-width: 160px;
+}
+
+/* ---------- 6. Mini-Feynman ---------- */
+.rg-feynman-input {
+  width: 100%;
+  min-height: 84px;
+  padding: 10px 12px;
+  border-radius: var(--r-control);
+  border: 1.5px solid var(--c-border-control);
+  background: var(--c-panel);
+  color: var(--c-text);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.rg-feynman-input:focus {
+  outline: none;
+  border-color: var(--c-accent);
+  box-shadow: 0 0 0 3px var(--tint-sky);
+}
+
+.rg-feynman-ref {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: var(--r-control);
+  border: 1px solid var(--c-teal);
+  background: var(--tint-teal);
+}
+
+.rg-feynman-ref__text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--c-text);
+}
+
+.rg-feynman-self {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rg-self-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: var(--r-control);
+  border: 1px solid var(--c-border);
+  background: var(--c-panel);
+  color: var(--c-text-secondary);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+}
+
+.rg-self-btn.is-ok {
+  border-color: var(--c-success);
+  background: var(--tint-success);
+  color: var(--c-success);
+}
+
+.rg-self-btn.is-err {
+  border-color: var(--c-warning);
+  background: var(--tint-warning);
+  color: var(--c-warning);
+}
+
+.rg-self-btn:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
 @keyframes rg-shake {
   0% { transform: translateX(0); }
   25% { transform: translateX(-4px); }
@@ -542,8 +979,17 @@
   100% { transform: translateX(0); }
 }
 
+@media (max-width: 720px) {
+  .rg-pipeline-slots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 640px) {
-  .rg-match-grid {
+  .rg-match-grid,
+  .rg-pipeline-slots,
+  .rg-pipeline-tray,
+  .rg-rapid-choices {
     grid-template-columns: 1fr;
   }
 
@@ -564,7 +1010,12 @@
   .rg-mode-btn,
   .rg-hint-btn,
   .rg-word-chip,
-  .rg-cloze-input {
+  .rg-cloze-input,
+  .rg-slot,
+  .rg-pipe-chip,
+  .rg-log-line,
+  .rg-rapid-btn,
+  .rg-self-btn {
     transition: none;
   }
 
