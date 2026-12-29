@@ -513,7 +513,106 @@
     var recallPickMap = {};
     var recallConfMap = {};
     var recallGradedMap = {};
+    var activeCardIdMap = {};
+    var activeGameModeMap = {};
+    var gameGradedMap = {};
+    var activeGameSession = null;
+    var activeGameStatus = null;
+    var isSyncingReview = false;
     var loadedCurriculum = null;
+
+    function hasReviewGameCards(lessonId) {
+      return Boolean(
+        window.ReviewEngine &&
+        window.ReviewGames &&
+        typeof window.ReviewEngine.hasLessonCards === "function" &&
+        window.ReviewEngine.hasLessonCards(lessonId)
+      );
+    }
+
+    function getActiveCardForLesson(lessonId) {
+      var cards = window.ReviewEngine ? window.ReviewEngine.getCardsForLesson(lessonId) : [];
+      if (!cards.length) return null;
+      var savedId = activeCardIdMap[lessonId];
+      for (var i = 0; i < cards.length; i++) {
+        if (cards[i].cardId === savedId) return cards[i];
+      }
+      // Ưu tiên thẻ chưa ôn hoặc đang dính Bẫy tự tin / có mastery thấp nhất
+      var sorted = cards.slice().sort(function (a, b) {
+        var stA = window.ReviewEngine.getCardState(a.cardId);
+        var stB = window.ReviewEngine.getCardState(b.cardId);
+        var hA = stA.lastOutcome === "hypercorrection" ? 0 : 1;
+        var hB = stB.lastOutcome === "hypercorrection" ? 0 : 1;
+        if (hA !== hB) return hA - hB;
+        if ((stA.reviewCount === 0) !== (stB.reviewCount === 0)) return stA.reviewCount === 0 ? -1 : 1;
+        return stA.mastery - stB.mastery;
+      });
+      activeCardIdMap[lessonId] = sorted[0].cardId;
+      return sorted[0];
+    }
+
+    function getActiveModeForCard(card) {
+      if (!card) return "match";
+      var supported = window.ReviewGames.getSupportedModesForCard(card);
+      if (!supported.length) return "match";
+      var saved = activeGameModeMap[card.cardId];
+      if (saved && supported.indexOf(saved) !== -1) return saved;
+      var st = window.ReviewEngine.getCardState(card.cardId);
+      var picked = window.ReviewEngine.pickRecommendedMode(card, st, supported);
+      activeGameModeMap[card.cardId] = picked;
+      return picked;
+    }
+
+    function syncGameGradeBar(lessonId, confKey) {
+      var gradeBtn = mount.querySelector('[data-rc-grade="' + lessonId + '"]');
+      if (!gradeBtn) return;
+      var hasConf = Boolean(recallConfMap[confKey]);
+      var ready = Boolean(activeGameStatus && activeGameStatus.canGrade);
+      gradeBtn.disabled = !(hasConf && ready);
+    }
+
+    function syncOuterRecallCardHeader(lessonId) {
+      if (!hasReviewGameCards(lessonId)) return;
+      var cardEl = mount.querySelector('.recall-card[data-lesson-id="' + lessonId + '"]');
+      var summary = window.ReviewEngine.getLessonSummary(lessonId);
+      if (!cardEl || !summary) return;
+      cardEl.classList.toggle("recall-card--due", Boolean(summary.isDue || summary.hasHypercorrection));
+      var stageEl = cardEl.querySelector("[data-rc-stage]");
+      if (stageEl) {
+        stageEl.textContent = "Mốc +" + summary.intervalDays + " ngày";
+        stageEl.className = "badge " + (summary.hasHypercorrection ? "badge--error" : "badge--info");
+      }
+      var statusBadge = cardEl.querySelector("[data-rc-status-badge]");
+      if (statusBadge) {
+        if (summary.hasHypercorrection) {
+          statusBadge.hidden = false;
+          statusBadge.className = "badge badge--error";
+          statusBadge.textContent = "Bẫy tự tin!";
+        } else if (summary.isDue) {
+          statusBadge.hidden = false;
+          statusBadge.className = "haze-badge";
+          statusBadge.textContent = "Đến hạn ôn tập";
+        } else {
+          statusBadge.hidden = true;
+        }
+      }
+      var metaEl = cardEl.querySelector("[data-rc-meta]");
+      if (metaEl) {
+        metaEl.textContent = "Đã ôn " + summary.reviewCount + " lần • Chu kỳ " + summary.intervalDays + " ngày";
+      }
+      var fillEl = cardEl.querySelector(".recall-retention__fill");
+      if (fillEl) fillEl.style.width = summary.mastery + "%";
+      var pctEl = cardEl.querySelector("[data-rc-pct]");
+      if (pctEl) pctEl.textContent = "Ghi nhớ " + summary.mastery + "%";
+      // Cập nhật % trên tab ch1-09a / ch1-09b
+      var cards = window.ReviewEngine.getCardsForLesson(lessonId);
+      cards.forEach(function (c) {
+        var tabPct = cardEl.querySelector('[data-rg-tab-pct="' + c.cardId + '"]');
+        if (tabPct) {
+          tabPct.textContent = window.ReviewEngine.getCardState(c.cardId).mastery + "%";
+        }
+      });
+    }
 
     function loadCurriculumOnce() {
       var S = window.THPStore;
@@ -829,17 +928,97 @@
           "</div>"
         : '<div class="empty-state"><p class="empty-state__title">Chưa có điểm cốt lõi nào được lưu</p><p class="empty-state__desc">Mở mục <strong>Điểm dễ hiểu nhầm &amp; Bản chất thật</strong> trong bất kỳ bài giảng nào để lưu lại các kiến thức cốt lõi tại đây.</p><a class="btn btn--primary btn--sm" href="student-lesson-view.html" style="margin-top:10px;">Mở bài giảng</a></div>';
 
-      // 4) Hàng đợi ôn nhanh 60 giây (Câu hỏi tình huống vận dụng có chấm điểm thật)
+      // 4) Hàng đợi ôn nhanh 60 giây (Mini-game .rg-* nếu có trong REVIEW_BANK, ngược lại fallback A–B–C–D cũ)
       var recallHtml = recallQueue.length
         ? '<div class="recall-queue">' +
             recallQueue.map(function (item) {
-              var isDueOrHaze = item.isDue || item.hazeActive;
-              var retPct = typeof item.retentionPct === "number" ? item.retentionPct : Math.round((item.retention || 1) * 100);
+              var useGame = hasReviewGameCards(item.lessonId);
+              var rgSummary = useGame ? window.ReviewEngine.getLessonSummary(item.lessonId) : null;
+              var isDueOrHaze = rgSummary ? (rgSummary.isDue || rgSummary.hasHypercorrection) : (item.isDue || item.hazeActive);
+              var retPct = rgSummary
+                ? rgSummary.mastery
+                : (typeof item.retentionPct === "number" ? item.retentionPct : Math.round((item.retention || 1) * 100));
+              var displayInterval = rgSummary ? rgSummary.intervalDays : (item.intervalDays || 1);
+              var displayReviews = rgSummary ? rgSummary.reviewCount : (item.reviewCount || 0);
+              var displayCycle = rgSummary ? rgSummary.intervalDays : (item.stabilityS || 1);
               var isOpen = openRecallLessonId === item.lessonId;
-              var stageBadge = "Mốc +" + (item.intervalDays || 1) + " ngày";
+              var stageBadge = "Mốc +" + displayInterval + " ngày";
 
               var microCheckHtml = "";
-              if (isOpen) {
+              if (isOpen && useGame) {
+                var lessonCards = window.ReviewEngine.getCardsForLesson(item.lessonId);
+                var activeCard = getActiveCardForLesson(item.lessonId);
+                var activeMode = getActiveModeForCard(activeCard);
+                var supportedModes = window.ReviewGames.getSupportedModesForCard(activeCard);
+                var confKey = activeCard.cardId;
+                var curConfGame = recallConfMap[confKey] || null;
+                var gradedGame = gameGradedMap[activeCard.cardId] || null;
+
+                var cardTabsHtml = lessonCards.map(function (c) {
+                  var st = window.ReviewEngine.getCardState(c.cardId);
+                  var isAct = c.cardId === activeCard.cardId;
+                  return (
+                    '<button type="button" class="rg-tab-btn' + (isAct ? " is-active" : "") + '"' +
+                    ' data-rg-card="' + esc(c.cardId) + '" data-rg-lesson="' + esc(item.lessonId) + '"' +
+                    ' aria-pressed="' + (isAct ? "true" : "false") + '">' +
+                      '<span class="rg-tab-code">' + esc(c.cardId) + "</span>" +
+                      '<span class="rg-tab-pct" data-rg-tab-pct="' + esc(c.cardId) + '">' + st.mastery + "%</span>" +
+                    "</button>"
+                  );
+                }).join("");
+
+                var modeSwitchHtml = supportedModes.map(function (m) {
+                  var isAct = m === activeMode;
+                  return (
+                    '<button type="button" class="rg-mode-btn' + (isAct ? " is-active" : "") + '"' +
+                    ' data-rg-mode="' + esc(m) + '" data-rg-lesson="' + esc(item.lessonId) + '"' +
+                    ' aria-pressed="' + (isAct ? "true" : "false") + '">' +
+                      esc(window.ReviewGames.MODE_LABELS[m] || m) +
+                    "</button>"
+                  );
+                }).join("");
+
+                var confGameBtnsHtml = [1, 2, 3, 4, 5].map(function (c) {
+                  return (
+                    '<button type="button" class="cr-conf-btn' + (curConfGame === c ? " is-selected" : "") + '"' +
+                    ' data-rc-conf="' + esc(item.lessonId) + '" data-rc-conf-key="' + esc(confKey) + '" data-val="' + c + '"' +
+                    (gradedGame ? " disabled" : "") + ">" + c + "</button>"
+                  );
+                }).join("");
+
+                microCheckHtml =
+                  '<div class="deepcs-beat-panel stack" style="width:100%; margin-top:8px; gap:10px;" data-rg-panel="' + esc(item.lessonId) + '">' +
+                    '<span class="deepcs-beat-panel__eyebrow">ÔN TẬP TƯƠNG TÁC • ' + esc(activeCard.cardId.toUpperCase()) + "</span>" +
+                    '<div class="rg-wrap">' +
+                      '<div class="rg-topbar">' +
+                        '<div class="rg-card-tabs" role="group" aria-label="Chọn thẻ kiến thức con">' + cardTabsHtml + "</div>" +
+                        '<div class="rg-mode-switch" role="group" aria-label="Đổi kiểu chơi">' + modeSwitchHtml + "</div>" +
+                      "</div>" +
+                      '<div class="rg-concept">' +
+                        '<span class="rg-concept-label">Ý lõi cần nhớ</span>' +
+                        '<p class="rg-concept-title">' + esc(activeCard.concept) + "</p>" +
+                      "</div>" +
+                      '<div data-rg-stage="' + esc(item.lessonId) + '"></div>' +
+                    "</div>" +
+                    '<div class="cr-check-bar">' +
+                      '<div class="cr-conf-group">' +
+                        '<span class="cr-conf-group__label">Mức tự tin (1–5):</span>' +
+                        '<div class="cr-conf-pills">' + confGameBtnsHtml + "</div>" +
+                      "</div>" +
+                      '<div class="d-flex align-items-center flex-wrap" style="gap:8px;" data-rg-actions="' + esc(item.lessonId) + '">' +
+                        (!gradedGame
+                          ? '<button type="button" class="btn btn--primary btn--sm" data-rc-grade="' + esc(item.lessonId) + '" disabled>' +
+                              (activeMode === "cloze" ? "Kiểm tra điền từ" : "Chốt & kiểm tra") +
+                            "</button>"
+                          : '<button type="button" class="btn btn--secondary btn--sm" data-rg-replay="' + esc(item.lessonId) + '">Làm lại thẻ này</button>') +
+                        '<button type="button" class="btn btn--secondary btn--sm" data-rc-close="' + esc(item.lessonId) + '">Đóng thẻ ôn</button>' +
+                      "</div>" +
+                    "</div>" +
+                    '<div data-rg-feedback="' + esc(item.lessonId) + '">' +
+                      (gradedGame ? window.ReviewGames.renderFeedbackHtml(gradedGame, activeCard) : "") +
+                    "</div>" +
+                  "</div>";
+              } else if (isOpen) {
                 var checkQ = buildTransferMiniCheck(item);
                 var pickedOpt = recallPickMap[item.lessonId] || null;
                 var curConf = recallConfMap[item.lessonId] || null;
@@ -904,22 +1083,29 @@
                   "</div>";
               }
 
+              var statusBadgeHtml = "";
+              if (rgSummary && rgSummary.hasHypercorrection) {
+                statusBadgeHtml = '<span class="badge badge--error" data-rc-status-badge>Bẫy tự tin!</span>';
+              } else if (rgSummary ? rgSummary.isDue : item.hazeActive) {
+                statusBadgeHtml = '<span class="haze-badge" data-rc-status-badge>Đến hạn ôn tập</span>';
+              } else if (useGame) {
+                statusBadgeHtml = '<span class="haze-badge" data-rc-status-badge hidden>Đến hạn ôn tập</span>';
+              }
+
               return (
-                '<article class="recall-card' + (isDueOrHaze ? " recall-card--due" : "") + '">' +
+                '<article class="recall-card' + (isDueOrHaze ? " recall-card--due" : "") + '" data-lesson-id="' + esc(item.lessonId) + '">' +
                   '<div class="stack" style="gap:4px; flex:1; min-width:220px;">' +
                     '<div class="d-flex align-items-center flex-wrap" style="gap:6px;">' +
                       '<span class="editor-chip mono">' + esc(item.lessonId) + "</span>" +
-                      '<span class="badge ' + (item.priority === "high" ? "badge--error" : "badge--info") + '">' + esc(stageBadge) + "</span>" +
-                      (item.hazeActive
-                        ? '<span class="haze-badge">Đến hạn ôn tập</span>'
-                        : "") +
+                      '<span class="badge ' + ((rgSummary ? rgSummary.hasHypercorrection : item.priority === "high") ? "badge--error" : "badge--info") + '" data-rc-stage>' + esc(stageBadge) + "</span>" +
+                      statusBadgeHtml +
                     "</div>" +
                     '<strong style="font-size:var(--fs-sm);">' + esc(cleanLearnerText(item.lessonTitle || item.lessonId)) + "</strong>" +
-                    '<span class="text-secondary" style="font-size:11px;">Đã ôn ' + (item.reviewCount || 0) + " lần • Chu kỳ " + (item.stabilityS || 1) + " ngày</span>" +
+                    '<span class="text-secondary" style="font-size:11px;" data-rc-meta>Đã ôn ' + displayReviews + " lần • Chu kỳ " + displayCycle + " ngày</span>" +
                   "</div>" +
                   '<div class="recall-retention">' +
                     '<div class="recall-retention__track"><div class="recall-retention__fill" style="width:' + retPct + '%;"></div></div>' +
-                    '<span class="mono" style="font-size:12px;">Ghi nhớ ' + retPct + "%</span>" +
+                    '<span class="mono" style="font-size:12px;" data-rc-pct>Ghi nhớ ' + retPct + "%</span>" +
                   "</div>" +
                   '<button type="button" class="btn btn--sm ' + (isDueOrHaze ? "btn--primary" : "btn--secondary") + '" data-rc-open="' + esc(item.lessonId) + '">' +
                     (isOpen ? "Đóng thẻ ôn" : "Ôn nhanh 60 giây") +
@@ -989,6 +1175,65 @@
         });
       });
 
+      // Bind mini-game tương tác (ch1-09...)
+      activeGameSession = null;
+      activeGameStatus = null;
+      if (openRecallLessonId && hasReviewGameCards(openRecallLessonId)) {
+        var stageMount = mount.querySelector('[data-rg-stage="' + openRecallLessonId + '"]');
+        var gameCard = getActiveCardForLesson(openRecallLessonId);
+        var gameMode = getActiveModeForCard(gameCard);
+        if (stageMount && gameCard) {
+          activeGameSession = window.ReviewGames.mount(stageMount, gameCard, gameMode, {
+            onStateChange: function (status) {
+              activeGameStatus = status;
+              syncGameGradeBar(openRecallLessonId, gameCard.cardId);
+            },
+            onSubmitShortcut: function () {
+              var gBtn = mount.querySelector('[data-rc-grade="' + openRecallLessonId + '"]');
+              if (gBtn && !gBtn.disabled) gBtn.click();
+            }
+          });
+          if (gameGradedMap[gameCard.cardId] && activeGameSession) {
+            activeGameSession.revealResult();
+          }
+        }
+      }
+
+      mount.querySelectorAll("[data-rg-card]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var lid = btn.getAttribute("data-rg-lesson");
+          var cid = btn.getAttribute("data-rg-card");
+          if (activeCardIdMap[lid] === cid) return;
+          activeCardIdMap[lid] = cid;
+          delete gameGradedMap[cid];
+          delete recallConfMap[cid];
+          render();
+        });
+      });
+
+      mount.querySelectorAll("[data-rg-mode]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var lid = btn.getAttribute("data-rg-lesson");
+          var nextMode = btn.getAttribute("data-rg-mode");
+          var cardObj = getActiveCardForLesson(lid);
+          if (!cardObj || activeGameModeMap[cardObj.cardId] === nextMode) return;
+          activeGameModeMap[cardObj.cardId] = nextMode;
+          delete gameGradedMap[cardObj.cardId];
+          render();
+        });
+      });
+
+      mount.querySelectorAll("[data-rg-replay]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var lid = btn.getAttribute("data-rg-replay");
+          var cardObj = getActiveCardForLesson(lid);
+          if (!cardObj) return;
+          delete gameGradedMap[cardObj.cardId];
+          delete recallConfMap[cardObj.cardId];
+          render();
+        });
+      });
+
       mount.querySelectorAll("[data-bp-verify]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           var lid = btn.getAttribute("data-bp-verify");
@@ -1002,6 +1247,13 @@
           delete recallPickMap[lid];
           delete recallConfMap[lid];
           delete recallGradedMap[lid];
+          if (hasReviewGameCards(lid)) {
+            var bpCard = getActiveCardForLesson(lid);
+            if (bpCard) {
+              delete gameGradedMap[bpCard.cardId];
+              delete recallConfMap[bpCard.cardId];
+            }
+          }
           render();
         });
       });
@@ -1016,6 +1268,13 @@
             delete recallPickMap[lid];
             delete recallConfMap[lid];
             delete recallGradedMap[lid];
+            if (hasReviewGameCards(lid)) {
+              var openCard = getActiveCardForLesson(lid);
+              if (openCard) {
+                delete gameGradedMap[openCard.cardId];
+                delete recallConfMap[openCard.cardId];
+              }
+            }
           }
           render();
         });
@@ -1040,8 +1299,19 @@
       mount.querySelectorAll("[data-rc-conf]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           var lid = btn.getAttribute("data-rc-conf");
+          var confKey = btn.getAttribute("data-rc-conf-key") || lid;
+          var val = Number(btn.getAttribute("data-val"));
+          if (hasReviewGameCards(lid)) {
+            if (gameGradedMap[confKey]) return;
+            recallConfMap[confKey] = val;
+            mount.querySelectorAll('[data-rc-conf="' + lid + '"]').forEach(function (p) {
+              p.classList.toggle("is-selected", Number(p.getAttribute("data-val")) === val);
+            });
+            syncGameGradeBar(lid, confKey);
+            return;
+          }
           if (recallGradedMap[lid]) return;
-          recallConfMap[lid] = Number(btn.getAttribute("data-val"));
+          recallConfMap[lid] = val;
           render();
         });
       });
@@ -1049,6 +1319,80 @@
       mount.querySelectorAll("[data-rc-grade]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           var lid = btn.getAttribute("data-rc-grade");
+          if (hasReviewGameCards(lid)) {
+            var activeCard = getActiveCardForLesson(lid);
+            if (!activeCard || !activeGameSession) return;
+            var confVal = recallConfMap[activeCard.cardId];
+            if (!confVal || gameGradedMap[activeCard.cardId]) return;
+            var evalRes = activeGameSession.evaluate();
+            if (!evalRes || !evalRes.ready) return;
+
+            var itemObj = recallQueue.find(function (x) { return x.lessonId === lid; }) || { lessonId: lid };
+            var reviewRes = window.ReviewEngine.recordReview(activeCard.cardId, {
+              confidence: confVal,
+              isCorrect: evalRes.isCorrect,
+              hintLevel: evalRes.hintLevel,
+              hintFactor: evalRes.hintFactor,
+              mode: activeGameSession.mode
+            });
+            gameGradedMap[activeCard.cardId] = reviewRes;
+            activeGameSession.revealResult();
+
+            isSyncingReview = true;
+            try {
+              window.ReviewEngine.syncLessonToDeepCS(lid, reviewRes, {
+                cardId: activeCard.cardId,
+                chapterId: itemObj.chapterId,
+                lessonTitle: itemObj.lessonTitle || activeCard.lessonTitle,
+                concept: activeCard.concept,
+                explanation: activeCard.explanation
+              });
+            } finally {
+              isSyncingReview = false;
+            }
+
+            // Cập nhật trực tiếp feedback, header thẻ & nút Làm lại (giữ nguyên màu đỏ/xanh ở ô input & cặp nối!)
+            var fbSlot = mount.querySelector('[data-rg-feedback="' + lid + '"]');
+            if (fbSlot) fbSlot.innerHTML = window.ReviewGames.renderFeedbackHtml(reviewRes, activeCard);
+            var actSlot = mount.querySelector('[data-rg-actions="' + lid + '"]');
+            if (actSlot) {
+              actSlot.innerHTML =
+                '<button type="button" class="btn btn--secondary btn--sm" data-rg-replay="' + esc(lid) + '">Làm lại thẻ này</button>' +
+                '<button type="button" class="btn btn--secondary btn--sm" data-rc-close="' + esc(lid) + '">Đóng thẻ ôn</button>';
+              var rpl = actSlot.querySelector('[data-rg-replay="' + lid + '"]');
+              if (rpl) {
+                rpl.addEventListener("click", function () {
+                  delete gameGradedMap[activeCard.cardId];
+                  delete recallConfMap[activeCard.cardId];
+                  render();
+                });
+              }
+              var clsBtn = actSlot.querySelector('[data-rc-close="' + lid + '"]');
+              if (clsBtn) {
+                clsBtn.addEventListener("click", function () {
+                  openRecallLessonId = null;
+                  render();
+                });
+              }
+            }
+            mount.querySelectorAll('[data-rc-conf="' + lid + '"]').forEach(function (p) {
+              p.disabled = true;
+            });
+            syncOuterRecallCardHeader(lid);
+
+            if (window.THPStore) {
+              var toastTone = reviewRes.outcome === "hypercorrection"
+                ? "warning"
+                : (reviewRes.isCorrect ? "success" : "info");
+              window.THPStore.toast(
+                reviewRes.badgeLabel,
+                reviewRes.headline,
+                toastTone
+              );
+            }
+            return;
+          }
+
           var picked = recallPickMap[lid];
           var conf = recallConfMap[lid];
           if (!picked || !conf) return;
@@ -1090,11 +1434,29 @@
 
     render();
     loadCurriculumOnce();
+    document.addEventListener("keydown", function (ev) {
+      if (!openRecallLessonId || !hasReviewGameCards(openRecallLessonId)) return;
+      if (window.ReviewGames && window.ReviewGames.isTypingTarget(ev.target)) return;
+      if (ev.key === "Escape") {
+        openRecallLessonId = null;
+        render();
+        return;
+      }
+      if (/^[1-5]$/.test(ev.key)) {
+        var activeCard = getActiveCardForLesson(openRecallLessonId);
+        if (!activeCard || gameGradedMap[activeCard.cardId]) return;
+        var btn = mount.querySelector('[data-rc-conf="' + openRecallLessonId + '"][data-val="' + ev.key + '"]');
+        if (btn && !btn.disabled) btn.click();
+      }
+    });
     window.addEventListener("thp:modechange", function () {
       loadCurriculumOnce();
       render();
     });
-    window.addEventListener("thp:deepcschange", render);
+    window.addEventListener("thp:deepcschange", function () {
+      if (isSyncingReview) return;
+      render();
+    });
   }
 
   function initResultsList() {
