@@ -1567,7 +1567,7 @@ body[data-role="teacher"] .main-area { background: #06182b; }
 .plist-card {
   background: var(--c-panel); border: 1px solid var(--c-border); border-radius: var(--r-control);
   padding: var(--sp-4); display: flex; flex-direction: column; gap: var(--sp-2);
-  min-width: 0; overflow: hidden;
+  min-width: 0; overflow: hidden; flex-shrink: 0;
 }
 .plist-card--selected { background: var(--tint-sky); border-color: var(--c-primary); }
 .plist-card__badges {
@@ -14965,8 +14965,22 @@ details.auth-demo[open] > summary.auth-demo__summary::after {
 .notif-list,
 .plist,
 .qbank-list {
-  max-height: min(540px, 64vh);
+  max-height: min(620px, 68vh);
+  overflow-x: hidden;
   padding-right: 4px;
+}
+
+.notif-list > *,
+.activity-list > *,
+.chapter-list__items > *,
+.software-list__items > *,
+.plist > *,
+.qbank-list > *,
+.assign-chapter-list > *,
+#teacher-support-list > *,
+#pick-sv-list > *,
+#admin-sent-notifs > * {
+  flex-shrink: 0;
 }
 
 .assign-chapter-list {
