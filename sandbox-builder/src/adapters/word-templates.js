@@ -10,6 +10,197 @@ export const WORD_SAMPLE_FILES = {
   "TH-W05": "TH-W05_ThoaThuan_v1.docx"
 };
 
+/**
+ * Interactive Driver.js spotlight tours highlighting REAL Word (SuperDoc) toolbar buttons
+ * for Lesson Split-View micro-sandboxes (ch1-01..ch1-04, ch1-09).
+ */
+export const WORD_LESSON_TOOLBAR_TOURS = {
+  "ch1-01": [
+    {
+      toolbarItems: ["btn-zoom"],
+      title: "1. Tỷ lệ hiển thị (Zoom — 100%)",
+      description:
+        "Phóng to hoặc thu nhỏ trang văn bản (50% – 200%) để dễ đọc chữ nhỏ hoặc xem tổng thể bố cục toàn trang."
+    },
+    {
+      toolbarItems: ["btn-fontFamily"],
+      title: "2. Phông chữ (Font family)",
+      description:
+        "Bôi đen đoạn văn bản rồi bấm vào đây để đổi phông chữ (ví dụ: Times New Roman, Arial, Calibri)."
+    },
+    {
+      toolbarItems: ["btn-fontSize"],
+      title: "3. Cỡ chữ (Font size)",
+      description:
+        "Chọn kích thước chữ phù hợp: thường dùng 13–14 pt cho nội dung văn bản và 15–16 pt cho tiêu đề."
+    },
+    {
+      toolbarItems: ["btn-bold"],
+      title: "4. In đậm (Bold • Ctrl+B)",
+      description:
+        "Bôi đen tiêu đề hoặc từ khóa quan trọng rồi bấm nút B (hoặc phím tắt Ctrl+B) để làm nổi bật."
+    },
+    {
+      toolbarItems: ["btn-italic"],
+      title: "5. In nghiêng (Italic • Ctrl+I)",
+      description:
+        "Dùng để nhấn mạnh nhẹ, viết trích dẫn, chú thích hình ảnh hoặc thuật ngữ tiếng Anh."
+    },
+    {
+      toolbarItems: ["btn-underline"],
+      title: "6. Gạch chân (Underline • Ctrl+U)",
+      description:
+        "Tạo đường gạch chân dưới cụm từ cần lưu ý hoặc đề mục ngắn."
+    },
+    {
+      toolbarItems: ["btn-strike"],
+      title: "7. Gạch ngang chữ (Strikethrough)",
+      description:
+        "Gạch ngang giữa chữ để đánh dấu phần nội dung đã hủy hoặc chờ sửa đổi khi rà soát."
+    },
+    {
+      toolbarItems: ["btn-color"],
+      title: "8. Màu chữ (Text color)",
+      description:
+        "Đổi màu chữ trực tiếp để phân cấp tiêu đề hoặc đánh dấu điểm cần chú ý trong văn bản."
+    },
+    {
+      toolbarItems: ["btn-undo"],
+      title: "9. Hoàn tác (Undo • Ctrl+Z)",
+      description:
+        "Quay lại thao tác ngay trước đó nếu bạn lỡ xóa nhầm hoặc muốn hủy định dạng vừa bấm."
+    },
+    {
+      shellTarget: '[data-guide-id="export-file"]',
+      title: "10. Xuất tệp Word (.docx)",
+      description:
+        "Sau khi thử định dạng trên văn bản bên dưới, bấm “Xuất .docx” để tải tệp chuẩn OOXML về máy."
+    }
+  ],
+  "ch1-02": [
+    {
+      toolbarItems: ["btn-linkedStyles", "btn-fontFamily"],
+      title: "1. Kiểu định dạng (Styles / Phông chữ)",
+      description:
+        "Chọn Styles (Normal, Heading 1–3) hoặc phông chữ chuẩn để định dạng đồng bộ toàn bài thay vì sửa tay từng dòng."
+    },
+    {
+      toolbarItems: ["btn-fontSize"],
+      title: "2. Cỡ chữ (Font size)",
+      description:
+        "Thiết lập cỡ chữ rõ ràng cho từng cấp tiêu đề và đoạn nội dung."
+    },
+    {
+      toolbarItems: ["btn-bold"],
+      title: "3. Định dạng ký tự (B / I / U)",
+      description:
+        "Kết hợp In đậm (Ctrl+B), In nghiêng (Ctrl+I), Gạch chân (Ctrl+U) cho tiêu đề và từ khóa."
+    },
+    {
+      toolbarItems: ["btn-textAlign"],
+      title: "4. Căn lề đoạn văn (Alignment)",
+      description:
+        "Căn trái (Ctrl+L), căn giữa (Ctrl+E) cho tiêu đề, căn phải (Ctrl+R) hoặc căn đều hai bên (Justify • Ctrl+J)."
+    },
+    {
+      toolbarItems: ["btn-lineHeight"],
+      title: "5. Giãn dòng (Line spacing)",
+      description:
+        "Điều chỉnh khoảng cách giữa các dòng (1.15 – 1.5) giúp đoạn văn thoáng và dễ đọc."
+    },
+    {
+      toolbarItems: ["btn-list", "btn-numberedlist"],
+      title: "6. Danh sách (Bullets & Numbering)",
+      description:
+        "Tạo danh sách gạch đầu dòng hoặc đánh số tự động cho các ý liệt kê."
+    }
+  ],
+  "ch1-03": [
+    {
+      toolbarItems: ["btn-table"],
+      title: "1. Chèn Bảng (Insert Table)",
+      description:
+        "Đặt con trỏ tại vị trí muốn chèn rồi chọn số dòng × số cột để tạo bảng biểu trực tiếp."
+    },
+    {
+      toolbarItems: ["btn-tableActions", "btn-table"],
+      title: "2. Thao tác trên Bảng",
+      description:
+        "Khi con trỏ ở trong bảng, dùng các lệnh bảng để thêm/xóa hàng cột, gộp ô (Merge) hoặc tách ô (Split)."
+    },
+    {
+      toolbarItems: ["btn-linkedStyles", "btn-bold"],
+      title: "3. Gắn Heading cho tiêu đề mục",
+      description:
+        "Định dạng các chương/mục bằng Styles Heading 1–3 để Word tự nhận diện cấu trúc tài liệu."
+    },
+    {
+      toolbarItems: ["btn-pageNumber", "btn-overflow"],
+      title: "4. Đánh số trang (Page Number)",
+      description:
+        "Chèn số trang tự động vào đầu hoặc chân trang cho báo cáo nhiều trang."
+    },
+    {
+      toolbarItems: ["btn-tableOfContents", "btn-overflow"],
+      title: "5. Mục lục tự động (Table of Contents)",
+      description:
+        "Chèn mục lục tự động trích xuất từ các đề mục Heading đã gắn."
+    }
+  ],
+  "ch1-04": [
+    {
+      shellTarget: '[data-guide-id="word-editor-surface"]',
+      title: "1. Quan sát phôi Thư mời (.docx)",
+      description:
+        "Kiểm tra bố cục thư mời mẫu và các trường thông tin cần cá nhân hóa (Họ tên, MSSV, Lớp, Phòng thi)."
+    },
+    {
+      toolbarItems: ["btn-fontFamily"],
+      title: "2. Đồng bộ phông chữ cho trường trộn thư",
+      description:
+        "Bôi đen các trường thông tin và chọn cùng một phông chữ để toàn bộ thư mời xuất ra đều nhau."
+    },
+    {
+      toolbarItems: ["btn-fontSize"],
+      title: "3. Chỉnh cỡ chữ tiêu đề & nội dung",
+      description:
+        "Đặt cỡ chữ lớn hơn cho tiêu đề Thư mời và cỡ chuẩn cho phần nội dung chi tiết."
+    },
+    {
+      toolbarItems: ["btn-bold"],
+      title: "4. In đậm thông tin người nhận (Ctrl+B)",
+      description:
+        "In đậm tên người nhận, MSSV hoặc thời gian để người đọc nắm ngay thông tin chính."
+    },
+    {
+      toolbarItems: ["btn-color"],
+      title: "5. Đổi màu chữ nhấn mạnh",
+      description:
+        "Dùng màu chữ phù hợp để làm nổi bật tiêu đề thư mời hoặc mã sự kiện."
+    }
+  ],
+  "ch1-09": [
+    {
+      toolbarItems: ["btn-documentMode", "btn-overflow"],
+      title: "1. Chế độ Đề xuất sửa (Track Changes)",
+      description:
+        "Chuyển giữa Editing (sửa trực tiếp) và Suggesting (ghi lại mọi vết chỉnh sửa để người khác duyệt)."
+    },
+    {
+      toolbarItems: ["btn-undo"],
+      title: "2. Hoàn tác / Làm lại (Ctrl+Z / Ctrl+Y)",
+      description:
+        "Kiểm soát các bước chỉnh sửa an toàn trong quá trình rà soát văn bản."
+    },
+    {
+      shellTarget: '[data-guide-id="export-pdf"]',
+      title: "3. In / Xuất tệp PDF",
+      description:
+        "Xuất bản sang PDF để cố định bố cục và phông chữ trước khi gửi đi chính thức."
+    }
+  ]
+};
+
 export const WORD_STEP_GUIDES = {
   "TH-W01": [
     {

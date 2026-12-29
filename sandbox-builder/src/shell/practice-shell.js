@@ -70,37 +70,37 @@ const LESSON_WORD_MICRO = {
   "ch1-01": {
     practiceId: "TH-W01",
     eyebrow: "MICRO-SANDBOX • WORD THẬT (SUPERDOC .DOCX)",
-    title: "Thử tay chuẩn hóa văn bản hành chính NĐ 30/2020",
-    desc: "Mở trực tiếp bản thảo Thông báo NCKH (.docx) ngay trong bài giảng để thử định dạng khổ A4, lề 2-2-3-2, Quốc hiệu và Phiếu đăng ký.",
-    chips: ["SuperDoc .docx", "Chuẩn NĐ 30", "Xuất .docx"]
+    title: "Thử tay thanh công cụ Word: Phông chữ, Cỡ chữ & Định dạng cơ bản",
+    desc: "Mở trực tiếp văn bản mẫu (.docx) trong bài giảng để làm quen thanh công cụ Word: Zoom, Phông chữ, Cỡ chữ, In đậm/Nghiêng/Gạch chân, Màu chữ và Xuất .docx.",
+    chips: ["Thanh công cụ Word", "Định dạng chữ", "Xuất .docx"]
   },
   "ch1-02": {
     practiceId: "TH-W02",
     eyebrow: "MICRO-SANDBOX • WORD THẬT (SUPERDOC .DOCX)",
-    title: "Thử tay bảng biểu 12 ca & Repeat Header Rows",
-    desc: "Nạp sẵn 12 dòng dữ liệu lịch trực phòng máy để thực hành Convert Text to Table, gộp tiêu đề 2 tầng và lặp tiêu đề trang.",
-    chips: ["Bảng biểu 2 tầng", "Repeat Header", "Xuất .docx"]
+    title: "Thử tay Styles, Căn lề, Giãn dòng & Định dạng đoạn văn",
+    desc: "Thực hành trực tiếp các nút Styles, phông chữ, cỡ chữ, căn lề đoạn văn, giãn dòng và danh sách trên văn bản Word thật.",
+    chips: ["Styles & Căn lề", "Giãn dòng", "Xuất .docx"]
   },
   "ch1-03": {
     practiceId: "TH-W03",
     eyebrow: "MICRO-SANDBOX • WORD THẬT (SUPERDOC .DOCX)",
-    title: "Thử tay Styles Heading 1–3, Section & Mục lục tự động",
-    desc: "Mở bản thảo Báo cáo Khoa học Sinh viên để áp Heading 1–3, phân tách Section i/ii vs 1/2/3 và sinh Mục lục 3 cấp.",
-    chips: ["Heading 1–3", "3 Section", "TOC tự động"]
+    title: "Thử tay Chèn Bảng, Heading, Số trang & Mục lục",
+    desc: "Thực hành trực tiếp các nút Chèn bảng, thao tác ô bảng, gắn Heading, đánh số trang và chèn mục lục trên thanh công cụ Word.",
+    chips: ["Chèn bảng", "Heading", "Mục lục"]
   },
   "ch1-04": {
     practiceId: "TH-W04",
     eyebrow: "MICRO-SANDBOX • WORD THẬT (SUPERDOC .DOCX)",
-    title: "Thử tay Trộn thư (Mail Merge) từ nguồn CSV 10 SV",
-    desc: "Nạp sẵn phôi Thư mời (.docx) kết nối trực tiếp tệp TH-W04_DanhSach_SinhVien.csv để duyệt bản ghi và kiểm chứng Rules Anh/Chị.",
-    chips: ["Mail Merge CSV", "Rules Anh/Chị", "Duyệt 10 SV"]
+    title: "Thử tay Định dạng phôi Thư mời (.docx)",
+    desc: "Mở sẵn phôi Thư mời (.docx) để thực hành căn chỉnh phông chữ, cỡ chữ, in đậm và màu chữ cho các trường thông tin người nhận.",
+    chips: ["Phôi thư mời", "Định dạng trường", "Xuất .docx"]
   },
   "ch1-09": {
     practiceId: "TH-W05",
     eyebrow: "MICRO-SANDBOX • WORD THẬT (SUPERDOC .DOCX)",
-    title: "Thử tay So sánh v1/v2, Track Changes & Xuất PDF sạch",
-    desc: "Mở hợp đồng dịch vụ với chế độ Suggesting (Track Changes gốc OOXML) để truy vết 3 sửa đổi ngầm và làm sạch Metadata.",
-    chips: ["Compare v1/v2", "Track Changes", "PDF sạch"]
+    title: "Thử tay Track Changes (Đề xuất sửa) & Xuất PDF",
+    desc: "Mở văn bản ở chế độ Suggesting (Track Changes) để thực hành ghi vết chỉnh sửa, hoàn tác và xuất bản PDF.",
+    chips: ["Track Changes", "Hoàn tác", "Xuất PDF"]
   }
 };
 
@@ -358,6 +358,13 @@ export function createPracticeShell(container, practice, opts = {}) {
       setStatusMessage("Bạn đang ở Chế độ Tự làm (tắt gợi ý). Chuyển sang Chế độ Học để bật spotlight.");
       return;
     }
+    if (practice?._microLessonId && currentAdapter && typeof currentAdapter.getGuideTourSteps === "function") {
+      const tourSteps = currentAdapter.getGuideTourSteps(shellEl);
+      if (Array.isArray(tourSteps) && tourSteps.length) {
+        guide.runTour(tourSteps);
+        return;
+      }
+    }
     const idx = typeof stepIndex === "number" ? stepIndex : activeStepIdx;
     if (currentAdapter && typeof currentAdapter.getGuideStepTarget === "function") {
       const target = currentAdapter.getGuideStepTarget(idx, shellEl);
@@ -607,8 +614,8 @@ export function mountLessonSplitDock(container, lesson, opts = {}) {
       shortSoftware: meta.software || (isWordMicro ? "Word" : "Excel"),
       steps: isWordMicro
         ? [
-            { order: 1, text: "Thao tác trực tiếp trên văn bản Word (.docx) hoặc bấm công cụ hỗ trợ trên thanh trên." },
-            { order: 2, text: "Kiểm tra kết quả hoặc xuất tệp .docx thật về máy." }
+            { order: 1, text: "Bấm “Chỉ dẫn bước” để xem hướng dẫn các nút trên thanh công cụ Word và thử thao tác trực tiếp." },
+            { order: 2, text: "Thử định dạng chữ trong văn bản hoặc bấm “Xuất .docx” để lưu tệp về máy." }
           ]
         : excelMeta
         ? [

@@ -117,15 +117,16 @@ export function createGuideController() {
 
     const d = driver({
       animate: true,
+      smoothScroll: true,
       showProgress: true,
       allowClose: true,
-      overlayOpacity: 0.45,
+      overlayOpacity: 0.48,
       stagePadding: 6,
       stageRadius: 8,
       popoverClass: "thp-driver-popover",
-      progressText: "Bước {{current}} / {{total}}",
-      nextBtnText: "Bước tiếp →",
-      prevBtnText: "← Quay lại",
+      progressText: "Nút {{current}} / {{total}}",
+      nextBtnText: "Nút tiếp →",
+      prevBtnText: "← Nút trước",
       doneBtnText: "Bắt đầu thao tác",
       steps: validSteps,
       onDestroyed: () => {

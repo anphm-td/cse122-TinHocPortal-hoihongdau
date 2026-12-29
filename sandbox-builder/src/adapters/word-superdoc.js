@@ -3,7 +3,7 @@ import superdocCss from "superdoc/style.css?inline";
 import wordAdapterCss from "./word-styles.css?inline";
 import { injectStyleOnce } from "../shell/style-injector.js";
 import { fetchSampleBlob, fetchSampleText, parseCsv } from "../shell/sample-loader.js";
-import { WORD_SAMPLE_FILES, WORD_STEP_GUIDES } from "./word-templates.js";
+import { WORD_SAMPLE_FILES, WORD_STEP_GUIDES, WORD_LESSON_TOOLBAR_TOURS } from "./word-templates.js";
 
 function esc(s) {
   return String(s == null ? "" : s)
@@ -479,7 +479,18 @@ export async function createWordSuperdocAdapter({
   }
 
   // ---------- Render Contextual Helper Strip per Practice ----------
-  if (helperEl) {
+  // Trong bài giảng (isMicro): bỏ hàng nút giả phía trên, chỉ giữ thanh công cụ thật của Word (SuperDoc)
+  // và dùng Driver.js để làm nổi bật trực tiếp từng nút trên thanh công cụ.
+  if (helperEl && isMicro) {
+    helperEl.hidden = true;
+    helperEl.innerHTML = "";
+    const tbRoot = hostEl.querySelector(`#${toolbarId}`);
+    tbRoot?.addEventListener("click", (e) => {
+      if (e.target.closest("[data-sd-part='toolbar-item'], [data-item], button")) {
+        markMicroProgress("Đã thử thao tác trực tiếp trên thanh công cụ Word.");
+      }
+    });
+  } else if (helperEl) {
     helperEl.hidden = false;
     let buttonsHtml = "";
     let hintText = "Soạn thảo trực tiếp trên trang Word (.docx) thật; mọi thay đổi giữ nguyên cấu trúc OOXML khi xuất .docx.";
@@ -748,7 +759,87 @@ export async function createWordSuperdocAdapter({
       if (drawerEl) drawerEl.hidden = true;
     },
 
+    getGuideTourSteps(rootEl) {
+      if (!isMicro) return null;
+      const lessonId = String(practice?._microLessonId || "ch1-01").toLowerCase();
+      const rawSteps = WORD_LESSON_TOOLBAR_TOURS[lessonId] || WORD_LESSON_TOOLBAR_TOURS["ch1-01"] || [];
+      const tbRoot = hostEl.querySelector(`#${toolbarId}`);
+
+      const isVisible = (el) => {
+        if (!el || !(el instanceof Element)) return false;
+        const rect = el.getBoundingClientRect();
+        return rect.width > 0 && rect.height > 0;
+      };
+
+      const findToolbarEl = (items) => {
+        if (!tbRoot || !Array.isArray(items)) return null;
+        for (const name of items) {
+          const selectors = [
+            `[data-item="${name}"]`,
+            `[data-item="${name}-main"]`,
+            `[data-item="${name}-toggle"]`,
+            `[data-item="${name}-input"]`
+          ];
+          for (const sel of selectors) {
+            const match = tbRoot.querySelector(sel);
+            if (match) {
+              const wrapper = match.closest('[data-sd-part="toolbar-item"]') || match;
+              if (isVisible(wrapper)) return wrapper;
+              if (isVisible(match)) return match;
+            }
+          }
+        }
+        return null;
+      };
+
+      const overflowEl = (() => {
+        if (!tbRoot) return null;
+        const m = tbRoot.querySelector('[data-item="btn-overflow"]');
+        const wrap = m?.closest('[data-sd-part="toolbar-item"]') || m;
+        return isVisible(wrap) ? wrap : null;
+      })();
+
+      return rawSteps
+        .map((step) => {
+          if (step.shellTarget) {
+            const el = rootEl.querySelector(step.shellTarget) || hostEl;
+            return {
+              selector: el,
+              title: step.title,
+              description: step.description,
+              side: "bottom",
+              align: "start"
+            };
+          }
+          const found = findToolbarEl(step.toolbarItems);
+          if (found) {
+            return {
+              selector: found,
+              title: step.title,
+              description: step.description,
+              side: "bottom",
+              align: "start"
+            };
+          }
+          if (overflowEl) {
+            return {
+              selector: overflowEl,
+              title: step.title,
+              description: `${step.description} (Trên khung hẹp, nút này nằm trong menu mở rộng “⋯” — bấm Toàn màn hình để thấy đầy đủ thanh công cụ.)`,
+              side: "bottom",
+              align: "end"
+            };
+          }
+          return null;
+        })
+        .filter(Boolean);
+    },
+
     getGuideStepTarget(stepIdx, rootEl) {
+      if (isMicro) {
+        const tour = this.getGuideTourSteps(rootEl) || [];
+        return tour[stepIdx] || tour[0] || null;
+      }
       const list = WORD_STEP_GUIDES[pid] || [];
       const item = list[stepIdx] || list[0];
       if (!item) return null;
