@@ -1,0 +1,574 @@
+/* ============================================================
+   TinHocPortal — review-games.css
+   Cách ly hoàn toàn bằng tiền tố .rg-
+   Chỉ tái sử dụng biến màu/bo góc/font có sẵn (--c-*, --tint-*, --r-*, --font-*)
+   Không sửa style.css, responsive.css, bs-bridge.css; không ghi đè :root / [data-theme]
+   ============================================================ */
+
+.rg-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.rg-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rg-card-tabs {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rg-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: var(--r-control);
+  border: 1px solid var(--c-border);
+  background: var(--c-panel);
+  color: var(--c-text-secondary);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+}
+
+.rg-tab-btn:hover {
+  border-color: var(--c-border-sky);
+  color: var(--c-text);
+}
+
+.rg-tab-btn.is-active {
+  border-color: var(--c-border-sky);
+  background: var(--tint-sky);
+  color: var(--c-accent);
+  font-weight: 600;
+}
+
+.rg-tab-btn:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
+.rg-tab-code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.rg-tab-pct {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  opacity: 0.9;
+}
+
+.rg-mode-switch {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rg-mode-btn {
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: var(--r-control);
+  border: 1px solid var(--c-border);
+  background: var(--c-deep);
+  color: var(--c-text-secondary);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+}
+
+.rg-mode-btn:hover {
+  border-color: var(--c-teal);
+  color: var(--c-text);
+}
+
+.rg-mode-btn.is-active {
+  border-color: var(--c-teal-hover);
+  background: var(--tint-teal);
+  color: var(--c-teal-hover);
+  font-weight: 600;
+}
+
+.rg-mode-btn:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
+.rg-concept {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: var(--r-control);
+  background: var(--c-deep);
+  border: 1px solid var(--c-border);
+}
+
+.rg-concept-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--c-accent);
+}
+
+.rg-concept-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--c-text);
+}
+
+.rg-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--r-card);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  min-width: 0;
+}
+
+.rg-stage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rg-instruction {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--c-text-secondary);
+}
+
+.rg-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--c-border);
+  background: var(--c-panel);
+  color: var(--c-text-secondary);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.rg-pill--accent {
+  border-color: var(--c-border-sky);
+  background: var(--tint-sky);
+  color: var(--c-accent);
+}
+
+.rg-pill--teal {
+  border-color: var(--c-teal);
+  background: var(--tint-teal);
+  color: var(--c-teal-hover);
+}
+
+.rg-pill--warning {
+  border-color: var(--c-warning);
+  background: var(--tint-warning);
+  color: var(--c-warning);
+}
+
+.rg-pill--error {
+  border-color: var(--c-error);
+  background: var(--tint-error);
+  color: var(--c-error);
+}
+
+.rg-pill--success {
+  border-color: var(--c-success);
+  background: var(--tint-success);
+  color: var(--c-success);
+}
+
+/* ---------- Game 1: Match (Nối cặp) ---------- */
+.rg-match-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.rg-match-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.rg-col-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--c-text-muted);
+  margin: 0 0 2px;
+}
+
+.rg-match-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: var(--r-control);
+  border: 1px solid var(--c-border);
+  background: var(--c-panel);
+  color: var(--c-text);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease, transform 0.12s ease;
+}
+
+.rg-match-btn:hover:not(:disabled) {
+  border-color: var(--c-border-sky);
+  background: var(--c-panel-2);
+}
+
+.rg-match-btn:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
+.rg-match-btn.is-selected {
+  border-color: var(--c-accent);
+  background: var(--tint-sky);
+  color: var(--c-text);
+}
+
+.rg-match-btn.is-matched {
+  border-color: var(--c-teal-hover);
+  background: var(--tint-teal);
+  color: var(--c-text);
+  cursor: default;
+}
+
+.rg-match-btn.is-wrong {
+  border-color: var(--c-error);
+  background: var(--tint-error);
+  animation: rg-shake 0.28s ease;
+}
+
+.rg-match-btn.is-distractor-leftover {
+  opacity: 0.65;
+  border-style: dashed;
+}
+
+.rg-match-tag {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--c-teal-hover);
+}
+
+.rg-match-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rg-inline-hint {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: var(--r-control);
+  border: 1px solid var(--c-border-sky);
+  background: var(--tint-sky);
+  color: var(--c-text);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.rg-inline-hint--warning {
+  border-color: var(--c-warning);
+  background: var(--tint-warning);
+}
+
+.rg-inline-hint--error {
+  border-color: var(--c-error);
+  background: var(--tint-error);
+}
+
+.rg-inline-hint--success {
+  border-color: var(--c-success);
+  background: var(--tint-success);
+}
+
+.rg-reset-btn {
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: var(--r-control);
+  border: 1px solid var(--c-border);
+  background: transparent;
+  color: var(--c-text-secondary);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.rg-reset-btn:hover {
+  border-color: var(--c-border-sky);
+  color: var(--c-text);
+}
+
+.rg-reset-btn:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Game 2: Cloze (Điền chỗ trống) ---------- */
+.rg-cloze-sentence {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 2.1;
+  color: var(--c-text);
+  overflow-wrap: anywhere;
+}
+
+.rg-cloze-input {
+  display: inline-block;
+  min-width: 128px;
+  max-width: 100%;
+  height: 36px;
+  padding: 4px 10px;
+  margin: 0 3px;
+  vertical-align: middle;
+  border-radius: 8px;
+  border: 1.5px solid var(--c-border-control);
+  background: var(--c-panel);
+  color: var(--c-text);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.rg-cloze-input:focus {
+  outline: none;
+  border-color: var(--c-accent);
+  box-shadow: 0 0 0 3px var(--tint-sky);
+}
+
+.rg-cloze-input.is-active {
+  border-color: var(--c-accent);
+}
+
+.rg-cloze-input.is-correct {
+  border-color: var(--c-success);
+  background: var(--tint-success);
+  color: var(--c-text);
+}
+
+.rg-cloze-input.is-wrong {
+  border-color: var(--c-error);
+  background: var(--tint-error);
+  color: var(--c-text);
+}
+
+.rg-hint-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rg-hint-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: var(--r-control);
+  border: 1px solid var(--c-border);
+  background: var(--c-panel);
+  color: var(--c-text-secondary);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+}
+
+.rg-hint-btn:hover:not(:disabled) {
+  border-color: var(--c-warning);
+  color: var(--c-text);
+}
+
+.rg-hint-btn.is-used {
+  border-color: var(--c-warning);
+  background: var(--tint-warning);
+  color: var(--c-warning);
+}
+
+.rg-hint-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.rg-hint-btn:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
+.rg-wordbank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.rg-word-chip {
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: var(--r-control);
+  border: 1px solid var(--c-border-sky);
+  background: var(--c-panel);
+  color: var(--c-text);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.rg-word-chip:hover:not(:disabled) {
+  background: var(--tint-sky);
+  border-color: var(--c-accent);
+}
+
+.rg-word-chip.is-used {
+  opacity: 0.5;
+}
+
+.rg-word-chip:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Phản hồi sau chấm ---------- */
+.rg-feedback {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: var(--r-control);
+  border: 1px solid var(--c-border);
+  background: var(--c-panel);
+}
+
+.rg-feedback--correct {
+  border-color: var(--c-success);
+  background: var(--tint-success);
+}
+
+.rg-feedback--wrong {
+  border-color: var(--c-warning);
+  background: var(--tint-warning);
+}
+
+.rg-feedback--hypercorrection {
+  border-color: var(--c-error);
+  background: var(--tint-error);
+}
+
+.rg-feedback-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rg-feedback-title {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--c-text);
+}
+
+.rg-feedback-body {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--c-text-secondary);
+}
+
+.rg-feedback-meta {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--c-text-muted);
+}
+
+@keyframes rg-shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+  75% { transform: translateX(-3px); }
+  100% { transform: translateX(0); }
+}
+
+@media (max-width: 640px) {
+  .rg-match-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rg-cloze-input {
+    width: 100%;
+    min-width: 0;
+    margin: 4px 0;
+  }
+
+  .rg-stage {
+    padding: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rg-match-btn,
+  .rg-tab-btn,
+  .rg-mode-btn,
+  .rg-hint-btn,
+  .rg-word-chip,
+  .rg-cloze-input {
+    transition: none;
+  }
+
+  .rg-match-btn.is-wrong {
+    animation: none;
+  }
+}
