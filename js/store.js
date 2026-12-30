@@ -1880,6 +1880,141 @@
     });
   }
 
+  /* ---------- Per-practice required file formats & IndexedDB file store ---------- */
+  var PRACTICE_FILE_SPECS = {
+    "TH-W01": { exts: [".docx"], desc: "Tệp văn bản Microsoft Word (.docx)" },
+    "TH-W02": { exts: [".docx"], desc: "Tệp văn bản Microsoft Word (.docx)" },
+    "TH-W03": { exts: [".docx"], desc: "Tệp văn bản Microsoft Word (.docx)" },
+    "TH-W04": { exts: [".zip", ".docx", ".xlsx"], desc: "Gói trộn thư (.zip) hoặc tệp Word/Excel (.docx, .xlsx)" },
+    "TH-W05": { exts: [".zip", ".pdf", ".docx"], desc: "Gói hợp đồng (.zip) hoặc tệp PDF/Word (.pdf, .docx)" },
+    "TH-E01": { exts: [".xlsx"], desc: "Bảng tính Microsoft Excel (.xlsx)" },
+    "TH-E02": { exts: [".xlsx"], desc: "Bảng tính Microsoft Excel (.xlsx)" },
+    "TH-E03": { exts: [".xlsx"], desc: "Bảng tính Microsoft Excel (.xlsx)" },
+    "TH-E04": { exts: [".zip", ".xlsx"], desc: "Gói Power Query (.zip) hoặc tệp Excel (.xlsx)" },
+    "TH-P01": { exts: [".pptx"], desc: "Bài trình chiếu PowerPoint (.pptx)" },
+    "TH-AI01": { exts: [".zip", ".docx", ".xlsx"], desc: "Gói hồ sơ AI (.zip) hoặc tệp .docx / .xlsx" },
+    "TH-OS01": { exts: [".zip", ".pdf", ".md", ".txt"], desc: "Gói minh chứng Hệ điều hành (.zip, .pdf, .md, .txt)" },
+    "TH-OS02": { exts: [".zip", ".pdf", ".md", ".txt"], desc: "Gói cây thư mục & minh chứng (.zip, .pdf, .md, .txt)" },
+    "TH-OS03": { exts: [".zip", ".pdf", ".md", ".txt"], desc: "Gói lệnh CLI & báo cáo (.zip, .pdf, .md, .txt)" },
+    "TH-NET01": { exts: [".pdf", ".md"], desc: "Báo cáo chẩn đoán mạng (.pdf hoặc .md)" },
+    "TH-NET02": { exts: [".pdf", ".md"], desc: "Báo cáo DevTools HTTP/HTTPS (.pdf hoặc .md)" },
+    "TH-NET03": { exts: [".pdf", ".md"], desc: "Báo cáo tìm kiếm & Cloud (.pdf hoặc .md)" },
+    "TH-NET04": { exts: [".pdf", ".md"], desc: "Báo cáo công sở số (.pdf hoặc .md)" },
+    "TH-SEC01": { exts: [".pdf", ".docx", ".md"], desc: "Báo cáo kiểm toán mật khẩu & 2FA (.pdf, .docx, .md)" },
+    "TH-SEC02": { exts: [".pdf", ".docx", ".xlsx", ".md"], desc: "Biên bản Phishing & sao lưu 3-2-1 (.pdf, .docx, .xlsx, .md)" },
+    "TH-SEC03": { exts: [".pdf", ".docx", ".xlsx", ".md"], desc: "Báo cáo phân loại dữ liệu & PII (.pdf, .docx, .xlsx, .md)" },
+    "TH-ALG01": { exts: [".py", ".pdf", ".md", ".txt", ".zip"], desc: "Báo cáo lưu đồ / mã nguồn (.py, .pdf, .md, .txt, .zip)" },
+    "TH-ALG02": { exts: [".py", ".pdf", ".md", ".txt", ".zip"], desc: "Mã nguồn Python / Bảng vết (.py, .pdf, .md, .txt, .zip)" },
+    "TH-ALG03": { exts: [".py", ".pdf", ".md", ".txt", ".zip"], desc: "Mã nguồn Python / Test Cases (.py, .pdf, .md, .txt, .zip)" }
+  };
+
+  function getPracticeFileSpec(practiceOrId) {
+    var id = "";
+    var sw = "";
+    var deliv = "";
+    if (typeof practiceOrId === "string") {
+      id = practiceOrId.trim().toUpperCase();
+    } else if (practiceOrId && typeof practiceOrId === "object") {
+      id = String(practiceOrId.id || practiceOrId.practiceId || "").trim().toUpperCase();
+      sw = String(practiceOrId.software || practiceOrId.shortSoftware || "").toLowerCase();
+      deliv = String(practiceOrId.deliverable || "").toLowerCase();
+    }
+    var base = PRACTICE_FILE_SPECS[id];
+    if (!base) {
+      var found = [];
+      [".docx", ".xlsx", ".pptx", ".pdf", ".zip", ".py", ".md", ".txt"].forEach(function (ext) {
+        if (deliv.indexOf(ext) !== -1) found.push(ext);
+      });
+      if (!found.length) {
+        if (/excel|sheet|calc/.test(sw) || /^TH-E/.test(id)) found = [".xlsx"];
+        else if (/word|writer/.test(sw) || /^TH-W/.test(id)) found = [".docx"];
+        else if (/powerpoint|slide|ppt/.test(sw) || /^TH-P/.test(id)) found = [".pptx"];
+        else if (/python|thuật toán|alg/.test(sw) || /^TH-ALG/.test(id)) found = [".py", ".pdf", ".md", ".txt"];
+        else if (/^TH-NET/.test(id)) found = [".pdf", ".md"];
+        else if (/^TH-OS/.test(id)) found = [".zip", ".pdf", ".md", ".txt"];
+        else found = [".docx", ".xlsx", ".pptx", ".pdf", ".zip"];
+      }
+      base = { exts: found, desc: "Định dạng yêu cầu (" + found.join(", ") + ")" };
+    }
+    return {
+      id: id,
+      exts: base.exts.slice(),
+      accept: base.exts.join(","),
+      label: base.exts.join(", "),
+      desc: base.desc
+    };
+  }
+
+  function validateSubmissionFile(practiceOrId, fileName) {
+    var spec = getPracticeFileSpec(practiceOrId);
+    var name = String(fileName || "").trim();
+    var m = name.match(/(\.[a-z0-9]+)$/i);
+    var ext = m ? m[1].toLowerCase() : "";
+    var ok = !!ext && spec.exts.indexOf(ext) !== -1;
+    return {
+      ok: ok,
+      ext: ext || "(không có đuôi)",
+      spec: spec,
+      message: ok
+        ? ("Đúng định dạng yêu cầu (" + ext + ")")
+        : ("Sai định dạng! Bài " + (spec.id || "này") + " chỉ chấp nhận " + spec.label + " (bạn chọn " + (ext || "tệp không có đuôi") + ").")
+    };
+  }
+
+  function openSubmissionFilesDb() {
+    return new Promise(function (resolve, reject) {
+      if (typeof indexedDB === "undefined") {
+        reject(new Error("IndexedDB unavailable"));
+        return;
+      }
+      try {
+        var req = indexedDB.open("thp_submission_files_db", 1);
+        req.onupgradeneeded = function (e) {
+          var db = e.target.result;
+          if (!db.objectStoreNames.contains("files")) {
+            db.createObjectStore("files", { keyPath: "id" });
+          }
+        };
+        req.onsuccess = function () { resolve(req.result); };
+        req.onerror = function () { reject(req.error || new Error("IDB open failed")); };
+      } catch (err) {
+        reject(err);
+      }
+    });
+  }
+
+  function saveSubmissionFile(subId, fileRecord) {
+    if (!subId || !fileRecord) return Promise.resolve(false);
+    return openSubmissionFilesDb().then(function (db) {
+      return new Promise(function (resolve) {
+        try {
+          var tx = db.transaction("files", "readwrite");
+          tx.objectStore("files").put(Object.assign({ id: subId, savedAt: new Date().toISOString() }, fileRecord));
+          tx.oncomplete = function () { resolve(true); };
+          tx.onerror = function () { resolve(false); };
+        } catch (err) {
+          resolve(false);
+        }
+      });
+    }).catch(function () { return false; });
+  }
+
+  function getSubmissionFile(subId) {
+    if (!subId) return Promise.resolve(null);
+    return openSubmissionFilesDb().then(function (db) {
+      return new Promise(function (resolve) {
+        try {
+          var tx = db.transaction("files", "readonly");
+          var req = tx.objectStore("files").get(subId);
+          req.onsuccess = function () { resolve(req.result || null); };
+          req.onerror = function () { resolve(null); };
+        } catch (err) {
+          resolve(null);
+        }
+      });
+    }).catch(function () { return null; });
+  }
+
   window.THPStore = {
     load: load,
     save: save,
@@ -1902,6 +2037,10 @@
     getCurriculumCache: getCurriculumCache,
     getCurriculumUrl: getCurriculumUrl,
     resolveRootPrefix: resolveRootPrefix,
+    getPracticeFileSpec: getPracticeFileSpec,
+    validateSubmissionFile: validateSubmissionFile,
+    saveSubmissionFile: saveSubmissionFile,
+    getSubmissionFile: getSubmissionFile,
     exportUserData: exportUserData,
     clearLocalUserData: clearLocalUserData,
     toast: toast,

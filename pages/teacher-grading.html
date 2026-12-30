@@ -103,14 +103,24 @@
                   <p class="editor-card__sub text-body-secondary small mb-0">TH-W02 • Nộp 23/11/2026 • 09:42</p>
                 </div>
 
-                <div class="subm-steps">
-                  <p class="subm-steps__title">Bài làm của sinh viên • 5/5 bước đã nộp</p>
-                  <p class="subm-step"><span class="subm-step__check" aria-hidden="true">✓</span> 1. Mở Mailings và chọn Start Mail Merge.</p>
-                  <p class="subm-step"><span class="subm-step__check" aria-hidden="true">✓</span> 2. Chọn Letters, sau đó mở Select Recipients.</p>
-                  <p class="subm-step"><span class="subm-step__check" aria-hidden="true">✓</span> 3. Kết nối danh sách sinh viên từ tệp Excel.</p>
-                  <p class="subm-step"><span class="subm-step__check" aria-hidden="true">✓</span> 4. Chèn Merge Field cho Họ tên và Lớp.</p>
-                  <p class="subm-step"><span class="subm-step__check" aria-hidden="true">✓</span> 5. Xem Preview Results rồi chọn Finish &amp; Merge.</p>
+                <div class="subm-steps" id="grade-subm-steps">
+                  <p class="subm-steps__title">Bài làm của sinh viên • Đang tải...</p>
                 </div>
+
+                <section class="p-3 rounded-3 border bg-body-tertiary d-flex flex-column gap-2" id="grade-file-viewer" aria-label="Xem trực tiếp tệp bài nộp">
+                  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                      <span class="fw-semibold small">Xem trực tiếp tệp bài nộp</span>
+                      <span id="grade-file-format-badge" class="badge badge-info">Đang kiểm tra định dạng</span>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                      <a id="grade-file-open-btn" class="btn btn-secondary btn-sm" href="#" target="_blank" rel="noopener" hidden>Mở tab mới</a>
+                      <a id="grade-file-download-btn" class="btn btn-secondary btn-sm" href="#" download hidden>Tải tệp gốc</a>
+                    </div>
+                  </div>
+                  <p id="grade-file-info" class="small text-body-secondary mb-0">Chọn một bài nộp bên trái để xem nội dung tệp.</p>
+                  <div id="grade-file-preview-body" class="rounded-2 border bg-white text-dark" style="min-height:140px;max-height:520px;overflow:auto;padding:12px;"></div>
+                </section>
 
                 <div class="p-3 rounded-3 border bg-body-tertiary d-flex flex-column gap-2" id="grade-split-box">
                   <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">

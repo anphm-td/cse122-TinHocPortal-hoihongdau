@@ -5570,13 +5570,20 @@
       }).join("");
 
       if (fileNameEl) {
-        if (attachedFile.name) {
-          var fSize = formatAttachmentSize(attachedFile.size);
-          fileNameEl.textContent = "Đã đính kèm: " + attachedFile.name + (fSize ? (" (" + fSize + ")") : "");
-          fileNameEl.classList.add("is-attached");
-        } else {
-          fileNameEl.textContent = "Chưa chọn tệp đính kèm.";
+        if (attachedFile.error) {
+          fileNameEl.textContent = "⚠ " + attachedFile.error;
           fileNameEl.classList.remove("is-attached");
+          fileNameEl.style.color = "#dc2626";
+        } else if (attachedFile.name) {
+          var fSize = formatAttachmentSize(attachedFile.size);
+          fileNameEl.textContent = "✓ Đã đính kèm: " + attachedFile.name + (fSize ? (" (" + fSize + ")") : "");
+          fileNameEl.classList.add("is-attached");
+          fileNameEl.style.color = "";
+        } else {
+          var reqSpec = S.getPracticeFileSpec ? S.getPracticeFileSpec(practice) : null;
+          fileNameEl.textContent = reqSpec ? ("Chưa chọn tệp • Yêu cầu: " + reqSpec.label) : "Chưa chọn tệp đính kèm.";
+          fileNameEl.classList.remove("is-attached");
+          fileNameEl.style.color = "";
         }
       }
 
@@ -5636,8 +5643,21 @@
       activePracticeId = found.id;
       focusedStepIdx = null;
       sandboxSummary = "";
-      attachedFile = { name: "", size: 0 };
-      if (fileInput) fileInput.value = "";
+      attachedFile = { name: "", size: 0, type: "", dataUrl: "", error: "" };
+      if (fileInput) {
+        fileInput.value = "";
+        if (S.getPracticeFileSpec) {
+          var fSpec = S.getPracticeFileSpec(practice);
+          fileInput.setAttribute("accept", fSpec.accept);
+          var upDesc = document.querySelector("#practice-upload-box .practice-box__desc");
+          if (upDesc) {
+            upDesc.innerHTML =
+              "Bắt buộc đúng định dạng cho <b>" + esc(practice.id) + "</b>: " +
+              fSpec.exts.map(function (x) { return "<code>" + esc(x) + "</code>"; }).join(" ") +
+              " — " + esc(fSpec.desc) + " (giảng viên xem trực tiếp trên web để chấm 50% điểm).";
+          }
+        }
+      }
 
       try {
         var nextUrl = window.location.pathname + "?id=" + encodeURIComponent(found.id) + (window.location.hash || "");
@@ -5687,12 +5707,32 @@
     if (fileInput) {
       fileInput.addEventListener("change", function () {
         var f = fileInput.files && fileInput.files[0];
-        if (f) {
-          attachedFile = { name: f.name, size: Number(f.size) || 0 };
-          S.toast("Đã đính kèm tệp bài làm", f.name, "success");
-        } else {
-          attachedFile = { name: "", size: 0 };
+        if (!f) {
+          attachedFile = { name: "", size: 0, type: "", dataUrl: "", error: "" };
+          renderProgressAndPanels();
+          return;
         }
+        if (S.validateSubmissionFile && practice) {
+          var check = S.validateSubmissionFile(practice, f.name);
+          if (!check.ok) {
+            fileInput.value = "";
+            attachedFile = { name: "", size: 0, type: "", dataUrl: "", error: check.message };
+            S.toast("Sai định dạng tệp bài làm", check.message, "error");
+            renderProgressAndPanels();
+            return;
+          }
+        }
+        attachedFile = { name: f.name, size: Number(f.size) || 0, type: f.type || "", dataUrl: "", error: "" };
+        if (typeof FileReader !== "undefined") {
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            if (attachedFile.name === f.name) {
+              attachedFile.dataUrl = String(ev.target && ev.target.result || "");
+            }
+          };
+          reader.readAsDataURL(f);
+        }
+        S.toast("Đã đính kèm đúng định dạng", f.name + " • Giảng viên sẽ xem được trực tiếp trên web.", "success");
         renderProgressAndPanels();
       });
     }
@@ -5743,10 +5783,18 @@
         return;
       }
       if (!attachedFile.name) {
-        S.toast("Thiếu tệp bài làm (50%)", "Vui lòng đính kèm tệp bài làm thật trước khi nộp để tính đủ hệ số 50/50.", "warning");
+        S.toast("Thiếu tệp bài làm (50%)", "Vui lòng đính kèm tệp bài làm đúng định dạng trước khi nộp để tính đủ hệ số 50/50.", "warning");
         try { window.location.hash = ""; } catch (err) {}
         if (fileInput) fileInput.scrollIntoView({ behavior: "smooth", block: "center" });
         return;
+      }
+      if (S.validateSubmissionFile) {
+        var subCheck = S.validateSubmissionFile(practice, attachedFile.name);
+        if (!subCheck.ok) {
+          S.toast("Sai định dạng tệp bài làm", subCheck.message, "error");
+          try { window.location.hash = ""; } catch (err) {}
+          return;
+        }
       }
 
       persistSteps();
@@ -5758,6 +5806,8 @@
         return sub && sub.practiceId === practice.id && (sub.studentId === s.id || sub.studentName === s.name);
       });
       var newId = "SUB-" + String(Date.now()).slice(-6);
+      var reqSpecSub = S.getPracticeFileSpec ? S.getPracticeFileSpec(practice) : { label: "" };
+      var inlineDataUrl = (attachedFile.dataUrl && attachedFile.dataUrl.length <= 1800000) ? attachedFile.dataUrl : "";
       var newRecord = {
         id: newId,
         studentId: s.id,
@@ -5766,6 +5816,7 @@
         practiceId: practice.id,
         practiceTitle: practice.title,
         software: practice.software,
+        requiredFormat: reqSpecSub.label || "",
         submittedAt: S.nowDateTime(),
         submittedAtIso: new Date().toISOString(),
         gradedAt: "",
@@ -5776,6 +5827,9 @@
         totalSteps: practice.steps.length,
         attachmentName: attachedFile.name || "",
         attachmentSize: attachedFile.size || 0,
+        attachmentType: attachedFile.type || "",
+        attachmentDataUrl: inlineDataUrl,
+        hasStoredFile: !!attachedFile.dataUrl,
         sandboxSummary: sandboxSummary || "",
         scoringModel: "50-50",
         sandboxScore: sandboxScore5,
@@ -5791,7 +5845,19 @@
       var targetUrl = "student-submission-result.html?sub=" + encodeURIComponent(newRecord.id) + "&id=" + encodeURIComponent(practice.id) + "#state-waiting";
       S.pushNotification("Đã nộp bài " + practice.id, practice.title + " • Sandbox: " + sandboxScore5.toFixed(1) + "/5.0đ + Tệp nộp chờ GV chấm (/5.0đ)", targetUrl);
       S.pushActivity(s.name + " đã nộp bài " + practice.id + " (Sandbox " + sandboxScore5.toFixed(1) + "/5.0đ + tệp " + attachedFile.name + ")");
-      window.location.href = targetUrl;
+
+      if (attachedFile.dataUrl && typeof S.saveSubmissionFile === "function") {
+        S.saveSubmissionFile(newId, {
+          name: attachedFile.name,
+          size: attachedFile.size,
+          type: attachedFile.type,
+          dataUrl: attachedFile.dataUrl
+        }).then(function () {
+          window.location.href = targetUrl;
+        });
+      } else {
+        window.location.href = targetUrl;
+      }
     }
 
     if (submitConfirmLink) {

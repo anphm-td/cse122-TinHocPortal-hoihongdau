@@ -907,6 +907,446 @@
     var feedbackInput = document.getElementById("grade-feedback");
     var rejectBtn = editor.querySelector(".editor-card__actions a.btn-danger, .editor-card__actions a.btn--danger");
     var saveBtn = editor.querySelector(".editor-card__actions a.btn-primary, .editor-card__actions a.btn--primary");
+    var submStepsEl = document.getElementById("grade-subm-steps");
+    var fileFormatBadgeEl = document.getElementById("grade-file-format-badge");
+    var fileInfoEl = document.getElementById("grade-file-info");
+    var fileOpenBtn = document.getElementById("grade-file-open-btn");
+    var fileDownloadBtn = document.getElementById("grade-file-download-btn");
+    var filePreviewEl = document.getElementById("grade-file-preview-body");
+
+    var activeBlobUrls = [];
+    var previewRenderToken = 0;
+
+    function revokeBlobUrls() {
+      activeBlobUrls.forEach(function (u) { try { URL.revokeObjectURL(u); } catch (_) {} });
+      activeBlobUrls = [];
+    }
+
+    function dataUrlToUint8(dataUrl) {
+      var parts = String(dataUrl || "").split(",");
+      if (parts.length < 2) return null;
+      var mimeMatch = parts[0].match(/data:([^;]+)/i);
+      var mime = mimeMatch ? mimeMatch[1] : "application/octet-stream";
+      var bin = atob(parts[1]);
+      var len = bin.length;
+      var bytes = new Uint8Array(len);
+      for (var i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+      return { bytes: bytes, mime: mime };
+    }
+
+    function formatBytes(n) {
+      var v = Number(n || 0);
+      if (!v) return "";
+      if (v < 1024) return v + " B";
+      if (v < 1024 * 1024) return (v / 1024).toFixed(1) + " KB";
+      return (v / (1024 * 1024)).toFixed(2) + " MB";
+    }
+
+    function inflateRawBytes(compressed) {
+      if (typeof DecompressionStream === "undefined") {
+        return Promise.reject(new Error("Trình duyệt không hỗ trợ DecompressionStream"));
+      }
+      var ds = new DecompressionStream("deflate-raw");
+      var writer = ds.writable.getWriter();
+      writer.write(compressed);
+      writer.close();
+      return new Response(ds.readable).arrayBuffer().then(function (buf) {
+        return new Uint8Array(buf);
+      });
+    }
+
+    function parseZipDirectory(bytes) {
+      var dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+      var eocd = -1;
+      for (var i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
+        if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+      }
+      if (eocd === -1) return [];
+      var cdSize = dv.getUint32(eocd + 12, true);
+      var cdOffset = dv.getUint32(eocd + 16, true);
+      var decoder = new TextDecoder("utf-8");
+      var entries = [];
+      var pos = cdOffset;
+      var end = Math.min(bytes.length, cdOffset + cdSize);
+      while (pos + 46 <= end && dv.getUint32(pos, true) === 0x02014b50) {
+        var method = dv.getUint16(pos + 10, true);
+        var compSize = dv.getUint32(pos + 20, true);
+        var uncompSize = dv.getUint32(pos + 24, true);
+        var nameLen = dv.getUint16(pos + 28, true);
+        var extraLen = dv.getUint16(pos + 30, true);
+        var commentLen = dv.getUint16(pos + 32, true);
+        var localOff = dv.getUint32(pos + 42, true);
+        var name = decoder.decode(bytes.subarray(pos + 46, pos + 46 + nameLen));
+        entries.push({ name: name, method: method, compSize: compSize, uncompSize: uncompSize, localOff: localOff });
+        pos += 46 + nameLen + extraLen + commentLen;
+      }
+      return entries;
+    }
+
+    function extractZipEntry(bytes, entry) {
+      var dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+      var off = entry.localOff;
+      if (off + 30 > bytes.length || dv.getUint32(off, true) !== 0x04034b50) {
+        return Promise.reject(new Error("Invalid zip entry"));
+      }
+      var nameLen = dv.getUint16(off + 26, true);
+      var extraLen = dv.getUint16(off + 28, true);
+      var dataStart = off + 30 + nameLen + extraLen;
+      var slice = bytes.subarray(dataStart, dataStart + entry.compSize);
+      if (entry.method === 0) return Promise.resolve(slice);
+      if (entry.method === 8) return inflateRawBytes(slice);
+      return Promise.reject(new Error("Unsupported compression method: " + entry.method));
+    }
+
+    function renderDocxPreview(bytes) {
+      var entries = parseZipDirectory(bytes);
+      var docEntry = entries.find(function (e) { return e.name === "word/document.xml"; });
+      if (!docEntry) return Promise.resolve('<p class="small text-danger mb-0">Không đọc được cấu trúc <code>word/document.xml</code> trong tệp .docx.</p>');
+      return extractZipEntry(bytes, docEntry).then(function (xmlBytes) {
+        var xmlStr = new TextDecoder("utf-8").decode(xmlBytes);
+        var doc = new DOMParser().parseFromString(xmlStr, "application/xml");
+        var body = doc.getElementsByTagNameNS("*", "body")[0] || doc.documentElement;
+        var htmlParts = [];
+        Array.prototype.forEach.call(body.childNodes, function (node) {
+          var ln = node.localName;
+          if (ln === "p") {
+            var pStyleNode = node.getElementsByTagNameNS("*", "pStyle")[0];
+            var pStyle = pStyleNode ? (pStyleNode.getAttribute("w:val") || pStyleNode.getAttribute("val") || "") : "";
+            var runs = node.getElementsByTagNameNS("*", "r");
+            var lineHtml = "";
+            Array.prototype.forEach.call(runs, function (r) {
+              var tNodes = r.getElementsByTagNameNS("*", "t");
+              var txt = "";
+              Array.prototype.forEach.call(tNodes, function (t) { txt += t.textContent || ""; });
+              if (!txt) return;
+              var safe = S.esc(txt);
+              var rPr = r.getElementsByTagNameNS("*", "rPr")[0];
+              if (rPr && rPr.getElementsByTagNameNS("*", "b").length) safe = "<b>" + safe + "</b>";
+              if (rPr && rPr.getElementsByTagNameNS("*", "i").length) safe = "<i>" + safe + "</i>";
+              if (rPr && rPr.getElementsByTagNameNS("*", "u").length) safe = "<u>" + safe + "</u>";
+              lineHtml += safe;
+            });
+            if (!lineHtml.trim()) return;
+            if (/heading\s*1|title/i.test(pStyle)) htmlParts.push('<h3 style="font-size:16px;font-weight:700;color:#0f172a;margin:10px 0 6px;">' + lineHtml + "</h3>");
+            else if (/heading\s*2/i.test(pStyle)) htmlParts.push('<h4 style="font-size:14.5px;font-weight:700;color:#1e3a8a;margin:8px 0 4px;">' + lineHtml + "</h4>");
+            else htmlParts.push('<p style="margin:0 0 6px;line-height:1.55;">' + lineHtml + "</p>");
+          } else if (ln === "tbl") {
+            var rows = node.getElementsByTagNameNS("*", "tr");
+            var trs = Array.prototype.map.call(rows, function (tr) {
+              var cells = tr.getElementsByTagNameNS("*", "tc");
+              var tds = Array.prototype.map.call(cells, function (tc) {
+                var txt = Array.prototype.map.call(tc.getElementsByTagNameNS("*", "t"), function (t) { return t.textContent || ""; }).join("");
+                return '<td style="border:1px solid #cbd5e1;padding:5px 8px;font-size:12.5px;">' + S.esc(txt) + "</td>";
+              }).join("");
+              return "<tr>" + tds + "</tr>";
+            }).join("");
+            htmlParts.push('<table style="width:100%;border-collapse:collapse;margin:8px 0;">' + trs + "</table>");
+          }
+        });
+        return '<div style="max-width:720px;margin:0 auto;padding:18px 22px;background:#fff;border:1px solid #e2e8f0;border-radius:6px;font-family:\'Times New Roman\',Georgia,serif;font-size:14px;color:#111827;">' +
+          (htmlParts.length ? htmlParts.join("") : '<p class="small text-muted mb-0">(Tài liệu Word trống)</p>') +
+        "</div>";
+      });
+    }
+
+    function colLettersToIdx(ref) {
+      var m = String(ref || "").match(/^([A-Z]+)/i);
+      if (!m) return 0;
+      var s = m[1].toUpperCase();
+      var n = 0;
+      for (var i = 0; i < s.length; i++) n = n * 26 + (s.charCodeAt(i) - 64);
+      return n - 1;
+    }
+
+    function idxToColLetters(idx) {
+      var s = "";
+      var n = idx + 1;
+      while (n > 0) {
+        var rem = (n - 1) % 26;
+        s = String.fromCharCode(65 + rem) + s;
+        n = Math.floor((n - 1) / 26);
+      }
+      return s;
+    }
+
+    function renderXlsxPreview(bytes) {
+      var entries = parseZipDirectory(bytes);
+      var ssEntry = entries.find(function (e) { return e.name === "xl/sharedStrings.xml"; });
+      var wbEntry = entries.find(function (e) { return e.name === "xl/workbook.xml"; });
+      var sheetEntries = entries.filter(function (e) { return /^xl\/worksheets\/sheet\d+\.xml$/i.test(e.name); })
+        .sort(function (a, b) {
+          var na = Number((a.name.match(/sheet(\d+)/i) || [])[1] || 0);
+          var nb = Number((b.name.match(/sheet(\d+)/i) || [])[1] || 0);
+          return na - nb;
+        });
+      if (!sheetEntries.length) return Promise.resolve('<p class="small text-danger mb-0">Không tìm thấy trang tính trong tệp .xlsx.</p>');
+
+      var pStrings = ssEntry ? extractZipEntry(bytes, ssEntry).then(function (b) {
+        var doc = new DOMParser().parseFromString(new TextDecoder("utf-8").decode(b), "application/xml");
+        return Array.prototype.map.call(doc.getElementsByTagNameNS("*", "si"), function (si) {
+          return Array.prototype.map.call(si.getElementsByTagNameNS("*", "t"), function (t) { return t.textContent || ""; }).join("");
+        });
+      }).catch(function () { return []; }) : Promise.resolve([]);
+
+      var pNames = wbEntry ? extractZipEntry(bytes, wbEntry).then(function (b) {
+        var doc = new DOMParser().parseFromString(new TextDecoder("utf-8").decode(b), "application/xml");
+        return Array.prototype.map.call(doc.getElementsByTagNameNS("*", "sheet"), function (sh) {
+          return sh.getAttribute("name") || "Sheet";
+        });
+      }).catch(function () { return []; }) : Promise.resolve([]);
+
+      return Promise.all([pStrings, pNames, Promise.all(sheetEntries.map(function (se) {
+        return extractZipEntry(bytes, se).then(function (b) { return new TextDecoder("utf-8").decode(b); });
+      }))]).then(function (res) {
+        var shared = res[0];
+        var names = res[1];
+        var sheetXmls = res[2];
+        var sheetsHtml = sheetXmls.map(function (xmlStr, sIdx) {
+          var doc = new DOMParser().parseFromString(xmlStr, "application/xml");
+          var rows = doc.getElementsByTagNameNS("*", "row");
+          var grid = [];
+          var maxCol = 0;
+          Array.prototype.forEach.call(rows, function (rNode) {
+            var rNum = Math.max(1, Number(rNode.getAttribute("r") || (grid.length + 1)));
+            var cells = rNode.getElementsByTagNameNS("*", "c");
+            var rowMap = {};
+            Array.prototype.forEach.call(cells, function (cNode) {
+              var ref = cNode.getAttribute("r") || "";
+              var cIdx = colLettersToIdx(ref);
+              if (cIdx > maxCol) maxCol = cIdx;
+              var tAttr = cNode.getAttribute("t") || "";
+              var fNode = cNode.getElementsByTagNameNS("*", "f")[0];
+              var vNode = cNode.getElementsByTagNameNS("*", "v")[0];
+              var isNode = cNode.getElementsByTagNameNS("*", "is")[0];
+              var val = "";
+              if (tAttr === "s" && vNode) val = shared[Number(vNode.textContent)] || "";
+              else if (tAttr === "inlineStr" && isNode) val = isNode.textContent || "";
+              else if (vNode) val = vNode.textContent || "";
+              var formula = fNode && fNode.textContent ? ("=" + fNode.textContent) : "";
+              rowMap[cIdx] = { val: val, formula: formula };
+            });
+            grid.push({ rNum: rNum, cells: rowMap });
+          });
+          maxCol = Math.min(maxCol, 14);
+          var headCols = '<th style="background:#f1f5f9;border:1px solid #cbd5e1;padding:4px 6px;width:32px;text-align:center;">#</th>';
+          for (var c = 0; c <= maxCol; c++) {
+            headCols += '<th style="background:#f1f5f9;border:1px solid #cbd5e1;padding:4px 8px;text-align:center;font-size:11.5px;">' + idxToColLetters(c) + "</th>";
+          }
+          var bodyRows = grid.slice(0, 40).map(function (gr) {
+            var tds = '<td style="background:#f8fafc;border:1px solid #cbd5e1;padding:4px 6px;text-align:center;font-size:11px;color:#64748b;">' + gr.rNum + "</td>";
+            for (var c2 = 0; c2 <= maxCol; c2++) {
+              var cell = gr.cells[c2];
+              var txt = cell ? S.esc(cell.val || cell.formula) : "";
+              var titleAttr = cell && cell.formula ? (' title="Công thức: ' + S.esc(cell.formula) + '"') : "";
+              var bg = cell && cell.formula ? "background:#ecfdf5;color:#065f46;font-weight:600;" : "";
+              tds += '<td' + titleAttr + ' style="border:1px solid #e2e8f0;padding:4px 7px;font-size:12px;white-space:nowrap;' + bg + '">' +
+                txt + (cell && cell.formula ? ' <span style="font-size:10px;color:#107c41;">ƒx</span>' : "") +
+              "</td>";
+            }
+            return "<tr>" + tds + "</tr>";
+          }).join("");
+          var shName = names[sIdx] || ("Sheet" + (sIdx + 1));
+          return (
+            '<div style="margin-bottom:12px;">' +
+              '<div style="font-size:12px;font-weight:700;color:#107c41;margin-bottom:4px;">📄 Sheet: ' + S.esc(shName) + (grid.length > 40 ? " (hiển thị 40 dòng đầu)" : "") + "</div>" +
+              '<div style="overflow:auto;"><table style="width:100%;border-collapse:collapse;background:#fff;"><thead><tr>' + headCols + "</tr></thead><tbody>" + bodyRows + "</tbody></table></div>" +
+            "</div>"
+          );
+        });
+        return sheetsHtml.join("");
+      });
+    }
+
+    function renderPptxPreview(bytes) {
+      var entries = parseZipDirectory(bytes);
+      var slideEntries = entries.filter(function (e) { return /^ppt\/slides\/slide\d+\.xml$/i.test(e.name); })
+        .sort(function (a, b) {
+          var na = Number((a.name.match(/slide(\d+)/i) || [])[1] || 0);
+          var nb = Number((b.name.match(/slide(\d+)/i) || [])[1] || 0);
+          return na - nb;
+        });
+      if (!slideEntries.length) return Promise.resolve('<p class="small text-danger mb-0">Không tìm thấy slide trong tệp .pptx.</p>');
+      return Promise.all(slideEntries.map(function (se, idx) {
+        return extractZipEntry(bytes, se).then(function (b) {
+          var doc = new DOMParser().parseFromString(new TextDecoder("utf-8").decode(b), "application/xml");
+          var paras = Array.prototype.map.call(doc.getElementsByTagNameNS("*", "p"), function (p) {
+            return Array.prototype.map.call(p.getElementsByTagNameNS("*", "t"), function (t) { return t.textContent || ""; }).join("").trim();
+          }).filter(Boolean);
+          return (
+            '<div style="border:1px solid #cbd5e1;border-radius:8px;padding:12px 14px;background:#f8fafc;margin-bottom:10px;">' +
+              '<div style="font-size:11px;font-weight:700;color:#b45309;margin-bottom:6px;">SLIDE ' + (idx + 1) + " / " + slideEntries.length + "</div>" +
+              (paras.length
+                ? paras.map(function (t, pi) { return pi === 0 ? '<div style="font-size:15px;font-weight:700;color:#0f172a;margin-bottom:4px;">' + S.esc(t) + "</div>" : '<p style="margin:2px 0;font-size:13px;color:#334155;">• ' + S.esc(t) + "</p>"; }).join("")
+                : '<p class="small text-muted mb-0">(Slide chỉ chứa hình ảnh / đồ họa)</p>') +
+            "</div>"
+          );
+        });
+      })).then(function (cards) { return cards.join(""); });
+    }
+
+    function renderFileContent(fileName, bytes, mime, targetEl, token) {
+      var extMatch = String(fileName || "").match(/(\.[a-z0-9]+)$/i);
+      var ext = extMatch ? extMatch[1].toLowerCase() : "";
+
+      if (ext === ".pdf") {
+        var pdfBlob = new Blob([bytes], { type: "application/pdf" });
+        var pdfUrl = URL.createObjectURL(pdfBlob);
+        activeBlobUrls.push(pdfUrl);
+        targetEl.innerHTML = '<iframe src="' + pdfUrl + '" title="Xem trước PDF" style="width:100%;height:460px;border:0;border-radius:4px;background:#fff;"></iframe>';
+        return;
+      }
+
+      if (/\.(png|jpe?g|gif|webp|svg)$/i.test(ext)) {
+        var imgBlob = new Blob([bytes], { type: mime || "image/png" });
+        var imgUrl = URL.createObjectURL(imgBlob);
+        activeBlobUrls.push(imgUrl);
+        targetEl.innerHTML = '<div style="text-align:center;"><img src="' + imgUrl + '" alt="' + S.esc(fileName) + '" style="max-width:100%;max-height:440px;border-radius:6px;border:1px solid #e2e8f0;"></div>';
+        return;
+      }
+
+      if (/\.(txt|md|py|csv|json|html|css|js|xml|log)$/i.test(ext)) {
+        var txt = new TextDecoder("utf-8").decode(bytes);
+        targetEl.innerHTML = '<pre style="margin:0;white-space:pre-wrap;word-break:break-word;font-family:Consolas,monospace;font-size:12.5px;line-height:1.5;color:#0f172a;background:#f8fafc;padding:10px;border-radius:6px;">' + S.esc(txt) + "</pre>";
+        return;
+      }
+
+      if (ext === ".docx") {
+        targetEl.innerHTML = '<p class="small text-muted mb-0">Đang dựng bản xem trước Word (.docx)...</p>';
+        renderDocxPreview(bytes).then(function (html) {
+          if (token !== previewRenderToken) return;
+          targetEl.innerHTML = html;
+        }).catch(function () {
+          if (token !== previewRenderToken) return;
+          targetEl.innerHTML = '<p class="small text-muted mb-0">Không thể dựng xem trước .docx trên trình duyệt này — hãy bấm "Tải tệp gốc" để mở bằng Word.</p>';
+        });
+        return;
+      }
+
+      if (ext === ".xlsx") {
+        targetEl.innerHTML = '<p class="small text-muted mb-0">Đang đọc trang tính Excel (.xlsx)...</p>';
+        renderXlsxPreview(bytes).then(function (html) {
+          if (token !== previewRenderToken) return;
+          targetEl.innerHTML = html;
+        }).catch(function () {
+          if (token !== previewRenderToken) return;
+          targetEl.innerHTML = '<p class="small text-muted mb-0">Không thể dựng xem trước .xlsx — hãy bấm "Tải tệp gốc" để mở bằng Excel.</p>';
+        });
+        return;
+      }
+
+      if (ext === ".pptx") {
+        targetEl.innerHTML = '<p class="small text-muted mb-0">Đang đọc các slide PowerPoint (.pptx)...</p>';
+        renderPptxPreview(bytes).then(function (html) {
+          if (token !== previewRenderToken) return;
+          targetEl.innerHTML = html;
+        }).catch(function () {
+          if (token !== previewRenderToken) return;
+          targetEl.innerHTML = '<p class="small text-muted mb-0">Không thể dựng xem trước .pptx — hãy bấm "Tải tệp gốc" để mở bằng PowerPoint.</p>';
+        });
+        return;
+      }
+
+      if (ext === ".zip") {
+        var entries = parseZipDirectory(bytes).filter(function (e) { return !/\/$/.test(e.name) && e.name.indexOf("__MACOSX/") !== 0; });
+        if (!entries.length) {
+          targetEl.innerHTML = '<p class="small text-muted mb-0">Tệp .zip trống hoặc không đọc được danh mục tệp bên trong.</p>';
+          return;
+        }
+        targetEl.innerHTML =
+          '<div style="font-size:12px;font-weight:700;color:#0f172a;margin-bottom:6px;">📦 Nội dung gói nén (' + entries.length + ' tệp — bấm vào từng tệp để xem trực tiếp):</div>' +
+          '<div data-zip-list style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">' +
+            entries.map(function (en, idx) {
+              return '<button type="button" class="btn btn-secondary btn-sm" data-zip-idx="' + idx + '" style="font-size:11.5px;">📄 ' + S.esc(en.name) + ' (' + formatBytes(en.uncompSize) + ")</button>";
+            }).join("") +
+          "</div>" +
+          '<div data-zip-inner style="border-top:1px dashed #cbd5e1;padding-top:10px;"><p class="small text-muted mb-0">Chọn một tệp phía trên để xem nội dung trực tiếp.</p></div>';
+
+        var innerBox = targetEl.querySelector("[data-zip-inner]");
+        targetEl.querySelector("[data-zip-list]").addEventListener("click", function (ev) {
+          var btn = ev.target.closest("[data-zip-idx]");
+          if (!btn || !innerBox) return;
+          var en = entries[Number(btn.getAttribute("data-zip-idx"))];
+          if (!en) return;
+          innerBox.innerHTML = '<p class="small text-muted mb-0">Đang giải nén ' + S.esc(en.name) + "...</p>";
+          extractZipEntry(bytes, en).then(function (u8) {
+            if (token !== previewRenderToken) return;
+            renderFileContent(en.name, u8, "", innerBox, token);
+          }).catch(function () {
+            if (token !== previewRenderToken) return;
+            innerBox.innerHTML = '<p class="small text-danger mb-0">Không thể xem trực tiếp tệp này trong gói .zip.</p>';
+          });
+        });
+        return;
+      }
+
+      targetEl.innerHTML = '<p class="small text-muted mb-0">Định dạng <code>' + S.esc(ext || "không xác định") + '</code> chưa hỗ trợ xem trực tiếp — hãy bấm "Tải tệp gốc".</p>';
+    }
+
+    function renderSubmissionFilePreview(sub) {
+      if (!filePreviewEl) return;
+      revokeBlobUrls();
+      var token = ++previewRenderToken;
+      var spec = S.getPracticeFileSpec ? S.getPracticeFileSpec(sub.practiceId) : { label: ".docx, .xlsx, .pptx, .pdf, .zip" };
+      var hasName = !!sub.attachmentName;
+
+      if (fileOpenBtn) fileOpenBtn.hidden = true;
+      if (fileDownloadBtn) fileDownloadBtn.hidden = true;
+
+      if (!hasName) {
+        if (fileFormatBadgeEl) {
+          fileFormatBadgeEl.className = "badge badge--warning";
+          fileFormatBadgeEl.textContent = "Chưa có tệp • Yêu cầu: " + spec.label;
+        }
+        if (fileInfoEl) fileInfoEl.textContent = "Sinh viên chưa đính kèm tệp bài làm (định dạng quy định cho " + sub.practiceId + ": " + spec.label + ").";
+        filePreviewEl.innerHTML = '<p class="small text-muted mb-0">Chưa có tệp đính kèm để xem trước.</p>';
+        return;
+      }
+
+      var check = S.validateSubmissionFile ? S.validateSubmissionFile(sub.practiceId, sub.attachmentName) : { ok: true, spec: spec };
+      if (fileFormatBadgeEl) {
+        fileFormatBadgeEl.className = "badge " + (check.ok ? "badge--success" : "badge--error");
+        fileFormatBadgeEl.textContent = check.ok ? ("✓ Đúng định dạng (" + check.ext + ")") : ("⚠ Sai định dạng (yêu cầu " + spec.label + ")");
+      }
+      if (fileInfoEl) {
+        fileInfoEl.textContent = sub.attachmentName + (sub.attachmentSize ? (" • " + formatBytes(sub.attachmentSize)) : "") + " • Quy định " + sub.practiceId + ": " + spec.label;
+      }
+
+      filePreviewEl.innerHTML = '<p class="small text-muted mb-0">Đang nạp tệp bài nộp của sinh viên...</p>';
+
+      var pFile = (sub.attachmentDataUrl)
+        ? Promise.resolve({ name: sub.attachmentName, size: sub.attachmentSize, type: sub.attachmentType, dataUrl: sub.attachmentDataUrl })
+        : (typeof S.getSubmissionFile === "function" ? S.getSubmissionFile(sub.id) : Promise.resolve(null));
+
+      pFile.then(function (rec) {
+        if (token !== previewRenderToken) return;
+        if (!rec || !rec.dataUrl) {
+          filePreviewEl.innerHTML =
+            '<div style="padding:10px;border-radius:6px;background:#f8fafc;border:1px dashed #cbd5e1;font-size:12.5px;color:#475569;">' +
+              '<b>Tệp: ' + S.esc(sub.attachmentName) + "</b><br>" +
+              "Bản ghi mẫu này chưa có dữ liệu tệp nhị phân trong trình duyệt. Khi sinh viên nộp tệp thật từ trang Thực hành (đúng định dạng <code>" + S.esc(spec.label) + "</code>), nội dung Word / Excel / PowerPoint / PDF / Code / ZIP sẽ hiển thị trực tiếp tại đây để giảng viên chấm điểm." +
+            "</div>";
+          return;
+        }
+        var parsed = dataUrlToUint8(rec.dataUrl);
+        if (!parsed) {
+          filePreviewEl.innerHTML = '<p class="small text-danger mb-0">Dữ liệu tệp không hợp lệ.</p>';
+          return;
+        }
+        var blob = new Blob([parsed.bytes], { type: rec.type || parsed.mime });
+        var blobUrl = URL.createObjectURL(blob);
+        activeBlobUrls.push(blobUrl);
+        if (fileOpenBtn) {
+          fileOpenBtn.href = blobUrl;
+          fileOpenBtn.hidden = false;
+        }
+        if (fileDownloadBtn) {
+          fileDownloadBtn.href = blobUrl;
+          fileDownloadBtn.download = sub.attachmentName;
+          fileDownloadBtn.hidden = false;
+        }
+        renderFileContent(sub.attachmentName, parsed.bytes, rec.type || parsed.mime, filePreviewEl, token);
+      });
+    }
 
     var statusFilter = "all";
     var params = new URLSearchParams(window.location.search);
@@ -966,11 +1406,24 @@
       if (stuHeading) stuHeading.textContent = sub.studentName;
       if (statusBadge) { statusBadge.textContent = sm.text; statusBadge.className = "badge " + sm.cls; }
       if (subMeta) subMeta.textContent = sub.practiceId + " • Nộp " + sub.submittedAt + " • " + (sub.classCode || "CSE122.01");
+      if (submStepsEl) {
+        var pracTitle = sub.practiceTitle ? (" — " + sub.practiceTitle) : "";
+        var summaryLine = sub.sandboxSummary
+          ? '<p class="subm-step"><span class="subm-step__check" aria-hidden="true">✓</span> ' + S.esc(sub.sandboxSummary) + "</p>"
+          : '<p class="subm-step"><span class="subm-step__check" aria-hidden="true">✓</span> Sinh viên đã hoàn thành ' + done + "/" + tot + " mốc thao tác trên Sandbox.</p>";
+        submStepsEl.innerHTML =
+          '<p class="subm-steps__title">Bài làm của sinh viên • ' + S.esc(sub.practiceId + pracTitle) + " (" + done + "/" + tot + " bước)</p>" +
+          summaryLine;
+      }
       if (sandboxScoreInput) sandboxScoreInput.value = sbScore5.toFixed(1) + " / 5.0";
       if (sandboxMetaEl) sandboxMetaEl.textContent = "Tự động từ " + done + "/" + tot + " mốc hoàn thành.";
       if (attachMetaEl) {
-        attachMetaEl.textContent = sub.attachmentName ? ("Tệp: " + sub.attachmentName) : "Sinh viên chưa đính kèm tệp.";
+        var reqS = S.getPracticeFileSpec ? S.getPracticeFileSpec(sub.practiceId) : null;
+        attachMetaEl.textContent = sub.attachmentName
+          ? ("Tệp: " + sub.attachmentName + (reqS ? (" • Yêu cầu: " + reqS.label) : ""))
+          : ("Sinh viên chưa đính kèm tệp" + (reqS ? (" (yêu cầu " + reqS.label + ").") : "."));
       }
+      renderSubmissionFilePreview(sub);
       if (fileScoreInput) {
         if (sub.fileScore !== null && sub.fileScore !== undefined && !isNaN(Number(sub.fileScore))) {
           fileScoreInput.value = Number(sub.fileScore).toFixed(1);
