@@ -281,8 +281,8 @@
   }
 
   /**
-   * Quy tắc gộp trạng thái nhiều thẻ nguyên tử (ví dụ ch1-09a + ch1-09b)
-   * thành 1 bản tóm tắt duy nhất cho lessonCode (ch1-09) trên .recall-card:
+   * Quy tắc gộp trạng thái nhiều thẻ nguyên tử (ví dụ <lessonId>a + <lessonId>b)
+   * thành 1 bản tóm tắt duy nhất cho lessonCode trên .recall-card:
    *  - intervalDays: MIN của các thẻ con (thẻ yếu nhất quyết định mốc ôn bài)
    *  - mastery: Trung bình làm tròn (AVG) của tất cả thẻ con
    *  - reviewCount: Tổng số lượt ôn của các thẻ con
@@ -436,31 +436,40 @@
 
   /**
    * Dựng lượt "Ôn nhanh 2 phút" trộn tối đa maxCount thẻ (mặc định 3).
-   * Ưu tiên thẻ đến hạn / Bẫy tự tin; nếu số thẻ khả dụng < maxCount
-   * (ví dụ hiện chỉ có ch1-09a & ch1-09b) thì lấy toàn bộ và trộn ngẫu nhiên.
+   * Ưu tiên thẻ đến hạn / Bẫy tự tin và xen kẽ mỗi bài tối đa 1 thẻ khác nhau
+   * (Interleaving đa bài); nếu tổng số bài ít hơn maxCount thì lấp thêm thẻ còn lại.
    */
   function buildQuickReviewSession(maxCount, nowMs) {
     var limit = Math.max(1, Number(maxCount) || 3);
     var queue = getDueCardQueue(nowMs);
     var dueOnly = queue.filter(function (item) { return item.isDue; });
-    var picked;
-    if (dueOnly.length >= limit) {
-      picked = shuffleList(dueOnly.slice(0, limit));
-    } else if (queue.length <= limit) {
-      picked = shuffleList(queue);
-    } else {
-      var pickedIds = {};
-      picked = dueOnly.slice();
-      picked.forEach(function (item) { pickedIds[item.card.cardId] = true; });
-      for (var i = 0; i < queue.length && picked.length < limit; i++) {
-        if (!pickedIds[queue[i].card.cardId]) {
-          picked.push(queue[i]);
-          pickedIds[queue[i].card.cardId] = true;
-        }
+    var pool = dueOnly.length >= limit ? dueOnly : queue;
+
+    var picked = [];
+    var pickedCardIds = {};
+    var usedLessons = {};
+
+    // Lượt 1: ưu tiên tối đa 1 thẻ cho mỗi lessonCode để tăng xen kẽ đa bài
+    for (var i = 0; i < pool.length && picked.length < limit; i++) {
+      var cand = pool[i];
+      var code = cand.card.lessonCode || cand.card.cardId;
+      if (!usedLessons[code]) {
+        picked.push(cand);
+        pickedCardIds[cand.card.cardId] = true;
+        usedLessons[code] = true;
       }
-      picked = shuffleList(picked);
     }
-    return picked.map(function (item) { return item.card; });
+
+    // Lượt 2: nếu còn thiếu slot (do ít bài), lấp thêm từ pool đã sắp ưu tiên
+    for (var j = 0; j < pool.length && picked.length < limit; j++) {
+      var extra = pool[j];
+      if (!pickedCardIds[extra.card.cardId]) {
+        picked.push(extra);
+        pickedCardIds[extra.card.cardId] = true;
+      }
+    }
+
+    return shuffleList(picked).map(function (item) { return item.card; });
   }
 
   global.ReviewEngine = {

@@ -695,7 +695,7 @@
       if (fillEl) fillEl.style.width = summary.mastery + "%";
       var pctEl = cardEl.querySelector("[data-rc-pct]");
       if (pctEl) pctEl.textContent = "Ghi nhớ " + summary.mastery + "%";
-      // Cập nhật % trên tab ch1-09a / ch1-09b
+      // Cập nhật % trên tab thẻ con (nếu bài tách nhiều thẻ)
       var cards = window.ReviewEngine.getCardsForLesson(lessonId);
       cards.forEach(function (c) {
         var tabPct = cardEl.querySelector('[data-rg-tab-pct="' + c.cardId + '"]');
@@ -1045,18 +1045,28 @@
                 var curConfGame = recallConfMap[confKey] || null;
                 var gradedGame = gameGradedMap[activeCard.cardId] || null;
 
-                var cardTabsHtml = lessonCards.map(function (c) {
-                  var st = window.ReviewEngine.getCardState(c.cardId);
-                  var isAct = c.cardId === activeCard.cardId;
-                  return (
-                    '<button type="button" class="rg-tab-btn' + (isAct ? " is-active" : "") + '"' +
-                    ' data-rg-card="' + esc(c.cardId) + '" data-rg-lesson="' + esc(item.lessonId) + '"' +
-                    ' aria-pressed="' + (isAct ? "true" : "false") + '">' +
-                      '<span class="rg-tab-code">' + esc(c.cardId) + "</span>" +
-                      '<span class="rg-tab-pct" data-rg-tab-pct="' + esc(c.cardId) + '">' + st.mastery + "%</span>" +
-                    "</button>"
-                  );
-                }).join("");
+                var headerLeftHtml = "";
+                if (lessonCards.length > 1) {
+                  var cardTabsHtml = lessonCards.map(function (c) {
+                    var st = window.ReviewEngine.getCardState(c.cardId);
+                    var isAct = c.cardId === activeCard.cardId;
+                    return (
+                      '<button type="button" class="rg-tab-btn' + (isAct ? " is-active" : "") + '"' +
+                      ' data-rg-card="' + esc(c.cardId) + '" data-rg-lesson="' + esc(item.lessonId) + '"' +
+                      ' aria-pressed="' + (isAct ? "true" : "false") + '">' +
+                        '<span class="rg-tab-code">' + esc(c.cardId) + "</span>" +
+                        '<span class="rg-tab-pct" data-rg-tab-pct="' + esc(c.cardId) + '">' + st.mastery + "%</span>" +
+                      "</button>"
+                    );
+                  }).join("");
+                  headerLeftHtml = '<div class="rg-card-tabs" role="group" aria-label="Chọn thẻ kiến thức con">' + cardTabsHtml + "</div>";
+                } else {
+                  var singleSt = window.ReviewEngine.getCardState(activeCard.cardId);
+                  headerLeftHtml =
+                    '<div class="rg-card-tabs">' +
+                      '<span class="rg-pill">' + esc(activeCard.cardId) + ' • <span data-rg-tab-pct="' + esc(activeCard.cardId) + '">' + singleSt.mastery + "%</span></span>" +
+                    "</div>";
+                }
 
                 var modePickerHtml = buildModePickerHtml(item.lessonId, supportedModes, activeMode);
                 var confFieldsetHtml = buildConfidenceFieldsetHtml(item.lessonId, confKey, curConfGame, Boolean(gradedGame));
@@ -1066,7 +1076,7 @@
                     '<span class="deepcs-beat-panel__eyebrow">ÔN TẬP TƯƠNG TÁC • ' + esc(activeCard.cardId.toUpperCase()) + "</span>" +
                     '<div class="rg-wrap">' +
                       '<div class="rg-topbar">' +
-                        '<div class="rg-card-tabs" role="group" aria-label="Chọn thẻ kiến thức con">' + cardTabsHtml + "</div>" +
+                        headerLeftHtml +
                         modePickerHtml +
                       "</div>" +
                       '<div class="rg-concept">' +
@@ -1338,7 +1348,7 @@
         });
       });
 
-      // Bind mini-game tương tác (Ôn nhanh 2 phút hoặc thẻ lẻ ch1-09...)
+      // Bind mini-game tương tác (Ôn nhanh 2 phút hoặc thẻ bài học có trong REVIEW_BANK)
       activeGameSession = null;
       activeGameStatus = null;
       var activeMountKey = null;

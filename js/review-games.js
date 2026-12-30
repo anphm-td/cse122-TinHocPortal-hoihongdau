@@ -77,7 +77,7 @@
     return GRADE_LABELS[mode] || "Kiểm tra câu trả lời";
   }
 
-  /* ---------- 1. Match (Nối cặp 2 cột) ---------- */
+  /* ---------- 1. Match (Nối cặp 2 cột — trung tính trước khi chốt & kiểm tra) ---------- */
   function createMatchSession(container, card, callbacks) {
     var data = card.modes.match;
     var pairs = Array.isArray(data.pairs) ? data.pairs : [];
@@ -94,92 +94,175 @@
 
     var selectedLeft = null;
     var selectedRight = null;
-    var matchedLeft = {};
-    var matchedRightText = {};
-    var wrongCount = 0;
-    var combo = 0;
+    // userPairs: [{ num: 1..N, leftId, rightText }] — CHỈ lưu ghép trung tính, KHÔNG chấm sớm
+    var userPairs = [];
     var locked = false;
-    var feedbackMsg = "";
-    var feedbackTone = "info";
-    var wrongLeftFlash = null;
-    var wrongRightFlash = null;
+    var pairResults = null; // { [leftId]: boolean } — chỉ điền khi evaluate() / revealResult()
+
+    function getPairByLeft(leftId) {
+      for (var i = 0; i < userPairs.length; i++) {
+        if (userPairs[i].leftId === leftId) return userPairs[i];
+      }
+      return null;
+    }
+
+    function getPairByRight(rightText) {
+      for (var i = 0; i < userPairs.length; i++) {
+        if (userPairs[i].rightText === rightText) return userPairs[i];
+      }
+      return null;
+    }
+
+    function removePair(pairObj) {
+      if (!pairObj) return;
+      userPairs = userPairs.filter(function (p) { return p !== pairObj; });
+      // Đánh lại số cặp liên tiếp 1..k cho gọn gàng
+      userPairs.forEach(function (p, idx) { p.num = idx + 1; });
+    }
+
+    function nextPairNum() {
+      return userPairs.length + 1;
+    }
+
+    function isComplete() {
+      return pairs.length > 0 && userPairs.length === pairs.length;
+    }
 
     function notify() {
-      var doneCount = Object.keys(matchedLeft).length;
-      var complete = pairs.length > 0 && doneCount === pairs.length;
-      var hintLevel = wrongCount === 0 ? 0 : 1;
-      var hintFactor = wrongCount === 0 ? 1.0 : 0.7;
       if (callbacks && typeof callbacks.onStateChange === "function") {
         callbacks.onStateChange({
           mode: "match",
-          canGrade: complete,
-          doneCount: doneCount,
+          canGrade: isComplete(),
+          doneCount: userPairs.length,
           totalCount: pairs.length,
-          wrongCount: wrongCount,
-          hintLevel: hintLevel,
-          hintFactor: hintFactor
+          hintLevel: 0,
+          hintFactor: 1.0
         });
       }
     }
 
     function renderMatch() {
-      var doneCount = Object.keys(matchedLeft).length;
-      var complete = pairs.length > 0 && doneCount === pairs.length;
-      var factorPct = wrongCount === 0 ? 100 : 70;
+      var doneCount = userPairs.length;
+      var complete = isComplete();
+      var correctCount = 0;
+      if (locked && pairResults) {
+        pairs.forEach(function (_, id) {
+          if (pairResults[id]) correctCount += 1;
+        });
+      }
 
       var leftHtml = leftOrder.map(function (item) {
-        var isMatched = Boolean(matchedLeft[item.id]);
-        var isSelected = selectedLeft === item.id;
-        var isWrong = wrongLeftFlash === item.id;
+        var pair = getPairByLeft(item.id);
+        var isSelected = !locked && selectedLeft === item.id;
         var cls = "rg-match-btn";
-        if (isMatched) cls += " is-matched";
-        else if (isWrong) cls += " is-wrong";
-        else if (isSelected) cls += " is-selected";
+        var tagHtml = "";
+        var ariaLabel = item.text;
+
+        if (locked && pairResults && pair) {
+          var isRight = Boolean(pairResults[item.id]);
+          cls += isRight ? " is-matched" : " is-wrong";
+          tagHtml = isRight
+            ? '<span class="rg-match-tag rg-match-tag--ok">✓ Cặp ' + pair.num + "</span>"
+            : '<span class="rg-match-tag rg-match-tag--err">✕ Cặp ' + pair.num + "</span>";
+          ariaLabel += isRight ? (" — Đúng cặp " + pair.num) : (" — Chưa đúng cặp " + pair.num);
+        } else if (pair) {
+          cls += " is-paired";
+          tagHtml = '<span class="rg-match-tag rg-match-tag--neutral">Cặp ' + pair.num + "</span>";
+          ariaLabel += " — Đã ghép Cặp " + pair.num + ". Bấm để gỡ cặp";
+        } else if (isSelected) {
+          cls += " is-selected";
+          tagHtml = '<span class="rg-match-tag rg-match-tag--neutral">Đang chọn</span>';
+        }
+
         return (
           '<button type="button" class="' + cls + '" data-rg-left="' + item.id + '"' +
-          (isMatched || locked ? " disabled" : "") +
-          ' aria-pressed="' + (isSelected ? "true" : "false") + '">' +
+          (locked ? " disabled" : "") +
+          ' aria-pressed="' + (isSelected || Boolean(pair) ? "true" : "false") + '"' +
+          ' aria-label="' + esc(ariaLabel) + '">' +
             "<span>" + esc(item.text) + "</span>" +
-            (isMatched ? '<span class="rg-match-tag" aria-label="Đã nối đúng">✓</span>' : "") +
+            tagHtml +
           "</button>"
         );
       }).join("");
 
       var rightHtml = rightOrder.map(function (item) {
-        var isMatched = Boolean(matchedRightText[item.text]);
-        var isSelected = selectedRight === item.text;
-        var isWrong = wrongRightFlash === item.text;
-        var isLeftoverTrap = complete && !isMatched;
+        var pair = getPairByRight(item.text);
+        var isSelected = !locked && selectedRight === item.text;
         var cls = "rg-match-btn";
-        if (isMatched) cls += " is-matched";
-        else if (isWrong) cls += " is-wrong";
-        else if (isSelected) cls += " is-selected";
-        if (isLeftoverTrap) cls += " is-distractor-leftover";
+        var tagHtml = "";
+        var ariaLabel = item.text;
+
+        if (locked && pairResults) {
+          if (pair) {
+            var isRight = Boolean(pairResults[pair.leftId]);
+            cls += isRight ? " is-matched" : " is-wrong";
+            tagHtml = isRight
+              ? '<span class="rg-match-tag rg-match-tag--ok">✓ Cặp ' + pair.num + "</span>"
+              : '<span class="rg-match-tag rg-match-tag--err">✕ Cặp ' + pair.num + "</span>";
+          } else if (item.isDistractor) {
+            cls += " is-distractor-leftover";
+            tagHtml = '<span class="rg-match-tag rg-match-tag--neutral">Bẫy</span>';
+          } else {
+            cls += " is-distractor-leftover";
+          }
+        } else if (pair) {
+          cls += " is-paired";
+          tagHtml = '<span class="rg-match-tag rg-match-tag--neutral">Cặp ' + pair.num + "</span>";
+          ariaLabel += " — Đã ghép Cặp " + pair.num + ". Bấm để gỡ cặp";
+        } else if (isSelected) {
+          cls += " is-selected";
+          tagHtml = '<span class="rg-match-tag rg-match-tag--neutral">Đang chọn</span>';
+        }
+
         return (
           '<button type="button" class="' + cls + '" data-rg-right="' + esc(item.text) + '"' +
-          (isMatched || locked ? " disabled" : "") +
-          ' aria-pressed="' + (isSelected ? "true" : "false") + '">' +
+          (locked ? " disabled" : "") +
+          ' aria-pressed="' + (isSelected || Boolean(pair) ? "true" : "false") + '"' +
+          ' aria-label="' + esc(ariaLabel) + '">' +
             "<span>" + esc(item.text) + "</span>" +
-            (isMatched
-              ? '<span class="rg-match-tag" aria-label="Đã ghép đúng">✓</span>'
-              : (isLeftoverTrap ? '<span class="rg-match-tag">Bẫy</span>' : "")) +
+            tagHtml +
           "</button>"
         );
       }).join("");
 
-      var hintCls = "rg-inline-hint";
-      if (feedbackTone === "warning") hintCls += " rg-inline-hint--warning";
-      else if (feedbackTone === "error") hintCls += " rg-inline-hint--error";
-      else if (feedbackTone === "success") hintCls += " rg-inline-hint--success";
+      var statusPillsHtml = locked && pairResults
+        ? '<span class="rg-pill ' + (correctCount === pairs.length ? "rg-pill--success" : (correctCount >= pairs.length - 1 ? "rg-pill--warning" : "rg-pill--error")) + '">Đúng ' + correctCount + "/" + pairs.length + "</span>"
+        : '<span class="rg-pill rg-pill--accent">Đã nối ' + doneCount + "/" + pairs.length + "</span>";
+
+      var bottomHtml = "";
+      if (locked && pairResults) {
+        if (correctCount === pairs.length) {
+          bottomHtml =
+            '<p class="rg-inline-hint rg-inline-hint--success" role="status" aria-live="polite">' +
+              "✓ Chính xác toàn bộ " + pairs.length + " cặp." +
+            "</p>";
+        } else {
+          bottomHtml =
+            '<p class="rg-inline-hint rg-inline-hint--warning" role="status" aria-live="polite">' +
+              "✕ Có " + (pairs.length - correctCount) + " cặp chưa khớp. Gợi ý: " +
+              esc(data.hint || "Kiểm tra lại công dụng từng công cụ ở các cặp tô đỏ.") +
+            "</p>";
+        }
+      } else {
+        bottomHtml =
+          '<div class="rg-match-status">' +
+            '<span class="rg-feedback-meta">' +
+              (complete
+                ? "Đã nối đủ " + pairs.length + " cặp. Hãy chọn Mức tự tin (1–5) rồi bấm Chốt & kiểm tra."
+                : "Bấm lại một thẻ đã ghép để gỡ cặp nếu muốn đổi. Kết quả chỉ hiện sau khi chốt.") +
+            "</span>" +
+            (doneCount > 0 || selectedLeft !== null || selectedRight !== null
+              ? '<button type="button" class="rg-reset-btn" data-rg-reset>Làm lại cặp</button>'
+              : "") +
+          "</div>";
+      }
 
       container.innerHTML =
         '<div class="rg-stage">' +
           '<div class="rg-stage-head">' +
-            '<p class="rg-instruction">Bấm chọn 1 tình huống bên trái rồi chọn công cụ đúng bên phải (có 1 thẻ bẫy).</p>' +
+            '<p class="rg-instruction">Bấm chọn 1 tình huống bên trái và 1 công cụ bên phải để ghép cặp (có 1 thẻ bẫy không dùng đến).</p>' +
             '<div class="rg-match-status">' +
-              '<span class="rg-pill rg-pill--accent">Đã nối ' + doneCount + "/" + pairs.length + "</span>" +
-              (combo >= 2 ? '<span class="rg-pill rg-pill--teal">Combo ×' + combo + "</span>" : "") +
-              '<span class="rg-pill ' + (factorPct === 100 ? "rg-pill--success" : "rg-pill--warning") + '">Hệ số ' + factorPct + "%</span>" +
+              statusPillsHtml +
             "</div>" +
           "</div>" +
           '<div class="rg-match-grid">' +
@@ -192,22 +275,23 @@
               rightHtml +
             "</div>" +
           "</div>" +
-          (feedbackMsg
-            ? '<p class="' + hintCls + '" role="status" aria-live="polite">' + esc(feedbackMsg) + "</p>"
-            : "") +
-          (!locked && (doneCount > 0 || wrongCount > 0)
-            ? '<div class="rg-match-status"><span class="rg-feedback-meta">Nhầm: ' + wrongCount + ' lần</span><button type="button" class="rg-reset-btn" data-rg-reset>Làm lại cặp</button></div>'
-            : "") +
+          bottomHtml +
         "</div>";
 
       container.querySelectorAll("[data-rg-left]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           if (locked) return;
           var id = Number(btn.getAttribute("data-rg-left"));
-          if (matchedLeft[id]) return;
+          var existing = getPairByLeft(id);
+          if (existing) {
+            removePair(existing);
+            selectedLeft = null;
+            selectedRight = null;
+            renderMatch();
+            notify();
+            return;
+          }
           selectedLeft = selectedLeft === id ? null : id;
-          wrongLeftFlash = null;
-          wrongRightFlash = null;
           tryPair();
         });
       });
@@ -216,10 +300,16 @@
         btn.addEventListener("click", function () {
           if (locked) return;
           var val = btn.getAttribute("data-rg-right");
-          if (matchedRightText[val]) return;
+          var existing = getPairByRight(val);
+          if (existing) {
+            removePair(existing);
+            selectedLeft = null;
+            selectedRight = null;
+            renderMatch();
+            notify();
+            return;
+          }
           selectedRight = selectedRight === val ? null : val;
-          wrongLeftFlash = null;
-          wrongRightFlash = null;
           tryPair();
         });
       });
@@ -230,14 +320,8 @@
           if (locked) return;
           selectedLeft = null;
           selectedRight = null;
-          matchedLeft = {};
-          matchedRightText = {};
-          wrongCount = 0;
-          combo = 0;
-          feedbackMsg = "";
-          feedbackTone = "info";
-          wrongLeftFlash = null;
-          wrongRightFlash = null;
+          userPairs = [];
+          pairResults = null;
           renderMatch();
           notify();
         });
@@ -249,31 +333,15 @@
         renderMatch();
         return;
       }
-      var target = pairs[selectedLeft];
-      if (target && target.right === selectedRight) {
-        matchedLeft[selectedLeft] = true;
-        matchedRightText[selectedRight] = true;
-        selectedLeft = null;
-        selectedRight = null;
-        combo += 1;
-        var doneCount = Object.keys(matchedLeft).length;
-        if (doneCount === pairs.length) {
-          feedbackMsg = "✓ Đã nối đủ " + pairs.length + " cặp! Chọn mức tự tin (1–5) rồi bấm kiểm tra.";
-          feedbackTone = "success";
-        } else {
-          feedbackMsg = "✓ Chính xác! " + (combo >= 2 ? ("Giữ chuỗi Combo ×" + combo + ".") : "Chọn cặp tiếp theo.");
-          feedbackTone = "success";
-        }
-      } else {
-        wrongCount += 1;
-        combo = 0;
-        wrongLeftFlash = selectedLeft;
-        wrongRightFlash = selectedRight;
-        selectedLeft = null;
-        selectedRight = null;
-        feedbackMsg = "✕ Chưa khớp. Gợi ý: " + (data.hint || "Đọc kỹ vai trò từng công cụ và thử lại.");
-        feedbackTone = wrongCount >= 2 ? "error" : "warning";
-      }
+      // CHỈ lưu cặp trung tính, tuyệt đối KHÔNG kiểm tra đúng/sai hay lộ gợi ý tại đây
+      userPairs.push({
+        num: nextPairNum(),
+        leftId: selectedLeft,
+        rightText: selectedRight
+      });
+      selectedLeft = null;
+      selectedRight = null;
+      pairResults = null;
       renderMatch();
       notify();
     }
@@ -284,8 +352,7 @@
     return {
       mode: "match",
       evaluate: function () {
-        var doneCount = Object.keys(matchedLeft).length;
-        if (doneCount < pairs.length) {
+        if (!isComplete()) {
           return {
             ready: false,
             isCorrect: false,
@@ -294,24 +361,36 @@
             detail: "Hãy nối đủ cả " + pairs.length + " cặp trước khi kiểm tra."
           };
         }
-        var isCorrect = wrongCount <= 1;
-        var hintLevel = wrongCount === 0 ? 0 : 1;
-        var hintFactor = wrongCount === 0 ? 1.0 : 0.7;
+        var results = {};
+        var correctCount = 0;
+        userPairs.forEach(function (up) {
+          var target = pairs[up.leftId];
+          var ok = Boolean(target && target.right === up.rightText);
+          results[up.leftId] = ok;
+          if (ok) correctCount += 1;
+        });
+        pairResults = results;
+        var isCorrect = correctCount === pairs.length;
         return {
           ready: true,
           isCorrect: isCorrect,
-          hintLevel: hintLevel,
-          hintFactor: hintFactor,
-          wrongCount: wrongCount,
-          detail: wrongCount === 0
-            ? "Nối đúng cả 4 cặp ngay lượt đầu."
-            : (wrongCount === 1
-              ? "Hoàn thành nhưng có 1 lần nối nhầm trước đó (hệ số 70%)."
-              : "Có " + wrongCount + " lần nối nhầm nên thẻ này cần củng cố lại.")
+          hintLevel: 0,
+          hintFactor: 1.0,
+          detail: isCorrect
+            ? ("Nối đúng cả " + pairs.length + " cặp.")
+            : ("Nối đúng " + correctCount + "/" + pairs.length + " cặp — xem lại các cặp tô đỏ.")
         };
       },
       revealResult: function () {
         locked = true;
+        if (!pairResults && isComplete()) {
+          var results = {};
+          userPairs.forEach(function (up) {
+            var target = pairs[up.leftId];
+            results[up.leftId] = Boolean(target && target.right === up.rightText);
+          });
+          pairResults = results;
+        }
         renderMatch();
       }
     };
