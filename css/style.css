@@ -600,6 +600,16 @@ a.pagination__page:hover { color: var(--c-text); }
 }
 .sidebar__brand { display: flex; flex-direction: column; gap: var(--sp-3); }
 .sidebar__nav { display: flex; flex-direction: column; gap: var(--sp-1); }
+.nav-section-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-text-muted);
+  padding: 12px var(--sp-3) 4px;
+  user-select: none;
+}
+.nav-section-label:first-child { padding-top: 2px; }
 .nav-item {
   display: flex; align-items: center; gap: var(--sp-3);
   height: 44px;

@@ -1217,10 +1217,10 @@
     },
 
     classes: [
-      { id: "cls-01", code: "CSE122.01", name: "Tin học đại cương", schedule: "Thứ 2 • Tiết 1–3", room: "P.302-C5", term: "HK1 2026–2027", status: "active" },
-      { id: "cls-02", code: "CSE122.02", name: "Tin học đại cương", schedule: "Thứ 4 • Tiết 4–6", room: "P.205-C5", term: "HK1 2026–2027", status: "active" },
-      { id: "cls-03", code: "CSE122.03", name: "Tin học đại cương", schedule: "Thứ 5 • Tiết 7–9", room: "Lab 02-A2", term: "HK1 2026–2027", status: "active" },
-      { id: "cls-04", code: "CSE122.04", name: "Tin học đại cương", schedule: "Thứ 6 • Tiết 1–3", room: "Lab 04-A2", term: "HK2 2025–2026", status: "archived" }
+      { id: "cls-01", code: "CSE122.01", joinCode: "THP-01", name: "Tin học đại cương", schedule: "Thứ 2 • Tiết 1–3", room: "P.302-C5", term: "HK1 2026–2027", status: "active" },
+      { id: "cls-02", code: "CSE122.02", joinCode: "THP-02", name: "Tin học đại cương", schedule: "Thứ 4 • Tiết 4–6", room: "P.205-C5", term: "HK1 2026–2027", status: "active" },
+      { id: "cls-03", code: "CSE122.03", joinCode: "THP-03", name: "Tin học đại cương", schedule: "Thứ 5 • Tiết 7–9", room: "Lab 02-A2", term: "HK1 2026–2027", status: "active" },
+      { id: "cls-04", code: "CSE122.04", joinCode: "THP-04", name: "Tin học đại cương", schedule: "Thứ 6 • Tiết 1–3", room: "Lab 04-A2", term: "HK2 2025–2026", status: "archived" }
     ]
   };
 
@@ -2015,6 +2015,59 @@
     }).catch(function () { return null; });
   }
 
+  /* ---------- Student Join Class by Code ---------- */
+  function getClassJoinCode(cls) {
+    if (!cls) return "";
+    if (cls.joinCode) return String(cls.joinCode).trim().toUpperCase();
+    var m = String(cls.code || "").match(/(\d+)$/);
+    return "THP-" + (m ? m[1].padStart(2, "0") : String(cls.code || "01").replace(/[^A-Z0-9]/gi, "").slice(-4).toUpperCase());
+  }
+
+  function findClassByJoinCode(rawInput) {
+    var q = String(rawInput || "").trim().toUpperCase();
+    if (!q) return { ok: false, reason: "empty", message: "Vui lòng nhập mã lớp trước khi tham gia." };
+    var classes = load("classes") || [];
+    var found = classes.find(function (c) {
+      if (!c) return false;
+      var jc = getClassJoinCode(c);
+      var cc = String(c.code || "").trim().toUpperCase();
+      return jc === q || cc === q;
+    });
+    if (!found) {
+      return { ok: false, reason: "not_found", message: "Không tìm thấy lớp nào ứng với mã \"" + q + "\". Hãy kiểm tra lại mã giảng viên cung cấp." };
+    }
+    if (found.status === "archived") {
+      return { ok: false, reason: "archived", cls: found, message: "Lớp " + found.code + " đã đóng / lưu trữ nên không thể tham gia." };
+    }
+    return { ok: true, cls: found, joinCode: getClassJoinCode(found) };
+  }
+
+  function joinClassByCode(session, rawInput) {
+    var res = findClassByJoinCode(rawInput);
+    if (!res.ok) return res;
+    var cls = res.cls;
+    var curUnit = session && session.unit ? String(session.unit).trim().toUpperCase() : "";
+    if (curUnit === String(cls.code || "").trim().toUpperCase()) {
+      return { ok: false, reason: "already_in", cls: cls, message: "Bạn đang ở trong lớp " + cls.code + " rồi." };
+    }
+    if (window.THPAuth && session && session.id && typeof window.THPAuth.updateAccount === "function") {
+      window.THPAuth.updateAccount(session.id, { unit: cls.code });
+    }
+    try {
+      var sRaw = localStorage.getItem("thp_session_v2") || localStorage.getItem("thp_session");
+      if (sRaw) {
+        var sObj = JSON.parse(sRaw);
+        if (sObj) {
+          sObj.unit = cls.code;
+          localStorage.setItem("thp_session_v2", JSON.stringify(sObj));
+        }
+      }
+    } catch (_) {}
+    pushNotification("Đã tham gia lớp " + cls.code, cls.name + " • " + (cls.schedule || "") + " • " + (cls.room || ""), "student-dashboard.html");
+    pushActivity((session && session.name ? session.name : "Sinh viên") + " đã tham gia lớp " + cls.code + " (mã " + res.joinCode + ")");
+    return { ok: true, cls: cls, joinCode: res.joinCode, message: "Đã tham gia lớp " + cls.code + " (" + (cls.schedule || "") + ") thành công!" };
+  }
+
   window.THPStore = {
     load: load,
     save: save,
@@ -2041,6 +2094,9 @@
     validateSubmissionFile: validateSubmissionFile,
     saveSubmissionFile: saveSubmissionFile,
     getSubmissionFile: getSubmissionFile,
+    getClassJoinCode: getClassJoinCode,
+    findClassByJoinCode: findClassByJoinCode,
+    joinClassByCode: joinClassByCode,
     exportUserData: exportUserData,
     clearLocalUserData: clearLocalUserData,
     toast: toast,

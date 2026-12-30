@@ -121,6 +121,26 @@ Thuyết trình
       <div class="page-default stack" style="gap: var(--sp-5);">
         <h1 class="sdash-welcome"><span class="greet sdash-greet">Chào bạn</span></h1>
 
+        <!-- Tham gia lớp học bằng mã code -->
+        <section class="card p-3" id="sdash-join-class-card" aria-labelledby="join-class-title">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div class="d-flex flex-column gap-1">
+              <div class="d-flex flex-wrap align-items-center gap-2">
+                <h2 id="join-class-title" class="h6 mb-0">Lớp học của tôi</h2>
+                <span id="sdash-current-class-badge" class="badge badge-info mono">CSE122.01</span>
+              </div>
+              <p id="sdash-current-class-meta" class="text-body-secondary small mb-0">Đang học lớp CSE122.01 • Nhập mã lớp do giảng viên cấp để tham gia hoặc chuyển lớp.</p>
+            </div>
+            <form id="sdash-join-class-form" class="d-flex flex-wrap align-items-center gap-2" novalidate>
+              <label class="visually-hidden" for="sdash-join-class-input">Nhập mã lớp</label>
+              <input id="sdash-join-class-input" class="form-control form-control-sm mono" type="text" placeholder="Nhập mã lớp (vd: THP-02)" style="width: 210px; text-transform: uppercase;" autocomplete="off">
+              <button type="submit" class="btn btn-primary btn-sm" id="sdash-join-class-btn">Vào lớp</button>
+            </form>
+          </div>
+          <div id="sdash-join-class-feedback" class="small mt-2" hidden></div>
+          <div id="sdash-join-class-hints" class="d-flex flex-wrap align-items-center gap-2 mt-2 small text-body-secondary"></div>
+        </section>
+
         <div class="sdash-layout">
           <div class="sdash-main stack" style="gap: var(--sp-6);">
 

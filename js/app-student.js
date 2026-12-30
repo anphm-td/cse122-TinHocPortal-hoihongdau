@@ -2249,6 +2249,75 @@
     var oceanViewMode = "map"; // "map" | "cards" (chỉ áp dụng ở chế độ ocean)
     var oceanMapCtrl = null;
 
+    function initJoinClassCard() {
+      var form = document.getElementById("sdash-join-class-form");
+      var input = document.getElementById("sdash-join-class-input");
+      var badge = document.getElementById("sdash-current-class-badge");
+      var meta = document.getElementById("sdash-current-class-meta");
+      var fb = document.getElementById("sdash-join-class-feedback");
+      var hints = document.getElementById("sdash-join-class-hints");
+      if (!form || !input) return;
+
+      function refreshClassUi() {
+        var stu = currentStudent() || { id: "sv-01", name: "Nguyễn Minh An", unit: "CSE122.01" };
+        var classes = S.load("classes") || [];
+        var curUnit = String(stu.unit || "CSE122.01").trim();
+        var curCls = classes.find(function (c) {
+          return c && String(c.code || "").trim().toUpperCase() === curUnit.toUpperCase();
+        });
+        if (badge) badge.textContent = curUnit;
+        if (meta) {
+          meta.textContent = curCls
+            ? ("Đang học " + curCls.code + " • " + (curCls.schedule || "") + " • " + (curCls.room || "") + " (Mã lớp: " + S.getClassJoinCode(curCls) + ")")
+            : ("Đang học lớp " + curUnit + " • Nhập mã lớp do giảng viên cấp để tham gia hoặc chuyển lớp.");
+        }
+        var accMeta = document.querySelector(".account-menu__meta");
+        if (accMeta && /Sinh viên/i.test(accMeta.textContent || "")) {
+          accMeta.textContent = "Sinh viên • " + curUnit;
+        }
+        if (hints) {
+          var activeList = classes.filter(function (c) { return c && c.status !== "archived"; });
+          hints.innerHTML =
+            '<span>Mã lớp đang mở:</span>' +
+            activeList.map(function (c) {
+              var jc = S.getClassJoinCode(c);
+              var isCur = String(c.code || "").toUpperCase() === curUnit.toUpperCase();
+              return '<button type="button" class="badge ' + (isCur ? "badge-success" : "badge-neutral") + ' mono" data-fill-jcode="' + esc(jc) + '" style="cursor:pointer;border:0;" title="' + esc(c.code + " • " + (c.schedule || "")) + '">' + esc(jc) + " (" + esc(c.code) + ")</button>";
+            }).join("");
+        }
+      }
+
+      if (hints) {
+        hints.addEventListener("click", function (e) {
+          var btn = e.target.closest("[data-fill-jcode]");
+          if (!btn) return;
+          input.value = btn.getAttribute("data-fill-jcode") || "";
+          input.focus();
+        });
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var stu = currentStudent() || { id: "sv-01", name: "Nguyễn Minh An", unit: "CSE122.01" };
+        var res = S.joinClassByCode ? S.joinClassByCode(stu, input.value) : { ok: false, message: "Chức năng chưa sẵn sàng." };
+        if (fb) {
+          fb.hidden = false;
+          fb.style.color = res.ok ? "#10b981" : "#ef4444";
+          fb.textContent = (res.ok ? "✓ " : "⚠ ") + res.message;
+        }
+        if (res.ok) {
+          input.value = "";
+          refreshClassUi();
+          S.toast("Tham gia lớp thành công", res.message, "success");
+        } else {
+          S.toast("Không thể vào lớp", res.message, res.reason === "already_in" ? "info" : "warning");
+        }
+      });
+
+      refreshClassUi();
+    }
+    initJoinClassCard();
+
     function updateMetricsAndContinue(curriculum) {
       var m = computeStudentMetrics(curriculum);
       syncTopbarProgress(curriculum);
