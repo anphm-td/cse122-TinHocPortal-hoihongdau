@@ -74,10 +74,234 @@
 }
 
 .rg-mode-switch {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 6px;
+  max-width: 100%;
+}
+
+.rg-mode-picker {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  max-width: 100%;
+}
+
+.rg-mode-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: var(--r-control);
+  border: 1px solid var(--c-border-sky);
+  background: var(--c-panel);
+  color: var(--c-accent);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.rg-mode-toggle:hover,
+.rg-mode-toggle[aria-expanded="true"] {
+  background: var(--tint-sky);
+  border-color: var(--c-accent);
+}
+
+.rg-mode-toggle:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
+.rg-mode-popover {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 100%;
+  max-width: 100%;
+  padding: 8px;
+  border-radius: var(--r-control);
+  border: 1px solid var(--c-border);
+  background: var(--c-deep);
+}
+
+.rg-mode-popover[hidden] {
+  display: none;
+}
+
+.rg-fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  width: 100%;
+}
+
+.rg-legend {
+  padding: 0;
+  margin: 0 0 2px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--c-text-muted);
+}
+
+.rg-conf-fieldset {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.rg-conf-legend {
+  float: left;
+  padding: 0;
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--c-text-secondary);
+}
+
+.rg-conf-fieldset .cr-conf-btn {
+  min-width: 36px;
+  min-height: 36px;
+}
+
+.rg-conf-fieldset .cr-conf-btn:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Thanh & Khung Ôn nhanh 2 phút ---------- */
+.rg-quick-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--r-card);
+  border: 1px solid var(--c-border-sky);
+  background: var(--tint-sky);
+}
+
+.rg-quick-banner__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.rg-quick-banner__title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--c-text);
+}
+
+.rg-quick-banner__desc {
+  margin: 0;
+  font-size: 12px;
+  color: var(--c-text-secondary);
+}
+
+.rg-quick-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: var(--r-control);
+  border: 1px solid var(--c-primary);
+  background: var(--c-primary);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.rg-quick-trigger:hover {
+  background: var(--c-primary-hover);
+  border-color: var(--c-primary-hover);
+}
+
+.rg-quick-trigger:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
+.rg-quick-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--r-card);
+  border: 1.5px solid var(--c-border-sky);
+  background: var(--c-panel);
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.rg-quick-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rg-quick-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.rg-quick-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border-radius: var(--r-control);
+  border: 1px solid var(--c-border);
+  background: var(--c-deep);
+}
+
+.rg-quick-stat__label {
+  font-size: 12px;
+  color: var(--c-text-secondary);
+}
+
+.rg-quick-stat__value {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--c-text);
+}
+
+.rg-quick-stat--ok .rg-quick-stat__value {
+  color: var(--c-success);
+}
+
+.rg-quick-stat--trap .rg-quick-stat__value {
+  color: var(--c-error);
 }
 
 .rg-mode-btn {
@@ -989,8 +1213,47 @@
   .rg-match-grid,
   .rg-pipeline-slots,
   .rg-pipeline-tray,
-  .rg-rapid-choices {
+  .rg-rapid-choices,
+  .rg-quick-summary-grid {
     grid-template-columns: 1fr;
+  }
+
+  .rg-topbar {
+    align-items: stretch;
+  }
+
+  .rg-card-tabs {
+    display: flex;
+    width: 100%;
+  }
+
+  .rg-tab-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .rg-mode-picker {
+    width: 100%;
+    align-items: stretch;
+  }
+
+  .rg-mode-toggle {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .rg-mode-btn {
+    flex: 1 1 calc(50% - 6px);
+    text-align: center;
+  }
+
+  .rg-quick-trigger {
+    width: 100%;
+  }
+
+  .rg-conf-fieldset .cr-conf-btn {
+    min-width: 44px;
+    min-height: 44px;
   }
 
   .rg-cloze-input {
@@ -999,8 +1262,16 @@
     margin: 4px 0;
   }
 
-  .rg-stage {
+  .rg-stage,
+  .rg-quick-panel {
     padding: 12px;
+  }
+}
+
+@media (pointer: coarse) {
+  .rg-conf-fieldset .cr-conf-btn {
+    min-width: 44px;
+    min-height: 44px;
   }
 }
 
@@ -1008,6 +1279,8 @@
   .rg-match-btn,
   .rg-tab-btn,
   .rg-mode-btn,
+  .rg-mode-toggle,
+  .rg-quick-trigger,
   .rg-hint-btn,
   .rg-word-chip,
   .rg-cloze-input,
@@ -1015,6 +1288,7 @@
   .rg-pipe-chip,
   .rg-log-line,
   .rg-rapid-btn,
+  .rg-rapid-row--editable,
   .rg-self-btn {
     transition: none;
   }

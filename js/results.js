@@ -516,6 +516,8 @@
     var activeCardIdMap = {};
     var activeGameModeMap = {};
     var gameGradedMap = {};
+    var modeMenuOpen = false;
+    var quickSession = null; // { queue: [card], index, completedCount, correctCount, hyperCount, requeuedIds: {}, done: false }
     var activeGameSession = null;
     var activeGameStatus = null;
     var isSyncingReview = false;
@@ -569,6 +571,95 @@
       var hasConf = Boolean(recallConfMap[confKey]);
       var ready = Boolean(activeGameStatus && activeGameStatus.canGrade);
       gradeBtn.disabled = !(hasConf && ready);
+    }
+
+    function buildModePickerHtml(lessonKey, supportedModes, activeMode) {
+      var curLabel = (window.ReviewGames && window.ReviewGames.MODE_LABELS[activeMode]) || activeMode;
+      var buttonsHtml = supportedModes.map(function (m) {
+        var isAct = m === activeMode;
+        return (
+          '<button type="button" class="rg-mode-btn' + (isAct ? " is-active" : "") + '"' +
+          ' data-rg-mode="' + esc(m) + '" data-rg-lesson="' + esc(lessonKey) + '"' +
+          ' aria-pressed="' + (isAct ? "true" : "false") + '">' +
+            esc(window.ReviewGames.MODE_LABELS[m] || m) +
+          "</button>"
+        );
+      }).join("");
+      return (
+        '<div class="rg-mode-picker">' +
+          '<button type="button" class="rg-mode-toggle" data-rg-mode-toggle="' + esc(lessonKey) + '"' +
+          ' aria-expanded="' + (modeMenuOpen ? "true" : "false") + '"' +
+          ' aria-controls="rg-mode-pop-' + esc(lessonKey) + '">' +
+            '<span>⇄ Đổi kiểu chơi</span>' +
+            '<span class="rg-tab-code">(' + esc(curLabel) + ")</span>" +
+          "</button>" +
+        "</div>" +
+        '<div class="rg-mode-popover" id="rg-mode-pop-' + esc(lessonKey) + '" role="group" aria-label="Chọn kiểu chơi mini-game"' +
+          (modeMenuOpen ? "" : " hidden") + ">" + buttonsHtml + "</div>"
+      );
+    }
+
+    function buildConfidenceFieldsetHtml(lessonKey, confKey, curConf, isDisabled) {
+      var btns = [1, 2, 3, 4, 5].map(function (c) {
+        return (
+          '<button type="button" class="cr-conf-btn' + (curConf === c ? " is-selected" : "") + '"' +
+          ' data-rc-conf="' + esc(lessonKey) + '" data-rc-conf-key="' + esc(confKey) + '" data-val="' + c + '"' +
+          ' aria-label="Mức tự tin ' + c + ' trên 5"' +
+          ' aria-pressed="' + (curConf === c ? "true" : "false") + '"' +
+          (isDisabled ? " disabled" : "") + ">" + c + "</button>"
+        );
+      }).join("");
+      return (
+        '<fieldset class="rg-conf-fieldset">' +
+          '<legend class="rg-conf-legend">Mức tự tin (1–5):</legend>' +
+          '<div class="cr-conf-pills">' + btns + "</div>" +
+        "</fieldset>"
+      );
+    }
+
+    function startQuickReview() {
+      if (!window.ReviewEngine || typeof window.ReviewEngine.buildQuickReviewSession !== "function") return;
+      var qCards = window.ReviewEngine.buildQuickReviewSession(3);
+      if (!qCards.length) return;
+      openRecallLessonId = null;
+      modeMenuOpen = false;
+      qCards.forEach(function (c) {
+        delete gameGradedMap[c.cardId];
+        delete recallConfMap[c.cardId];
+        delete activeGameModeMap[c.cardId];
+      });
+      quickSession = {
+        queue: qCards,
+        index: 0,
+        completedCount: 0,
+        correctCount: 0,
+        hyperCount: 0,
+        requeuedIds: {},
+        done: false
+      };
+      activeTab = "recall";
+      render();
+    }
+
+    function advanceQuickReview() {
+      if (!quickSession || quickSession.done) return;
+      if (quickSession.index + 1 < quickSession.queue.length) {
+        quickSession.index += 1;
+        modeMenuOpen = false;
+        var nextCard = quickSession.queue[quickSession.index];
+        delete gameGradedMap[nextCard.cardId];
+        delete recallConfMap[nextCard.cardId];
+        delete activeGameModeMap[nextCard.cardId];
+      } else {
+        quickSession.done = true;
+      }
+      render();
+    }
+
+    function closeQuickReview() {
+      quickSession = null;
+      modeMenuOpen = false;
+      render();
     }
 
     function syncOuterRecallCardHeader(lessonId) {
@@ -967,24 +1058,8 @@
                   );
                 }).join("");
 
-                var modeSwitchHtml = supportedModes.map(function (m) {
-                  var isAct = m === activeMode;
-                  return (
-                    '<button type="button" class="rg-mode-btn' + (isAct ? " is-active" : "") + '"' +
-                    ' data-rg-mode="' + esc(m) + '" data-rg-lesson="' + esc(item.lessonId) + '"' +
-                    ' aria-pressed="' + (isAct ? "true" : "false") + '">' +
-                      esc(window.ReviewGames.MODE_LABELS[m] || m) +
-                    "</button>"
-                  );
-                }).join("");
-
-                var confGameBtnsHtml = [1, 2, 3, 4, 5].map(function (c) {
-                  return (
-                    '<button type="button" class="cr-conf-btn' + (curConfGame === c ? " is-selected" : "") + '"' +
-                    ' data-rc-conf="' + esc(item.lessonId) + '" data-rc-conf-key="' + esc(confKey) + '" data-val="' + c + '"' +
-                    (gradedGame ? " disabled" : "") + ">" + c + "</button>"
-                  );
-                }).join("");
+                var modePickerHtml = buildModePickerHtml(item.lessonId, supportedModes, activeMode);
+                var confFieldsetHtml = buildConfidenceFieldsetHtml(item.lessonId, confKey, curConfGame, Boolean(gradedGame));
 
                 microCheckHtml =
                   '<div class="deepcs-beat-panel stack" style="width:100%; margin-top:8px; gap:10px;" data-rg-panel="' + esc(item.lessonId) + '">' +
@@ -992,7 +1067,7 @@
                     '<div class="rg-wrap">' +
                       '<div class="rg-topbar">' +
                         '<div class="rg-card-tabs" role="group" aria-label="Chọn thẻ kiến thức con">' + cardTabsHtml + "</div>" +
-                        '<div class="rg-mode-switch" role="group" aria-label="Đổi kiểu chơi">' + modeSwitchHtml + "</div>" +
+                        modePickerHtml +
                       "</div>" +
                       '<div class="rg-concept">' +
                         '<span class="rg-concept-label">Ý lõi cần nhớ</span>' +
@@ -1001,10 +1076,7 @@
                       '<div data-rg-stage="' + esc(item.lessonId) + '"></div>' +
                     "</div>" +
                     '<div class="cr-check-bar">' +
-                      '<div class="cr-conf-group">' +
-                        '<span class="cr-conf-group__label">Mức tự tin (1–5):</span>' +
-                        '<div class="cr-conf-pills">' + confGameBtnsHtml + "</div>" +
-                      "</div>" +
+                      confFieldsetHtml +
                       '<div class="d-flex align-items-center flex-wrap" style="gap:8px;" data-rg-actions="' + esc(item.lessonId) + '">' +
                         (!gradedGame
                           ? '<button type="button" class="btn btn--primary btn--sm" data-rc-grade="' + esc(item.lessonId) + '" disabled>' +
@@ -1014,7 +1086,7 @@
                         '<button type="button" class="btn btn--secondary btn--sm" data-rc-close="' + esc(item.lessonId) + '">Đóng thẻ ôn</button>' +
                       "</div>" +
                     "</div>" +
-                    '<div data-rg-feedback="' + esc(item.lessonId) + '">' +
+                    '<div data-rg-feedback="' + esc(item.lessonId) + '" aria-live="polite">' +
                       (gradedGame ? window.ReviewGames.renderFeedbackHtml(gradedGame, activeCard) : "") +
                     "</div>" +
                   "</div>";
@@ -1117,6 +1189,97 @@
           "</div>"
         : '<div class="empty-state"><p class="empty-state__title">Chưa có bài nào trong lịch ôn tập</p><p class="empty-state__desc">Hoàn thành bài giảng để hệ thống tự động nhắc bạn ôn nhanh sau 1, 3, 7 và 21 ngày.</p><a class="btn btn--primary btn--sm" href="student-lesson-view.html" style="margin-top:10px;">Vào bài giảng</a></div>';
 
+      // Thanh Ôn nhanh 2 phút (Trộn 3 bài đến hạn)
+      var quickBannerHtml = "";
+      if (window.ReviewEngine && window.ReviewGames && window.ReviewEngine.getBank().length > 0 && !quickSession) {
+        var totalBankCards = window.ReviewEngine.getBank().length;
+        var mixLabel = Math.min(3, totalBankCards);
+        quickBannerHtml =
+          '<div class="rg-quick-banner">' +
+            '<div class="rg-quick-banner__text">' +
+              '<p class="rg-quick-banner__title">Ôn nhanh 2 phút (Trộn ' + mixLabel + ' thẻ đến hạn)</p>' +
+              '<p class="rg-quick-banner__desc">Xen kẽ các thẻ và dạng bài khác nhau giúp chống nhầm lẫn khái niệm.</p>' +
+            "</div>" +
+            '<button type="button" class="rg-quick-trigger" data-rg-quick-start>Bắt đầu ôn nhanh (' + mixLabel + ' thẻ)</button>' +
+          "</div>";
+      }
+
+      var quickPanelHtml = "";
+      if (quickSession) {
+        if (quickSession.done) {
+          quickPanelHtml =
+            '<section class="rg-quick-panel" aria-label="Tổng kết lượt Ôn nhanh 2 phút">' +
+              '<div class="rg-quick-head">' +
+                '<div>' +
+                  '<span class="rg-concept-label">HOÀN TẤT LƯỢT ÔN NHANH</span>' +
+                  '<h3 style="margin:2px 0 0; font-size:18px; color:var(--c-text);">Tổng kết phiên ôn tập</h3>' +
+                "</div>" +
+                '<button type="button" class="btn btn--secondary btn--sm" data-rg-quick-close>Quay lại danh sách</button>' +
+              "</div>" +
+              '<div class="rg-quick-summary-grid">' +
+                '<div class="rg-quick-stat">' +
+                  '<span class="rg-quick-stat__label">Lượt đã hoàn thành</span>' +
+                  '<span class="rg-quick-stat__value">' + quickSession.completedCount + "</span>" +
+                "</div>" +
+                '<div class="rg-quick-stat rg-quick-stat--ok">' +
+                  '<span class="rg-quick-stat__label">Số lượt đúng</span>' +
+                  '<span class="rg-quick-stat__value">✓ ' + quickSession.correctCount + "</span>" +
+                "</div>" +
+                '<div class="rg-quick-stat rg-quick-stat--trap">' +
+                  '<span class="rg-quick-stat__label">Dính Bẫy tự tin!</span>' +
+                  '<span class="rg-quick-stat__value">⚠ ' + quickSession.hyperCount + "</span>" +
+                "</div>" +
+              "</div>" +
+              '<div class="d-flex align-items-center flex-wrap" style="gap:8px;">' +
+                '<button type="button" class="btn btn--primary btn--sm" data-rg-quick-start>Ôn lượt mới</button>' +
+                '<button type="button" class="btn btn--secondary btn--sm" data-rg-quick-close>Đóng &amp; về danh sách</button>' +
+              "</div>" +
+            "</section>";
+        } else {
+          var qCard = quickSession.queue[quickSession.index];
+          var qKey = "__quick__";
+          var qMode = getActiveModeForCard(qCard);
+          var qSupported = window.ReviewGames.getSupportedModesForCard(qCard);
+          var qConf = recallConfMap[qCard.cardId] || null;
+          var qGraded = gameGradedMap[qCard.cardId] || null;
+          var qHasNext = quickSession.index + 1 < quickSession.queue.length;
+          var qModePicker = buildModePickerHtml(qKey, qSupported, qMode);
+          var qConfFieldset = buildConfidenceFieldsetHtml(qKey, qCard.cardId, qConf, Boolean(qGraded));
+
+          quickPanelHtml =
+            '<section class="rg-quick-panel" aria-label="Phiên Ôn nhanh 2 phút" data-rg-panel="__quick__">' +
+              '<div class="rg-quick-head">' +
+                '<div class="d-flex align-items-center flex-wrap" style="gap:8px;">' +
+                  '<span class="rg-pill rg-pill--accent">Ôn nhanh ' + (quickSession.index + 1) + "/" + quickSession.queue.length + "</span>" +
+                  '<span class="rg-pill">' + esc(qCard.cardId) + "</span>" +
+                "</div>" +
+                qModePicker +
+              "</div>" +
+              '<div class="rg-concept">' +
+                '<span class="rg-concept-label">Ý lõi cần nhớ</span>' +
+                '<p class="rg-concept-title">' + esc(qCard.concept) + "</p>" +
+              "</div>" +
+              '<div data-rg-stage="__quick__"></div>' +
+              '<div class="cr-check-bar">' +
+                qConfFieldset +
+                '<div class="d-flex align-items-center flex-wrap" style="gap:8px;" data-rg-actions="__quick__">' +
+                  (!qGraded
+                    ? '<button type="button" class="btn btn--primary btn--sm" data-rc-grade="__quick__" disabled>' +
+                        esc(window.ReviewGames.getGradeLabel(qMode)) +
+                      "</button>"
+                    : '<button type="button" class="btn btn--primary btn--sm" data-rg-quick-next>' +
+                        (qHasNext ? "Thẻ tiếp theo →" : "Xem tổng kết") +
+                      "</button>") +
+                  '<button type="button" class="btn btn--secondary btn--sm" data-rc-close="__quick__">Đóng thẻ ôn</button>' +
+                "</div>" +
+              "</div>" +
+              '<div data-rg-feedback="__quick__" aria-live="polite">' +
+                (qGraded ? window.ReviewGames.renderFeedbackHtml(qGraded, qCard) : "") +
+              "</div>" +
+            "</section>";
+        }
+      }
+
       var bodyHtml = "";
       if (activeTab === "overview") {
         bodyHtml =
@@ -1124,13 +1287,13 @@
           matrixHtml +
           chipsSummaryHtml +
           (mismatches.length ? ('<div class="stack" style="gap:var(--sp-3);"><h3 style="font-size:var(--fs-base);">Câu dễ nhầm gần nhất</h3>' + mismatchesHtml + "</div>") : "") +
-          (recallQueue.length ? ('<div class="stack" style="gap:var(--sp-3);"><h3 style="font-size:var(--fs-base);">Lịch ôn nhanh 60 giây</h3>' + recallHtml + "</div>") : "");
+          (recallQueue.length ? ('<div class="stack" style="gap:var(--sp-3);"><h3 style="font-size:var(--fs-base);">Lịch ôn nhanh 60 giây</h3>' + quickBannerHtml + quickPanelHtml + recallHtml + "</div>") : (quickBannerHtml + quickPanelHtml));
       } else if (activeTab === "mismatches") {
         bodyHtml = mismatchesHtml;
       } else if (activeTab === "breakpoints") {
         bodyHtml = breakpointsHtml;
       } else {
-        bodyHtml = recallHtml;
+        bodyHtml = quickBannerHtml + quickPanelHtml + recallHtml;
       }
 
       mount.innerHTML =
@@ -1175,32 +1338,60 @@
         });
       });
 
-      // Bind mini-game tương tác (ch1-09...)
+      // Bind mini-game tương tác (Ôn nhanh 2 phút hoặc thẻ lẻ ch1-09...)
       activeGameSession = null;
       activeGameStatus = null;
-      if (openRecallLessonId && hasReviewGameCards(openRecallLessonId)) {
-        var stageMount = mount.querySelector('[data-rg-stage="' + openRecallLessonId + '"]');
-        var gameCard = getActiveCardForLesson(openRecallLessonId);
-        var gameMode = getActiveModeForCard(gameCard);
-        if (stageMount && gameCard) {
-          var cardStNow = window.ReviewEngine.getCardState(gameCard.cardId);
-          activeGameSession = window.ReviewGames.mount(stageMount, gameCard, gameMode, {
+      var activeMountKey = null;
+      var activeGameCard = null;
+      if (quickSession && !quickSession.done && quickSession.queue[quickSession.index]) {
+        activeMountKey = "__quick__";
+        activeGameCard = quickSession.queue[quickSession.index];
+      } else if (openRecallLessonId && hasReviewGameCards(openRecallLessonId)) {
+        activeMountKey = openRecallLessonId;
+        activeGameCard = getActiveCardForLesson(openRecallLessonId);
+      }
+      if (activeMountKey && activeGameCard) {
+        var stageMount = mount.querySelector('[data-rg-stage="' + activeMountKey + '"]');
+        var gameMode = getActiveModeForCard(activeGameCard);
+        if (stageMount) {
+          var cardStNow = window.ReviewEngine.getCardState(activeGameCard.cardId);
+          activeGameSession = window.ReviewGames.mount(stageMount, activeGameCard, gameMode, {
             onStateChange: function (status) {
               activeGameStatus = status;
-              syncGameGradeBar(openRecallLessonId, gameCard.cardId);
+              syncGameGradeBar(activeMountKey, activeGameCard.cardId);
             },
             onSubmitShortcut: function () {
               if (!activeGameStatus || !activeGameStatus.canGrade) return;
-              if (!recallConfMap[gameCard.cardId] || gameGradedMap[gameCard.cardId]) return;
-              var gBtn = mount.querySelector('[data-rc-grade="' + openRecallLessonId + '"]');
+              if (!recallConfMap[activeGameCard.cardId] || gameGradedMap[activeGameCard.cardId]) return;
+              var gBtn = mount.querySelector('[data-rc-grade="' + activeMountKey + '"]');
               if (gBtn && !gBtn.disabled) gBtn.click();
             }
           }, { intervalDays: cardStNow.intervalDays });
-          if (gameGradedMap[gameCard.cardId] && activeGameSession) {
+          if (gameGradedMap[activeGameCard.cardId] && activeGameSession) {
             activeGameSession.revealResult();
           }
         }
       }
+
+      mount.querySelectorAll("[data-rg-quick-start]").forEach(function (btn) {
+        btn.addEventListener("click", startQuickReview);
+      });
+      mount.querySelectorAll("[data-rg-quick-close]").forEach(function (btn) {
+        btn.addEventListener("click", closeQuickReview);
+      });
+      mount.querySelectorAll("[data-rg-quick-next]").forEach(function (btn) {
+        btn.addEventListener("click", advanceQuickReview);
+      });
+
+      mount.querySelectorAll("[data-rg-mode-toggle]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          modeMenuOpen = !modeMenuOpen;
+          var popId = btn.getAttribute("aria-controls");
+          var pop = popId ? mount.querySelector("#" + popId) : null;
+          btn.setAttribute("aria-expanded", modeMenuOpen ? "true" : "false");
+          if (pop) pop.hidden = !modeMenuOpen;
+        });
+      });
 
       mount.querySelectorAll("[data-rg-card]").forEach(function (btn) {
         btn.addEventListener("click", function () {
@@ -1208,6 +1399,7 @@
           var cid = btn.getAttribute("data-rg-card");
           if (activeCardIdMap[lid] === cid) return;
           activeCardIdMap[lid] = cid;
+          modeMenuOpen = false;
           delete gameGradedMap[cid];
           delete recallConfMap[cid];
           render();
@@ -1218,10 +1410,15 @@
         btn.addEventListener("click", function () {
           var lid = btn.getAttribute("data-rg-lesson");
           var nextMode = btn.getAttribute("data-rg-mode");
-          var cardObj = getActiveCardForLesson(lid);
-          if (!cardObj || activeGameModeMap[cardObj.cardId] === nextMode) return;
+          var cardObj = (lid === "__quick__" && quickSession && !quickSession.done)
+            ? quickSession.queue[quickSession.index]
+            : getActiveCardForLesson(lid);
+          if (!cardObj) return;
+          // Đổi kiểu chơi giữa chừng: reset bản nháp/trạng thái chấm UI, KHÔNG đụng localStorage
           activeGameModeMap[cardObj.cardId] = nextMode;
+          modeMenuOpen = false;
           delete gameGradedMap[cardObj.cardId];
+          delete recallConfMap[cardObj.cardId];
           render();
         });
       });
@@ -1231,6 +1428,7 @@
           var lid = btn.getAttribute("data-rg-replay");
           var cardObj = getActiveCardForLesson(lid);
           if (!cardObj) return;
+          modeMenuOpen = false;
           delete gameGradedMap[cardObj.cardId];
           delete recallConfMap[cardObj.cardId];
           delete activeGameModeMap[cardObj.cardId];
@@ -1265,6 +1463,8 @@
       mount.querySelectorAll("[data-rc-open]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           var lid = btn.getAttribute("data-rc-open");
+          quickSession = null;
+          modeMenuOpen = false;
           if (openRecallLessonId === lid) {
             openRecallLessonId = null;
           } else {
@@ -1287,6 +1487,12 @@
 
       mount.querySelectorAll("[data-rc-close]").forEach(function (btn) {
         btn.addEventListener("click", function () {
+          var lid = btn.getAttribute("data-rc-close");
+          modeMenuOpen = false;
+          if (lid === "__quick__") {
+            closeQuickReview();
+            return;
+          }
           openRecallLessonId = null;
           render();
         });
@@ -1306,11 +1512,13 @@
           var lid = btn.getAttribute("data-rc-conf");
           var confKey = btn.getAttribute("data-rc-conf-key") || lid;
           var val = Number(btn.getAttribute("data-val"));
-          if (hasReviewGameCards(lid)) {
+          if (lid === "__quick__" || hasReviewGameCards(lid)) {
             if (gameGradedMap[confKey]) return;
             recallConfMap[confKey] = val;
             mount.querySelectorAll('[data-rc-conf="' + lid + '"]').forEach(function (p) {
-              p.classList.toggle("is-selected", Number(p.getAttribute("data-val")) === val);
+              var match = Number(p.getAttribute("data-val")) === val;
+              p.classList.toggle("is-selected", match);
+              p.setAttribute("aria-pressed", match ? "true" : "false");
             });
             syncGameGradeBar(lid, confKey);
             return;
@@ -1324,15 +1532,19 @@
       mount.querySelectorAll("[data-rc-grade]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           var lid = btn.getAttribute("data-rc-grade");
-          if (hasReviewGameCards(lid)) {
-            var activeCard = getActiveCardForLesson(lid);
+          var isQuick = lid === "__quick__";
+          if (isQuick || hasReviewGameCards(lid)) {
+            var activeCard = isQuick
+              ? (quickSession && !quickSession.done ? quickSession.queue[quickSession.index] : null)
+              : getActiveCardForLesson(lid);
             if (!activeCard || !activeGameSession) return;
             var confVal = recallConfMap[activeCard.cardId];
             if (!confVal || gameGradedMap[activeCard.cardId]) return;
             var evalRes = activeGameSession.evaluate();
             if (!evalRes || !evalRes.ready) return;
 
-            var itemObj = recallQueue.find(function (x) { return x.lessonId === lid; }) || { lessonId: lid };
+            var realLessonId = activeCard.lessonCode || lid;
+            var itemObj = recallQueue.find(function (x) { return x.lessonId === realLessonId; }) || { lessonId: realLessonId };
             var reviewRes = window.ReviewEngine.recordReview(activeCard.cardId, {
               confidence: confVal,
               isCorrect: evalRes.isCorrect,
@@ -1343,9 +1555,22 @@
             gameGradedMap[activeCard.cardId] = reviewRes;
             activeGameSession.revealResult();
 
+            if (isQuick && quickSession) {
+              quickSession.completedCount += 1;
+              if (reviewRes.isCorrect) quickSession.correctCount += 1;
+              if (reviewRes.outcome === "hypercorrection") {
+                quickSession.hyperCount += 1;
+                // Xếp lại thẻ dính Bẫy tự tin! vào cuối phiên (tối đa 1 lần mỗi thẻ)
+                if (!quickSession.requeuedIds[activeCard.cardId]) {
+                  quickSession.requeuedIds[activeCard.cardId] = true;
+                  quickSession.queue.push(activeCard);
+                }
+              }
+            }
+
             isSyncingReview = true;
             try {
-              window.ReviewEngine.syncLessonToDeepCS(lid, reviewRes, {
+              window.ReviewEngine.syncLessonToDeepCS(realLessonId, reviewRes, {
                 cardId: activeCard.cardId,
                 chapterId: itemObj.chapterId,
                 lessonTitle: itemObj.lessonTitle || activeCard.lessonTitle,
@@ -1356,35 +1581,50 @@
               isSyncingReview = false;
             }
 
-            // Cập nhật trực tiếp feedback, header thẻ & nút Làm lại (giữ nguyên màu đỏ/xanh ở ô input & cặp nối!)
+            // Cập nhật trực tiếp feedback, header thẻ & nút thao tác (giữ nguyên màu đỏ/xanh ở ô input & cặp nối!)
             var fbSlot = mount.querySelector('[data-rg-feedback="' + lid + '"]');
             if (fbSlot) fbSlot.innerHTML = window.ReviewGames.renderFeedbackHtml(reviewRes, activeCard);
             var actSlot = mount.querySelector('[data-rg-actions="' + lid + '"]');
             if (actSlot) {
-              actSlot.innerHTML =
-                '<button type="button" class="btn btn--secondary btn--sm" data-rg-replay="' + esc(lid) + '">Làm lại thẻ này</button>' +
-                '<button type="button" class="btn btn--secondary btn--sm" data-rc-close="' + esc(lid) + '">Đóng thẻ ôn</button>';
-              var rpl = actSlot.querySelector('[data-rg-replay="' + lid + '"]');
-              if (rpl) {
-                rpl.addEventListener("click", function () {
-                  delete gameGradedMap[activeCard.cardId];
-                  delete recallConfMap[activeCard.cardId];
-                  delete activeGameModeMap[activeCard.cardId];
-                  render();
-                });
-              }
-              var clsBtn = actSlot.querySelector('[data-rc-close="' + lid + '"]');
-              if (clsBtn) {
-                clsBtn.addEventListener("click", function () {
-                  openRecallLessonId = null;
-                  render();
-                });
+              if (isQuick && quickSession) {
+                var hasNext = quickSession.index + 1 < quickSession.queue.length;
+                actSlot.innerHTML =
+                  '<button type="button" class="btn btn--primary btn--sm" data-rg-quick-next>' +
+                    (hasNext ? "Thẻ tiếp theo →" : "Xem tổng kết") +
+                  "</button>" +
+                  '<button type="button" class="btn btn--secondary btn--sm" data-rc-close="__quick__">Đóng thẻ ôn</button>';
+                var nxt = actSlot.querySelector("[data-rg-quick-next]");
+                if (nxt) nxt.addEventListener("click", advanceQuickReview);
+                var qCls = actSlot.querySelector('[data-rc-close="__quick__"]');
+                if (qCls) qCls.addEventListener("click", closeQuickReview);
+              } else {
+                actSlot.innerHTML =
+                  '<button type="button" class="btn btn--secondary btn--sm" data-rg-replay="' + esc(lid) + '">Làm lại thẻ này</button>' +
+                  '<button type="button" class="btn btn--secondary btn--sm" data-rc-close="' + esc(lid) + '">Đóng thẻ ôn</button>';
+                var rpl = actSlot.querySelector('[data-rg-replay="' + lid + '"]');
+                if (rpl) {
+                  rpl.addEventListener("click", function () {
+                    modeMenuOpen = false;
+                    delete gameGradedMap[activeCard.cardId];
+                    delete recallConfMap[activeCard.cardId];
+                    delete activeGameModeMap[activeCard.cardId];
+                    render();
+                  });
+                }
+                var clsBtn = actSlot.querySelector('[data-rc-close="' + lid + '"]');
+                if (clsBtn) {
+                  clsBtn.addEventListener("click", function () {
+                    modeMenuOpen = false;
+                    openRecallLessonId = null;
+                    render();
+                  });
+                }
               }
             }
             mount.querySelectorAll('[data-rc-conf="' + lid + '"]').forEach(function (p) {
               p.disabled = true;
             });
-            syncOuterRecallCardHeader(lid);
+            syncOuterRecallCardHeader(realLessonId);
 
             if (window.THPStore) {
               var toastTone = reviewRes.outcome === "hypercorrection"
@@ -1441,20 +1681,46 @@
     render();
     loadCurriculumOnce();
     document.addEventListener("keydown", function (ev) {
-      if (!openRecallLessonId || !hasReviewGameCards(openRecallLessonId)) return;
-      if (window.ReviewGames && window.ReviewGames.isTypingTarget(ev.target)) return;
+      var isQuickActive = Boolean(quickSession && !quickSession.done && quickSession.queue[quickSession.index]);
+      var targetKey = isQuickActive ? "__quick__" : (openRecallLessonId && hasReviewGameCards(openRecallLessonId) ? openRecallLessonId : null);
+      if (!targetKey) return;
+
       if (ev.key === "Escape") {
-        openRecallLessonId = null;
-        render();
+        // Khi đang mở popover Đổi kiểu chơi thì đóng menu tại chỗ (giữ nguyên bản nháp); ngược lại đóng thẻ ôn
+        if (modeMenuOpen) {
+          modeMenuOpen = false;
+          var tBtn = mount.querySelector('[data-rg-mode-toggle="' + targetKey + '"]');
+          var tPop = mount.querySelector("#rg-mode-pop-" + targetKey);
+          if (tBtn) tBtn.setAttribute("aria-expanded", "false");
+          if (tPop) tPop.hidden = true;
+          return;
+        }
+        if (isQuickActive) {
+          closeQuickReview();
+        } else {
+          openRecallLessonId = null;
+          render();
+        }
         return;
       }
+
+      if (window.ReviewGames && window.ReviewGames.isTypingTarget(ev.target)) return;
+
       if (activeGameSession && typeof activeGameSession.handleKeydown === "function") {
         if (activeGameSession.handleKeydown(ev)) return;
       }
+
+      var curCard = isQuickActive ? quickSession.queue[quickSession.index] : getActiveCardForLesson(targetKey);
+      if (!curCard) return;
+
       if (ev.key === "Enter") {
-        var enterCard = getActiveCardForLesson(openRecallLessonId);
-        if (enterCard && !gameGradedMap[enterCard.cardId] && recallConfMap[enterCard.cardId] && activeGameStatus && activeGameStatus.canGrade) {
-          var enterBtn = mount.querySelector('[data-rc-grade="' + openRecallLessonId + '"]');
+        if (isQuickActive && gameGradedMap[curCard.cardId]) {
+          ev.preventDefault();
+          advanceQuickReview();
+          return;
+        }
+        if (!gameGradedMap[curCard.cardId] && recallConfMap[curCard.cardId] && activeGameStatus && activeGameStatus.canGrade) {
+          var enterBtn = mount.querySelector('[data-rc-grade="' + targetKey + '"]');
           if (enterBtn && !enterBtn.disabled) {
             ev.preventDefault();
             enterBtn.click();
@@ -1462,10 +1728,10 @@
         }
         return;
       }
+
       if (/^[1-5]$/.test(ev.key)) {
-        var activeCard = getActiveCardForLesson(openRecallLessonId);
-        if (!activeCard || gameGradedMap[activeCard.cardId]) return;
-        var btn = mount.querySelector('[data-rc-conf="' + openRecallLessonId + '"][data-val="' + ev.key + '"]');
+        if (gameGradedMap[curCard.cardId]) return;
+        var btn = mount.querySelector('[data-rc-conf="' + targetKey + '"][data-val="' + ev.key + '"]');
         if (btn && !btn.disabled) btn.click();
       }
     });

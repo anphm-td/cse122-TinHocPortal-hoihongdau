@@ -861,8 +861,11 @@
             '<p class="rg-instruction">' + esc(data.prompt || "Bấm trực tiếp vào dòng thao tác gây lỗi rồi bấm kiểm tra.") + "</p>" +
             '<span class="rg-pill rg-pill--accent">Nhật ký 4 bước</span>' +
           "</div>" +
-          '<div class="rg-log-box" role="group" aria-label="Nhật ký thao tác">' +
-            linesHtml +
+          '<div class="rg-log-box">' +
+            '<fieldset class="rg-fieldset">' +
+              '<legend class="rg-legend">Chọn 1 dòng thao tác gây lỗi</legend>' +
+              linesHtml +
+            "</fieldset>" +
           "</div>" +
           explainHtml +
         "</div>";
@@ -1065,16 +1068,19 @@
             '<p class="rg-rapid-prompt">' + esc(cur.prompt) + "</p>" +
             '<p class="rg-rapid-swipe-hint">← Gạt trái hoặc phải để chọn →</p>' +
           "</div>" +
-          '<div class="rg-rapid-choices" role="group" aria-label="Hai lựa chọn phân biệt">' +
-            '<button type="button" class="rg-rapid-btn' + (prevChosen === leftOpt ? " is-selected" : "") + '" data-rg-rapid="0">' +
-              '<span class="rg-rapid-arrow" aria-hidden="true">←</span>' +
-              "<span>" + esc(leftOpt) + "</span>" +
-            "</button>" +
-            '<button type="button" class="rg-rapid-btn' + (prevChosen === rightOpt ? " is-selected" : "") + '" data-rg-rapid="1">' +
-              "<span>" + esc(rightOpt) + "</span>" +
-              '<span class="rg-rapid-arrow" aria-hidden="true">→</span>' +
-            "</button>" +
-          "</div>" +
+          '<fieldset class="rg-fieldset">' +
+            '<legend class="rg-legend">Chọn 1 trong 2 khái niệm phù hợp</legend>' +
+            '<div class="rg-rapid-choices">' +
+              '<button type="button" class="rg-rapid-btn' + (prevChosen === leftOpt ? " is-selected" : "") + '" data-rg-rapid="0">' +
+                '<span class="rg-rapid-arrow" aria-hidden="true">←</span>' +
+                "<span>" + esc(leftOpt) + "</span>" +
+              "</button>" +
+              '<button type="button" class="rg-rapid-btn' + (prevChosen === rightOpt ? " is-selected" : "") + '" data-rg-rapid="1">' +
+                "<span>" + esc(rightOpt) + "</span>" +
+                '<span class="rg-rapid-arrow" aria-hidden="true">→</span>' +
+              "</button>" +
+            "</div>" +
+          "</fieldset>" +
           '<div class="rg-match-status">' +
             '<span class="rg-feedback-meta">Đã chọn ' + doneCount + "/" + items.length + " • Kết quả chỉ hiện sau khi chọn Mức tự tin và chốt.</span>" +
             (editingIdx !== null
@@ -1212,10 +1218,13 @@
                 '<span class="rg-concept-label">Câu chốt chuẩn</span>' +
                 '<p class="rg-feynman-ref__text">' + esc(card.feynmanRef || card.explanation || "") + "</p>" +
               "</div>" +
-              '<div class="rg-feynman-self" role="group" aria-label="Tự đánh giá mức khớp">' +
-                '<button type="button" class="rg-self-btn' + (selfMatch === true ? " is-ok" : "") + '" data-rg-feynman-self="1"' + (locked ? " disabled" : "") + ' aria-pressed="' + (selfMatch === true ? "true" : "false") + '">✓ Khớp ý lõi</button>' +
-                '<button type="button" class="rg-self-btn' + (selfMatch === false ? " is-err" : "") + '" data-rg-feynman-self="0"' + (locked ? " disabled" : "") + ' aria-pressed="' + (selfMatch === false ? "true" : "false") + '">✕ Còn thiếu ý</button>' +
-              "</div>") +
+              '<fieldset class="rg-fieldset">' +
+                '<legend class="rg-legend">Tự đánh giá mức khớp với câu chốt chuẩn</legend>' +
+                '<div class="rg-feynman-self">' +
+                  '<button type="button" class="rg-self-btn' + (selfMatch === true ? " is-ok" : "") + '" data-rg-feynman-self="1"' + (locked ? " disabled" : "") + ' aria-pressed="' + (selfMatch === true ? "true" : "false") + '">✓ Khớp ý lõi</button>' +
+                  '<button type="button" class="rg-self-btn' + (selfMatch === false ? " is-err" : "") + '" data-rg-feynman-self="0"' + (locked ? " disabled" : "") + ' aria-pressed="' + (selfMatch === false ? "true" : "false") + '">✕ Còn thiếu ý</button>' +
+                "</div>" +
+              "</fieldset>") +
         "</div>";
 
       var ta = container.querySelector("[data-rg-feynman-text]");

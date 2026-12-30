@@ -423,6 +423,46 @@
       });
   }
 
+  function shuffleList(arr) {
+    var out = arr.slice();
+    for (var i = out.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = out[i];
+      out[i] = out[j];
+      out[j] = tmp;
+    }
+    return out;
+  }
+
+  /**
+   * Dựng lượt "Ôn nhanh 2 phút" trộn tối đa maxCount thẻ (mặc định 3).
+   * Ưu tiên thẻ đến hạn / Bẫy tự tin; nếu số thẻ khả dụng < maxCount
+   * (ví dụ hiện chỉ có ch1-09a & ch1-09b) thì lấy toàn bộ và trộn ngẫu nhiên.
+   */
+  function buildQuickReviewSession(maxCount, nowMs) {
+    var limit = Math.max(1, Number(maxCount) || 3);
+    var queue = getDueCardQueue(nowMs);
+    var dueOnly = queue.filter(function (item) { return item.isDue; });
+    var picked;
+    if (dueOnly.length >= limit) {
+      picked = shuffleList(dueOnly.slice(0, limit));
+    } else if (queue.length <= limit) {
+      picked = shuffleList(queue);
+    } else {
+      var pickedIds = {};
+      picked = dueOnly.slice();
+      picked.forEach(function (item) { pickedIds[item.card.cardId] = true; });
+      for (var i = 0; i < queue.length && picked.length < limit; i++) {
+        if (!pickedIds[queue[i].card.cardId]) {
+          picked.push(queue[i]);
+          pickedIds[queue[i].card.cardId] = true;
+        }
+      }
+      picked = shuffleList(picked);
+    }
+    return picked.map(function (item) { return item.card; });
+  }
+
   global.ReviewEngine = {
     STORAGE_KEY: STORAGE_KEY,
     INTERVALS: INTERVALS,
@@ -439,6 +479,7 @@
     recordReview: recordReview,
     getLessonSummary: getLessonSummary,
     syncLessonToDeepCS: syncLessonToDeepCS,
-    getDueCardQueue: getDueCardQueue
+    getDueCardQueue: getDueCardQueue,
+    buildQuickReviewSession: buildQuickReviewSession
   };
 })(window);
