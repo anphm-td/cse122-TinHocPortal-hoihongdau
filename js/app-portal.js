@@ -900,6 +900,131 @@
       });
     }
 
+    var importBtn = document.getElementById("admin-import-btn");
+    var importInput = document.getElementById("admin-import-input");
+    if (importBtn && importInput) {
+      importBtn.addEventListener("click", function () {
+        importInput.value = "";
+        importInput.click();
+      });
+      importInput.addEventListener("change", function () {
+        var file = importInput.files && importInput.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var data = JSON.parse(String(reader.result || ""));
+            if (!data || typeof data !== "object") {
+              throw new Error("Cấu trúc JSON không hợp lệ.");
+            }
+            var restoredKeys = [];
+            if (Array.isArray(data.accounts) && data.accounts.length && window.THPAuth) {
+              window.THPAuth.saveAccounts(data.accounts);
+              restoredKeys.push(data.accounts.length + " tài khoản");
+            }
+            ["chapters", "software", "classes", "classTeacherMap", "feedbacks", "activities"].forEach(function (k) {
+              if (data[k] !== undefined && data[k] !== null) {
+                S.save(k, data[k]);
+                restoredKeys.push(k);
+              }
+            });
+            if (!restoredKeys.length) {
+              throw new Error("Tệp JSON không chứa trường dữ liệu sao lưu của TinHocPortal.");
+            }
+            S.pushActivity("Admin khôi phục dữ liệu từ tệp sao lưu " + file.name);
+            renderFeedbacks();
+            renderClassChart();
+            updateActivityList();
+            S.toast("Khôi phục sao lưu thành công", "Đã nạp: " + restoredKeys.join(", ") + ".", "success");
+          } catch (err) {
+            S.toast("Không thể đọc tệp sao lưu", String(err && err.message ? err.message : err), "error");
+          }
+        };
+        reader.readAsText(file, "utf-8");
+      });
+    }
+
+    var classChartHost = document.getElementById("admin-class-chart");
+    var classChartBadge = document.getElementById("admin-class-chart-badge");
+    function renderClassChart() {
+      if (!classChartHost) return;
+      var allAccs = window.THPAuth ? window.THPAuth.getAccounts() : [];
+      var students = allAccs.filter(function (a) { return a.role === "student"; });
+      var clsList = S.load("classes") || [];
+      var map = {};
+      clsList.forEach(function (c) {
+        if (c && c.code) {
+          map[c.code] = { code: c.code, status: c.status || "active", students: [] };
+        }
+      });
+      students.forEach(function (sv) {
+        var code = sv.unit || "Chưa phân lớp";
+        if (!map[code]) map[code] = { code: code, status: "active", students: [] };
+        map[code].students.push(sv);
+      });
+      var rows = Object.keys(map).map(function (code) {
+        var g = map[code];
+        var cnt = g.students.length;
+        var sumProg = g.students.reduce(function (acc, s) { return acc + (Number(s.progress) || 0); }, 0);
+        var sumGpa = g.students.reduce(function (acc, s) { return acc + (Number(s.gpa) || 0); }, 0);
+        var supportCnt = g.students.filter(function (s) {
+          return s.trackingType === "support" || (Number(s.gpa) > 0 && Number(s.gpa) < 6.0);
+        }).length;
+        return {
+          code: code,
+          status: g.status,
+          count: cnt,
+          avgProg: cnt ? Math.round(sumProg / cnt) : 0,
+          avgGpa: cnt ? (sumGpa / cnt).toFixed(1) : "0.0",
+          supportCnt: supportCnt
+        };
+      }).filter(function (r) { return r.count > 0 || r.status !== "archived"; });
+
+      if (classChartBadge) {
+        classChartBadge.textContent = rows.length + " lớp • " + students.length + " sinh viên";
+      }
+      if (!rows.length) {
+        classChartHost.innerHTML = '<p class="text-body-secondary small mb-0">Chưa có dữ liệu sinh viên theo lớp.</p>';
+        return;
+      }
+      classChartHost.innerHTML = rows.map(function (r) {
+        var gpaPct = Math.min(100, Math.round((Number(r.avgGpa) / 10) * 100));
+        var supportBadge = r.supportCnt > 0
+          ? '<span class="badge badge--warning">' + r.supportCnt + ' cần hỗ trợ</span>'
+          : '<span class="badge badge--success">Ổn định</span>';
+        return (
+          '<div class="p-3 rounded-3" style="background:var(--c-surface);border:1px solid var(--c-border);">' +
+            '<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">' +
+              '<div class="d-flex align-items-center gap-2">' +
+                '<strong class="font-monospace">' + S.esc(r.code) + '</strong>' +
+                '<span class="text-body-secondary small">' + r.count + ' sinh viên</span>' +
+              '</div>' +
+              '<div class="d-flex flex-wrap align-items-center gap-2">' +
+                '<span class="small">Tiến độ TB: <strong>' + r.avgProg + '%</strong></span>' +
+                '<span class="small">GPA TB: <strong>' + r.avgGpa + '/10</strong></span>' +
+                supportBadge +
+              '</div>' +
+            '</div>' +
+            '<div class="d-flex flex-column gap-2">' +
+              '<div class="d-flex align-items-center gap-2">' +
+                '<span class="small text-body-secondary" style="width:68px;flex-shrink:0;">Tiến độ</span>' +
+                '<div style="flex:1;height:10px;border-radius:999px;background:var(--c-panel-2);overflow:hidden;">' +
+                  '<div style="width:' + r.avgProg + '%;height:100%;background:var(--c-primary,#0b6e99);border-radius:999px;"></div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="d-flex align-items-center gap-2">' +
+                '<span class="small text-body-secondary" style="width:68px;flex-shrink:0;">Điểm TB</span>' +
+                '<div style="flex:1;height:10px;border-radius:999px;background:var(--c-panel-2);overflow:hidden;">' +
+                  '<div style="width:' + gpaPct + '%;height:100%;background:#10b981;border-radius:999px;"></div>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join("");
+    }
+    renderClassChart();
+
     var resetBtn = document.getElementById("admin-reset-btn");
     if (resetBtn) {
       resetBtn.addEventListener("click", function () {

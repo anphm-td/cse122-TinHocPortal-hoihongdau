@@ -77,9 +77,13 @@
                 <h1 class="page-title">Quản lý tài khoản</h1>
                 <p class="page-head__desc">Chỉnh sửa vai trò, vô hiệu hóa, đặt lại mật khẩu và theo dõi lớp giảng viên được phân quyền phụ trách.</p>
               </div>
-              <div class="page-head__actions">
-                <span id="admin-users-count" class="badge badge--info">24 tài khoản</span>
-                <a class="btn btn--primary" href="admin-curriculum-config.html#class-assign-section">Thêm lớp &amp; phân quyền GV</a>
+              <div class="page-head__actions" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+                <span id="admin-users-count" class="badge badge--info">80 tài khoản</span>
+                <button type="button" id="admin-export-csv-btn" class="btn btn--secondary btn--bordered">Xuất CSV</button>
+                <button type="button" id="admin-import-csv-btn" class="btn btn--secondary btn--bordered">Nhập CSV</button>
+                <input type="file" id="admin-import-csv-input" accept=".csv,text/csv" hidden>
+                <button type="button" id="admin-add-user-btn" class="btn btn--primary">+ Thêm tài khoản</button>
+                <a class="btn btn--secondary btn--bordered" href="admin-curriculum-config.html#class-assign-section">Phân quyền lớp</a>
               </div>
             </div>
           </div>

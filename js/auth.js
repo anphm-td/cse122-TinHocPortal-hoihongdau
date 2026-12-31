@@ -1353,15 +1353,114 @@
         logAdminAction("Admin xóa tài khoản " + (delTarget.code || delTarget.name));
         showToast("Đã xóa tài khoản", delTarget.name + " đã được xóa khỏi hệ thống.", "warning");
         render();
-        if (window.THPStore) {
-          window.THPStore.toast(
-            nextStatus === "disabled" ? "Đã vô hiệu hóa tài khoản" : "Đã kích hoạt tài khoản",
-            target.name + " (" + target.email + ") → " + (nextStatus === "disabled" ? "Vô hiệu hóa" : "Đang hoạt động"),
-            nextStatus === "disabled" ? "warning" : "success"
-          );
-        }
       }
     });
+
+    // Nút "+ Thêm tài khoản" mở modal tạo mới
+    var addUserBtn = document.getElementById("admin-add-user-btn");
+    if (addUserBtn) {
+      addUserBtn.addEventListener("click", function () {
+        resetForm();
+        if (editorTitle) editorTitle.textContent = "Thêm tài khoản mới";
+        if (submitBtn) submitBtn.textContent = "Tạo tài khoản";
+        syncUnitFieldByRole("student", "CSE122.01");
+        openEditorModal();
+      });
+    }
+
+    // Xuất danh sách tài khoản (.csv UTF-8 BOM mở chuẩn tiếng Việt trong Excel)
+    var exportCsvBtn = document.getElementById("admin-export-csv-btn");
+    if (exportCsvBtn) {
+      exportCsvBtn.addEventListener("click", function () {
+        var accs = getAccounts();
+        function csvCell(v) {
+          var s = String(v == null ? "" : v).replace(/"/g, '""');
+          return /[",\r\n]/.test(s) ? '"' + s + '"' : s;
+        }
+        var header = ["MaSo", "HoTen", "Email", "VaiTro", "LopDonVi", "DienThoai", "TrangThai", "GPA", "TienDo(%)"];
+        var lines = [header.join(",")].concat(
+          accs.map(function (u) {
+            return [
+              u.code || "",
+              u.name || "",
+              u.email || "",
+              u.role || "student",
+              u.unit || "",
+              u.phone || "",
+              u.status || "active",
+              u.gpa != null ? u.gpa : 0,
+              u.progress != null ? u.progress : 0
+            ].map(csvCell).join(",");
+          })
+        );
+        var blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "tinhocportal-tai-khoan-" + new Date().toISOString().slice(0, 10) + ".csv";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        logAdminAction("Admin xuất danh sách " + accs.length + " tài khoản (.csv)");
+        showToast("Đã xuất tệp CSV", "Đã tải về danh sách " + accs.length + " tài khoản (chuẩn UTF-8 Excel).");
+      });
+    }
+
+    // Nhập danh sách tài khoản hàng loạt (.csv)
+    var importCsvBtn = document.getElementById("admin-import-csv-btn");
+    var importCsvInput = document.getElementById("admin-import-csv-input");
+    if (importCsvBtn && importCsvInput) {
+      importCsvBtn.addEventListener("click", function () {
+        importCsvInput.value = "";
+        importCsvInput.click();
+      });
+      importCsvInput.addEventListener("change", function () {
+        var file = importCsvInput.files && importCsvInput.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          var raw = String(reader.result || "").replace(/^\uFEFF/, "");
+          var rows = raw.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+          if (!rows.length) {
+            showToast("Tệp CSV trống", "Không có dòng dữ liệu nào để nhập.", "error");
+            return;
+          }
+          var delim = rows[0].indexOf(";") !== -1 && rows[0].indexOf(",") === -1 ? ";" : ",";
+          var startIdx = /email|hoten|maso/i.test(rows[0]) ? 1 : 0;
+          var added = 0;
+          var skipped = 0;
+          for (var i = startIdx; i < rows.length; i++) {
+            var cols = rows[i].split(delim).map(function (c) {
+              return c.trim().replace(/^"|"$/g, "").replace(/""/g, '"');
+            });
+            var code = cols[0] || "";
+            var name = cols[1] || "";
+            var email = cols[2] || "";
+            var roleRaw = (cols[3] || "student").toLowerCase();
+            var role = roleRaw === "teacher" || roleRaw === "giang vien" ? "teacher" : roleRaw === "admin" ? "admin" : "student";
+            var unit = cols[4] || (role === "teacher" ? "Bộ môn Tin" : "CSE122.01");
+            var phone = cols[5] || "";
+            var status = (cols[6] || "active").toLowerCase() === "disabled" ? "disabled" : "active";
+            if (!name || !email) {
+              skipped += 1;
+              continue;
+            }
+            var res = addAccount({ code: code, name: name, email: email, role: role, unit: unit, phone: phone, status: status });
+            if (res.ok) added += 1;
+            else skipped += 1;
+          }
+          if (added > 0) {
+            logAdminAction("Admin nhập hàng loạt " + added + " tài khoản từ tệp " + file.name);
+            render();
+            showToast("Nhập CSV thành công", "Đã thêm " + added + " tài khoản mới" + (skipped ? (" (bỏ qua " + skipped + " dòng trùng/lỗi)") : "") + ".");
+          } else {
+            showToast("Không thêm được tài khoản nào", "Tất cả " + skipped + " dòng đều bị trùng email hoặc thiếu Họ tên/Email (định dạng: MaSo,HoTen,Email,VaiTro,LopDonVi).", "warning");
+          }
+        };
+        reader.readAsText(file, "utf-8");
+      });
+    }
 
     if (searchInput) searchInput.addEventListener("input", render);
     if (roleFilter) roleFilter.addEventListener("change", render);
