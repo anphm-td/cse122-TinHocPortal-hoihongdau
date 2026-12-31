@@ -13,18 +13,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css?v=20261213-roboto">
+  <link rel="stylesheet" href="../css/style.css?v=20270101-roboto">
   <link rel="stylesheet" href="../css/responsive.css">
   <link rel="stylesheet" href="../vendor/bootstrap/5.3.9/bootstrap.scoped.min.css">
-  <link rel="stylesheet" href="../css/bs-bridge.css?v=20261213-brand">
+  <link rel="stylesheet" href="../css/bs-bridge.css?v=20270101-brand">
   <script src="../js/theme.js?v=20261211"></script>
   <script src="../js/icons.js" defer></script>
-  <script src="../js/mock-api.js?v=20261227b" defer></script>
-  <script src="../js/store.js?v=20261227b" defer></script>
+  <script src="../js/mock-api.js?v=20270101" defer></script>
+  <script src="../js/store.js?v=20270101" defer></script>
   <script src="../js/deep-cs.js" defer></script>
   <script src="../vendor/bootstrap/5.3.9/bootstrap.bundle.min.js" defer></script>
-  <script src="../js/auth.js?v=20261211" defer></script>
-  <script src="../js/app-portal.js?v=20261211" defer></script>
+  <script src="../js/auth.js?v=20270101" defer></script>
+  <script src="../js/app-portal.js?v=20270101" defer></script>
 </head>
 
 <body data-role="admin">
@@ -67,69 +67,112 @@
         </div>
       </header>
 
-      <main id="main" class="page-content">
+      <main id="main" class="page-content thp-um-page">
         <!-- D24 • admin_user_management -->
-        <div class="stack" style="gap: var(--sp-5);">
+        <div class="stack" style="gap: var(--sp-4);">
           <div class="page-head" style="margin-bottom: 0;">
             <p class="page-head__eyebrow">Phân quyền &amp; trạng thái</p>
             <div class="page-head__row">
-              <div class="stack" style="gap: var(--sp-2);">
-                <h1 class="page-title">Quản lý tài khoản</h1>
-                <p class="page-head__desc">Chỉnh sửa vai trò, vô hiệu hóa, đặt lại mật khẩu và theo dõi lớp giảng viên được phân quyền phụ trách.</p>
+              <div class="stack" style="gap: var(--sp-1);">
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                  <h1 class="page-title" style="margin:0;">Quản lý tài khoản</h1>
+                  <span id="admin-users-count" class="badge badge--info">80 tài khoản</span>
+                </div>
+                <p class="page-head__desc">Quản lý danh sách sinh viên, giảng viên, phân quyền và trạng thái hoạt động trên toàn hệ thống.</p>
               </div>
-              <div class="page-head__actions" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
-                <span id="admin-users-count" class="badge badge--info">80 tài khoản</span>
-                <button type="button" id="admin-export-csv-btn" class="btn btn--secondary btn--bordered">Xuất CSV</button>
-                <button type="button" id="admin-import-csv-btn" class="btn btn--secondary btn--bordered">Nhập CSV</button>
-                <input type="file" id="admin-import-csv-input" accept=".csv,text/csv" hidden>
-                <button type="button" id="admin-add-user-btn" class="btn btn--primary">+ Thêm tài khoản</button>
+              <div class="page-head__actions">
                 <a class="btn btn--secondary btn--bordered" href="admin-curriculum-config.html#class-assign-section">Phân quyền lớp</a>
               </div>
             </div>
           </div>
 
-          <div class="toolbar-grid" role="search" aria-label="Lọc và tìm kiếm tài khoản">
-            <div class="field">
-              <label class="field__label sr-only" for="admin-user-search">Tìm kiếm tài khoản</label>
-              <input class="field__input" id="admin-user-search" type="search"
-                placeholder="Tìm theo họ tên, mã số, email hoặc lớp...">
-            </div>
-            <div class="select-field">
+          <!-- Thanh công cụ 1 hàng ngang (kết hợp Ảnh 2 + Ảnh 1) -->
+          <div class="thp-um-toolbar" role="search" aria-label="Lọc, tìm kiếm và thao tác tài khoản">
+            <div class="thp-um-toolbar__left">
+              <label class="sr-only" for="admin-user-search">Tìm kiếm tài khoản</label>
+              <input class="thp-um-search" id="admin-user-search" type="search"
+                placeholder="Tìm theo họ tên, mã số, email hoặc lớp..." autocomplete="off">
               <label class="sr-only" for="admin-role-filter">Lọc theo vai trò</label>
-              <select class="field__input" id="admin-role-filter">
-                <option value="all" selected>Tất cả vai trò</option>
+              <select class="thp-um-select" id="admin-role-filter">
+                <option value="all" selected>Vai trò: Tất cả</option>
                 <option value="student">Sinh viên</option>
                 <option value="teacher">Giảng viên</option>
                 <option value="admin">Quản trị viên</option>
               </select>
-            </div>
-            <div class="select-field">
               <label class="sr-only" for="admin-status-filter">Lọc theo trạng thái</label>
-              <select class="field__input" id="admin-status-filter">
-                <option value="all" selected>Tất cả trạng thái</option>
-                <option value="active">Đang hoạt động</option>
+              <select class="thp-um-select" id="admin-status-filter">
+                <option value="all" selected>Trạng thái: Tất cả</option>
+                <option value="active">Hoạt động</option>
                 <option value="disabled">Vô hiệu hóa</option>
               </select>
             </div>
+            <div class="thp-um-toolbar__right">
+              <button type="button" id="admin-import-csv-btn" class="btn btn--secondary btn--bordered">Nhập CSV</button>
+              <input type="file" id="admin-import-csv-input" accept=".csv,text/csv" hidden>
+              <button type="button" id="admin-export-csv-btn" class="btn btn--secondary btn--bordered">Xuất CSV</button>
+              <button type="button" id="admin-add-user-btn" class="btn btn--primary">+ Thêm tài khoản</button>
+            </div>
           </div>
 
-          <section class="table-wrap table-wrap--light" aria-label="Danh sách tài khoản">
-            <table class="table table--light">
-              <thead>
-                <tr>
-                  <th scope="col">Tài khoản</th>
-                  <th scope="col">Vai trò</th>
-                  <th scope="col">Lớp/Đơn vị</th>
-                  <th scope="col">Trạng thái</th>
-                  <th scope="col">Thao tác</th>
-                </tr>
-              </thead>
-              <tbody id="admin-users-tbody">
-                <tr>
-                  <td colspan="5" style="text-align:center; padding: 24px;">Đang tải danh sách tài khoản...</td>
-                </tr>
-              </tbody>
-            </table>
+          <!-- Thanh thao tác hàng loạt (hiện khi chọn >= 1 tài khoản) -->
+          <div id="admin-bulk-bar" class="thp-um-bulk" hidden>
+            <span id="admin-bulk-count" class="thp-um-bulk__label">Đã chọn 0 tài khoản</span>
+            <div class="thp-um-bulk__actions">
+              <button type="button" class="btn btn--secondary btn--bordered" data-bulk-action="active">Kích hoạt</button>
+              <button type="button" class="btn btn--secondary btn--bordered" data-bulk-action="disabled">Vô hiệu hóa</button>
+              <button type="button" class="btn btn--secondary btn--bordered" style="color:var(--c-error,#ef4444);" data-bulk-action="delete">Xóa đã chọn</button>
+              <button type="button" class="table-action-link" id="admin-bulk-clear">Bỏ chọn</button>
+            </div>
+          </div>
+
+          <section class="thp-um-card" aria-label="Danh sách tài khoản">
+            <div class="table-wrap table-wrap--light thp-um-table-wrap">
+              <table class="table table--light thp-um-table">
+                <thead>
+                  <tr>
+                    <th scope="col" class="thp-um-col-check">
+                      <input type="checkbox" id="admin-select-all" aria-label="Chọn tất cả tài khoản trên trang này">
+                    </th>
+                    <th scope="col">
+                      <button type="button" class="thp-sort-btn" data-sort-key="name">Tài khoản <span class="thp-sort-icon" aria-hidden="true">↕</span></button>
+                    </th>
+                    <th scope="col">
+                      <button type="button" class="thp-sort-btn" data-sort-key="code">Mã số <span class="thp-sort-icon" aria-hidden="true">↕</span></button>
+                    </th>
+                    <th scope="col">
+                      <button type="button" class="thp-sort-btn" data-sort-key="role">Vai trò <span class="thp-sort-icon" aria-hidden="true">↕</span></button>
+                    </th>
+                    <th scope="col">
+                      <button type="button" class="thp-sort-btn" data-sort-key="unit">Lớp / Đơn vị <span class="thp-sort-icon" aria-hidden="true">↕</span></button>
+                    </th>
+                    <th scope="col">
+                      <button type="button" class="thp-sort-btn" data-sort-key="status">Trạng thái <span class="thp-sort-icon" aria-hidden="true">↕</span></button>
+                    </th>
+                    <th scope="col" style="text-align:right;">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-users-tbody">
+                  <tr>
+                    <td colspan="7" style="text-align:center; padding: 24px;">Đang tải danh sách tài khoản...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Chân bảng: Số dòng/trang & Phân trang (Ảnh 2) -->
+            <div class="thp-um-footer" id="admin-users-pagination">
+              <div class="thp-um-footer__left">
+                <label for="admin-page-size">Hiển thị</label>
+                <select id="admin-page-size" class="thp-um-page-size">
+                  <option value="10">10</option>
+                  <option value="20" selected>20</option>
+                  <option value="50">50</option>
+                  <option value="all">Tất cả</option>
+                </select>
+                <span id="admin-page-summary" class="thp-um-footer__meta">trên 80 tài khoản</span>
+              </div>
+              <div class="thp-um-pages" id="admin-page-buttons" role="navigation" aria-label="Phân trang danh sách tài khoản"></div>
+            </div>
           </section>
         </div>
       </main>
@@ -143,7 +186,7 @@
       <div class="row" style="justify-content: space-between; align-items: flex-start; gap: var(--sp-3);">
         <div class="modal__head" style="text-align: left; margin-bottom: 0;">
           <h2 id="account-editor-title" class="modal__title modal__title--lg">Chỉnh sửa tài khoản</h2>
-          <p class="modal__text">Cập nhật thông tin, vai trò hoặc trạng thái hoạt động của tài khoản đã chọn.</p>
+          <p class="modal__text" id="account-editor-desc">Cập nhật thông tin, vai trò hoặc trạng thái hoạt động của tài khoản đã chọn.</p>
         </div>
         <button type="button" id="account-close-btn" class="account-menu__close" style="cursor: pointer; background: transparent; border: 0;" aria-label="Đóng hộp thoại">×</button>
       </div>
@@ -168,6 +211,11 @@
           <div class="field">
             <label class="field__label" for="account-email">Email đăng nhập <span aria-hidden="true">*</span></label>
             <input class="field__input" id="account-email" type="email" placeholder="ten@example.com" required>
+          </div>
+          <div class="field" id="account-password-field" hidden>
+            <label class="field__label" for="account-password">Mật khẩu ban đầu</label>
+            <input class="field__input" id="account-password" type="password" autocomplete="new-password" placeholder="Tối thiểu 8 ký tự, gồm chữ và số" minlength="8">
+            <p class="field__hint">Bỏ trống để dùng mật khẩu mặc định <strong>12345678</strong>; người dùng sẽ phải đổi mật khẩu ở lần đăng nhập đầu tiên.</p>
           </div>
           <div class="field">
             <label class="field__label" for="account-role">Vai trò</label>

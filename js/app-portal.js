@@ -492,7 +492,7 @@
       if (!stApi.enabled) {
         apiBadgeEl.className = "badge badge--neutral";
         apiBadgeEl.textContent = "Chưa cấu hình (Local)";
-        apiMetaEl.textContent = customMsg || "Đang dùng bộ nhớ cục bộ localStorage. Dán Base URL của MockAPI.io để bật đồng bộ Cloud.";
+        apiMetaEl.textContent = customMsg || "Đang dùng bộ nhớ cục bộ localStorage (đồng bộ đám mây mặc định tắt). Dán Base URL của MockAPI.io để bật — khi bật, tài khoản kèm mật khẩu và dữ liệu học tập sẽ được gửi lên dịch vụ đó.";
       } else if (stApi.status === "connected") {
         apiBadgeEl.className = "badge badge--success";
         apiBadgeEl.textContent = "Đã kết nối Cloud";
@@ -582,6 +582,18 @@
         renderApiStatus("Đã ngắt kết nối MockAPI.io. Hệ thống quay về chế độ cục bộ localStorage.");
         S.toast("Đã ngắt kết nối Mock API", "Mọi thao tác hiện lưu trên trình duyệt (localStorage).", "info");
       });
+
+      // Điền sẵn endpoint của nhóm — vẫn phải bấm "Lưu & Kiểm tra kết nối" mới bật đồng bộ
+      var apiUseSuggestedBtn = document.getElementById("btn-mock-api-use-suggested");
+      if (apiUseSuggestedBtn && typeof Api.getSuggestedBaseUrl === "function") {
+        apiUseSuggestedBtn.addEventListener("click", function () {
+          apiUrlInput.value = Api.getSuggestedBaseUrl();
+          apiUrlInput.focus();
+          if (apiMetaEl) {
+            apiMetaEl.textContent = "Đã điền endpoint mặc định của nhóm (đồng bộ vẫn đang tắt). Nhấn 'Lưu & Kiểm tra kết nối' để bật — tài khoản kèm mật khẩu và dữ liệu học tập sẽ được gửi lên dịch vụ này.";
+          }
+        });
+      }
     }
 
     if (exportBtn && typeof S.exportUserData === "function") {
@@ -750,37 +762,54 @@
   function initAdminDashboard() {
     if (!window.THPAuth) return;
     var S = window.THPStore;
-    var accounts = window.THPAuth.getAccounts();
-    var svCount = accounts.filter(function (a) { return a.role === "student"; }).length;
-    var gvCount = accounts.filter(function (a) { return a.role === "teacher"; }).length;
-    var admCount = accounts.filter(function (a) { return a.role === "admin"; }).length;
+    var stats = document.querySelectorAll("#admin-stats-grid .stat-card, .grid--4 .stat-card");
     var chapters = S.load("chapters") || [];
     var practices = S.load("practices") || [];
     var classes = S.load("classes") || [];
     var openPractices = practices.filter(function (p) { return p.status !== "archived"; }).length;
     var activeClasses = classes.filter(function (c) { return c.status !== "archived"; }).length;
 
-    var stats = document.querySelectorAll("#admin-stats-grid .stat-card, .grid--4 .stat-card");
-    if (stats[0]) {
-      stats[0].querySelector(".stat-card__value").textContent = String(accounts.length);
-      stats[0].querySelector(".stat-card__meta").textContent = svCount + " SV • " + gvCount + " GV • " + admCount + " Admin";
+    // Các bộ dữ liệu đưa vào bản sao lưu (mọi bộ sưu tập của THPStore trừ settings giao diện)
+    var BACKUP_COLLECTIONS = [
+      "chapters", "software", "lessons", "practices", "practiceSteps", "assignments",
+      "classes", "classTeacherMap", "completedLessons", "submissions", "questions",
+      "quizAttempts", "feedbacks", "notifications", "activities"
+    ];
+    var BACKUP_OBJECT_KEYS = ["classTeacherMap", "practiceSteps"];
+
+    function renderStats() {
+      var accounts = window.THPAuth.getAccounts();
+      var svCount = accounts.filter(function (a) { return a.role === "student"; }).length;
+      var gvCount = accounts.filter(function (a) { return a.role === "teacher"; }).length;
+      var admCount = accounts.filter(function (a) { return a.role === "admin"; }).length;
+      if (stats[0]) {
+        stats[0].querySelector(".stat-card__value").textContent = String(accounts.length);
+        stats[0].querySelector(".stat-card__meta").textContent = svCount + " SV • " + gvCount + " GV • " + admCount + " Admin";
+      }
+      if (stats[1]) {
+        stats[1].querySelector(".stat-card__value").textContent = String(chapters.length).padStart(2, "0");
+      }
+      if (stats[2]) {
+        stats[2].querySelector(".stat-card__value").textContent = String(practices.length).padStart(2, "0");
+        stats[2].querySelector(".stat-card__meta").textContent = openPractices + " đang mở • " + (practices.length - openPractices) + " lưu trữ";
+      }
     }
-    if (stats[1]) {
-      stats[1].querySelector(".stat-card__value").textContent = String(chapters.length).padStart(2, "0");
-    }
-    if (stats[2]) {
-      stats[2].querySelector(".stat-card__value").textContent = String(practices.length).padStart(2, "0");
-      stats[2].querySelector(".stat-card__meta").textContent = openPractices + " đang mở • " + (practices.length - openPractices) + " lưu trữ";
-    }
+    renderStats();
 
     function updateActivityList() {
       var actList = document.querySelector(".activity-list");
       if (!actList) return;
       var acts = S.load("activities") || [];
+      if (!acts.length) {
+        actList.innerHTML = '<li class="activity-item"><span class="activity-item__text text-muted">Chưa có hoạt động nào được ghi nhận.</span></li>';
+        return;
+      }
       actList.innerHTML = acts.slice(0, 6).map(function (a) {
+        // Mục cũ chỉ có giờ; mục mới có thêm ngày (dd/mm/yyyy) — hiển thị gọn "dd/mm • hh:mm"
+        var when = a.date ? String(a.date).slice(0, 5) + " • " + a.time : a.time;
         return (
           '<li class="activity-item">' +
-            '<span class="badge badge-neutral">' + S.esc(a.time) + '</span>' +
+            '<span class="badge badge-neutral"' + (a.date ? ' title="' + S.esc(a.date + " " + a.time) + '"' : "") + ' style="white-space:nowrap;">' + S.esc(when) + '</span>' +
             '<span class="activity-item__text">' + S.esc(a.text) + '</span>' +
           '</li>'
         );
@@ -875,16 +904,16 @@
     var exportBtn = document.getElementById("admin-export-btn");
     if (exportBtn) {
       exportBtn.addEventListener("click", function () {
-        var snapshot = {
-          exportedAt: new Date().toISOString(),
-          accounts: window.THPAuth.getAccounts(),
-          chapters: S.load("chapters"),
-          software: S.load("software"),
-          classes: S.load("classes"),
-          classTeacherMap: S.load("classTeacherMap"),
-          feedbacks: S.load("feedbacks"),
-          activities: S.load("activities")
-        };
+        var accs = window.THPAuth.getAccounts();
+        var ok = window.confirm(
+          "Tệp sao lưu chứa mật khẩu đăng nhập dạng văn bản thuần của " + accs.length + " tài khoản, cùng toàn bộ dữ liệu học tập (bài nộp, điểm, quiz, góp ý, thông báo).\n\n" +
+          "Hãy lưu tệp ở nơi an toàn và không chia sẻ. Tiếp tục tải về?"
+        );
+        if (!ok) return;
+        var snapshot = { app: "TinHocPortal", schema: 2, exportedAt: new Date().toISOString(), accounts: accs };
+        BACKUP_COLLECTIONS.forEach(function (k) {
+          snapshot[k] = S.load(k);
+        });
         var blob = new Blob([JSON.stringify(snapshot, null, 2)], { type: "application/json" });
         var url = URL.createObjectURL(blob);
         var a = document.createElement("a");
@@ -896,7 +925,7 @@
         URL.revokeObjectURL(url);
         S.pushActivity("Admin xuất bản sao lưu dữ liệu hệ thống (JSON)");
         updateActivityList();
-        S.toast("Đã xuất bản sao lưu", "Tệp JSON đã được tải về máy.");
+        S.toast("Đã xuất bản sao lưu", "Tệp JSON đã được tải về máy — chứa mật khẩu dạng văn bản thuần, hãy bảo quản cẩn thận.");
       });
     }
 
@@ -914,30 +943,90 @@
         reader.onload = function () {
           try {
             var data = JSON.parse(String(reader.result || ""));
-            if (!data || typeof data !== "object") {
+            if (!data || typeof data !== "object" || Array.isArray(data)) {
               throw new Error("Cấu trúc JSON không hợp lệ.");
             }
+            var when = data.exportedAt ? " (xuất lúc " + data.exportedAt + ")" : "";
+            if (!window.confirm(
+              "Khôi phục sẽ GHI ĐÈ dữ liệu hiện tại bằng nội dung tệp \"" + file.name + "\"" + when + ".\n\n" +
+              "Hành động này không thể hoàn tác. Tiếp tục?"
+            )) return;
+
             var restoredKeys = [];
-            if (Array.isArray(data.accounts) && data.accounts.length && window.THPAuth) {
-              window.THPAuth.saveAccounts(data.accounts);
-              restoredKeys.push(data.accounts.length + " tài khoản");
-            }
-            ["chapters", "software", "classes", "classTeacherMap", "feedbacks", "activities"].forEach(function (k) {
-              if (data[k] !== undefined && data[k] !== null) {
-                S.save(k, data[k]);
-                restoredKeys.push(k);
+            var warnings = [];
+
+            if (Array.isArray(data.accounts)) {
+              if (!window.THPAuth) throw new Error("Không có module tài khoản.");
+              var seenEmail = {};
+              var valid = data.accounts.filter(function (u) {
+                if (!u || typeof u !== "object" || !u.id || !u.name || !u.email) return false;
+                var key = String(u.email).toLowerCase();
+                if (seenEmail[key]) return false;
+                seenEmail[key] = true;
+                return true;
+              }).map(function (u) {
+                return Object.assign({}, u, {
+                  id: String(u.id),
+                  name: String(u.name),
+                  email: String(u.email).toLowerCase(),
+                  role: ["student", "teacher", "admin"].indexOf(u.role) !== -1 ? u.role : "student",
+                  status: u.status === "disabled" ? "disabled" : "active",
+                  password: u.password ? String(u.password) : "12345678"
+                });
+              });
+              if (valid.length !== data.accounts.length) {
+                warnings.push((data.accounts.length - valid.length) + " tài khoản thiếu id/họ tên/email hoặc trùng email bị bỏ qua");
               }
+              // Không khoá mình ra ngoài: giữ tài khoản đang đăng nhập và luôn còn ≥ 1 admin hoạt động
+              var session = window.THPAuth.getSession();
+              var currentAcc = session ? window.THPAuth.findById(session.id) : null;
+              if (currentAcc && !valid.some(function (u) { return u.id === currentAcc.id; })) {
+                valid.push(Object.assign({}, currentAcc));
+                warnings.push("đã giữ lại tài khoản quản trị đang đăng nhập");
+              }
+              var hasActiveAdmin = valid.some(function (u) { return u.role === "admin" && u.status !== "disabled"; });
+              if (!hasActiveAdmin) {
+                if (!currentAcc) throw new Error("Tệp không chứa quản trị viên đang hoạt động.");
+                var adminFix = valid.filter(function (u) { return u.id === currentAcc.id; })[0];
+                adminFix.role = "admin";
+                adminFix.status = "active";
+                warnings.push("đã kích hoạt lại tài khoản quản trị đang đăng nhập");
+              }
+              if (!valid.length) throw new Error("Tệp không chứa tài khoản hợp lệ.");
+              window.THPAuth.saveAccounts(valid);
+              restoredKeys.push(valid.length + " tài khoản");
+            }
+
+            BACKUP_COLLECTIONS.forEach(function (k) {
+              if (data[k] === undefined || data[k] === null) return;
+              var isObjectKey = BACKUP_OBJECT_KEYS.indexOf(k) !== -1;
+              var shapeOk = isObjectKey
+                ? (typeof data[k] === "object" && data[k] !== null && !Array.isArray(data[k]))
+                : Array.isArray(data[k]);
+              if (!shapeOk) {
+                warnings.push(k + " sai định dạng nên bị bỏ qua");
+                return;
+              }
+              S.save(k, data[k]);
+              restoredKeys.push(k);
             });
+
             if (!restoredKeys.length) {
               throw new Error("Tệp JSON không chứa trường dữ liệu sao lưu của TinHocPortal.");
             }
             S.pushActivity("Admin khôi phục dữ liệu từ tệp sao lưu " + file.name);
+            renderStats();
             renderFeedbacks();
             renderClassChart();
+            populateBroadcastTargets();
             updateActivityList();
-            S.toast("Khôi phục sao lưu thành công", "Đã nạp: " + restoredKeys.join(", ") + ".", "success");
+            S.toast(
+              "Khôi phục sao lưu thành công",
+              "Đã nạp: " + restoredKeys.join(", ") + "." + (warnings.length ? (" Lưu ý: " + warnings.join("; ") + ".") : ""),
+              "success"
+            );
           } catch (err) {
-            S.toast("Không thể đọc tệp sao lưu", String(err && err.message ? err.message : err), "error");
+            S.toast("Không thể khôi phục từ tệp sao lưu", String(err && err.message ? err.message : err), "error");
           }
         };
         reader.readAsText(file, "utf-8");
@@ -951,6 +1040,17 @@
       var allAccs = window.THPAuth ? window.THPAuth.getAccounts() : [];
       var students = allAccs.filter(function (a) { return a.role === "student"; });
       var clsList = S.load("classes") || [];
+
+      // Điểm & tiến độ thật của từng sinh viên: dùng hàm dùng chung THPAuth.computeLearningMetrics
+      // (tính từ bài nộp đã chấm — cùng định nghĩa với trang giảng viên và tệp CSV).
+      var metricsApi = window.THPAuth && typeof window.THPAuth.computeLearningMetrics === "function"
+        ? window.THPAuth.computeLearningMetrics
+        : function () { return { gpa: 0, progress: 0, gradedCount: 0 }; };
+      function metricsFor(sv) {
+        var m = metricsApi(sv.id) || { gpa: 0, progress: 0, gradedCount: 0 };
+        return { avg: m.gradedCount ? m.gpa : null, progress: m.progress };
+      }
+
       var map = {};
       clsList.forEach(function (c) {
         if (c && c.code) {
@@ -965,33 +1065,38 @@
       var rows = Object.keys(map).map(function (code) {
         var g = map[code];
         var cnt = g.students.length;
-        var sumProg = g.students.reduce(function (acc, s) { return acc + (Number(s.progress) || 0); }, 0);
-        var sumGpa = g.students.reduce(function (acc, s) { return acc + (Number(s.gpa) || 0); }, 0);
-        var supportCnt = g.students.filter(function (s) {
-          return s.trackingType === "support" || (Number(s.gpa) > 0 && Number(s.gpa) < 6.0);
+        var ms = g.students.map(metricsFor);
+        var graded = ms.filter(function (m) { return m.avg !== null; });
+        var sumProg = ms.reduce(function (acc, m) { return acc + m.progress; }, 0);
+        var sumGpa = graded.reduce(function (acc, m) { return acc + m.avg; }, 0);
+        var supportCnt = g.students.filter(function (s, i) {
+          return s.trackingType === "support" || (ms[i].avg !== null && ms[i].avg < 6.0);
         }).length;
         return {
           code: code,
           status: g.status,
           count: cnt,
+          gradedCount: graded.length,
           avgProg: cnt ? Math.round(sumProg / cnt) : 0,
-          avgGpa: cnt ? (sumGpa / cnt).toFixed(1) : "0.0",
+          avgGpa: graded.length ? (sumGpa / graded.length).toFixed(1) : null,
           supportCnt: supportCnt
         };
       }).filter(function (r) { return r.count > 0 || r.status !== "archived"; });
 
+      var gradedTotal = rows.reduce(function (acc, r) { return acc + r.gradedCount; }, 0);
       if (classChartBadge) {
-        classChartBadge.textContent = rows.length + " lớp • " + students.length + " sinh viên";
+        classChartBadge.textContent = rows.length + " lớp • " + students.length + " sinh viên • " + gradedTotal + " SV có bài đã chấm";
       }
       if (!rows.length) {
         classChartHost.innerHTML = '<p class="text-body-secondary small mb-0">Chưa có dữ liệu sinh viên theo lớp.</p>';
         return;
       }
       classChartHost.innerHTML = rows.map(function (r) {
-        var gpaPct = Math.min(100, Math.round((Number(r.avgGpa) / 10) * 100));
+        var avgNum = r.avgGpa === null ? 0 : Number(r.avgGpa);
+        var gpaPct = Math.min(100, Math.round((avgNum / 10) * 100));
         var supportBadge = r.supportCnt > 0
           ? '<span class="badge badge--warning">' + r.supportCnt + ' cần hỗ trợ</span>'
-          : '<span class="badge badge--success">Ổn định</span>';
+          : (r.gradedCount ? '<span class="badge badge--success">Ổn định</span>' : '<span class="badge badge-neutral">Chưa có bài chấm</span>');
         return (
           '<div class="p-3 rounded-3" style="background:var(--c-surface);border:1px solid var(--c-border);">' +
             '<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">' +
@@ -1001,7 +1106,7 @@
               '</div>' +
               '<div class="d-flex flex-wrap align-items-center gap-2">' +
                 '<span class="small">Tiến độ TB: <strong>' + r.avgProg + '%</strong></span>' +
-                '<span class="small">GPA TB: <strong>' + r.avgGpa + '/10</strong></span>' +
+                '<span class="small">' + (r.avgGpa === null ? 'GPA TB: <strong>—</strong>' : 'GPA TB: <strong>' + r.avgGpa + '/10</strong>') + '</span>' +
                 supportBadge +
               '</div>' +
             '</div>' +
@@ -1018,6 +1123,7 @@
                   '<div style="width:' + gpaPct + '%;height:100%;background:#10b981;border-radius:999px;"></div>' +
                 '</div>' +
               '</div>' +
+              '<span class="small text-body-secondary">' + r.gradedCount + '/' + r.count + ' sinh viên có bài đã chấm</span>' +
             '</div>' +
           '</div>'
         );
@@ -1035,9 +1141,12 @@
           }
         });
         S.pushActivity("Admin khôi phục dữ liệu quản trị về mặc định");
+        renderStats();
         renderFeedbacks();
+        renderClassChart();
+        populateBroadcastTargets();
         updateActivityList();
-        S.toast("Đã khôi phục dữ liệu mẫu", "Tải lại trang để đồng bộ toàn bộ bộ đếm.", "info");
+        S.toast("Đã khôi phục dữ liệu mẫu", "Các số liệu trên trang đã được cập nhật theo dữ liệu mẫu.", "info");
       });
     }
 
@@ -1089,7 +1198,7 @@
         var scope = n.target && n.target.label ? n.target.label : "Toàn hệ thống";
         return (
           '<li class="activity-item" style="justify-content: space-between; gap: var(--sp-3); flex-wrap: wrap;">' +
-            '<div class="row" style="gap: var(--sp-2); flex-wrap: wrap;">' +
+            '<div class="d-flex align-items-center flex-wrap gap-2">' +
               '<span class="badge badge--info">' + S.esc(scope) + '</span>' +
               '<span class="activity-item__text"><strong>' + S.esc(n.title) + '</strong> — ' + S.esc(n.meta) + '</span>' +
             '</div>' +
@@ -1665,13 +1774,22 @@
     var inPages = window.location.pathname.indexOf("/pages/") !== -1;
     var privacyHref = inPages ? "privacy.html" : "pages/privacy.html";
 
+    // Đồng bộ đám mây đang bật → phải nói rõ dữ liệu (gồm tài khoản) được gửi ra khỏi trình duyệt
+    var syncEnabled = false;
+    try {
+      syncEnabled = !!(window.THPMockApi && typeof window.THPMockApi.isEnabled === "function" && window.THPMockApi.isEnabled());
+    } catch (_syncErr) {}
+    var storageText = syncEnabled
+      ? 'TinHocPortal lưu tiến độ học và tùy chọn giao diện trong bộ nhớ cục bộ của trình duyệt (<code>localStorage</code>) và <strong>đang đồng bộ dữ liệu học tập — bao gồm tài khoản và mật khẩu — lên dịch vụ đám mây MockAPI.io</strong> theo cấu hình hiện tại. Không dùng cookie theo dõi bên thứ ba.'
+      : 'TinHocPortal chỉ dùng bộ nhớ cục bộ thiết yếu (<code>localStorage</code>) để lưu tiến độ học và tùy chọn giao diện, không dùng cookie theo dõi bên thứ ba.';
+
     var box = document.createElement("aside");
     box.className = "storage-notice";
     box.setAttribute("role", "region");
     box.setAttribute("aria-label", "Thông báo lưu trữ dữ liệu cục bộ");
     box.innerHTML =
       '<p class="storage-notice__title">Lưu trữ dữ liệu trên trình duyệt</p>' +
-      '<p style="margin:0; line-height:1.45;">TinHocPortal chỉ dùng bộ nhớ cục bộ thiết yếu (<code>localStorage</code>) để lưu tiến độ học và tùy chọn giao diện, không dùng cookie theo dõi bên thứ ba.</p>' +
+      '<p style="margin:0; line-height:1.45;">' + storageText + '</p>' +
       '<div class="storage-notice__actions">' +
         '<a class="storage-notice__link" href="' + privacyHref + '">Chính sách bảo mật</a>' +
         '<button type="button" class="storage-notice__btn" id="thp-storage-ack-btn">Đã hiểu</button>' +

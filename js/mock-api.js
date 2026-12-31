@@ -10,7 +10,10 @@
   var URL_KEY = "thp_mock_api_url_v1";
   var META_KEY = "thp_mock_api_meta_v1";
   var QUEUE_KEY = "thp_mock_api_queue_v1";
-  var DEFAULT_BASE_URL = "https://6b2b5627087af5a3abc9f85c.mockapi.io/api/v1";
+  // Đồng bộ đám mây mặc định TẮT: chỉ bật khi có cấu hình rõ ràng
+  // (biến window.THP_MOCK_API_URL hoặc Base URL đã lưu từ trang Cài đặt).
+  // Endpoint dưới đây chỉ được điền sẵn trong Cài đặt khi người dùng bấm chọn, không tự dùng.
+  var SUGGESTED_BASE_URL = "https://6b2b5627087af5a3abc9f85c.mockapi.io/api/v1";
   var DISABLED_VALUE = "__disabled__";
   var REQUEST_TIMEOUT_MS = 8500;
   var DEBOUNCE_MS = 400;
@@ -114,10 +117,12 @@
       var stored = localStorage.getItem(URL_KEY);
       if (stored === DISABLED_VALUE) return "";
       if (stored && stored.trim()) return normalizeBaseUrl(stored);
-      return DEFAULT_BASE_URL;
-    } catch (_) {
-      return DEFAULT_BASE_URL;
-    }
+    } catch (_) {}
+    return "";
+  }
+
+  function getSuggestedBaseUrl() {
+    return SUGGESTED_BASE_URL;
   }
 
   function setBaseUrl(rawUrl) {
@@ -273,6 +278,7 @@
       status: statusVal,
       startus: statusVal,
       fullAccess: Boolean(acc.fullAccess),
+      mustChangePassword: Boolean(acc.mustChangePassword),
       gpa: acc.gpa != null ? Number(acc.gpa) : 0,
       progress: acc.progress != null ? Number(acc.progress) : 0,
       completedLessons: acc.completedLessons != null ? Number(acc.completedLessons) : 0,
@@ -304,6 +310,7 @@
       phone: remote.phone || "",
       status: remote.status || remote.startus || "active",
       fullAccess: Boolean(remote.fullAccess),
+      mustChangePassword: Boolean(remote.mustChangePassword),
       gpa: remote.gpa != null ? Number(remote.gpa) : 0,
       progress: remote.progress != null ? Number(remote.progress) : 0,
       completedLessons: remote.completedLessons != null ? Number(remote.completedLessons) : 0,
@@ -704,6 +711,7 @@
   window.THPMockApi = {
     SYNCABLE_COLLECTIONS: SYNCABLE_COLLECTIONS.slice(),
     getBaseUrl: getBaseUrl,
+    getSuggestedBaseUrl: getSuggestedBaseUrl,
     setBaseUrl: setBaseUrl,
     clearBaseUrl: clearBaseUrl,
     isEnabled: isEnabled,

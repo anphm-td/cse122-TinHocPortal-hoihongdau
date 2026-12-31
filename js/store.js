@@ -1399,7 +1399,10 @@
 
   function pushActivity(text) {
     var list = load("activities");
-    list.unshift({ time: nowTime(), text: text });
+    var d = new Date();
+    var date = String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0") + "/" + d.getFullYear();
+    // Giữ `time` cho các trang đang hiển thị giờ; thêm `date`/`at` để biết ngày của nhật ký
+    list.unshift({ time: nowTime(), date: date, at: d.toISOString(), text: text });
     save("activities", list.slice(0, 20));
   }
 

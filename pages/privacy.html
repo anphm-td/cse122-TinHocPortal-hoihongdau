@@ -13,18 +13,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css?v=20261213-roboto">
+  <link rel="stylesheet" href="../css/style.css?v=20270101-roboto">
   <link rel="stylesheet" href="../css/responsive.css">
   <link rel="stylesheet" href="../vendor/bootstrap/5.3.9/bootstrap.scoped.min.css">
-  <link rel="stylesheet" href="../css/bs-bridge.css?v=20261213-brand">
+  <link rel="stylesheet" href="../css/bs-bridge.css?v=20270101-brand">
   <script src="../js/theme.js?v=20261211"></script>
   <script src="../js/icons.js" defer></script>
-  <script src="../js/mock-api.js?v=20261227b" defer></script>
-  <script src="../js/store.js?v=20261227b" defer></script>
+  <script src="../js/mock-api.js?v=20270101" defer></script>
+  <script src="../js/store.js?v=20270101" defer></script>
   <script src="../js/deep-cs.js" defer></script>
   <script src="../vendor/bootstrap/5.3.9/bootstrap.bundle.min.js" defer></script>
-  <script src="../js/auth.js?v=20261211" defer></script>
-  <script src="../js/app-portal.js?v=20261211" defer></script>
+  <script src="../js/auth.js?v=20270101" defer></script>
+  <script src="../js/app-portal.js?v=20270101" defer></script>
 </head>
 <body data-role="guest" data-page="privacy">
   <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
@@ -60,7 +60,7 @@
 
           <div class="alert alert-info mb-0" role="note">
             <p class="alert-heading">Lưu ý về kiến trúc web tĩnh (Client-side Demo)</p>
-            <p class="alert-text">Phiên bản hiện tại của TinHocPortal vận hành hoàn toàn trên trình duyệt (GitHub Pages), sử dụng <code>localStorage</code> thiết yếu để lưu tiến độ học tập, kết quả mô phỏng và tùy chọn giao diện trên thiết bị của bạn. Hệ thống <strong>không sử dụng cookie theo dõi bên thứ ba</strong> và không gửi mật khẩu về máy chủ ngoài. Vui lòng không nhập mật khẩu thật đang dùng ở các dịch vụ khác.</p>
+            <p class="alert-text">Phiên bản hiện tại của TinHocPortal chạy trên trình duyệt (GitHub Pages) và sử dụng <code>localStorage</code> thiết yếu để lưu tiến độ học tập, kết quả mô phỏng và tùy chọn giao diện trên thiết bị của bạn. Khi tính năng <strong>đồng bộ đám mây</strong> được bật (mặc định tắt; chỉ bật khi bạn cấu hình trong <em>Cài đặt trải nghiệm</em>), hệ thống gửi dữ liệu học tập — bao gồm cả tài khoản và mật khẩu dưới dạng văn bản thuần — tới dịch vụ <code>mockapi.io</code>; khi tính năng này tắt, không có dữ liệu nào rời khỏi trình duyệt. Hệ thống <strong>không sử dụng cookie theo dõi bên thứ ba</strong>. Vui lòng không nhập mật khẩu thật đang dùng ở các dịch vụ khác.</p>
           </div>
 
           <article class="card">
@@ -74,7 +74,7 @@
                 <h2 id="sec-2" class="h4 mb-0">2. Phân loại dữ liệu cá nhân được xử lý</h2>
                 <ul class="d-flex flex-column gap-2 text-body-secondary mb-0" style="padding-left: 1.25rem; list-style: disc;">
                   <li><strong>Dữ liệu cá nhân cơ bản:</strong> Họ và tên, mã sinh viên/giảng viên, email, lớp học phần (ví dụ <code>CSE122.01</code>), số điện thoại (nếu tự cung cấp trong hồ sơ).</li>
-                  <li><strong>Dữ liệu hoạt động học tập:</strong> Tiến độ hoàn thành 37 bài giảng, trạng thái 24 bài thực hành, kết quả kiểm tra trắc nghiệm, nhật ký ôn tập (DEEP-CS) và tùy chọn giao diện (Sáng/Tối, Cỡ chữ lớn, chế độ Học thông thường / Biển sâu).</li>
+                  <li><strong>Dữ liệu hoạt động học tập:</strong> Tiến độ hoàn thành 31 bài giảng, trạng thái 24 bài thực hành, kết quả kiểm tra trắc nghiệm, nhật ký ôn tập (DEEP-CS) và tùy chọn giao diện (Sáng/Tối, Cỡ chữ lớn, chế độ Học thông thường / Biển sâu).</li>
                   <li><strong>Dữ liệu nhạy cảm:</strong> TinHocPortal <strong>không</strong> thu thập dữ liệu sinh trắc học, dữ liệu sức khỏe, dữ liệu định vị GPS hay thông tin thẻ ngân hàng.</li>
                 </ul>
               </section>
@@ -87,7 +87,7 @@
               <section class="d-flex flex-column gap-2" aria-labelledby="sec-4">
                 <h2 id="sec-4" class="h4 mb-0">4. Minh bạch Cookie, Lưu trữ cục bộ (`localStorage`) &amp; Tài nguyên bên thứ ba</h2>
                 <ul class="d-flex flex-column gap-2 text-body-secondary mb-0" style="padding-left: 1.25rem; list-style: disc;">
-                  <li><strong>Lưu trữ thiết yếu trên trình duyệt:</strong> Các khóa tiền tố <code>thp_*</code> trong <code>localStorage</code> / <code>sessionStorage</code> chỉ dùng để duy trì phiên mô phỏng, tiến độ học và cài đặt giao diện trên chính thiết bị của bạn.</li>
+                  <li><strong>Lưu trữ thiết yếu trên trình duyệt:</strong> Các khóa tiền tố <code>thp_*</code> trong <code>localStorage</code> / <code>sessionStorage</code> dùng để duy trì phiên mô phỏng, tiến độ học và cài đặt giao diện trên thiết bị của bạn. Nếu đồng bộ đám mây đang bật, các dữ liệu này (trừ cài đặt giao diện) còn được gửi tới dịch vụ <code>mockapi.io</code> — xem mục 7.</li>
                   <li><strong>Không có Cookie quảng cáo/theo dõi:</strong> Hệ thống không ghi <code>document.cookie</code> và không tích hợp mã đo lường hành vi hay quảng cáo của bên thứ ba.</li>
                   <li><strong>Phông chữ trực tuyến (Google Fonts):</strong> Trang web tải phông chữ mã nguồn mở <code>Roboto</code> và <code>Roboto Mono</code> (giấy phép SIL OFL 1.1) từ <code>fonts.googleapis.com</code> / <code>fonts.gstatic.com</code>, có thể gửi địa chỉ IP yêu cầu tệp phông tới hạ tầng Google Fonts.</li>
                 </ul>
@@ -109,7 +109,7 @@
 
               <section class="d-flex flex-column gap-2" aria-labelledby="sec-7">
                 <h2 id="sec-7" class="h4 mb-0">7. Thời gian lưu trữ &amp; Xóa dữ liệu</h2>
-                <p class="text-body-secondary mb-0">Trên phiên bản web tĩnh hiện tại, dữ liệu chỉ tồn tại trên trình duyệt cho tới khi bạn bấm xóa trong <a class="prose-link" href="settings.html">Cài đặt trải nghiệm</a> hoặc xóa bộ nhớ trang web của trình duyệt. Khi vận hành trên máy chủ học phần, dữ liệu học tập được lưu theo thời hạn đào tạo của học phần CSE122 và được xóa hoặc ẩn danh hóa khi hết mục đích lưu trữ.</p>
+                <p class="text-body-secondary mb-0">Trên phiên bản web tĩnh hiện tại, dữ liệu tồn tại trên trình duyệt cho tới khi bạn bấm xóa trong <a class="prose-link" href="settings.html">Cài đặt trải nghiệm</a> hoặc xóa bộ nhớ trang web của trình duyệt. Khi đồng bộ đám mây được bật, một bản sao dữ liệu học tập (gồm cả tài khoản) còn được lưu trên dịch vụ <code>mockapi.io</code> và chỉ biến mất khi bản ghi tương ứng bị xóa hoặc ghi đè trên dịch vụ đó. Khi vận hành trên máy chủ học phần, dữ liệu học tập được lưu theo thời hạn đào tạo của học phần CSE122 và được xóa hoặc ẩn danh hóa khi hết mục đích lưu trữ.</p>
               </section>
 
               <section class="d-flex flex-column gap-2" aria-labelledby="sec-8">

@@ -327,11 +327,12 @@ html[data-font="large"] .bs { font-size: 18px; line-height: 28px; }
 
 /* responsive.css đổi .table thành thẻ ở màn hẹp; trong .bs bảng giữ nguyên bảng
    và cuộn ngang qua .table-responsive → khôi phục đúng các thuộc tính Bootstrap
-   không khai báo (chỉ cần ở cùng breakpoint với luật cũ). */
+   không khai báo (chỉ cần ở cùng breakpoint với luật cũ).
+   Ngoại lệ: .table--cards giữ mẫu thẻ (yêu cầu bảo vệ "đổi table thành card"). */
 @media (max-width: 640px) {
-  .bs .table thead { display: table-header-group; }
-  .bs .table tbody { display: table-row-group; width: auto; }
-  .bs .table tbody tr {
+  .bs .table:not(.table--cards) thead { display: table-header-group; }
+  .bs .table:not(.table--cards) tbody { display: table-row-group; width: auto; }
+  .bs .table:not(.table--cards) tbody tr {
     display: table-row;
     width: auto;
     margin-bottom: 0;
@@ -339,11 +340,61 @@ html[data-font="large"] .bs { font-size: 18px; line-height: 28px; }
     border: 0;
     border-radius: 0;
   }
-  .bs .table td {
+  .bs .table:not(.table--cards) td {
     display: table-cell;
     text-align: inherit;
     word-break: normal;
     overflow-wrap: normal;
+  }
+
+  /* Bảng kiểu thẻ: ghi đè padding/border/nền Bootstrap đặt trên hàng và ô
+     (độ ưu tiên cao hơn .bs .table > :not(caption) > * > *). */
+  .bs .table.table--cards > thead { display: none; }
+  .bs .table.table--cards > tbody {
+    display: block;
+    width: 100%;
+    border-top-width: 0;
+  }
+  .bs .table.table--cards > tbody > tr {
+    display: block;
+    width: 100%;
+    margin-bottom: var(--sp-3);
+    padding: var(--sp-3);
+    background: var(--c-panel);
+    border: 1px solid var(--c-border);
+    border-radius: var(--r-control);
+    box-shadow: none;
+  }
+  .bs .table.table--cards > tbody > tr:last-child { margin-bottom: 0; }
+  .bs .table.table--cards > tbody > tr:hover { background: var(--c-panel); }
+  .bs .table.table--cards > tbody > tr > td {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 4px var(--sp-3);
+    padding: var(--sp-2) 0;
+    border: 0;
+    background-color: transparent;
+    box-shadow: none;
+    text-align: right;
+    vertical-align: top;
+    min-width: 0;
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+  .bs .table.table--cards > tbody > tr > td[data-label]::before {
+    content: attr(data-label);
+    flex: 0 1 46%;
+    max-width: 46%;
+    font-size: var(--fs-2xs);
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--c-text-muted);
+    text-align: left;
+    white-space: normal;
   }
 }
 

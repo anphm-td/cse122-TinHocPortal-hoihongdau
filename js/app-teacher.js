@@ -1000,6 +1000,7 @@
         subs[idx].gradedAt = S.nowDateTime();
         subs[idx].grader = graderName;
         S.save("submissions", subs);
+        if (A && typeof A.refreshStudentMetrics === "function") A.refreshStudentMetrics(subs[idx].studentId);
         S.pushNotification("Yêu cầu sửa bài " + subs[idx].practiceId, "GV " + graderName + ": “" + feedback + "”", "student-submission-result.html#state-rejected");
         S.pushActivity(graderName + " yêu cầu " + subs[idx].studentName + " sửa bài " + subs[idx].practiceId);
         renderQueue();
@@ -1020,10 +1021,9 @@
       subs[idx].grader = graderName;
       S.save("submissions", subs);
 
-      // Cập nhật trạng thái theo dõi sinh viên trong THPAuth
-      if (A && subs[idx].studentId) {
-        A.updateAccount(subs[idx].studentId, {
-          gpa: subs[idx].score,
+      // Điểm trung bình / tiến độ (tính từ các bài đã chấm) + trạng thái theo dõi trong THPAuth
+      if (A && typeof A.refreshStudentMetrics === "function") {
+        A.refreshStudentMetrics(subs[idx].studentId, {
           tracking: subs[idx].practiceId + " • Đã chấm " + subs[idx].score + "/10",
           trackingType: subs[idx].score < 6 ? "support" : "done"
         });
