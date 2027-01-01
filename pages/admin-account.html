@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tài khoản quản trị viên • TinHocPortal</title>
+  <title>Trợ giúp • TinHocPortal</title>
   <link rel="icon" href="../assets/brand/favicons/favicon.ico" sizes="any">
   <link rel="icon" href="../assets/brand/favicons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/brand/favicons/apple-touch-icon.png">
@@ -27,135 +27,197 @@
 </head>
 <body data-role="admin">
   <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
-<!-- SHELL:admin — sửa qua design/snippet-shells.html -->
-<div class="app-shell">
-  <aside class="sidebar">
-  </aside>
+  <!-- SHELL:admin — sửa qua design/snippet-shells.html -->
+  <div class="app-shell">
+    <aside class="sidebar">
+      <nav class="sidebar__nav" aria-label="Điều hướng quản trị">
+        <a class="nav-item" href="admin-dashboard.html"><span class="nav-item__dot"></span><span class="nav-item__label">Tổng quan</span></a>
+        <a class="nav-item" href="admin-user-management.html"><span class="nav-item__dot"></span><span class="nav-item__label">Tài khoản</span></a>
+        <a class="nav-item" href="admin-curriculum-config.html"><span class="nav-item__dot"></span><span class="nav-item__label">Chương trình</span></a>
+      </nav>
+    </aside>
 
-  <div class="main-area">
-    <header class="topbar">
-      <div class="topbar__brand">
-        <a class="logo logo--sm" href="../index.html">
-          <img class="logo__img logo__img--dark" src="../assets/brand/logos/logo-horizontal-dark-mode-sm.png" alt="TinHocPortal" height="36">
-          <img class="logo__img logo__img--light" src="../assets/brand/logos/logo-horizontal-light-mode-sm.png" alt="TinHocPortal" height="36">
-        </a>
-      </div>
-      <div class="topbar__context">
-        <span class="topbar__course">CSE122 • Tin học đại cương</span>
-        <span class="topbar__rail-sep" aria-hidden="true"></span>
-        <span class="mono">CHƯƠNG TRÌNH CSE122</span>
-        <span><b class="mono-sky">5 chương</b> • 31 bài học</span>
-        <span class="topbar__rail-sep" aria-hidden="true"></span>
-        <span class="row" style="gap: var(--sp-2);">
-          <span class="stat-dot stat-dot--teal" aria-hidden="true"></span>
-          <span class="topbar__course">Đang vận hành</span>
-        </span>
-      </div>
-      <div class="topbar__account">
-        <a class="topbar__user" href="#account-menu" aria-haspopup="true">
-          <span class="avatar">A</span>
-          <span class="topbar__name">Phạm Hoàng An</span>
-          <span class="topbar__chevron" aria-hidden="true">▼</span>
-        </a>
-      </div>
-    </header>
-
-    <main id="main" class="page-content bs" tabindex="-1">
-      <!-- Tài khoản • Quản trị viên (4090:1223) -->
-      <div class="page-default d-flex flex-column gap-4">
-        <div>
-          <h1 class="h2 mb-1">Tài khoản cá nhân</h1>
-          <p class="text-body-secondary small mb-0">Quản lý hồ sơ, tùy chọn và cập nhật của bạn.</p>
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar__brand">
+          <a class="logo logo--sm" href="../index.html">
+            <img class="logo__img logo__img--dark" src="../assets/brand/logos/logo-horizontal-dark-mode-sm.png" alt="TinHocPortal" height="36">
+            <img class="logo__img logo__img--light" src="../assets/brand/logos/logo-horizontal-light-mode-sm.png" alt="TinHocPortal" height="36">
+          </a>
         </div>
+        <div class="topbar__context">
+          <span class="topbar__course">CSE122 • Tin học đại cương</span>
+        </div>
+        <div class="topbar__account">
+          <a class="topbar__user" href="#account-menu" aria-haspopup="true">
+            <span class="avatar">A</span>
+            <span class="topbar__name">Phạm Hoàng An</span>
+            <span class="topbar__chevron" aria-hidden="true">▼</span>
+          </a>
+        </div>
+      </header>
 
-        <nav class="row g-2" aria-label="Các mục tài khoản">
-          <div class="col-6 col-md-3"><a class="btn btn-secondary w-100" href="profile.html">Hồ sơ cá nhân</a></div>
-          <div class="col-6 col-md-3"><a class="btn btn-secondary w-100" href="settings.html">Cài đặt trải nghiệm</a></div>
-          <div class="col-6 col-md-3"><a class="btn btn-secondary w-100" href="notifications.html">Thông báo (3)</a></div>
-          <div class="col-6 col-md-3"><a class="btn btn-outline-primary w-100" href="admin-account.html" aria-current="page">Trợ giúp</a></div>
-        </nav>
-
-        <div class="card">
-          <form class="card-body hub-card d-flex flex-column gap-3" action="#toast-hub-saved" method="get" aria-labelledby="admin-info-heading" style="border:0; background:transparent;">
-            <h2 id="admin-info-heading" class="h4 mb-0">Thông tin quản trị viên</h2>
-
-            <div class="row g-3">
-              <div class="col-12 col-md-6">
-                <label class="form-label" for="adm-fullname">Họ và tên</label>
-                <input class="form-control" type="text" id="adm-fullname" name="fullName" value="Phạm Hoàng An" autocomplete="name" required>
-              </div>
-              <div class="col-12 col-md-6">
-                <label class="form-label" for="adm-role">Vai trò tài khoản</label>
-                <input class="form-control" type="text" id="adm-role" name="role" value="Quản trị viên" readonly>
-              </div>
-            </div>
-
-            <div class="hub-meta text-body-secondary small">
-              <p class="mb-1">Quản trị viên • TinHocPortal</p>
-              <p class="mb-0">Thông tin tài khoản được quản lý theo phân quyền hệ thống.</p>
-            </div>
-
+      <main id="main" class="page-content bs" tabindex="-1">
+        <div class="d-flex flex-column gap-4">
+          <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
             <div>
-              <button class="btn btn-primary" type="submit">Lưu thông tin</button>
+              <p class="page-head__eyebrow mb-2">Trợ giúp</p>
+              <h1 class="h2 mb-1">Hướng dẫn sử dụng trang quản trị</h1>
+              <p class="text-body-secondary small mb-0">Các thao tác thường dùng và quy tắc hệ thống dành cho quản trị viên.</p>
             </div>
-          </form>
-        </div>
+            <a class="btn btn-secondary" href="admin-dashboard.html">Về Tổng quan</a>
+          </div>
 
+          <nav class="card" aria-label="Mục lục">
+            <div class="card-body d-flex flex-wrap gap-2 py-3">
+              <a class="btn btn-secondary btn-sm" href="#help-pages">1. Ba trang quản trị</a>
+              <a class="btn btn-secondary btn-sm" href="#help-accounts">2. Tài khoản</a>
+              <a class="btn btn-secondary btn-sm" href="#help-classes">3. Lớp học &amp; giảng viên</a>
+              <a class="btn btn-secondary btn-sm" href="#help-backup">4. Sao lưu &amp; khôi phục</a>
+              <a class="btn btn-secondary btn-sm" href="#help-sync">5. Đồng bộ đám mây</a>
+              <a class="btn btn-secondary btn-sm" href="#help-faq">6. Câu hỏi thường gặp</a>
+              <a class="btn btn-secondary btn-sm" href="#help-contact">7. Liên hệ</a>
+            </div>
+          </nav>
+
+          <section id="help-pages" class="card" aria-labelledby="help-pages-title" style="scroll-margin-top: 16px;">
+            <div class="card-body d-flex flex-column gap-3">
+              <h2 id="help-pages-title" class="h4 mb-0">1. Ba trang quản trị</h2>
+              <ul class="d-flex flex-column gap-2 text-body-secondary mb-0" style="padding-left: 1.25rem; list-style: disc;">
+                <li><strong>Tổng quan</strong> — số liệu tài khoản, chương, bài thực hành và góp ý; nhật ký hoạt động; so sánh tiến độ và điểm giữa các lớp; phát thông báo; xử lý góp ý; sao lưu và khôi phục dữ liệu.</li>
+                <li><strong>Tài khoản</strong> — thêm, sửa, phân vai trò, khóa/mở, đặt lại mật khẩu, nhập/xuất danh sách CSV và xóa tài khoản.</li>
+                <li><strong>Chương trình</strong> — lớp học và giảng viên phụ trách; cùng thứ tự, trạng thái các chương và danh mục phần mềm (hai mục này hiện chưa ảnh hưởng tới bài học của sinh viên).</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="help-accounts" class="card" aria-labelledby="help-accounts-title" style="scroll-margin-top: 16px;">
+            <div class="card-body d-flex flex-column gap-3">
+              <h2 id="help-accounts-title" class="h4 mb-0">2. Tài khoản</h2>
+              <ul class="d-flex flex-column gap-2 text-body-secondary mb-0" style="padding-left: 1.25rem; list-style: disc;">
+                <li><strong>Thêm:</strong> bấm <em>+ Thêm tài khoản</em>. Để trống mã số, hệ thống tự sinh. Để trống mật khẩu, tài khoản dùng mật khẩu mặc định <code>12345678</code> và người dùng phải đổi mật khẩu ở lần đăng nhập đầu tiên.</li>
+                <li><strong>Sửa:</strong> bấm <em>Chức năng</em> trên dòng cần sửa rồi chọn <em>Sửa thông tin</em>. Thay đổi được ghi vào nhật ký và thông báo tới người dùng.</li>
+                <li><strong>Vai trò:</strong> Sinh viên, Giảng viên hoặc Quản trị viên. Sinh viên có thêm lớp học phần; giảng viên và quản trị viên có đơn vị.</li>
+                <li><strong>Khóa / mở:</strong> <em>Vô hiệu hóa</em> để tạm ngừng đăng nhập; <em>Kích hoạt</em> để mở lại. Có thể chọn nhiều dòng rồi dùng thanh thao tác hàng loạt.</li>
+                <li><strong>Đặt lại mật khẩu:</strong> mật khẩu về <code>12345678</code>. Người dùng được chuyển tới trang hồ sơ và phải đổi mật khẩu trước khi làm việc khác.</li>
+                <li><strong>Nhập CSV:</strong> cột theo thứ tự <code>MaSo,HoTen,Email,VaiTro,LopDonVi,DienThoai,TrangThai</code> (dòng đầu có thể là tên cột). Dòng trùng email, trùng mã hoặc thiếu họ tên/email bị bỏ qua và được báo lại lý do.</li>
+                <li><strong>Xuất CSV:</strong> tải danh sách tài khoản; GPA và tiến độ lấy từ các bài nộp đã chấm, để trống nếu chưa có bài chấm.</li>
+                <li><strong>Xóa:</strong> xóa vĩnh viễn tài khoản cùng bài nộp và thông báo riêng của người đó; không hoàn tác được.</li>
+              </ul>
+              <div class="alert alert-warning mb-0" role="note">
+                <p class="alert__title">Quy tắc hệ thống luôn áp dụng</p>
+                <p class="alert__desc">Không thể tự đổi vai trò, tự khóa hoặc tự xóa tài khoản đang đăng nhập. Hệ thống luôn giữ lại ít nhất một quản trị viên đang hoạt động. Tài khoản dùng thử <code>fullaccess@example.com</code> là tài khoản có sẵn nên không xóa được (có thể vô hiệu hóa tạm thời).</p>
+              </div>
+            </div>
+          </section>
+
+          <section id="help-classes" class="card" aria-labelledby="help-classes-title" style="scroll-margin-top: 16px;">
+            <div class="card-body d-flex flex-column gap-3">
+              <h2 id="help-classes-title" class="h4 mb-0">3. Lớp học &amp; giảng viên</h2>
+              <p class="text-body-secondary mb-0">Vào <a class="prose-link" href="admin-curriculum-config.html#class-assign-section">Chương trình</a>, mục lớp học ở cuối trang.</p>
+              <ul class="d-flex flex-column gap-2 text-body-secondary mb-0" style="padding-left: 1.25rem; list-style: disc;">
+                <li><strong>Tạo lớp:</strong> nhập mã lớp và tên lớp; có thể chọn luôn giảng viên phụ trách. Lịch, phòng và học kỳ là tùy chọn.</li>
+                <li><strong>Đổi giảng viên phụ trách:</strong> chọn tên khác ngay trong bảng lớp.</li>
+                <li><strong>Lưu trữ</strong> để đánh dấu lớp đã kết thúc (lọc được trong <em>Lớp của tôi</em> của giảng viên), <strong>Mở lại</strong> để khôi phục. <strong>Xóa</strong> sẽ xóa lớp và chuyển sinh viên của lớp về <em>Chưa phân lớp</em>.</li>
+                <li>Danh sách sinh viên của lớp do giảng viên phụ trách quản lý ở trang <em>Lớp của tôi</em>.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="help-backup" class="card" aria-labelledby="help-backup-title" style="scroll-margin-top: 16px;">
+            <div class="card-body d-flex flex-column gap-3">
+              <h2 id="help-backup-title" class="h4 mb-0">4. Sao lưu &amp; khôi phục</h2>
+              <p class="text-body-secondary mb-0">Ba nút này nằm ở <a class="prose-link" href="admin-dashboard.html">Tổng quan</a>, thẻ <em>Sao lưu &amp; khôi phục</em>.</p>
+              <ul class="d-flex flex-column gap-2 text-body-secondary mb-0" style="padding-left: 1.25rem; list-style: disc;">
+                <li><strong>Sao lưu dữ liệu (JSON):</strong> tải một tệp gồm tài khoản (kèm mật khẩu dạng văn bản thuần), bài nộp, điểm, bài trắc nghiệm, góp ý, thông báo và nhật ký. Tệp này nhạy cảm — lưu ở nơi an toàn và không chia sẻ.</li>
+                <li><strong>Khôi phục từ tệp (JSON):</strong> ghi đè dữ liệu hiện tại sau khi xác nhận. Tài khoản thiếu thông tin hoặc trùng email bị bỏ qua; tài khoản quản trị đang đăng nhập luôn được giữ lại.</li>
+                <li><strong>Khôi phục dữ liệu mẫu:</strong> đưa chương, phần mềm, lớp học, phân công và góp ý về mặc định. Danh sách tài khoản không bị đổi.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="help-sync" class="card" aria-labelledby="help-sync-title" style="scroll-margin-top: 16px;">
+            <div class="card-body d-flex flex-column gap-3">
+              <h2 id="help-sync-title" class="h4 mb-0">5. Đồng bộ đám mây</h2>
+              <ul class="d-flex flex-column gap-2 text-body-secondary mb-0" style="padding-left: 1.25rem; list-style: disc;">
+                <li><strong>Mặc định tắt:</strong> mọi dữ liệu chỉ nằm trên trình duyệt của bạn.</li>
+                <li><strong>Bật:</strong> vào <a class="prose-link" href="settings.html">Cài đặt trải nghiệm</a> → <em>Kết nối Mock API</em>, dán Base URL rồi bấm <em>Lưu &amp; Kiểm tra kết nối</em>. Sau đó dùng <em>Đồng bộ từ Cloud</em> hoặc <em>Đẩy dữ liệu mẫu</em>.</li>
+                <li>Khi bật, tài khoản (kèm mật khẩu) và dữ liệu học tập được gửi tới dịch vụ đó. Bấm <em>Ngắt kết nối</em> để quay về chế độ cục bộ.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="help-faq" class="card" aria-labelledby="help-faq-title" style="scroll-margin-top: 16px;">
+            <div class="card-body d-flex flex-column gap-3">
+              <h2 id="help-faq-title" class="h4 mb-0">6. Câu hỏi thường gặp</h2>
+              <div class="d-flex flex-column gap-3">
+                <div>
+                  <p class="fw-semibold mb-1">Người dùng quên mật khẩu thì làm gì?</p>
+                  <p class="text-body-secondary small mb-0">Vào <em>Tài khoản</em> → <em>Chức năng</em> → <em>Đặt lại mật khẩu</em>. Họ nhận mật khẩu mặc định <code>12345678</code> và phải đổi ngay ở lần đăng nhập đầu tiên.</p>
+                </div>
+                <div>
+                  <p class="fw-semibold mb-1">Vì sao dòng của tôi không có nút Vô hiệu hóa và Xóa?</p>
+                  <p class="text-body-secondary small mb-0">Tài khoản đang đăng nhập không thể tự khóa hoặc tự xóa. Hãy dùng một tài khoản quản trị khác nếu cần.</p>
+                </div>
+                <div>
+                  <p class="fw-semibold mb-1">Sinh viên nói không thấy bài của một chương?</p>
+                  <p class="text-body-secondary small mb-0">Các chương mở lần lượt theo tiến độ: sinh viên phải đạt kiểm tra cuối chương trước (từ 70%) hoặc làm bài miễn trừ 3 phút. Trạng thái <em>Bản nháp</em> trong trang <em>Chương trình</em> hiện chưa ảnh hưởng tới bài học của sinh viên.</p>
+                </div>
+                <div>
+                  <p class="fw-semibold mb-1">Biểu đồ lớp hiện GPA là “—”?</p>
+                  <p class="text-body-secondary small mb-0">Lớp chưa có bài nộp nào được chấm. GPA và tiến độ trên biểu đồ tính từ bài nộp đã chấm.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="help-contact" class="card" aria-labelledby="help-contact-title" style="scroll-margin-top: 16px;">
+            <div class="card-body d-flex flex-column gap-3">
+              <h2 id="help-contact-title" class="h4 mb-0">7. Liên hệ</h2>
+              <p class="text-body-secondary mb-0">Gửi câu hỏi hoặc báo lỗi qua trang <a class="prose-link" href="visitor-topic-feedback.html">Góp ý &amp; Liên hệ</a>. Các phản hồi hiện ở <em>Tổng quan</em> → <em>Góp ý &amp; phản hồi từ người dùng</em>.</p>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Menu tài khoản (quản trị) -->
+  <div id="account-menu" class="overlay overlay--menu">
+    <a class="overlay__backdrop" href="#" aria-label="Đóng menu tài khoản"></a>
+    <div class="account-menu" role="dialog" aria-label="Menu tài khoản Phạm Hoàng An">
+      <div class="account-menu__head">
         <div>
-          <a class="btn btn-secondary" href="admin-dashboard.html">Quay lại làm việc</a>
+          <p class="account-menu__name">Phạm Hoàng An</p>
+          <p class="account-menu__meta">Quản trị viên • Toàn hệ thống</p>
+          <p class="account-menu__meta">hoangan@example.com</p>
         </div>
+        <a class="account-menu__close" href="#" aria-label="Đóng menu tài khoản">×</a>
       </div>
-    </main>
+      <div class="account-menu__sep" role="separator"></div>
+      <a class="account-menu__item" href="profile.html">Hồ sơ cá nhân</a>
+      <a class="account-menu__item" href="settings.html">Cài đặt trải nghiệm</a>
+      <a class="account-menu__item" href="notifications.html">Thông báo</a>
+      <a class="account-menu__item" href="admin-account.html" aria-current="page">Trợ giúp</a>
+      <div class="account-menu__sep" role="separator"></div>
+      <a class="account-menu__item account-menu__item--danger" href="#logout-confirm">Đăng xuất</a>
+    </div>
   </div>
-</div>
 
-<!-- Menu tài khoản (quản trị) -->
-<div id="account-menu" class="overlay overlay--menu">
-  <a class="overlay__backdrop" href="#" aria-label="Đóng menu tài khoản"></a>
-  <div class="account-menu" role="dialog" aria-label="Menu tài khoản Phạm Hoàng An">
-    <div class="account-menu__head">
-      <div>
-        <p class="account-menu__name">Phạm Hoàng An</p>
-        <p class="account-menu__meta">Quản trị viên • Toàn hệ thống</p>
-        <p class="account-menu__meta">hoangan@example.com</p>
+  <!-- Xác nhận đăng xuất (quản trị) -->
+  <div id="logout-confirm" class="overlay">
+    <a class="overlay__backdrop" href="#" aria-label="Đóng hộp thoại"></a>
+    <div class="modal modal--logout" role="dialog" aria-modal="true" aria-labelledby="logout-title-a">
+      <div class="modal__head">
+        <h2 id="logout-title-a" class="modal__title">Đăng xuất khỏi tài khoản?</h2>
+        <p class="modal__name">Phạm Hoàng An • Quản trị viên</p>
+        <p class="modal__text">Các thay đổi chưa lưu sẽ bị hủy.</p>
       </div>
-      <a class="account-menu__close" href="#" aria-label="Đóng menu tài khoản">×</a>
-    </div>
-    <div class="account-menu__sep" role="separator"></div>
-    <a class="account-menu__item" href="profile.html">Hồ sơ cá nhân</a>
-    <a class="account-menu__item" href="settings.html">Cài đặt trải nghiệm</a>
-    <a class="account-menu__item" href="notifications.html">Thông báo (3)</a>
-    <a class="account-menu__item" href="admin-account.html">Trợ giúp</a>
-    <div class="account-menu__sep" role="separator"></div>
-    <a class="account-menu__item account-menu__item--danger" href="#logout-confirm">Đăng xuất</a>
-  </div>
-</div>
-
-<!-- Xác nhận đăng xuất (quản trị) -->
-<div id="logout-confirm" class="overlay">
-  <a class="overlay__backdrop" href="#" aria-label="Đóng hộp thoại"></a>
-  <div class="modal modal--logout" role="dialog" aria-modal="true" aria-labelledby="logout-title-a">
-    <div class="modal__head">
-      <h2 id="logout-title-a" class="modal__title">Đăng xuất khỏi tài khoản?</h2>
-      <p class="modal__name">Phạm Hoàng An • Quản trị viên</p>
-      <p class="modal__text">Các thay đổi chưa lưu sẽ bị hủy.</p>
-    </div>
-    <div class="modal__actions modal__actions--column">
-      <a class="btn btn--primary w-full" href="login.html">Đăng xuất</a>
-      <a class="btn btn--secondary w-full" href="#">Ở lại</a>
+      <div class="modal__actions modal__actions--column">
+        <a class="btn btn--primary w-full" href="login.html">Đăng xuất</a>
+        <a class="btn btn--secondary w-full" href="#">Ở lại</a>
+      </div>
     </div>
   </div>
-</div>
-
-<!-- Thông báo lưu (trạng thái :target) -->
-<div id="toast-hub-saved" class="toast alert alert--success" role="status" aria-live="polite" aria-atomic="true">
-  <div class="row" style="justify-content: space-between; width: 100%;">
-    <div>
-      <p class="alert__title">Đã lưu thông tin quản trị viên</p>
-      <p class="alert__desc">Thông tin tài khoản đã được cập nhật.</p>
-    </div>
-    <a class="toast__close" href="#" aria-label="Đóng thông báo">×</a>
-  </div>
-</div>
 </body>
 </html>

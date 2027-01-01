@@ -45,8 +45,8 @@
     {
       id: "sv-full", code: "CSE12299", name: "Nguyễn Toàn Khóa", email: "fullaccess@example.com",
       password: "12345678", role: "student", unit: "CSE122.01", phone: "0900 999 888",
-      status: "active", fullAccess: true, gpa: 9.5, progress: 100, completedLessons: 31,
-      tracking: "Mở toàn bộ 5 chương (31 bài)", trackingType: "done", actionLabel: "Xem bài nộp", actionHref: "teacher-grading.html"
+      status: "active", fullAccess: true, gpa: 9.5, progress: 100, completedLessons: 38,
+      tracking: "Mở toàn bộ 5 chương (38 bài)", trackingType: "done", actionLabel: "Xem bài nộp", actionHref: "teacher-grading.html"
     },
     {
       id: "sv-02", code: "CSE12202", name: "Lê Gia Bảo", email: "bao.le@example.com",
@@ -1269,6 +1269,7 @@
     var unitInput = document.getElementById("account-unit");
     var classSelect = document.getElementById("account-class-select");
     var unitLabel = document.getElementById("account-unit-label");
+    var codeLabel = document.getElementById("account-code-label");
     var statusInput = document.getElementById("account-status");
     var submitBtn = document.getElementById("account-submit-btn");
     var formError = document.getElementById("admin-form-error");
@@ -1276,8 +1277,8 @@
     var pwField = document.getElementById("account-password-field");
     var pwInput = document.getElementById("account-password");
 
-    var EDIT_DESC = "Cập nhật thông tin, vai trò hoặc trạng thái hoạt động của tài khoản đã chọn.";
-    var CREATE_DESC = "Nhập thông tin cơ bản để tạo tài khoản mới. Bỏ trống mật khẩu để dùng mật khẩu mặc định 12345678 (người dùng sẽ phải đổi mật khẩu ở lần đăng nhập đầu tiên).";
+    var EDIT_DESC = "Sửa thông tin, vai trò hoặc trạng thái. Thay đổi được ghi vào nhật ký và thông báo tới người dùng.";
+    var CREATE_DESC = "Nhập thông tin cho tài khoản mới.";
 
     function populateStudentClassSelect(selectedCode) {
       if (!classSelect) return;
@@ -1306,6 +1307,9 @@
       if (unitLabel) {
         unitLabel.textContent = isStudent ? "Lớp học" : "Đơn vị";
         unitLabel.setAttribute("for", isStudent ? "account-class-select" : "account-unit");
+      }
+      if (codeLabel) {
+        codeLabel.textContent = isStudent ? "Mã sinh viên (MSSV)" : role === "teacher" ? "Mã giảng viên" : "Mã quản trị viên";
       }
       if (isStudent) {
         populateStudentClassSelect(currentUnit || "");
@@ -1403,7 +1407,7 @@
         if (!totalItems) {
           pageSummaryEl.textContent = "0 tài khoản";
         } else {
-          pageSummaryEl.textContent = "Hiển thị " + (startIdx + 1) + "–" + Math.min(startIdx + pageSlice.length, totalItems) + " trên " + totalItems + " tài khoản";
+          pageSummaryEl.textContent = (startIdx + 1) + "–" + Math.min(startIdx + pageSlice.length, totalItems) + " trên " + totalItems + " tài khoản";
         }
       }
 
@@ -1488,11 +1492,11 @@
             '</div></td>' +
             '<td data-label="Mã số"><span class="mono" style="font-size:12.5px;color:var(--c-text-secondary,#64748b);">' + escapeHtml(u.code || "—") + '</span></td>' +
             '<td data-label="Vai trò">' + roleBadgeHtml(u.role) + '</td>' +
-            '<td data-label="Lớp/Đơn vị">' + unitHtml + '</td>' +
+            '<td data-label="Lớp / Đơn vị">' + unitHtml + '</td>' +
             '<td data-label="Trạng thái">' + statusHtml + '</td>' +
             '<td data-label="Thao tác" style="text-align:right;">' +
               '<div class="thp-row-menu" data-row-menu>' +
-                '<button type="button" class="thp-row-menu__trigger" data-row-menu-trigger aria-haspopup="menu" aria-expanded="false" aria-controls="' + rowMenuId + '">Chức năng ▾</button>' +
+                '<button type="button" class="thp-row-menu__trigger" data-row-menu-trigger aria-haspopup="menu" aria-expanded="false" aria-controls="' + rowMenuId + '" aria-label="Chức năng cho ' + escapeHtml(u.name) + '">Chức năng ▾</button>' +
                 '<div class="thp-row-menu__dropdown" role="menu" id="' + rowMenuId + '" data-row-menu-dropdown hidden>' +
                   '<button type="button" role="menuitem" class="thp-row-menu__item" data-edit-user="' + escapeHtml(u.id) + '">Sửa thông tin</button>' +
                   '<button type="button" role="menuitem" class="thp-row-menu__item"' + (isSelf ? ' disabled aria-disabled="true" title="Không thể tự vô hiệu hóa tài khoản đang đăng nhập"' : "") + ' data-toggle-user="' + escapeHtml(u.id) + '">' + toggleText + '</button>' +
@@ -2197,8 +2201,14 @@
       });
     }
 
+    // Liên kết "Thêm tài khoản" từ Tổng quan (#account-editor) → mở hộp thoại tạo mới
+    // (resetForm() ở dưới sẽ xoá hash nên phải đọc trước)
+    var openCreateOnArrival = window.location.hash === "#account-editor";
+
     resetForm();
     render();
+
+    if (openCreateOnArrival && addUserBtn) addUserBtn.click();
   }
 
   /* ---------- Tiếp cận bàn phím (Esc + Focus Trap) cho #account-menu & #logout-confirm ---------- */

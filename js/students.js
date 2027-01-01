@@ -502,7 +502,7 @@
           '<div class="student-detail-box"><span class="student-detail-box__label">Email</span><strong>' + esc(s.email) + "</strong></div>" +
           '<div class="student-detail-box"><span class="student-detail-box__label">Số điện thoại</span><strong>' + esc(s.phone || "Chưa cập nhật") + "</strong></div>" +
           '<div class="student-detail-box"><span class="student-detail-box__label">Điểm trung bình</span><strong class="mono">' + gpaStr + "</strong></div>" +
-          '<div class="student-detail-box"><span class="student-detail-box__label">Tiến độ bài giảng</span><strong class="mono">' + lessons + "/31 bài (" + pct + "%)</strong></div>" +
+          '<div class="student-detail-box"><span class="student-detail-box__label">Tiến độ bài giảng</span><strong class="mono">' + lessons + "/38 bài (" + pct + "%)</strong></div>" +
         "</div>" +
         '<div class="alert alert--info" role="note">' +
           '<p class="alert__title">Ghi nhận học tập gần nhất</p>' +

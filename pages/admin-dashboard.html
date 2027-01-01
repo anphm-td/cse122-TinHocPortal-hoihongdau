@@ -47,14 +47,6 @@
       </div>
       <div class="topbar__context">
         <span class="topbar__course">CSE122 • Tin học đại cương</span>
-        <span class="topbar__rail-sep" aria-hidden="true"></span>
-        <span class="mono">CHƯƠNG TRÌNH CSE122</span>
-        <span><b class="mono-sky">5 chương</b> • 31 bài học</span>
-        <span class="topbar__rail-sep" aria-hidden="true"></span>
-        <span class="row" style="gap: var(--sp-2);">
-          <span class="stat-dot stat-dot--teal" aria-hidden="true"></span>
-          <span class="topbar__course">Đang vận hành</span>
-        </span>
       </div>
       <div class="topbar__account">
         <a class="topbar__user" href="#account-menu" aria-haspopup="true">
@@ -72,7 +64,7 @@
           <div>
             <p class="page-head__eyebrow mb-2">Quản trị hệ thống</p>
             <h1 class="h2 mb-1">Tổng quan TinHocPortal</h1>
-            <p class="text-body-secondary small mb-0">Theo dõi tài khoản, học liệu và hoạt động gần đây.</p>
+            <p class="text-body-secondary small mb-0">Theo dõi tài khoản, hoạt động học tập và phản hồi trên hệ thống.</p>
           </div>
           <div class="d-flex flex-wrap align-items-center gap-2">
             <a class="btn btn-secondary" href="admin-curriculum-config.html#class-assign-section">Thêm lớp học</a>
@@ -92,7 +84,7 @@
             <div class="stat-card stat-card--panel h-100">
               <span class="stat-card__label-row">Chương học <span class="stat-dot stat-dot--teal" aria-hidden="true"></span></span>
               <p class="stat-card__value">05</p>
-              <p class="stat-card__meta">5 chương chuẩn đề cương CSE122</p>
+              <p class="stat-card__meta">Đang tải số liệu...</p>
             </div>
           </div>
           <div class="col-12 col-sm-6 col-xl-3">
@@ -104,7 +96,7 @@
           </div>
           <div class="col-12 col-sm-6 col-xl-3">
             <div class="stat-card stat-card--panel h-100">
-              <span class="stat-card__label-row">Góp ý &amp; lớp học <span class="stat-dot stat-dot--success" aria-hidden="true"></span></span>
+              <span class="stat-card__label-row">Góp ý <span class="stat-dot stat-dot--success" aria-hidden="true"></span></span>
               <p class="stat-card__value">03</p>
               <p class="stat-card__meta">Đang tải số liệu...</p>
             </div>
@@ -144,19 +136,14 @@
           <div class="col-12 col-lg-4">
             <section class="card h-100" aria-labelledby="quick-manage-title">
               <div class="card-body d-flex flex-column gap-3">
-                <h2 id="quick-manage-title" class="h4 mb-0">Quản lý nhanh</h2>
+                <h2 id="quick-manage-title" class="h4 mb-0">Sao lưu &amp; khôi phục</h2>
                 <div class="d-flex flex-column gap-2">
-                  <a class="btn btn-primary w-100" href="admin-user-management.html">Quản lý tài khoản</a>
-                  <a class="btn btn-secondary w-100" href="admin-curriculum-config.html">Cấu hình chương trình</a>
                   <button id="admin-export-btn" class="btn btn-secondary w-100" type="button">Sao lưu dữ liệu (JSON)</button>
                   <button id="admin-import-btn" class="btn btn-secondary w-100" type="button">Khôi phục từ tệp (JSON)</button>
                   <input id="admin-import-input" type="file" accept=".json,application/json" hidden>
                   <button id="admin-reset-btn" class="btn btn-outline-danger w-100" type="button">Khôi phục dữ liệu mẫu</button>
                 </div>
-                <div class="alert alert--info mb-0 mt-auto" role="note">
-                  <p class="alert__title">Dữ liệu dùng chung</p>
-                  <p class="alert__desc">Trong hệ thống chỉ có một danh mục phần mềm, mọi bộ lọc đều lấy từ đây.</p>
-                </div>
+                <p class="text-body-secondary small mb-0 mt-auto">Tệp sao lưu chứa mật khẩu dạng văn bản thuần — lưu ở nơi an toàn và không chia sẻ.</p>
               </div>
             </section>
           </div>
@@ -278,7 +265,7 @@
     <div class="account-menu__sep" role="separator"></div>
     <a class="account-menu__item" href="profile.html">Hồ sơ cá nhân</a>
     <a class="account-menu__item" href="settings.html">Cài đặt trải nghiệm</a>
-    <a class="account-menu__item" href="notifications.html">Thông báo (3)</a>
+    <a class="account-menu__item" href="notifications.html">Thông báo</a>
     <a class="account-menu__item" href="admin-account.html">Trợ giúp</a>
     <div class="account-menu__sep" role="separator"></div>
     <a class="account-menu__item account-menu__item--danger" href="#logout-confirm">Đăng xuất</a>
