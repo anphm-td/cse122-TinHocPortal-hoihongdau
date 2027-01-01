@@ -1,6 +1,6 @@
 # Hệ thống Giáo trình 2 Phiên bản • CSE122 Tin học đại cương (TinHocPortal)
 
-Thư mục `curriculum/` lưu trữ trọn vẹn học liệu môn **CSE122 • Tin học đại cương** (`3` tín chỉ · `45` tiết · `5` chương · `31` bài giảng · `18` bài thực hành · `5` bài kiểm tra cuối chương · `1` bài thi tổng kết cuối kỳ + Capstone) dưới **2 phiên bản song song độc lập**, dùng chung 100% chuẩn đầu ra (`CLO1–CLO5`), khung kiến thức kỹ thuật và cấu trúc định danh bài học (`ch1-01`..`ch5-06`, `TH-W01`..`TH-ALG03`).
+Thư mục `curriculum/` lưu trữ trọn vẹn học liệu môn **CSE122 • Tin học đại cương** (`3` tín chỉ · `45` tiết · `5` chương · `38` bài giảng · `24` bài thực hành · `5` bài kiểm tra cuối chương · `1` bài thi tổng kết cuối kỳ + Capstone) dưới **2 phiên bản song song độc lập**, dùng chung 100% chuẩn đầu ra (`CLO1–CLO5`), khung kiến thức kỹ thuật và cấu trúc định danh bài học (`ch1-01`..`ch5-06`, `TH-W01`..`TH-ALG03`).
 
 ---
 
@@ -9,19 +9,19 @@ Thư mục `curriculum/` lưu trữ trọn vẹn học liệu môn **CSE122 • 
 ```text
 curriculum/
 ├── README.md                          # Tài liệu kiến trúc & hướng dẫn build/kiểm định
-├── deep-cs-metadata.json              # Siêu dữ liệu sư phạm DEEP-CS v2.0 song ngữ chế độ (5 chương · 31 bài · 4 bài Miễn trừ 3 phút)
+├── deep-cs-metadata.json              # Siêu dữ liệu sư phạm DEEP-CS v2.0 song ngữ chế độ (5 chương · 38 bài · 4 bài Miễn trừ 3 phút)
 ├── ocean-themed/                      # Phiên bản 1: Có chủ đề Đại dương (0–11.000m)
 │   ├── CURRICULUM.md                  # Đề cương + Bản đồ 5 tầng biển + Dữ liệu Card Figma
 │   ├── chapters/ch1-readme.md..ch5-readme.md
-│   ├── lessons/ch1-01-*.md..ch5-06-*.md          (31 bài giảng Markdown)
-│   ├── practices/TH-*.md + ch*-practices.json    (18 bài thực hành chi tiết + metadata)
+│   ├── lessons/ch1-01-*.md..ch5-06-*.md          (38 bài giảng Markdown)
+│   ├── practices/TH-*.md + ch*-practices.json    (24 bài thực hành chi tiết + metadata)
 │   ├── quizzes/ch*-quiz.json + final-exam.json   (5 Đấu Trùm + 1 Thi cuối kỳ)
 │   └── db.ocean-themed.json           # CSDL JSON biên dịch sẵn cho TinHocPortal Web
 └── standard/                          # Phiên bản 2: Thuần học thuật Đại học (0% chủ đề biển)
     ├── CURRICULUM.md                  # Đề cương học phần chuẩn Đại học CSE122
     ├── chapters/ch1-readme.md..ch5-readme.md
-    ├── lessons/ch1-01-*.md..ch5-06-*.md          (31 bài giảng thuần học thuật)
-    ├── practices/TH-*.md + ch*-practices.json    (18 bài thực hành bối cảnh đại học/doanh nghiệp)
+    ├── lessons/ch1-01-*.md..ch5-06-*.md          (38 bài giảng thuần học thuật)
+    ├── practices/TH-*.md + ch*-practices.json    (24 bài thực hành bối cảnh đại học/doanh nghiệp)
     ├── quizzes/ch*-quiz.json + final-exam.json   (5 Kiểm tra chương + 1 Thi cuối kỳ)
     └── db.standard.json               # CSDL JSON thuần học thuật cho LMS chuẩn
 ```
@@ -47,7 +47,7 @@ curriculum/
 
 Cả hai phiên bản giáo trình CSE122 đều được tích hợp đồng bộ phương pháp **DEEP-CS v2.0** (tham chiếu `docs/02`, `docs/07`, `docs/08`) thông qua tệp nguồn chung `curriculum/deep-cs-metadata.json` — khi biên dịch bằng `scripts/import_lessons.py`, bản `standard` chỉ nhận nhánh văn bản thuần học thuật và bản `ocean-themed` nhận nhánh chủ đề biển sâu:
 
-1. **Vòng lặp học tập 4 Nhịp tinh gọn (`① Chạm → ② Đoán → ③ Làm → ④ Neo`):** Ánh xạ trực tiếp lên cả `31` bài học (`ch1-01`..`ch5-06`) gắn tầng trừu tượng `depthZone` (`Z1`–`Z4`), mức `schulteLevel` (`Atoms` → `Macro Structure`) và pha `primmStage` (`Pre-code` → `System Transfer`).
+1. **Vòng lặp học tập 4 Nhịp tinh gọn (`① Chạm → ② Đoán → ③ Làm → ④ Neo`):** Ánh xạ trực tiếp lên cả `38` bài học (`ch1-01`..`ch5-06`) gắn tầng trừu tượng `depthZone` (`Z1`–`Z4`), mức `schulteLevel` (`Atoms` → `Macro Structure`) và pha `primmStage` (`Pre-code` → `System Transfer`).
 2. **Hiệu chuẩn 2 trục chống Ảo giác hiểu bài:** Nhịp `② Đoán` kết hợp dự đoán kết quả trước khi đối chiếu với thang độ tự tin `1–5`, phân loại 4 trạng thái (*Thành thạo hiệu chuẩn*, *Ảo giác hiểu bài*, *Thành thạo còn mong manh*, *Khoảng trống đã nhận diện*) — các ca *Tự tin cao + Sai* được ưu tiên lưu vào Nhật ký và đặt lịch ôn nóng `T+1d`.
 3. **Điểm gãy ẩn dụ → Notional Machine (`metaphorBreakpoint`):** Mỗi bài học chỉ rõ giới hạn nơi ẩn dụ bề mặt không còn đúng và chuyển sang cơ chế thực thi lõi chính xác của máy tính.
 4. **Đồ thị ràng buộc DAG + Kiểm tra miễn trừ 3 phút + Tự tạo lộ trình cá nhân:** 5 chương nối theo tiền đề cứng `hardGates` (`max fan-in ≤ 2`, `ch1` mở mặc định) kèm nhánh gợi ý mềm `softLinks`, `3` tuyến học gợi ý (`recommendedRoutes`) và `4` bài **Kiểm tra miễn trừ 3 phút** (`ch2`..`ch5`, mỗi bài gồm `2` câu *Predict* + `1` câu *Quick-Fix*, đạt `≥ 80%` mở khóa ngay không phải học lại phần đã vững).
@@ -79,12 +79,12 @@ python scripts/import_lessons.py --validate --edition all
 Quá trình `--validate --edition all` kiểm tra:
 - Cấu trúc chuẩn cho cả `db.ocean-themed.json`, `db.standard.json` và `db.json` gốc:
   - Đúng `5` chương (`ch1`..`ch5`), khớp `lessonCount`, `publishedCount`, `practiceCount`.
-  - Đúng `31` bài giảng (`ch1`: 8, `ch2`: 6, `ch3`: 6, `ch4`: 5, `ch5`: 6) với đầy đủ trường bắt buộc và HTML hợp lệ.
-  - Đúng `18` bài thực hành (`ch1`: 7, `ch2`: 3, `ch3`: 3, `ch4`: 2, `ch5`: 3), có `contentMd`/`contentHtml` và `rubric` tổng đúng `10` điểm.
+  - Đúng `38` bài giảng (`ch1`: 13, `ch2`: 6, `ch3`: 7, `ch4`: 6, `ch5`: 6) với đầy đủ trường bắt buộc và HTML hợp lệ.
+  - Đúng `24` bài thực hành (`ch1`: 11, `ch2`: 3, `ch3`: 4, `ch4`: 3, `ch5`: 3), có `contentMd`/`contentHtml` và `rubric` tổng đúng `10` điểm.
   - Đúng `5` bài kiểm tra chương (`15` câu ngân hàng / `10` câu đề chuẩn / `15` phút / đạt `7/10`).
   - Đúng `1` bài thi cuối kỳ `quiz-final` (`25` câu = `5` câu/chương / `40` phút / đạt `18/25` = `72%` + `practicalCapstone` 3 nhiệm vụ, rubric tổng `10` điểm).
   - **0 câu hỏi trùng lặp** (cả mã ID lẫn nội dung câu hỏi) trên toàn bộ đề chương, thi cuối kỳ và 4 bài kiểm tra miễn trừ.
-  - Đủ siêu dữ liệu **DEEP-CS v2.0** (`data["deepCs"]`, `ch["deepCs"]` trên 5 chương, `lesson["deepCs"]` trên 31 bài học, `4` bài `exemptionChecks` cho `ch2..ch5` mỗi bài đúng `2` Predict + `1` Quick-Fix đạt ngưỡng `80%`, `3` tuyến `recommendedRoutes` hợp lệ theo DAG).
+  - Đủ siêu dữ liệu **DEEP-CS v2.0** (`data["deepCs"]`, `ch["deepCs"]` trên 5 chương, `lesson["deepCs"]` trên 38 bài học, `4` bài `exemptionChecks` cho `ch2..ch5` mỗi bài đúng `2` Predict + `1` Quick-Fix đạt ngưỡng `80%`, `3` tuyến `recommendedRoutes` hợp lệ theo DAG).
 - **Theme Purity Lint** trên toàn bộ thư mục `curriculum/standard/` (`.md` & `.json`) và `db.standard.json`: phát hiện và báo chính xác tệp + số dòng nếu sót bất kỳ thuật ngữ đại dương/gamification nào.
 
 ### 3.3. Chọn phiên bản cụ thể nạp vào `db.json` gốc

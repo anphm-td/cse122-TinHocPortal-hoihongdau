@@ -72,11 +72,11 @@
     ],
 
     chapters: [
-      { id: "ch1", num: "01", title: "Chương 1 • Tin học văn phòng", shortTitle: "Tin học văn phòng", eyebrow: "CHƯƠNG 01 • NỀN TẢNG ỨNG DỤNG", meta: "8 bài học • 7 bài thực hành • Word, Excel, PowerPoint", status: "active", lessonCount: 8, practiceCount: 7, accent: "sky" },
-      { id: "ch2", num: "02", title: "Chương 2 • Hệ điều hành & Máy tính", shortTitle: "Hệ điều hành & Máy tính", eyebrow: "CHƯƠNG 02 • HỆ THỐNG & PHẦN CỨNG", meta: "6 bài học • 3 bài thực hành • CPU, RAM, Hệ thống tệp", status: "active", lessonCount: 6, practiceCount: 3, accent: "blue" },
-      { id: "ch3", num: "03", title: "Chương 3 • Mạng máy tính & Internet", shortTitle: "Mạng máy tính & Internet", eyebrow: "CHƯƠNG 03 • MẠNG & INTERNET", meta: "6 bài học • 3 bài thực hành • TCP/IP, DNS, Cloud", status: "active", lessonCount: 6, practiceCount: 3, accent: "cyan" },
-      { id: "ch4", num: "04", title: "Chương 4 • An toàn & Bảo mật", shortTitle: "An toàn & Bảo mật", eyebrow: "CHƯƠNG 04 • AN TOÀN THÔNG TIN", meta: "5 bài học • 2 bài thực hành • Xác thực, Mã hóa, Phòng chống mã độc", status: "draft", lessonCount: 5, practiceCount: 2, accent: "teal" },
-      { id: "ch5", num: "05", title: "Chương 5 • Tư duy thuật toán", shortTitle: "Tư duy thuật toán", eyebrow: "CHƯƠNG 05 • TƯ DUY THUẬT TOÁN", meta: "6 bài học • 3 bài thực hành • Lưu đồ, Rẽ nhánh, Vòng lặp", status: "active", lessonCount: 6, practiceCount: 3, accent: "purple" }
+      { id: "ch1", num: "01", title: "Chương 1 • Tin học văn phòng", shortTitle: "Tin học văn phòng", eyebrow: "CHƯƠNG 01 • NỀN TẢNG ỨNG DỤNG", meta: "13 bài học • 11 bài thực hành • Word, Excel, PowerPoint, AI", status: "active", lessonCount: 13, practiceCount: 11, accent: "sky" },
+      { id: "ch2", num: "02", title: "Chương 2 • Hệ điều hành & Máy tính", shortTitle: "Hệ điều hành & Máy tính", eyebrow: "CHƯƠNG 02 • HỆ THỐNG & PHẦN CỨNG", meta: "6 bài học • 3 bài thực hành • CPU, RAM, Hệ thống tệp, CLI", status: "active", lessonCount: 6, practiceCount: 3, accent: "blue" },
+      { id: "ch3", num: "03", title: "Chương 3 • Mạng máy tính & Internet", shortTitle: "Mạng máy tính & Internet", eyebrow: "CHƯƠNG 03 • MẠNG & INTERNET", meta: "7 bài học • 4 bài thực hành • TCP/IP, DNS, Web, Cloud", status: "active", lessonCount: 7, practiceCount: 4, accent: "cyan" },
+      { id: "ch4", num: "04", title: "Chương 4 • An toàn & Bảo mật", shortTitle: "An toàn & Bảo mật", eyebrow: "CHƯƠNG 04 • AN TOÀN THÔNG TIN", meta: "6 bài học • 3 bài thực hành • Xác thực, Mã hóa, Phòng chống mã độc, AI", status: "draft", lessonCount: 6, practiceCount: 3, accent: "teal" },
+      { id: "ch5", num: "05", title: "Chương 5 • Tư duy thuật toán", shortTitle: "Tư duy thuật toán", eyebrow: "CHƯƠNG 05 • TƯ DUY THUẬT TOÁN", meta: "6 bài học • 3 bài thực hành • Lưu đồ, Rẽ nhánh, Vòng lặp, Python", status: "active", lessonCount: 6, practiceCount: 3, accent: "purple" }
     ],
 
     software: [
