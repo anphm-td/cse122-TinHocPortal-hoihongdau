@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dữ liệu &amp; Hệ thống • TinHocPortal</title>
+  <link rel="icon" href="../assets/brand/favicons/favicon.ico" sizes="any">
+  <link rel="icon" href="../assets/brand/favicons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/brand/favicons/apple-touch-icon.png">
+  <link rel="manifest" href="../assets/brand/favicons/site.webmanifest">
+  <meta name="theme-color" content="#0B6E99">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css?v=20270101-roboto">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../vendor/bootstrap/5.3.9/bootstrap.scoped.min.css">
+  <link rel="stylesheet" href="../css/bs-bridge.css?v=20270101-brand">
+  <script src="../js/theme.js?v=20261211"></script>
+  <script src="../js/icons.js" defer></script>
+  <script src="../js/mock-api.js?v=20270101" defer></script>
+  <script src="../js/store.js?v=20270101" defer></script>
+  <script src="../js/deep-cs.js" defer></script>
+  <script src="../vendor/bootstrap/5.3.9/bootstrap.bundle.min.js" defer></script>
+  <script src="../js/admin-guard.js?v=20270101" defer></script>
+  <script src="../js/auth.js?v=20270101" defer></script>
+  <script src="../js/app-portal.js?v=20270101" defer></script>
+</head>
+<body data-role="admin">
+  <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
+<!-- SHELL:admin -->
+<div class="app-shell">
+  <aside class="sidebar">
+    <nav class="sidebar__nav" aria-label="Điều hướng quản trị">
+      <a class="nav-item" href="admin-dashboard.html"><span class="nav-item__dot"></span><span class="nav-item__label">Tổng quan</span></a>
+      <a class="nav-item" href="admin-user-management.html"><span class="nav-item__dot"></span><span class="nav-item__label">Tài khoản</span></a>
+      <a class="nav-item" href="admin-curriculum-config.html"><span class="nav-item__dot"></span><span class="nav-item__label">Lớp học</span></a>
+      <a class="nav-item" href="admin-communications.html"><span class="nav-item__dot"></span><span class="nav-item__label">Thông báo &amp; Góp ý</span></a>
+      <a class="nav-item nav-item--active" href="admin-system.html" aria-current="page"><span class="nav-item__dot"></span><span class="nav-item__label">Dữ liệu &amp; Hệ thống</span></a>
+    </nav>
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar">
+      <div class="topbar__brand">
+        <a class="logo logo--sm" href="../index.html">
+          <img class="logo__img logo__img--dark" src="../assets/brand/logos/logo-horizontal-dark-mode-sm.png" alt="TinHocPortal" height="36">
+          <img class="logo__img logo__img--light" src="../assets/brand/logos/logo-horizontal-light-mode-sm.png" alt="TinHocPortal" height="36">
+        </a>
+      </div>
+      <div class="topbar__context">
+        <span class="topbar__course">CSE122 • Tin học đại cương</span>
+      </div>
+      <div class="topbar__account">
+        <a class="topbar__user" href="#account-menu" aria-haspopup="true">
+          <span class="avatar">A</span>
+          <span class="topbar__name">Phạm Hoàng An</span>
+          <span class="topbar__chevron" aria-hidden="true">▼</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="main" class="page-content bs" tabindex="-1">
+      <div class="d-flex flex-column gap-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+          <div>
+            <p class="page-head__eyebrow mb-2">Vận hành &amp; Bảo trì</p>
+            <h1 class="h2 mb-1">Dữ liệu &amp; Hệ thống</h1>
+            <p class="text-body-secondary small mb-0">Sao lưu, khôi phục dữ liệu quản trị, kiểm tra đồng bộ đám mây và theo dõi nhật ký hoạt động.</p>
+          </div>
+          <a class="btn btn-secondary" href="admin-dashboard.html">Về Tổng quan</a>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-12 col-lg-6">
+            <section class="card h-100" aria-labelledby="backup-manage-title">
+              <div class="card-body d-flex flex-column gap-3">
+                <div>
+                  <h2 id="backup-manage-title" class="h4 mb-1">Sao lưu &amp; khôi phục dữ liệu</h2>
+                  <p class="text-body-secondary small mb-0">Xuất bản sao lưu JSON toàn hệ thống hoặc nạp lại dữ liệu từ tệp sao lưu trước đó.</p>
+                </div>
+                <div class="d-flex flex-column gap-2">
+                  <button id="admin-export-btn" class="btn btn-primary w-100" type="button" data-guard-manual="true">Sao lưu dữ liệu (JSON)</button>
+                  <button id="admin-import-btn" class="btn btn-secondary w-100" type="button">Khôi phục từ tệp (JSON)</button>
+                  <input id="admin-import-input" type="file" accept=".json,application/json" hidden>
+                  <button id="admin-reset-btn" class="btn btn-outline-danger w-100" type="button" data-guard-manual="true">Khôi phục dữ liệu mẫu</button>
+                </div>
+                <div class="alert alert-warning mb-0 mt-auto" role="note">
+                  <p class="alert__title">Lưu ý bảo mật</p>
+                  <p class="alert__desc">Tệp sao lưu JSON chứa danh sách tài khoản kèm mật khẩu dạng văn bản thuần — hãy lưu ở nơi an toàn và không chia sẻ công khai.</p>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <div class="col-12 col-lg-6">
+            <section class="card h-100" aria-labelledby="cloud-sync-title">
+              <div class="card-body d-flex flex-column gap-3">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                  <div>
+                    <h2 id="cloud-sync-title" class="h4 mb-1">Đồng bộ đám mây (MockAPI.io)</h2>
+                    <p class="text-body-secondary small mb-0">Trạng thái kết nối dữ liệu dùng chung cho cả 4 vai trò.</p>
+                  </div>
+                  <span id="admin-sys-sync-badge" class="badge badge--neutral">Chưa cấu hình (Local)</span>
+                </div>
+                <p id="admin-sys-sync-meta" class="text-body-secondary small mb-0">Đang kiểm tra trạng thái kết nối...</p>
+                <div class="d-flex flex-wrap gap-2 mt-auto">
+                  <a class="btn btn-secondary" href="settings.html#mock-api-settings">Cấu hình kết nối Mock API →</a>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <section class="card" aria-labelledby="system-activity-title">
+          <div class="card-body d-flex flex-column gap-3">
+            <div>
+              <h2 id="system-activity-title" class="h4 mb-1">Nhật ký hoạt động hệ thống</h2>
+              <p class="text-body-secondary small mb-0">Lịch sử thay đổi tài khoản, lớp học, phân công, sao lưu và phản hồi gần nhất.</p>
+            </div>
+            <ul id="admin-system-activities" class="activity-list list-unstyled mb-0"></ul>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Menu tài khoản (quản trị) -->
+<div id="account-menu" class="overlay overlay--menu">
+  <a class="overlay__backdrop" href="#" aria-label="Đóng menu tài khoản"></a>
+  <div class="account-menu" role="dialog" aria-label="Menu tài khoản Phạm Hoàng An">
+    <div class="account-menu__head">
+      <div>
+        <p class="account-menu__name">Phạm Hoàng An</p>
+        <p class="account-menu__meta">Quản trị viên • Toàn hệ thống</p>
+        <p class="account-menu__meta">hoangan@example.com</p>
+      </div>
+      <a class="account-menu__close" href="#" aria-label="Đóng menu tài khoản">×</a>
+    </div>
+    <div class="account-menu__sep" role="separator"></div>
+    <a class="account-menu__item" href="profile.html">Hồ sơ cá nhân</a>
+    <a class="account-menu__item" href="settings.html">Cài đặt trải nghiệm</a>
+    <a class="account-menu__item" href="notifications.html">Thông báo</a>
+    <a class="account-menu__item" href="admin-account.html">Trợ giúp</a>
+    <div class="account-menu__sep" role="separator"></div>
+    <a class="account-menu__item account-menu__item--danger" href="#logout-confirm">Đăng xuất</a>
+  </div>
+</div>
+
+<!-- Xác nhận đăng xuất (quản trị) -->
+<div id="logout-confirm" class="overlay">
+  <a class="overlay__backdrop" href="#" aria-label="Đóng hộp thoại"></a>
+  <div class="modal modal--logout" role="dialog" aria-modal="true" aria-labelledby="logout-title-a">
+    <div class="modal__head">
+      <h2 id="logout-title-a" class="modal__title">Đăng xuất khỏi tài khoản?</h2>
+      <p class="modal__name">Phạm Hoàng An • Quản trị viên</p>
+      <p class="modal__text">Các thay đổi chưa lưu sẽ bị hủy.</p>
+    </div>
+    <div class="modal__actions modal__actions--column">
+      <a class="btn btn--primary w-full" href="login.html">Đăng xuất</a>
+      <a class="btn btn--secondary w-full" href="#">Ở lại</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

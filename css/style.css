@@ -15554,3 +15554,101 @@ details.auth-demo[open] > summary.auth-demo__summary::after {
   padding: 0 4px;
   color: var(--c-text-muted, #64748b);
 }
+
+/* ============================================================
+   Shared Admin Guard Confirmation Modal (#thp-confirm-modal)
+   ============================================================ */
+#thp-confirm-modal {
+  z-index: 1600;
+}
+
+#thp-confirm-modal .modal {
+  max-width: 500px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  gap: var(--sp-3, 12px);
+}
+
+#thp-confirm-modal .modal__head {
+  text-align: left;
+  margin-bottom: 0;
+}
+
+#thp-confirm-modal .modal__text {
+  white-space: pre-line;
+  line-height: 1.5;
+}
+
+.thp-confirm-warnings,
+[data-theme="dark"] .thp-confirm-warnings {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: var(--r-control, 10px);
+  border: 1px solid rgba(245, 158, 11, 0.38);
+  border-left: 3px solid #f59e0b;
+  background: rgba(245, 158, 11, 0.12);
+  color: #fde68a;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.thp-confirm-warnings[hidden] {
+  display: none;
+}
+
+ul.thp-confirm-warnings {
+  padding-left: 28px;
+  list-style: disc;
+}
+
+.thp-confirm-warnings ul {
+  margin: 0;
+  padding-left: 18px;
+  list-style: disc;
+}
+
+.thp-confirm-warnings li + li {
+  margin-top: 4px;
+}
+
+.thp-confirm-warnings--danger,
+[data-theme="dark"] .thp-confirm-warnings--danger {
+  border-color: rgba(239, 68, 68, 0.42);
+  border-left-color: #ef4444;
+  background: rgba(239, 68, 68, 0.13);
+  color: #fecaca;
+}
+
+[data-theme="light"] .thp-confirm-warnings {
+  border-color: #fcd34d;
+  border-left-color: #d97706;
+  background: #fffbeb;
+  color: #92400e;
+}
+
+[data-theme="light"] .thp-confirm-warnings--danger {
+  border-color: #fca5a5;
+  border-left-color: #dc2626;
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.btn.thp-confirm-btn--danger,
+.thp-confirm-btn--danger {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff;
+}
+
+.btn.thp-confirm-btn--danger:hover,
+.thp-confirm-btn--danger:hover {
+  background: #b91c1c;
+  border-color: #b91c1c;
+  color: #ffffff;
+}
+
+.btn.thp-confirm-btn--danger:focus-visible,
+.thp-confirm-btn--danger:focus-visible {
+  outline: 2px solid #f87171;
+  outline-offset: 2px;
+}

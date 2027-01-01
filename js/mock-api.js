@@ -286,6 +286,10 @@
       trackingType: acc.trackingType || "normal",
       actionLabel: acc.actionLabel || "",
       actionHref: acc.actionHref || "",
+      lastLoginAt: acc.lastLoginAt != null ? Number(acc.lastLoginAt) : 0,
+      lastActiveAt: acc.lastActiveAt != null ? Number(acc.lastActiveAt) : 0,
+      activeMinutes: acc.activeMinutes != null ? Number(acc.activeMinutes) : 0,
+      loginCount: acc.loginCount != null ? Number(acc.loginCount) : 0,
       updatedAt: Date.now()
     };
   }
@@ -317,7 +321,11 @@
       tracking: remote.tracking || "",
       trackingType: remote.trackingType || "normal",
       actionLabel: remote.actionLabel || "",
-      actionHref: remote.actionHref || ""
+      actionHref: remote.actionHref || "",
+      lastLoginAt: remote.lastLoginAt != null ? Number(remote.lastLoginAt) : 0,
+      lastActiveAt: remote.lastActiveAt != null ? Number(remote.lastActiveAt) : 0,
+      activeMinutes: remote.activeMinutes != null ? Number(remote.activeMinutes) : 0,
+      loginCount: remote.loginCount != null ? Number(remote.loginCount) : 0
     };
   }
 

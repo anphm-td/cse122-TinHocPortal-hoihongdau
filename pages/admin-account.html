@@ -22,6 +22,7 @@
   <script src="../js/store.js?v=20270101" defer></script>
   <script src="../js/deep-cs.js" defer></script>
   <script src="../vendor/bootstrap/5.3.9/bootstrap.bundle.min.js" defer></script>
+  <script src="../js/admin-guard.js?v=20270101" defer></script>
   <script src="../js/auth.js?v=20270101" defer></script>
   <script src="../js/app-portal.js?v=20270101" defer></script>
 </head>
@@ -33,7 +34,9 @@
       <nav class="sidebar__nav" aria-label="Điều hướng quản trị">
         <a class="nav-item" href="admin-dashboard.html"><span class="nav-item__dot"></span><span class="nav-item__label">Tổng quan</span></a>
         <a class="nav-item" href="admin-user-management.html"><span class="nav-item__dot"></span><span class="nav-item__label">Tài khoản</span></a>
-        <a class="nav-item" href="admin-curriculum-config.html"><span class="nav-item__dot"></span><span class="nav-item__label">Chương trình</span></a>
+        <a class="nav-item" href="admin-curriculum-config.html"><span class="nav-item__dot"></span><span class="nav-item__label">Lớp học</span></a>
+        <a class="nav-item" href="admin-communications.html"><span class="nav-item__dot"></span><span class="nav-item__label">Thông báo &amp; Góp ý</span></a>
+        <a class="nav-item" href="admin-system.html"><span class="nav-item__dot"></span><span class="nav-item__label">Dữ liệu &amp; Hệ thống</span></a>
       </nav>
     </aside>
 
@@ -82,11 +85,13 @@
 
           <section id="help-pages" class="card" aria-labelledby="help-pages-title" style="scroll-margin-top: 16px;">
             <div class="card-body d-flex flex-column gap-3">
-              <h2 id="help-pages-title" class="h4 mb-0">1. Ba trang quản trị</h2>
+              <h2 id="help-pages-title" class="h4 mb-0">1. Năm mục quản trị trên thanh bên</h2>
               <ul class="d-flex flex-column gap-2 text-body-secondary mb-0" style="padding-left: 1.25rem; list-style: disc;">
-                <li><strong>Tổng quan</strong> — số liệu tài khoản, chương, bài thực hành và góp ý; nhật ký hoạt động; so sánh tiến độ và điểm giữa các lớp; phát thông báo; xử lý góp ý; sao lưu và khôi phục dữ liệu.</li>
+                <li><strong>Tổng quan</strong> — 4 thẻ số liệu hệ thống, biểu đồ so sánh tiến độ &amp; điểm trung bình giữa các lớp và nhật ký hoạt động gần đây.</li>
                 <li><strong>Tài khoản</strong> — thêm, sửa, phân vai trò, khóa/mở, đặt lại mật khẩu, nhập/xuất danh sách CSV và xóa tài khoản.</li>
-                <li><strong>Chương trình</strong> — lớp học và giảng viên phụ trách; cùng thứ tự, trạng thái các chương và danh mục phần mềm (hai mục này hiện chưa ảnh hưởng tới bài học của sinh viên).</li>
+                <li><strong>Lớp học</strong> — mở lớp học phần, theo dõi sĩ số / tỷ lệ lấp đầy, phân công giảng viên phụ trách, xuất báo cáo lớp (CSV) và tra cứu khung chương trình chuẩn CSE122.</li>
+                <li><strong>Thông báo &amp; Góp ý</strong> — phát thông báo tới toàn hệ thống/lớp/cá nhân và xử lý phản hồi góp ý từ người học.</li>
+                <li><strong>Dữ liệu &amp; Hệ thống</strong> — sao lưu/khôi phục JSON, khôi phục mẫu, kiểm tra đồng bộ Cloud MockAPI.io và xem toàn bộ nhật ký hệ thống.</li>
               </ul>
             </div>
           </section>
@@ -106,7 +111,7 @@
               </ul>
               <div class="alert alert-warning mb-0" role="note">
                 <p class="alert__title">Quy tắc hệ thống luôn áp dụng</p>
-                <p class="alert__desc">Không thể tự đổi vai trò, tự khóa hoặc tự xóa tài khoản đang đăng nhập. Hệ thống luôn giữ lại ít nhất một quản trị viên đang hoạt động. Tài khoản dùng thử <code>fullaccess@example.com</code> là tài khoản có sẵn nên không xóa được (có thể vô hiệu hóa tạm thời).</p>
+                <p class="alert__desc">Không thể tự đổi vai trò, tự khóa hoặc tự xóa tài khoản đang đăng nhập. Vai trò <strong>Sinh viên</strong> cố định sau khi tạo (không nâng lên Giảng viên/Admin; Giảng viên/Admin cũng không hạ xuống Sinh viên). Hệ thống luôn giữ lại ít nhất một quản trị viên đang hoạt động. Tài khoản dùng thử <code>fullaccess@example.com</code> là tài khoản có sẵn nên không xóa được (có thể vô hiệu hóa tạm thời).</p>
               </div>
             </div>
           </section>
@@ -114,7 +119,7 @@
           <section id="help-classes" class="card" aria-labelledby="help-classes-title" style="scroll-margin-top: 16px;">
             <div class="card-body d-flex flex-column gap-3">
               <h2 id="help-classes-title" class="h4 mb-0">3. Lớp học &amp; giảng viên</h2>
-              <p class="text-body-secondary mb-0">Vào <a class="prose-link" href="admin-curriculum-config.html#class-assign-section">Chương trình</a>, mục lớp học ở cuối trang.</p>
+              <p class="text-body-secondary mb-0">Vào mục <a class="prose-link" href="admin-curriculum-config.html#class-assign-section">Lớp học</a> trên thanh bên trái.</p>
               <ul class="d-flex flex-column gap-2 text-body-secondary mb-0" style="padding-left: 1.25rem; list-style: disc;">
                 <li><strong>Tạo lớp:</strong> nhập mã lớp và tên lớp; có thể chọn luôn giảng viên phụ trách. Lịch, phòng và học kỳ là tùy chọn.</li>
                 <li><strong>Đổi giảng viên phụ trách:</strong> chọn tên khác ngay trong bảng lớp.</li>
@@ -127,7 +132,7 @@
           <section id="help-backup" class="card" aria-labelledby="help-backup-title" style="scroll-margin-top: 16px;">
             <div class="card-body d-flex flex-column gap-3">
               <h2 id="help-backup-title" class="h4 mb-0">4. Sao lưu &amp; khôi phục</h2>
-              <p class="text-body-secondary mb-0">Ba nút này nằm ở <a class="prose-link" href="admin-dashboard.html">Tổng quan</a>, thẻ <em>Sao lưu &amp; khôi phục</em>.</p>
+              <p class="text-body-secondary mb-0">Ba nút này nằm ở <a class="prose-link" href="admin-system.html">Dữ liệu &amp; Hệ thống</a>, thẻ <em>Sao lưu &amp; khôi phục dữ liệu</em>.</p>
               <ul class="d-flex flex-column gap-2 text-body-secondary mb-0" style="padding-left: 1.25rem; list-style: disc;">
                 <li><strong>Sao lưu dữ liệu (JSON):</strong> tải một tệp gồm tài khoản (kèm mật khẩu dạng văn bản thuần), bài nộp, điểm, bài trắc nghiệm, góp ý, thông báo và nhật ký. Tệp này nhạy cảm — lưu ở nơi an toàn và không chia sẻ.</li>
                 <li><strong>Khôi phục từ tệp (JSON):</strong> ghi đè dữ liệu hiện tại sau khi xác nhận. Tài khoản thiếu thông tin hoặc trùng email bị bỏ qua; tài khoản quản trị đang đăng nhập luôn được giữ lại.</li>
@@ -176,7 +181,7 @@
               <h2 id="help-contact-title" class="h4 mb-0">7. Liên hệ &amp; hỗ trợ</h2>
               <ul class="d-flex flex-column gap-2 text-body-secondary mb-0" style="padding-left: 1.25rem; list-style: disc;">
                 <li><strong>Đơn vị phụ trách học phần:</strong> Bộ môn Tin học — Học phần <em>CSE122 • Tin học đại cương</em> (nhóm vận hành TinHocPortal).</li>
-                <li><strong>Kênh tiếp nhận góp ý từ người học:</strong> sinh viên và khách truy cập gửi đề xuất tại trang <a class="prose-link" href="visitor-topic-feedback.html">Góp ý chủ đề</a>; quản trị viên theo dõi và cập nhật trạng thái trực tiếp tại <a class="prose-link" href="admin-dashboard.html">Tổng quan</a> → <em>Góp ý &amp; phản hồi từ người dùng</em>.</li>
+                <li><strong>Kênh tiếp nhận góp ý từ người học:</strong> sinh viên và khách truy cập gửi đề xuất tại trang <a class="prose-link" href="visitor-topic-feedback.html">Góp ý chủ đề</a>; quản trị viên theo dõi và cập nhật trạng thái trực tiếp tại <a class="prose-link" href="admin-communications.html">Thông báo &amp; Góp ý</a> → <em>Góp ý &amp; phản hồi từ người dùng</em>.</li>
                 <li><strong>Quyền riêng tư &amp; dữ liệu cá nhân:</strong> xem quy định lưu trữ cục bộ và thời hạn phản hồi tại <a class="prose-link" href="privacy.html">Chính sách bảo mật</a> và <a class="prose-link" href="terms.html">Điều khoản sử dụng</a>.</li>
               </ul>
             </div>

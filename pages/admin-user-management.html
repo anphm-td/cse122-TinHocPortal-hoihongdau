@@ -21,6 +21,7 @@
   <script src="../js/mock-api.js?v=20270101" defer></script>
   <script src="../js/store.js?v=20270101" defer></script>
   <script src="../js/deep-cs.js" defer></script>
+  <script src="../js/admin-guard.js?v=20270101" defer></script>
   <script src="../js/auth.js?v=20270101" defer></script>
   <script src="../js/app-portal.js?v=20270101" defer></script>
 </head>
@@ -33,7 +34,9 @@
       <nav class="sidebar__nav" aria-label="Điều hướng quản trị">
         <a class="nav-item" href="admin-dashboard.html"><span class="nav-item__dot"></span><span class="nav-item__label">Tổng quan</span></a>
         <a class="nav-item nav-item--active" href="admin-user-management.html" aria-current="page"><span class="nav-item__dot"></span><span class="nav-item__label">Tài khoản</span></a>
-        <a class="nav-item" href="admin-curriculum-config.html"><span class="nav-item__dot"></span><span class="nav-item__label">Chương trình</span></a>
+        <a class="nav-item" href="admin-curriculum-config.html"><span class="nav-item__dot"></span><span class="nav-item__label">Lớp học</span></a>
+        <a class="nav-item" href="admin-communications.html"><span class="nav-item__dot"></span><span class="nav-item__label">Thông báo &amp; Góp ý</span></a>
+        <a class="nav-item" href="admin-system.html"><span class="nav-item__dot"></span><span class="nav-item__label">Dữ liệu &amp; Hệ thống</span></a>
       </nav>
     </aside>
 
@@ -108,9 +111,9 @@
           <div id="admin-bulk-bar" class="thp-um-bulk" hidden>
             <span id="admin-bulk-count" class="thp-um-bulk__label">Đã chọn 0 tài khoản</span>
             <div class="thp-um-bulk__actions">
-              <button type="button" class="btn btn--secondary btn--bordered" data-bulk-action="active">Kích hoạt</button>
-              <button type="button" class="btn btn--secondary btn--bordered" data-bulk-action="disabled">Vô hiệu hóa</button>
-              <button type="button" class="btn btn--secondary btn--bordered" style="color:var(--c-error,#ef4444);" data-bulk-action="delete">Xóa đã chọn</button>
+              <button type="button" class="btn btn--secondary btn--bordered" data-bulk-action="active" data-guard-manual="true">Kích hoạt</button>
+              <button type="button" class="btn btn--secondary btn--bordered" data-bulk-action="disabled" data-guard-manual="true">Vô hiệu hóa</button>
+              <button type="button" class="btn btn--secondary btn--bordered" style="color:var(--c-error,#ef4444);" data-bulk-action="delete" data-guard-manual="true">Xóa đã chọn</button>
               <button type="button" class="table-action-link" id="admin-bulk-clear">Bỏ chọn</button>
             </div>
           </div>
@@ -136,6 +139,9 @@
                       <button type="button" class="thp-sort-btn" data-sort-key="unit">Lớp / Đơn vị <span class="thp-sort-icon" aria-hidden="true">↕</span></button>
                     </th>
                     <th scope="col">
+                      <button type="button" class="thp-sort-btn" data-sort-key="lastActiveAt">Hoạt động gần nhất <span class="thp-sort-icon" aria-hidden="true">↕</span></button>
+                    </th>
+                    <th scope="col">
                       <button type="button" class="thp-sort-btn" data-sort-key="status">Trạng thái <span class="thp-sort-icon" aria-hidden="true">↕</span></button>
                     </th>
                     <th scope="col" style="text-align:right;">Thao tác</th>
@@ -143,7 +149,7 @@
                 </thead>
                 <tbody id="admin-users-tbody">
                   <tr>
-                    <td colspan="7" style="text-align:center; padding: 24px;">Đang tải danh sách tài khoản...</td>
+                    <td colspan="8" style="text-align:center; padding: 24px;">Đang tải danh sách tài khoản...</td>
                   </tr>
                 </tbody>
               </table>
@@ -186,7 +192,7 @@
         <p class="alert__desc"></p>
       </div>
 
-      <form id="admin-account-form" class="stack" style="gap: var(--sp-4);" novalidate>
+      <form id="admin-account-form" class="stack" style="gap: var(--sp-4);" novalidate data-guard-manual="true">
         <input type="hidden" id="account-edit-id" value="">
 
         <div class="grid grid--2" style="gap: var(--sp-4);">
@@ -214,6 +220,7 @@
               <option value="teacher">Giảng viên</option>
               <option value="admin">Quản trị viên</option>
             </select>
+            <p class="field__hint" id="account-role-hint" hidden></p>
           </div>
           <div class="field">
             <label class="field__label" id="account-unit-label" for="account-class-select">Lớp học</label>
@@ -238,7 +245,6 @@
       </form>
     </div>
   </div>
-
 
   <!-- Menu tài khoản (quản trị) -->
   <div id="account-menu" class="overlay overlay--menu">

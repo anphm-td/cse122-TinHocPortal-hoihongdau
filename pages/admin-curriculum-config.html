@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cấu hình chương trình • TinHocPortal</title>
+  <title>Lớp học &amp; Phân công • TinHocPortal</title>
   <link rel="icon" href="../assets/brand/favicons/favicon.ico" sizes="any">
   <link rel="icon" href="../assets/brand/favicons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/brand/favicons/apple-touch-icon.png">
@@ -22,6 +22,7 @@
   <script src="../js/store.js?v=20270101" defer></script>
   <script src="../js/deep-cs.js" defer></script>
   <script src="../vendor/bootstrap/5.3.9/bootstrap.bundle.min.js" defer></script>
+  <script src="../js/admin-guard.js?v=20270101" defer></script>
   <script src="../js/auth.js?v=20270101" defer></script>
   <script src="../js/app-portal.js?v=20270101" defer></script>
 </head>
@@ -33,7 +34,9 @@
     <nav class="sidebar__nav" aria-label="Điều hướng quản trị">
       <a class="nav-item" href="admin-dashboard.html"><span class="nav-item__dot"></span><span class="nav-item__label">Tổng quan</span></a>
       <a class="nav-item" href="admin-user-management.html"><span class="nav-item__dot"></span><span class="nav-item__label">Tài khoản</span></a>
-      <a class="nav-item nav-item--active" href="admin-curriculum-config.html" aria-current="page"><span class="nav-item__dot"></span><span class="nav-item__label">Chương trình</span></a>
+      <a class="nav-item nav-item--active" href="admin-curriculum-config.html" aria-current="page"><span class="nav-item__dot"></span><span class="nav-item__label">Lớp học</span></a>
+      <a class="nav-item" href="admin-communications.html"><span class="nav-item__dot"></span><span class="nav-item__label">Thông báo &amp; Góp ý</span></a>
+      <a class="nav-item" href="admin-system.html"><span class="nav-item__dot"></span><span class="nav-item__label">Dữ liệu &amp; Hệ thống</span></a>
     </nav>
   </aside>
 
@@ -58,17 +61,17 @@
     </header>
 
     <main id="main" class="page-content bs" tabindex="-1">
-      <!-- D25 • admin_curriculum_config — vùng Bootstrap (.bs): dùng class Bootstrap, không dùng modifier cũ -->
+      <!-- D25 • admin_curriculum_config — quản lý lớp học, sĩ số và phân công giảng viên -->
       <div class="d-flex flex-column gap-4">
         <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
           <div>
-            <p class="page-head__eyebrow mb-2">Nội dung học &amp; lớp học</p>
-            <h1 class="h2 mb-1">Cấu hình chương trình</h1>
-            <p class="text-body-secondary small mb-0">Quản lý chương, danh mục phần mềm, lớp học và giảng viên phụ trách.</p>
+            <p class="page-head__eyebrow mb-2">Tổ chức đào tạo • CSE122</p>
+            <h1 class="h2 mb-1">Lớp học &amp; Phân công</h1>
+            <p class="text-body-secondary small mb-0">Mở lớp học phần, theo dõi sĩ số / tỷ lệ lấp đầy và phân quyền giảng viên phụ trách.</p>
           </div>
-          <div class="d-flex flex-wrap gap-3">
-            <button class="btn btn-secondary" id="btn-curriculum-history" type="button" aria-expanded="false" aria-controls="curriculum-history">Nhật ký hoạt động</button>
-            <button class="btn btn-primary" id="btn-add-chapter" type="button">Thêm chương</button>
+          <div class="d-flex flex-wrap gap-2">
+            <button class="btn btn-secondary" id="btn-curriculum-history" type="button" data-no-confirm="true" aria-expanded="false" aria-controls="curriculum-history">Nhật ký hoạt động</button>
+            <button class="btn btn-secondary" id="btn-export-classes-csv" type="button" data-no-confirm="true">Xuất báo cáo lớp (CSV)</button>
           </div>
         </div>
 
@@ -79,48 +82,13 @@
           </div>
         </div>
 
-        <div class="alert alert-info" role="note">
-          <p class="alert-heading">Phạm vi áp dụng</p>
-          <p class="alert-text">Lớp học và giảng viên phụ trách có hiệu lực ngay với trang Giảng viên. Thay đổi ở mục Chương và Phần mềm chưa ảnh hưởng tới nội dung học của sinh viên.</p>
-        </div>
-
-        <div class="row g-4">
-          <div class="col-12 col-lg-7">
-            <section class="card h-100 chapter-list" aria-labelledby="chapters-heading">
-              <div class="card-body">
-              <div class="d-flex flex-column gap-2">
-                <h2 id="chapters-heading" class="h3 mb-0">Thứ tự chương học</h2>
-                <p class="text-body-secondary small mb-0">Trạng thái và thứ tự chương ở đây chưa áp dụng vào danh sách bài học của sinh viên.</p>
-              </div>
-
-              <div class="chapter-list__items list-group list-group-flush mt-3">
-                <div class="list-group-item py-3 text-body-secondary small">Đang tải danh sách chương...</div>
-              </div>
-              </div>
-            </section>
-          </div>
-
-          <div class="col-12 col-lg-5">
-            <section class="card h-100 software-list" aria-labelledby="software-heading">
-              <div class="card-body">
-              <div class="d-flex flex-column gap-2">
-                <h2 id="software-heading" class="h3 mb-0">Danh mục phần mềm</h2>
-                <p class="text-body-secondary small mb-0">Phần mềm dùng trong các bài thực hành. Trạng thái Lưu trữ hiện chỉ đổi nhãn hiển thị trong danh mục này.</p>
-              </div>
-
-              <div class="software-list__items list-group list-group-flush mt-3">
-                <div class="list-group-item py-3 text-body-secondary small">Đang tải danh mục phần mềm...</div>
-              </div>
-
-              <button class="btn btn-secondary w-100 mt-3" id="btn-add-software" type="button">+ Thêm phần mềm</button>
-              </div>
-            </section>
-          </div>
-        </div>
-
         <section id="class-assign-section" class="assign-card stack" style="gap: var(--sp-5);" aria-labelledby="assign-heading">
-          <div class="section-heading">
-            <h2 id="assign-heading" class="section-heading__title">Lớp học &amp; giảng viên phụ trách</h2>
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div class="section-heading">
+              <h2 id="assign-heading" class="section-heading__title">Lớp học phần &amp; giảng viên phụ trách</h2>
+              <p class="section-heading__desc">Mọi thay đổi lớp học và phân công giảng viên có hiệu lực ngay với trang Giảng viên và Sinh viên.</p>
+            </div>
+            <span id="admin-classes-summary-badge" class="badge badge--info">Đang tải...</span>
           </div>
 
           <div id="admin-class-error" class="alert alert--error" role="alert" hidden>
@@ -128,7 +96,7 @@
             <p class="alert__desc"></p>
           </div>
 
-          <form id="admin-class-form" class="card stack" style="gap: var(--sp-4);" novalidate>
+          <form id="admin-class-form" class="card stack" style="gap: var(--sp-4);" novalidate data-guard-manual="true">
             <h3 class="section-heading__title" style="font-size: 1rem; margin: 0;">Tạo lớp học mới</h3>
 
             <div class="grid grid--3" style="gap: var(--sp-3);">
@@ -158,6 +126,10 @@
                 <label class="field__label" for="new-class-term">Học kỳ</label>
                 <input class="field__input" id="new-class-term" type="text" placeholder="Ví dụ: HK1 2026–2027">
               </div>
+              <div class="field">
+                <label class="field__label" for="new-class-capacity">Sĩ số tối đa</label>
+                <input class="field__input" id="new-class-capacity" type="number" min="5" max="200" value="35" placeholder="35">
+              </div>
             </div>
 
             <div class="d-flex flex-wrap justify-content-end gap-3">
@@ -172,6 +144,7 @@
                 <tr>
                   <th scope="col">Mã lớp</th>
                   <th scope="col">Thông tin lớp</th>
+                  <th scope="col">Sĩ số / Lấp đầy</th>
                   <th scope="col">Giảng viên phụ trách</th>
                   <th scope="col">Trạng thái</th>
                   <th scope="col">Thao tác</th>
@@ -179,10 +152,25 @@
               </thead>
               <tbody id="admin-assignments-tbody">
                 <tr>
-                  <td colspan="5" style="text-align:center; padding: 16px;">Đang tải danh sách lớp...</td>
+                  <td colspan="6" style="text-align:center; padding: 16px;">Đang tải danh sách lớp...</td>
                 </tr>
               </tbody>
             </table>
+          </div>
+        </section>
+
+        <section id="cse122-curriculum-overview" class="card" aria-labelledby="curriculum-overview-heading">
+          <div class="card-body d-flex flex-column gap-3">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+              <div>
+                <h2 id="curriculum-overview-heading" class="h4 mb-1">Khung chương trình chuẩn CSE122 (Chỉ đọc)</h2>
+                <p class="text-body-secondary small mb-0">Học liệu chuẩn hóa dùng chung cho tất cả lớp học phần (đồng bộ trực tiếp từ <code>db.json</code>).</p>
+              </div>
+              <span id="curriculum-overview-totals" class="badge badge--neutral">5 chương • 38 bài học • 24 thực hành</span>
+            </div>
+            <div id="curriculum-overview-list" class="list-group list-group-flush">
+              <div class="list-group-item py-3 text-body-secondary small">Đang tải khung chương trình chuẩn...</div>
+            </div>
           </div>
         </section>
       </div>

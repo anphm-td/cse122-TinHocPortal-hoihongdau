@@ -485,6 +485,8 @@
     "teacher-question-bank.html": "database",
     "admin-user-management.html": "user-cog",
     "admin-curriculum-config.html": "sliders",
+    "admin-communications.html": "bell",
+    "admin-system.html": "settings",
     "profile.html": "user",
     "settings.html": "settings",
     "notifications.html": "bell",

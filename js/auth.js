@@ -367,8 +367,15 @@
     if (user.status === "disabled") {
       return { ok: false, code: "disabled", message: "Tài khoản tạm bị vô hiệu hóa. Vui lòng liên hệ quản trị viên." };
     }
-    saveSession(user, !!remember);
-    return { ok: true, user: user };
+    var nowTs = Date.now();
+    var loggedRes = updateAccount(user.id, {
+      lastLoginAt: nowTs,
+      lastActiveAt: nowTs,
+      loginCount: (Number(user.loginCount) || 0) + 1
+    });
+    var finalUser = (loggedRes && loggedRes.ok && loggedRes.user) ? loggedRes.user : user;
+    saveSession(finalUser, !!remember);
+    return { ok: true, user: finalUser };
   }
 
   function register(payload) {
@@ -546,6 +553,14 @@
       }
     }
 
+    // Chặn chuyển đổi vai trò trái quy tắc nghiệp vụ (Option 1)
+    if (target.role === "student" && patch.role !== undefined && patch.role !== "student") {
+      return { ok: false, message: "Không thể chuyển tài khoản Sinh viên lên Giảng viên hoặc Quản trị viên. Vui lòng tạo tài khoản mới." };
+    }
+    if ((target.role === "teacher" || target.role === "admin") && patch.role === "student") {
+      return { ok: false, message: "Không thể hạ tài khoản Giảng viên hoặc Quản trị viên xuống Sinh viên." };
+    }
+
     // Luôn giữ ít nhất một quản trị viên đang hoạt động
     var nextRole = patch.role !== undefined ? patch.role : target.role;
     var nextStatus = patch.status !== undefined ? patch.status : target.status;
@@ -555,6 +570,45 @@
       }).length;
       if (!otherActiveAdmins) {
         return { ok: false, message: "Hệ thống phải giữ lại ít nhất một quản trị viên đang hoạt động." };
+      }
+    }
+
+    // Khi nâng Giảng viên lên Quản trị viên: gỡ phân công lớp và chuẩn hóa đơn vị nếu cần
+    if (target.role === "teacher" && nextRole === "admin") {
+      var storeApi = window.THPStore;
+      if (storeApi && typeof storeApi.load === "function" && typeof storeApi.save === "function") {
+        var classMap = storeApi.load("classTeacherMap") || {};
+        var oldEmailLow = String(target.email || "").toLowerCase();
+        var nextEmailLow = patch.email ? String(patch.email).toLowerCase() : "";
+        var oldNameLow = String(target.name || "").trim().toLowerCase();
+        var mapChanged = false;
+        Object.keys(classMap).forEach(function (k) {
+          var entry = classMap[k];
+          if (!entry) return;
+          var entryEmailLow = entry.teacherEmail ? String(entry.teacherEmail).toLowerCase() : "";
+          var hitId = entry.teacherId && entry.teacherId === target.id;
+          var hitEmail = entryEmailLow && ((oldEmailLow && entryEmailLow === oldEmailLow) || (nextEmailLow && entryEmailLow === nextEmailLow));
+          var hitName = !entry.teacherId && !entryEmailLow && entry.teacherName && oldNameLow && String(entry.teacherName).trim().toLowerCase() === oldNameLow;
+          if (hitId || hitEmail || hitName) {
+            entry.teacherId = "";
+            entry.teacherEmail = "";
+            entry.teacherName = "";
+            mapChanged = true;
+          }
+        });
+        if (mapChanged) storeApi.save("classTeacherMap", classMap);
+      }
+
+      var effectiveUnit = String(patch.unit !== undefined ? patch.unit : (target.unit || "")).trim();
+      var looksLikeClassCode = /^CSE\d/i.test(effectiveUnit);
+      if (!looksLikeClassCode && effectiveUnit && storeApi && typeof storeApi.load === "function") {
+        var knownClasses = storeApi.load("classes") || [];
+        looksLikeClassCode = knownClasses.some(function (c) {
+          return c && c.code && String(c.code).trim().toLowerCase() === effectiveUnit.toLowerCase();
+        });
+      }
+      if (!effectiveUnit || looksLikeClassCode) {
+        patch.unit = "Toàn hệ thống";
       }
     }
 
@@ -749,7 +803,9 @@
         items = [
           { href: "admin-dashboard.html", label: "Tổng quan" },
           { href: "admin-user-management.html", label: "Tài khoản" },
-          { href: "admin-curriculum-config.html", label: "Chương trình" }
+          { href: "admin-curriculum-config.html", label: "Lớp học" },
+          { href: "admin-communications.html", label: "Thông báo & Góp ý" },
+          { href: "admin-system.html", label: "Dữ liệu & Hệ thống" }
         ];
       } else {
         items = [
@@ -1266,6 +1322,7 @@
     var codeInput = document.getElementById("account-code");
     var emailInput = document.getElementById("account-email");
     var roleInput = document.getElementById("account-role");
+    var roleHint = document.getElementById("account-role-hint");
     var unitInput = document.getElementById("account-unit");
     var classSelect = document.getElementById("account-class-select");
     var unitLabel = document.getElementById("account-unit-label");
@@ -1298,6 +1355,42 @@
         return '<option value="' + escapeHtml(o.code) + '">' + escapeHtml(o.label) + '</option>';
       }).join("");
       classSelect.value = selectedCode || opts[0].code;
+    }
+
+    function syncRoleFieldForMode(user, editingSelf) {
+      if (!roleInput) return;
+      Array.prototype.forEach.call(roleInput.options || [], function (opt) {
+        opt.disabled = false;
+      });
+      if (!user) {
+        roleInput.disabled = false;
+        if (roleHint) {
+          roleHint.textContent = "";
+          roleHint.hidden = true;
+        }
+        return;
+      }
+      var studentOpt = roleInput.querySelector('option[value="student"]');
+      if (editingSelf) {
+        roleInput.disabled = true;
+        if (roleHint) {
+          roleHint.textContent = "Bạn không thể tự thay đổi vai trò của tài khoản đang đăng nhập.";
+          roleHint.hidden = false;
+        }
+      } else if (user.role === "student") {
+        roleInput.disabled = true;
+        if (roleHint) {
+          roleHint.textContent = "Vai trò Sinh viên cố định theo hồ sơ học tập; muốn cấp quyền Giảng viên/Quản trị viên vui lòng tạo tài khoản mới.";
+          roleHint.hidden = false;
+        }
+      } else {
+        roleInput.disabled = false;
+        if (studentOpt) studentOpt.disabled = true;
+        if (roleHint) {
+          roleHint.textContent = "Chỉ cho phép chuyển đổi giữa Giảng viên và Quản trị viên (không thể hạ xuống Sinh viên).";
+          roleHint.hidden = false;
+        }
+      }
     }
 
     function syncUnitFieldByRole(role, currentUnit) {
@@ -1385,6 +1478,11 @@
 
       if (sortKey) {
         list.sort(function (a, b) {
+          if (sortKey === "lastActiveAt" || sortKey === "activeMinutes") {
+            var na = Number(a[sortKey] || a.lastLoginAt || 0);
+            var nb = Number(b[sortKey] || b.lastLoginAt || 0);
+            return (na - nb) * sortDir;
+          }
           var va = normSearch(a[sortKey] || "");
           var vb = normSearch(b[sortKey] || "");
           if (va < vb) return -1 * sortDir;
@@ -1430,7 +1528,7 @@
       }
 
       if (list.length === 0) {
-        tableBody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding: 24px; color: var(--c-text-muted);">Không tìm thấy tài khoản phù hợp.</td></tr>';
+        tableBody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding: 24px; color: var(--c-text-muted);">Không tìm thấy tài khoản phù hợp.</td></tr>';
         if (selectAllCb) selectAllCb.checked = false;
         updateBulkBar();
         return;
@@ -1456,6 +1554,29 @@
           }
           return acc;
         }, []);
+      }
+
+      function formatActivityCell(u) {
+        var ts = Number(u.lastActiveAt || u.lastLoginAt || 0);
+        var mins = Number(u.activeMinutes || 0);
+        var logins = Number(u.loginCount || 0);
+        if (!ts) {
+          return '<div class="user-cell"><span style="font-size:12.5px;color:var(--c-text-muted,#64748b);">Chưa đăng nhập</span><span style="font-size:11.5px;color:var(--c-text-muted,#64748b);">0 phút</span></div>';
+        }
+        var diffMin = Math.max(0, Math.floor((Date.now() - ts) / 60000));
+        var rel = diffMin < 2
+          ? "Vừa xong"
+          : diffMin < 60
+          ? diffMin + " phút trước"
+          : diffMin < 1440
+          ? Math.floor(diffMin / 60) + " giờ trước"
+          : Math.floor(diffMin / 1440) + " ngày trước";
+        var hrs = Math.floor(mins / 60);
+        var rem = mins % 60;
+        var dur = mins > 0 ? (hrs > 0 ? hrs + "g " + rem + "p" : rem + " phút") : "0 phút";
+        var exact = new Date(ts).toLocaleString("vi-VN");
+        var metaText = "Tổng: " + dur + (logins > 0 ? " • " + logins + " lượt" : "");
+        return '<div class="user-cell" title="Hoạt động lúc: ' + escapeHtml(exact) + '"><span style="font-size:12.5px;font-weight:500;">' + escapeHtml(rel) + '</span><span style="font-size:11.5px;color:var(--c-text-muted,#64748b);">' + escapeHtml(metaText) + '</span></div>';
       }
 
       var rowMenuSeq = 0;
@@ -1493,16 +1614,17 @@
             '<td data-label="Mã số"><span class="mono" style="font-size:12.5px;color:var(--c-text-secondary,#64748b);">' + escapeHtml(u.code || "—") + '</span></td>' +
             '<td data-label="Vai trò">' + roleBadgeHtml(u.role) + '</td>' +
             '<td data-label="Lớp / Đơn vị">' + unitHtml + '</td>' +
+            '<td data-label="Hoạt động gần nhất">' + formatActivityCell(u) + '</td>' +
             '<td data-label="Trạng thái">' + statusHtml + '</td>' +
             '<td data-label="Thao tác" style="text-align:right;">' +
               '<div class="thp-row-menu" data-row-menu>' +
                 '<button type="button" class="thp-row-menu__trigger" data-row-menu-trigger aria-haspopup="menu" aria-expanded="false" aria-controls="' + rowMenuId + '" aria-label="Chức năng cho ' + escapeHtml(u.name) + '">Chức năng ▾</button>' +
                 '<div class="thp-row-menu__dropdown" role="menu" id="' + rowMenuId + '" data-row-menu-dropdown hidden>' +
                   '<button type="button" role="menuitem" class="thp-row-menu__item" data-edit-user="' + escapeHtml(u.id) + '">Sửa thông tin</button>' +
-                  '<button type="button" role="menuitem" class="thp-row-menu__item"' + (isSelf ? ' disabled aria-disabled="true" title="Không thể tự vô hiệu hóa tài khoản đang đăng nhập"' : "") + ' data-toggle-user="' + escapeHtml(u.id) + '">' + toggleText + '</button>' +
-                  '<button type="button" role="menuitem" class="thp-row-menu__item" data-reset-pw="' + escapeHtml(u.id) + '">Đặt lại mật khẩu</button>' +
+                  '<button type="button" role="menuitem" class="thp-row-menu__item" data-guard-manual="true"' + (isSelf ? ' disabled aria-disabled="true" title="Không thể tự vô hiệu hóa tài khoản đang đăng nhập"' : "") + ' data-toggle-user="' + escapeHtml(u.id) + '">' + toggleText + '</button>' +
+                  '<button type="button" role="menuitem" class="thp-row-menu__item" data-guard-manual="true" data-reset-pw="' + escapeHtml(u.id) + '">Đặt lại mật khẩu</button>' +
                   '<div class="thp-row-menu__sep" role="separator"></div>' +
-                  '<button type="button" role="menuitem" class="thp-row-menu__item thp-row-menu__item--danger"' + (isSelf ? ' disabled aria-disabled="true" title="Không thể tự xóa tài khoản đang đăng nhập"' : isDemo ? ' disabled aria-disabled="true" title="Tài khoản dùng thử có sẵn của hệ thống — không thể xóa"' : "") + ' data-delete-user="' + escapeHtml(u.id) + '">Xóa tài khoản</button>' +
+                  '<button type="button" role="menuitem" class="thp-row-menu__item thp-row-menu__item--danger" data-guard-manual="true"' + (isSelf ? ' disabled aria-disabled="true" title="Không thể tự xóa tài khoản đang đăng nhập"' : isDemo ? ' disabled aria-disabled="true" title="Tài khoản dùng thử có sẵn của hệ thống — không thể xóa"' : "") + ' data-delete-user="' + escapeHtml(u.id) + '">Xóa tài khoản</button>' +
                 '</div>' +
               '</div>' +
             '</td>' +
@@ -1527,6 +1649,15 @@
       if (window.THPStore && typeof window.THPStore.toast === "function") {
         window.THPStore.toast(title, msg, type || "success");
       }
+    }
+
+    // Xác nhận dùng chung qua window.THPGuard
+    function askConfirm(opts) {
+      opts = opts || {};
+      if (window.THPGuard && typeof window.THPGuard.confirm === "function") {
+        return window.THPGuard.confirm(opts);
+      }
+      return Promise.resolve(window.confirm((opts.title ? opts.title + "\n\n" : "") + (opts.message || "")));
     }
 
     function notifyUser(user, title, detail) {
@@ -1599,7 +1730,7 @@
       if (editorTitle) editorTitle.textContent = "Chỉnh sửa tài khoản";
       if (editorDesc) editorDesc.textContent = EDIT_DESC;
       if (submitBtn) submitBtn.textContent = "Lưu thay đổi";
-      if (roleInput) roleInput.disabled = false;
+      syncRoleFieldForMode(null, false);
       if (statusInput) statusInput.disabled = false;
       if (pwField) pwField.hidden = true;
       if (pwInput) pwInput.value = "";
@@ -1683,8 +1814,8 @@
         if (emailInput) emailInput.value = u.email;
         if (roleInput) {
           roleInput.value = u.role;
-          roleInput.disabled = editingSelf;
         }
+        syncRoleFieldForMode(u, editingSelf);
         syncUnitFieldByRole(u.role, u.unit || "");
         if (statusInput) {
           statusInput.value = u.status || "active";
@@ -1701,30 +1832,41 @@
         if (!target) return;
         var current = getSession();
         if (current && current.id === target.id) {
-          if (window.THPStore) {
-            window.THPStore.toast("Không thể thực hiện", "Không thể tự vô hiệu hóa tài khoản quản trị đang đăng nhập.", "warning");
-          }
+          showToast("Không thể thực hiện", "Không thể tự vô hiệu hóa tài khoản quản trị đang đăng nhập.", "warning");
           return;
         }
         var nextStatus = target.status === "disabled" ? "active" : "disabled";
-        var toggleRes = updateAccount(target.id, { status: nextStatus });
-        if (!toggleRes.ok) {
-          showToast("Không thể thực hiện", toggleRes.message, "warning");
-          return;
+        var toggleConfirmOpts = {
+          title: nextStatus === "active" ? "Xác nhận kích hoạt tài khoản" : "Xác nhận vô hiệu hóa tài khoản",
+          message: (nextStatus === "active" ? "Mở lại quyền đăng nhập cho " : "Tạm khóa quyền đăng nhập của ") + '"' + target.name + '" (' + target.email + ')?',
+          confirmLabel: nextStatus === "active" ? "Kích hoạt" : "Vô hiệu hóa",
+          danger: nextStatus === "disabled"
+        };
+        if (nextStatus === "disabled") {
+          toggleConfirmOpts.rule = "account-impact";
+          toggleConfirmOpts.context = { user: target, action: "disable", nextStatus: "disabled" };
         }
-        logAdminAction("Admin " + (nextStatus === "active" ? "kích hoạt" : "vô hiệu hóa") + " tài khoản " + (target.code || target.name));
-        notifyUser(
-          target,
-          nextStatus === "active" ? "Tài khoản của bạn đã được kích hoạt" : "Tài khoản của bạn tạm bị vô hiệu hóa",
-          nextStatus === "active"
-            ? "Quản trị viên đã kích hoạt lại quyền truy cập hệ thống cho tài khoản của bạn."
-            : "Quản trị viên đã tạm khóa tài khoản của bạn. Vui lòng liên hệ quản trị nếu cần hỗ trợ."
-        );
-        showToast(
-          nextStatus === "active" ? "Đã kích hoạt tài khoản" : "Đã vô hiệu hóa tài khoản",
-          target.name + " (" + target.email + ") • Đã gửi thông báo"
-        );
-        render();
+        askConfirm(toggleConfirmOpts).then(function (ok) {
+          if (!ok) return;
+          var toggleRes = updateAccount(target.id, { status: nextStatus });
+          if (!toggleRes.ok) {
+            showToast("Không thể thực hiện", toggleRes.message, "warning");
+            return;
+          }
+          logAdminAction("Admin " + (nextStatus === "active" ? "kích hoạt" : "vô hiệu hóa") + " tài khoản " + (target.code || target.name));
+          notifyUser(
+            target,
+            nextStatus === "active" ? "Tài khoản của bạn đã được kích hoạt" : "Tài khoản của bạn tạm bị vô hiệu hóa",
+            nextStatus === "active"
+              ? "Quản trị viên đã kích hoạt lại quyền truy cập hệ thống cho tài khoản của bạn."
+              : "Quản trị viên đã tạm khóa tài khoản của bạn. Vui lòng liên hệ quản trị nếu cần hỗ trợ."
+          );
+          showToast(
+            nextStatus === "active" ? "Đã kích hoạt tài khoản" : "Đã vô hiệu hóa tài khoản",
+            target.name + " (" + target.email + ") • Đã gửi thông báo"
+          );
+          render();
+        });
         return;
       }
 
@@ -1732,19 +1874,26 @@
       if (resetBtn) {
         var resetTarget = findById(resetBtn.getAttribute("data-reset-pw"));
         if (!resetTarget) return;
-        if (!window.confirm('Đặt lại mật khẩu của "' + resetTarget.name + '" về mặc định 12345678?\nNgười dùng sẽ phải đổi mật khẩu ở lần đăng nhập đầu tiên.')) return;
-        var resetRes = updateAccount(resetTarget.id, { password: "12345678", mustChangePassword: true });
-        if (!resetRes.ok) {
-          showToast("Không thể đặt lại mật khẩu", resetRes.message, "error");
-          return;
-        }
-        logAdminAction("Admin đặt lại mật khẩu cho " + (resetTarget.code || resetTarget.name));
-        notifyUser(
-          resetTarget,
-          "Quản trị viên đã đặt lại mật khẩu tài khoản của bạn",
-          "Mật khẩu mới mặc định là 12345678. Bạn sẽ phải đổi mật khẩu ở lần đăng nhập đầu tiên."
-        );
-        showToast("Đã đặt lại mật khẩu", resetTarget.name + " • MK mới: 12345678 (bắt buộc đổi ở lần đăng nhập đầu)");
+        askConfirm({
+          title: "Xác nhận đặt lại mật khẩu",
+          message: 'Đặt lại mật khẩu của "' + resetTarget.name + '" (' + resetTarget.email + ') về mặc định 12345678?\nNgười dùng sẽ phải đổi mật khẩu ở lần đăng nhập đầu tiên.',
+          confirmLabel: "Đặt lại mật khẩu",
+          danger: false
+        }).then(function (ok) {
+          if (!ok) return;
+          var resetRes = updateAccount(resetTarget.id, { password: "12345678", mustChangePassword: true });
+          if (!resetRes.ok) {
+            showToast("Không thể đặt lại mật khẩu", resetRes.message, "error");
+            return;
+          }
+          logAdminAction("Admin đặt lại mật khẩu cho " + (resetTarget.code || resetTarget.name));
+          notifyUser(
+            resetTarget,
+            "Quản trị viên đã đặt lại mật khẩu tài khoản của bạn",
+            "Mật khẩu mới mặc định là 12345678. Bạn sẽ phải đổi mật khẩu ở lần đăng nhập đầu tiên."
+          );
+          showToast("Đã đặt lại mật khẩu", resetTarget.name + " • MK mới: 12345678 (bắt buộc đổi ở lần đăng nhập đầu)");
+        });
         return;
       }
 
@@ -1754,19 +1903,28 @@
         if (!delTarget) return;
         var curUser = getSession();
         if (curUser && curUser.id === delTarget.id) {
-          alert("Không thể tự xóa tài khoản quản trị đang đăng nhập.");
+          showToast("Không thể thực hiện", "Không thể tự xóa tài khoản quản trị đang đăng nhập.", "warning");
           return;
         }
-        if (!window.confirm('Xóa vĩnh viễn tài khoản "' + delTarget.name + '" (' + delTarget.email + ')?')) return;
-        var delRes = deleteAccount(delTarget.id);
-        if (!delRes.ok) {
-          alert(delRes.message || "Không thể xóa tài khoản.");
-          return;
-        }
-        if (editIdInput && editIdInput.value === delTarget.id) resetForm();
-        logAdminAction("Admin xóa tài khoản " + (delTarget.code || delTarget.name));
-        showToast("Đã xóa tài khoản", delTarget.name + " đã được xóa khỏi hệ thống.", "warning");
-        render();
+        askConfirm({
+          title: "Xác nhận xóa vĩnh viễn tài khoản",
+          message: 'Xóa vĩnh viễn tài khoản "' + delTarget.name + '" (' + delTarget.email + ') cùng bài nộp và thông báo riêng?\nThao tác này không thể hoàn tác.',
+          confirmLabel: "Xóa vĩnh viễn",
+          danger: true,
+          rule: "account-impact",
+          context: { user: delTarget, action: "delete" }
+        }).then(function (ok) {
+          if (!ok) return;
+          var delRes = deleteAccount(delTarget.id);
+          if (!delRes.ok) {
+            showToast("Không thể xóa tài khoản", delRes.message || "Không thể xóa tài khoản.", "warning");
+            return;
+          }
+          if (editIdInput && editIdInput.value === delTarget.id) resetForm();
+          logAdminAction("Admin xóa tài khoản " + (delTarget.code || delTarget.name));
+          showToast("Đã xóa tài khoản", delTarget.name + " đã được xóa khỏi hệ thống.", "warning");
+          render();
+        });
       }
     });
 
@@ -1889,41 +2047,54 @@
             return;
           }
           var startIdx = /email|hoten|maso/i.test(rows[0].join(" ")) ? 1 : 0;
-          var added = 0;
-          var skipped = 0;
-          var firstSkipReason = "";
-          for (var i = startIdx; i < rows.length; i++) {
-            var cols = rows[i];
-            var code = cols[0] || "";
-            var name = cols[1] || "";
-            var email = cols[2] || "";
-            // Chuẩn hóa tiếng Việt (bỏ dấu, đ→d) để "Giảng viên"/"giang vien"/"GV" đều khớp
-            var roleRaw = normSearch(cols[3] || "student").trim();
-            var role = roleRaw === "teacher" || roleRaw === "giang vien" || roleRaw === "gv"
-              ? "teacher"
-              : (roleRaw === "admin" || roleRaw === "quan tri vien" ? "admin" : "student");
-            var unit = cols[4] || (role === "teacher" ? "Bộ môn Tin" : role === "admin" ? "Toàn hệ thống" : "CSE122.01");
-            var phone = cols[5] || "";
-            var status = (cols[6] || "active").toLowerCase() === "disabled" ? "disabled" : "active";
-            if (!name || !email) {
-              skipped += 1;
-              if (!firstSkipReason) firstSkipReason = "dòng " + (i + 1) + " thiếu Họ tên/Email";
-              continue;
-            }
-            var res = addAccount({ code: code, name: name, email: email, role: role, unit: unit, phone: phone, status: status });
-            if (res.ok) added += 1;
-            else {
-              skipped += 1;
-              if (!firstSkipReason) firstSkipReason = "dòng " + (i + 1) + ": " + res.message;
-            }
+          var dataCount = Math.max(0, rows.length - startIdx);
+          if (!dataCount) {
+            showToast("Tệp CSV trống", "Không có dòng dữ liệu nào sau dòng tiêu đề.", "error");
+            return;
           }
-          if (added > 0) {
-            logAdminAction("Admin nhập hàng loạt " + added + " tài khoản từ tệp " + file.name);
-            render();
-            showToast("Nhập CSV thành công", "Đã thêm " + added + " tài khoản mới" + (skipped ? (" (bỏ qua " + skipped + " dòng trùng/lỗi; " + firstSkipReason + ")") : "") + ".");
-          } else {
-            showToast("Không thêm được tài khoản nào", "Tất cả " + skipped + " dòng đều bị trùng hoặc thiếu dữ liệu" + (firstSkipReason ? " (" + firstSkipReason + ")" : "") + ". Định dạng: MaSo,HoTen,Email,VaiTro,LopDonVi.", "warning");
-          }
+          askConfirm({
+            title: "Xác nhận nhập tài khoản từ CSV",
+            message: 'Nhập ' + dataCount + ' dòng dữ liệu từ tệp "' + file.name + '" vào hệ thống?\nCác dòng trùng email, trùng mã số hoặc thiếu thông tin sẽ tự động bỏ qua.',
+            confirmLabel: "Xác nhận nhập",
+            danger: false
+          }).then(function (ok) {
+            if (!ok) return;
+            var added = 0;
+            var skipped = 0;
+            var firstSkipReason = "";
+            for (var i = startIdx; i < rows.length; i++) {
+              var cols = rows[i];
+              var code = cols[0] || "";
+              var name = cols[1] || "";
+              var email = cols[2] || "";
+              // Chuẩn hóa tiếng Việt (bỏ dấu, đ→d) để "Giảng viên"/"giang vien"/"GV" đều khớp
+              var roleRaw = normSearch(cols[3] || "student").trim();
+              var role = roleRaw === "teacher" || roleRaw === "giang vien" || roleRaw === "gv"
+                ? "teacher"
+                : (roleRaw === "admin" || roleRaw === "quan tri vien" ? "admin" : "student");
+              var unit = cols[4] || (role === "teacher" ? "Bộ môn Tin" : role === "admin" ? "Toàn hệ thống" : "CSE122.01");
+              var phone = cols[5] || "";
+              var status = (cols[6] || "active").toLowerCase() === "disabled" ? "disabled" : "active";
+              if (!name || !email) {
+                skipped += 1;
+                if (!firstSkipReason) firstSkipReason = "dòng " + (i + 1) + " thiếu Họ tên/Email";
+                continue;
+              }
+              var res = addAccount({ code: code, name: name, email: email, role: role, unit: unit, phone: phone, status: status });
+              if (res.ok) added += 1;
+              else {
+                skipped += 1;
+                if (!firstSkipReason) firstSkipReason = "dòng " + (i + 1) + ": " + res.message;
+              }
+            }
+            if (added > 0) {
+              logAdminAction("Admin nhập hàng loạt " + added + " tài khoản từ tệp " + file.name);
+              render();
+              showToast("Nhập CSV thành công", "Đã thêm " + added + " tài khoản mới" + (skipped ? (" (bỏ qua " + skipped + " dòng trùng/lỗi; " + firstSkipReason + ")") : "") + ".");
+            } else {
+              showToast("Không thêm được tài khoản nào", "Tất cả " + skipped + " dòng đều bị trùng hoặc thiếu dữ liệu" + (firstSkipReason ? " (" + firstSkipReason + ")" : "") + ". Định dạng: MaSo,HoTen,Email,VaiTro,LopDonVi.", "warning");
+            }
+          });
         };
         reader.readAsText(file, "utf-8");
       });
@@ -2018,43 +2189,66 @@
       bulkBarEl.addEventListener("click", function (e) {
         var actBtn = e.target.closest("[data-bulk-action]");
         if (!actBtn) return;
-        var act = actBtn.getAttribute("data-bulk-action");
+        var bulkAction = actBtn.getAttribute("data-bulk-action");
         var ids = Object.keys(selectedIds).filter(function (k) { return selectedIds[k]; });
         if (!ids.length) return;
-        if (act === "delete") {
-          if (!window.confirm("Xóa vĩnh viễn " + ids.length + " tài khoản đã chọn?")) return;
-          var delCnt = 0;
-          var delSkipped = 0;
-          ids.forEach(function (id) {
-            var r = deleteAccount(id);
-            if (r && r.ok) delCnt += 1;
-            else delSkipped += 1;
+        var matchedUsers = ids.map(function (id) { return findById(id); }).filter(Boolean);
+        if (bulkAction === "delete") {
+          askConfirm({
+            title: "Xác nhận xóa hàng loạt",
+            message: "Xóa vĩnh viễn " + ids.length + " tài khoản đã chọn khỏi hệ thống?\nThao tác này không thể hoàn tác.",
+            confirmLabel: "Xóa " + ids.length + " tài khoản",
+            danger: true,
+            rule: "account-impact",
+            context: { users: matchedUsers, action: bulkAction, nextStatus: undefined }
+          }).then(function (ok) {
+            if (!ok) return;
+            var delCnt = 0;
+            var delSkipped = 0;
+            ids.forEach(function (id) {
+              var r = deleteAccount(id);
+              if (r && r.ok) delCnt += 1;
+              else delSkipped += 1;
+            });
+            selectedIds = {};
+            logAdminAction("Admin xóa hàng loạt " + delCnt + " tài khoản");
+            showToast(
+              delCnt ? "Đã xóa hàng loạt" : "Không xóa được tài khoản nào",
+              "Đã xóa " + delCnt + " tài khoản khỏi hệ thống." + (delSkipped ? (" " + delSkipped + " tài khoản bị giữ lại (tài khoản đang đăng nhập, quản trị viên cuối cùng hoặc tài khoản dùng thử có sẵn).") : ""),
+              "warning"
+            );
+            render();
           });
-          selectedIds = {};
-          logAdminAction("Admin xóa hàng loạt " + delCnt + " tài khoản");
-          showToast(
-            delCnt ? "Đã xóa hàng loạt" : "Không xóa được tài khoản nào",
-            "Đã xóa " + delCnt + " tài khoản khỏi hệ thống." + (delSkipped ? (" " + delSkipped + " tài khoản bị giữ lại (tài khoản đang đăng nhập, quản trị viên cuối cùng hoặc tài khoản dùng thử có sẵn).") : ""),
-            "warning"
-          );
-          render();
           return;
         }
-        var nextSt = act === "disabled" ? "disabled" : "active";
-        var doneCnt = 0;
-        var keptCnt = 0;
-        ids.forEach(function (id) {
-          var r = updateAccount(id, { status: nextSt });
-          if (r && r.ok) doneCnt += 1;
-          else keptCnt += 1;
+        var nextSt = bulkAction === "disabled" ? "disabled" : "active";
+        var bulkConfirmOpts = {
+          title: nextSt === "active" ? "Xác nhận kích hoạt hàng loạt" : "Xác nhận vô hiệu hóa hàng loạt",
+          message: "Chuyển " + ids.length + " tài khoản đã chọn sang trạng thái " + (nextSt === "active" ? "Hoạt động" : "Vô hiệu hóa") + "?",
+          confirmLabel: nextSt === "active" ? "Kích hoạt" : "Vô hiệu hóa",
+          danger: nextSt === "disabled"
+        };
+        if (bulkAction === "disabled") {
+          bulkConfirmOpts.rule = "account-impact";
+          bulkConfirmOpts.context = { users: matchedUsers, action: bulkAction, nextStatus: "disabled" };
+        }
+        askConfirm(bulkConfirmOpts).then(function (ok) {
+          if (!ok) return;
+          var doneCnt = 0;
+          var keptCnt = 0;
+          ids.forEach(function (id) {
+            var r = updateAccount(id, { status: nextSt });
+            if (r && r.ok) doneCnt += 1;
+            else keptCnt += 1;
+          });
+          selectedIds = {};
+          logAdminAction("Admin chuyển " + doneCnt + " tài khoản sang trạng thái " + (nextSt === "active" ? "Hoạt động" : "Vô hiệu hóa"));
+          showToast(
+            "Đã cập nhật hàng loạt",
+            doneCnt + " tài khoản → " + (nextSt === "active" ? "Hoạt động" : "Vô hiệu hóa") + (keptCnt ? (" • " + keptCnt + " tài khoản được giữ nguyên (quản trị viên cuối cùng hoặc tài khoản đang đăng nhập)") : "")
+          );
+          render();
         });
-        selectedIds = {};
-        logAdminAction("Admin chuyển " + doneCnt + " tài khoản sang trạng thái " + (nextSt === "active" ? "Hoạt động" : "Vô hiệu hóa"));
-        showToast(
-          "Đã cập nhật hàng loạt",
-          doneCnt + " tài khoản → " + (nextSt === "active" ? "Hoạt động" : "Vô hiệu hóa") + (keptCnt ? (" • " + keptCnt + " tài khoản được giữ nguyên (quản trị viên cuối cùng hoặc tài khoản đang đăng nhập)") : "")
-        );
-        render();
       });
     }
 
@@ -2169,35 +2363,69 @@
           status: statusInput ? statusInput.value : "active"
         };
         if (!editId && pwInput && pwInput.value) payload.password = pwInput.value;
-        var res = editId ? updateAccount(editId, payload) : addAccount(payload);
-        if (!res.ok) {
-          if (formError) {
-            var errDesc = formError.querySelector(".alert__desc") || formError.querySelector(".alert-message");
-            if (errDesc) errDesc.textContent = res.message;
-            formError.hidden = false;
+
+        function commitSave() {
+          var res = editId ? updateAccount(editId, payload) : addAccount(payload);
+          if (!res.ok) {
+            if (formError) {
+              var errDesc = formError.querySelector(".alert__desc") || formError.querySelector(".alert-message");
+              if (errDesc) errDesc.textContent = res.message;
+              formError.hidden = false;
+            }
+            return;
           }
-          return;
-        }
-        logAdminAction(
-          editId
-            ? "Admin cập nhật tài khoản " + (res.user.code || res.user.name)
-            : "Admin tạo tài khoản mới " + (res.user.code || res.user.name) + " (" + roleLabel(res.user.role) + ")"
-        );
-        notifyUser(
-          res.user,
-          editId ? "Quản trị viên đã cập nhật thông tin tài khoản của bạn" : "Quản trị viên đã tạo tài khoản cho bạn",
-          "Vai trò: " + roleLabel(res.user.role) + (res.user.unit ? " • Lớp/Đơn vị: " + res.user.unit : "")
-        );
-        showToast(
-          editId ? "Đã cập nhật tài khoản" : "Đã tạo tài khoản mới",
-          res.user.name + " (" + res.user.email + ")" + (
+          logAdminAction(
             editId
-              ? " • Đã gửi thông báo"
-              : (res.user.mustChangePassword ? " • MK mặc định 12345678, phải đổi ở lần đăng nhập đầu" : "")
-          )
-        );
-        resetForm();
-        render();
+              ? "Admin cập nhật tài khoản " + (res.user.code || res.user.name)
+              : "Admin tạo tài khoản mới " + (res.user.code || res.user.name) + " (" + roleLabel(res.user.role) + ")"
+          );
+          notifyUser(
+            res.user,
+            editId ? "Quản trị viên đã cập nhật thông tin tài khoản của bạn" : "Quản trị viên đã tạo tài khoản cho bạn",
+            "Vai trò: " + roleLabel(res.user.role) + (res.user.unit ? " • Lớp/Đơn vị: " + res.user.unit : "")
+          );
+          showToast(
+            editId ? "Đã cập nhật tài khoản" : "Đã tạo tài khoản mới",
+            res.user.name + " (" + res.user.email + ")" + (
+              editId
+                ? " • Đã gửi thông báo"
+                : (res.user.mustChangePassword ? " • MK mặc định 12345678, phải đổi ở lần đăng nhập đầu" : "")
+            )
+          );
+          resetForm();
+          render();
+        }
+
+        if (editId) {
+          var prevUser = findById(editId);
+          var diffs = [];
+          if (prevUser) {
+            if (payload.name !== (prevUser.name || "")) diffs.push("• Họ tên: " + prevUser.name + " → " + payload.name);
+            if (payload.code !== (prevUser.code || "")) diffs.push("• Mã số: " + (prevUser.code || "—") + " → " + (payload.code || "—"));
+            if (payload.email.toLowerCase() !== String(prevUser.email || "").toLowerCase()) diffs.push("• Email: " + prevUser.email + " → " + payload.email);
+            if (payload.role !== prevUser.role) diffs.push("• Vai trò: " + roleLabel(prevUser.role) + " → " + roleLabel(payload.role));
+            if (payload.unit !== (prevUser.unit || "")) diffs.push("• Lớp/Đơn vị: " + (prevUser.unit || "—") + " → " + (payload.unit || "—"));
+            if (payload.status !== (prevUser.status || "active")) {
+              diffs.push("• Trạng thái: " + (prevUser.status === "disabled" ? "Vô hiệu hóa" : "Hoạt động") + " → " + (payload.status === "disabled" ? "Vô hiệu hóa" : "Hoạt động"));
+            }
+          }
+          if (!diffs.length) {
+            showToast("Chưa có thay đổi nào", "Bạn chưa chỉnh sửa thông tin nào của tài khoản này.", "info");
+            return;
+          }
+          askConfirm({
+            title: "Xác nhận lưu thay đổi tài khoản",
+            message: 'Áp dụng các thay đổi sau cho "' + (prevUser ? prevUser.name : payload.name) + '":\n' + diffs.join("\n"),
+            confirmLabel: "Xác nhận lưu",
+            danger: !!(prevUser && (payload.role !== prevUser.role || (payload.status === "disabled" && prevUser.status !== "disabled"))),
+            rule: "account-impact",
+            context: { user: prevUser, action: "edit", nextRole: payload.role, nextStatus: payload.status }
+          }).then(function (ok) {
+            if (ok) commitSave();
+          });
+        } else {
+          commitSave();
+        }
       });
     }
 
