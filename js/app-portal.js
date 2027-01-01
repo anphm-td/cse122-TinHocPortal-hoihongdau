@@ -296,43 +296,50 @@
 
   /* ---------- 3. Khách: Góp ý chủ đề (visitor-topic-feedback.html) ---------- */
   function initVisitorFeedback() {
-    var form = document.querySelector(".feedback-layout form");
-    var listWrap = document.querySelector('.feedback-layout aside .stack[style*="gap: var(--sp-3)"]');
+    var form = document.getElementById("fb-topic") && document.getElementById("fb-topic").form;
+    var listWrap = document.querySelector('aside[aria-labelledby="sent-title"] .stack');
     if (!form || !listWrap) return;
 
     var S = window.THPStore;
-    var alertBox = form.querySelector(".alert--success");
+    var alertBox = form.querySelector(".alert-success, .alert--success");
     var nameInput = document.getElementById("fb-name");
     var emailInput = document.getElementById("fb-email");
     var topicInput = document.getElementById("fb-topic");
     var reasonInput = document.getElementById("fb-reason");
 
     var session = window.THPAuth ? window.THPAuth.getSession() : null;
-    if (session) {
-      if (nameInput) nameInput.value = session.name;
-      if (emailInput) emailInput.value = session.email;
-    } else {
-      if (topicInput) topicInput.value = "";
-      if (reasonInput) reasonInput.value = "";
-    }
+    nameInput.value = session ? session.name : "";
+    emailInput.value = session ? session.email : "";
+    emailInput.readOnly = !!session;
+    topicInput.value = "";
+    reasonInput.value = "";
+    var guestIds = new Set();
+    try {
+      guestIds = new Set(JSON.parse(sessionStorage.getItem("thp-guest-feedback") || "[]"));
+    } catch (error) {}
     if (alertBox) alertBox.hidden = true;
 
     function badgeCls(st) {
       if (st === "reviewing") return "badge--warning";
       if (st === "noted") return "badge--teal";
+      if (st === "resolved") return "badge--success";
       return "badge--info";
     }
 
     function renderList() {
-      var list = S.load("feedbacks");
+      var list = S.load("feedbacks").filter(function (fb) {
+        if (!session) return guestIds.has(fb.id);
+        if (fb.authorId) return fb.authorId === session.id;
+        return !fb.guest && String(fb.email || "").toLowerCase() === session.email.toLowerCase();
+      });
       listWrap.innerHTML = list.map(function (fb) {
         return (
           '<div class="suggest-item">' +
-            '<span class="suggest-item__title">' + S.esc(fb.topic) + '</span>' +
+            '<span class="suggest-item__title">' + S.esc(fb.topic) + (fb.reply ? "<br>Phản hồi: " + S.esc(fb.reply) : "") + '</span>'  +
             '<span class="badge ' + badgeCls(fb.status) + '">' + S.esc(fb.statusLabel || "Đã gửi") + '</span>' +
           '</div>'
         );
-      }).join("");
+      }).join("") || '<p>Chưa có góp ý trong phiên này.</p>';
     }
 
     form.addEventListener("submit", function (e) {
@@ -346,8 +353,11 @@
         return;
       }
       var list = S.load("feedbacks");
+      var id = "fb-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
       list.unshift({
-        id: "fb-" + Date.now(),
+        id: id,
+        authorId: session ? session.id : null,
+        guest: !session,
         name: name,
         email: email,
         topic: topic,
@@ -355,7 +365,11 @@
         status: "sent",
         statusLabel: "Vừa gửi"
       });
-      S.save("feedbacks", list);
+      if (!S.save("feedbacks", list)) return S.toast("Không lưu được góp ý", "Kiểm tra bộ nhớ trình duyệt.", "error");
+      if (!session) {
+        guestIds.add(id);
+        try { sessionStorage.setItem("thp-guest-feedback", JSON.stringify(Array.from(guestIds))); } catch (error) {}
+      }
       S.pushActivity(name + " gửi góp ý chủ đề: " + topic);
       renderList();
 
@@ -649,9 +663,18 @@
 
     function render() {
       var session = window.THPAuth ? window.THPAuth.getSession() : null;
+      var pageSub = main.querySelector(".page-sub");
+      if (pageSub && session) {
+        pageSub.textContent = session.role === "admin"
+          ? "Theo dõi góp ý người dùng, duyệt bài giảng và cập nhật quản trị hệ thống."
+          : session.role === "teacher"
+            ? "Theo dõi phân công lớp học, bài nộp mới và thông báo từ quản trị viên."
+            : "Theo dõi điểm, nhận xét và nội dung mới.";
+      }
       var all = typeof S.getNotificationsForSession === "function"
         ? S.getNotificationsForSession(session)
         : (S.load("notifications") || []);
+      if (typeof S.syncUnreadBadges === "function") S.syncUnreadBadges();
       var isRead = function (n) {
         return typeof S.isNotificationRead === "function" ? S.isNotificationRead(n, session) : !!n.read;
       };
@@ -774,6 +797,58 @@
   }
 
   /* ---------- 7. Admin: Tổng quan (admin-dashboard.html) ---------- */
+  function adminDialog(title, fields, action, commit, confirmOpts) {
+    var dialog = document.createElement("dialog");
+    dialog.className = "admin-dialog";
+    dialog.setAttribute("aria-label", title);
+    dialog.innerHTML = '<form data-guard-manual="true"><h2>' + window.THPStore.esc(title) +
+      '</h2>' + fields + '<p role="alert"></p><footer><button type="button" class="btn btn--secondary" data-no-confirm>Hủy</button>' +
+      '<button type="submit" class="btn btn--primary" data-guard-manual="true">' + action + '</button></footer></form>';
+    document.body.appendChild(dialog);
+    var keepAlive = false;
+    dialog.onclose = function () {
+      if (!keepAlive) dialog.remove();
+    };
+    dialog.querySelector("button").onclick = function () {
+      keepAlive = false;
+      dialog.close();
+    };
+    dialog.querySelector("form").onsubmit = function (event) {
+      event.preventDefault();
+      var formEl = event.target;
+      if (typeof formEl.reportValidity === "function" && !formEl.reportValidity()) return;
+      var formData = new FormData(formEl);
+      var opts = typeof confirmOpts === "function"
+        ? confirmOpts(formData)
+        : Object.assign({
+            title: "Xác nhận " + String(action || "lưu thay đổi").toLowerCase(),
+            message: 'Áp dụng thay đổi cho "' + title + '"?',
+            confirmLabel: action || "Xác nhận"
+          }, confirmOpts || {});
+
+      // Tạm đóng <dialog> (giữ nguyên dữ liệu) để hộp thoại #thp-confirm-modal hiện phía trên top-layer
+      keepAlive = true;
+      dialog.close();
+      guardConfirm(opts).then(function (ok) {
+        if (!ok) {
+          keepAlive = false;
+          dialog.showModal();
+          return;
+        }
+        var session = window.THPAuth.getSession();
+        var error = session && session.role === "admin" ? commit(formData) : "Phiên quản trị đã hết hạn.";
+        if (error) {
+          keepAlive = false;
+          dialog.querySelector("[role=alert]").textContent = error;
+          dialog.showModal();
+        } else {
+          dialog.remove();
+        }
+      });
+    };
+    dialog.showModal();
+  }
+
   function initAdminDashboard() {
     if (!window.THPAuth) return;
     var S = window.THPStore;
@@ -786,9 +861,85 @@
     var BACKUP_COLLECTIONS = [
       "chapters", "software", "lessons", "practices", "practiceSteps", "assignments",
       "classes", "classTeacherMap", "completedLessons", "submissions", "questions",
-      "quizAttempts", "feedbacks", "notifications", "activities"
+      "quizAttempts", "feedbacks", "notifications", "activities", "classActivities", "reviews"
     ];
-    var BACKUP_OBJECT_KEYS = ["classTeacherMap", "practiceSteps"];
+    var BACKUP_OBJECT_KEYS = ["classTeacherMap", "practiceSteps", "reviews"];
+
+    function prepareBackup(data) {
+      function object(item) { return item && typeof item === "object" && !Array.isArray(item); }
+      function required(value) { return typeof value === "string" && value.trim().length > 0; }
+      function requireValid(valid, key) {
+        if (!valid) throw new Error("Dữ liệu không hợp lệ: " + key);
+      }
+      requireValid(object(data) && data.app === "TinHocPortal" && [2, 3].includes(data.schema), "phiên bản sao lưu");
+      requireValid(Array.isArray(data.accounts) && data.accounts.length, "tài khoản");
+      var collections = {};
+      BACKUP_COLLECTIONS.forEach(function (name) {
+        var items = data[name];
+        if (name === "reviews" && data.schema === 2 && items === undefined) items = {};
+        if (name === "classActivities" && items === undefined) items = [];
+        if (BACKUP_OBJECT_KEYS.includes(name)) {
+          requireValid(object(items), name);
+        } else {
+          requireValid(Array.isArray(items) && items.every(name === "completedLessons" ? required : object), name);
+        }
+        collections[name] = items;
+      });
+      var recordFields = {
+        chapters: ["id", "title"], software: ["id", "name"], lessons: ["id", "title"],
+        practices: ["id", "title"], assignments: ["id", "classCode", "practiceId"],
+        submissions: ["id", "practiceId", "status"], questions: ["id", "question"],
+        feedbacks: ["id", "topic"], notifications: ["id", "title"], activities: ["text"],
+        classActivities: ["text"]
+      };
+      Object.keys(recordFields).forEach(function (name) {
+        requireValid(collections[name].every(function (item) {
+          return recordFields[name].every(function (key) { return required(item[key]); });
+        }), name);
+      });
+      var codes = new Set();
+      collections.classes.forEach(function (cls) {
+        requireValid(required(cls.code) && !codes.has(cls.code.toUpperCase()) &&
+          (!cls.maxStudents || Number.isInteger(cls.maxStudents) && cls.maxStudents > 0), "lớp học");
+        codes.add(cls.code.toUpperCase());
+      });
+      Object.values(collections.classTeacherMap).forEach(function (item) {
+        requireValid(object(item) && required(item.className), "phân công");
+      });
+      Object.entries(collections.reviews).forEach(function (pair) {
+        var item = pair[1];
+        requireValid(/^ch\d+-\d+$/.test(pair[0]) && object(item) && Number.isInteger(item.version) &&
+          (!item.pending || item.draft), "duyệt bài");
+        [item.live, item.draft].forEach(function (entry) {
+          if (entry !== undefined) requireValid(object(entry) && required(entry.title) &&
+            required(entry.description) && required(entry.authorId) &&
+            (entry.content === undefined || typeof entry.content === "string"), "nội dung bài");
+        });
+      });
+      var ids = new Set();
+      var emails = new Set();
+      var local = window.THPAuth.getAccounts();
+      var actor = window.THPAuth.getSession();
+      requireValid(actor && actor.role === "admin", "phiên quản trị");
+      var accounts = data.accounts.map(function (item) {
+        requireValid(object(item) && required(item.id) && required(item.name) && required(item.email) &&
+          /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(item.email) &&
+          ["student", "teacher", "admin"].includes(item.role) && ["active", "disabled"].includes(item.status), "tài khoản");
+        var email = item.email.toLowerCase();
+        requireValid(!ids.has(item.id) && !emails.has(email), "trùng mã hoặc email");
+        ids.add(item.id);
+        emails.add(email);
+        var prior = local.find(function (u) { return u.id === item.id && u.email.toLowerCase() === email; });
+        if (item.id === actor.id) requireValid(prior && item.role === "admin" && item.status === "active", "quản trị viên hiện tại");
+        return Object.assign({}, item, { email: email, password: prior ? prior.password : "12345678",
+          mustChangePassword: prior ? !!prior.mustChangePassword : true });
+      });
+      if (!ids.has(actor.id)) {
+        requireValid(!emails.has(actor.email.toLowerCase()), "email quản trị viên");
+        accounts.push(window.THPAuth.findById(actor.id));
+      }
+      return { collections: collections, accounts: accounts };
+    }
 
     function renderStats() {
       var accounts = window.THPAuth.getAccounts();
@@ -813,6 +964,15 @@
       }
     }
     renderStats();
+    if (stats.length) S.loadCurriculumForMode("standard").then(function (data) {
+      chapters = data.chapters;
+      practices = data.practices;
+      openPractices = practices.filter(function (p) { return p.status !== "archived"; }).length;
+      renderStats();
+      var records = Object.values(S.load("reviews"));
+      stats[1].querySelector(".stat-card__meta").textContent = data.lessons.length + " bài · " +
+        records.filter(function (r) { return r.pending; }).length + " chờ duyệt";
+    });
 
     function renderActivityItems(targetEl, acts, limit) {
       if (!targetEl) return;
@@ -831,12 +991,409 @@
       }).join("");
     }
 
+    // Bảng Nhật ký hệ thống chi tiết (admin-system.html)
+    var sysLogTbody = document.getElementById("sys-log-tbody");
+    var sysLogCountBadge = document.getElementById("sys-log-count-badge");
+    var sysLogForm = document.getElementById("sys-log-filter-form");
+    var sysLogSearch = document.getElementById("sys-log-search");
+    var sysLogFrom = document.getElementById("sys-log-from");
+    var sysLogTo = document.getElementById("sys-log-to");
+    var sysLogRole = document.getElementById("sys-log-role");
+    var sysLogActor = document.getElementById("sys-log-actor");
+    var sysLogModule = document.getElementById("sys-log-module");
+    var sysLogResetBtn = document.getElementById("sys-log-reset");
+    var sysLogBulkDelBtn = document.getElementById("sys-log-bulk-del-btn");
+    var sysLogExportBtn = document.getElementById("sys-log-export-btn");
+    var sysLogCheckAll = document.getElementById("sys-log-check-all");
+    var sysLogPageSize = document.getElementById("sys-log-page-size");
+    var sysLogRange = document.getElementById("sys-log-range");
+    var sysLogPages = document.getElementById("sys-log-pages");
+
+    var logState = {
+      sortBy: "ts",
+      sortDir: "desc",
+      page: 1,
+      pageSize: 10,
+      selected: {},
+      lastFiltered: []
+    };
+
+    function logNormText(str) {
+      return String(str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d");
+    }
+
+    function logRoleBadge(role) {
+      if (role === "admin") return '<span class="badge badge--warning">admin</span>';
+      if (role === "teacher") return '<span class="badge badge--info">teacher</span>';
+      if (role === "student") return '<span class="badge badge--success">student</span>';
+      return '<span class="badge badge--neutral">system</span>';
+    }
+
+    function getNormalizedLogs() {
+      var raw = S.load("activities") || [];
+      return raw.map(function (entry, idx) {
+        var norm = typeof S.normalizeActivity === "function"
+          ? S.normalizeActivity(entry, idx)
+          : {
+              id: entry.id || ("act-legacy-" + idx),
+              role: entry.role || "system",
+              module: entry.module || "Hệ thống",
+              event: entry.event || entry.text || "",
+              note: entry.note || entry.text || "",
+              actor: entry.actor || "Hệ thống",
+              date: entry.date || "",
+              time: entry.time || "",
+              ts: entry.at ? new Date(entry.at).getTime() : 0,
+              text: entry.text || ""
+            };
+        norm._rawIdx = idx;
+        return norm;
+      }).filter(function (item) {
+        // Nhật ký hệ thống của Admin không hiển thị sự kiện học tập/nộp bài hằng ngày trong lớp
+        return item.module !== "Học tập";
+      });
+    }
+
+    function syncLogActorOptions(logs) {
+      if (!sysLogActor) return;
+      var current = sysLogActor.value || "all";
+      var seen = {};
+      var actors = [];
+      logs.forEach(function (item) {
+        var name = item.actor || "Hệ thống";
+        if (!seen[name]) {
+          seen[name] = true;
+          actors.push(name);
+        }
+      });
+      actors.sort(function (a, b) { return a.localeCompare(b, "vi"); });
+      sysLogActor.innerHTML = '<option value="all">-- Lọc theo người thực hiện --</option>' +
+        actors.map(function (name) {
+          return '<option value="' + S.esc(name) + '">' + S.esc(name) + '</option>';
+        }).join("");
+      if (current !== "all" && seen[current]) {
+        sysLogActor.value = current;
+      }
+    }
+
+    function syncBulkDelBtn() {
+      if (!sysLogBulkDelBtn) return;
+      var count = Object.keys(logState.selected).length;
+      sysLogBulkDelBtn.textContent = "Xóa đã chọn (" + count + ")";
+      sysLogBulkDelBtn.disabled = count === 0;
+    }
+
+    function renderSystemLogs() {
+      if (!sysLogTbody) return;
+      var allLogs = getNormalizedLogs();
+      syncLogActorOptions(allLogs);
+
+      // Dọn các ID đã chọn không còn tồn tại
+      var validIds = {};
+      allLogs.forEach(function (l) { validIds[l.id] = true; });
+      Object.keys(logState.selected).forEach(function (id) {
+        if (!validIds[id]) delete logState.selected[id];
+      });
+
+      var q = logNormText(sysLogSearch ? sysLogSearch.value.trim() : "");
+      var fromStr = sysLogFrom ? sysLogFrom.value : "";
+      var toStr = sysLogTo ? sysLogTo.value : "";
+      var fromTs = fromStr ? new Date(fromStr + "T00:00:00").getTime() : 0;
+      var toTs = toStr ? new Date(toStr + "T23:59:59.999").getTime() : 0;
+      var roleVal = sysLogRole ? sysLogRole.value : "all";
+      var actorVal = sysLogActor ? sysLogActor.value : "all";
+      var modVal = sysLogModule ? sysLogModule.value : "all";
+
+      var filtered = allLogs.filter(function (item) {
+        if (roleVal !== "all" && item.role !== roleVal) return false;
+        if (actorVal !== "all" && item.actor !== actorVal) return false;
+        if (modVal !== "all" && item.module !== modVal) return false;
+        if (fromTs && (!item.ts || item.ts < fromTs)) return false;
+        if (toTs && (!item.ts || item.ts > toTs)) return false;
+        if (q) {
+          var hay = logNormText([item.role, item.module, item.event, item.note, item.actor, item.date, item.time].join(" "));
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+
+      var dir = logState.sortDir === "asc" ? 1 : -1;
+      filtered.sort(function (a, b) {
+        if (logState.sortBy === "ts") {
+          return ((a.ts || 0) - (b.ts || 0)) * dir;
+        }
+        var va = String(a[logState.sortBy] || "");
+        var vb = String(b[logState.sortBy] || "");
+        return va.localeCompare(vb, "vi") * dir;
+      });
+
+      logState.lastFiltered = filtered;
+
+      if (sysLogCountBadge) {
+        sysLogCountBadge.textContent = filtered.length === allLogs.length
+          ? (allLogs.length + " bản ghi")
+          : (filtered.length + " / " + allLogs.length + " bản ghi");
+      }
+
+      // Cập nhật mũi tên sắp xếp trên tiêu đề cột
+      document.querySelectorAll("[data-log-sort]").forEach(function (btn) {
+        var ind = btn.querySelector(".thp-log-sort-ind");
+        if (!ind) return;
+        var col = btn.getAttribute("data-log-sort");
+        if (col === logState.sortBy) {
+          ind.textContent = logState.sortDir === "asc" ? "↑" : "↓";
+        } else {
+          ind.textContent = "↕";
+        }
+      });
+
+      var pageSize = logState.pageSize;
+      var totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+      if (logState.page > totalPages) logState.page = totalPages;
+      if (logState.page < 1) logState.page = 1;
+      var start = (logState.page - 1) * pageSize;
+      var pageItems = filtered.slice(start, start + pageSize);
+
+      if (!pageItems.length) {
+        sysLogTbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding: 24px;" class="text-body-secondary">Không tìm thấy nhật ký nào khớp điều kiện lọc.</td></tr>';
+      } else {
+        sysLogTbody.innerHTML = pageItems.map(function (item, idx) {
+          var checked = logState.selected[item.id] ? " checked" : "";
+          var whenStr = (item.date ? item.date + " " : "") + (item.time || "—");
+          var menuId = "syslog-menu-" + idx;
+          return (
+            '<tr>' +
+              '<td style="text-align:center;"><input type="checkbox" data-log-check="' + S.esc(item.id) + '" aria-label="Chọn nhật ký ' + S.esc(item.event) + '"' + checked + '></td>' +
+              '<td data-label="Vai trò">' + logRoleBadge(item.role) + '</td>' +
+              '<td data-label="Tên Module"><span class="badge badge--neutral">' + S.esc(item.module) + '</span></td>' +
+              '<td data-label="Tên sự kiện"><strong>' + S.esc(item.event) + '</strong></td>' +
+              '<td data-label="Ghi chú"><span class="text-muted">' + S.esc(item.note) + '</span></td>' +
+              '<td data-label="N.Thực hiện">' + S.esc(item.actor) + '</td>' +
+              '<td data-label="Thời gian" class="mono text-nowrap">' + S.esc(whenStr) + '</td>' +
+              '<td data-label="Thao tác" style="text-align:right;">' +
+                '<div class="thp-row-menu" data-row-menu>' +
+                  '<button type="button" class="thp-row-menu__trigger" data-row-menu-trigger aria-haspopup="menu" aria-expanded="false" aria-controls="' + menuId + '" aria-label="Chức năng cho nhật ký ' + S.esc(item.event) + '" title="Chức năng"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>' +
+                  '<div class="thp-row-menu__dropdown" role="menu" id="' + menuId + '" data-row-menu-dropdown hidden>' +
+                    '<button type="button" class="thp-row-menu__item thp-row-menu__item--danger" role="menuitem" data-log-del="' + S.esc(item.id) + '" data-guard-manual="true">Xóa nhật ký</button>' +
+                  '</div>' +
+                '</div>' +
+              '</td>' +
+            '</tr>'
+          );
+        }).join("");
+      }
+
+      if (sysLogCheckAll) {
+        var allChecked = pageItems.length > 0 && pageItems.every(function (it) { return !!logState.selected[it.id]; });
+        sysLogCheckAll.checked = allChecked;
+        sysLogCheckAll.disabled = pageItems.length === 0;
+      }
+      syncBulkDelBtn();
+
+      if (sysLogRange) {
+        sysLogRange.textContent = filtered.length
+          ? ("Hiển thị " + (start + 1) + "–" + Math.min(start + pageSize, filtered.length) + " trên " + filtered.length + " nhật ký")
+          : "0 nhật ký";
+      }
+
+      if (sysLogPages) {
+        if (totalPages <= 1) {
+          sysLogPages.innerHTML = "";
+        } else {
+          var btns = [];
+          btns.push('<button type="button" class="thp-log-page-btn" data-log-page="' + (logState.page - 1) + '" data-no-confirm="true"' + (logState.page <= 1 ? " disabled" : "") + '>‹</button>');
+          for (var p = 1; p <= totalPages; p++) {
+            btns.push('<button type="button" class="thp-log-page-btn' + (p === logState.page ? " is-active" : "") + '" data-log-page="' + p + '" data-no-confirm="true">' + p + '</button>');
+          }
+          btns.push('<button type="button" class="thp-log-page-btn" data-log-page="' + (logState.page + 1) + '" data-no-confirm="true"' + (logState.page >= totalPages ? " disabled" : "") + '>›</button>');
+          sysLogPages.innerHTML = btns.join("");
+        }
+      }
+    }
+
+    if (sysLogTbody) {
+      // Hỗ trợ tiền lọc qua tham số URL (?module=Lớp học&role=admin&q=...)
+      try {
+        var logParams = new URLSearchParams(window.location.search || "");
+        var paramMod = logParams.get("module");
+        var paramRole = logParams.get("role");
+        var paramQ = logParams.get("q");
+        if (paramMod && sysLogModule && sysLogModule.querySelector('option[value="' + paramMod.replace(/"/g, '\\"') + '"]')) {
+          sysLogModule.value = paramMod;
+        }
+        if (paramRole && sysLogRole && sysLogRole.querySelector('option[value="' + paramRole.replace(/"/g, '\\"') + '"]')) {
+          sysLogRole.value = paramRole;
+        }
+        if (paramQ && sysLogSearch) {
+          sysLogSearch.value = paramQ;
+        }
+      } catch (_e) {}
+
+      if (sysLogForm) {
+        sysLogForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          logState.page = 1;
+          renderSystemLogs();
+        });
+      }
+      [sysLogSearch, sysLogFrom, sysLogTo, sysLogRole, sysLogActor, sysLogModule].forEach(function (ctrl) {
+        if (!ctrl) return;
+        ctrl.addEventListener(ctrl.tagName === "INPUT" && ctrl.type === "search" ? "input" : "change", function () {
+          logState.page = 1;
+          renderSystemLogs();
+        });
+      });
+      if (sysLogResetBtn) {
+        sysLogResetBtn.addEventListener("click", function () {
+          if (sysLogSearch) sysLogSearch.value = "";
+          if (sysLogFrom) sysLogFrom.value = "";
+          if (sysLogTo) sysLogTo.value = "";
+          if (sysLogRole) sysLogRole.value = "all";
+          if (sysLogActor) sysLogActor.value = "all";
+          if (sysLogModule) sysLogModule.value = "all";
+          logState.selected = {};
+          logState.page = 1;
+          renderSystemLogs();
+        });
+      }
+      if (sysLogPageSize) {
+        sysLogPageSize.addEventListener("change", function () {
+          logState.pageSize = Number(sysLogPageSize.value) || 10;
+          logState.page = 1;
+          renderSystemLogs();
+        });
+      }
+      if (sysLogPages) {
+        sysLogPages.addEventListener("click", function (e) {
+          var pBtn = e.target.closest("[data-log-page]");
+          if (!pBtn || pBtn.disabled) return;
+          logState.page = Number(pBtn.getAttribute("data-log-page")) || 1;
+          renderSystemLogs();
+        });
+      }
+      document.querySelectorAll("[data-log-sort]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var col = btn.getAttribute("data-log-sort");
+          if (logState.sortBy === col) {
+            logState.sortDir = logState.sortDir === "asc" ? "desc" : "asc";
+          } else {
+            logState.sortBy = col;
+            logState.sortDir = col === "ts" ? "desc" : "asc";
+          }
+          renderSystemLogs();
+        });
+      });
+      if (sysLogCheckAll) {
+        sysLogCheckAll.addEventListener("change", function () {
+          var checks = sysLogTbody.querySelectorAll("[data-log-check]");
+          checks.forEach(function (cb) {
+            var id = cb.getAttribute("data-log-check");
+            cb.checked = sysLogCheckAll.checked;
+            if (sysLogCheckAll.checked) logState.selected[id] = true;
+            else delete logState.selected[id];
+          });
+          syncBulkDelBtn();
+        });
+      }
+      sysLogTbody.addEventListener("change", function (e) {
+        var cb = e.target.closest("[data-log-check]");
+        if (!cb) return;
+        var id = cb.getAttribute("data-log-check");
+        if (cb.checked) logState.selected[id] = true;
+        else delete logState.selected[id];
+        syncBulkDelBtn();
+      });
+      sysLogTbody.addEventListener("click", function (e) {
+        var delBtn = e.target.closest("[data-log-del]");
+        if (!delBtn) return;
+        var targetId = delBtn.getAttribute("data-log-del");
+        var logs = getNormalizedLogs();
+        var item = logs.find(function (l) { return l.id === targetId; });
+        if (!item) return;
+        guardConfirm({
+          title: "Xác nhận xóa nhật ký hệ thống",
+          message: 'Xóa bản ghi nhật ký "' + item.event + '" (' + (item.date ? item.date + " " : "") + (item.time || "") + ")?",
+          warnings: ["Bản ghi nhật ký đã xóa sẽ không thể khôi phục."],
+          danger: true,
+          confirmLabel: "Xóa nhật ký"
+        }).then(function (ok) {
+          if (!ok) return;
+          var raw = S.load("activities") || [];
+          var freshNorm = getNormalizedLogs();
+          var targetEntry = freshNorm.find(function (l) { return l.id === targetId; });
+          if (!targetEntry) return;
+          raw.splice(targetEntry._rawIdx, 1);
+          S.save("activities", raw);
+          delete logState.selected[targetId];
+          updateActivityList();
+          S.toast("Đã xóa nhật ký", item.event, "warning");
+        });
+      });
+      if (sysLogBulkDelBtn) {
+        sysLogBulkDelBtn.addEventListener("click", function () {
+          var ids = Object.keys(logState.selected);
+          if (!ids.length) return;
+          guardConfirm({
+            title: "Xác nhận xóa hàng loạt nhật ký",
+            message: "Xóa vĩnh viễn " + ids.length + " bản ghi nhật ký đã chọn khỏi hệ thống?",
+            warnings: ["Hành động này không thể hoàn tác."],
+            danger: true,
+            confirmLabel: "Xóa " + ids.length + " bản ghi"
+          }).then(function (ok) {
+            if (!ok) return;
+            var idMap = {};
+            ids.forEach(function (id) { idMap[id] = true; });
+            var raw = S.load("activities") || [];
+            var freshNorm = getNormalizedLogs();
+            var kept = [];
+            freshNorm.forEach(function (item) {
+              if (!idMap[item.id]) kept.push(raw[item._rawIdx]);
+            });
+            S.save("activities", kept);
+            logState.selected = {};
+            updateActivityList();
+            S.toast("Đã xóa nhật ký", "Đã xóa " + ids.length + " bản ghi nhật ký đã chọn.", "warning");
+          });
+        });
+      }
+      if (sysLogExportBtn) {
+        sysLogExportBtn.addEventListener("click", function () {
+          var list = logState.lastFiltered || [];
+          function csvCell(v) {
+            var s = String(v == null ? "" : v);
+            return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+          }
+          var rows = [["VaiTro", "TenModule", "TenSuKien", "GhiChu", "NguoiThucHien", "ThoiGian"].join(",")];
+          list.forEach(function (it) {
+            rows.push([
+              it.role,
+              it.module,
+              it.event,
+              it.note,
+              it.actor,
+              (it.date ? it.date + " " : "") + (it.time || "")
+            ].map(csvCell).join(","));
+          });
+          var blob = new Blob(["\uFEFF" + rows.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "tinhocportal-nhat-ky-he-thong-" + new Date().toISOString().slice(0, 10) + ".csv";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          S.toast("Đã xuất nhật ký (CSV)", "Tải xuống thành công " + list.length + " bản ghi nhật ký.");
+        });
+      }
+    }
+
     function updateActivityList() {
-      var acts = S.load("activities") || [];
-      var actList = document.querySelector(".activity-list:not(#admin-sent-notifs):not(#admin-system-activities)");
-      renderActivityItems(actList, acts, 6);
-      var sysActList = document.getElementById("admin-system-activities");
-      renderActivityItems(sysActList, acts, 30);
+      if (sysLogTbody) renderSystemLogs();
     }
 
     var sysSyncBadge = document.getElementById("admin-sys-sync-badge");
@@ -891,17 +1448,25 @@
         var isResolved = fb.status === "resolved";
         var badgeClass = isResolved ? "badge--success" : fb.status === "reviewing" ? "badge--warning" : "badge--info";
         var statusText = fb.statusLabel || (isResolved ? "Đã xử lý" : "Đang xem xét");
-        var nextLabel = isResolved ? "Mở lại" : "Đánh dấu đã xử lý";
+        var nextLabel = isResolved ? "Mở lại góp ý" : "Đánh dấu đã xử lý";
+        var menuId = "fb-menu-" + idx;
+        var feedbackId = S.esc(fb.id);
         return (
           '<tr>' +
             '<td data-label="Người gửi"><strong>' + S.esc(fb.name || "Ẩn danh") + '</strong>' + (fb.email ? '<br><span class="text-muted" style="font-size:0.85em;">' + S.esc(fb.email) + '</span>' : "") + '</td>' +
-            '<td data-label="Chủ đề &amp; Nội dung"><strong>' + S.esc(fb.topic) + '</strong><br><span class="text-muted" style="font-size:0.9em;">' + S.esc(fb.reason) + '</span></td>' +
+            '<td data-label="Chủ đề &amp; Nội dung"><strong>' + S.esc(fb.topic) + '</strong><br><span class="text-muted" style="font-size:0.9em;">' + S.esc(fb.reason) + (fb.reply ? "<br>Phản hồi: " + S.esc(fb.reply) : "") + '</span></td>'  +
             '<td data-label="Trạng thái"><span class="badge ' + badgeClass + '">' + S.esc(statusText) + '</span></td>' +
-            '<td data-label="Thao tác"><span class="table-actions">' +
-              '<button type="button" class="table-action-link" data-fb-toggle="' + idx + '" data-guard-manual="true">' + nextLabel + '</button>' +
-              '<span aria-hidden="true">•</span>' +
-              '<button type="button" class="table-action-link" style="color: var(--danger, #ef4444);" data-fb-del="' + idx + '" data-guard-manual="true">Xóa</button>' +
-            '</span></td>' +
+            '<td data-label="Thao tác" style="text-align:right;">' +
+              '<div class="thp-row-menu" data-row-menu>' +
+                '<button type="button" class="thp-row-menu__trigger" data-row-menu-trigger aria-haspopup="menu" aria-expanded="false" aria-controls="' + menuId + '" aria-label="Chức năng cho góp ý ' + S.esc(fb.topic) + '" title="Chức năng"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>' +
+                '<div class="thp-row-menu__dropdown" role="menu" id="' + menuId + '" data-row-menu-dropdown hidden>' +
+                  '<button type="button" class="thp-row-menu__item" role="menuitem" data-no-confirm data-reply="' + S.esc(fb.id) + '">Trả lời góp ý</button>' +
+                  '<button type="button" class="thp-row-menu__item" role="menuitem" data-fb-toggle="' + feedbackId + '" data-guard-manual="true">' + nextLabel + '</button>' +
+                  '<div class="thp-row-menu__sep" role="separator"></div>' +
+                  '<button type="button" class="thp-row-menu__item thp-row-menu__item--danger" role="menuitem" data-fb-del="' + feedbackId + '" data-guard-manual="true">Xóa góp ý</button>' +
+                '</div>' +
+              '</div>' +
+            '</td>' +
           '</tr>'
         );
       }).join("");
@@ -909,16 +1474,39 @@
 
     if (fbTbody) {
       fbTbody.addEventListener("click", function (e) {
+        var reply = e.target.closest("[data-reply]");
+        if (reply) {
+          var id = reply.dataset.reply;
+          var original = S.load("feedbacks").find(function (fb) { return fb.id === id; });
+          if (!original) return;
+          adminDialog("Trả lời · " + original.topic,
+            '<label>Phản hồi<textarea name="reply" required maxlength="2000">' + S.esc(original.reply || "") + '</textarea></label>' +
+            '<p>Phản hồi hiển thị cùng chủ đề trên trang góp ý.</p>', "Lưu phản hồi", function (form) {
+              var items = S.load("feedbacks");
+              var item = items.find(function (fb) { return fb.id === id; });
+              if (!item || item.reply !== original.reply) return "Góp ý đã thay đổi. Hãy tải lại.";
+              item.reply = form.get("reply").trim();
+              if (!item.reply) return "Nhập phản hồi.";
+              item.status = "resolved";
+              item.statusLabel = "Đã xử lý";
+              if (!S.save("feedbacks", items)) return "Không lưu được phản hồi.";
+              var recipient = item.authorId ? window.THPAuth.findById(item.authorId)
+                : !item.guest && window.THPAuth.findByEmail(item.email);
+              if (recipient) S.pushNotification("Phản hồi · " + item.topic, item.reply, "visitor-topic-feedback.html", { type: "user", value: recipient.id });
+              S.pushActivity("Trả lời góp ý " + item.topic);
+              renderFeedbacks();
+            });
+          return;
+        }
         var tg = e.target.closest("[data-fb-toggle]");
         if (tg) {
-          var idx = Number(tg.getAttribute("data-fb-toggle"));
-          var fbs = S.load("feedbacks") || [];
-          var fbItem = fbs[idx];
+          var fbId = tg.dataset.fbToggle;
+          var fbItem = S.load("feedbacks").find(function (item) { return item.id === fbId; });
           if (!fbItem) return;
           var nextStatus = fbItem.status === "resolved" ? "reviewing" : "resolved";
           var nextStatusLabel = nextStatus === "resolved" ? "Đã xử lý" : "Đang xem xét";
           var fbWarnings = [];
-          if (fbItem.email) {
+          if (fbItem.email && !fbItem.guest) {
             fbWarnings.push("Hệ thống sẽ gửi thông báo cập nhật trạng thái tới người gửi (" + (fbItem.name || fbItem.email) + ").");
           }
           guardConfirm({
@@ -928,18 +1516,20 @@
             confirmLabel: nextStatus === "resolved" ? "Đánh dấu đã xử lý" : "Mở lại góp ý"
           }).then(function (ok) {
             if (!ok) return;
-            var freshFbs = S.load("feedbacks") || [];
-            if (!freshFbs[idx]) return;
+            var freshFbs = S.load("feedbacks");
+            var idx = freshFbs.findIndex(function (item) { return item.id === fbId; });
+            if (idx < 0) return;
+            if (freshFbs[idx].status !== fbItem.status) return S.toast("Góp ý đã thay đổi", "Tải lại danh sách rồi thử lại.", "warning");
             freshFbs[idx].status = nextStatus;
             freshFbs[idx].statusLabel = nextStatusLabel;
             S.save("feedbacks", freshFbs);
             S.pushActivity("Admin cập nhật góp ý \"" + freshFbs[idx].topic + "\" → " + freshFbs[idx].statusLabel);
-            if (freshFbs[idx].email) {
+            if (freshFbs[idx].email && !freshFbs[idx].guest) {
               S.pushNotification(
                 "Góp ý của bạn đã được cập nhật: " + freshFbs[idx].topic,
                 "Trạng thái mới: " + freshFbs[idx].statusLabel + " • " + S.nowDateTime(),
                 "notifications.html",
-                { type: "user", email: freshFbs[idx].email, label: "Cá nhân: " + (freshFbs[idx].name || freshFbs[idx].email) },
+                { type: "user", value: freshFbs[idx].authorId, email: freshFbs[idx].email, label: "Cá nhân: " + (freshFbs[idx].name || freshFbs[idx].email) },
                 "admin-action"
               );
             }
@@ -952,9 +1542,8 @@
         }
         var del = e.target.closest("[data-fb-del]");
         if (del) {
-          var dIdx = Number(del.getAttribute("data-fb-del"));
-          var list = S.load("feedbacks") || [];
-          var target = list[dIdx];
+          var deleteId = del.dataset.fbDel;
+          var target = S.load("feedbacks").find(function (item) { return item.id === deleteId; });
           if (!target) return;
           guardConfirm({
             title: "Xác nhận xóa góp ý",
@@ -964,7 +1553,8 @@
           }).then(function (ok) {
             if (!ok) return;
             var freshList = S.load("feedbacks") || [];
-            if (!freshList[dIdx]) return;
+            var dIdx = freshList.findIndex(function (item) { return item.id === deleteId; });
+            if (dIdx < 0) return;
             freshList.splice(dIdx, 1);
             S.save("feedbacks", freshList);
             S.pushActivity("Admin xóa góp ý: " + target.topic);
@@ -984,17 +1574,17 @@
           title: "Xác nhận tải bản sao lưu (JSON)",
           message: "Bản sao lưu bao gồm " + accs.length + " tài khoản và toàn bộ dữ liệu học tập (bài nộp, điểm, quiz, góp ý, thông báo). Tiếp tục tải về?",
           warnings: [
-            "Tệp chứa mật khẩu đăng nhập dạng văn bản thuần — hãy lưu ở nơi an toàn và không chia sẻ công khai."
+            "Tệp loại bỏ mật khẩu. Hãy bảo quản thông tin cá nhân và điểm học tập."
           ],
           confirmLabel: "Tải về JSON"
         }).then(function (ok) {
           if (!ok) return;
           var latestAccs = window.THPAuth.getAccounts();
-          var snapshot = { app: "TinHocPortal", schema: 2, exportedAt: new Date().toISOString(), accounts: latestAccs };
+          var snapshot = { app: "TinHocPortal", schema: 3, exportedAt: new Date().toISOString(), accounts: latestAccs };
           BACKUP_COLLECTIONS.forEach(function (k) {
             snapshot[k] = S.load(k);
           });
-          var blob = new Blob([JSON.stringify(snapshot, null, 2)], { type: "application/json" });
+          var blob = new Blob([JSON.stringify(snapshot, function (key, value) { return /password/i.test(key) ? undefined : value; }, 2)], { type: "application/json" });
           var url = URL.createObjectURL(blob);
           var a = document.createElement("a");
           a.href = url;
@@ -1005,7 +1595,7 @@
           URL.revokeObjectURL(url);
           S.pushActivity("Admin xuất bản sao lưu dữ liệu hệ thống (JSON)");
           updateActivityList();
-          S.toast("Đã xuất bản sao lưu", "Tệp JSON đã được tải về máy — chứa mật khẩu dạng văn bản thuần, hãy bảo quản cẩn thận.");
+          S.toast("Đã xuất bản sao lưu", "Tệp JSON đã loại bỏ mật khẩu.");
         });
       });
     }
@@ -1025,9 +1615,7 @@
           var data;
           try {
             data = JSON.parse(String(reader.result || ""));
-            if (!data || typeof data !== "object" || Array.isArray(data)) {
-              throw new Error("Cấu trúc JSON không hợp lệ.");
-            }
+            prepareBackup(data);
           } catch (parseErr) {
             S.toast("Không thể khôi phục từ tệp sao lưu", String(parseErr && parseErr.message ? parseErr.message : parseErr), "error");
             return;
@@ -1037,74 +1625,15 @@
           guardConfirm({
             title: "Xác nhận khôi phục dữ liệu từ tệp JSON",
             message: 'Khôi phục dữ liệu bằng nội dung tệp "' + file.name + '"' + when + "?",
-            warnings: ["Toàn bộ dữ liệu hiện tại sẽ bị ghi đè và không thể hoàn tác."],
+            warnings: ["Ghi đè dữ liệu hiện tại. Tài khoản khớp mã và email giữ mật khẩu trên máy. Tài khoản mới dùng 12345678 và phải đổi mật khẩu."],
             danger: true,
             confirmLabel: "Ghi đè & Khôi phục"
           }).then(function (ok) {
             if (!ok) return;
             try {
-              var restoredKeys = [];
-              var warnings = [];
-
-              if (Array.isArray(data.accounts)) {
-                if (!window.THPAuth) throw new Error("Không có module tài khoản.");
-                var seenEmail = {};
-                var valid = data.accounts.filter(function (u) {
-                  if (!u || typeof u !== "object" || !u.id || !u.name || !u.email) return false;
-                  var key = String(u.email).toLowerCase();
-                  if (seenEmail[key]) return false;
-                  seenEmail[key] = true;
-                  return true;
-                }).map(function (u) {
-                  return Object.assign({}, u, {
-                    id: String(u.id),
-                    name: String(u.name),
-                    email: String(u.email).toLowerCase(),
-                    role: ["student", "teacher", "admin"].indexOf(u.role) !== -1 ? u.role : "student",
-                    status: u.status === "disabled" ? "disabled" : "active",
-                    password: u.password ? String(u.password) : "12345678"
-                  });
-                });
-                if (valid.length !== data.accounts.length) {
-                  warnings.push((data.accounts.length - valid.length) + " tài khoản thiếu id/họ tên/email hoặc trùng email bị bỏ qua");
-                }
-                // Không khoá mình ra ngoài: giữ tài khoản đang đăng nhập và luôn còn ≥ 1 admin hoạt động
-                var session = window.THPAuth.getSession();
-                var currentAcc = session ? window.THPAuth.findById(session.id) : null;
-                if (currentAcc && !valid.some(function (u) { return u.id === currentAcc.id; })) {
-                  valid.push(Object.assign({}, currentAcc));
-                  warnings.push("đã giữ lại tài khoản quản trị đang đăng nhập");
-                }
-                var hasActiveAdmin = valid.some(function (u) { return u.role === "admin" && u.status !== "disabled"; });
-                if (!hasActiveAdmin) {
-                  if (!currentAcc) throw new Error("Tệp không chứa quản trị viên đang hoạt động.");
-                  var adminFix = valid.filter(function (u) { return u.id === currentAcc.id; })[0];
-                  adminFix.role = "admin";
-                  adminFix.status = "active";
-                  warnings.push("đã kích hoạt lại tài khoản quản trị đang đăng nhập");
-                }
-                if (!valid.length) throw new Error("Tệp không chứa tài khoản hợp lệ.");
-                window.THPAuth.saveAccounts(valid);
-                restoredKeys.push(valid.length + " tài khoản");
-              }
-
-              BACKUP_COLLECTIONS.forEach(function (k) {
-                if (data[k] === undefined || data[k] === null) return;
-                var isObjectKey = BACKUP_OBJECT_KEYS.indexOf(k) !== -1;
-                var shapeOk = isObjectKey
-                  ? (typeof data[k] === "object" && data[k] !== null && !Array.isArray(data[k]))
-                  : Array.isArray(data[k]);
-                if (!shapeOk) {
-                  warnings.push(k + " sai định dạng nên bị bỏ qua");
-                  return;
-                }
-                S.save(k, data[k]);
-                restoredKeys.push(k);
-              });
-
-              if (!restoredKeys.length) {
-                throw new Error("Tệp JSON không chứa trường dữ liệu sao lưu của TinHocPortal.");
-              }
+              var prepared = prepareBackup(data);
+              S.restoreCollections(prepared.collections, prepared.accounts);
+              var restoredKeys = [prepared.accounts.length + " tài khoản", BACKUP_COLLECTIONS.length + " bộ dữ liệu"];
               S.pushActivity("Admin khôi phục dữ liệu từ tệp sao lưu " + file.name);
               renderStats();
               renderFeedbacks();
@@ -1113,7 +1642,7 @@
               updateActivityList();
               S.toast(
                 "Khôi phục sao lưu thành công",
-                "Đã nạp: " + restoredKeys.join(", ") + "." + (warnings.length ? (" Lưu ý: " + warnings.join("; ") + ".") : ""),
+                "Đã nạp: " + restoredKeys.join(", ") + ".",
                 "success"
               );
             } catch (err) {
@@ -1225,12 +1754,12 @@
         guardConfirm({
           rule: "data-reset-impact",
           title: "Xác nhận khôi phục dữ liệu mẫu",
-          message: "Khôi phục toàn bộ dữ liệu quản trị (chương, phần mềm, lớp học, phân công, góp ý) về trạng thái mặc định?",
+          message: "Khôi phục toàn bộ dữ liệu quản trị (lớp học, phân công giảng viên, góp ý, nhật ký hệ thống) về trạng thái mặc định?",
           danger: true,
           confirmLabel: "Khôi phục mặc định"
         }).then(function (ok) {
           if (!ok) return;
-          ["chapters", "software", "classes", "classTeacherMap", "feedbacks", "activities"].forEach(function (k) {
+          ["chapters", "software", "classes", "classTeacherMap", "feedbacks", "activities", "classActivities"].forEach(function (k) {
             if (S.defaults && S.defaults[k] !== undefined) {
               S.save(k, JSON.parse(JSON.stringify(S.defaults[k])));
             }
@@ -1281,24 +1810,49 @@
       if (broadcastUserWrap) broadcastUserWrap.hidden = t !== "user";
     }
 
+    var sentNotifsCountBadge = document.getElementById("admin-sent-count-badge");
+
     function renderSentNotifs() {
       if (!sentNotifsList) return;
       var sent = (S.load("notifications") || []).filter(function (n) {
         return n.source === "admin" || n.source === "admin-action";
       });
+      if (sentNotifsCountBadge) {
+        sentNotifsCountBadge.textContent = sent.length + " thông báo";
+      }
       if (!sent.length) {
-        sentNotifsList.innerHTML = '<li class="activity-item"><span class="activity-item__text text-muted">Chưa có thông báo nào do Quản trị viên phát đi.</span></li>';
+        sentNotifsList.innerHTML =
+          '<li class="thp-sent-empty">' +
+            '<strong>Chưa có thông báo nào được phát đi</strong>' +
+            '<span>Thông báo gửi từ biểu mẫu bên trái sẽ hiển thị ngay tại đây để bạn theo dõi hoặc thu hồi.</span>' +
+          '</li>';
         return;
       }
-      sentNotifsList.innerHTML = sent.slice(0, 8).map(function (n) {
+      sentNotifsList.innerHTML = sent.slice(0, 12).map(function (n, idx) {
         var scope = n.target && n.target.label ? n.target.label : "Toàn hệ thống";
+        var menuId = "notif-menu-" + idx;
+        var rawMeta = String(n.meta || "");
+        var timePart = n.createdAt || "";
+        var bodyText = rawMeta;
+        if (timePart && rawMeta.indexOf(timePart) !== -1) {
+          bodyText = rawMeta.replace(timePart, "").replace(/[\s•\-–]+$/g, "").trim();
+        }
         return (
-          '<li class="activity-item" style="justify-content: space-between; gap: var(--sp-3); flex-wrap: wrap;">' +
-            '<div class="d-flex align-items-center flex-wrap gap-2">' +
-              '<span class="badge badge--info">' + S.esc(scope) + '</span>' +
-              '<span class="activity-item__text"><strong>' + S.esc(n.title) + '</strong> — ' + S.esc(n.meta) + '</span>' +
+          '<li class="thp-sent-item">' +
+            '<div class="thp-sent-item__head">' +
+              '<div class="thp-sent-item__tags">' +
+                '<span class="badge badge--info">' + S.esc(scope) + '</span>' +
+                (timePart ? '<span class="thp-sent-item__time mono">' + S.esc(timePart) + '</span>' : '') +
+              '</div>' +
+              '<div class="thp-row-menu" data-row-menu>' +
+                '<button type="button" class="thp-row-menu__trigger" data-row-menu-trigger aria-haspopup="menu" aria-expanded="false" aria-controls="' + menuId + '" aria-label="Chức năng cho thông báo ' + S.esc(n.title) + '" title="Chức năng"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>' +
+                '<div class="thp-row-menu__dropdown" role="menu" id="' + menuId + '" data-row-menu-dropdown hidden>' +
+                  '<button type="button" class="thp-row-menu__item thp-row-menu__item--danger" role="menuitem" data-del-notif="' + S.esc(n.id) + '" data-guard-manual="true">Thu hồi &amp; Xóa</button>' +
+                '</div>' +
+              '</div>' +
             '</div>' +
-            '<button type="button" class="table-action-link" style="color: var(--danger, #ef4444);" data-del-notif="' + S.esc(n.id) + '" data-guard-manual="true">Xóa</button>' +
+            '<p class="thp-sent-item__title">' + S.esc(n.title) + '</p>' +
+            (bodyText ? '<p class="thp-sent-item__body">' + S.esc(bodyText) + '</p>' : '') +
           '</li>'
         );
       }).join("");
@@ -1408,6 +1962,80 @@
     if (!assignSection) return;
     var S = window.THPStore;
 
+    var reviewList = document.getElementById("lesson-review-list");
+    function renderReviews(lessons) {
+      var records = S.load("reviews");
+      var pending = lessons.filter(function (l) { return records[l.id] && records[l.id].pending; });
+      document.getElementById("review-count").textContent = pending.length + " chờ duyệt";
+      reviewList.innerHTML = pending.concat(lessons.filter(function (l) { return !pending.includes(l); })).map(function (lesson, idx) {
+        var record = records[lesson.id] || {};
+        var draft = record.pending && record.draft;
+        var title = (record.live || lesson).title;
+        var menuId = "rev-menu-" + idx;
+        var draftDetails = draft
+          ? '<p><strong>' + S.esc(draft.author) + ' đề xuất · ' + S.esc(draft.title) + '</strong></p><p style="white-space:pre-wrap">' + S.esc(draft.description) + '</p>'
+            + (draft.content ? '<p style="white-space:pre-wrap">' + S.esc(draft.content) + '</p>' : "")
+          : "";
+        var draftItems = draft
+          ? '<button type="button" class="thp-row-menu__item" role="menuitem" data-review="publish" data-guard-manual="true">Xuất bản đề xuất</button>' +
+            '<button type="button" class="thp-row-menu__item thp-row-menu__item--danger" role="menuitem" data-review="return" data-guard-manual="true">Trả lại yêu cầu sửa</button>' +
+            '<div class="thp-row-menu__sep" role="separator"></div>'
+          : "";
+        var visLabel = record.hidden ? "Hiện lại bài giảng" : "Ẩn bài giảng";
+        var visDanger = record.hidden ? "" : " thp-row-menu__item--danger";
+        return '<article data-id="' + S.esc(lesson.id) + '" data-version="' + Number(record.version || 0) + '" style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">' +
+          '<div style="flex:1 1 260px;">' +
+            '<strong>' + S.esc(lesson.id + " · " + title) + '</strong><p>' +
+            (record.hidden ? "Đang ẩn" : "Đang hiển thị") + (draft ? " · Chờ duyệt" : "") + '</p>' +
+            draftDetails +
+          '</div>' +
+          '<div class="thp-row-menu" data-row-menu>' +
+            '<button type="button" class="thp-row-menu__trigger" data-row-menu-trigger aria-haspopup="menu" aria-expanded="false" aria-controls="' + menuId + '" aria-label="Chức năng cho bài ' + S.esc(lesson.id) + '" title="Chức năng"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>' +
+            '<div class="thp-row-menu__dropdown" role="menu" id="' + menuId + '" data-row-menu-dropdown hidden>' +
+              draftItems +
+              '<button type="button" class="thp-row-menu__item' + visDanger + '" role="menuitem" data-review="visibility" data-guard-manual="true">' + visLabel + '</button>' +
+            '</div>' +
+          '</div>' +
+        '</article>';
+      }).join("");
+      reviewList.onclick = function (event) {
+        var button = event.target.closest("[data-review]");
+        if (!button) return;
+        var row = button.closest("article");
+        var id = row.dataset.id;
+        var action = button.dataset.review;
+        var reason = action === "return" ? '<label>Lý do cần sửa<textarea name="reason" required maxlength="1000"></textarea></label>' : "";
+        adminDialog(button.textContent + " · " + id, reason || '<p>' + S.esc(row.querySelector("strong").textContent) + '</p>',
+          button.textContent, function (form) {
+            var latest = S.load("reviews");
+            var item = latest[id] || { version: 0 };
+            if (item.version !== Number(row.dataset.version)) return "Bài đã thay đổi. Hãy tải lại trang.";
+            if (action === "visibility") item.hidden = !item.hidden;
+            else {
+              if (!item.pending || !item.draft) return "Bài không còn chờ duyệt.";
+              var author = item.draft.authorId;
+              item.reason = (form.get("reason") || "").trim();
+              if (action === "return" && !item.reason) return "Vui lòng nhập lý do.";
+              if (action === "publish") {
+                item.live = item.draft;
+                delete item.draft;
+                item.hidden = false;
+              }
+              item.pending = false;
+            }
+            item.version++;
+            latest[id] = item;
+            if (!S.save("reviews", latest)) return "Không thể lưu thay đổi.";
+            S.pushActivity(button.textContent + " · " + id + (item.reason ? " · " + item.reason : ""));
+            if (author) S.pushNotification("Bài " + id + (item.reason ? " cần sửa" : " đã xuất bản"),
+              item.reason || item.live.title, "teacher-lesson-manage.html", { type: "user", value: author });
+            renderReviews(lessons);
+            S.toast(button.textContent + " thành công", id);
+          });
+      };
+    }
+    S.loadCurriculumForMode("standard").then(function (data) { renderReviews(data.lessons); });
+
     function chapterLabel(ch) {
       return String(ch.shortTitle || ch.title || "").replace(/^Chương\s*\d+\s*[•\-–:]\s*/, "").trim() || String(ch.title || "");
     }
@@ -1465,25 +2093,6 @@
       }
     }
 
-    var historyBtn = document.getElementById("btn-curriculum-history");
-    var historyPanel = document.getElementById("curriculum-history");
-    var historyList = document.getElementById("curriculum-history-list");
-    if (historyBtn && historyPanel && historyList) {
-      historyBtn.addEventListener("click", function () {
-        var willShow = historyPanel.hidden;
-        if (willShow) {
-          var acts = (S.load("activities") || []).slice(0, 8);
-          historyList.innerHTML = acts.length
-            ? acts.map(function (a) {
-                return '<li>' + S.esc((a.date ? a.date.slice(0, 5) + " • " : "") + a.time) + ' — ' + S.esc(a.text) + '</li>';
-              }).join("")
-            : '<li>Chưa có hoạt động nào được ghi nhận.</li>';
-        }
-        historyPanel.hidden = !willShow;
-        historyBtn.setAttribute("aria-expanded", willShow ? "true" : "false");
-      });
-    }
-
     var newClassForm = document.getElementById("admin-class-form");
     var newClassError = document.getElementById("admin-class-error");
     var newClassCode = document.getElementById("new-class-code");
@@ -1538,6 +2147,60 @@
           newClassTeacher.value = prevNewTeacher;
         }
       }
+    }
+
+    function editClass(code, roster) {
+      var original = S.load("classes").find(function (c) { return c.code === code; });
+      if (!original) return;
+      var fields = "";
+      var students = window.THPAuth.getStudentsByClass("all");
+      if (roster) {
+        fields = '<p>Chọn sinh viên thuộc lớp này. Bỏ chọn để đưa về nhóm chưa phân lớp. Điểm và bài nộp được giữ lại.</p>' +
+          '<div class="admin-roster">' + students.map(function (student) {
+            return '<label><input type="checkbox" name="student" value="' + S.esc(student.id) + '"' +
+              (student.unit === code ? " checked" : "") + '> ' + S.esc(student.name + " · " + student.code + " · " + student.unit) + '</label>';
+          }).join("") + '</div>';
+      } else {
+        var labels = { name: "Tên lớp", schedule: "Lịch học", room: "Phòng", term: "Học kỳ", maxStudents: "Sĩ số tối đa" };
+        fields = Object.keys(labels).map(function (key) {
+          var capacity = key === "maxStudents";
+          return '<label>' + labels[key] + '<input name="' + key + '" ' +
+            (capacity ? 'type="number" min="5" max="200" required' : 'maxlength="120"') +
+            ' value="' + S.esc(String(original[key] || (capacity ? 35 : ""))) + '"></label>';
+        }).join("");
+      }
+      adminDialog((roster ? "Sinh viên · " : "Sửa lớp · ") + code, fields, "Lưu thay đổi", function (form) {
+        var classes = S.load("classes");
+        var current = classes.find(function (c) { return c.code === code; });
+        if (JSON.stringify(current) !== JSON.stringify(original)) return "Lớp đã thay đổi. Hãy mở lại.";
+        var accounts = window.THPAuth.getAccounts();
+        var count = accounts.filter(function (a) { return a.role === "student" && a.unit === code; }).length;
+        if (roster) {
+          var selected = new Set(form.getAll("student"));
+          if (selected.size > (current.maxStudents || 35)) return "Số sinh viên vượt sĩ số tối đa.";
+          var moves = [];
+          var before = new Map(students.map(function (a) { return [a.id, a.unit]; }));
+          for (var user of accounts) {
+            if (user.role !== "student") continue;
+            if (user.unit !== before.get(user.id)) return "Danh sách đã thay đổi. Hãy mở lại.";
+            if (selected.has(user.id) === (user.unit === code)) continue;
+            var next = selected.has(user.id) ? code : "Chưa phân lớp";
+            moves.push(user.code + " từ " + user.unit + " sang " + next);
+            user.unit = next;
+          }
+          if (!moves.length) return;
+          if (!window.THPAuth.saveAccounts(accounts)) return "Không lưu được danh sách.";
+          S.pushActivity("Cập nhật lớp " + code + " · " + moves.join(", "));
+        } else {
+          if (!form.get("name").trim()) return "Nhập tên lớp.";
+          if (Number(form.get("maxStudents")) < count) return "Lớp hiện có " + count + " sinh viên.";
+          form.forEach(function (value, key) { current[key] = key === "maxStudents" ? Number(value) : value.trim(); });
+          if (!S.save("classes", classes)) return "Không lưu được lớp.";
+          S.pushActivity("Sửa lớp " + code + " · " + current.schedule + " · " + current.room);
+        }
+        renderAssignmentsTable();
+        S.toast("Đã cập nhật lớp", code);
+      });
     }
 
     function renderAssignmentsTable() {
@@ -1598,11 +2261,18 @@
             '<td data-label="Sĩ số / Lấp đầy">' + capacityHtml + '</td>' +
             '<td data-label="Giảng viên phụ trách">' + selectHtml + '</td>' +
             '<td data-label="Trạng thái">' + statusHtml + '</td>' +
-            '<td data-label="Thao tác"><span class="table-actions">' +
-              '<button type="button" class="table-action-link" data-cls-toggle="' + idx + '" data-guard-manual="true">' + (isArchived ? "Mở lại" : "Lưu trữ") + '</button>' +
-              '<span aria-hidden="true">•</span>' +
-              '<button type="button" class="table-action-link" style="color: var(--danger, #ef4444);" data-cls-del="' + idx + '" data-guard-manual="true">Xóa</button>' +
-            '</span></td>' +
+            '<td data-label="Thao tác" style="text-align:right;">' +
+              '<div class="thp-row-menu" data-row-menu>' +
+                '<button type="button" class="thp-row-menu__trigger" data-row-menu-trigger aria-haspopup="menu" aria-expanded="false" aria-controls="cls-menu-' + idx + '" aria-label="Chức năng cho lớp ' + S.esc(c.code) + '" title="Chức năng"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>' +
+                '<div class="thp-row-menu__dropdown" role="menu" id="cls-menu-' + idx + '" data-row-menu-dropdown hidden>' +
+                  '<button type="button" class="thp-row-menu__item" role="menuitem" data-no-confirm data-edit-class="' + S.esc(c.code) + '">Sửa thông tin lớp</button>' +
+                  (isArchived ? "" : '<button type="button" class="thp-row-menu__item" role="menuitem" data-no-confirm data-roster="' + S.esc(c.code) + '">Quản lý sinh viên lớp</button>') +
+                  '<button type="button" class="thp-row-menu__item" role="menuitem" data-cls-toggle="' + idx + '" data-guard-manual="true">' + (isArchived ? "Mở lại lớp" : "Lưu trữ lớp") + '</button>' +
+                  '<div class="thp-row-menu__sep" role="separator"></div>' +
+                  '<button type="button" class="thp-row-menu__item thp-row-menu__item--danger" role="menuitem" data-cls-del="' + idx + '" data-guard-manual="true">Xóa lớp học phần</button>' +
+                '</div>' +
+              '</div>' +
+            '</td>' +
           '</tr>'
         );
       }).join("");
@@ -1668,6 +2338,7 @@
         e.preventDefault();
         if (newClassError) newClassError.hidden = true;
         var code = (newClassCode ? newClassCode.value : "").trim().toUpperCase();
+        if (!newClassForm.reportValidity()) return;
         if (!code) {
           if (newClassError) {
             newClassError.querySelector(".alert__desc").textContent = "Vui lòng nhập mã lớp học phần (ví dụ: CSE122.05).";
@@ -1676,7 +2347,7 @@
           return;
         }
         var classes = S.load("classes") || [];
-        if (classes.some(function (c) { return String(c.code || "").toUpperCase() === code; })) {
+        if (classes.some(function (c) { return classKeyFromCode(c.code) === classKeyFromCode(code); })) {
           if (newClassError) {
             newClassError.querySelector(".alert__desc").textContent = "Mã lớp " + code + " đã tồn tại. Vui lòng chọn mã lớp khác.";
             newClassError.hidden = false;
@@ -1711,7 +2382,7 @@
         }).then(function (ok) {
           if (!ok) return;
           var freshClasses = S.load("classes") || [];
-          if (freshClasses.some(function (c) { return String(c.code || "").toUpperCase() === code; })) {
+          if (freshClasses.some(function (c) { return classKeyFromCode(c.code) === classKeyFromCode(code); })) {
             if (newClassError) {
               newClassError.querySelector(".alert__desc").textContent = "Mã lớp " + code + " đã tồn tại. Vui lòng chọn mã lớp khác.";
               newClassError.hidden = false;
@@ -1756,6 +2427,10 @@
     }
 
     if (assignTbody) {
+      assignTbody.addEventListener("click", function (event) {
+        var button = event.target.closest("[data-edit-class],[data-roster]");
+        if (button) editClass(button.dataset.editClass || button.dataset.roster, !!button.dataset.roster);
+      });
       assignTbody.addEventListener("change", function (e) {
         var sel = e.target.closest("[data-cls-teacher-select]");
         if (!sel) return;
@@ -2054,9 +2729,6 @@
       "admin-communications.html": [
         { container: "#admin-feedback-tbody", itemSelector: "tr", insertBefore: ".table-wrap", placeholder: "Tìm góp ý theo họ tên, chủ đề, trạng thái..." },
         { container: "#admin-sent-notifs", itemSelector: "li", placeholder: "Tìm thông báo đã phát..." }
-      ],
-      "admin-system.html": [
-        { container: "#admin-system-activities", itemSelector: "li", placeholder: "Tìm nhật ký hoạt động theo từ khóa..." }
       ],
       "admin-curriculum-config.html": [
         { container: "#admin-assignments-tbody", itemSelector: "tr", insertBefore: ".table-wrap", placeholder: "Tìm lớp học hoặc giảng viên phụ trách..." }

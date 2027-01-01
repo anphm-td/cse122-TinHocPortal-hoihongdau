@@ -533,6 +533,7 @@
   }
 
   function confirm(opts) {
+    closeAllRowMenus();
     var resolved = resolveConfirmOptions(opts);
     return new Promise(function (resolve) {
       var entry = {
@@ -771,7 +772,7 @@
       title: "Khôi phục dữ liệu mẫu mặc định?",
       message: "Toàn bộ thay đổi quản trị hiện tại sẽ bị đặt lại về dữ liệu mẫu ban đầu.",
       warnings: [
-        "Chương trình, danh mục phần mềm, lớp học, phân công giảng viên, góp ý và nhật ký hoạt động sẽ bị ghi đè về trạng thái mẫu ban đầu."
+        "Lớp học, phân công giảng viên, góp ý và nhật ký hệ thống sẽ bị ghi đè về trạng thái mẫu ban đầu."
       ],
       confirmLabel: "Khôi phục dữ liệu mẫu",
       danger: true
@@ -1020,7 +1021,7 @@
   }
 
   function initDomInterceptor() {
-    if (_interceptorBound || !isAdminPage()) return;
+    if (_interceptorBound) return;
     _interceptorBound = true;
 
     // Khởi tạo giá trị trước cho các control có xác nhận thay đổi
@@ -1030,24 +1031,22 @@
     }
 
     document.addEventListener("focusin", function (e) {
-      if (!isAdminPage()) return;
       var ctrl = findTrackableControl(e.target);
       if (ctrl) snapshotControlState(ctrl);
     }, true);
 
     document.addEventListener("mousedown", function (e) {
-      if (!isAdminPage()) return;
       var ctrl = findTrackableControl(e.target);
       if (ctrl) snapshotControlState(ctrl);
     }, true);
 
     document.addEventListener("click", function (e) {
-      if (!isAdminPage()) return;
       var target = e.target;
       if (!target || target.nodeType !== 1) return;
 
-      var el = closestSel(target, GUARDED_CLICK_SELECTOR);
-      if (!el || !isAutoGuardedClick(el)) return;
+      var adminMode = isAdminPage();
+      var el = adminMode ? closestSel(target, GUARDED_CLICK_SELECTOR) : closestSel(target, "[data-confirm]");
+      if (!el || (adminMode ? !isAutoGuardedClick(el) : isNonClickControl(el))) return;
       if (el.disabled || el.getAttribute("aria-disabled") === "true") return;
       if (shouldSkip(el)) return;
       if (consumeBypass(el)) return;
@@ -1109,7 +1108,6 @@
     }, true);
 
     document.addEventListener("change", function (e) {
-      if (!isAdminPage()) return;
       var el = e.target;
       if (!el || el.nodeType !== 1) return;
 
@@ -1156,16 +1154,127 @@
     }, true);
   }
 
-  function bootstrapAdmin() {
-    if (!isAdminPage()) return;
-    ensureModal();
+  /* ============================================================
+     SHARED ROW-MENU CONTROLLER ("Chức năng ▾")
+     ============================================================ */
+  var _rowMenusBound = false;
+
+  function closeAllRowMenus() {
+    var dds = document.querySelectorAll("[data-row-menu-dropdown]");
+    for (var i = 0; i < dds.length; i++) {
+      dds[i].hidden = true;
+    }
+    var trs = document.querySelectorAll("[data-row-menu-trigger]");
+    for (var j = 0; j < trs.length; j++) {
+      trs[j].setAttribute("aria-expanded", "false");
+    }
+  }
+
+  function toggleRowMenu(menuTrigger) {
+    var wrap = closestSel(menuTrigger, "[data-row-menu]");
+    var dropdown = wrap ? wrap.querySelector("[data-row-menu-dropdown]") : null;
+    if (!dropdown) return;
+    var willOpen = dropdown.hidden;
+    closeAllRowMenus();
+    if (!willOpen) return;
+    var rect = menuTrigger.getBoundingClientRect();
+    dropdown.hidden = false;
+    menuTrigger.setAttribute("aria-expanded", "true");
+    var ddRect = dropdown.getBoundingClientRect();
+    var spaceBelow = window.innerHeight - rect.bottom;
+    var topPos = spaceBelow < ddRect.height + 12 ? Math.max(8, rect.top - ddRect.height - 4) : rect.bottom + 4;
+    var leftPos = Math.max(8, Math.min(window.innerWidth - ddRect.width - 8, rect.right - ddRect.width));
+    dropdown.style.top = topPos + "px";
+    dropdown.style.left = leftPos + "px";
+  }
+
+  function initRowMenus() {
+    if (_rowMenusBound) return;
+    _rowMenusBound = true;
+
+    document.addEventListener("click", function (e) {
+      var target = e.target;
+      if (!target || target.nodeType !== 1) return;
+
+      var menuTrigger = closestSel(target, "[data-row-menu-trigger]");
+      if (menuTrigger) {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleRowMenu(menuTrigger);
+        return;
+      }
+
+      if (closestSel(target, "[data-row-menu-dropdown]")) {
+        // Đóng menu ngay sau khi chọn một mục (để sự kiện click vẫn nổi lên handler xử lý)
+        if (closestSel(target, '[role="menuitem"]')) {
+          closeAllRowMenus();
+        }
+        return;
+      }
+
+      closeAllRowMenus();
+    });
+
+    // Đóng menu đang mở khi cuộn bảng hoặc trang
+    window.addEventListener("scroll", closeAllRowMenus, true);
+    window.addEventListener("resize", closeAllRowMenus);
+
+    // Điều hướng bàn phím cho toàn bộ menu "Chức năng ▾"
+    document.addEventListener("keydown", function (e) {
+      var target = e.target;
+      if (!target || target.nodeType !== 1) return;
+      var wrap = closestSel(target, "[data-row-menu]");
+      if (!wrap) {
+        if (e.key === "Escape") closeAllRowMenus();
+        return;
+      }
+      var trigger = closestSel(target, "[data-row-menu-trigger]");
+      var dropdown = wrap.querySelector("[data-row-menu-dropdown]");
+      var items = dropdown
+        ? Array.prototype.slice.call(dropdown.querySelectorAll('[role="menuitem"]')).filter(function (el) { return !el.disabled; })
+        : [];
+      if (e.key === "Tab") {
+        closeAllRowMenus();
+        return;
+      }
+      if (trigger && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleRowMenu(trigger);
+        if (items.length) items[e.key === "ArrowUp" ? items.length - 1 : 0].focus();
+        return;
+      }
+      if (dropdown && !dropdown.hidden && items.length && ["ArrowDown", "ArrowUp", "Home", "End"].indexOf(e.key) !== -1) {
+        e.preventDefault();
+        var pos = items.indexOf(document.activeElement);
+        var nextPos = e.key === "Home" ? 0
+          : e.key === "End" ? items.length - 1
+          : e.key === "ArrowDown" ? (pos + 1) % items.length
+          : (pos - 1 + items.length) % items.length;
+        items[nextPos].focus();
+        return;
+      }
+      var triggerBtn = wrap.querySelector("[data-row-menu-trigger]");
+      if (e.key === "Escape") {
+        e.stopPropagation();
+        closeAllRowMenus();
+        if (triggerBtn) triggerBtn.focus();
+      }
+    });
+  }
+
+  function bootstrapGuard() {
+    initRowMenus();
     initDomInterceptor();
+    if (isAdminPage()) {
+      ensureModal();
+    }
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", bootstrapAdmin);
+    document.addEventListener("DOMContentLoaded", bootstrapGuard);
   } else {
-    bootstrapAdmin();
+    bootstrapGuard();
   }
 
   window.THPGuard = {
@@ -1174,6 +1283,7 @@
     guardFn: guardFn,
     computeDiff: computeDiff,
     getTeacherAssignedClasses: getTeacherAssignedClasses,
-    ensureModal: ensureModal
+    ensureModal: ensureModal,
+    closeAllRowMenus: closeAllRowMenus
   };
 })();

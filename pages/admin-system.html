@@ -87,7 +87,7 @@
                 </div>
                 <div class="alert alert-warning mb-0 mt-auto" role="note">
                   <p class="alert__title">Lưu ý bảo mật</p>
-                  <p class="alert__desc">Tệp sao lưu JSON chứa danh sách tài khoản kèm mật khẩu dạng văn bản thuần — hãy lưu ở nơi an toàn và không chia sẻ công khai.</p>
+                  <p class="alert__desc">Tệp sao lưu đã loại bỏ mật khẩu. Khi khôi phục, tài khoản khớp mã và email giữ mật khẩu trên máy. Tài khoản mới dùng 12345678 và cần đổi ngay khi đăng nhập.</p>
                 </div>
               </div>
             </section>
@@ -112,13 +112,109 @@
           </div>
         </div>
 
-        <section class="card" aria-labelledby="system-activity-title">
+        <section class="card thp-log-section" aria-labelledby="system-activity-title">
           <div class="card-body d-flex flex-column gap-3">
-            <div>
-              <h2 id="system-activity-title" class="h4 mb-1">Nhật ký hoạt động hệ thống</h2>
-              <p class="text-body-secondary small mb-0">Lịch sử thay đổi tài khoản, lớp học, phân công, sao lưu và phản hồi gần nhất.</p>
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+              <div class="d-flex flex-wrap align-items-center gap-2">
+                <h2 id="system-activity-title" class="h4 mb-0">Nhật ký hệ thống</h2>
+                <span id="sys-log-count-badge" class="badge badge--info">0 bản ghi</span>
+              </div>
+              <div class="d-flex flex-wrap align-items-center gap-2">
+                <button type="button" id="sys-log-export-btn" class="btn btn-secondary btn-sm" data-no-confirm="true">Xuất CSV</button>
+              </div>
             </div>
-            <ul id="admin-system-activities" class="activity-list list-unstyled mb-0"></ul>
+
+            <!-- Khung lọc nhật ký hệ thống -->
+            <form id="sys-log-filter-form" class="thp-log-filter" data-no-confirm="true" role="search" aria-label="Bộ lọc nhật ký hệ thống">
+              <div class="thp-log-filter__grid">
+                <div class="thp-log-filter__field">
+                  <label class="sr-only" for="sys-log-search">Nhập từ khóa</label>
+                  <input id="sys-log-search" class="field__input" type="search" placeholder="Nhập từ khóa..." autocomplete="off">
+                </div>
+                <div class="thp-log-filter__field">
+                  <label class="sr-only" for="sys-log-from">Từ ngày</label>
+                  <input id="sys-log-from" class="field__input" type="date" aria-label="Từ ngày" title="Từ ngày">
+                </div>
+                <div class="thp-log-filter__field">
+                  <label class="sr-only" for="sys-log-to">Đến ngày</label>
+                  <input id="sys-log-to" class="field__input" type="date" aria-label="Đến ngày" title="Đến ngày">
+                </div>
+                <div class="thp-log-filter__field">
+                  <label class="sr-only" for="sys-log-role">Lọc theo vai trò</label>
+                  <select id="sys-log-role" class="field__input">
+                    <option value="all">-- Lọc theo vai trò --</option>
+                    <option value="admin">Quản trị viên (admin)</option>
+                    <option value="teacher">Giảng viên (teacher)</option>
+                    <option value="student">Sinh viên (student)</option>
+                    <option value="system">Hệ thống (system)</option>
+                  </select>
+                </div>
+                <div class="thp-log-filter__field">
+                  <label class="sr-only" for="sys-log-actor">Lọc theo người thực hiện</label>
+                  <select id="sys-log-actor" class="field__input">
+                    <option value="all">-- Lọc theo người thực hiện --</option>
+                  </select>
+                </div>
+                <div class="thp-log-filter__field">
+                  <label class="sr-only" for="sys-log-module">Lọc theo module</label>
+                  <select id="sys-log-module" class="field__input">
+                    <option value="all">-- Lọc theo module --</option>
+                    <option value="Đăng nhập">Đăng nhập</option>
+                    <option value="Tài khoản">Tài khoản</option>
+                    <option value="Lớp &amp; Phân công">Lớp &amp; Phân công</option>
+                    <option value="Duyệt bài giảng">Duyệt bài giảng</option>
+                    <option value="Thông báo &amp; Góp ý">Thông báo &amp; Góp ý</option>
+                    <option value="Hệ thống">Hệ thống</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="thp-log-filter__actions">
+                <button type="submit" id="sys-log-apply" class="btn btn-primary btn-sm" data-no-confirm="true">Lọc dữ liệu</button>
+                <button type="button" id="sys-log-bulk-del-btn" class="btn btn-outline-danger btn-sm" data-guard-manual="true" disabled>Xóa đã chọn (0)</button>
+                <button type="button" id="sys-log-reset" class="btn btn-secondary btn-sm" data-no-confirm="true">Xóa trắng</button>
+              </div>
+            </form>
+
+            <!-- Bảng nhật ký hệ thống -->
+            <div class="table-wrap table-wrap--light">
+              <table class="table table--light thp-log-table" aria-label="Bảng nhật ký hoạt động hệ thống">
+                <thead>
+                  <tr>
+                    <th scope="col" style="width: 38px; text-align: center;">
+                      <input type="checkbox" id="sys-log-check-all" aria-label="Chọn tất cả nhật ký trên trang">
+                    </th>
+                    <th scope="col"><button type="button" class="thp-log-sort-btn" data-log-sort="role" data-no-confirm="true">Vai trò <span class="thp-log-sort-ind">↕</span></button></th>
+                    <th scope="col"><button type="button" class="thp-log-sort-btn" data-log-sort="module" data-no-confirm="true">Tên Module <span class="thp-log-sort-ind">↕</span></button></th>
+                    <th scope="col"><button type="button" class="thp-log-sort-btn" data-log-sort="event" data-no-confirm="true">Tên sự kiện <span class="thp-log-sort-ind">↕</span></button></th>
+                    <th scope="col">Ghi chú</th>
+                    <th scope="col"><button type="button" class="thp-log-sort-btn" data-log-sort="actor" data-no-confirm="true">N.Thực hiện <span class="thp-log-sort-ind">↕</span></button></th>
+                    <th scope="col"><button type="button" class="thp-log-sort-btn" data-log-sort="ts" data-no-confirm="true">Thời gian <span class="thp-log-sort-ind">↓</span></button></th>
+                    <th scope="col" style="text-align: right;">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="sys-log-tbody">
+                  <tr>
+                    <td colspan="8" style="text-align: center; padding: 24px;">Đang tải nhật ký hệ thống...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Phân trang nhật ký -->
+            <div class="thp-log-footer">
+              <div class="thp-log-footer__left">
+                <label for="sys-log-page-size" class="small text-body-secondary mb-0">Hiển thị</label>
+                <select id="sys-log-page-size" class="field__input" style="width: auto; padding: 4px 10px; font-size: 0.85rem;" data-no-confirm="true">
+                  <option value="10" selected>10 dòng</option>
+                  <option value="20">20 dòng</option>
+                  <option value="50">50 dòng</option>
+                  <option value="9999">Tất cả</option>
+                </select>
+                <span id="sys-log-range" class="small text-body-secondary"></span>
+              </div>
+              <div id="sys-log-pages" class="thp-log-pages" role="navigation" aria-label="Phân trang nhật ký"></div>
+            </div>
           </div>
         </section>
       </div>

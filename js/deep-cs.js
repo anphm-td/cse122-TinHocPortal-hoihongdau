@@ -644,6 +644,7 @@
   var _curriculumDeepCs = null;
   var _curriculumChapters = null;
   var _curriculumLessons = null;
+  var _hiddenLessonIds = new Set();
 
   function nowIso() {
     return new Date().toISOString();
@@ -812,6 +813,7 @@
     }
     if (Array.isArray(payload.lessons)) {
       _curriculumLessons = payload.lessons;
+      _hiddenLessonIds = new Set(payload.hiddenLessonIds || []);
     }
   }
 
@@ -1407,7 +1409,9 @@
         titleOcean: titleOcn,
         curiosityHookStandard: hookStd,
         curiosityHookOcean: hookOcn,
-        lessonIds: lessonIds,
+        lessonIds: lessonIds.filter(function (id) { return !_hiddenLessonIds.has(id); }),
+        omittedLessonIds: lessonIds.filter(function (id) { return _hiddenLessonIds.has(id); })
+          .concat(item.omittedLessonIds || []),
         estimatedMinutes: Number(item.estimatedMinutes || item.mins) || def.estimatedMinutes || 45,
         prereqs: prereqs
       };
@@ -1508,7 +1512,8 @@
         set[st.id] = true;
         return;
       }
-      if (st.lessonIds.length > 0 && st.lessonIds.every(function (lid) { return !!completedLessons[lid]; })) {
+      if ((st.lessonIds.length > 0 || (st.omittedLessonIds || []).length > 0) &&
+          st.lessonIds.every(function (lid) { return !!completedLessons[lid]; })) {
         set[st.id] = true;
       }
     });

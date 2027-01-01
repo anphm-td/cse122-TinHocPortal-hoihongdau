@@ -7,6 +7,7 @@
   "use strict";
 
   var KEYS = {
+    reviews: "thp_lesson_reviews_v1",
     settings: "thp_settings_v2",
     notifications: "thp_notifications_v2",
     feedbacks: "thp_feedbacks_v2",
@@ -21,11 +22,13 @@
     questions: "thp_question_bank_v3",
     quizAttempts: "thp_quiz_attempts_v2",
     activities: "thp_admin_activities_v2",
+    classActivities: "thp_class_activities_v1",
     classTeacherMap: "thp_class_teacher_v2",
     classes: "thp_classes_v1"
   };
 
   var DEFAULTS = {
+    reviews: {},
     settings: {
       darkMode: true,
       largeFont: false,
@@ -40,6 +43,7 @@
         title: "Điểm bài thực hành đã được cập nhật",
         meta: "TH-W02 • 9.0/10 • 18 phút trước",
         href: "student-submission-result.html",
+        target: { type: "role", value: "student", label: "Sinh viên" },
         read: false
       },
       {
@@ -47,6 +51,7 @@
         title: "Giảng viên đã nhận xét bài làm",
         meta: "“Kiểm tra lại định dạng tên người nhận trước khi hoàn tất Mail Merge.” • 18 phút trước",
         href: "student-submission-result.html",
+        target: { type: "role", value: "student", label: "Sinh viên" },
         read: false
       },
       {
@@ -54,6 +59,7 @@
         title: "Bài học mới trong chương Tin học văn phòng",
         meta: "Hàm IF và xử lý điều kiện trong Excel • Hôm qua",
         href: "student-lesson-view.html",
+        target: { type: "role", value: "student", label: "Sinh viên" },
         read: true
       },
       {
@@ -61,6 +67,39 @@
         title: "Nhắc lịch nộp bài thực hành",
         meta: "TH-E03 • Tạo biểu đồ doanh số • Hạn 28/11/2026",
         href: "student-my-assignments.html",
+        target: { type: "role", value: "student", label: "Sinh viên" },
+        read: true
+      },
+      {
+        id: "n-adm-1",
+        title: "Có 3 góp ý người dùng mới đang chờ xử lý",
+        meta: "Góp ý chủ đề học tập từ sinh viên • Chờ phản hồi",
+        href: "admin-communications.html",
+        target: { type: "role", value: "admin", label: "Quản trị viên" },
+        read: false
+      },
+      {
+        id: "n-adm-2",
+        title: "Hệ thống học phần CSE122 đã sẵn sàng vận hành",
+        meta: "5 chương • 38 bài học • 24 bài thực hành đã đồng bộ",
+        href: "admin-system.html",
+        target: { type: "role", value: "admin", label: "Quản trị viên" },
+        read: true
+      },
+      {
+        id: "n-gv-1",
+        title: "Bạn đang phụ trách lớp CSE122.01 và CSE122.02",
+        meta: "Xem danh sách sinh viên và tiến độ lớp học",
+        href: "teacher-my-classes.html",
+        target: { type: "role", value: "teacher", label: "Giảng viên" },
+        read: false
+      },
+      {
+        id: "n-gv-2",
+        title: "Có bài thực hành mới đang chờ chấm điểm",
+        meta: "Kiểm tra mục Chấm bài để phản hồi kịp thời cho sinh viên",
+        href: "teacher-grading.html",
+        target: { type: "role", value: "teacher", label: "Giảng viên" },
         read: true
       }
     ],
@@ -1204,16 +1243,129 @@
       }
     ],
 
+    // Nhật ký hệ thống (dành riêng cho Admin: bảo mật, phân quyền, cấu hình lớp, duyệt bài, sao lưu)
     activities: [
-      { time: "09:42", text: "Nguyễn Minh An đã nộp TH-W02" },
-      { time: "09:30", text: "Trần Thu Hà cập nhật bài giảng Mail Merge" },
-      { time: "09:12", text: "Admin kích hoạt tài khoản GV-008" },
-      { time: "08:55", text: "Chương 1 thêm danh mục Excel nâng cao" }
+      {
+        id: "act-seed-1",
+        time: "10:59:42",
+        date: "01/01/2027",
+        at: "2027-01-01T10:59:42.000+07:00",
+        role: "admin",
+        module: "Đăng nhập",
+        event: "[admin] Đăng nhập",
+        note: "Tài khoản: hoangan@example.com",
+        actor: "Phạm Hoàng An",
+        text: "Phạm Hoàng An · [admin] Đăng nhập (hoangan@example.com)"
+      },
+      {
+        id: "act-seed-2",
+        time: "09:30:08",
+        date: "01/01/2027",
+        at: "2027-01-01T09:30:08.000+07:00",
+        role: "teacher",
+        module: "Duyệt bài giảng",
+        event: "[teacher] Gửi đề xuất bài giảng",
+        note: "Trần Thu Hà gửi đề xuất cập nhật bài Mail Merge chờ duyệt",
+        actor: "Trần Thu Hà",
+        text: "Trần Thu Hà gửi đề xuất cập nhật bài Mail Merge"
+      },
+      {
+        id: "act-seed-3",
+        time: "09:12:40",
+        date: "01/01/2027",
+        at: "2027-01-01T09:12:40.000+07:00",
+        role: "admin",
+        module: "Tài khoản",
+        event: "[admin] Kích hoạt tài khoản",
+        note: "Admin kích hoạt tài khoản GV-008",
+        actor: "Phạm Hoàng An",
+        text: "Admin kích hoạt tài khoản GV-008"
+      },
+      {
+        id: "act-seed-4",
+        time: "08:55:10",
+        date: "01/01/2027",
+        at: "2027-01-01T08:55:10.000+07:00",
+        role: "admin",
+        module: "Lớp & Phân công",
+        event: "[admin] Phân quyền giảng viên",
+        note: "Phân công Trần Thu Hà phụ trách lớp CSE122.01",
+        actor: "Phạm Hoàng An",
+        text: "Admin phân quyền Trần Thu Hà quản lý lớp CSE122.01"
+      },
+      {
+        id: "act-seed-5",
+        time: "08:20:00",
+        date: "31/12/2026",
+        at: "2026-12-31T08:20:00.000+07:00",
+        role: "system",
+        module: "Hệ thống",
+        event: "[system] Khởi tạo dữ liệu",
+        note: "Đồng bộ cấu hình học phần CSE122 (5 chương • 38 bài học)",
+        actor: "Hệ thống",
+        text: "Hệ thống khởi tạo dữ liệu học phần CSE122"
+      }
+    ],
+
+    // Nhật ký lớp học (tách riêng cho hoạt động dạy & học hằng ngày: nộp bài, chấm bài, giao bài)
+    classActivities: [
+      {
+        id: "cact-seed-1",
+        time: "09:42:15",
+        date: "01/01/2027",
+        at: "2027-01-01T09:42:15.000+07:00",
+        role: "student",
+        module: "Học tập",
+        classCode: "CSE122.01",
+        event: "[student] Nộp bài thực hành",
+        note: "Nguyễn Minh An đã nộp TH-W02 (Lớp CSE122.01)",
+        actor: "Nguyễn Minh An",
+        text: "Nguyễn Minh An đã nộp TH-W02"
+      },
+      {
+        id: "cact-seed-2",
+        time: "09:18:04",
+        date: "01/01/2027",
+        at: "2027-01-01T09:18:04.000+07:00",
+        role: "teacher",
+        module: "Học tập",
+        classCode: "CSE122.01",
+        event: "[teacher] Giao bài thực hành",
+        note: "Giảng viên giao TH-E01 cho lớp CSE122.01",
+        actor: "Trần Thu Hà",
+        text: "Giảng viên giao TH-E01 cho lớp CSE122.01"
+      },
+      {
+        id: "cact-seed-3",
+        time: "08:45:30",
+        date: "01/01/2027",
+        at: "2027-01-01T08:45:30.000+07:00",
+        role: "teacher",
+        module: "Học tập",
+        classCode: "CSE122.02",
+        event: "[teacher] Chấm bài thực hành",
+        note: "Đã chấm bài TH-W01 cho Lê Quỳnh Anh (8.5/10 • Lớp CSE122.02)",
+        actor: "Trần Thu Hà",
+        text: "Giảng viên chấm bài TH-W01 cho Lê Quỳnh Anh (CSE122.02)"
+      },
+      {
+        id: "cact-seed-4",
+        time: "16:20:00",
+        date: "31/12/2026",
+        at: "2026-12-31T16:20:00.000+07:00",
+        role: "student",
+        module: "Học tập",
+        classCode: "CSE122.03",
+        event: "[student] Nộp bài thực hành",
+        note: "Phạm Quốc Bảo đã nộp TH-P01 (Lớp CSE122.03)",
+        actor: "Phạm Quốc Bảo",
+        text: "Phạm Quốc Bảo đã nộp TH-P01"
+      }
     ],
 
     classTeacherMap: {
-      "cse122-01": { className: "CSE122.01", teacherId: "ha-tran", teacherName: "Trần Thu Hà", teacherEmail: "ha.tran@example.com" },
-      "cse122-02": { className: "CSE122.02", teacherId: "ha-tran", teacherName: "Trần Thu Hà", teacherEmail: "ha.tran@example.com" }
+      "cse122-01": { className: "CSE122.01", teacherId: "gv-01", teacherName: "Trần Thu Hà", teacherEmail: "ha.tran@example.com" },
+      "cse122-02": { className: "CSE122.02", teacherId: "gv-01", teacherName: "Trần Thu Hà", teacherEmail: "ha.tran@example.com" }
     },
 
     classes: [
@@ -1248,10 +1400,11 @@
     if (!key) return;
     try {
       localStorage.setItem(key, JSON.stringify(value));
-    } catch (e) {}
+    } catch (e) { return false; }
     if ((!opts || !opts.fromCloud) && window.THPMockApi && typeof window.THPMockApi.pushCollection === "function") {
       window.THPMockApi.pushCollection(name, value);
     }
+    return true;
   }
 
   function applyCloudRecord(name, value) {
@@ -1296,16 +1449,30 @@
       if (entryCode !== targetCode && k.toLowerCase() !== targetCode.toLowerCase().replace(/[^a-z0-9]+/g, "-")) {
         return false;
       }
-      return (entry.teacherId && entry.teacherId === session.id) ||
-        (entry.teacherEmail && String(entry.teacherEmail).toLowerCase() === emailLow) ||
-        (entry.teacherName && String(entry.teacherName).toLowerCase() === nameLow);
+      if (entry.teacherId && entry.teacherId !== "ha-tran") return entry.teacherId === session.id;
+      if (entry.teacherEmail) return entry.teacherEmail.toLowerCase() === emailLow;
+      return String(entry.teacherName || "").toLowerCase() === nameLow;
     });
   }
 
   function isNotificationForSession(n, session) {
     if (!n) return false;
     var target = n.target;
-    if (!target || !target.type || target.type === "all") return true;
+    if (!target || !target.type) {
+      // Bảo vệ dữ liệu cũ chưa có trường target: suy luận đúng vai trò từ href để không rò thông báo SV sang Admin/GV
+      var href = String(n.href || "").toLowerCase();
+      if (/^student-/.test(href) || /^n-[1-4]$/.test(String(n.id || ""))) {
+        return !!(session && session.role === "student");
+      }
+      if (/^teacher-/.test(href)) {
+        return !!(session && session.role === "teacher");
+      }
+      if (/^admin-/.test(href)) {
+        return !!(session && session.role === "admin");
+      }
+      return true;
+    }
+    if (target.type === "all") return true;
     if (!session) return false;
     if (target.type === "role") {
       return session.role === target.value;
@@ -1397,13 +1564,166 @@
     syncUnreadBadges();
   }
 
-  function pushActivity(text) {
-    var list = load("activities");
+  function inferActivityMeta(text, actorObj, meta) {
+    meta = meta || {};
+    var rawText = String(text || "").trim();
+    var low = rawText.toLowerCase();
+
+    var role = meta.role || (actorObj && actorObj.role) || "";
+    if (!role) {
+      if (/\badmin\b|quản trị/.test(low)) role = "admin";
+      else if (/giảng viên|\bgv\b/.test(low)) role = "teacher";
+      else if (/sinh viên|\bsv\b|đã nộp/.test(low)) role = "student";
+      else role = "system";
+    }
+
+    var moduleName = meta.module || "";
+    if (!moduleName) {
+      if (/đăng nhập|đăng xuất|thoát|mật khẩu/.test(low)) moduleName = "Đăng nhập";
+      else if (/nộp |chấm bài|giao |câu hỏi|quiz|kiểm tra|nhắc nhở học tập/.test(low)) moduleName = "Học tập";
+      else if (/tài khoản|csv|vô hiệu hóa|kích hoạt|vai trò/.test(low)) moduleName = "Tài khoản";
+      else if (/lớp|phân quyền|phân công|gỡ .* khỏi lớp/.test(low)) moduleName = "Lớp & Phân công";
+      else if (/bài giảng|xuất bản|trả lại|ẩn bài|hiện lại|chương|phần mềm|duyệt/.test(low)) moduleName = "Duyệt bài giảng";
+      else if (/thông báo|góp ý|phản hồi/.test(low)) moduleName = "Thông báo & Góp ý";
+      else if (/sao lưu|khôi phục|json|đồng bộ|báo cáo|khởi tạo/.test(low)) moduleName = "Hệ thống";
+      else moduleName = "Hệ thống";
+    } else if (moduleName === "Lớp học") {
+      moduleName = "Lớp & Phân công";
+    } else if (moduleName === "Bài giảng") {
+      moduleName = "Duyệt bài giảng";
+    }
+
+    var eventTitle = meta.event || "";
+    if (!eventTitle) {
+      var shortAction = rawText;
+      if (shortAction.indexOf(" · ") !== -1) {
+        shortAction = shortAction.split(" · ").slice(1).join(" · ").trim() || rawText;
+      }
+      if (shortAction.length > 56) shortAction = shortAction.slice(0, 53) + "...";
+      eventTitle = "[" + role + "] " + shortAction;
+    }
+
+    var actorName = meta.actor || (actorObj && actorObj.name) || "";
+    if (!actorName) {
+      if (rawText.indexOf(" · ") !== -1) {
+        actorName = rawText.split(" · ")[0].trim();
+      } else if (/^admin\b/i.test(rawText)) {
+        actorName = "Quản trị viên";
+      } else if (/^giảng viên\b/i.test(rawText)) {
+        actorName = "Giảng viên";
+      } else {
+        actorName = "Hệ thống";
+      }
+    }
+
+    return {
+      role: role,
+      module: moduleName,
+      event: eventTitle,
+      note: meta.note !== undefined ? String(meta.note) : rawText,
+      actor: actorName
+    };
+  }
+
+  function normalizeActivity(entry, fallbackIdx) {
+    entry = entry && typeof entry === "object" ? entry : {};
+    var rawText = String(entry.text || entry.note || entry.event || "").trim();
+    var inferred = inferActivityMeta(rawText, null, {
+      role: entry.role,
+      module: entry.module,
+      event: entry.event,
+      note: entry.note,
+      actor: entry.actor
+    });
+    var d = entry.at ? new Date(entry.at) : null;
+    var validDate = d && !isNaN(d.getTime());
+    var dateStr = entry.date || (validDate
+      ? String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0") + "/" + d.getFullYear()
+      : "");
+    var timeStr = entry.time || (validDate
+      ? String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0") + ":" + String(d.getSeconds()).padStart(2, "0")
+      : "");
+    var ts = validDate ? d.getTime() : 0;
+    if (!ts && dateStr) {
+      var parts = dateStr.split("/");
+      if (parts.length === 3) {
+        var tParts = (timeStr || "00:00:00").split(":");
+        var parsed = new Date(
+          Number(parts[2]), Number(parts[1]) - 1, Number(parts[0]),
+          Number(tParts[0] || 0), Number(tParts[1] || 0), Number(tParts[2] || 0)
+        );
+        if (!isNaN(parsed.getTime())) ts = parsed.getTime();
+      }
+    }
+    return {
+      id: entry.id || ("act-legacy-" + (fallbackIdx != null ? fallbackIdx : 0) + "-" + ts),
+      role: inferred.role,
+      module: inferred.module,
+      event: inferred.event,
+      note: inferred.note,
+      actor: inferred.actor,
+      actorId: entry.actorId || "",
+      date: dateStr,
+      time: timeStr,
+      at: entry.at || (ts ? new Date(ts).toISOString() : ""),
+      ts: ts,
+      text: rawText || inferred.event
+    };
+  }
+
+  function pushClassActivity(text, meta) {
+    var list = load("classActivities") || [];
     var d = new Date();
     var date = String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0") + "/" + d.getFullYear();
-    // Giữ `time` cho các trang đang hiển thị giờ; thêm `date`/`at` để biết ngày của nhật ký
-    list.unshift({ time: nowTime(), date: date, at: d.toISOString(), text: text });
-    save("activities", list.slice(0, 20));
+    var timeSec = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0") + ":" + String(d.getSeconds()).padStart(2, "0");
+    var actor = getActiveSession();
+    var mergedMeta = Object.assign({}, meta || {}, { module: "Học tập" });
+    var inferred = inferActivityMeta(text, actor, mergedMeta);
+    list.unshift({
+      id: "cact-" + d.getTime() + "-" + Math.random().toString(36).slice(2, 6),
+      time: timeSec,
+      date: date,
+      at: d.toISOString(),
+      actorId: (actor && actor.id) || "",
+      actor: inferred.actor,
+      role: inferred.role,
+      module: "Học tập",
+      classCode: (meta && meta.classCode) || (actor && actor.unit) || "",
+      event: inferred.event,
+      note: inferred.note,
+      result: "success",
+      text: (actor && String(text || "").indexOf(actor.name) !== 0 ? actor.name + " · " : "") + text
+    });
+    save("classActivities", list.slice(0, 150));
+  }
+
+  function pushActivity(text, meta) {
+    var actor = getActiveSession();
+    var inferred = inferActivityMeta(text, actor, meta);
+    // Tách riêng: sự kiện dạy & học hằng ngày đi vào Nhật ký lớp học (classActivities), không làm loãng Nhật ký hệ thống của Admin
+    if (inferred.module === "Học tập") {
+      pushClassActivity(text, meta);
+      return;
+    }
+    var list = load("activities") || [];
+    var d = new Date();
+    var date = String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0") + "/" + d.getFullYear();
+    var timeSec = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0") + ":" + String(d.getSeconds()).padStart(2, "0");
+    list.unshift({
+      id: "act-" + d.getTime() + "-" + Math.random().toString(36).slice(2, 6),
+      time: timeSec,
+      date: date,
+      at: d.toISOString(),
+      actorId: (actor && actor.id) || "",
+      actor: inferred.actor,
+      role: inferred.role,
+      module: inferred.module,
+      event: inferred.event,
+      note: inferred.note,
+      result: "success",
+      text: (actor && String(text || "").indexOf(actor.name) !== 0 ? actor.name + " · " : "") + text
+    });
+    save("activities", list.slice(0, 150));
   }
 
   function getUnreadCount() {
@@ -1811,6 +2131,20 @@
 
     promise = promise
       .then(function (payload) {
+        var reviews = load("reviews");
+        var session = getActiveSession();
+        if (session && session.role === "student") {
+          payload.hiddenLessonIds = Object.keys(reviews).filter(function (id) { return reviews[id].hidden; });
+          var hidden = new Set(payload.hiddenLessonIds);
+          payload.lessons = payload.lessons.filter(function (lesson) {
+            return !hidden.has(lesson.id);
+          }).map(function (lesson) {
+            var live = reviews[lesson.id] && reviews[lesson.id].live;
+            if (!live) return lesson;
+            return Object.assign({}, lesson, { title: live.title, shortTitle: live.title,
+              summary: live.description, teacherNote: live.description, teacherContent: live.content });
+          });
+        }
         _curriculumCache[m] = payload;
         _currentCurriculum = payload;
         delete _curriculumPromises[m];
@@ -1892,6 +2226,31 @@
   }
 
   window.THPStore = {
+    restoreCollections: function (collections, accounts) {
+      // Lưu cùng một đợt cục bộ. Chỉ đồng bộ sau khi tất cả bản ghi đã ghi thành công.
+      var previous = new Map();
+      try {
+        Object.keys(collections).forEach(function (name) {
+          var key = KEYS[name];
+          if (!key) throw new Error("Bộ dữ liệu không hợp lệ.");
+          previous.set(key, localStorage.getItem(key));
+          localStorage.setItem(key, JSON.stringify(collections[name]));
+        });
+        if (!window.THPAuth.saveAccounts(accounts)) throw new Error("Không đủ dung lượng lưu tài khoản.");
+      } catch (error) {
+        Array.from(previous.entries()).reverse().forEach(function (pair) {
+          if (pair[1] === null) localStorage.removeItem(pair[0]);
+          else localStorage.setItem(pair[0], pair[1]);
+        });
+        throw error;
+      }
+      if (window.THPMockApi && window.THPMockApi.isEnabled()) {
+        Object.keys(collections).forEach(function (name) {
+          window.THPMockApi.pushCollection(name, collections[name]);
+        });
+      }
+    },
+    teacherManagesClass: teacherManagesClass,
     load: load,
     save: save,
     applyCloudRecord: applyCloudRecord,
@@ -1904,6 +2263,8 @@
     toggleNotificationRead: toggleNotificationRead,
     markAllNotificationsRead: markAllNotificationsRead,
     pushActivity: pushActivity,
+    pushClassActivity: pushClassActivity,
+    normalizeActivity: normalizeActivity,
     getUnreadCount: getUnreadCount,
     syncUnreadBadges: syncUnreadBadges,
     hasPassedChapter1: hasPassedChapter1,

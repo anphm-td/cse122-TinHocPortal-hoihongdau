@@ -87,10 +87,10 @@
             <div class="card-body d-flex flex-column gap-3">
               <h2 id="help-pages-title" class="h4 mb-0">1. Năm mục quản trị trên thanh bên</h2>
               <ul class="d-flex flex-column gap-2 text-body-secondary mb-0" style="padding-left: 1.25rem; list-style: disc;">
-                <li><strong>Tổng quan</strong> — 4 thẻ số liệu hệ thống, biểu đồ so sánh tiến độ &amp; điểm trung bình giữa các lớp và nhật ký hoạt động gần đây.</li>
+                <li><strong>Tổng quan</strong> — 4 thẻ số liệu hệ thống, biểu đồ so sánh tiến độ &amp; điểm trung bình giữa các lớp và lối tắt truy cập nhanh.</li>
                 <li><strong>Tài khoản</strong> — thêm, sửa, phân vai trò, khóa/mở, đặt lại mật khẩu, nhập/xuất danh sách CSV và xóa tài khoản.</li>
-                <li><strong>Lớp học</strong> — mở lớp học phần, theo dõi sĩ số / tỷ lệ lấp đầy, phân công giảng viên phụ trách, xuất báo cáo lớp (CSV) và tra cứu khung chương trình chuẩn CSE122.</li>
-                <li><strong>Thông báo &amp; Góp ý</strong> — phát thông báo tới toàn hệ thống/lớp/cá nhân và xử lý phản hồi góp ý từ người học.</li>
+                <li><strong>Lớp học</strong> — tạo và sửa lớp học phần, chuyển sinh viên, phân công giảng viên, xuất báo cáo CSV và duyệt bài giảng.</li>
+                <li><strong>Thông báo &amp; Góp ý</strong> — phát hoặc thu hồi thông báo theo đối tượng, trả lời và theo dõi góp ý từ người học.</li>
                 <li><strong>Dữ liệu &amp; Hệ thống</strong> — sao lưu/khôi phục JSON, khôi phục mẫu, kiểm tra đồng bộ Cloud MockAPI.io và xem toàn bộ nhật ký hệ thống.</li>
               </ul>
             </div>
@@ -105,7 +105,7 @@
                 <li><strong>Vai trò:</strong> Sinh viên, Giảng viên hoặc Quản trị viên. Sinh viên có thêm lớp học phần; giảng viên và quản trị viên có đơn vị.</li>
                 <li><strong>Khóa / mở:</strong> <em>Vô hiệu hóa</em> để tạm ngừng đăng nhập; <em>Kích hoạt</em> để mở lại. Có thể chọn nhiều dòng rồi dùng thanh thao tác hàng loạt.</li>
                 <li><strong>Đặt lại mật khẩu:</strong> mật khẩu về <code>12345678</code>. Người dùng được chuyển tới trang hồ sơ và phải đổi mật khẩu trước khi làm việc khác.</li>
-                <li><strong>Nhập CSV:</strong> cột theo thứ tự <code>MaSo,HoTen,Email,VaiTro,LopDonVi,DienThoai,TrangThai</code> (dòng đầu có thể là tên cột). Dòng trùng email, trùng mã hoặc thiếu họ tên/email bị bỏ qua và được báo lại lý do.</li>
+                <li><strong>Nhập CSV:</strong> cột theo thứ tự <code>MaSo,HoTen,Email,VaiTro,LopDonVi,DienThoai,TrangThai</code> (dòng đầu có thể là tên cột). Bản xem trước hiển thị kết quả từng dòng. Khi xác nhận, hệ thống chỉ lưu các dòng hợp lệ.</li>
                 <li><strong>Xuất CSV:</strong> tải danh sách tài khoản; GPA và tiến độ lấy từ các bài nộp đã chấm, để trống nếu chưa có bài chấm.</li>
                 <li><strong>Xóa:</strong> xóa vĩnh viễn tài khoản cùng bài nộp và thông báo riêng của người đó; không hoàn tác được.</li>
               </ul>
@@ -124,7 +124,9 @@
                 <li><strong>Tạo lớp:</strong> nhập mã lớp và tên lớp; có thể chọn luôn giảng viên phụ trách. Lịch, phòng và học kỳ là tùy chọn.</li>
                 <li><strong>Đổi giảng viên phụ trách:</strong> chọn tên khác ngay trong bảng lớp.</li>
                 <li><strong>Lưu trữ</strong> để đánh dấu lớp đã kết thúc (lọc được trong <em>Lớp của tôi</em> của giảng viên), <strong>Mở lại</strong> để khôi phục. <strong>Xóa</strong> sẽ xóa lớp và chuyển sinh viên của lớp về <em>Chưa phân lớp</em>.</li>
-                <li>Danh sách sinh viên của lớp do giảng viên phụ trách quản lý ở trang <em>Lớp của tôi</em>.</li>
+                <li><strong>Thông tin và sinh viên:</strong> mở <em>Chức năng</em> trên dòng lớp để sửa lịch, phòng, học kỳ, sĩ số và chuyển sinh viên. Bài nộp và điểm đã ghi nhận vẫn xem được sau khi chuyển lớp.</li>
+                <li><strong>Phạm vi giảng viên:</strong> giảng viên xem danh sách, giao bài và chấm bài trong các lớp được phân công.</li>
+                <li><strong>Duyệt bài:</strong> giảng viên gửi bản nháp. Vào <a class="prose-link" href="admin-curriculum-config.html#lesson-review">Duyệt bài giảng</a> để xuất bản hoặc trả lại kèm lý do. Admin cũng có thể ẩn và hiện lại bài đang dạy.</li>
               </ul>
             </div>
           </section>
@@ -134,8 +136,8 @@
               <h2 id="help-backup-title" class="h4 mb-0">4. Sao lưu &amp; khôi phục</h2>
               <p class="text-body-secondary mb-0">Ba nút này nằm ở <a class="prose-link" href="admin-system.html">Dữ liệu &amp; Hệ thống</a>, thẻ <em>Sao lưu &amp; khôi phục dữ liệu</em>.</p>
               <ul class="d-flex flex-column gap-2 text-body-secondary mb-0" style="padding-left: 1.25rem; list-style: disc;">
-                <li><strong>Sao lưu dữ liệu (JSON):</strong> tải một tệp gồm tài khoản (kèm mật khẩu dạng văn bản thuần), bài nộp, điểm, bài trắc nghiệm, góp ý, thông báo và nhật ký. Tệp này nhạy cảm — lưu ở nơi an toàn và không chia sẻ.</li>
-                <li><strong>Khôi phục từ tệp (JSON):</strong> ghi đè dữ liệu hiện tại sau khi xác nhận. Tài khoản thiếu thông tin hoặc trùng email bị bỏ qua; tài khoản quản trị đang đăng nhập luôn được giữ lại.</li>
+                <li><strong>Sao lưu dữ liệu (JSON):</strong> tải một tệp gồm tài khoản (đã loại mật khẩu), bài nộp, điểm, bài trắc nghiệm, góp ý, thông báo và nhật ký. Tệp này nhạy cảm — lưu ở nơi an toàn và không chia sẻ.</li>
+                <li><strong>Khôi phục từ tệp (JSON):</strong> ghi đè dữ liệu hiện tại sau khi xác nhận. Hệ thống từ chối tệp có dữ liệu bắt buộc bị thiếu hoặc trùng mã tài khoản, email. Tài khoản khớp mã và email giữ mật khẩu đang dùng trên máy. Tài khoản mới dùng mật khẩu mẫu và phải đổi khi đăng nhập.</li>
                 <li><strong>Khôi phục dữ liệu mẫu:</strong> đưa chương, phần mềm, lớp học, phân công và góp ý về mặc định. Danh sách tài khoản không bị đổi.</li>
               </ul>
             </div>

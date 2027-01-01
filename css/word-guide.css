@@ -1,0 +1,52 @@
+.wg-row, .wg-switch, .wg-tools, .wg-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.wg-row { justify-content: space-between; }
+.wg-files { font-size: .86rem; }
+.wg-files a { text-decoration: underline; color: inherit; }
+.wg-image { background: white; border: 1px solid #cbd5e1; border-radius: 6px; }
+.wg-image img:not([hidden]) { display: block; margin: auto; width: 100%; max-width: 660px; }
+.wg-image img[hidden], .wg [hidden] { display: none; }
+.wg-switch button, .wg-nav button {
+  background: transparent;
+  border: 1px solid var(--c-border);
+  border-radius: 6px;
+  color: inherit;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: .9rem;
+  cursor: pointer;
+}
+.wg-switch button[aria-pressed="true"], .wg-nav button[aria-current="step"] {
+  background: #21569a;
+  border-color: #21569a;
+  color: #fff;
+}
+.wg { display: grid; grid-template-columns: minmax(0,1fr); gap: 14px; min-width: 0; }
+.wg h3 { margin: 0; font-size: 1.1rem; }
+.wg-window { border: 1px solid #b7c1cd; border-radius: 8px; overflow: hidden; color: #18202b; font: 15px "Segoe UI", sans-serif; }
+.wg-path { padding: 9px 16px; color: white; background: #235492; }
+.wg-tools { background: #f8f9fc; padding: 12px 16px; gap: 12px 18px; }
+.wg-tools label { display: grid; gap: 4px; color: #263548; font-size: 14px; }
+.wg-tools select { background: white; border: 1px solid #8694a6; border-radius: 3px; padding: 5px 9px; color: #131922; font: 16px "Segoe UI", sans-serif; min-width: 88px; }
+.wg-canvas { background: #e6e8eb; padding: clamp(10px, 3vw, 24px); }
+.wg-paper, .wg-size { background: white; box-shadow: 0 1px 4px #202c4140; margin: auto; }
+.wg-paper { max-width: 640px; padding: clamp(12px, 4vw, 38px); font: 18px "Times New Roman", serif; color: #121212; }
+.wg-plain { background: transparent; padding: 0; box-shadow: none; }
+.wg-size { width: 155px; padding: 15px 15px 15px 22px; font: 14px "Segoe UI", sans-serif; box-sizing: border-box; }
+.wg-size div { height: 100%; display: grid; place-content: center; text-align: center; border: 1px dashed #879ab0; }
+.wg-size b { font-size: 24px; }
+.wg-line { display: flex; align-items: baseline; margin: 16px 0; }
+.wg-line span { flex: 1; border-bottom: 2px; }
+.wg-ruler { background: repeating-linear-gradient(90deg,#8492a6 0 1px,transparent 1px 6.25%) left bottom / 100% 6px no-repeat; }
+.wg-ruler span { display: block; padding-bottom: 6px; color: #21569a; font: bold 14px "Segoe UI", sans-serif; }
+.wg [role=status] { font-weight: 600; }
+@media (max-width: 560px) {
+  .wg-nav { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .wg-nav button { padding: 8px 3px; }
+  .wg-tools { padding: 10px; gap: 8px; }
+  .wg-paper { font-size: 16px; }
+}

@@ -79,11 +79,11 @@
           <div>
             <p class="page-head__eyebrow mb-2">Học liệu bài giảng</p>
             <h1 class="h2 mb-1">Soạn bài giảng theo chương</h1>
-            <p class="text-body-secondary small mb-0">Nội dung có thể lưu nháp trước khi đăng cho sinh viên.</p>
+            <p class="text-body-secondary small mb-0">Soạn lời dẫn và nội dung bổ sung dùng chung cho cả hai chế độ học. Bản đã duyệt vẫn hiển thị trong khi chờ duyệt thay đổi.</p>
           </div>
           <div class="page-head__actions d-flex flex-wrap gap-2">
-            <a class="btn btn-secondary" href="student-lesson-view.html">Xem trước</a>
-            <a class="btn btn-primary" href="#">Đăng bài</a>
+            <a class="btn btn-secondary" href="#lesson-preview">Xem trước</a>
+            <a class="btn btn-primary" href="#">Gửi duyệt</a>
           </div>
         </div>
 
@@ -92,8 +92,8 @@
             <section class="card" aria-labelledby="chapter-title">
               <div class="card-body d-flex flex-column gap-3">
                 <div>
-                  <h2 id="chapter-title" class="card__title h4 mb-1">Chương 1 • Tin học văn phòng</h2>
-                  <p class="card__desc text-body-secondary small mb-0">8 bài • 8 đã đăng • 0 nháp</p>
+                  <h2 id="chapter-title" class="card__title h4 mb-1">Giáo trình CSE122</h2>
+                  <p class="card__desc text-body-secondary small mb-0">Đang tải danh sách…</p>
                 </div>
                 <div class="stack d-flex flex-column gap-2"></div>
               </div>
@@ -108,27 +108,19 @@
                   <input class="form-control" id="lesson-title" name="lesson-title" type="text" value="Tạo thư mời hàng loạt trong Word">
                 </div>
                 <div>
-                  <label class="form-label" for="lesson-desc">Mô tả ngắn</label>
+                  <label class="form-label" for="lesson-desc">Lời dẫn của giảng viên</label>
                   <textarea class="form-control" id="lesson-desc" name="lesson-desc" rows="3">Tạo nhiều tài liệu cá nhân hóa từ một mẫu và danh sách dữ liệu.</textarea>
                 </div>
 
-                <div class="editor-toolbar d-flex flex-wrap gap-2" role="group" aria-label="Công cụ soạn thảo">
-                  <span class="editor-chip editor-chip--on">B</span>
-                  <span class="editor-chip">I</span>
-                  <span class="editor-chip">H2</span>
-                  <span class="editor-chip">Danh sách</span>
-                  <span class="editor-chip">Hình ảnh</span>
-                  <span class="editor-chip">Đoạn mã</span>
+                <div>
+                  <label class="form-label" for="lesson-content">Nội dung bổ sung</label>
+                  <textarea class="form-control" id="lesson-content" rows="8" maxlength="16000"></textarea>
                 </div>
-
-                <div class="doc-preview">
-                  <h2>Mail Merge là gì?</h2>
-                  <p>Mail Merge giúp tạo nhiều tài liệu cá nhân hóa từ một mẫu chung và một danh sách dữ liệu...</p>
-                </div>
-
+                <div id="review-status" role="status"></div>
+                <div id="lesson-preview" class="doc-preview"></div>
                 <div class="editor-card__actions d-flex flex-wrap justify-content-end gap-2 mt-1">
                   <a class="btn btn-secondary" href="#">Lưu nháp</a>
-                  <a class="btn btn-primary" href="#">Lưu &amp; đăng</a>
+                  <a class="btn btn-primary" href="#">Gửi duyệt</a>
                 </div>
               </div>
             </section>

@@ -497,7 +497,7 @@
   /* ---------- 5. Trình đọc Chia bước H3 (Section Stepper chống tường chữ) ---------- */
   function shortStepLabel(rawTitle, idx) {
     var clean = String(rawTitle || "").replace(/\s+/g, " ").trim();
-    if (/Tự kiểm tra/i.test(clean)) return "Tự kiểm tra";
+    if (/^Tự kiểm tra/i.test(clean)) return "Tự kiểm tra";
     if (/Tóm tắt/i.test(clean)) return "Tóm tắt";
     if (/Mục tiêu/i.test(clean)) return "Mục tiêu";
     if (/Hướng dẫn/i.test(clean)) return "Hướng dẫn";

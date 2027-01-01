@@ -12,7 +12,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css?v=20270101-roboto">
+  <link rel="stylesheet" href="../css/style.css?v=20270101-word">
+  <link rel="stylesheet" href="../css/word-guide.css?v=1">
   <link rel="stylesheet" href="../css/responsive.css?v=20261216c">
   <link rel="stylesheet" href="../vendor/bootstrap/5.3.9/bootstrap.scoped.min.css">
   <link rel="stylesheet" href="../css/bs-bridge.css?v=20270101-brand">
@@ -26,13 +27,15 @@
   <script src="../js/auth.js" defer></script>
   <script src="../js/labs.js?v=20261216c" defer></script>
   <script src="../js/ch1-notes.js?v=20261216c" defer></script>
-  <script src="../js/ch1-widgets.js?v=20261216c" defer></script>
+  <script src="../js/ch1-widgets.js?v=20270101-single-practice" defer></script>
   <script src="../js/ch23-widgets.js?v=20261216c" defer></script>
   <script src="../js/ch45-widgets.js?v=20261216c" defer></script>
-  <script src="../js/lesson-visuals.js?v=20261216c" defer></script>
+  <script src="../js/lesson-visuals.js?v=20270101-practice" defer></script>
   <script type="module" src="../assets/sandboxes/shell.js?v=20261229a"></script>
   <script src="../js/practice-sandboxes.js?v=20261216c" defer></script>
-  <script src="../js/app-student.js?v=20261216c" defer></script>
+  <script src="../js/word-guide.js?v=2" defer></script>
+  <script src="../js/ch1-practice-flow.js?v=20270101-word" defer></script>
+  <script src="../js/app-student.js?v=20270101-word" defer></script>
   <script src="../js/app-portal.js" defer></script>
 </head>
 <body data-role="student" class="classroom-mode">
@@ -214,12 +217,14 @@
                     <p class="video-player__time">00:00</p>
                   </div>
                   <section id="lesson-touch-card" class="card stack" style="gap: var(--sp-2);" hidden aria-label="Tình huống mở đầu"></section>
+                  <section id="lesson-prediction" class="ch1-prediction card stack" hidden aria-labelledby="lesson-prediction-title"></section>
                   <section id="lesson-reading-card" class="reading-card" aria-label="Nội dung bài học"></section>
                   <section id="lesson-sim-inline" class="lesson-sim-inline stack" style="gap: var(--sp-4);" hidden aria-label="Mô phỏng khái niệm bài học">
                     <div class="lesson-sim-inline__head">
                       <h2 class="lesson-sim-inline__title">Mô phỏng &amp; Trực quan hóa bài học</h2>
                       <span class="lesson-sim-inline__count" id="dock-lab-count">0</span>
                     </div>
+                    <p id="lesson-practice-task" hidden></p>
                     <div id="lesson-widgets-dock" class="stack" style="gap: var(--sp-4);"></div>
                     <section id="lesson-interactive-lab" class="cr-lab-slot" aria-label="Phòng thí nghiệm tương tác"></section>
                   </section>
@@ -229,6 +234,9 @@
                     <p class="alert__title">Chốt ý chính</p>
                     <p class="alert__text">Hoàn thành bài giảng và mở ngăn Sandbox hoặc Ghi chú ở thanh bên phải bất cứ lúc nào.</p>
                   </section>
+                  <details id="lesson-theory" class="ch1-optional" hidden>
+                    <summary>Đọc thêm · Bài giảng đầy đủ</summary>
+                  </details>
                 </article>
               </div>
             </div>
@@ -245,11 +253,19 @@
             </footer>
           </div>
 
-          <!-- Cột phải (thay vị trí Marvin AI của Udacity): Sandbox / Ghi chú / Tài nguyên -->
+          <!-- Thanh kéo thay đổi độ rộng Sandbox -->
+          <div class="cr-split-handle" id="cr-split-handle" role="separator" aria-orientation="vertical" aria-label="Kéo trái hoặc phải để thay đổi độ rộng ngăn Sandbox" title="Kéo để chỉnh độ rộng Sandbox"></div>
+
+          <!-- Cột phải (Sandbox / Ghi chú / Tài nguyên) -->
           <aside class="cr-right-pane" id="lesson-sandbox-dock" aria-label="Ngăn công cụ bên phải">
             <div class="cr-right-pane__head">
               <strong class="cr-right-pane__title" id="lesson-dock-heading">Sandbox Thực hành</strong>
               <div class="cr-right-pane__actions">
+                <div class="cr-pane-sizes" id="cr-pane-sizes" role="group" aria-label="Kích thước khung Sandbox">
+                  <button type="button" class="cr-pane-size-btn" data-pane-size="50" title="Chia đôi 50 / 50">50%</button>
+                  <button type="button" class="cr-pane-size-btn is-active" data-pane-size="62" title="Mở rộng Sandbox (62%)">Rộng</button>
+                  <button type="button" class="cr-pane-size-btn" data-pane-size="full" title="Mở toàn màn hình (Esc để thoát)">Toàn màn hình</button>
+                </div>
                 <a class="cr-right-pane__action-link" id="lesson-dock-full-practice" href="student-practice-do.html" hidden title="Mở phòng thực hành đầy đủ">Bài thực hành →</a>
                 <button type="button" class="cr-pane-icon-btn" id="cr-note-new-btn" hidden title="Tạo ghi chú mới cho bài học này" aria-label="Tạo ghi chú mới">
                   <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">

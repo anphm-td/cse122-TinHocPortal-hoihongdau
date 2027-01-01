@@ -158,13 +158,18 @@
     function getClasses() {
       if (S) {
         var loaded = S.load("classes");
-        if (Array.isArray(loaded)) return loaded;
+        if (Array.isArray(loaded)) return loaded.filter(function (cls) {
+          return S.teacherManagesClass(window.THPAuth.getSession(), cls.code);
+        });
       }
       return [];
     }
 
     function saveClasses(list) {
-      if (S) S.save("classes", list);
+      if (S) {
+        var managed = new Set(getClasses().map(function (cls) { return cls.id; }));
+        S.save("classes", S.load("classes").filter(function (cls) { return !managed.has(cls.id); }).concat(list));
+      }
     }
 
     function getAllStudents() {
@@ -234,7 +239,7 @@
         if (state.classGridExpanded) {
           var cardsHtml = "";
           if (!visibleClasses.length) {
-            cardsHtml = '<div class="empty-state" style="grid-column: 1 / -1;"><p class="empty-state__title">Không có lớp học phù hợp</p><p class="empty-state__desc">Thử đổi bộ lọc trạng thái hoặc nhấn “+ Tạo lớp mới”.</p></div>';
+            cardsHtml = '<div class="empty-state" style="grid-column: 1 / -1;"><p class="empty-state__title">Không có lớp học phù hợp</p><p class="empty-state__desc">Kiểm tra bộ lọc hoặc liên hệ quản trị viên để được phân công.</p></div>';
           } else {
             cardsHtml = visibleClasses.map(function (c) {
               var m = classMetrics(c.code, allStudents);
@@ -403,24 +408,20 @@
                   '<span class="student-track__note">' + esc(s.tracking || "Đang theo học") + "</span>" +
                 "</div>" +
               "</td>" +
-              '<td data-label="Thao tác">' +
-                '<div class="table-actions table-actions--icons">' +
-                  '<button type="button" class="table-action-btn table-action-btn--profile" data-view-student="' + esc(s.id) + '" data-tooltip="Hồ sơ sinh viên" aria-label="Hồ sơ sinh viên ' + esc(s.name) + '">' +
-                    actionIconSvg("user") +
-                  "</button>" +
-                  '<a class="table-action-btn table-action-btn--work" href="' + esc(s.actionHref || "teacher-grading.html") + '" data-tooltip="' + esc(workLabel) + '" aria-label="' + esc(workLabel) + " — " + esc(s.name) + '">' +
-                    actionIconSvg(workIcon) +
-                  "</a>" +
-                  (state.classFilter !== "all"
-                    ? '<button type="button" class="table-action-btn table-action-btn--warning" data-remove-student="' + esc(s.id) + '" data-tooltip="Gỡ khỏi lớp" aria-label="Gỡ ' + esc(s.name) + ' khỏi lớp">' +
-                        actionIconSvg("user-minus") +
-                      "</button>"
-                    : "") +
-                  '<button type="button" class="table-action-btn table-action-btn--danger" data-delete-student="' + esc(s.id) + '" data-tooltip="Xóa sinh viên" aria-label="Xóa sinh viên ' + esc(s.name) + '">' +
-                    actionIconSvg("trash") +
-                  "</button>" +
-                "</div>" +
-              "</td>" +
+              '<td data-label="Thao tác" style="text-align:right;">' +
+                '<div class="thp-row-menu" data-row-menu>' +
+                  '<button type="button" class="thp-row-menu__trigger" data-row-menu-trigger aria-haspopup="menu" aria-expanded="false" aria-controls="sv-menu-' + esc(s.id) + '" aria-label="Chức năng cho sinh viên ' + esc(s.name) + '" title="Chức năng"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>' +
+                  '<div class="thp-row-menu__dropdown" role="menu" id="sv-menu-' + esc(s.id) + '" data-row-menu-dropdown hidden>' +
+                    '<button type="button" class="thp-row-menu__item" role="menuitem" data-view-student="' + esc(s.id) + '">Xem hồ sơ sinh viên</button>' +
+                    '<a class="thp-row-menu__item" role="menuitem" href="' + esc(s.actionHref || "teacher-grading.html") + '">' + esc(workLabel) + '</a>' +
+                    '<div class="thp-row-menu__sep" role="separator"></div>' +
+                    (s.unit && s.unit !== "Chưa phân lớp"
+                      ? '<button type="button" class="thp-row-menu__item" role="menuitem" data-remove-student="' + esc(s.id) + '" data-guard-manual="true">Gỡ khỏi lớp</button>'
+                      : '') +
+                    '<button type="button" class="thp-row-menu__item thp-row-menu__item--danger" role="menuitem" data-delete-student="' + esc(s.id) + '" data-guard-manual="true">Xóa sinh viên</button>' +
+                  '</div>' +
+                '</div>' +
+              '</td>' +
             "</tr>"
           );
         }).join("");
@@ -435,6 +436,96 @@
       }
 
       renderPagination(totalPages);
+      renderClassActivityLog();
+    }
+
+    var classLogTbody = document.getElementById("class-log-tbody");
+    var classLogScopeBadge = document.getElementById("class-log-scope-badge");
+    var classLogSearch = document.getElementById("class-log-search");
+
+    function normSearchText(str) {
+      return String(str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d");
+    }
+
+    function extractClassCodeFromLog(item) {
+      if (item.classCode) return String(item.classCode).trim().toUpperCase();
+      var hay = String(item.note || item.text || "");
+      var m = hay.match(/\bCSE\d{3}\.\d{2}\b/i);
+      return m ? m[0].toUpperCase() : "";
+    }
+
+    function renderClassActivityLog() {
+      if (!classLogTbody || !S) return;
+      var managedCodes = {};
+      getClasses().forEach(function (c) {
+        if (c && c.code) managedCodes[String(c.code).trim().toUpperCase()] = true;
+      });
+      var selectedCode = state.classFilter && state.classFilter !== "all"
+        ? String(state.classFilter).trim().toUpperCase()
+        : "ALL";
+
+      if (classLogScopeBadge) {
+        classLogScopeBadge.textContent = selectedCode === "ALL"
+          ? "Tất cả lớp phụ trách"
+          : ("Lớp " + selectedCode);
+      }
+
+      var raw = S.load("classActivities") || [];
+      var q = normSearchText(classLogSearch ? classLogSearch.value.trim() : "");
+      var items = raw.map(function (entry, idx) {
+        var norm = typeof S.normalizeActivity === "function"
+          ? S.normalizeActivity(entry, idx)
+          : {
+              event: entry.event || entry.text || "",
+              note: entry.note || entry.text || "",
+              actor: entry.actor || "Hệ thống",
+              date: entry.date || "",
+              time: entry.time || "",
+              ts: entry.at ? new Date(entry.at).getTime() : 0
+            };
+        norm.classCode = extractClassCodeFromLog(entry) || extractClassCodeFromLog(norm);
+        return norm;
+      }).filter(function (it) {
+        if (selectedCode !== "ALL") {
+          if (it.classCode && it.classCode !== selectedCode) return false;
+          if (!it.classCode && String(it.note || "").toUpperCase().indexOf(selectedCode) === -1) return false;
+        } else if (it.classCode && Object.keys(managedCodes).length && !managedCodes[it.classCode]) {
+          return false;
+        }
+        if (q) {
+          var hay = normSearchText([it.classCode, it.event, it.note, it.actor, it.date, it.time].join(" "));
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+
+      items.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+
+      if (!items.length) {
+        classLogTbody.innerHTML = '<tr><td colspan="5" class="text-center text-body-secondary py-4">Chưa có hoạt động nào được ghi nhận cho phạm vi lớp đang chọn.</td></tr>';
+        return;
+      }
+
+      classLogTbody.innerHTML = items.slice(0, 30).map(function (it) {
+        var whenStr = (it.date ? it.date + " " : "") + (it.time || "—");
+        return (
+          '<tr>' +
+            '<td data-label="Lớp"><span class="mono">' + esc(it.classCode || "Chung") + '</span></td>' +
+            '<td data-label="Sự kiện"><strong>' + esc(it.event) + '</strong></td>' +
+            '<td data-label="Chi tiết"><span class="text-body-secondary">' + esc(it.note) + '</span></td>' +
+            '<td data-label="Người thực hiện">' + esc(it.actor) + '</td>' +
+            '<td data-label="Thời gian" class="mono text-nowrap">' + esc(whenStr) + '</td>' +
+          '</tr>'
+        );
+      }).join("");
+    }
+
+    if (classLogSearch) {
+      classLogSearch.addEventListener("input", renderClassActivityLog);
     }
 
     function openClassModal(editingClass) {
@@ -810,6 +901,15 @@
       });
     }
 
+    function guardConfirm(opts) {
+      if (window.THPGuard && typeof window.THPGuard.confirm === "function") {
+        return window.THPGuard.confirm(opts);
+      }
+      var o = opts || {};
+      var text = [o.title, o.message].concat(o.warnings || []).filter(Boolean).join("\n\n");
+      return Promise.resolve(window.confirm(text || "Xác nhận thực hiện thao tác này?"));
+    }
+
     tbody.addEventListener("click", function (e) {
       var viewBtn = e.target.closest("[data-view-student]");
       if (viewBtn) {
@@ -821,17 +921,52 @@
         var sid = remBtn.getAttribute("data-remove-student");
         var sv = window.THPAuth.findById(sid);
         if (!sv) return;
-        window.THPAuth.updateAccount(sv.id, { unit: "Chưa phân lớp" });
-        render();
-        if (S) {
-          S.pushActivity("Giảng viên gỡ " + sv.name + " khỏi lớp " + state.classFilter);
-          S.toast("Đã gỡ khỏi lớp " + state.classFilter, sv.name + " được chuyển về Chưa phân lớp.", "info");
-        }
+        var prevClass = sv.unit || state.classFilter || "lớp hiện tại";
+        guardConfirm({
+          title: "Xác nhận gỡ sinh viên khỏi lớp",
+          message: 'Gỡ sinh viên "' + sv.name + '" (' + (sv.code || sv.email) + ') khỏi lớp ' + prevClass + "?",
+          warnings: [
+            "Tài khoản sinh viên vẫn được giữ nguyên và chuyển sang trạng thái Chưa phân lớp."
+          ],
+          danger: true,
+          confirmLabel: "Gỡ khỏi lớp"
+        }).then(function (ok) {
+          if (!ok) return;
+          window.THPAuth.updateAccount(sv.id, { unit: "Chưa phân lớp" });
+          render();
+          if (S) {
+            S.pushActivity("Giảng viên gỡ " + sv.name + " khỏi lớp " + prevClass);
+            S.toast("Đã gỡ khỏi lớp " + prevClass, sv.name + " được chuyển về Chưa phân lớp.", "info");
+          }
+        });
         return;
       }
       var delBtn = e.target.closest("[data-delete-student]");
       if (delBtn) {
-        openDeleteStudentModal(delBtn.getAttribute("data-delete-student"));
+        var delId = delBtn.getAttribute("data-delete-student");
+        var delSv = window.THPAuth.findById(delId);
+        if (!delSv) return;
+        guardConfirm({
+          title: "Xác nhận xóa tài khoản sinh viên",
+          message: 'Xóa vĩnh viễn sinh viên "' + delSv.name + '" (' + (delSv.code || delSv.email) + " • " + (delSv.unit || "Chưa phân lớp") + ")?",
+          warnings: [
+            "Tài khoản cùng toàn bộ bài nộp và thông báo riêng của sinh viên này sẽ bị xóa vĩnh viễn và không thể hoàn tác."
+          ],
+          danger: true,
+          confirmLabel: "Xóa sinh viên"
+        }).then(function (ok) {
+          if (!ok) return;
+          var res = window.THPAuth.deleteAccount(delSv.id);
+          if (!res.ok) {
+            if (S) S.toast("Không thể xóa sinh viên", res.message, "error");
+            return;
+          }
+          render();
+          if (S) {
+            S.pushActivity("Giảng viên đã xóa sinh viên " + res.user.name + " (" + (res.user.code || "") + ")");
+            S.toast("Đã xóa sinh viên", res.user.name + " đã được xóa khỏi danh sách và hệ thống.", "info");
+          }
+        });
       }
     });
 

@@ -413,6 +413,7 @@
      ============================================================ */
   function mountCh2_04(container) {
     var h43 = findHeading(container, /^4\.3\./);
+    var h44 = findHeading(container, /^4\.4\./);
     var hSum = findHeading(container, /^Tóm tắt/i);
 
     if (h43) {
@@ -487,7 +488,7 @@
         if (e.target.matches("[data-fgi]")) { fileGb = Number(e.target.value); renderFs(); }
         else if (e.target.matches("[data-osi]")) { os = e.target.value; renderFs(); }
       });
-      insertBeforeHeading(hSum, w2);
+      insertBeforeHeading(h44 || hSum, w2);
       renderFs();
     }
   }
@@ -920,8 +921,10 @@
      CHƯƠNG 3 — BÀI 06: Search Operators & Phân quyền Cloud (ch3-06)
      ============================================================ */
   function mountCh3_06(container) {
+    var h64 = findHeading(container, /^6\.4\./);
     var hSum = findHeading(container, /^Tóm tắt/i);
-    if (!hSum) return;
+    var anchor = h64 || hSum;
+    if (!anchor) return;
     var ops = { exact: true, site: true, pdf: true, minus: false };
     var perm = "viewer";
     var w = document.createElement("section");
@@ -961,7 +964,7 @@
       var o = e.target.closest("[data-op]"); if (o) { var k = o.getAttribute("data-op"); ops[k] = !ops[k]; render36(); return; }
       var p = e.target.closest("[data-pm]"); if (p) { perm = p.getAttribute("data-pm"); render36(); }
     });
-    insertBeforeHeading(hSum, w);
+    insertBeforeHeading(anchor, w);
     render36();
   }
 
@@ -969,8 +972,10 @@
      CHƯƠNG 3 — BÀI 07: Chuẩn hóa Email công sở số (ch3-07)
      ============================================================ */
   function mountCh3_07(container) {
+    var h72 = findHeading(container, /^7\.2\./);
     var hSum = findHeading(container, /^Tóm tắt/i);
-    if (!hSum) return;
+    var anchor = h72 || hSum;
+    if (!anchor) return;
     var st = { subj: false, bcc: false, greet: false, attach: false, sign: false };
     var w = document.createElement("section");
     w.className = "l1-widget";
@@ -1003,7 +1008,7 @@
     w.addEventListener("click", function (e) {
       var b = e.target.closest("[data-e37]"); if (b) { var k = b.getAttribute("data-e37"); st[k] = !st[k]; render37(); }
     });
-    insertBeforeHeading(hSum, w);
+    insertBeforeHeading(anchor, w);
     render37();
   }
 

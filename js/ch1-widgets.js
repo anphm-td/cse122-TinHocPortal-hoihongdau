@@ -1,6 +1,6 @@
 /* ============================================================
    TinHocPortal — ch1-widgets.js (THPCh1Widgets)
-   Bộ widget tương tác trực tiếp (kéo-thả, thanh trượt, bấm thử)
+   Bộ widget tương tác trực tiếp (sắp xếp, nhập thông số, bấm thử)
    cho trọn bộ 12 bài học Chương 1 (ch1-01 -> ch1-12)
    ============================================================ */
 (function (global) {
@@ -198,7 +198,7 @@
           '</div>' +
           '<div class="l1-ctrl">' +
             '<div class="l1-ctrl__head"><span>Khoảng đệm ô (Cell Margins)</span><span class="l1-ctrl__val" data-tv="padPx">6 px</span></div>' +
-            '<input type="range" min="2" max="18" step="2" value="6" data-t-in="padPx" aria-label="Khoảng đệm ô">' +
+            '<input type="number" required min="2" max="18" step="2" value="6" data-t-in="padPx" aria-label="Khoảng đệm ô">' +
           '</div>' +
         '</div>' +
         '<div class="l1-paper" style="overflow-x:auto;">' +
@@ -256,7 +256,8 @@
       w.addEventListener("input", function (e) {
         var inp = e.target.closest("[data-t-in]"); if (!inp) return;
         var k = inp.getAttribute("data-t-in");
-        st[k] = k === "padPx" ? Number(inp.value) : inp.value;
+        if (!inp.validity.valid) return;
+        st[k] = k === "padPx" ? inp.valueAsNumber : inp.value;
         sync();
       });
       insertBeforeHeading(h24, w);
@@ -537,9 +538,9 @@
         '</div>' +
         '<div class="l1-controls-grid">' +
           scores.map(function (v, i) {
-            return '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Điểm B' + (i + 2) + '</span><span class="l1-ctrl__val" data-s5v="' + i + '">' + v.toFixed(1) + '</span></div><input type="range" min="0" max="10" step="0.1" value="' + v + '" data-s5i="' + i + '"></div>';
+            return '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Điểm B' + (i + 2) + '</span><span class="l1-ctrl__val" data-s5v="' + i + '">' + v.toFixed(1) + '</span></div><input type="number" required min="0" max="10" step="0.1" aria-label="Điểm B' + (i + 2) + '" value="' + v + '" data-s5i="' + i + '"></div>';
           }).join("") +
-          '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>ROUND chữ số</span><span class="l1-ctrl__val" data-s5r>1</span></div><input type="range" min="0" max="2" step="1" value="1" data-s5ri></div>' +
+          '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>ROUND chữ số</span><span class="l1-ctrl__val" data-s5r>1</span></div><input type="number" required min="0" max="2" step="1" value="1" aria-label="Số chữ số làm tròn" data-s5ri></div>' +
         '</div>' +
         '<div class="l1-goals" data-s5-out></div>';
 
@@ -560,6 +561,7 @@
           '<span class="l1-goal is-done">MIN = ' + mn.toFixed(1) + '</span>';
       }
       w2.addEventListener("input", function (e) {
+        if (!e.target.validity.valid) return;
         if (e.target.matches("[data-s5i]")) { scores[Number(e.target.getAttribute("data-s5i"))] = parseFloat(e.target.value); sync5(); }
         else if (e.target.matches("[data-s5ri]")) { roundDigits = Number(e.target.value); sync5(); }
       });
@@ -583,12 +585,12 @@
         '<div class="l1-widget__head">' +
           '<div>' +
             '<p class="l1-widget__eyebrow">Thực hành tương tác • Mục 6.1</p>' +
-            '<h4 class="l1-widget__title">Kéo thanh trượt Điểm &amp; Số buổi nghỉ → xem hàm IF + AND phân nhánh tức thì</h4>' +
+            '<h4 class="l1-widget__title">Đổi điểm và số buổi nghỉ → xem hàm IF + AND phân nhánh tức thì</h4>' +
           '</div>' +
         '</div>' +
         '<div class="l1-controls-grid">' +
-          '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Điểm TB (B2)</span><span class="l1-ctrl__val" data-c6d>7.5</span></div><input type="range" min="0" max="10" step="0.1" value="7.5" data-c6di aria-label="Điểm trung bình B2"></div>' +
-          '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Số buổi nghỉ (C2)</span><span class="l1-ctrl__val" data-c6n>1 buổi</span></div><input type="range" min="0" max="6" step="1" value="1" data-c6ni aria-label="Số buổi nghỉ C2"></div>' +
+          '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Điểm TB (B2)</span><span class="l1-ctrl__val" data-c6d>7.5</span></div><input type="number" required min="0" max="10" step="0.1" value="7.5" data-c6di aria-label="Điểm trung bình B2"></div>' +
+          '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Số buổi nghỉ (C2)</span><span class="l1-ctrl__val" data-c6n>1 buổi</span></div><input type="number" required min="0" max="6" step="1" value="1" data-c6ni aria-label="Số buổi nghỉ C2"></div>' +
         '</div>' +
         '<div class="l1-paper" style="font-family:\'Segoe UI\',sans-serif; font-size:13.5px;" data-c6-out></div>';
 
@@ -602,6 +604,7 @@
           '<p style="margin-top:8px;">Điều kiện <code>AND(' + diem.toFixed(1) + '>=5, ' + nghi + '<=3)</code> = <b style="color:' + (pass ? "#059669" : "#dc2626") + ';">' + (pass ? "TRUE" : "FALSE") + '</b> → Kết quả: <b>' + rank + '</b></p>';
       }
       w.addEventListener("input", function (e) {
+        if (!e.target.validity.valid) return;
         if (e.target.matches("[data-c6di]")) { diem = parseFloat(e.target.value); sync6(); }
         else if (e.target.matches("[data-c6ni]")) { nghi = Number(e.target.value); sync6(); }
       });
@@ -678,14 +681,14 @@
       var w = document.createElement("section");
       w.className = "l1-widget";
       w.innerHTML =
-        '<div class="l1-widget__head"><div><p class="l1-widget__eyebrow">Thực hành tương tác • Mục 7.1 &amp; 7.2</p><h4 class="l1-widget__title">Thử Sort, Filter &amp; kéo ngưỡng Conditional Formatting theo KPI</h4></div></div>' +
+        '<div class="l1-widget__head"><div><p class="l1-widget__eyebrow">Thực hành tương tác • Mục 7.1 &amp; 7.2</p><h4 class="l1-widget__title">Thử Sort, Filter &amp; đổi ngưỡng Conditional Formatting theo KPI</h4></div></div>' +
         '<div class="l1-live-bar">' +
           '<button type="button" class="l1-tool-btn is-on" data-c7r="ALL">Tất cả khu vực</button>' +
           '<button type="button" class="l1-tool-btn" data-c7r="Bắc">Lọc: Bắc</button>' +
           '<button type="button" class="l1-tool-btn" data-c7r="Nam">Lọc: Nam</button>' +
           '<button type="button" class="l1-tool-btn" data-c7s>Sắp xếp: Cao → Thấp</button>' +
         '</div>' +
-        '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Ngưỡng Conditional Formatting (Xanh ≥ KPI / Đỏ &lt; KPI)</span><span class="l1-ctrl__val" data-c7kv>100 tr</span></div><input type="range" min="60" max="170" step="10" value="100" data-c7ki></div>' +
+        '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Ngưỡng Conditional Formatting (Xanh ≥ KPI / Đỏ &lt; KPI)</span><span class="l1-ctrl__val" data-c7kv>100 tr</span></div><input type="number" required min="60" max="170" step="10" value="100" aria-label="Ngưỡng KPI, triệu đồng" data-c7ki></div>' +
         '<div class="l1-paper" style="overflow-x:auto;" data-c7-tbl></div>';
 
       function render7() {
@@ -706,7 +709,7 @@
         var rb = e.target.closest("[data-c7r]"); if (rb) { region = rb.getAttribute("data-c7r"); render7(); return; }
         if (e.target.closest("[data-c7s]")) { sortDir = sortDir === "desc" ? "asc" : "desc"; render7(); }
       });
-      w.addEventListener("input", function (e) { if (e.target.matches("[data-c7ki]")) { kpi = Number(e.target.value); render7(); } });
+      w.addEventListener("input", function (e) { if (e.target.matches("[data-c7ki]") && e.target.validity.valid) { kpi = Number(e.target.value); render7(); } });
       insertBeforeHeading(h73, w);
       render7();
     }
@@ -759,7 +762,7 @@
         '<button type="button" class="l1-tool-btn" data-s8c>Tương phản cao (≥ 4.5:1)</button>' +
         '<button type="button" class="l1-tool-btn" data-s8t="highlight">Highlight số liệu lớn</button>' +
       '</div>' +
-      '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Cỡ chữ nội dung Slide (khuyên dùng ≥ 18 pt)</span><span class="l1-ctrl__val" data-s8fv>13 pt</span></div><input type="range" min="12" max="26" step="1" value="13" data-s8fi aria-label="Cỡ chữ nội dung Slide theo đơn vị pt"></div>' +
+      '<div class="l1-ctrl"><div class="l1-ctrl__head"><span>Cỡ chữ nội dung Slide (khuyên dùng ≥ 18 pt)</span><span class="l1-ctrl__val" data-s8fv>13 pt</span></div><input type="number" required min="12" max="26" step="1" value="13" data-s8fi aria-label="Cỡ chữ nội dung Slide theo đơn vị pt"></div>' +
       '<div class="l1-slide-stage" data-s8-stage></div>';
 
     function render8() {
@@ -804,7 +807,7 @@
       var t = e.target.closest("[data-s8t]"); if (t) { var k = t.getAttribute("data-s8t"); st[k] = !st[k]; render8(); return; }
       if (e.target.closest("[data-s8c]")) { st.contrast = st.contrast === "high" ? "low" : "high"; render8(); }
     });
-    w.addEventListener("input", function (e) { if (e.target.matches("[data-s8fi]")) { st.fontSize = Number(e.target.value); render8(); } });
+    w.addEventListener("input", function (e) { if (e.target.matches("[data-s8fi]") && e.target.validity.valid) { st.fontSize = Number(e.target.value); render8(); } });
     insertBeforeHeading(anchor, w);
     render8();
   }
@@ -868,6 +871,7 @@
     if (!h94) return;
 
     var tcState = "pending"; // pending | accepted | rejected
+    var showMarkup = true;
     var locked = false;
     var cleanedMeta = false;
     var w = document.createElement("section");
@@ -876,6 +880,7 @@
       '<div class="l1-widget__head"><div><p class="l1-widget__eyebrow">Thực hành tương tác • Mục 9.1 – 9.3</p><h4 class="l1-widget__title">Thử Track Changes (Accept/Reject), Khóa Biểu mẫu &amp; Document Inspector</h4></div>' +
       '<button type="button" class="btn btn--secondary btn--sm" data-c9-reset>Đặt lại</button></div>' +
       '<div class="l1-live-bar">' +
+        '<button type="button" class="l1-tool-btn" data-c9-view aria-pressed="false">No Markup</button>' +
         '<button type="button" class="l1-tool-btn" data-c9-tc="accepted">✓ Accept All</button>' +
         '<button type="button" class="l1-tool-btn" data-c9-tc="rejected">✕ Reject All</button>' +
         '<button type="button" class="l1-tool-btn" data-c9-lock>🔒 Restrict Editing</button>' +
@@ -884,18 +889,26 @@
       '<div class="l1-paper" style="font-family:\'Segoe UI\',sans-serif; font-size:13.5px;" data-c9-body></div>';
 
     function render9() {
+      var viewToggle = w.querySelector("[data-c9-view]");
+      viewToggle.textContent = showMarkup ? "No Markup" : "All Markup";
+      viewToggle.setAttribute("aria-pressed", String(!showMarkup));
       w.querySelector('[data-c9-tc="accepted"]').classList.toggle("is-on", tcState === "accepted");
       w.querySelector('[data-c9-tc="rejected"]').classList.toggle("is-on", tcState === "rejected");
       w.querySelector("[data-c9-lock]").classList.toggle("is-on", locked);
       w.querySelector("[data-c9-clean]").classList.toggle("is-on", cleanedMeta);
 
       var revHtml = tcState === "pending"
-        ? 'Hạn nộp báo cáo là <del style="color:#dc2626; background:#fee2e2; padding:0 3px;">15/12/2026</del> <ins style="color:#059669; background:#dcfce7; padding:0 3px;">20/12/2026</ins>.'
+        ? (showMarkup ? 'Hạn nộp báo cáo là <del style="color:#dc2626; background:#fee2e2; padding:0 3px;">15/12/2026</del> <ins style="color:#059669; background:#dcfce7; padding:0 3px;">20/12/2026</ins>.' : 'Hạn nộp báo cáo là <b>20/12/2026</b>.')
         : tcState === "accepted"
         ? 'Hạn nộp báo cáo là <b>20/12/2026</b>. <span style="color:#059669;">(Đã Accept)</span>'
         : 'Hạn nộp báo cáo là <b>15/12/2026</b>. <span style="color:#b45309;">(Đã Reject, giữ bản gốc)</span>';
 
-      w.querySelector("[data-c9-body]").innerHTML =
+      var body = w.querySelector("[data-c9-body]");
+      var name = body.querySelector("input");
+      var cls = body.querySelector("select");
+      var nameValue = name ? name.value : "";
+      var classValue = cls ? cls.value : "";
+      body.innerHTML =
         '<p contenteditable="' + (locked ? "false" : "true") + '" style="padding:6px 8px; border-radius:6px; border:1px dashed ' + (locked ? "#cbd5e1; background:#f1f5f9; color:#475569; cursor:not-allowed" : "#38bdf8; background:#ffffff") + ';" title="' + (locked ? "Đã khóa chỉnh sửa nội dung nền" : "Thử bấm vào đây gõ chỉnh sửa văn bản nền") + '">' + revHtml + ' <small style="color:#64748b;">(' + (locked ? "Chữ nền đã khóa — không gõ sửa được" : "Đang mở — thử bấm gõ vào dòng này") + ')</small></p>' +
         '<p style="margin-top:10px; padding:8px; border-radius:8px; background:' + (locked ? "#fffbeb; border:1px solid #fcd34d" : "#f8fafc; border:1px solid #e2e8f0") + ';">' +
           '<b>Biểu mẫu Content Controls ' + (locked ? "(ĐÃ KHÓA chữ xung quanh — chỉ điền ô)" : "(Đang mở tự do)") + ':</b> ' +
@@ -903,14 +916,25 @@
           '<select aria-label="Chọn lớp học phần" style="border:1px solid #93c5fd; border-radius:4px; padding:2px 6px; font-size:12.5px;"><option>CSE122.01</option><option>CSE122.02</option></select>' +
         '</p>' +
         '<p style="margin-top:8px; font-size:12px; color:' + (cleanedMeta ? "#059669" : "#b91c1c") + ';">' +
-          (cleanedMeta ? "✓ Document Inspector: Đã xóa sạch tác giả ẩn, lịch sử sửa và bình luận — an toàn xuất PDF!" : "⚠ Metadata ẩn đang tồn tại: Author = Laptop_SinhVien_Personal • 2 bình luận ẩn chưa xóa.") +
+          (cleanedMeta ? "✓ Document Inspector: Đã xóa tác giả ẩn và bình luận trong mô phỏng. Kiểm tra vết sửa riêng trước khi chia sẻ." : "⚠ Metadata ẩn đang tồn tại: Author = Laptop_SinhVien_Personal • 2 bình luận ẩn chưa xóa.") +
         '</p>';
+      body.querySelector("input").value = nameValue;
+      if (classValue) body.querySelector("select").value = classValue;
     }
     w.addEventListener("click", function (e) {
-      if (e.target.closest("[data-c9-reset]")) { tcState = "pending"; locked = false; cleanedMeta = false; render9(); return; }
+      if (e.target.closest("[data-c9-reset]")) {
+        tcState = "pending";
+        showMarkup = true;
+        locked = false;
+        cleanedMeta = false;
+        w.querySelector("[data-c9-body]").replaceChildren();
+        render9();
+        return;
+      }
+      if (e.target.closest("[data-c9-view]")) { showMarkup = !showMarkup; render9(); return; }
       var tc = e.target.closest("[data-c9-tc]"); if (tc) { tcState = tc.getAttribute("data-c9-tc"); render9(); return; }
       if (e.target.closest("[data-c9-lock]")) { locked = !locked; render9(); return; }
-      if (e.target.closest("[data-c9-clean]")) { cleanedMeta = true; tcState = "accepted"; render9(); toast("Đã làm sạch metadata!", "Tài liệu sẵn sàng xuất PDF."); }
+      if (e.target.closest("[data-c9-clean]")) { cleanedMeta = true; render9(); toast("Đã làm sạch thông tin ẩn", "Kiểm tra riêng các vết sửa trước khi chia sẻ."); }
     });
     insertBeforeHeading(h94, w);
     render9();

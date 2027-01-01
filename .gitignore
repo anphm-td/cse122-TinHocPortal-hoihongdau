@@ -8,3 +8,4 @@ sandbox-builder/.vite/
 Thumbs.db
 *.log
 npm-debug.log*
+.zcode

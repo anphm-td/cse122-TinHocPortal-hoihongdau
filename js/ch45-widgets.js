@@ -281,8 +281,10 @@
      CHƯƠNG 4 — BÀI 03: Máy đo Entropy mật khẩu & MFA (ch4-03)
      ============================================================ */
   function mountCh4_03(container) {
+    var h34 = findHeading(container, /^3\.4\./);
     var hSum = findHeading(container, /^Tóm tắt/i);
-    if (!hSum) return;
+    var anchor = h34 || hSum;
+    if (!anchor) return;
     var pw = "MinhAn2006", mfa = false;
     var w = document.createElement("section");
     w.className = "l1-widget";
@@ -331,7 +333,7 @@
       if (e.target.closest("[data-mfa]")) { mfa = !mfa; render43(); }
     });
     w.addEventListener("input", function (e) { if (e.target.matches("[data-pw-in]")) { pw = e.target.value; render43(); } });
-    insertBeforeHeading(hSum, w);
+    insertBeforeHeading(anchor, w);
     render43();
   }
 
@@ -386,8 +388,10 @@
      CHƯƠNG 4 — BÀI 05: Kiểm định kế hoạch Sao lưu 3-2-1 (ch4-05)
      ============================================================ */
   function mountCh4_05(container) {
+    var h53 = findHeading(container, /^5\.3\./);
     var hSum = findHeading(container, /^Tóm tắt/i);
-    if (!hSum) return;
+    var anchor = h53 || hSum;
+    if (!anchor) return;
     var copies = { laptop: true, usb: false, cloud: false };
     var w = document.createElement("section");
     w.className = "l1-widget";
@@ -423,7 +427,7 @@
     w.addEventListener("click", function (e) {
       var b = e.target.closest("[data-cp]"); if (b) { var k = b.getAttribute("data-cp"); copies[k] = !copies[k]; render45(); }
     });
-    insertBeforeHeading(hSum, w);
+    insertBeforeHeading(anchor, w);
     render45();
   }
 
@@ -431,6 +435,7 @@
      CHƯƠNG 4 — BÀI 06: Phân loại 4 cấp & Chốt an toàn OOD (ch4-06)
      ============================================================ */
   function mountCh4_06(container) {
+    var h63 = findHeading(container, /^6\.3\./);
     var hSum = findHeading(container, /^Tóm tắt/i);
     if (!hSum) return;
     var depth = 2500, margin = 0.25;
@@ -477,7 +482,7 @@
       var btn = e.target.closest("[data-p46]");
       if (btn) { var k = btn.getAttribute("data-p46"); piiMask[k] = !piiMask[k]; renderPii46(); }
     });
-    insertBeforeHeading(hSum, wPii);
+    insertBeforeHeading(h63 || hSum, wPii);
     renderPii46();
 
     function render46() {
@@ -715,10 +720,10 @@
      CHƯƠNG 5 — BÀI 05: Tìm kiếm Nhị phân vs Tuần tự & Big-O (ch5-05)
      ============================================================ */
   function mountCh5_05(container) {
-    var h54 = findHeading(container, /^5\.4\./);
+    var h53 = findHeading(container, /^5\.3\./);
     var hSum = findHeading(container, /^Tóm tắt/i);
 
-    if (h54) {
+    if (h53) {
       var arr = [4, 11, 18, 25, 33, 42, 57, 68, 89];
       var target = 68;
       var w = document.createElement("section");
@@ -753,7 +758,7 @@
       w.addEventListener("click", function (e) {
         var b = e.target.closest("[data-tv]"); if (b) { target = Number(b.getAttribute("data-tv")); render55a(); }
       });
-      insertBeforeHeading(h54, w);
+      insertBeforeHeading(h53, w);
       render55a();
     }
 
