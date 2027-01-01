@@ -16,20 +16,20 @@
   <link rel="stylesheet" href="../css/responsive.css">
   <link rel="stylesheet" href="../vendor/bootstrap/5.3.9/bootstrap.scoped.min.css">
   <link rel="stylesheet" href="../css/bs-bridge.css?v=20261213-brand">
-  <link rel="stylesheet" href="../css/review-games.css">
+  <link rel="stylesheet" href="../css/review-games.css?v=20270101">
   <script src="../js/theme.js"></script>
   <script src="../vendor/bootstrap/5.3.9/bootstrap.bundle.min.js" defer></script>
   <script src="../js/icons.js" defer></script>
   <script src="../js/store.js?v=20261215b" defer></script>
   <script src="../js/deep-cs.js" defer></script>
-  <script src="../js/review-bank.js" defer></script>
-  <script src="../js/review-bank-ch1.js" defer></script>
-  <script src="../js/review-engine.js" defer></script>
-  <script src="../js/review-games.js" defer></script>
+  <script src="../js/review-bank.js?v=20270101" defer></script>
+  <script src="../js/review-bank-ch1.js?v=20270101" defer></script>
+  <script src="../js/review-engine.js?v=20270101" defer></script>
+  <script src="../js/review-games.js?v=20270101" defer></script>
   <script src="../js/auth.js?v=20261215b" defer></script>
   <script src="../js/app-student.js?v=20261215b" defer></script>
   <script src="../js/app-portal.js" defer></script>
-  <script src="../js/results.js?v=20261215b" defer></script>
+  <script src="../js/results.js?v=20270101" defer></script>
 </head>
 <body data-role="student">
   <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
@@ -63,11 +63,31 @@
         </div>
       </div>
       <div class="topbar__account">
-        <a class="topbar__user" href="#account-menu" aria-haspopup="true">
-          <span class="avatar">A</span>
-          <span class="topbar__name">Nguyễn Minh An</span>
-          <span class="topbar__chevron" aria-hidden="true">▼</span>
-        </a>
+        <button type="button" class="cr-theme-btn rg-theme-btn" data-theme-toggle aria-label="Chuyển chế độ sáng/tối">
+          <span data-theme-label>Sáng/Tối</span>
+        </button>
+        <div class="dropdown bs">
+          <button type="button" class="topbar__user" data-bs-toggle="dropdown" aria-expanded="false">
+            <span class="avatar">A</span>
+            <span class="topbar__name">Nguyễn Minh An</span>
+            <span class="topbar__chevron" aria-hidden="true">▼</span>
+          </button>
+          <div class="dropdown-menu dropdown-menu-end account-menu">
+            <div class="account-menu__head">
+              <div>
+                <p class="account-menu__name">Nguyễn Minh An</p>
+                <p class="account-menu__meta">Sinh viên • CSE122.01</p>
+                <p class="account-menu__meta">minhan@example.com</p>
+              </div>
+            </div>
+            <div class="account-menu__sep" role="separator"></div>
+            <a class="account-menu__item" href="profile.html">Hồ sơ cá nhân</a>
+            <a class="account-menu__item" href="settings.html">Cài đặt trải nghiệm</a>
+            <a class="account-menu__item" href="student-account.html">Trợ giúp</a>
+            <div class="account-menu__sep" role="separator"></div>
+            <button type="button" class="account-menu__item account-menu__item--danger" data-bs-toggle="modal" data-bs-target="#logout-confirm">Đăng xuất</button>
+          </div>
+        </div>
       </div>
     </header>
 
@@ -81,8 +101,8 @@
             <p class="page-sub">Theo dõi điểm từng bài thực hành, bài kiểm tra, nhận xét giảng viên và mục tiêu cần hoàn thành.</p>
           </div>
           <div class="page-head__actions">
-            <a class="btn btn-secondary" href="student-my-assignments.html">Bài tập của tôi</a>
-            <a class="btn btn-primary" href="student-quiz-list.html">Trung tâm kiểm tra</a>
+            <a class="btn btn--secondary" href="student-my-assignments.html">Bài tập của tôi</a>
+            <a class="btn btn--primary" href="student-quiz-list.html">Trung tâm kiểm tra</a>
           </div>
         </div>
 
@@ -133,11 +153,27 @@
           </article>
         </section>
 
-        <!-- Nhật ký ôn tập và các chủ đề cần củng cố -->
-        <section id="deepcs-divelog-panel" class="divelog-panel" aria-label="Nhật ký ôn tập và các chủ đề cần củng cố"></section>
+        <!-- Tầng 2: 3 Tab chuẩn WAI-ARIA -->
+        <div class="rg-tabbar" role="tablist" aria-label="Khu vực kết quả học tập">
+          <button type="button" class="rg-tab" id="tab-review" role="tab" aria-selected="true" aria-controls="panel-review" tabindex="0">
+            <span data-only-mode="standard">Ôn tập 60 giây</span><span data-only-mode="ocean">Lặn nhanh 60 giây</span>
+            <span id="tab-review-count">(0)</span>
+          </button>
+          <button type="button" class="rg-tab" id="tab-scores" role="tab" aria-selected="false" aria-controls="panel-scores" tabindex="-1">
+            Bảng điểm chi tiết
+          </button>
+          <button type="button" class="rg-tab" id="tab-competency" role="tab" aria-selected="false" aria-controls="panel-competency" tabindex="-1">
+            Năng lực &amp; Lịch sử
+          </button>
+        </div>
 
-        <!-- Bảng điểm & Bộ lọc tương tác -->
-        <section class="card stack" style="gap: var(--sp-4);" aria-labelledby="results-table-title">
+        <!-- Panel 1: Nhật ký ôn tập 60 giây -->
+        <section id="panel-review" role="tabpanel" aria-labelledby="tab-review" tabindex="0">
+          <section id="deepcs-divelog-panel" class="divelog-panel" aria-label="Nhật ký ôn tập và các chủ đề cần củng cố"></section>
+        </section>
+
+        <!-- Panel 2: Bảng điểm & Bộ lọc tương tác -->
+        <section id="panel-scores" class="card stack" style="gap: var(--sp-4);" role="tabpanel" aria-labelledby="tab-scores" tabindex="0" hidden>
           <div class="results-toolbar">
             <div class="section-heading">
               <h2 id="results-table-title" class="section-heading__title">Chi tiết điểm từng bài</h2>
@@ -165,92 +201,80 @@
           </div>
         </section>
 
-        <!-- Năng lực theo chủ đề + Lịch sử chấm bài -->
-        <div class="result-grid">
-          <section class="card stack" style="gap: var(--sp-4);" aria-labelledby="competency-title">
-            <div class="section-heading">
-              <h2 id="competency-title" class="section-heading__title">Năng lực theo nhóm kỹ năng</h2>
-              <p class="section-heading__desc">Tổng hợp tự động từ bài thực hành đã chấm và bài trắc nghiệm của bạn.</p>
-            </div>
-            <div id="results-competency-list" class="stack" style="gap: var(--sp-3);">
-              <div class="prog-row">
-                <div class="prog-row__head"><span>Word • Soạn thảo &amp; Mail Merge</span><span class="prog-row__value text-secondary">Chưa có điểm</span></div>
-                <div class="prog-row__track"><span class="prog-row__fill prog-row__fill--sky" style="width: 0%;"></span></div>
+        <!-- Panel 3: Năng lực theo chủ đề + Lịch sử chấm bài -->
+        <section id="panel-competency" role="tabpanel" aria-labelledby="tab-competency" tabindex="0" hidden>
+          <div class="result-grid">
+            <section class="card stack" style="gap: var(--sp-4);" aria-labelledby="competency-title">
+              <div class="section-heading">
+                <h2 id="competency-title" class="section-heading__title">Năng lực theo chủ đề</h2>
+                <p class="section-heading__desc">Tổng hợp tự động từ bài thực hành đã chấm và bài trắc nghiệm của bạn.</p>
               </div>
-              <div class="prog-row">
-                <div class="prog-row__head"><span>Excel • Công thức &amp; Xử lý dữ liệu</span><span class="prog-row__value text-secondary">Chưa có điểm</span></div>
-                <div class="prog-row__track"><span class="prog-row__fill prog-row__fill--teal" style="width: 0%;"></span></div>
-              </div>
-              <div class="prog-row">
-                <div class="prog-row__head"><span>PowerPoint • Bố cục &amp; Trình chiếu</span><span class="prog-row__value text-secondary">Chưa có điểm</span></div>
-                <div class="prog-row__track"><span class="prog-row__fill prog-row__fill--blue" style="width: 0%;"></span></div>
-              </div>
-              <div class="prog-row">
-                <div class="prog-row__head"><span>Kiến thức trắc nghiệm</span><span class="prog-row__value text-secondary">Chưa có điểm</span></div>
-                <div class="prog-row__track"><span class="prog-row__fill prog-row__fill--purple" style="width: 0%;"></span></div>
-              </div>
-            </div>
-            <div id="results-competency-advice" class="alert alert--info" role="note">
-              <p class="alert__title">Gợi ý bước tiếp theo</p>
-              <p class="alert__desc">Hãy bắt đầu với các bài Thực hành Chương 1 hoặc làm bài kiểm tra trắc nghiệm để hệ thống ghi nhận điểm và phân tích kỹ năng cho bạn.</p>
-            </div>
-          </section>
-
-          <aside class="card stack" style="gap: var(--sp-4);" aria-labelledby="history-title">
-            <div class="section-heading">
-              <h2 id="history-title" class="section-heading__title">Lịch sử nộp &amp; chấm gần nhất</h2>
-              <p class="section-heading__desc">Cập nhật tự động theo bài nộp thực hành và lượt kiểm tra của bạn.</p>
-            </div>
-            <div id="results-history-timeline" class="timeline">
-              <div class="timeline__item">
-                <span class="timeline__num" aria-hidden="true">01</span>
-                <div>
-                  <p class="timeline__title">Chưa có bài nộp nào</p>
-                  <p class="timeline__meta">Hãy bắt đầu từ Thực hành Chương 1 hoặc Kiểm tra trắc nghiệm.</p>
+              <div id="results-competency-list" class="stack" style="gap: var(--sp-3);">
+                <div class="prog-row">
+                  <div class="prog-row__head"><span>Tin học văn phòng</span><span class="prog-row__value text-secondary">Chưa có điểm</span></div>
+                  <div class="prog-row__track"><span class="prog-row__fill prog-row__fill--sky" style="width: 0%;"></span></div>
+                </div>
+                <div class="prog-row">
+                  <div class="prog-row__head"><span>Hệ điều hành &amp; Máy tính</span><span class="prog-row__value text-secondary">Chưa có điểm</span></div>
+                  <div class="prog-row__track"><span class="prog-row__fill prog-row__fill--teal" style="width: 0%;"></span></div>
+                </div>
+                <div class="prog-row">
+                  <div class="prog-row__head"><span>Mạng &amp; Internet</span><span class="prog-row__value text-secondary">Chưa có điểm</span></div>
+                  <div class="prog-row__track"><span class="prog-row__fill prog-row__fill--blue" style="width: 0%;"></span></div>
+                </div>
+                <div class="prog-row">
+                  <div class="prog-row__head"><span>An toàn &amp; Bảo mật</span><span class="prog-row__value text-secondary">Chưa có điểm</span></div>
+                  <div class="prog-row__track"><span class="prog-row__fill prog-row__fill--purple" style="width: 0%;"></span></div>
+                </div>
+                <div class="prog-row">
+                  <div class="prog-row__head"><span>Tư duy thuật toán</span><span class="prog-row__value text-secondary">Chưa có điểm</span></div>
+                  <div class="prog-row__track"><span class="prog-row__fill prog-row__fill--sky" style="width: 0%;"></span></div>
                 </div>
               </div>
-            </div>
-            <a id="results-history-cta" class="btn btn--secondary w-full" href="student-my-assignments.html">Bắt đầu Thực hành Chương 1</a>
-          </aside>
-        </div>
+              <div id="results-competency-advice" class="alert alert--info" role="note">
+                <p class="alert__title">Gợi ý bước tiếp theo</p>
+                <p class="alert__desc">Hãy bắt đầu với các bài Thực hành Chương 1 hoặc làm bài kiểm tra trắc nghiệm để hệ thống ghi nhận điểm và phân tích kỹ năng cho bạn.</p>
+              </div>
+            </section>
+
+            <section class="card stack" style="gap: var(--sp-4);" aria-labelledby="history-title">
+              <div class="section-heading">
+                <h2 id="history-title" class="section-heading__title">Lịch sử nộp &amp; chấm gần nhất</h2>
+                <p class="section-heading__desc">Cập nhật tự động theo bài nộp thực hành và lượt kiểm tra của bạn.</p>
+              </div>
+              <div id="results-history-timeline" class="timeline">
+                <div class="timeline__item">
+                  <span class="timeline__num" aria-hidden="true">01</span>
+                  <div>
+                    <p class="timeline__title">Chưa có bài nộp nào</p>
+                    <p class="timeline__meta">Hãy bắt đầu từ Thực hành Chương 1 hoặc Kiểm tra trắc nghiệm.</p>
+                  </div>
+                </div>
+              </div>
+              <a id="results-history-cta" class="btn btn--secondary w-full" href="student-my-assignments.html">Bắt đầu Thực hành Chương 1</a>
+            </section>
+          </div>
+        </section>
       </div>
     </main>
   </div>
 </div>
 
-<!-- Menu tài khoản -->
-<div id="account-menu" class="overlay overlay--menu">
-  <a class="overlay__backdrop" href="#" aria-label="Đóng menu tài khoản"></a>
-  <div class="account-menu" role="dialog" aria-label="Menu tài khoản Nguyễn Minh An">
-    <div class="account-menu__head">
-      <div>
-        <p class="account-menu__name">Nguyễn Minh An</p>
-        <p class="account-menu__meta">Sinh viên • CSE122.01</p>
-        <p class="account-menu__meta">minhan@example.com</p>
+<!-- Xác nhận đăng xuất (Bootstrap Modal) -->
+<div class="bs">
+  <div id="logout-confirm" class="modal fade" tabindex="-1" aria-labelledby="logout-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-body p-4 text-center">
+          <h2 id="logout-title" class="modal-title h4">Đăng xuất khỏi tài khoản?</h2>
+          <p class="text-body-secondary mt-2">Nguyễn Minh An • Sinh viên</p>
+          <p class="text-body-secondary">Hãy lưu bài đang làm trước khi đăng xuất.</p>
+          <div class="d-grid gap-2 mt-4">
+            <a class="btn btn--primary w-full" href="login.html">Đăng xuất</a>
+            <button class="btn btn--secondary w-full" type="button" data-bs-dismiss="modal">Ở lại</button>
+          </div>
+        </div>
       </div>
-      <a class="account-menu__close" href="#" aria-label="Đóng menu tài khoản">×</a>
-    </div>
-    <div class="account-menu__sep" role="separator"></div>
-    <a class="account-menu__item" href="profile.html">Hồ sơ cá nhân</a>
-    <a class="account-menu__item" href="settings.html">Cài đặt trải nghiệm</a>
-    <a class="account-menu__item" href="student-account.html">Trợ giúp</a>
-    <div class="account-menu__sep" role="separator"></div>
-    <a class="account-menu__item account-menu__item--danger" href="#logout-confirm">Đăng xuất</a>
-  </div>
-</div>
-
-<!-- Xác nhận đăng xuất -->
-<div id="logout-confirm" class="overlay">
-  <a class="overlay__backdrop" href="#" aria-label="Đóng hộp thoại"></a>
-  <div class="modal modal--logout" role="dialog" aria-modal="true" aria-labelledby="logout-title">
-    <div class="modal__head">
-      <h2 id="logout-title" class="modal__title">Đăng xuất khỏi tài khoản?</h2>
-      <p class="modal__name">Nguyễn Minh An • Sinh viên</p>
-      <p class="modal__text">Hãy lưu bài đang làm trước khi đăng xuất.</p>
-    </div>
-    <div class="modal__actions modal__actions--column">
-      <a class="btn btn--primary w-full" href="login.html">Đăng xuất</a>
-      <a class="btn btn--secondary w-full" href="#">Ở lại</a>
     </div>
   </div>
 </div>

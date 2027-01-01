@@ -619,7 +619,7 @@
 
     function startQuickReview() {
       if (!window.ReviewEngine || typeof window.ReviewEngine.buildQuickReviewSession !== "function") return;
-      var qCards = window.ReviewEngine.buildQuickReviewSession(3);
+      var qCards = window.ReviewEngine.buildQuickReviewSession(4);
       if (!qCards.length) return;
       openRecallLessonId = null;
       modeMenuOpen = false;
@@ -866,11 +866,10 @@
         : "Theo dõi mức độ hiểu đúng bản thân, câu dễ nhầm, điểm cốt lõi và bài ôn nhanh 60 giây.";
 
       var tabsHtml =
-        '<div class="filter-row" role="group" aria-label="Mục Nhật ký ôn tập">' +
-          '<button type="button" class="btn btn--secondary btn--sm' + (activeTab === "overview" ? " is-on" : "") + '" data-dl-tab="overview">Tổng quan</button>' +
-          '<button type="button" class="btn btn--secondary btn--sm' + (activeTab === "mismatches" ? " is-on" : "") + '" data-dl-tab="mismatches">Câu dễ nhầm (' + mismatches.length + ")</button>" +
-          '<button type="button" class="btn btn--secondary btn--sm' + (activeTab === "breakpoints" ? " is-on" : "") + '" data-dl-tab="breakpoints">Điểm cốt lõi (' + breakpoints.length + ")</button>" +
-          '<button type="button" class="btn btn--secondary btn--sm' + (activeTab === "recall" ? " is-on" : "") + '" data-dl-tab="recall">Lịch ôn tập (' + recallQueue.length + ")</button>" +
+        '<div class="filter-row" role="tablist" aria-label="Mục Nhật ký ôn tập">' +
+          '<button type="button" role="tab" id="tab-review" aria-controls="panel-review" aria-selected="' + (activeTab === "recall" ? "true" : "false") + '" tabindex="' + (activeTab === "recall" ? "0" : "-1") + '" class="btn btn--secondary btn--sm' + (activeTab === "recall" ? " is-on" : "") + '" data-dl-tab="recall">Ôn tập (<span id="tab-review-count">' + recallQueue.length + "</span>)</button>" +
+          '<button type="button" role="tab" id="tab-scores" aria-controls="panel-scores" aria-selected="' + (activeTab === "overview" ? "true" : "false") + '" tabindex="' + (activeTab === "overview" ? "0" : "-1") + '" class="btn btn--secondary btn--sm' + (activeTab === "overview" ? " is-on" : "") + '" data-dl-tab="overview">Tổng quan</button>' +
+          '<button type="button" role="tab" id="tab-competency" aria-controls="panel-competency" aria-selected="' + (activeTab === "breakpoints" || activeTab === "mismatches" ? "true" : "false") + '" tabindex="' + (activeTab === "breakpoints" || activeTab === "mismatches" ? "0" : "-1") + '" class="btn btn--secondary btn--sm' + (activeTab === "breakpoints" || activeTab === "mismatches" ? " is-on" : "") + '" data-dl-tab="breakpoints">Năng lực</button>' +
         "</div>";
 
       // 0) Gợi ý tự nhận thức & khoảng trống kỹ năng (tiếng Việt dễ hiểu, không thuật ngữ học thuật)
@@ -950,8 +949,14 @@
         ? '<div class="mismatch-list">' +
             mismatches.slice(0, 12).map(function (m) {
               var isHigh = !!m.isHighConfidenceError;
+              var route = window.ReviewEngine && typeof window.ReviewEngine.routeByCalibration === "function" ? window.ReviewEngine.routeByCalibration(false, m.confidence || 1) : {};
+              var card = window.ReviewEngine && typeof window.ReviewEngine.getCardById === "function" ? window.ReviewEngine.getCardById(m.cardId) : null;
+              var cardUI = route.cardUI || "trap_spotlight";
+              var techText = function (value) { return esc(cleanLearnerText(value || ""))
+                .replace(/\\b(Alt\\+F9|Ctrl\\+Shift\\+[^\\s<]+|F9)\\b/g, '<kbd class="rg-kbd">$1</kbd>')
+                .replace(/(VLOOKUP|IF|SUMIFS|\\\\@[^<]*|\\\\#[^<]*)/gi, '<code class="rg-code">$1</code>'); };
               return (
-                '<article class="mismatch-card' + (isHigh ? " mismatch-card--high" : "") + '">' +
+                '<article class="mismatch-card' + (isHigh ? " mismatch-card--high" : "") + '" data-card-ui="' + esc(cardUI) + '">' +
                   '<div class="d-flex justify-content-between align-items-center flex-wrap" style="gap:8px;">' +
                     '<div class="d-flex align-items-center flex-wrap" style="gap:6px;">' +
                       '<span class="badge ' + (isHigh ? "badge--error" : "badge--warning") + '">' +
@@ -962,17 +967,23 @@
                     '<span class="mono text-muted">' + esc(formatShortDate(m.timestamp)) + "</span>" +
                   "</div>" +
                   (m.prompt ? '<p style="font-size:var(--fs-sm);">' + esc(cleanLearnerText(m.prompt)) + "</p>" : "") +
+                  (cardUI === "trap_spotlight" ? '<div class="rg-feedback rg-feedback--hypercorrection"><strong>Bẫy bạn vừa tin</strong><p>' + techText(card && card.trapMyth || m.predicted || "—") + '</p><strong>Bản chất đúng</strong><p>' + techText(card && (card.oneLineRule || card.concept) || m.actual || "—") + '</p></div>' : "") +
+                  (cardUI === "micro_fix" ? '<button type="button" class="rg-microfix-token" data-microfix="' + esc(m.id) + '">' + techText(card && card.microFix && (card.microFix.wrongToken || card.microFix.sentence) || m.predicted || "Bấm để sửa") + '</button><span hidden data-microfix-right="' + esc(m.id) + '">' + techText(card && card.microFix && card.microFix.rightToken || m.actual || "") + '</span>' : "") +
+                  (cardUI === "twin_diff" ? '<div class="rg-twin-grid"><div>' + techText(card && card.twinPair && card.twinPair.left || m.predicted || "—") + '</div><div>' + techText(card && card.twinPair && card.twinPair.right || m.actual || "—") + '</div></div>' : "") +
+                  (cardUI === "one_tap_reason" ? '<p>Trúng rồi, nhưng nãy bạn còn lưỡng lự vì đâu?</p><div class="rg-chip-reasons">' + ["Đoán loại trừ", "Nhớ mang máng cú pháp", "Lẫn 2 khái niệm", "Sợ bẫy đề"].map(function (reason) { return '<button type="button" class="rg-chip-reason" data-reason="' + esc(reason) + '" data-card-id="' + esc(m.cardId || "") + '">' + reason + '</button>'; }).join("") + '</div>' : "") +
+                  (cardUI === "cheat_sheet_pin" ? '<p>' + techText(card && (card.oneLineRule || card.concept) || m.actual || "—") + '</p><button type="button" data-pin-card="' + esc(m.cardId || "") + '">Ghim vào sổ tay thi</button>' : "") +
                   '<div class="mismatch-diff">' +
                     '<div class="mismatch-diff__box"><span class="mono text-muted">BẠN ĐÃ CHỌN</span><p style="margin-top:2px;">' + esc(cleanLearnerText(m.predicted || "—")) + "</p></div>" +
                     '<div class="mismatch-diff__box"><span class="mono" style="color:var(--c-success);">ĐÁP ÁN ĐÚNG</span><p style="margin-top:2px;">' + esc(cleanLearnerText(m.actual || "—")) + "</p></div>" +
                   "</div>" +
-                  (m.explain ? '<p class="text-secondary" style="font-size:var(--fs-xs);"><strong>Giải thích:</strong> ' + esc(cleanLearnerText(m.explain)) + "</p>" : "") +
+                  (m.explain ? '<p class="text-secondary" style="font-size:var(--fs-xs);"><strong>Giải thích:</strong> ' + techText(m.explain) + "</p>" : "") +
+                  '<a class="text-secondary" style="font-size:var(--fs-xs);" href="student-lesson-view.html?lesson=' + encodeURIComponent(m.lessonId || "") + '">Xem lại bài giảng</a>' +
                   '<div class="d-flex justify-content-between align-items-center flex-wrap" style="gap:8px; margin-top:4px;">' +
                     '<div class="d-flex" style="gap:6px; flex:1; min-width:220px;">' +
-                      '<input type="text" class="field__input" style="height:34px; font-size:var(--fs-xs);" placeholder="Mình vừa nhầm ở điểm nào?" value="' + esc(m.selfExplanation || "") + '" data-mismatch-note="' + esc(m.id) + '">' +
-                      '<button type="button" class="btn btn--secondary btn--sm" data-save-note="' + esc(m.id) + '">Lưu ghi chú</button>' +
+                      '<input type="text" class="field__input" hidden data-mismatch-note="' + esc(m.id) + '">' +
+                      '<button type="button" class="btn btn--secondary btn--sm" data-open-note="' + esc(m.id) + '">+ Ghi chú riêng</button>' +
                     "</div>" +
-                    '<button type="button" class="btn btn--sm ' + (m.resolved ? "btn--secondary" : "btn--primary") + '" data-resolve-mismatch="' + esc(m.id) + '" data-resolved="' + (m.resolved ? "1" : "0") + '">' +
+                    '<button type="button" class="btn btn--sm ' + (m.resolved ? "btn--secondary" : "btn--primary") + '" data-resolve-mismatch="' + esc(m.id) + '" data-resolved="' + (m.resolved ? "1" : "0") + '"' + (route.lockUnderstood ? " disabled" : "") + '>' +
                       (m.resolved ? "Đã hiểu rõ" : "Đánh dấu đã hiểu") +
                     "</button>" +
                   "</div>" +
@@ -1207,10 +1218,10 @@
         quickBannerHtml =
           '<div class="rg-quick-banner">' +
             '<div class="rg-quick-banner__text">' +
-              '<p class="rg-quick-banner__title">Ôn nhanh 2 phút (Trộn ' + mixLabel + ' thẻ đến hạn)</p>' +
+              '<p class="rg-quick-banner__title">' + (isOcean ? "Lặn nhanh 60 giây" : "Ôn tập 60 giây") + ' (Trộn ' + mixLabel + ' thẻ ưu tiên)</p>' +
               '<p class="rg-quick-banner__desc">Xen kẽ các thẻ và dạng bài khác nhau giúp chống nhầm lẫn khái niệm.</p>' +
             "</div>" +
-            '<button type="button" class="rg-quick-trigger" data-rg-quick-start>Bắt đầu ôn nhanh (' + mixLabel + ' thẻ)</button>' +
+            '<button type="button" class="rg-quick-trigger" data-rg-quick-start>Bắt đầu ôn 60 giây (' + mixLabel + ' thẻ)</button>' +
           "</div>";
       }
 
@@ -1218,7 +1229,7 @@
       if (quickSession) {
         if (quickSession.done) {
           quickPanelHtml =
-            '<section class="rg-quick-panel" aria-label="Tổng kết lượt Ôn nhanh 2 phút">' +
+            '<section class="rg-quick-panel" aria-label="Tổng kết lượt Ôn tập 60 giây">' +
               '<div class="rg-quick-head">' +
                 '<div>' +
                   '<span class="rg-concept-label">HOÀN TẤT LƯỢT ÔN NHANH</span>' +
@@ -1248,7 +1259,10 @@
         } else {
           var qCard = quickSession.queue[quickSession.index];
           var qKey = "__quick__";
-          var qMode = getActiveModeForCard(qCard);
+          var qMode = window.ReviewEngine && typeof window.ReviewEngine.resolveGameModeForCard === "function"
+            ? window.ReviewEngine.resolveGameModeForCard(qCard)
+            : getActiveModeForCard(qCard);
+          if (qMode === "cloze_free") qMode = "cloze";
           var qSupported = window.ReviewGames.getSupportedModesForCard(qCard);
           var qConf = recallConfMap[qCard.cardId] || null;
           var qGraded = gameGradedMap[qCard.cardId] || null;
@@ -1257,7 +1271,7 @@
           var qConfFieldset = buildConfidenceFieldsetHtml(qKey, qCard.cardId, qConf, Boolean(qGraded));
 
           quickPanelHtml =
-            '<section class="rg-quick-panel" aria-label="Phiên Ôn nhanh 2 phút" data-rg-panel="__quick__">' +
+            '<section class="rg-quick-panel" aria-label="Phiên Ôn tập 60 giây" data-rg-panel="__quick__">' +
               '<div class="rg-quick-head">' +
                 '<div class="d-flex align-items-center flex-wrap" style="gap:8px;">' +
                   '<span class="rg-pill rg-pill--accent">Ôn nhanh ' + (quickSession.index + 1) + "/" + quickSession.queue.length + "</span>" +
@@ -1316,16 +1330,58 @@
           '<a class="btn btn--secondary btn--sm" href="student-lesson-view.html">Vào phòng học</a>' +
         "</div>" +
         tabsHtml +
-        bodyHtml;
+        '<div role="tabpanel" id="panel-review" aria-labelledby="tab-review"' + (activeTab === "recall" ? "" : " hidden") + '>' + (activeTab === "recall" ? quickBannerHtml + quickPanelHtml + recallHtml : "") + '</div>' +
+        '<div role="tabpanel" id="panel-scores" aria-labelledby="tab-scores"' + (activeTab === "overview" ? "" : " hidden") + '>' + (activeTab === "overview" ? diagnosticsHtml + matrixHtml + chipsSummaryHtml + (mismatches.length ? mismatchesHtml : "") : "") + '</div>' +
+        '<div role="tabpanel" id="panel-competency" aria-labelledby="tab-competency"' + (activeTab === "breakpoints" || activeTab === "mismatches" ? "" : " hidden") + '>' + (activeTab === "breakpoints" ? breakpointsHtml : (activeTab === "mismatches" ? mismatchesHtml : "")) + '</div>';
 
       // Bind interactions
       mount.querySelectorAll("[data-dl-tab]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
+        function activateTab() {
           activeTab = btn.getAttribute("data-dl-tab");
           render();
+          var active = mount.querySelector('[data-dl-tab="' + activeTab + '"]');
+          if (active) active.focus();
+        }
+        btn.addEventListener("click", activateTab);
+        btn.addEventListener("keydown", function (ev) {
+          var tabs = Array.prototype.slice.call(mount.querySelectorAll('[role="tab"]'));
+          var idx = tabs.indexOf(btn);
+          if (ev.key === "ArrowRight" || ev.key === "ArrowLeft" || ev.key === "Home" || ev.key === "End") {
+            ev.preventDefault();
+            var next = ev.key === "Home" ? 0 : (ev.key === "End" ? tabs.length - 1 : (idx + (ev.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length);
+            tabs[next].click();
+          } else if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            activateTab();
+          }
         });
       });
 
+      mount.querySelectorAll("[data-open-note]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var input = mount.querySelector('[data-mismatch-note="' + btn.getAttribute("data-open-note") + '"]');
+          if (input) { input.hidden = false; input.focus(); }
+        });
+      });
+
+      mount.querySelectorAll("[data-microfix]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          btn.classList.add("is-fixed");
+          btn.textContent = mount.querySelector('[data-microfix-right="' + btn.getAttribute("data-microfix") + '"]').textContent;
+          var resolveBtn = btn.closest("article").querySelector("[data-resolve-mismatch]");
+          if (resolveBtn) resolveBtn.disabled = false;
+        });
+      });
+      mount.querySelectorAll("[data-reason]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (window.ReviewEngine && typeof window.ReviewEngine.saveCardReason === "function") window.ReviewEngine.saveCardReason(btn.getAttribute("data-card-id"), btn.getAttribute("data-reason"));
+        });
+      });
+      mount.querySelectorAll("[data-pin-card]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (window.ReviewEngine && typeof window.ReviewEngine.toggleCheatSheetPin === "function") window.ReviewEngine.toggleCheatSheetPin(btn.getAttribute("data-pin-card"));
+        });
+      });
       mount.querySelectorAll("[data-save-note]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           var id = btn.getAttribute("data-save-note");
@@ -1376,7 +1432,7 @@
               var gBtn = mount.querySelector('[data-rc-grade="' + activeMountKey + '"]');
               if (gBtn && !gBtn.disabled) gBtn.click();
             }
-          }, { intervalDays: cardStNow.intervalDays });
+          }, { intervalDays: cardStNow.intervalDays, hideWordBank: gameMode === "cloze_free" });
           if (gameGradedMap[activeGameCard.cardId] && activeGameSession) {
             activeGameSession.revealResult();
           }
@@ -1776,47 +1832,28 @@
     }
 
     function computeSkillGroups(model) {
-      var wordScores = [];
-      var excelScores = [];
-      var pptScores = [];
-      var otherPracScores = [];
-      var quizScores = [];
-
-      model.gradedPractices.forEach(function (gp) {
-        var sw = normStr(gp.software);
-        var pid = String(gp.practiceId || "").toUpperCase();
-        if (sw.indexOf("word") !== -1 || /^TH-W/.test(pid)) {
-          wordScores.push(gp.score);
-        } else if (sw.indexOf("excel") !== -1 || /^TH-E/.test(pid)) {
-          excelScores.push(gp.score);
-        } else if (sw.indexOf("powerpoint") !== -1 || sw.indexOf("ppt") !== -1 || /^TH-P/.test(pid)) {
-          pptScores.push(gp.score);
-        } else {
-          otherPracScores.push(gp.score);
-        }
-      });
-
-      var bestMap = model.bestQuizById || {};
-      Object.keys(bestMap).forEach(function (k) {
-        quizScores.push(bestMap[k].norm10);
-      });
-
-      var groups = [
-        { key: "word", shortLabel: "Word", label: "Word • Soạn thảo & Mail Merge", color: "sky", avg: avgOf(wordScores) },
-        { key: "excel", shortLabel: "Excel", label: "Excel • Công thức & Xử lý dữ liệu", color: "teal", avg: avgOf(excelScores) },
-        { key: "ppt", shortLabel: "PowerPoint", label: "PowerPoint • Bố cục & Trình chiếu", color: "blue", avg: avgOf(pptScores) },
-        { key: "quiz", shortLabel: "Trắc nghiệm", label: "Kiến thức trắc nghiệm", color: "purple", avg: avgOf(quizScores) }
+      var chapters = [
+        { id: "ch1", label: "Chương 1: Tin học văn phòng", color: "sky" },
+        { id: "ch2", label: "Chương 2: Hệ điều hành & Máy tính", color: "teal" },
+        { id: "ch3", label: "Chương 3: Mạng & Internet", color: "blue" },
+        { id: "ch4", label: "Chương 4: An toàn & Bảo mật", color: "purple" },
+        { id: "ch5", label: "Chương 5: Tư duy thuật toán", color: "teal" }
       ];
-      if (otherPracScores.length) {
-        groups.splice(3, 0, {
-          key: "cs",
-          shortLabel: "Hệ thống & Thuật toán",
-          label: "Hệ thống, Mạng & Tư duy thuật toán",
-          color: "teal",
-          avg: avgOf(otherPracScores)
+      return chapters.map(function (chapter) {
+        var scores = [];
+        model.gradedPractices.forEach(function (gp) {
+          var practice = gp.sub || {};
+          var practiceId = String(gp.practiceId || "").toUpperCase();
+          var chapterId = practice.chapterId || (practice.chapter && String(practice.chapter).match(/Chương\\s*(\\d)/i) ? "ch" + String(practice.chapter).match(/Chương\\s*(\\d)/i)[1] : "");
+          if (!chapterId) chapterId = inferChapterId(practiceId, practice);
+          if (chapterId === chapter.id) scores.push(gp.score);
         });
-      }
-      return groups;
+        Object.keys(model.bestQuizById || {}).forEach(function (key) {
+          var quiz = model.bestQuizById[key];
+          if (normStr(quiz.chapterId) === chapter.id || normStr(quiz.quizId) === "quiz-" + chapter.id) scores.push(quiz.norm10);
+        });
+        return { key: chapter.id, shortLabel: "Chương " + chapter.id.slice(-1), label: chapter.label, color: chapter.color, avg: avgOf(scores) };
+      });
     }
 
     function renderHeroAndKpis(model, skillGroups) {

@@ -13,6 +13,10 @@
       lessonCode: "ch1-09",
       lessonTitle: "Cộng tác soạn thảo, Biểu mẫu tương tác và Xử lý PDF chuyên nghiệp",
       concept: "So sánh hai bản Word khi không bật Track Changes",
+      trapMyth: "Combine mới tìm khác biệt giữa hai bản Word chưa bật theo dõi.",
+      oneLineRule: "Compare dò bản rời; Combine gộp bản đã theo dõi.",
+      twinPair: { leftLabel: "Compare", leftNote: "Dò khác biệt giữa hai bản", rightLabel: "Combine", rightNote: "Gộp nhiều bản có vết sửa" },
+      microFix: { prefix: "Bản sửa không bật Track Changes: dùng ", wrongToken: "Combine", rightToken: "Compare", suffix: " để dò khác biệt." },
       contrastPair: ["Compare", "Combine"],
       modes: {
         match: {
@@ -90,6 +94,10 @@
       lessonCode: "ch1-09",
       lessonTitle: "Cộng tác soạn thảo, Biểu mẫu tương tác và Xử lý PDF chuyên nghiệp",
       concept: "Làm sạch bình luận và siêu dữ liệu ẩn trước khi gửi tệp",
+      trapMyth: "No Markup ẩn lịch sử sửa nên tệp đã sạch để gửi.",
+      oneLineRule: "Inspect Document xóa dữ liệu ẩn; No Markup chỉ che hiển thị.",
+      twinPair: { leftLabel: "Inspect Document", leftNote: "Quét và gỡ dữ liệu ẩn", rightLabel: "No Markup", rightNote: "Chỉ ẩn vết sửa trên màn hình" },
+      microFix: { prefix: "Muốn gỡ siêu dữ liệu trước khi gửi, chạy ", wrongToken: "No Markup", rightToken: "Inspect Document", suffix: " trước." },
       contrastPair: ["Inspect Document", "No Markup"],
       modes: {
         match: {

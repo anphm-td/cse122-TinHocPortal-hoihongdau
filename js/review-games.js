@@ -407,7 +407,7 @@
     var gradedStates = null;
     var wordBank = shuffle(Array.isArray(data.wordBank) ? data.wordBank : []);
     var intervalDays = (options && Number(options.intervalDays)) || 1;
-    var hideWordBankDefault = intervalDays >= 14;
+    var hideWordBankDefault = intervalDays >= 14 || Boolean(options && options.hideWordBank);
 
     function getHintFactor() {
       if (hintLevel >= 2) return 0.4;
@@ -465,7 +465,7 @@
         : (factorPct === 70 ? "rg-pill--warning" : "rg-pill--error");
 
       var bankHtml = "";
-      if (hintLevel >= 2 && wordBank.length) {
+      if (!hideWordBankDefault && hintLevel >= 2 && wordBank.length) {
         var usedLower = values.map(normalizeAnswer);
         bankHtml =
           '<div class="rg-wordbank" role="group" aria-label="Ngân hàng từ gợi ý">' +
@@ -509,7 +509,7 @@
               (locked || hintLevel >= 1 ? " disabled" : "") + ">" +
               (hintLevel >= 1 ? "✓ Đã mở Gợi ý 1 (70%)" : "Gợi ý 1 (hệ số 70%)") +
             "</button>" +
-            (!hideWordBankDefault || hintLevel >= 2
+            (!hideWordBankDefault
               ? '<button type="button" class="rg-hint-btn' + (hintLevel >= 2 ? " is-used" : "") + '" data-rg-hint="2"' +
                   (locked || hintLevel >= 2 ? " disabled" : "") + ">" +
                   (hintLevel >= 2 ? "✓ Đã mở Gợi ý 2 (40%)" : "Gợi ý 2: Thẻ từ (40%)") +
@@ -1405,7 +1405,9 @@
   function mount(container, card, mode, callbacks, options) {
     if (!container || !card) return null;
     var supported = getSupportedModesForCard(card);
-    var activeMode = supported.indexOf(mode) !== -1 ? mode : (supported[0] || "match");
+    var requestedMode = mode === "cloze_free" || mode === "cloze_wordbank" ? "cloze" : mode;
+    var activeMode = supported.indexOf(requestedMode) !== -1 ? requestedMode : (supported[0] || "match");
+    if (mode === "cloze_free") options = Object.assign({}, options || {}, { hideWordBank: true });
 
     if (activeMode === "cloze") {
       return createClozeSession(container, card, callbacks, options);

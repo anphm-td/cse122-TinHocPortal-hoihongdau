@@ -15,6 +15,10 @@
       lessonCode: "ch1-01",
       lessonTitle: "Định dạng đoạn văn bản",
       concept: "Phân biệt Enter/Shift+Enter, thụt lề đoạn và Tab Stops + Leader",
+      trapMyth: "Enter tạo dòng mới nhưng không làm thay đổi cấu trúc đoạn.",
+      oneLineRule: "Shift+Enter ngắt dòng; Enter tạo đoạn mới.",
+      twinPair: { leftLabel: "Enter", leftNote: "Tạo đoạn mới", rightLabel: "Shift+Enter", rightNote: "Ngắt dòng trong cùng đoạn" },
+      microFix: { prefix: "Muốn xuống hàng trong cùng đoạn, nhấn ", wrongToken: "Enter", rightToken: "Shift + Enter", suffix: "." },
       contrastPair: ["First line indent", "Hanging indent"],
       modes: {
         match: {
@@ -92,6 +96,10 @@
       lessonCode: "ch1-02",
       lessonTitle: "Làm việc với bảng biểu",
       concept: "Xóa cấu trúc bảng, dàn trang No Border và lặp tiêu đề bảng nhiều trang",
+      trapMyth: "Delete xóa cả dòng bảng khi đã chọn nguyên dòng.",
+      oneLineRule: "Backspace xóa cấu trúc dòng; Delete chỉ xóa nội dung ô.",
+      twinPair: { leftLabel: "Backspace", leftNote: "Xóa dòng hoặc cột đã chọn", rightLabel: "Delete", rightNote: "Giữ khung, xóa chữ trong ô" },
+      microFix: { prefix: "Muốn xóa hẳn dòng bảng đã chọn, nhấn ", wrongToken: "Delete", rightToken: "Backspace", suffix: "." },
       contrastPair: ["Backspace", "Delete"],
       modes: {
         match: {
@@ -169,6 +177,10 @@
       lessonCode: "ch1-03",
       lessonTitle: "Tạo mục lục tự động",
       concept: "Tách phân vùng Section Break, Link to Previous và cập nhật mục lục",
+      trapMyth: "Page Break đủ để tách cách đánh số trang giữa các phần.",
+      oneLineRule: "Section Break tạo vùng độc lập; Page Break chỉ sang trang.",
+      twinPair: { leftLabel: "Section Break", leftNote: "Tách section và định dạng riêng", rightLabel: "Page Break", rightNote: "Ngắt trang trong cùng section" },
+      microFix: { prefix: "Muốn đánh số trang riêng cho phần mới, chèn ", wrongToken: "Page Break", rightToken: "Section Break", suffix: "." },
       contrastPair: ["Section Break (Next Page)", "Page Break"],
       modes: {
         match: {
@@ -246,6 +258,10 @@
       lessonCode: "ch1-04",
       lessonTitle: "Mail Merge thư mời hàng loạt",
       concept: "Chuẩn hóa bảng nguồn Excel, xuất trộn thư và công tắc Alt+F9",
+      trapMyth: "mm viết thường trong mã trường Word là tháng.",
+      oneLineRule: "MM là tháng; mm là phút trong công tắc ngày Word.",
+      twinPair: { leftLabel: "MM", leftNote: "Tháng trong ngày tháng", rightLabel: "mm", rightNote: "Phút trong thời gian" },
+      microFix: { prefix: "Công tắc ngày cần tháng, dùng ", wrongToken: "dd/mm/yyyy", rightToken: "dd/MM/yyyy", suffix: "." },
       contrastPair: ['\\@ "dd/MM/yyyy"', '\\@ "dd/mm/yyyy"'],
       modes: {
         match: {
@@ -323,6 +339,10 @@
       lessonCode: "ch1-05",
       lessonTitle: "Địa chỉ ô và hàm tính toán cơ bản",
       concept: "Địa chỉ tuyệt đối F4, COUNT vs COUNTA, ROUND và chẩn đoán mã lỗi Excel",
+      trapMyth: "COUNT và COUNTA đều đếm mọi ô có dữ liệu.",
+      oneLineRule: "COUNT đếm số; COUNTA đếm mọi ô không rỗng.",
+      twinPair: { leftLabel: "COUNT", leftNote: "Đếm ô chứa số", rightLabel: "COUNTA", rightNote: "Đếm mọi ô không rỗng" },
+      microFix: { prefix: "Đếm cả ô chữ lẫn số, dùng ", wrongToken: "COUNT", rightToken: "COUNTA", suffix: "." },
       contrastPair: ["COUNT", "COUNTA"],
       modes: {
         match: {
@@ -400,6 +420,10 @@
       lessonCode: "ch1-06",
       lessonTitle: "Hàm điều kiện và tra cứu dữ liệu",
       concept: "Rẽ nhánh IF/AND/OR/IFS và thống kê có điều kiện COUNTIF/SUMIF/SUMIFS",
+      trapMyth: "SUMIF và SUMIFS đều nhận vùng tính tổng ở đầu.",
+      oneLineRule: "SUMIF đặt vùng tổng cuối; SUMIFS đặt vùng tổng đầu.",
+      twinPair: { leftLabel: "SUMIF", leftNote: "Một điều kiện, vùng tổng ở cuối", rightLabel: "SUMIFS", rightNote: "Nhiều điều kiện, vùng tổng ở đầu" },
+      microFix: { prefix: "Tính tổng theo nhiều điều kiện, chọn ", wrongToken: "SUMIF", rightToken: "SUMIFS", suffix: "." },
       contrastPair: ["SUMIF", "SUMIFS"],
       modes: {
         match: {
@@ -477,6 +501,10 @@
       lessonCode: "ch1-06",
       lessonTitle: "Hàm điều kiện và tra cứu dữ liệu",
       concept: "Tra cứu liên bảng VLOOKUP, INDEX+MATCH, XLOOKUP và xử lý lỗi #N/A",
+      trapMyth: "VLOOKUP mặc định luôn dò chính xác mã.",
+      oneLineRule: "VLOOKUP dò chính xác khi đối số cuối là 0.",
+      twinPair: { leftLabel: "VLOOKUP", leftNote: "Cần nhập 0 để dò chính xác", rightLabel: "XLOOKUP", rightNote: "Mặc định dò chính xác" },
+      microFix: { prefix: "Dò chính xác bằng VLOOKUP, đối số cuối là ", wrongToken: "1", rightToken: "0", suffix: "." },
       contrastPair: ["VLOOKUP", "XLOOKUP"],
       modes: {
         match: {
@@ -554,6 +582,10 @@
       lessonCode: "ch1-07",
       lessonTitle: "Trực quan hóa biểu đồ và Pivot Table",
       concept: "Excel Table, Combo Chart + Secondary Axis, Pivot Table và Refresh",
+      trapMyth: "Pivot Table tự cập nhật ngay khi dữ liệu nguồn thay đổi.",
+      oneLineRule: "Nguồn đổi thì Refresh Pivot Table để cập nhật kết quả.",
+      twinPair: { leftLabel: "Refresh", leftNote: "Nạp lại dữ liệu Pivot", rightLabel: "Sort", rightNote: "Sắp xếp dữ liệu, không cập nhật Pivot" },
+      microFix: { prefix: "Dữ liệu nguồn đổi, cập nhật Pivot bằng ", wrongToken: "Sort", rightToken: "Refresh", suffix: "." },
       contrastPair: ["Combo Chart + Secondary Axis", "Clustered Column"],
       modes: {
         match: {
@@ -631,6 +663,10 @@
       lessonCode: "ch1-08",
       lessonTitle: "Thiết kế Slide trực quan & Đồng bộ bằng Slide Master",
       concept: "Quy tắc 1-6-6, Theme Slide Master gốc vs Slide Layout và Accessibility",
+      trapMyth: "Chèn logo ở một Slide Layout sẽ hiện trên mọi trang chiếu.",
+      oneLineRule: "Theme Slide Master áp dụng chung; Layout chỉ áp dụng bố cục.",
+      twinPair: { leftLabel: "Theme Slide Master", leftNote: "Đồng bộ nhận diện toàn bộ slide", rightLabel: "Slide Layout", rightNote: "Tùy chỉnh một bố cục cụ thể" },
+      microFix: { prefix: "Muốn logo hiện trên mọi slide, chèn ở ", wrongToken: "Slide Layout", rightToken: "Theme Slide Master", suffix: "." },
       contrastPair: ["Theme Slide Master", "Slide Layout"],
       modes: {
         match: {
