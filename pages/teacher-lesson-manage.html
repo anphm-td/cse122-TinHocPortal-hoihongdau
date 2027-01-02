@@ -12,17 +12,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css?v=20261213-roboto">
+  <link rel="stylesheet" href="../css/style.css?v=20270102">
   <link rel="stylesheet" href="../css/responsive.css">
   <link rel="stylesheet" href="../vendor/bootstrap/5.3.9/bootstrap.scoped.min.css">
   <link rel="stylesheet" href="../css/bs-bridge.css?v=20261213-brand">
   <script src="../js/theme.js?v=20261211"></script>
   <script src="../js/icons.js" defer></script>
-  <script src="../js/store.js" defer></script>
+  <script src="../js/store.js?v=20270102" defer></script>
   <script src="../js/deep-cs.js" defer></script>
   <script src="../vendor/bootstrap/5.3.9/bootstrap.bundle.min.js" defer></script>
   <script src="../js/auth.js?v=20261211" defer></script>
-  <script src="../js/app-teacher.js?v=20261211" defer></script>
+  <script src="../js/app-teacher.js?v=20270102" defer></script>
   <script src="../js/app-portal.js?v=20261211" defer></script>
 </head>
 <body data-role="teacher">
@@ -83,56 +83,136 @@
           <div>
             <p class="page-head__eyebrow mb-2">Học liệu bài giảng</p>
             <h1 class="h2 mb-1">Soạn bài giảng theo chương</h1>
-            <p class="text-body-secondary small mb-0">Nội dung có thể lưu nháp trước khi đăng cho sinh viên.</p>
+            <p class="text-body-secondary small mb-0">Chỉnh sửa trực tiếp nội dung bài giảng, thêm bài mới hoặc lưu nháp trước khi đăng cho sinh viên.</p>
           </div>
           <div class="page-head__actions d-flex flex-wrap gap-2">
-            <a class="btn btn-secondary" href="student-lesson-view.html">Xem trước</a>
-            <a class="btn btn-primary" href="#">Đăng bài</a>
+            <a id="btn-preview-lesson" class="btn btn-secondary" href="student-lesson-view.html" target="_blank" rel="noopener">Xem trước trang SV</a>
+            <button id="btn-top-publish" type="button" class="btn btn-primary">Lưu &amp; đăng</button>
           </div>
         </div>
 
         <div class="lesson-manage-layout row g-4 align-items-start">
-          <div class="col-12 col-lg-5">
+          <div class="col-12 col-lg-4">
             <section class="card" aria-labelledby="chapter-title">
               <div class="card-body d-flex flex-column gap-3">
-                <div>
-                  <h2 id="chapter-title" class="card__title h4 mb-1">Chương 1 • Tin học văn phòng</h2>
-                  <p class="card__desc text-body-secondary small mb-0">8 bài • 8 đã đăng • 0 nháp</p>
+                <div class="d-flex flex-column gap-2">
+                  <div class="d-flex justify-content-between align-items-center gap-2">
+                    <label class="form-label small fw-semibold mb-0" for="lesson-chapter-select">Chọn chương</label>
+                    <button id="btn-add-lesson" type="button" class="btn btn-primary btn-sm">+ Thêm bài mới</button>
+                  </div>
+                  <select id="lesson-chapter-select" class="form-select form-select-sm" aria-label="Chọn chương bài giảng">
+                    <option value="ch1">Chương 1 • Tin học văn phòng</option>
+                    <option value="ch2">Chương 2 • Hệ điều hành &amp; Máy tính</option>
+                    <option value="ch3">Chương 3 • Mạng máy tính &amp; Internet</option>
+                    <option value="ch4">Chương 4 • An toàn &amp; Bảo mật</option>
+                    <option value="ch5">Chương 5 • Tư duy thuật toán</option>
+                  </select>
                 </div>
-                <div class="stack d-flex flex-column gap-2"></div>
+
+                <div>
+                  <h2 id="chapter-title" class="card__title h5 mb-1">Chương 1 • Tin học văn phòng</h2>
+                  <p class="card__desc text-body-secondary small mb-0">Đang tải danh sách bài giảng...</p>
+                </div>
+
+                <div class="d-flex gap-2">
+                  <input id="lesson-search-input" class="form-control form-control-sm" type="search" placeholder="Tìm tiêu đề bài giảng..." aria-label="Tìm bài giảng">
+                  <select id="lesson-status-filter" class="form-select form-select-sm" style="max-width: 120px;" aria-label="Lọc trạng thái">
+                    <option value="all">Tất cả</option>
+                    <option value="published">Đã đăng</option>
+                    <option value="draft">Bản nháp</option>
+                    <option value="modified">Đã sửa</option>
+                  </select>
+                </div>
+
+                <div class="stack d-flex flex-column gap-2 lesson-list-scroll"></div>
               </div>
             </section>
           </div>
 
-          <div class="col-12 col-lg-7">
+          <div class="col-12 col-lg-8">
             <section class="editor-card card" aria-labelledby="edit-lesson-title">
               <div class="card-body d-flex flex-column gap-3">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pb-2 border-bottom">
+                  <div class="d-flex flex-wrap align-items-center gap-2">
+                    <h2 id="edit-lesson-title" class="h5 mb-0">Chỉnh sửa bài giảng</h2>
+                    <span id="lesson-code-badge" class="badge badge--neutral mono">ch1-01</span>
+                    <span id="lesson-state-badge" class="badge badge--success">Đã đăng</span>
+                    <span id="lesson-dirty-badge" class="badge badge--warning" hidden>Chưa lưu thay đổi</span>
+                  </div>
+                  <div class="d-flex flex-wrap gap-2">
+                    <button id="btn-reset-lesson" type="button" class="btn btn-secondary btn-sm" hidden>Khôi phục gốc</button>
+                    <button id="btn-delete-lesson" type="button" class="btn btn-danger btn-sm">Xóa bài</button>
+                  </div>
+                </div>
+
                 <div>
                   <label class="form-label" for="lesson-title">Tiêu đề bài học</label>
-                  <input class="form-control" id="lesson-title" name="lesson-title" type="text" value="Tạo thư mời hàng loạt trong Word">
+                  <input class="form-control" id="lesson-title" name="lesson-title" type="text" placeholder="Nhập tiêu đề bài học...">
                 </div>
+
+                <div class="row g-3">
+                  <div class="col-12 col-sm-6">
+                    <label class="form-label" for="lesson-badge">Nhãn / Chủ đề</label>
+                    <input class="form-control" id="lesson-badge" name="lesson-badge" type="text" placeholder="VD: Word, Excel, Mạng, Cơ bản...">
+                  </div>
+                  <div class="col-12 col-sm-6">
+                    <label class="form-label" for="lesson-reading-time">Thời lượng đọc</label>
+                    <input class="form-control" id="lesson-reading-time" name="lesson-reading-time" type="text" placeholder="VD: 10 phút">
+                  </div>
+                </div>
+
                 <div>
-                  <label class="form-label" for="lesson-desc">Mô tả ngắn</label>
-                  <textarea class="form-control" id="lesson-desc" name="lesson-desc" rows="3">Tạo nhiều tài liệu cá nhân hóa từ một mẫu và danh sách dữ liệu.</textarea>
+                  <label class="form-label" for="lesson-desc">Mô tả ngắn / Tóm tắt bài học</label>
+                  <textarea class="form-control" id="lesson-desc" name="lesson-desc" rows="2" placeholder="Nhập tóm tắt mục tiêu và nội dung chính của bài học..."></textarea>
                 </div>
 
-                <div class="editor-toolbar d-flex flex-wrap gap-2" role="group" aria-label="Công cụ soạn thảo">
-                  <span class="editor-chip editor-chip--on">B</span>
-                  <span class="editor-chip">I</span>
-                  <span class="editor-chip">H2</span>
-                  <span class="editor-chip">Danh sách</span>
-                  <span class="editor-chip">Hình ảnh</span>
-                  <span class="editor-chip">Đoạn mã</span>
+                <div class="d-flex flex-column gap-2">
+                  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <label class="form-label mb-0" for="lesson-body-editor">Nội dung chi tiết bài giảng</label>
+                    <div class="d-flex align-items-center gap-2">
+                      <span id="lesson-word-count" class="small text-body-secondary">0 từ</span>
+                      <button id="btn-toggle-html" type="button" class="editor-chip" title="Chuyển giữa chế độ soạn trực quan và mã HTML">&lt;/&gt; Mã HTML</button>
+                    </div>
+                  </div>
+
+                  <div class="editor-toolbar d-flex flex-wrap gap-1" role="toolbar" aria-label="Công cụ soạn thảo bài giảng">
+                    <button type="button" class="editor-chip" data-cmd="bold" title="In đậm (Ctrl+B)"><b>B</b></button>
+                    <button type="button" class="editor-chip" data-cmd="italic" title="In nghiêng (Ctrl+I)"><i>I</i></button>
+                    <button type="button" class="editor-chip" data-cmd="underline" title="Gạch chân (Ctrl+U)"><u>U</u></button>
+                    <span class="editor-toolbar__sep" aria-hidden="true"></span>
+                    <button type="button" class="editor-chip" data-cmd="formatBlock" data-val="H2" title="Tiêu đề lớn H2">H2</button>
+                    <button type="button" class="editor-chip" data-cmd="formatBlock" data-val="H3" title="Tiêu đề mục H3">H3</button>
+                    <button type="button" class="editor-chip" data-cmd="formatBlock" data-val="P" title="Đoạn văn thường">Đoạn văn</button>
+                    <span class="editor-toolbar__sep" aria-hidden="true"></span>
+                    <button type="button" class="editor-chip" data-cmd="insertUnorderedList" title="Danh sách gạch đầu dòng">• Danh sách</button>
+                    <button type="button" class="editor-chip" data-cmd="insertOrderedList" title="Danh sách đánh số">1. Đánh số</button>
+                    <button type="button" class="editor-chip" data-cmd="formatBlock" data-val="BLOCKQUOTE" title="Khối trích dẫn / lưu ý">Trích dẫn</button>
+                    <button type="button" class="editor-chip" data-action="code" title="Chèn đoạn mã / công thức">Đoạn mã</button>
+                    <span class="editor-toolbar__sep" aria-hidden="true"></span>
+                    <button type="button" class="editor-chip" data-action="image-url" title="Chèn hình ảnh từ URL">Ảnh (URL)</button>
+                    <button type="button" class="editor-chip" data-action="image-upload" title="Tải ảnh từ máy tính">Tải ảnh</button>
+                    <button type="button" class="editor-chip" data-action="link" title="Chèn liên kết">Liên kết</button>
+                    <span class="editor-toolbar__sep" aria-hidden="true"></span>
+                    <button type="button" class="editor-chip" data-cmd="undo" title="Hoàn tác (Ctrl+Z)">↶</button>
+                    <button type="button" class="editor-chip" data-cmd="redo" title="Làm lại (Ctrl+Y)">↷</button>
+                  </div>
+                  <input id="lesson-img-file" type="file" accept="image/*" hidden>
+
+                  <div id="lesson-body-editor" class="doc-preview lesson-richtext" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true" aria-label="Nội dung chi tiết bài giảng"></div>
+                  <textarea id="lesson-html-source" class="form-control lesson-html-source font-monospace" rows="14" aria-label="Mã HTML bài giảng" hidden></textarea>
                 </div>
 
-                <div class="doc-preview">
-                  <h2>Mail Merge là gì?</h2>
-                  <p>Mail Merge giúp tạo nhiều tài liệu cá nhân hóa từ một mẫu chung và một danh sách dữ liệu...</p>
+                <div>
+                  <label class="form-label" for="lesson-remember-note">Ghi nhớ nhanh (hiển thị cuối bài học)</label>
+                  <textarea class="form-control" id="lesson-remember-note" name="lesson-remember-note" rows="2" placeholder="Nhập điểm mấu chốt sinh viên cần nhớ sau khi học bài này..."></textarea>
                 </div>
 
-                <div class="editor-card__actions d-flex flex-wrap justify-content-end gap-2 mt-1">
-                  <a class="btn btn-secondary" href="#">Lưu nháp</a>
-                  <a class="btn btn-primary" href="#">Lưu &amp; đăng</a>
+                <div class="editor-card__actions d-flex flex-wrap justify-content-between align-items-center gap-2 mt-1 pt-2 border-top">
+                  <span id="lesson-save-status" class="small text-body-secondary">Mẹo: Nhấn Ctrl+S để lưu nhanh.</span>
+                  <div class="d-flex flex-wrap gap-2">
+                    <button id="btn-save-draft" type="button" class="btn btn-secondary">Lưu nháp</button>
+                    <button id="btn-save-publish" type="button" class="btn btn-primary">Lưu &amp; đăng</button>
+                  </div>
                 </div>
               </div>
             </section>

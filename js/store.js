@@ -22,7 +22,8 @@
     quizAttempts: "thp_quiz_attempts_v2",
     activities: "thp_admin_activities_v2",
     classTeacherMap: "thp_class_teacher_v2",
-    classes: "thp_classes_v1"
+    classes: "thp_classes_v1",
+    lessonOverrides: "thp_lesson_overrides_v1"
   };
 
   var DEFAULTS = {
@@ -85,6 +86,8 @@
       { id: "sw-3", name: "PowerPoint", slug: "thuyet-trinh", status: "active" },
       { id: "sw-4", name: "Google Workspace", slug: "google-workspace", status: "archived" }
     ],
+
+    lessonOverrides: { overrides: {}, custom: [], deleted: [] },
 
     lessons: [
       {
@@ -1714,6 +1717,156 @@
     };
   }
 
+  function getLessonOverrides() {
+    var raw = load("lessonOverrides");
+    if (!raw || typeof raw !== "object") {
+      return { overrides: {}, custom: [], deleted: [] };
+    }
+    return {
+      overrides: (raw.overrides && typeof raw.overrides === "object") ? raw.overrides : {},
+      custom: Array.isArray(raw.custom) ? raw.custom : [],
+      deleted: Array.isArray(raw.deleted) ? raw.deleted : []
+    };
+  }
+
+  function invalidateCurriculumCache() {
+    _curriculumCache = {};
+    _curriculumPromises = {};
+    _currentCurriculum = null;
+  }
+
+  function saveLessonOverrides(data) {
+    var clean = {
+      overrides: (data && data.overrides && typeof data.overrides === "object") ? data.overrides : {},
+      custom: (data && Array.isArray(data.custom)) ? data.custom : [],
+      deleted: (data && Array.isArray(data.deleted)) ? data.deleted : []
+    };
+    save("lessonOverrides", clean);
+    invalidateCurriculumCache();
+    try {
+      window.dispatchEvent(new CustomEvent("thp:lessonsupdated", { detail: clean }));
+    } catch (e) {}
+    return clean;
+  }
+
+  function applyLessonOverrides(baseLessons) {
+    var list = Array.isArray(baseLessons) ? baseLessons.slice() : [];
+    var store = getLessonOverrides();
+    var deletedSet = {};
+    store.deleted.forEach(function (id) { deletedSet[id] = true; });
+
+    var merged = [];
+    var seenIds = {};
+    list.forEach(function (lesson) {
+      if (!lesson || !lesson.id || deletedSet[lesson.id]) return;
+      var ov = store.overrides[lesson.id];
+      var item = ov ? Object.assign({}, lesson, ov, { id: lesson.id, _isModified: true }) : Object.assign({}, lesson);
+      if (ov && ov.rememberNote && typeof ov.rememberNote === "object") {
+        item.rememberNote = Object.assign({}, lesson.rememberNote || {}, ov.rememberNote);
+      }
+      merged.push(item);
+      seenIds[item.id] = true;
+    });
+
+    store.custom.forEach(function (cLesson) {
+      if (!cLesson || !cLesson.id || deletedSet[cLesson.id] || seenIds[cLesson.id]) return;
+      merged.push(Object.assign({}, cLesson, { _isCustom: true }));
+      seenIds[cLesson.id] = true;
+    });
+
+    return merged;
+  }
+
+  function saveLessonEdit(lessonData) {
+    if (!lessonData || !lessonData.id) return null;
+    var store = getLessonOverrides();
+    var id = String(lessonData.id);
+    var customIdx = store.custom.findIndex(function (l) { return l && l.id === id; });
+    var updated = Object.assign({}, lessonData, {
+      id: id,
+      updatedAt: new Date().toISOString()
+    });
+    if (customIdx !== -1) {
+      store.custom[customIdx] = Object.assign({}, store.custom[customIdx], updated, { _isCustom: true });
+    } else {
+      store.overrides[id] = Object.assign({}, store.overrides[id] || {}, updated, { _isModified: true });
+    }
+    store.deleted = store.deleted.filter(function (d) { return d !== id; });
+    saveLessonOverrides(store);
+
+    // Sync legacy ch1 lessons array if matching id exists
+    var legacy = load("lessons");
+    if (Array.isArray(legacy)) {
+      var lIdx = legacy.findIndex(function (l) { return l && l.id === id; });
+      if (lIdx !== -1) {
+        legacy[lIdx] = Object.assign({}, legacy[lIdx], {
+          title: updated.title || legacy[lIdx].title,
+          shortDesc: updated.summary || updated.shortDesc || legacy[lIdx].shortDesc,
+          intro: updated.summary || updated.intro || legacy[lIdx].intro,
+          status: updated.status || legacy[lIdx].status,
+          badge: updated.badge || legacy[lIdx].badge,
+          contentHtml: updated.contentHtml !== undefined ? updated.contentHtml : legacy[lIdx].contentHtml,
+          note: (updated.rememberNote && updated.rememberNote.text) || updated.note || legacy[lIdx].note
+        });
+        save("lessons", legacy);
+      }
+    }
+    return updated;
+  }
+
+  function createCustomLesson(lessonData) {
+    var store = getLessonOverrides();
+    var chId = (lessonData && lessonData.chapterId) || "ch1";
+    var id = (lessonData && lessonData.id) || (chId + "-custom-" + Date.now());
+    var newLesson = Object.assign({
+      id: id,
+      chapterId: chId,
+      order: Number(lessonData && lessonData.order) || 99,
+      num: String(lessonData && lessonData.num || "99").padStart(2, "0"),
+      title: "Bài giảng mới",
+      shortTitle: "Bài giảng mới",
+      summary: "",
+      shortDesc: "",
+      status: "draft",
+      badge: "Bài giảng",
+      readingTime: "10 phút",
+      duration: "10:00",
+      rememberNote: { title: "Ghi nhớ nhanh", text: "" },
+      note: "",
+      contentHtml: "<h2>Nội dung bài học</h2><p>Nhập nội dung bài giảng tại đây...</p>",
+      _isCustom: true,
+      updatedAt: new Date().toISOString()
+    }, lessonData || {}, { id: id, _isCustom: true });
+    store.custom.push(newLesson);
+    store.deleted = store.deleted.filter(function (d) { return d !== id; });
+    saveLessonOverrides(store);
+    return newLesson;
+  }
+
+  function deleteLessonById(lessonId) {
+    if (!lessonId) return false;
+    var id = String(lessonId);
+    var store = getLessonOverrides();
+    var wasCustom = store.custom.some(function (l) { return l && l.id === id; });
+    store.custom = store.custom.filter(function (l) { return !l || l.id !== id; });
+    delete store.overrides[id];
+    if (!wasCustom && store.deleted.indexOf(id) === -1) {
+      store.deleted.push(id);
+    }
+    saveLessonOverrides(store);
+    return true;
+  }
+
+  function resetLessonEdit(lessonId) {
+    if (!lessonId) return false;
+    var id = String(lessonId);
+    var store = getLessonOverrides();
+    delete store.overrides[id];
+    store.deleted = store.deleted.filter(function (d) { return d !== id; });
+    saveLessonOverrides(store);
+    return true;
+  }
+
   function normalizeCurriculumPayload(raw, mode, sourceUrl, isFallback) {
     var m = normalizeCurriculumMode(mode);
     var data = raw && typeof raw === "object" ? raw : {};
@@ -1721,7 +1874,7 @@
       mode: m,
       course: data.course || { code: "CSE122", name: "Tin học đại cương", edition: m === "ocean" ? "ocean-themed" : "standard" },
       chapters: Array.isArray(data.chapters) ? data.chapters : [],
-      lessons: Array.isArray(data.lessons) ? data.lessons : [],
+      lessons: applyLessonOverrides(Array.isArray(data.lessons) ? data.lessons : []),
       practices: Array.isArray(data.practices) ? data.practices : [],
       quizzes: Array.isArray(data.quizzes) ? data.quizzes : [],
       finalExam: data.finalExam || null,
@@ -2089,6 +2242,12 @@
     getCurrentCurriculum: getCurrentCurriculum,
     getCurriculumCache: getCurriculumCache,
     getCurriculumUrl: getCurriculumUrl,
+    getLessonOverrides: getLessonOverrides,
+    applyLessonOverrides: applyLessonOverrides,
+    saveLessonEdit: saveLessonEdit,
+    createCustomLesson: createCustomLesson,
+    deleteLessonById: deleteLessonById,
+    resetLessonEdit: resetLessonEdit,
     resolveRootPrefix: resolveRootPrefix,
     getPracticeFileSpec: getPracticeFileSpec,
     validateSubmissionFile: validateSubmissionFile,
